@@ -956,7 +956,9 @@
      run every test once. The documents say what holds of the package
      with the beds and the instrument in it: what ``octa_dataset`` does
      without networks; that one test renders one small field of an eye
-     of the model, and that no picture of such an eye has been
+     of the model (a second has since written the data set of a grown
+     eye at the largest pattern that the command takes, for the memory
+     of the run), and that no picture of such an eye has been
      measured (which held until the measurement of the entry above on
      the slab rule of the PLEX Elite presets); what the first scenes of
      eyes of the model showed

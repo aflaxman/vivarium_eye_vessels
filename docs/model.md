@@ -3250,9 +3250,12 @@ instrument was built and is tested on other networks: networks made by hand (the
 them, and the bench of `vnv/octa_measures.py` has straight vessels) and test networks that are
 not part of the repository ([validation.md](validation.md), section 7). Every one of them
 stood in for the network of an eye, and nothing that was found on one is a result about eyes of
-the model. Of eyes of the model one test renders one small field, an eye of a coarse plexus on
-a pattern of 100 A-scans over 1 mm, and measures nothing of its pictures but that there are
-pictures. Pictures of eyes of the model have been measured against real pictures once, outside
+the model. Of eyes of the model two tests render a field each. One renders a small field, an
+eye of a coarse plexus on a pattern of 100 A-scans over 1 mm, and measures nothing of its
+pictures but that there are pictures; the other writes the data set of the nerve head of eye
+2003 at the largest pattern that a data set takes (13.8), as the command does and in a process
+of its own, and holds the memory of that run and nothing of its pictures.
+Pictures of eyes of the model have been measured against real pictures once, outside
 the package: 24 nominal scans of eight eyes under `plex_3mm` as it stands, in a field of 3 mm
 at the fovea, against 79 real scans of one set of one device and one site, with nothing fitted
 ([validation.md](validation.md), section 7.8, has it row by row). No command and no test of the
@@ -4814,15 +4817,19 @@ truth in depth and no table of scenes or of crossings is written: such a network
 saved as one of the format and has no layer file of eleven surfaces. Nearly every data set of
 the tests is of networks that stood in for those of an eye, and so are the data sets whose cost
 13.11 gives, but for those of its paragraph on eyes that the command grows and of its table of
-eight scenes of eyes of the model. One test makes a
-run with the growth engine and the capillary model themselves, one eye of a coarse plexus with
-one scan on a pattern of 100 A-scans over 1 mm: it holds that the network of its scene, as the
+eight scenes of eyes of the model. Two tests make a run with the growth engine and the
+capillary model themselves. One grows one eye of a coarse plexus, with one scan on a pattern
+of 100 A-scans over 1 mm: it holds that the network of its scene, as the
 run writes it, is one of the format, of that eye and in the field of its scene, that every slab
 has its picture and the scan its labels, that the data set fits its data dictionary, that its
 truth volume is the rule of the tubes applied to that network, drawn again from its files, with
 the numbers of the row of its scene, that the lines of code of its README on the truth run as
 they are written, and what the data set says of where its eye comes from, and it measures
-nothing else of a picture or of a volume. The other tests of such a run put a stand-in in the
+nothing else of a picture or of a volume. The other writes the data set of one scene as the
+command does, in a process of its own: the nerve head of eye 2003 as the defaults of the model
+grow it, with one scan on the largest pattern that a data set takes. It holds that the run
+stays within the memory of the machine, with counts of its rows that say what was run, and
+measures nothing of a picture or of a volume. The other tests of such a run put a stand-in in the
 place of the growth engine and of the two modules that build a field, which counts what a run
 asks of them.
 
@@ -5567,8 +5574,8 @@ the processes of the four scenes of 6 mm at the fovea in the table of eyes of th
 took 1,171 to 1,506 MB, each with four scans, and a field of 6 mm on the nerve head of the eye
 whose lumens reach deepest took 1,631 and 1,654 MB with one scan of `plex_6mm` on its 500
 A-scans (two runs) and 2,113 to 2,129 MB with one scan of `angiovue_6mm_hd` on 512 A-scans and
-pictures of 1,024 pixels (four runs; below, and 13.8). The run that the tests
-make, an eye of a coarse plexus with one scan on 100 A-scans over 1 mm, took 13 and 14 s as a
+pictures of 1,024 pixels (four runs; below, and 13.8). The smaller of the two runs that the
+tests make, an eye of a coarse plexus with one scan on 100 A-scans over 1 mm, took 13 and 14 s as a
 command, and 0.34 GB as a process of its own.
 
 **The truth in depth of a scene** (`truth.py`, which draws with `tubes.py`; 13.12). The numbers

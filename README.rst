@@ -321,9 +321,11 @@ have been measured against real pictures once, outside the package: 24 scans of 
 under one preset as it stands, against the scans of one set of one device and one site, with
 nothing fitted (`docs/validation.md <docs/validation.md>`__, section 7.8, reports it row by
 row). The package has no command and no test that makes that measurement. The instrument
-was built and is tested on networks made by hand and on test networks; one test renders one
-small field of an eye of the model and measures nothing of its pictures but that there are
-pictures. What is there, in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
+was built and is tested on networks made by hand and on test networks; two tests render a
+field of an eye of the model: of a small field nothing is measured but that there are
+pictures, and of a field at the largest pattern that the command takes nothing but the
+memory of the run. What is there, in ``vivarium_eye_vessels.octa`` and
+``vivarium_eye_vessels.vnv``:
 
 - ``octa.presets``: six devices as numbers (AngioVue, Triton and PLEX Elite, each at 3 and at
   6 mm), with the source of every number (``EVIDENCE``). **No preset is fitted**: the numbers

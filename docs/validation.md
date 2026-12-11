@@ -37,8 +37,9 @@ not change.
 instrument ([model.md](model.md), section 13): the chain of an acquisition, the labels of a
 shot and a command that writes scans with their labels as a data set, from networks that it is
 given or of eyes that it grows. It can picture a field of the model with its capillary beds,
-and one test pictures one small field, of which nothing is
-measured but that there are pictures. Pictures of it were measured against real ones once:
+and two tests picture one field each: of a small field nothing is measured but that there are
+pictures, and of a field at the largest pattern that the command takes nothing but the memory
+of the run. Pictures of it were measured against real ones once:
 outside the package, with one preset as it stands, on eight eyes of the model, against one
 set of real scans of one device at one site (section 7.8). Nothing was fitted on that, the
 package has no command and no test that makes it, and nothing about realism follows from
@@ -2769,7 +2770,10 @@ eyes.** The package makes the network of a field of an eye ([model.md](model.md)
 and the command of the data sets renders the eyes that it grows and writes the truth in depth
 of their scenes; one test renders one small field of one eye and holds of its pictures only
 that they are there, and of its truth in depth that it is the rule of the tubes applied to the
-network of its files (7.5), and what the command costs on an eye of the model was timed
+network of its files (7.5); a second writes the data set of the nerve head of another eye at
+the largest pattern that a data set takes, in a process of its own, and holds that the run
+stays within the memory of the machine and nothing of its pictures; and what the command
+costs on an eye of the model was timed
 ([model.md](model.md), section 13.11). The truth in depth of eyes of the model was counted
 once, on eight scenes of the eyes 2001 to 2008: what it holds, and which faults of depth those
 eyes have, which the truth shows and counts and does not mend (7.7). That is a count on the
@@ -3072,14 +3076,16 @@ Of the 4596 tests of the package 1944 are of the instrument and its measures.
 | `tests/test_vnv_octa_continuity.py` | 105 | 7.2, and what the doors of a drawing refuse |
 
 Every one of these tests runs with numpy set to raise where it would warn, as Vivarium sets it for a
-whole process, so that a file passes alone exactly when it passes with the others. Eight tests run a
+whole process, so that a file passes alone exactly when it passes with the others. Nine tests run a
 scene, its truth, its scans or its labels in a process of their own and hold its time or its memory
 (a dense scene under 0.9 GB at 3 mm with 90,000 pieces and under 2 GB at 6 mm with 370,000, with its
 scans; the labels of such a scan at 3 mm under 1.2 GB; thirty drawn scans in a process that grows by
 less than 50 MB after the third; a scene of 3 mm with its truth, the numbers of its row and its
-cells under 1.0 GB and 60 s of work; and under 2 GB a scene of 6 mm with its truth, two scans and
+cells under 1.0 GB and 60 s of work; under 2 GB a scene of 6 mm with its truth, three scans and
 their labels at the largest pattern that a data set takes, on the 128 depth cells that a volume may
-have at the most); they are skipped on a system that does not keep the size of a process. Two
+have at the most; and under 2 GB the scene of a grown eye at that pattern as the command writes
+it, the nerve head of eye 2003 with one scan and its labels on both grids); they are skipped
+on a system that does not keep the size of a process. Two
 tests more count with tracemalloc, in the process of the tests, what a drawing of the tubes and
 the numbers of a row ask for at one time, in bytes a voxel (the lumen alone under 4, the five
 arrays of a drawing 12 and more, the numbers of a row under 8), and that less than 1 byte a

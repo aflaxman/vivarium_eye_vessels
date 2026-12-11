@@ -6,9 +6,11 @@ format, saved to a directory as a command reads them. Three of them make the eye
 the tests: the synthetic network with its avascular zone, a little eye with a deep
 mesh, and a tree. Their pictures are of a small pattern, 100 A-scans over 1 mm, which
 the params of a run put in the place of the pattern of a preset. A run that is given no
-networks grows its eyes: one test makes such a run with the growth engine and the
-capillary model of the package, on a coarse plexus and the small pattern, and the
-others put a stand-in in the place of both, which counts what a run asks of them.
+networks grows its eyes: two tests make such a run with the growth engine and the
+capillary model of the package, one on a coarse plexus and the small pattern, and one
+in a process of its own, on an eye of the default plexus at the largest pattern that a
+data set takes, of which it holds the memory; the others put a stand-in in the place
+of both, which counts what a run asks of them.
 
 Six data sets are made once for the whole file (``two_eyes``, ``harness_set``,
 ``six_presets``, ``off_the_fovea``, ``in_depth``, ``two_patterns``); a test that changes

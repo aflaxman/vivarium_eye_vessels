@@ -146,10 +146,10 @@
      and on no other. The tests of the instrument were not timed as one
      process with the eight: by their own times these add three to four
      minutes to its 19
-   - **Documents.** ``CLAUDE.md``, ``README.rst``, ``docs/model.md`` (9,
-     13.4, 13.5, 13.7, 13.8 and 13.11) and ``docs/validation.md`` (7.5
-     and 7.6) say what a scene keeps, the order within a scan, the rule
-     of keeping with its number and its cost, what the bounds of a
+   - **Documents.** ``CLAUDE.md``, ``README.rst``, ``docs/model.md``
+     (11, 13.4, 13.5, 13.7, 13.8 and 13.11) and ``docs/validation.md``
+     (7.5 and 7.6) say what a scene keeps, the order within a scan, the
+     rule of keeping with its number and its cost, what the bounds of a
      pattern hold and what was not measured, with these megabytes and
      seconds and the number of their runs; the docstring of
      ``octa/__init__.py`` and the comments at the two bounds of

@@ -5707,8 +5707,9 @@ pictures of 1,024 pixels (four runs; below, and 13.8). All of these megabytes ar
 labels of a scan stood on less memory; the last scene takes 1,525.4 and 1,534.5 MB since (two
 runs; the last part of this section). Of the two runs that the tests make, the smaller, an eye
 of a coarse plexus with one scan on 100 A-scans over 1 mm, took 13 and 14 s as a command, and
-0.34 GB as a process of its own; the larger, the nerve head of eye 2003 at the largest pattern
-with one scan, takes 172 to 193 s and 1,761 to 1,784 MB (eight runs of its test).
+0.34 GB as a process of its own, which was measured before as well and not again; the larger,
+the nerve head of eye 2003 at the largest pattern with one scan, takes 172 to 193 s and 1,761 to
+1,784 MB (eight runs of its test).
 
 **The truth in depth of a scene** (`truth.py`, which draws with `tubes.py`; 13.12). The numbers
 of the table that follows, and of the paragraphs on the rule alone and on the data set of the

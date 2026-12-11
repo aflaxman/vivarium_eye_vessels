@@ -3254,7 +3254,8 @@ in depth" of that README ends with the lines of code that read the volume, and t
 the directory `scans` as they are written. It is a data set of a stand-in: a tree of arteries
 with three capillaries, whose network lists no crossing. Without `--networks networks` the same
 command grows eye 3 of the model and makes the network of its scene with the capillary model,
-without a solved flow (18 and 21 s and 0.33 GB in two runs here): the README of that data set says
+without a solved flow (18 and 21 s and 0.33 GB in two runs here, made before the labels of a scan
+took less memory, and not again): the README of that data set says
 that its eye was grown by the growth engine of the package from its number, which is its seed,
 and the network of its scene made by the capillary model, with which parameters, and by which
 rule the network draws the arterioles and venules of the eye, and the data set holds the

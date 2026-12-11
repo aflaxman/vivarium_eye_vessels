@@ -4102,7 +4102,13 @@ def _keeps_nothing(scene: Scene) -> bool:
     the scan could show is read, and again once its labels are made
     (:func:`_write_scan`). A scene at or below the bound keeps what the scans of one
     beam share (:func:`_in_order`), and is as fast as that makes it. No file depends on
-    the answer: what a scene has let go of is made again where it is asked for."""
+    the answer: what a scene has let go of is made again where it is asked for.
+
+    The cells are the depth cells in which the scene holds lumen, so the answer goes
+    with where the scene lies, down to its fixation offset, which is drawn with the
+    seed of the data set and the number of the preset: one field of one eye can keep
+    under one seed and keep nothing under another. The seconds of its later scans in
+    focus then differ, and no file does."""
     return scene.kept(
         "data set: nothing is kept for beams",
         lambda: scene.cached_nbytes > _MOST_KEPT_MB * 2**20,

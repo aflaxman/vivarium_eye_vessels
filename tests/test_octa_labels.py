@@ -747,8 +747,11 @@ def test_a_record_that_does_not_say_what_happened_in_its_scan_is_refused(
             "removed_flow": {**record["removed_flow"], "deep": record["rise"]}
         },
     }
+    # nothing is drawn before a record is refused: neither the labels that are the
+    # geometry of the network alone, which come first, nor the vessels of a slab
     made = []
     with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(lb, "_exact", lambda *asked: made.append(asked))
         patch.setattr(lb, "_drawn_on", lambda *asked: made.append(asked))
         for what, entries in refused.items():
             with pytest.raises(

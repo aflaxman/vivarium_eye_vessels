@@ -5981,9 +5981,10 @@ one of one; with and without a removal of projections; the weight of a tail as o
 a map through the shifts) and 14 scans (at rest, with a blink, in focus and moved, out of focus
 and moved), what five functions of `labels.py` return, in the order of their calls (what the
 A-scans see, what the displaced ones read, what a slab is expected to show, the level that hides
-a vessel and the weight of a tail: 492 arrays), with the shots, what each scan could show and
-1,239 labels. Nothing differs, and the same comparison finds a change that is planted for it
-(262 differences in the four scans of one scene).
+a vessel and the weight of a tail: 492 results, 488 of them arrays and four the weight of a tail
+as one number), with the shots, what each scan could show and 1,239 labels. Nothing differs, and
+the same comparison finds a change that is planted for it (262 differences in the four scans of
+one scene).
 
 *The stand-in at the largest pattern.* The test of the bound follows the order of a run and has
 three scans in the place of two: the nominal scan, a scan in focus with three times the motion

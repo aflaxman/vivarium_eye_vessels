@@ -108,10 +108,11 @@
      the same bytes. And the numbers behind the labels, which a label
      does not show, were compared in two processes, the modules of
      before against those of now, on four scenes and 14 scans: 492
-     arrays that five functions of the labels return, with the shots,
-     what the scans could show and 1,239 labels, without a difference;
-     the same comparison finds a change that is planted for it. The
-     stored labels, shots and digests of the tests stand as they were
+     results that five functions of the labels return (488 arrays and
+     four single numbers), with the shots, what the scans could show
+     and 1,239 labels, without a difference; the same comparison finds
+     a change that is planted for it. The stored labels, shots and
+     digests of the tests stand as they were
    - **What was not measured.** An eye other than 2003 and 2006 at the
      largest pattern; a nerve head that holds lumen in more than 102
      depth cells or whose truth needs more than 112 of the 128 (by a

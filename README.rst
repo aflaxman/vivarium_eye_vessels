@@ -628,17 +628,16 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests: 45 minutes as the three processes below, on four shared cores, before the last eight tests
+  (vivarium_eye_vessels) :~$ pytest                # all tests: 42 minutes as the three processes below, on four shared cores
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
 The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4596
 tests are skipped and the others pass. As the three processes named below, one after the
-other, the tests took 45 minutes with the data of every test, in one run at ``nice -n 15`` on
-four cores that other jobs shared (a load of 1 to 2, the tests among it), when there were 4588
-of them: the eight tests of the OCTA instrument that were added since take three to four
-minutes more by their own times. With nothing in the cache the three took 44 minutes in an
-earlier run, at a load of 2 to 4. The
+other, the tests took 42 minutes with the data of every test, in one run at ``nice -n 15`` on
+four cores that other jobs shared (a load of 1.4 to 1.7 in the mean of a process, the tests
+among it). With nothing in the cache the three took 44 minutes in an earlier run, at a load of
+2 to 4. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field
 of view with the dataset's own masks of the field, which no command fetches
@@ -657,7 +656,7 @@ every data set is cached: the fields of the capillary beds that the tests share 
 process while the tests that measure the real labels take theirs. With nothing in the cache,
 as the build on GitHub runs them, all tests as one process held 2.4 GB at the peak in one run
 on the same machine (4,421 passed and 143 skipped of the 4,564 tests that the suite then had,
-in 44 minutes). As three processes the tests took 1.3, 1.6 and 1.6 GB in the run of 45
+in 44 minutes). As three processes the tests took 1.3, 1.6 and 1.6 GB in the run of 42
 minutes. Two tests of the first start a process each that holds a scene of the OCTA instrument
 at the largest pattern that its data set command takes, under 2,048 MB: a stand-in scene with
 its truth on the most depth cells that a volume may have, which takes 1,495 to 1,540 MB in

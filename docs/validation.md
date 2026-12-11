@@ -3125,7 +3125,7 @@ rules give the numbers of 7.3 and 7.4, and that the measures read what is in a p
 
 ### 7.6 How to repeat it
 
-    pytest tests/test_octa_*.py tests/test_vnv_octa_*.py      # 1944 tests, about 19 minutes before the last eight of them
+    pytest tests/test_octa_*.py tests/test_vnv_octa_*.py      # 1944 tests, about 19 minutes
     pytest tests/test_octa_acquire.py -k "first_check or channels_of_the_bench or scan_costs or trunks_of or thirty_drawn"
     pytest tests/test_octa_compose.py -k "without_vessels_follows or in_the_empty_slab or removal_keeps or by_its_calibre or background_of_a_scan"
     pytest tests/test_octa_labels.py -k "labels_of_a_scan_cost"
@@ -3134,9 +3134,7 @@ rules give the numbers of 7.3 and 7.4, and that the measures read what is in a p
     pytest tests/test_octa_dataset.py -k "largest_pattern"
 
 The first line took 19 minutes in one run at `nice -n 15` on four cores that other jobs shared,
-at a load of 1 to 2, the tests among it. It had 1,936 tests then: the eight that were added
-since take three to four minutes more by their own times, and the line was not run whole with
-them.
+at a load of 1.4 in its mean and 2.6 at the most, the tests among it.
 The second line takes about three minutes and prints the channels of B3, the numbers of the
 first check for each network, the trunks of a wide field, and what a scene and a scan cost
 ([model.md](model.md), section 13.11); the third takes half a minute and prints the static noise

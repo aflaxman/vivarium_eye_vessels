@@ -3874,7 +3874,15 @@ def test_a_vessel_is_seen_from_the_level_that_hides_it_and_not_from_below() -> N
     shot so high that one grey level above it stands at the ridge over 0.7, the vessel
     is expected at 0.7 of the level, give or take the tenth by which the expected ridge
     and the ridge of the picture differ: no record with ``seen`` chooses it, and one
-    without does. At the ridge over 1.4 every record chooses it."""
+    without does. At the ridge over 1.4 every record chooses it.
+
+    The level is held at the A-scans, and that of an A-scan acts on its own sixteen
+    fine pixels and on no other. With a level planted so that it lets the vessel be
+    seen in one A-scan of seven, another seventh in every row, the scan can show of
+    the vessel what it can show under that level everywhere, cut to those A-scans, on
+    the fine grid as in the picture, and a record chooses the pieces in them: the
+    level of the A-scan beside, along a row or along a column, would give other
+    pieces."""
     device = small()
     made = build_scene(
         *network([vessel((0.0, on_row(30, device)), 0.0, 8.0, 50.0, speed=2.0)]),
@@ -3901,6 +3909,31 @@ def test_a_vessel_is_seen_from_the_level_that_hides_it_and_not_from_below() -> N
     assert np.array_equal(below["pieces_all"], line)
     # what the scan can show follows the same level
     assert not below["visible_superficial"].any() and above["visible_superficial"].any()
+
+    # a level by A-scan: at the ridge over 1.4 where it lets the vessel be seen, at the
+    # ridge over 0.7 where it hides it; one more record draws the pieces that it chooses
+    # as wide as they are expected to look
+    rows, columns = np.indices((device.a_scans, device.a_scans))
+    lets = (rows + 3 * columns) % 7 == 0
+    as_expected = dataclasses.replace(records["pieces_seen"], draw="expected")
+
+    def under(where: np.ndarray) -> dict[str, np.ndarray]:
+        planted = np.where(where, ridge / 1.4, ridge / 0.7)
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(lb, "_level", lambda scan, slab: planted.copy())
+            asked = {**records, "as_expected": as_expected}
+            return labels(made, shot, ["superficial"], fine=True, policies=asked)
+
+    everywhere, by_a_scan = under(np.ones_like(lets)), under(lets)
+    on_fine = np.repeat(np.repeat(lets, FINE_PER_A_SCAN, axis=0), FINE_PER_A_SCAN, axis=1)
+    shown = everywhere["visible_superficial_fine"]
+    assert np.array_equal(everywhere["as_expected"], line) and shown.sum() > 1000
+    assert np.array_equal(by_a_scan["visible_superficial_fine"], shown & on_fine)
+    assert np.array_equal(by_a_scan["visible_superficial"], line & lets)
+    assert np.array_equal(by_a_scan["as_expected"], line & lets)
+    # a seventh of the pieces is chosen, and the vessel as a whole is not
+    assert by_a_scan["pieces_seen"].sum() == (line & lets).sum() == 14
+    assert not by_a_scan["whole_seen"].any() and np.array_equal(by_a_scan["pieces_all"], line)
 
 
 def test_the_level_of_a_display_is_one_grey_level_over_its_gain() -> None:

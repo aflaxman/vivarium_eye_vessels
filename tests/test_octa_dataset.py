@@ -3593,7 +3593,10 @@ def test_a_scan_that_the_chain_would_refuse_ends_a_run_before_it_begins(
     for others. The settings of every scan of a run are drawn before the run begins,
     and the acquisition is asked of each: the run is refused with the name of the first
     scan that the chain would refuse, by the function and by the command, and nothing
-    is written. The scans before that one make a run that is taken."""
+    is written. The scans before that one make a run that is taken. A scan that is
+    refused only when it is rendered ends the run by its name as well, whether its
+    acquisition refuses it, what it could show or its labels, asked in that order, and
+    none of its files is written."""
     params = {"presets": {"angiovue_3mm": {**PATTERN, "motion": {"event_rate": 60.0}}}}
     out = tmp_path / "out"
     said = (
@@ -3628,23 +3631,35 @@ def test_a_scan_that_the_chain_would_refuse_ends_a_run_before_it_begins(
     job = begun(out, [3], networks, scans_per_scene=first, params=params)
     assert job.run.settings["scans_per_scene"] == first
     assert sorted(path.name for path in out.iterdir()) == ["run.json"]
-    # and a scan that is refused when it is rendered still stops the run by its name
-    with pytest.MonkeyPatch.context() as patch:
 
-        def no_scan(*asked: Any, **named: Any) -> Any:
-            raise ValueError("no scan of this scene")
+    # and a scan that is refused when it is rendered still stops the run by its name:
+    # by its acquisition, by its labels, or by what it could show, which a run asks
+    # before the labels, so that a scan which both refuse ends with the words of that
+    def refusing(words: str) -> Any:
+        def refused(*asked: Any, **named: Any) -> Any:
+            raise ValueError(words)
 
-        patch.setattr(acquire, "acquire", no_scan)
-        with pytest.raises(
-            DatasetError,
-            match="Eye 3, field 'fovea', preset 'angiovue_3mm', scan 0: no scan of this",
-        ) as stopped:
-            written(tmp_path / "stopped", [3], networks)
-    assert isinstance(stopped.value.__cause__, ValueError)
-    # the files of the scene are written before its first scan, and nothing of the scan
-    assert sorted(path.name for path in (tmp_path / "stopped").iterdir()) == sorted(
-        ["run.json", *OF_A_SCENE]
-    )
+        return refused
+
+    no_scan = (acquire, "acquire", "no scan of this scene")
+    no_reading = (truth, "shown", "nothing that this scan could show")
+    no_labels = (labels, "labels", "no labels of this scan")
+    for number, refused in enumerate(([no_scan], [no_labels], [no_reading, no_labels])):
+        stopped_in = tmp_path / f"stopped_{number}"
+        with pytest.MonkeyPatch.context() as patch:
+            for module, step, words in refused:
+                patch.setattr(module, step, refusing(words))
+            with pytest.raises(
+                DatasetError,
+                match=f"Eye 3, field 'fovea', preset 'angiovue_3mm', scan 0: {refused[0][2]}",
+            ) as stopped:
+                written(stopped_in, [3], networks)
+        assert isinstance(stopped.value.__cause__, ValueError)
+        # the files of the scene are written before its first scan, and nothing of the
+        # scan, whichever of its steps refused it
+        assert sorted(path.name for path in stopped_in.iterdir()) == sorted(
+            ["run.json", *OF_A_SCENE]
+        )
 
 
 def test_networks_of_before_the_format_give_a_data_set_without_policy_labels(

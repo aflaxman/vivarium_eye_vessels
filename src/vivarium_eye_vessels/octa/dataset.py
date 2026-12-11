@@ -376,7 +376,7 @@ _MOST_PIXELS = 1024
 # volume at the A-scans, take more than this many megabytes (of 2**20 bytes), a run has
 # the scene keep nothing for beams beyond the step that asked for it; a scene at or
 # below the bound keeps what the scans of one beam share.
-_MOST_KEPT_MB = 448
+_MOST_KEPT_MB = 192
 # The name of an eye has at least so many digits, and an eye is at most this number,
 # the largest that a column of whole numbers holds.
 _LEAST_EYE_DIGITS = 5

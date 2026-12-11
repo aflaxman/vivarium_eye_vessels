@@ -3117,13 +3117,15 @@ def test_each_step_of_a_scan_asks_a_scene_to_keep_its_own_and_nothing_else(
     """A run of a data set takes a scan in three steps that ask a scene to keep
     something for the beam of the scan: the acquisition, what the scan could show in
     depth, and the labels. It reads what the scan could show before the labels, and
-    has a scene that keeps much let go of everything between the two and after them.
-    That makes nothing twice only as long as each step asks for its own: the
-    acquisition has the scene keep the cells of every volume at the A-scans, and they
-    are all that the scene keeps for beams when the acquisition is done, which is the
-    size by which a run decides; what the scan could show reads those cells and has
-    nothing kept; and the labels have their own maps kept and never ask for the
-    cells, so they are made of a scene that has let go as of one that has not."""
+    has a scene that keeps much let go of everything between the two and after them:
+    that order is held where a run is made (``tests/test_octa_dataset.py``), and the
+    steps are taken by hand here. It makes nothing twice only as long as each step
+    asks for its own: the acquisition has the scene keep the cells of every volume at
+    the A-scans, and they are all that the scene keeps for beams when the acquisition
+    is done, which is the size by which a run decides; what the scan could show reads
+    those cells and has nothing kept; and the labels have their own maps kept and
+    never ask for the cells, so they are made of a scene that has let go as of one
+    that has not."""
     device = small_pattern("angiovue_6mm_hd")
     tables = network(
         [

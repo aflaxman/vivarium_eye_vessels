@@ -57,6 +57,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import types
 import weakref
 from collections.abc import Iterator, Sequence
@@ -4900,13 +4901,16 @@ def test_a_scene_that_keeps_nothing_for_beams_gives_the_files_of_one_that_keeps(
     """No file depends on what a scene keeps for beams. One scene of the eye in depth,
     under a device of two volumes, with five scans of the clinic population and the
     labels on the fine grid: four in focus, two of them with displaced A-scans, and one
-    out of focus that moved. A run reads what each scan could show before its labels.
-    As the scene is small, it keeps: every scan in focus after the first begins with
-    what the scans before it had the scene keep for the beam of the preset. With the
-    bound just below what an acquisition has the scene keep, the same scene keeps
-    nothing: it has let go when the labels of a scan are made and again when the scan
-    is done, so that every scan begins with nothing kept. The two runs write the same
-    bytes in every file but the seconds of the scans."""
+    out of focus that moved. A run reads what each scan could show before its labels,
+    from the cells that the acquisition of the scan had the scene keep, and the seconds
+    that it writes for each of the two steps are those of that step. As the scene is
+    small, it keeps: every scan in focus after the first begins with what the scans
+    before it had the scene keep for the beam of the preset. With the bound just below
+    what an acquisition has the scene keep, the same scene keeps nothing: it still has
+    the cells of the acquisition when what a scan could show is read, has let go when
+    the labels of the scan are made and again when the scan is done, so that every scan
+    begins with nothing kept. The two runs write the same bytes in every file but the
+    seconds of the scans."""
     asked = {
         "presets": ["angiovue_6mm_hd"],
         "fields": ["fovea"],
@@ -4919,10 +4923,12 @@ def test_a_scene_that_keeps_nothing_for_beams_gives_the_files_of_one_that_keeps(
     of_preset = PRESETS["angiovue_6mm_hd"].beam_fwhm_um
     begun_with: list[tuple[int, tuple[float, ...], int]] = []
     decided: list[tuple[int, bool]] = []
+    at_the_reading: list[int] = []
     at_the_labels: list[int] = []
     done_with: list[int] = []
+    steps: list[tuple[str, float]] = []
     write_scan, keeps_nothing = dataset._write_scan, dataset._keeps_nothing
-    labels_of = labels.labels
+    shown_of, labels_of = truth.shown, labels.labels
 
     def recorded(out: Path, run: Any, made: Any, eye: int, *more: Any) -> None:
         scan = more[2]
@@ -4935,12 +4941,33 @@ def test_a_scene_that_keeps_nothing_for_beams_gives_the_files_of_one_that_keeps(
         decided.append((kept, keeps_nothing(made)))
         return decided[-1][1]
 
+    def could_show(made: Any, *more: Any) -> dict[str, np.ndarray]:
+        at_the_reading.append(made.cached_nbytes)
+        began = time.perf_counter()
+        could = shown_of(made, *more)
+        steps.append(("shown", time.perf_counter() - began))
+        return could
+
     def labelled(made: Any, *more: Any, **named: Any) -> dict[str, np.ndarray]:
         at_the_labels.append(made.cached_nbytes)
-        return labels_of(made, *more, **named)
+        began = time.perf_counter()
+        arrays = labels_of(made, *more, **named)
+        steps.append(("labels", time.perf_counter() - began))
+        return arrays
+
+    def in_two_steps(out: Path) -> None:
+        # of every scan what it could show is read first and its labels are made
+        # second, and the seconds that the run wrote for a step hold those of its call
+        assert [step for step, _ in steps] == ["shown", "labels"] * 5
+        for number, (scan, _, _) in enumerate(begun_with):
+            seconds = read_json(out / "times" / f"e00001_ffovea_p1_s{scan:03d}.json")
+            assert min(seconds.values()) >= 0
+            for step, of_the_call in steps[2 * number : 2 * number + 2]:
+                assert seconds[step] >= of_the_call > 0
 
     monkeypatch.setattr(dataset, "_write_scan", recorded)
     monkeypatch.setattr(dataset, "_keeps_nothing", asked_of)
+    monkeypatch.setattr(truth, "shown", could_show)
     monkeypatch.setattr(labels, "labels", labelled)
 
     keeping = written(tmp_path / "keeping", [1], depth_networks, **asked)
@@ -4960,15 +4987,24 @@ def test_a_scene_that_keeps_nothing_for_beams_gives_the_files_of_one_that_keeps(
     assert [kept for _, _, kept in begun_with[1:4]] == done_with[:3]
     assert all(kept > cells for kept in done_with) and at_the_labels[0] == cells
     assert all(kept > cells for kept in at_the_labels[1:4])
+    # what a scan could show is read before its labels are made, from what the scene
+    # keeps then and with nothing kept of its own: for the first scan of a beam that
+    # is the cells of its acquisition alone
+    in_two_steps(keeping)
+    assert at_the_reading == at_the_labels and at_the_reading[4] == cells
 
     # the bound just below what an acquisition has the scene keep: nothing is kept
-    for record in (begun_with, decided, at_the_labels, done_with):
+    for record in (begun_with, decided, at_the_reading, at_the_labels, done_with, steps):
         record.clear()
     monkeypatch.setattr(dataset, "_MOST_KEPT_MB", (cells - 1) / 2**20)
     nothing_kept = written(tmp_path / "nothing_kept", [1], depth_networks, **asked)
     assert decided == [(cells, True)] * 5
     assert [(beams, kept) for _, beams, kept in begun_with] == [((), 0)] * 5
     assert at_the_labels == [0] * 5 and done_with == [0] * 5
+    # the cells of every acquisition are there when what the scan could show is read,
+    # and are laid once: the scene lets go of them after that step and not before it
+    in_two_steps(nothing_kept)
+    assert at_the_reading == [cells] * 5
     same_data_set(keeping, nothing_kept)
     assert len(files_of(keeping)) > 40 and (keeping / "labels_fine").is_dir()
 

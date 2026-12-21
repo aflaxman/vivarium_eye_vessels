@@ -483,10 +483,10 @@ def test_with_the_gap_of_a_seed_held_a_far_field_is_one_network_and_without_it_i
     counted once on one machine; a floor of 100 is held, because another numerical
     environment grows an eye and beds that differ in a few nodes).
 
-    A failure of the first half is a rule that reads beyond the halo through the
-    seeds: what a field saves then hangs on how much is built about it. A failure of
-    the second is a field that does not show it any more, on which the first half
-    holds nothing.
+    A failure of the first half is a rule that reads beyond the halo, as the seeds
+    did while no gap was held: what a field saves then hangs on how much is built
+    about it. A failure of the second is a field that does not show it any more, on
+    which the first half holds nothing.
 
     The eye is grown and the four fields are built in processes of their own: the eye
     is that of no other test, and nothing of it stands in this process."""

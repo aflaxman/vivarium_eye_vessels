@@ -81,14 +81,15 @@
      intermediate and the deep bed and between beds. Counted with the
      package on the candidates of the eyes 2001 to 2008 and of the two
      eyes of the tests: 3 to 12 seeds more of 705 to 3,033 in the
-     intermediate bed, the nearest 4.9 mm from a fovea. One build of the
-     tests is another network by it: the scene on the nerve head of eye
-     2003 that ``tests/test_octa_dataset.py`` writes at the largest
-     pattern of a data set. Its field of 6 mm, built both ways, differs
-     in 3 and 1 pieces of 408,800, pieces of the intermediate bed within
-     15 um of the border of its margin, outside the grid on which the
-     scene is drawn; the test pins nothing of the network and counts the
-     344,292 pieces that can reach that grid as it did before
+     intermediate bed, the nearest 4.9 mm from a fovea. Of the builds
+     that the tests made before, one is another network by it: the scene
+     on the nerve head of eye 2003 that ``tests/test_octa_dataset.py``
+     writes at the largest pattern of a data set. Its field of 6 mm,
+     built both ways, differs in 3 and 1 pieces of 408,800, pieces of
+     the intermediate bed within 15 um of the border of its margin,
+     outside the grid on which the scene is drawn; the test pins nothing
+     of the network and counts the 344,292 pieces that can reach that
+     grid as it did before
    - **What does not change.** With ``greatest_gap`` 0 no gap is held,
      which is the rule as the pattern of the beds was built: the field
      at (-4.24, 4.24) of eye 6001 then saves, with halos of 2.0 and of
@@ -151,9 +152,10 @@
      with ``greatest_gap`` 0 they do not: counted once, on one machine,
      703 of the 36,912 pieces of the default halo and 867 of the 37,076
      of the wider one stand in the one alone, by their places and
-     labels, and the test holds a floor of 100 on each. The eye and the
-     four builds are processes of their own (36 s for the five in one
-     run), and nothing of them stands in the process of the tests
+     labels (844 and 1,008 as the test counts a piece, with its lumen),
+     and the test holds a floor of 100 on each. The eye and the four
+     builds are processes of their own (36 s for the five in one run),
+     and nothing of them stands in the process of the tests
 
  - A generator of side trees of drawn vessels,
    ``retina/side_trees.py``: the small arterioles and venules that

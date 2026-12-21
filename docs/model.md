@@ -1423,7 +1423,9 @@ named with its eyes.
     found to save other vessels millimetres inside it according to its halo, where its
     intermediate bed fades (12.11). Where that gap is held, more seeds stand than the
     tissue asks for, at the most 1.59 times as many: a few seeds of an eye, where its
-    intermediate bed thins out, from about 4 mm from the fovea outward.
+    intermediate bed thins out, from about 4 mm from the fovea outward, and in five of the
+    ten eyes 2001 to 2008 and of the tests also 1 to 6 seeds of the superficial bed, the
+    nearest 12.0 mm from a fovea (12.11).
 13. **The layers near the fovea.** This item is read on the layer model itself and on no
     network: means over the eyes of the seeds 0 to 999, which were not grown. 12.2 ("Near
     the fovea") has the sources and what agrees with measured eyes, the whole retina of
@@ -2983,10 +2985,11 @@ piece that is no length.
 
 **What two fields share, and the reach.** The same place of an eye is to hold the same
 vessels in every field that saves it, and a field is to be the same bytes from every
-process. The tests hold both on fields of one eye: a field built in two processes, with its
-blood and without; two fields that overlap, which may differ in no piece, in any bed, in
-their margins as in the fields proper; and a field built with a halo of 2.0 mm against the
-default, under both rules (`tests/test_retina_capillaries_rules.py`,
+process. The tests hold both: a field built in two processes, with its blood and without;
+two fields of one eye that overlap, which may differ in no piece, in any bed, in their
+margins as in the fields proper; a field built with a halo of 2.0 mm against the default,
+under both rules, on fields of the two eyes of the session; and a halo of 3.0 mm on one
+field of a third eye, eye 2007 (below) (`tests/test_retina_capillaries_rules.py`,
 `tests/test_retina_capillaries_flow.py`, `tests/test_retina_drawn_table.py`). That the halo
 is wide enough is measured and not proven, but for the seeds of a bed, whose reach has a
 bound by construction (below). Every field of the eight eyes 2001 to 2008 was
@@ -3081,7 +3084,8 @@ grows for itself: 1.5 mm at (1.5, 5.2) of eye 2007, with the default halo and wi
 (`tests/test_retina_capillaries_rules.py`). A candidate of the intermediate bed of that eye
 at (2.13, 8.93), where the bed does not stand, has a gap of 8.40 mm; the box of the halo of
 3.0 mm holds it and that of the default halo does not, and without a greatest gap it takes
-six candidates out that lie 3.4 to 4.3 mm from it, four of them in what the field saves.
+six candidates out that the box of the default halo keeps, 3.4 to 4.3 mm from it, four of
+them in what the field saves.
 With the gap held the two halos save the same network, to the last bit, which the test
 holds; with `greatest_gap` 0 they do not, and the test holds that each saves at least 100
 pieces that the other does not have. Counted once, on one machine: 36,912 pieces with

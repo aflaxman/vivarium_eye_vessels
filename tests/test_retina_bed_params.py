@@ -33,6 +33,7 @@ THE_TABLE = """
     rounds 24
     lattice 0.020
     hard 0.45
+    greatest_gap 0.5
     least_length 3.0
     drive 1.30 0.53 0.40
     response 0.55 0.55 0.78
@@ -275,7 +276,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 164
+    assert len(defaults) == 165
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]

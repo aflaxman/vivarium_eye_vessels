@@ -813,11 +813,11 @@ specification: `dt`, which follows from the step size (section 7).
 
 The capillary beds of a field have parameters of their own in two more dictionaries:
 `layers.LAYER_PARAMS` (77 parameters of the layers of the retina and of where its beds lie,
-section 12.2) and `bed_params.PARAMS` (164 parameters of the beds, section 12.5). A
+section 12.2) and `bed_params.PARAMS` (165 parameters of the beds, section 12.5). A
 specification sets them under `retinal_vasculature.layers` and
 `retinal_vasculature.capillaries`, and the same checks hold for them. The growth of the eye
 reads neither: they say how the network of a field is built and take effect only where one
-is built (section 7). A specification can thus set 406 parameters of the model, and
+is built (section 7). A specification can thus set 407 parameters of the model, and
 `geometry_interval`.
 
 The parameters of the eye that a user is most likely to change:
@@ -1418,7 +1418,12 @@ named with its eyes.
     grown beds of the fields that were measured as far as 0.82 mm (12.11). The fields that
     were built with a halo of 2.0 mm save what the default saves. An eye or a field that
     was not measured can reach farther, and then two fields of it differ near their edges
-    without a word.
+    without a word. One rule has a reach by construction: a seed candidate keeps others
+    away as far as 0.5 mm at the most (`greatest_gap`), since a field of another eye was
+    found to save other vessels millimetres inside it according to its halo, where its
+    intermediate bed fades (12.11). Where that gap is held, more seeds stand than the
+    tissue asks for, at the most 1.59 times as many: a few seeds of an eye, where its
+    intermediate bed thins out, from about 4 mm from the fovea outward.
 13. **The layers near the fovea.** This item is read on the layer model itself and on no
     network: means over the eyes of the seeds 0 to 999, which were not grown. 12.2 ("Near
     the fovea") has the sources and what agrees with measured eyes, the whole retina of
@@ -1489,8 +1494,9 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,765 tests) was timed when it had 4,596, without the 169 tests of the side
-trees of 12.15: they took 42 minutes with the data of every test cached, run as the
+The test suite (4,772 tests) was timed when it had 4,596, without the 169 tests of the side
+trees of 12.15 and the 7 of the greatest gap of a seed candidate (12.8): they took 42
+minutes with the data of every test cached, run as the
 three processes that the README names, one after the other at `nice -n 15`, on four cores that
 other jobs shared (one run, at a load of 1.4 to 1.7 in the mean of a process, the tests among
 it); the 1,944 tests of the OCTA instrument and its measures took 19 of the 42 minutes, three of
@@ -1535,7 +1541,7 @@ and none imports one that stands on it, which a test reads from their syntax tre
 | `retina/layers.py` | the layers of the retina of an eye in depth, the avascular zone of its capillaries, for each of four capillary beds where it is, how much of it is asked for and how deep it lies, and the depth of a drawn vessel (12.2) |
 | `retina/hemo.py` | the viscosity of blood in a small vessel, the conductance of a vessel and the pressures of a network (12.3) |
 | `retina/interchange.py` | the files of a network: the three-dimensional vessels of one field of one eye (12.4) |
-| `retina/bed_params.py` | the 164 parameters of the beds (12.5) |
+| `retina/bed_params.py` | the 165 parameters of the beds (12.5) |
 | `retina/beds.py` | the growth of one capillary bed in a plane, from what it is told of the tissue (12.8) |
 | `retina/wiring.py` | the plan of an eye: what a network draws of the node table, where a tree ends in the beds, which beds such an end feeds or drains and how much blood passes there (12.6) |
 | `retina/fields.py` | what the beds read of an eye in one box: its drawn vessels in depth with their crossings and sleeves, the length that is asked of a bed, its axis and what it may not enter (12.7) |
@@ -1580,7 +1586,7 @@ with other instructions there (section 8), and the beds about such a node are ot
 a few nodes of a thousand have no partner then, each within some hundredths of a millimetre
 of one (12.13 has what was measured in both cases). The documents promise nothing more.
 "In every field" holds as far as the tissue that is built about a field reaches, which is
-measured and not proven (12.11).
+measured and not proven, but for the seeds of a bed (12.11).
 
 A simulation makes numpy raise where it otherwise warns or says nothing: Vivarium sets that
 for the whole process when it is imported, also for an exponential that is too small for a
@@ -2380,9 +2386,9 @@ field that the tests build of the package is held to `validate`.
 
 ### 12.5 The parameters of the beds (`bed_params.py`)
 
-`bed_params.PARAMS` has 164 parameters, 257 numbers in all, each with its unit and its
+`bed_params.PARAMS` has 165 parameters, 258 numbers in all, each with its unit and its
 meaning in a comment and, where it was taken from a measurement, its source by author and
-year: 6 of the field that is built, 52 rules of a growing tip, 51 of what the beds read of an
+year: 6 of the field that is built, 53 rules of a growing tip, 51 of what the beds read of an
 eye, 29 of the places at which the beds meet the trees, of the vessels between beds, of
 lumens and of the removal, 8 of what a network draws of the node table, 5 of the plan of an
 eye, 8 of the bed of the nerve fibre layer and 5 of blood. The numbers of the retina itself
@@ -2415,6 +2421,7 @@ The ones a user is most likely to change:
 | `stem_give`, `stem_tip_share` | 1.2 mm^2 per mm; 0.5 | What a stem hands to the beds along its course, and the share of its blood at which it ends. |
 | `drive`, `response` | (1.30, 0.53, 0.40); (0.55, 0.55, 0.78) | For how much of the length that is asked a bed is grown, and by which power the length that growth leaves follows it: the levers on the length of a bed (12.8). |
 | `rounds`, `step` | 24; 0.010 mm | The rounds of growth and what a tip advances in one. |
+| `greatest_gap` | 0.5 mm | The farthest that a candidate for a seed keeps other candidates away, however little is asked at its place; 0 holds no gap, which is the rule as the pattern of the beds was built and gives the fields that the package built before it had the parameter (12.8, 12.11). |
 | `dive` | (1, 1, 0) | Whether a tip that has met no vessel when its life is over leaves its plane for the bed below. |
 | `lumen_base`, `lumen_sd`, `ripple` | 0.95; (0.14, 0.10, 0.10); 0.11 | The lumen of a grown vessel in capillary lumens of the eye, how it varies between the vessels of a bed and along one vessel. |
 | `vessel_lumen_sd`, `lumen_clip` | 0.10; (0.62, 1.45) | How the lumen varies between the capillaries that no bed grew (those of the terminal ring, between beds and of the nerve fibre layer), and the two factors within which the own number of every capillary is held, of a grown one as of one that a rule lays. |
@@ -2434,7 +2441,8 @@ numbers were set with every row drawn (12.6). `label_um` (15 um) is read by no r
 build: it is the lumen from which a measurement counts a drawn vessel as labelled. One
 number differs from the prototype's rules of a tip and is inert: `life` is one pair for all
 beds, (12, 30) steps, where the prototype's deep bed had (10, 26), which nothing reads
-because no tip of the deep bed leaves its plane.
+because no tip of the deep bed leaves its plane. And one rule of a tip is the package's
+own: `greatest_gap`, which the prototype did not have (12.8).
 
 ### 12.6 The plan of an eye, and what a network draws of the node table (`wiring.py`)
 
@@ -2607,6 +2615,26 @@ before it (12.9). The module knows nothing of the retina and imports `tissue` al
   per bed set what stands where the layer model asks for its plateau. Where less than 3 mm
   per mm^2 is asked, a bed has no seed (`least_length`). A seed sends two tips along the
   axis of its place, and a share of the seeds a third across it.
+- **The clash of the candidates, and their greatest gap.** The seeds are chosen by a clash
+  (`seeds`). The point of a cell of the lattice is a candidate when a hash of the cell is
+  below what is asked at its place. A candidate keeps others away as far as its *gap*, 0.45
+  (`hard`) over the root of the number asked per mm^2 at its place: one goes when a
+  candidate of higher rank, another hash of its cell, lies nearer than half the sum of the
+  two gaps, whether or not that one stays itself. Of the candidates that the clash leaves,
+  those where the bed does not stand, in what is barred or on a place are sorted out, after
+  the clash: a candidate that can be no seed has kept others away all the same. The gap
+  grows as less is asked. Where a bed is asked for exactly `least_length` it would be 1.8
+  mm in the superficial, 2.8 mm in the intermediate and 1.2 mm in the deep bed, and it has
+  no upper end: where next to nothing is asked it would be metres. The gap is therefore
+  held at `greatest_gap`, 0.5 mm, which it comes to where the superficial bed is asked for
+  less than 6.1 mm per mm^2, the intermediate bed for less than 7.7 and the deep bed for
+  less than 5.9 (their plateaus are 26.9, 23.6 and 21.7). Two candidates that clash are
+  then nearer to each other than 0.5 mm, whatever is asked, so the seeds of a box are those
+  of every larger box as far as they lie farther inside the lattice of the box than that
+  (12.11). Where a gap is held, the clash takes fewer candidates than were drawn for it,
+  and more seeds stand than are asked for there: at the most as many as were drawn, 1.59
+  for every seed that is asked. With `greatest_gap` 0 no gap is held, which is the rule as
+  the pattern of the beds was built and measured (12.13).
 - **Rounds.** In each of 24 rounds every tip that is alive does the same, and all do it at
   the same time: it fuses with a vessel that its filopodia find within 24 um in front of
   it, or it turns a little, towards the axis and by a wobble of its own, and advances one
@@ -2642,13 +2670,19 @@ of whole numbers that name something in the tissue: the cell of a lattice, the n
 tip, the number of a branch or of a step. And every order is an order of the tissue: nodes,
 tips and pieces stand in the order of their creation, and where a rule needs the first of
 several it is the first in that order, or the one of the highest rank, which is a hash. A
-place then holds the same bed in every box that holds it with room to spare; how much room
-that is, is measured in 12.11.
+place then holds the same bed in every box that holds it with room to spare. For the seeds
+that room is the greatest gap, by construction; for growth and for what becomes of a grown
+bed it is measured (12.11).
 
-The 222 tests of the module hold the steps one by one on graphs drawn by hand and, as they
+The 229 tests of the module hold the steps one by one on graphs drawn by hand and, as they
 are, four grown beds and three whole beds (`THE_BEDS_OF_THE_TISSUE`, `THE_BED_OF_THE_FIELD`,
 `THE_BEDS_OF_AN_EYE`); where the reference is cached, growth is held to the prototype's
-round by round.
+round by round. The greatest gap is held on tissue that is made up so that a bed fades in
+it: a candidate 2 mm away takes a seed out that nothing else takes out, and does not with
+the gaps held; and the seeds of a box are those of a larger box as far as they lie farther
+inside its lattice than 0.5 mm, under the keys of five eyes, on two kinds of such tissue
+and for two pairs of boxes each, where without a bound five of those twenty cases have a
+seed that the larger box decides otherwise.
 
 ### 12.9 Where the beds meet the trees (`places.py`)
 
@@ -2929,7 +2963,12 @@ zone is a polygon of 282 points, and the layer grid has 191 by 191 points. With 
 drawn the same field has 145,621 nodes and 153,412 pieces, 10,760 of them kept segments,
 and 333 crossings in its built box. The field of 6 mm at the fovea has 438,854 nodes and
 461,440 pieces, 421,266 of them capillaries; that of 9 mm 826,073 nodes and 866,329 pieces;
-and that of 12 mm 1,255,670 nodes and 1,315,009 pieces, 1,206,386 of them capillaries.
+and that of 12 mm 1,255,670 nodes and 1,315,009 pieces, 1,206,386 of them capillaries. The
+field of 3 mm is as it is built now: its built box holds no seed candidate with a gap above
+0.5 mm, so the greatest gap (12.8) holds nothing in it. The three larger fields were
+counted before a gap was held and were not built again: they hold tissue where the
+intermediate bed fades, where a held gap can leave a few seeds more (below), and their
+counts are those of `greatest_gap` 0.
 
 **What is refused**, with `ValueError`: a field that does not lie on the fine mesh; a field
 whose saved square comes so near the fovea that it holds innermost vessels of a bed while
@@ -2946,7 +2985,8 @@ blood and without; two fields that overlap, which may differ in no piece, in any
 their margins as in the fields proper; and a field built with a halo of 2.0 mm against the
 default, under both rules (`tests/test_retina_capillaries_rules.py`,
 `tests/test_retina_capillaries_flow.py`, `tests/test_retina_drawn_table.py`). That the halo
-is wide enough is measured and not proven. Every field of the eight eyes 2001 to 2008 was
+is wide enough is measured and not proven, but for the seeds of a bed, whose reach has a
+bound by construction (below). Every field of the eight eyes 2001 to 2008 was
 built a second time with a halo of 0.6 mm; the reach is the distance from the edge of that
 smaller box to the farthest saved piece that the two builds do not share, or share with
 another lumen. It is a reach from a halo of 0.6 mm: how far into what a build with too
@@ -2987,6 +3027,106 @@ of the second eye of the tests, which is not of the table, has such a capillary 
 built box as well (12.9), and a test holds that it saves with a halo of 2.0 mm what it
 saves with the default. An eye or a field that was not measured can still reach farther
 than the halo, and then two fields of it differ near their edges without a word.
+
+**The seeds, which no halo held.** One rule read farther than any halo, and the table
+above could not find it: the clash of the seed candidates (12.8), while the gap of a
+candidate had no greatest value. The gap is 0.45 over the root of the seeds asked per mm^2,
+and where a bed fades it was millimetres; a candidate where the bed does not stand was
+sorted out only after the clash and took candidates out all the same. Whether the built
+box of a field held such a candidate then decided seeds millimetres inside it. This was
+found on one eye, eye 6001, outside the package and with the package as it stood then, and
+every number of this paragraph is of that eye. One candidate of its intermediate bed, at
+(-8.27, 1.27), where 1.6 mm per mm^2 is asked and the bed does not stand, had a gap of 8.61
+mm and took out candidates of lower rank up to 4.4 mm away. Built: the field of 3 mm at
+(-4.24, 4.24) saved 145 and 134 other pieces of 80,800 with a halo of 2.5 mm than with 1.5
+or 2.0 mm, in an island 1.7 mm wide and 1.5 mm high whose nearest point lay 0.9 mm inside
+the narrower box, because the box of 2.5 mm holds that candidate and the two others do
+not; given that one candidate, the box of 2.0 mm saved the network of 2.5 mm to the last
+piece, and without it the box of 2.5 mm that of 2.0 mm. Built as well: fields of 3 mm at
+(-4.5, -1.0), (6.0, 0.6) and (3.8, -3.6) saved 1,401 and 1,327, 37 and 27, and 98 and 125
+other pieces of 90,000 to 102,000 with the default halo than with 2.0 mm, and one at
+(-2.5, 0.0) 995 and 913 other pieces of 110,800 with the default halo than with 4.0 mm,
+nearly all of them of the intermediate and of the deep bed and between beds; three fields
+at (2.0, 4.0), (-1.0, -4.5) and (0.0, 5.0) and the field at the fovea saved the same up to
+a halo of 3.0 mm. Counted on the candidates of that eye and not built: of 653 fields of
+3 mm on a grid of 0.5 mm, 138 held, in what they save or within 0.3 mm of it, a seed that
+their box decided otherwise than the whole eye; of 333 fields of 6 mm, 129, the field at
+the fovea not among them; no such seed lay nearer than 4.0 mm to the fovea; and the rule
+was expected to draw 3.4 candidates of the intermediate bed with a gap above the default
+halo for the density of that eye, which had 8.
+
+**What the greatest gap holds, and what stays measured.** With the gap held at
+`greatest_gap`, 0.5 mm, two candidates that clash are nearer to each other than that, and
+a candidate goes whether or not the one that takes it out stays, so nothing is handed on
+from pair to pair. The seeds of a box are therefore those of every larger box as far as
+they lie farther inside the lattice of the box than 0.5 mm: by construction, for every
+eye, every field and every halo, and a third of the default halo. A test holds it on
+made-up tissue (12.8). On eye 6001, counted on its candidates with the gaps held, none of
+the 653 and none of the 333 fields is left with such a seed; and built with the package as
+it is, the field at (-4.24, 4.24) saves one network with halos of 1.5, 2.0, 2.5 and 3.0
+mm, 80,791 pieces to the lumen and the strand, and the field at (-4.5, -1.0) one network
+of 89,960 pieces with 1.5 and 2.0 mm. With `greatest_gap` 0 the first of them saves, with
+halos of 2.0 and of 2.5 mm, the two networks that it saved before, piece for piece. The
+eye of the tests has no field that could show the same: its widest gap is 1.97 mm, and
+counted on its candidates no field of 0.5, 1.5 or 3 mm on a grid of 0.25 mm holds a seed
+in what it saves, or within 0.3 mm of it, that a halo of 2.0, 2.5, 3.0 or 4.0 mm decides
+otherwise than the default one, with a bound or without; nor does the second eye of the
+tests, up to a halo of 3.0 mm. What a build reads of its box beside the seeds stays
+measured and not proven:
+growth in rounds; the ways of a grown bed to the nearest draining and from the nearest
+feeding place, which are searched through the whole graph of the bed; the removal of dead
+branches, a search over the whole graph of the box that `prune_reach` bounds and that
+counts what a smaller box would decide otherwise; the bed of the nerve fibre layer; and
+two searches for a nearest neighbour without a bound on its distance, the nearest draining
+place of a landing (12.9) and the nearest feeding and draining node of an end of a
+capillary of the nerve fibre layer (12.10). In the builds of eye 6001 none of these
+showed: what two halos saved otherwise lay where their seeds differed, and with the gaps
+held nothing differed. That is of the fields that were built, and no proof for another.
+
+**What the greatest gap changes of a field.** Nothing where the built box holds no seed
+candidate with a gap above 0.5 mm, and with `greatest_gap` 0 nothing anywhere: every field
+is then, in its nodes, its segments and its layer file, the bytes that it was (the
+description of a network names the parameter). Elsewhere a held gap lets candidates stay
+that a wide one took out, and none go: counted on the candidates of eye 6001 over the
+whole eye, 20 seeds more of 1,130 in the intermediate bed, the nearest 4.0 mm from the
+fovea, and none fewer, with the seeds of the superficial and of the deep bed as they were;
+in the eight eyes 2001 to 2008 4 to 12 more of 1,098 to 3,033, the nearest 5.0 to 6.8 mm
+from the fovea, and in the two eyes of the tests 4 more of 923 and 3 more of 705 (in five
+of those ten eyes also 1 to 6 seeds of the superficial bed, the nearest 12.0 mm from a
+fovea, in the far periphery, where that bed is asked for less than 6.1 mm per mm^2). A
+field changes where such a seed stands in or near what it saves. Built with the package as
+it is and with `greatest_gap` 0: the 3 mm and the 6 mm field at the fovea of eye 6001 are the
+same bytes in their node tables, segment tables and layer files (the box of the second
+holds five candidates with a gap above 0.5 mm, none of which the held gap decides
+otherwise), and its field of 3 mm at (-4.24, 4.24) differs in 471 and 506 pieces of 80,800
+(626 and 661 counted with lumen and strand), 0.6 % of them, in the intermediate and the
+deep bed and between beds. And one field of eye 2003, the 6 mm of the scene on its nerve
+head that a test of the data sets writes (`tests/test_octa_dataset.py`, at the centre of
+that scene, (4.624, 0.547)): 3 and 1 pieces of 408,800 differ, pieces of the intermediate
+bed within 15 um of the border of the margin, where the held gap lets one candidate more
+stay in the box. They lie 0.38 mm beyond the field, outside the grid on which a scene is
+drawn, and the test counts the 344,292 pieces that can reach that grid as it did before;
+the files of the network of that scene are other files, and its pictures were not
+compared. Counted on the candidates of the eight eyes 2001 to 2008 under
+the default rule, for the fields of which this document and the validation document give
+numbers: no built box of a field of 3 mm at the fovea holds a candidate with a gap above
+0.5 mm, and one box of the eight of 4 mm at (0.5, 0) holds one, which decides nothing; the
+held gap decides a seed otherwise in the built box of four of the eight fields of 6 mm at
+the fovea, of seven of 3 mm at (-4.24, 4.24), of seven of 4.5 mm and of 6 mm on the nerve
+head and of six of 3 mm on the nerve head, and such a seed lies inside what the field saves
+in none, four, one, five and one of them. But for what is named here, every count,
+megabyte and second that the documents give of a field or of a scene of a grown eye is of
+a build from before the gap was held. Where the built box of a field holds no candidate
+that the held gap decides otherwise, that build is the build of the package as it is:
+every field of 3 mm at the fovea and of 4 mm at (0.5, 0) of those eight eyes. The fields
+away from the fovea of the eyes 2001 and 2002 that the validation document measures save
+the same pieces with the gap held as with `greatest_gap` 0, counted and, where a candidate
+is decided otherwise, built both ways (validation.md, 3.9). The reach of the table above
+stands for its fields too: counted, the builds with the smaller halo have the seeds that
+they had; and the six fields away from the fovea of eye 2001, built again with the gap
+held, save with a halo of 2.0 mm what they save with the default one (the same section).
+Of every other field and scene away from the fovea the numbers are those of
+`greatest_gap` 0, and none was measured again.
 
 **Cost** (four cores shared with other jobs, at a load of 3 to 4). The plan of the default
 eye takes about 1 s, its 3 mm field at the fovea 10 to 13 s and its 6 mm field 24 to 30 s,
@@ -3131,8 +3271,9 @@ measurer that is not among the source files, and cannot be made from the reposit
 otherwise, through the three things that a build is given anyway: a layer model with the
 prototype's traits and noises, a plan with the prototype's draws, and the generator of the
 bed of the nerve fibre layer with the prototype's draws; with the parameters of the
-reference (`tests/reference/params.json`, 164, and `layer_params.json`, 77), every row
-drawn among them. Each of the three replaces numbers and no rule. So fed, the package
+reference (`tests/reference/params.json`, 165, and `layer_params.json`, 77), every row
+drawn and no gap of a seed candidate held (`stems` 0, `greatest_gap` 0) among them. Each
+of the three replaces numbers and no rule. So fed, the package
 builds the 3 mm field at the fovea of the eyes 6001, 6002 and 6003: 147,930, 137,179 and
 132,259 nodes and 155,275, 143,623 and 138,471 pieces. Where numpy computes as it did when
 the reference was made (numpy 2.4.6 with its AVX-512 code), what every one of the 69 stages
@@ -3195,17 +3336,22 @@ sides compute in one process.
 **What the package does otherwise than the prototype**, each named where it stands: the
 reach of the rules of the fovea follows the eye (12.7), a thin drawn vessel sinks to its
 border over 0.3 mm outside the rim of the disc where the prototype had a step (12.2), the
-life of a tip is one pair for all beds (12.5), and a capillary of the nerve fibre layer
+life of a tip is one pair for all beds (12.5), a capillary of the nerve fibre layer
 that closes on one node is none (12.9 to 12.11): the generator lays none whose two ends
 are joined to one node, where the prototype's rule of the two ends gave both ends their
 nearest node when every node in reach had one lean, and the last step of a field takes a
 closed strand of that bed alone, where the last step of the prototype took blind ends
-only. The first two act outside the three fields of the reference; the third changes
-nothing; the fourth acts in none of the three builds of the reference, whose beds of the
-nerve fibre layer have 988, 944 and 829 capillaries, each with its two joins on two
-places, so that the reference test stands as it was. The rule of kept segments and stems
-(12.6) was a design beside the prototype and is held by tests of its own, not by the
-reference.
+only; and the gap of a seed candidate has a greatest value, 0.5 mm, where the prototype
+holds no gap (12.8, 12.11). The first two act outside the three fields of the reference;
+the third changes nothing; the fourth acts in none of the three builds of the reference,
+whose beds of the nerve fibre layer have 988, 944 and 829 capillaries, each with its two
+joins on two places, so that the reference test stands as it was; and the fifth is
+switched off in the parameters of the reference (`greatest_gap` 0) and would not act in
+its three fields either, whose seed candidates have gaps of 0.26 mm at the most. No case
+of the tests that run the prototype and the package side by side has a candidate with a
+gap above 0.5 mm, so those cases take the default, and so do the pinned beds among them.
+The rule of kept segments and stems (12.6) was a design beside the prototype and is held
+by tests of its own, not by the reference.
 
 **What was set on data.** The numbers of the pattern were set on measurements that
 `capillary_anatomy.TARGETS` and the comments of `bed_params.PARAMS` name, with the eyes
@@ -3229,6 +3375,14 @@ on OCTA-500.
 - **A region without the capillaries of a bed.** A layer model that asks less of a bed in a
   region thins the bed there and does not clear it (12.2).
 - **Junctions nanometres apart** are not merged (section 10).
+- **Seeds that are sorted out before they clash, and seeds of the whole eye.** A candidate
+  where a bed does not stand, in what is barred or on a place still keeps candidates of
+  lower rank away, as far as the greatest gap (12.8): sorting such candidates out before
+  the clash would change the seeds of every bed, beside the arteries, at the avascular
+  zone and on the nerve head, and with them every pinned bed and the reference. And the
+  seeds of a field are those of its built box, chosen anew for every field, not those of
+  one clash over the eye: they are the same in every box by the bound on the gap, as far
+  inside as that bound, and not by a plan of the eye.
 - **A check at setup of what is found only where a field is built**: a halo too small for
   a field beside the fovea, and parameters of the right form with which a rule of the beds
   says nothing, are refused when the eye has been grown and written (section 7).

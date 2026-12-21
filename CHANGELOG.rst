@@ -1,5 +1,144 @@
 **Unreleased**
 
+ - The gap of a seed candidate of a capillary bed has a greatest value,
+   a new parameter of the beds, ``greatest_gap`` (0.5 mm): a candidate
+   keeps others away no farther than that, however little is asked at
+   its place. This can alter the network of a field whose built box
+   holds a seed candidate with a gap above 0.5 mm, which is where a bed
+   fades (in the eyes that were counted, the intermediate bed from
+   about 4 mm from the fovea outward), and alters no other. With
+   ``greatest_gap`` 0 every field is, in its nodes, its segments and
+   its layer file, the bytes that it was
+
+   - **What was found.** A field away from the fovea did not save one
+     network with every halo that holds it. This was found on one eye,
+     eye 6001, outside the package and with the package as it stood,
+     and every number of this point is of that eye. The seeds of a bed
+     are chosen by a clash of candidates: a candidate keeps others away
+     as far as its gap, 0.45 (``hard``) over the root of the seeds asked
+     per mm^2 at its place, and one that can be no seed is sorted out
+     only after the clash. The gap had no greatest value. One candidate
+     of the intermediate bed at (-8.27, 1.27), where that bed does not
+     stand, had a gap of 8.61 mm and took out candidates of lower rank
+     up to 4.4 mm away, so that whether the built box of a field held
+     that candidate decided seeds millimetres inside it. Built: the
+     field of 3 mm at (-4.24, 4.24) saved 145 and 134 other pieces of
+     80,800 with a halo of 2.5 mm than with 1.5 or 2.0 mm, and the
+     field of 3 mm at (-4.5, -1.0) 1,401 and 1,327 other pieces of
+     90,000 with the default halo than with 2.0 mm. Counted on the
+     candidates and not built: of 653 fields of 3 mm on a grid of 0.5
+     mm, 138 held, in what they save or within 0.3 mm of it, a seed
+     that their box decided otherwise than the whole eye, and of 333
+     fields of 6 mm, 129; no such seed lay nearer than 4.0 mm to the
+     fovea
+   - **The rule** (``retina/beds.py``, ``retina/bed_params.py``).
+     ``seeds`` takes one argument more, ``greatest_gap`` (mm; 0 by
+     default, for a gap that is not held), and holds the gap of every
+     candidate at it where it is above 0; the clash is as it was.
+     ``greatest_gap`` is a rule of a tip, one number for all beds
+     (``GROW_NAMES`` has 53 names), 0.5 by default in
+     ``bed_params.PARAMS``, which has 165 parameters (a model
+     specification can set 407), and a bed hands it to ``seeds``. What
+     is no finite number of 0 or more is refused by name, by ``seeds``
+     and by the rules of a bed. The prototype of the pattern holds no
+     gap: this is a rule of the package that the prototype did not
+     have, and the documents name it as such beside those that they
+     named before
+   - **What it holds.** Two candidates that clash are nearer to each
+     other than the greatest gap, and a candidate goes whether or not
+     the one that takes it out stays. So the seeds of a box are those of
+     every larger box as far as they lie farther inside the lattice of
+     the box than the greatest gap: by construction, for every eye,
+     every field and every halo, and the default halo is three times
+     that gap. On eye 6001, counted with the gaps held, none of the 653
+     and none of the 333 fields is left with such a seed, and built with
+     the package as it is, the field at (-4.24, 4.24) saves one network
+     with halos of 1.5, 2.0, 2.5 and 3.0 mm and the field at (-4.5,
+     -1.0) one with 1.5 and 2.0 mm, to the lumen and the strand. What a
+     build reads of its box beside the seeds stays measured and not
+     proven: growth in rounds, the ways of a grown bed to its draining
+     and from its feeding places, the removal of dead branches, the bed
+     of the nerve fibre layer and two searches for a nearest neighbour
+     without a bound on its distance (``docs/model.md``, 12.11)
+   - **What changes.** The description of every network names the
+     parameter. Beyond that, nothing of a field whose built box holds
+     no seed candidate with a gap above 0.5 mm: that gap is reached
+     where the superficial bed is asked for less than 6.1 mm per mm^2,
+     the intermediate bed for less than 7.7 and the deep bed for less
+     than 5.9. Where a gap is held, the clash takes fewer candidates:
+     seeds stay that a wide gap took out, none goes, and more seeds
+     stand there than are asked for, at the most 1.59 times as many,
+     which is what ``seeds`` draws for a seed. Counted on the candidates
+     of eye 6001 and not built: 20 seeds more of 1,130 in its
+     intermediate bed, the nearest 4.0 mm from the fovea, and none
+     fewer, with the seeds of the superficial and of the deep bed as
+     they were. Built, under the default and with ``greatest_gap`` 0:
+     the fields of 3 and of 6 mm at the fovea of that eye are the same
+     bytes in their nodes, segments and layers, and its field of 3 mm
+     at (-4.24, 4.24) differs in 471 and 506 pieces of 80,800, in the
+     intermediate and the deep bed and between beds. Counted with the
+     package on the candidates of the eyes 2001 to 2008 and of the two
+     eyes of the tests: 3 to 12 seeds more of 705 to 3,033 in the
+     intermediate bed, the nearest 4.9 mm from a fovea. One build of the
+     tests is another network by it: the scene on the nerve head of eye
+     2003 that ``tests/test_octa_dataset.py`` writes at the largest
+     pattern of a data set. Its field of 6 mm, built both ways, differs
+     in 3 and 1 pieces of 408,800, pieces of the intermediate bed within
+     15 um of the border of its margin, outside the grid on which the
+     scene is drawn; the test pins nothing of the network and counts the
+     344,292 pieces that can reach that grid as it did before
+   - **What does not change.** With ``greatest_gap`` 0 no gap is held,
+     which is the rule as the pattern of the beds was built: the field
+     at (-4.24, 4.24) of eye 6001 then saves, with halos of 2.0 and of
+     2.5 mm, the two networks that it saved before, piece for piece.
+     ``tests/reference/params.json`` holds ``greatest_gap`` 0, and the
+     package builds the three fields of the reference as it did; their
+     seed candidates have gaps of 0.26 mm at the most, so the rule
+     would not act there either. No pin was measured again. Counted in
+     the tests before the change: every pinned bed and field and every
+     case that runs the prototype and the package side by side has
+     gaps below 0.5 mm, and of the four fields of the tests of the beds
+     whose box holds a wider one, one has a candidate that the held gap
+     decides otherwise, the temporal field of the eye of the tests,
+     which saves the same pieces both ways
+   - **Not measured again.** ``vnv_capillary_report`` was not run again.
+     The tables of ``docs/validation.md``, section 3.9, stand as they
+     were measured: no built box of the fields at the fovea of the eyes
+     2001 to 2008 holds a candidate that the held gap decides otherwise
+     (counted), and the fields away from the fovea of the eyes 2001 and
+     2002 hold none either or, where they hold one, save the same pieces
+     under the default as with ``greatest_gap`` 0, under both rules for
+     what a network draws (counted, and those built both ways). Every
+     other count, megabyte and second that the documents
+     give of a field or of a scene of a grown eye away from the fovea
+     is of a build before this change, which is the build of
+     ``greatest_gap`` 0; ``docs/model.md``, 12.11, says in how many of
+     such fields of the eyes 2001 to 2008 a seed is decided otherwise
+   - **Not built.** Candidates that can be no seeds are still sorted out
+     only after the clash, where they have kept others away as far as
+     the greatest gap: sorting them out before would change the seeds
+     of every bed, the pinned beds and the reference with them. And the
+     seeds of a field are still those of its built box, not of one
+     clash over the eye
+   - **Tests.** 7 more (4772), in ``tests/test_retina_beds.py``, which
+     has 229. On made-up tissue in which a bed fades: a candidate 2 mm
+     away takes a seed out that nothing else takes out, and does not
+     with the gaps held; with a greatest gap the seeds of a box are
+     those of a larger box as far as they lie farther inside its
+     lattice than that gap, under the keys of five eyes, on two kinds
+     of such tissue and for two pairs of boxes each, where without one
+     five of those twenty cases have a seed that the larger box decides
+     otherwise; ``greatest_gap`` 0 is the call without the argument, to
+     the bit; what is no greatest gap is refused by name, by ``seeds``
+     and by the rules of a bed; and each of the three beds asks for its
+     seeds with the greatest gap of its rules. The eyes of the tests
+     have no field that shows the reach of a wide gap: counted on their
+     candidates, no field of 0.5, 1.5 or 3 mm on a grid of 0.25 mm
+     holds a seed, in what it saves or within 0.3 mm of it, that a
+     wider halo decides otherwise than the default one (the widest gap
+     of the eye of the tests is 1.97 mm), so no test builds such a
+     field of a grown eye
+
  - A generator of side trees of drawn vessels,
    ``retina/side_trees.py``: the small arterioles and venules that
    leave the drawn vessels of an eye at their sides and go on from

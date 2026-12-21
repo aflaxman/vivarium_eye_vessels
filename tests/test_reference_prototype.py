@@ -2784,8 +2784,11 @@ def test_the_prototype_grows_its_beds_with_the_grower_of_the_package(seed: int) 
     assert [bed_of[key] for key, _ in handed] == [1, 2, 3]
     for key, theirs in handed:
         ours = beds.rules(pinned, bed_of[key])
-        # of what a bed becomes after growth the prototype keeps two rules elsewhere
-        assert set(ours) - set(theirs) <= {"lumen_sd", "ring_warp"}
+        # of what a bed becomes after growth the prototype keeps two rules elsewhere,
+        # and it has no greatest gap of a seed candidate: the pinned parameters have 0
+        # for it, a gap that is not held
+        assert set(ours) - set(theirs) <= {"greatest_gap", "lumen_sd", "ring_warp"}
+        assert ours["greatest_gap"] == 0.0 and "greatest_gap" not in theirs
         for name in set(ours) & set(theirs):
             if name == "life" and not ours["dive"]:
                 # no tip of this bed leaves its plane, and nothing reads how long it lives

@@ -382,10 +382,12 @@ def test_a_wider_halo_saves_the_same_network(
     """A field that is built with a halo of 2.0 mm saves the network that it saves with
     the default halo of 1.5 mm, to the last bit: no rule reads farther than the halo.
     For the field at the fovea of two eyes and for a field far from it, where a bed is
-    thin and a seed keeps others away over a longer distance.
+    thin and a candidate for a seed keeps others away over a longer distance: as far
+    as its greatest gap, 0.5 mm, which the box of the far field holds candidates for.
 
-    The reach of growth has no proven bound below what is built: this holds what was
-    measured, on these three fields. A failure is a rule that read beyond 1.5 mm."""
+    The seeds of a field are those of every wider box by that bound. The reach of
+    growth has no proven bound below what is built: this holds what was measured, on
+    these three fields. A failure is a rule that read beyond 1.5 mm."""
     if field == "second eye":
         eye = request.getfixturevalue("grown_default_eye")
         centre, side = FOVEA_FIELD

@@ -10,6 +10,7 @@
  "rounds": 24,
  "lattice": 0.02,
  "hard": 0.45,
+ "greatest_gap": 0.0,
  "least_length": 3.0,
  "drive": [
   1.3,

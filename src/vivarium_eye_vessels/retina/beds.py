@@ -91,6 +91,7 @@ GROW_NAMES: tuple[str, ...] = (
     "rounds",
     "lattice",
     "hard",
+    "greatest_gap",
     "least_length",
     "drive",
     "response",
@@ -263,6 +264,7 @@ def seeds(
     per_area: Field,
     hard: float,
     jitter: float = 0.45,
+    greatest_gap: float = 0.0,
 ) -> dict[str, np.ndarray]:
     """Seeds of ``per_area(x, y)`` per mm^2 on a jittered square lattice at absolute
     coordinates: their places ``x`` and ``y``, the cells ``i`` and ``j`` of the lattice
@@ -270,13 +272,24 @@ def seeds(
 
     The point of a cell is a candidate when a hash of the cell is below what the
     density at the point asks for. A candidate keeps others away as far as its gap,
-    ``hard`` over the root of the density at its point: two candidates clash when they
-    are nearer than half the sum of their gaps, and a candidate goes when it clashes
-    with one of higher rank (another hash of its cell), whether or not that one stays
-    itself. So no candidate reads the tissue beyond its own gap and that of a neighbour,
-    and the seeds of a box are those of a larger box, as far as they lie farther from
-    the border than the largest gap. More candidates are drawn than seeds are asked for,
-    by as much as the clash takes; ``hard`` is below 0.564, where it would take them all.
+    ``hard`` over the root of the density at its point, held at ``greatest_gap`` mm
+    where that is above 0: two candidates clash when they are nearer than half the sum
+    of their gaps, and a candidate goes when it clashes with one of higher rank (another
+    hash of its cell), whether or not that one stays itself. So no candidate reads the
+    tissue beyond its own gap and that of a neighbour, and the seeds of a box are those
+    of a larger box, as far as they lie farther inside the lattice of the box than the
+    largest gap. More candidates are drawn than seeds are asked for, by as much as the
+    clash takes; ``hard`` is below 0.564, where it would take them all.
+
+    The largest gap has a bound only with ``greatest_gap``: two candidates that clash
+    are then nearer to each other than that, whatever the density. Without it (0, the
+    rule as the pattern of the beds was built) the gap grows without limit where the
+    density fades (a density below 1e-9 per mm^2 is taken as that, which with ``hard``
+    0.45 is a gap of 14,230 mm), and one candidate where next to nothing is asked takes
+    candidates of lower rank out millimetres away: the seeds of a box then hang on
+    whether its lattice holds that candidate. Where a gap is held, the clash takes
+    fewer candidates than were drawn for it, and more seeds stand than the density
+    asks for: at the most as many as were drawn, 1.59 times with ``hard`` 0.45.
 
     Every candidate that the clash leaves is returned, those of the cells one beyond
     ``box`` among them, in the order of the cells: i, then j. ``key`` is the key of
@@ -290,6 +303,14 @@ def seeds(
             "Seeds that keep each other away as far as `hard` over the root of their "
             f"density leave no seed from hard = 0.564 on; got {hard!r}."
         )
+    a_number = isinstance(greatest_gap, Real) and not isinstance(
+        greatest_gap, (bool, np.bool_)
+    )
+    if not (a_number and 0.0 <= greatest_gap < math.inf):
+        raise ValueError(
+            "The greatest gap of a seed candidate (greatest_gap) is a finite number of 0 "
+            f"mm or more, 0 for a gap that is not held; got {greatest_gap!r}."
+        )
     i, j, x, y = _lattice_points(key, stream, box, pitch, jitter)
     asked = np.maximum(per_area(x, y), 0.0)
     drawn_per_seed = -np.log(1.0 - cover) / cover
@@ -297,6 +318,8 @@ def seeds(
     i, j, x, y, asked = i[keep], j[keep], x[keep], y[keep], asked[keep]
     rank = tissue.hash01(key, stream, i, j, 3)
     gap = hard / np.sqrt(np.maximum(asked, 1e-9))
+    if greatest_gap > 0.0:
+        gap = np.minimum(gap, float(greatest_gap))
     stay = _unclashed(x, y, gap, rank)
     return dict(x=x[stay], y=y[stay], i=i[stay], j=j[stay], rank=rank[stay])
 
@@ -474,12 +497,16 @@ def _rule(rules: dict[str, Any], name: str) -> Any:
     return rules[name]
 
 
-def _rule_number(rules: dict[str, Any], name: str, above: float = -math.inf) -> float:
-    """A rule that is one finite number, above a bound where it has one."""
+def _rule_number(
+    rules: dict[str, Any], name: str, above: float = -math.inf, least: float = -math.inf
+) -> float:
+    """A rule that is one finite number: above a bound where it has one, or of a least
+    value or more."""
     value = _rule(rules, name)
     a_number = isinstance(value, Real) and not isinstance(value, (bool, np.bool_))
-    if not (a_number and above < value < math.inf):
+    if not (a_number and above < value < math.inf and value >= least):
         bound = "" if above == -math.inf else f" above {above:g}"
+        bound = bound if least == -math.inf else f" of {least:g} or more"
         raise ValueError(
             f"The rule {name!r} of a tip is one finite number{bound} in the rules of "
             f"one bed, got {value!r}."
@@ -1924,6 +1951,8 @@ class _BedRules:
     step: float
     lattice: float
     hard: float
+    # the greatest gap of a seed candidate, in mm; 0 where the gap is not held
+    greatest_gap: float
     least_length: float
     drive: float
     response: float
@@ -1960,8 +1989,8 @@ def _bed_rules(rules: dict[str, Any], params: dict[str, Any]) -> _BedRules:
     arteriole of a bed (``a1``) and the two factors within which a vessel is held by
     its own number (``lumen_clip``); or an error that names what it cannot use."""
 
-    def number(name: str, above: float = -math.inf) -> float:
-        return _rule_number(rules, name, above)
+    def number(name: str, above: float = -math.inf, least: float = -math.inf) -> float:
+        return _rule_number(rules, name, above, least)
 
     if "a1" not in params:
         raise ValueError(
@@ -1997,6 +2026,7 @@ def _bed_rules(rules: dict[str, Any], params: dict[str, Any]) -> _BedRules:
         step=number("step", above=0.0),
         lattice=number("lattice", above=0.0),
         hard=number("hard", above=0.0),
+        greatest_gap=number("greatest_gap", least=0.0),
         least_length=number("least_length"),
         drive=number("drive", above=0.0),
         response=number("response", above=0.0),
@@ -2207,7 +2237,9 @@ def _before_the_first_round(
     driven_for = _drive(read, plateau, length)
 
     # Seeds: of the candidates of the lattice those that lie outside what is barred,
-    # where the bed stands, and on no place.
+    # where the bed stands, and on no place. A candidate that is sorted out here has
+    # clashed all the same: it has kept others away as far as its gap, which the rules
+    # hold at the greatest that a candidate may have.
     found = seeds(
         bed_key,
         stream,
@@ -2215,6 +2247,7 @@ def _before_the_first_round(
         read.lattice,
         lambda x, y: read.seed_c * driven_for(x, y) ** 2,
         read.hard,
+        greatest_gap=read.greatest_gap,
     )
     in_margin, _, _ = barrier(found["x"], found["y"])
     keep = (in_margin < _SEED_MARGIN) & (length(found["x"], found["y"]) >= read.least_length)

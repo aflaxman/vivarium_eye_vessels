@@ -63,6 +63,11 @@ PARAMS: dict[str, Any] = dict(
     lattice=0.020,
     # no two seeds are nearer than this over the root of the seeds asked for per mm^2
     hard=0.45,
+    # mm: the farthest that a candidate for a seed keeps other candidates away. That
+    # distance, `hard` over the root of the seeds asked for per mm^2 at the candidate,
+    # has no end where a bed fades; it is held at this, so that the seeds of a field do
+    # not hang on tissue beyond its halo. With 0 it is not held
+    greatest_gap=0.5,
     # mm per mm^2: a bed stands where at least this is asked of it; where less is asked
     # there is no seed and no place of the second wave
     least_length=3.0,

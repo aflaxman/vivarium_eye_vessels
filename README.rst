@@ -190,7 +190,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (77
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (164 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (165 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table). The growth of the
   eye reads neither; they take effect where ``vessel_network_observer.capillary_fields`` lists
   a field.
@@ -250,7 +250,13 @@ What a field is, and what it is not:
   tissue, so the eye of a seed stays the eye it was, and the same place of an eye holds the
   same capillaries in every field that holds it, as far as that was measured: a field is
   built with 1.5 mm of tissue about what it saves, and in the fields of eight eyes no rule
-  read as far as that.
+  read as far as that. One rule did, in a field of another eye: where a bed fades, a
+  candidate for a seed kept other candidates away over millimetres, and what a field saved
+  hung on how much tissue was built about it. That distance is held at 0.5 mm since
+  (``retinal_vasculature.capillaries.greatest_gap``; with 0 it is not held, which gives the
+  fields that the package built before), so the seeds of a bed are the same in every field
+  by construction; what growth makes of them, and the rest of a build, stays measured
+  (`docs/model.md <docs/model.md>`__, 12.11).
 - **The pattern was built and measured outside the package**, with a generator that the tests
   call the prototype, and was carried in rule for rule: given that generator's random numbers,
   the package builds its networks of three eyes piece for piece. The bed of a seed is the same
@@ -281,7 +287,7 @@ in the tissue of an eye), ``layers`` (the layers of the retina of one eye, the a
 of its capillaries, where each bed lies and how much of it is asked for, and the depth of a
 drawn vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the
 pressures of a network), ``interchange`` (the files of a network and the rules that make a
-network of them), ``bed_params`` (the 164 parameters of the beds), ``wiring`` (what a field
+network of them), ``bed_params`` (the 165 parameters of the beds), ``wiring`` (what a field
 draws of the node table, and which beds the end of a tree feeds or drains), ``fields`` (what
 the beds read of an eye in one box), ``beds`` (the growth of one bed), ``places`` (where the
 beds meet the trees), ``nerve_fibre`` (the bed of the nerve fibre layer, behind an interface
@@ -632,7 +638,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4765
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4772
 tests are skipped and the others pass. As the three processes named below, one after the
 other, the 4596 tests that the suite then had took 42 minutes with the data of every test, in
 one run at ``nice -n 15`` on four cores that other jobs shared (a load of 1.4 to 1.7 in the

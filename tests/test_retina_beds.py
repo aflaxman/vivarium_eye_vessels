@@ -336,7 +336,7 @@ def test_the_rules_of_a_tip_are_a_run_of_the_parameters_of_the_beds() -> None:
     assert set(beds.GROW_NAMES) <= set(names)
     first, last = names.index("step"), names.index("ring_warp")
     assert list(beds.GROW_NAMES) == names[first : last + 1]
-    assert len(beds.GROW_NAMES) == len(set(beds.GROW_NAMES)) == 52
+    assert len(beds.GROW_NAMES) == len(set(beds.GROW_NAMES)) == 53
 
 
 def test_the_rules_by_bed_hold_three_values_or_three_pairs() -> None:
@@ -560,6 +560,211 @@ def test_a_candidate_goes_when_one_of_higher_rank_is_too_near() -> None:
     np.testing.assert_array_equal(found["i"], i[~goes])
     np.testing.assert_array_equal(found["j"], j[~goes])
     np.testing.assert_array_equal(found["x"], x[~goes])
+
+
+########################################
+# The greatest gap of a seed candidate #
+########################################
+
+GREATEST_GAP = 0.5
+# Tissue in which a bed fades, and a box that holds the whole fade.
+FADE = (-0.4, 6.4, 0.2, 1.8)
+
+
+def fading(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Seeds asked for per mm^2 where a bed fades: 180 at x = 0 and left of it, falling
+    evenly in the logarithm to 0.01 at x = 6, and no fewer beyond."""
+    share = np.clip(np.asarray(x) / 6.0, 0.0, 1.0)
+    return 180.0 * (0.01 / 180.0) ** share + 0.0 * np.asarray(y)
+
+
+def thinning(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Seeds asked for per mm^2 about a point: 150 at (0.5, 0.8), thinning with the
+    sixth power of the distance over 0.9 mm."""
+    away = np.hypot(np.asarray(x) - 0.5, np.asarray(y) - 0.8) / 0.9
+    return 150.0 / (1.0 + away**6)
+
+
+def superficial_key(seed: int) -> np.uint64:
+    """The key of the superficial bed of the eye of a seed."""
+    return tissue.hash_u64(tissue.seed_key(seed), tissue.STREAMS["bed"], 1)
+
+
+def candidates_of(key: np.uint64, box: tissue.Box, density: beds.Field) -> dict[str, Any]:
+    """The candidates of a box as the rule draws them, stated a second time: the cell,
+    the place and the rank of each, and its gap where no gap is held."""
+    cells_x = np.arange(np.floor(box[0] / PITCH) - 1, np.floor(box[1] / PITCH) + 2)
+    cells_y = np.arange(np.floor(box[2] / PITCH) - 1, np.floor(box[3] / PITCH) + 2)
+    i, j = np.meshgrid(cells_x.astype(np.int64), cells_y.astype(np.int64), indexing="ij")
+    i, j = i.ravel(), j.ravel()
+    x = PITCH * (i + 0.5 + 0.45 * (2.0 * tissue.hash01(key, SEEDS, i, j, 0) - 1.0))
+    y = PITCH * (j + 0.5 + 0.45 * (2.0 * tissue.hash01(key, SEEDS, i, j, 1) - 1.0))
+    asked = density(x, y)
+    cover = np.pi * HARD**2
+    drawn_per_seed = -np.log(1.0 - cover) / cover
+    drawn = tissue.hash01(key, SEEDS, i, j, 2) < asked * drawn_per_seed * PITCH**2
+    i, j, x, y, asked = i[drawn], j[drawn], x[drawn], y[drawn], asked[drawn]
+    rank = tissue.hash01(key, SEEDS, i, j, 3)
+    return dict(i=i, j=j, x=x, y=y, rank=rank, gap=HARD / np.sqrt(asked))
+
+
+def cells_of(found: dict[str, Any]) -> np.ndarray:
+    """The cells of seeds or of candidates, each as one number."""
+    cells: np.ndarray = found["i"] * 10**6 + found["j"]
+    return cells
+
+
+def inside_the_lattice(box: tissue.Box, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """How far inside the lattice of a box each place lies: inside the cells that the
+    box touches and one more on every side; below 0 outside."""
+    x0, x1 = PITCH * (np.floor(box[0] / PITCH) - 1), PITCH * (np.floor(box[1] / PITCH) + 2)
+    y0, y1 = PITCH * (np.floor(box[2] / PITCH) - 1), PITCH * (np.floor(box[3] / PITCH) + 2)
+    return depth_inside((x0, x1, y0, y1), x, y)
+
+
+# A seed that one candidate takes out from afar, found by a search over the keys of
+# forty eyes: on the fading tissue, under the key of the superficial bed of this eye,
+# the candidate of the first cell goes for one candidate alone, that of the second cell,
+# which stands so far away (mm) and has this gap (mm) where no gap is held.
+TAKEN_FROM_AFAR = dict(eye=35, taken=(195, 51), taker=(291, 25), apart=1.9944, gap=3.9150)
+
+
+def test_a_candidate_far_away_takes_a_seed_out_unless_the_gaps_are_held() -> None:
+    """What the greatest gap is for. Where little is asked the gap of a candidate is
+    millimetres, and it takes candidates of lower rank out as far as half the sum of
+    the two gaps: here one that stands 2 mm away, and that nothing else takes out. With
+    the gaps held at 0.5 mm the two do not clash, and the candidate is a seed. A gap
+    that is held takes no seed away: every seed of the rule without a bound stands."""
+    case = TAKEN_FROM_AFAR
+    key = superficial_key(case["eye"])
+    drawn = candidates_of(key, FADE, fading)
+    cells = cells_of(drawn)
+    (taken,) = np.flatnonzero(cells == case["taken"][0] * 10**6 + case["taken"][1])
+    (taker,) = np.flatnonzero(cells == case["taker"][0] * 10**6 + case["taker"][1])
+    apart = np.hypot(drawn["x"] - drawn["x"][taken], drawn["y"] - drawn["y"][taken])
+    clash = apart < 0.5 * (drawn["gap"] + drawn["gap"][taken])
+    takes_it_out = np.flatnonzero(clash & (drawn["rank"] > drawn["rank"][taken]))
+    assert takes_it_out.tolist() == [taker]
+    assert apart[taker] == pytest.approx(case["apart"], abs=1e-4)
+    assert drawn["gap"][taker] == pytest.approx(case["gap"], abs=1e-4)
+    assert apart[taker] > 3 * GREATEST_GAP and drawn["gap"][taken] > GREATEST_GAP
+
+    without = beds.seeds(key, SEEDS, FADE, PITCH, fading, HARD)
+    held = beds.seeds(key, SEEDS, FADE, PITCH, fading, HARD, greatest_gap=GREATEST_GAP)
+    assert cells[taken] not in cells_of(without) and cells[taken] in cells_of(held)
+    assert np.isin(cells_of(without), cells_of(held)).all()
+    assert len(held["x"]) == len(without["x"]) + 1 > 300
+    # the rule with its bound, stated a second time: the gaps held, then the clash
+    gap = np.minimum(drawn["gap"], GREATEST_GAP)
+    x, y = drawn["x"], drawn["y"]
+    far = np.hypot(x[:, None] - x[None, :], y[:, None] - y[None, :])
+    clash = far < 0.5 * (gap[:, None] + gap[None, :])
+    goes = (clash & (drawn["rank"][None, :] > drawn["rank"][:, None])).any(axis=1)
+    np.testing.assert_array_equal(cells_of(held), cells[~goes])
+    np.testing.assert_array_equal(held["x"], drawn["x"][~goes])
+    assert far[clash].max() < GREATEST_GAP
+
+
+# The boxes in which seeds are asked twice: a box and a larger one that holds it, two
+# pairs for each tissue. And the cases, found by a search, in which the seeds of the
+# smaller box are not those of the larger where no gap is held: the tissue, the number
+# of the pair and the eye.
+BOXES_IN_BOXES = {
+    "fading": (
+        ((1.0, 5.0, 0.0, 2.0), (0.0, 8.0, -1.0, 3.0)),
+        ((0.4, 4.4, 0.2, 1.8), (0.4, 7.4, 0.2, 1.8)),
+    ),
+    "thinning": (
+        ((-2.5, 3.5, -2.2, 3.8), (-4.5, 5.5, -4.2, 5.8)),
+        ((-1.7, 2.7, -1.4, 3.0), (-3.2, 4.2, -2.9, 4.5)),
+    ),
+}
+EYES_OF_THE_BOXES = (0, 19, 27, 35, 36)
+OTHER_SEEDS_WITHOUT_A_BOUND = {
+    ("fading", 0, 35),
+    ("fading", 1, 35),
+    ("thinning", 0, 19),
+    ("thinning", 0, 27),
+    ("thinning", 0, 36),
+}
+
+
+def test_with_a_greatest_gap_the_seeds_of_a_box_are_those_of_every_larger_box() -> None:
+    """Two candidates that clash are nearer to each other than the greatest gap, so a
+    candidate that lies farther inside the lattice of a box than that reads nothing
+    beyond the lattice: the seeds of a box are those of a larger box there, with the
+    same cells, places and ranks and in the same order, whatever the tissue asks. Held
+    under the keys of five eyes, on two kinds of tissue in which a bed fades and for two
+    pairs of boxes each. Without a bound that is not so: in five of the twenty cases a
+    candidate of the larger box, outside the smaller, takes a seed out that the smaller
+    box has farther inside than the bound."""
+    other_seeds = set()
+    for name, density in (("fading", fading), ("thinning", thinning)):
+        for number, (small, large) in enumerate(BOXES_IN_BOXES[name]):
+            corners = np.array(small[:2]), np.array(small[2:])
+            assert depth_inside(large, *corners).min() >= 0, "the larger box holds the other"
+            for eye in EYES_OF_THE_BOXES:
+                key = superficial_key(eye)
+                for bound in (GREATEST_GAP, 0.0):
+                    here = beds.seeds(key, SEEDS, small, PITCH, density, HARD, 0.45, bound)
+                    there = beds.seeds(key, SEEDS, large, PITCH, density, HARD, 0.45, bound)
+                    inner, of_large = (
+                        inside_the_lattice(small, found["x"], found["y"]) > GREATEST_GAP
+                        for found in (here, there)
+                    )
+                    assert inner.sum() >= 8
+                    same = inner.sum() == of_large.sum() and all(
+                        np.array_equal(here[column][inner], there[column][of_large])
+                        for column in ("i", "j", "x", "y", "rank")
+                    )
+                    if bound:
+                        assert same, (name, number, eye)
+                    elif not same:
+                        other_seeds.add((name, number, eye))
+    assert other_seeds == OTHER_SEEDS_WITHOUT_A_BOUND
+
+
+def test_a_greatest_gap_of_nothing_is_the_rule_without_one() -> None:
+    """With 0 no gap is held: the seeds are those of the call without the argument, to
+    the bit, on every tissue of these tests. A greatest gap that no candidate comes to
+    changes nothing either, and one below the gaps of the tissue leaves more seeds."""
+    for box, density in ((SMALL, falling), (SMALL, uniform(180.0)), (FADE, fading)):
+        plain = beds.seeds(KEY, SEEDS, box, PITCH, density, HARD)
+        for nothing in (0, 0.0, np.float64(0.0), np.int64(0)):
+            held = beds.seeds(KEY, SEEDS, box, PITCH, density, HARD, greatest_gap=nothing)
+            assert list(held) == list(plain) == ["x", "y", "i", "j", "rank"]
+            for name in plain:
+                assert held[name].dtype == plain[name].dtype, name
+                assert held[name].tobytes() == plain[name].tobytes(), name
+    plain = beds.seeds(KEY, SEEDS, SMALL, PITCH, falling, HARD)
+    assert LARGEST_GAP < 0.25
+    wide = beds.seeds(KEY, SEEDS, SMALL, PITCH, falling, HARD, greatest_gap=0.25)
+    np.testing.assert_array_equal(wide["x"], plain["x"])
+    narrow = beds.seeds(KEY, SEEDS, SMALL, PITCH, falling, HARD, greatest_gap=0.05)
+    assert len(narrow["x"]) > len(plain["x"]) + 5
+    assert np.isin(cells_of(plain), cells_of(narrow)).all()
+
+
+def test_the_seeds_refuse_what_is_no_greatest_gap() -> None:
+    """A greatest gap is a finite number of 0 mm or more. What is none is refused by
+    its name before a candidate is drawn: a number below 0 or one that is not finite,
+    text, a truth value, nothing and a list."""
+
+    def never_asked(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        raise AssertionError("the density was asked for a greatest gap that is none")
+
+    no_gaps: list[Any] = [-0.5, -1e-12, np.inf, -np.inf, np.nan, "0.5", True, False]
+    no_gaps += [np.True_, None, (0.5,), [0.5], np.array([0.5])]
+    for value in no_gaps:
+        with pytest.raises(ValueError, match=r"greatest gap of a seed candidate \(greatest"):
+            beds.seeds(KEY, SEEDS, SMALL, PITCH, never_asked, HARD, greatest_gap=value)
+    with pytest.raises(ValueError, match="got 'a wide one'"):
+        beds.seeds(KEY, SEEDS, SMALL, PITCH, never_asked, HARD, 0.45, "a wide one")
+    # a whole number of mm is a length as well
+    whole = beds.seeds(KEY, SEEDS, SMALL, PITCH, falling, HARD, greatest_gap=1)
+    np.testing.assert_array_equal(
+        whole["x"], beds.seeds(KEY, SEEDS, SMALL, PITCH, falling, HARD)["x"]
+    )
 
 
 def test_the_lattice_places_of_a_box_are_those_of_a_larger_box() -> None:
@@ -3726,6 +3931,38 @@ def test_the_seeds_of_a_bed_are_the_candidates_where_the_bed_stands(bed: int) ->
     assert (fixed["a"].tolist(), fixed["b"].tolist()) == ([2], [3])
 
 
+@pytest.mark.parametrize("bed", [1, 2, 3])
+def test_the_seeds_of_a_bed_are_asked_with_the_greatest_gap_of_its_rules(bed: int) -> None:
+    """A bed hands the greatest gap of its rules to the clash of its seed candidates:
+    its seeds are those of ``seeds`` with that gap, sorted out as a bed sorts them out.
+    With 0 no gap is held; with the default nothing is held on this tissue, where no
+    candidate comes to it; and with a gap of 0.02 mm, below that of every candidate
+    where the bed stands, more seeds stand."""
+    key = tissue.hash_u64(EYE, tissue.STREAMS["bed"], bed)
+    stream = tissue.STREAMS[f"seeds_{bed}"]
+    seeds_with = {}
+    for greatest in (0.0, bed_params.PARAMS["greatest_gap"], 0.02):
+        standing, _, _, rule = standing_before(
+            bed, beds.Places(), least_length=26.0, greatest_gap=greatest
+        )
+        assert rule["greatest_gap"] == greatest
+
+        def asked_for(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+            share = np.maximum(a_slope(x, y), 1e-6) / PLATEAU[bed]
+            driven = rule["drive"] * PLATEAU[bed] * share ** (1.0 / rule["response"])
+            return rule["seed_c"] * driven**2
+
+        found = beds.seeds(key, stream, HERE, 0.020, asked_for, 0.45, greatest_gap=greatest)
+        x, y = found["x"], found["y"]
+        seed = (disc(*HOLE_HERE)(x, y)[0] < 0.3) & (a_slope(x, y) >= 26.0)
+        np.testing.assert_array_equal(standing["x"], x[seed])
+        np.testing.assert_array_equal(standing["y"], y[seed])
+        seeds_with[greatest] = set(zip(standing["x"].tolist(), standing["y"].tolist()))
+    assert bed_params.PARAMS["greatest_gap"] == 0.5
+    assert seeds_with[0.0] == seeds_with[0.5]
+    assert seeds_with[0.0] < seeds_with[0.02] and len(seeds_with[0.0]) > 8
+
+
 def test_no_seed_stands_on_a_place() -> None:
     """A candidate that lies within 16 um of a place is no seed, one that lies farther
     is: shown on a place that is put where a seed would stand, and beside it."""
@@ -4434,6 +4671,12 @@ def test_a_bed_refuses_what_it_cannot_be_made_of() -> None:
         ("ripple_lengths", (0.0, 0.07), "wavelengths of a noise are two lengths above 0"),
         ("third_angle_deg", (70.0, "a") * 3, "'third_angle_deg' of a tip holds 2 finite"),
         ("hard", 0.6, "leave no seed from hard = 0.564 on"),
+        ("greatest_gap", -0.5, "'greatest_gap' of a tip is one finite number of 0 or more"),
+        ("greatest_gap", np.inf, "'greatest_gap' of a tip is one finite number of 0 or"),
+        ("greatest_gap", np.nan, "'greatest_gap' of a tip is one finite number of 0 or"),
+        ("greatest_gap", "0.5", "'greatest_gap' of a tip is one finite number of 0 or"),
+        ("greatest_gap", True, "'greatest_gap' of a tip is one finite number of 0 or"),
+        ("greatest_gap", (0.5, 0.5, 0.5), "'greatest_gap' of a tip is one finite number"),
         ("rounds", 2.5, "'rounds' of a tip counts in whole numbers"),
     ):
         with pytest.raises(ValueError, match=message):
@@ -5216,7 +5459,9 @@ def whole_bed_of_the_generator(
         for rule, value in beds.rules(params, bed).items()
         if rule in known or rule == "lumen_sd"
     }
-    assert set(beds.rules(params, bed)) - set(rules) == {"ring_warp"}
+    # the generator has no greatest gap of a seed candidate: it holds no gap, and no
+    # candidate of the tissue of these cases has a gap that the package holds
+    assert set(beds.rules(params, bed)) - set(rules) == {"greatest_gap", "ring_warp"}
     rules["dive"] = bool(rules["dive"])
     assert tuple(params["lumen_clip"]) == (0.62, 1.45), "the generator has these two alone"
     its_params = its_field.merged(

@@ -1641,6 +1641,58 @@ eyes, then the reading of the mean and the number of single eyes outside the tol
 eyes of the package, and their column is there to show what a row reads on the pattern as
 it was built and measured.
 
+**The run and the greatest gap of a seed candidate.** The run is from before the gap of a
+seed candidate had a greatest value (`greatest_gap`, 0.5 mm; model.md, 12.8 and 12.11), and
+the report was not run again. A network of the run is the network that the package builds
+now where the clash of the seed candidates of its built box decides no candidate otherwise
+with the gaps held; and with `greatest_gap` 0 every network is what it was. What that means
+for the numbers below was counted on the seed candidates of the eight eyes, with no bed
+grown, and built where the count left it open:
+
+- *Tables 1 to 3, the fields at the fovea of the eight eyes.* No built box of the eight
+  fields of 3 mm holds a candidate with a gap above 0.5 mm (the widest has 0.37 mm), and of
+  the eight fields of 4 mm at (0.5, 0) one does, that of eye 2008, with one candidate of the
+  intermediate bed of 0.55 mm that decides no other. The candidates and their gaps follow
+  from the length that is asked of a bed, which is the same under both rules for what a
+  network draws. So the seeds of those sixteen fields are what they were under either rule,
+  their networks with them, and every number of the three tables stands as it was measured.
+- *Table 4, the fields away from the fovea of the eyes 2001 and 2002.* Each of the six built
+  boxes holds candidates of the intermediate bed with a gap above 0.5 mm, 2 to 9 of them, the
+  widest 1.92 mm. In three boxes the held gap decides no candidate otherwise (6 mm at the
+  fovea and 3 mm at (-4.24, 4.24) of eye 2001, 4.5 mm on the nerve head of eye 2002). In the
+  three others it lets one candidate stay that a wide gap took out, in none of them within
+  0.3 mm of what the field saves; these three were built with the package as it is and with
+  `greatest_gap` 0, under both rules, and each of the six pairs saves the same pieces, to
+  the lumen and the strand (482,510 and 493,216 pieces of the field of 6 mm of eye 2002,
+  203,009 and 209,225 of the field on the nerve head of eye 2001, 93,787 and 96,142 of the
+  far field of eye 2002). The field of the last two rows, 3 mm at (-4.24, 4.24) of eye 2001
+  on layers with a thicker critical thickness, holds the two wide candidates that it holds
+  on the layers of the eye, neither of which decides another; built both ways under both
+  rules it saves the same pieces as well (78,831 and 80,193). So the rows of table 4 stand
+  as they were measured.
+- *What the rows would read away from the fovea in other eyes* is not known from this run,
+  which built those fields for two eyes. Counted for all eight, under the default rule: the
+  held gap decides a seed otherwise inside what the field saves in four of the eight fields
+  of 3 mm at (-4.24, 4.24) (the eyes 2004, 2005, 2007 and 2008: one or two seeds each), in
+  one of the eight of 4.5 mm on the nerve head (eye 2006) and in none of 6 mm at the fovea.
+  Such a field is another field now than with `greatest_gap` 0. None of them was built; in
+  the one field that was, of another eye, such seeds changed the intermediate and the deep
+  bed about them, 0.6 % of the pieces (model.md, 12.11).
+- *The reach* of model.md, 12.11, was measured in this run by building every field a second
+  time with a halo of 0.6 mm, and the fields of eye 2001 a third time with 2.0 mm. Counted
+  the same way: the smaller boxes of the sixteen fields at the fovea hold no candidate with
+  a gap above 0.5 mm, those of the six fields away from the fovea hold none that the held
+  gap decides otherwise, and neither do the wider boxes of the two fields at the fovea of
+  eye 2001. So those builds have the seeds that they had, and the reach that the run
+  measured from the smaller halo stands as it was measured, for these fields. The wider
+  boxes of the three fields away from the fovea of eye 2001 hold one, two and no candidate
+  that is decided otherwise (6 mm at the fovea, the nerve head, (-4.24, 4.24)); built with
+  the package as it is, under both rules, each of the three saves with 2.0 mm what it saves
+  with the default halo, to the lumen and the strand. What growth and the rules after it
+  read beyond a box in another field is still measured and not proven.
+
+The eyes of section 7.8 are not among those that were counted.
+
 *Table 1: 3 mm at the fovea, the rows with a tolerance.*
 
 | Row | Number | Tolerance | Kept segments and stems | Every row drawn | The prototype's networks |
@@ -2671,7 +2723,7 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 4765) that need the data are skipped
+`anatomy.write_hrf_reference` store them. The 17 tests (of 4772) that need the data are skipped
 where it is not cached, as on the continuous integration of the repository. Fourteen need the
 masks and labels and, where these are cached, compare three of the 15 eyes with the packaged
 values. Three compare the analytic field with the dataset's own masks of the field, which no
@@ -3054,7 +3106,7 @@ is in [model.md](model.md), section 13.11.
 
 ### 7.5 The tests of the modules, and of what one hands another
 
-Of the 4765 tests of the package 1944 are of the instrument and its measures.
+Of the 4772 tests of the package 1944 are of the instrument and its measures.
 
 | File | Tests | What it holds |
 |---|---|---|

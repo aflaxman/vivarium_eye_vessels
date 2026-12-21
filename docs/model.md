@@ -11,7 +11,8 @@ The description follows the code in `src/vivarium_eye_vessels/retina/` (`plexus.
 Vivarium components). Eleven more modules of `retina/` build, on a finished eye, the capillary
 beds of a square field and give every vessel of the field its depth;
 [section 12](#12-depth-and-capillary-beds) describes them, and sections 1 to 11 the eye that
-they are built on. Names in `code font` are
+they are built on. A twelfth, `side_trees.py`, grows side trees of drawn vessels and is read by
+no build yet (12.15). Names in `code font` are
 functions and parameters of that code. Lengths are in millimetres, calibers in micrometres
 (written um) and times in days of development. Numbers about "the default model" are for the
 shipped specification `model_spec.yaml`; where a range over seeds is given, the seeds are named.
@@ -1488,7 +1489,8 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,596 tests) took 42 minutes with the data of every test cached, run as the
+The test suite (4,709 tests) was timed when it had 4,596, without the 113 tests of the side
+trees of 12.15: they took 42 minutes with the data of every test cached, run as the
 three processes that the README names, one after the other at `nice -n 15`, on four cores that
 other jobs shared (one run, at a load of 1.4 to 1.7 in the mean of a process, the tests among
 it); the 1,944 tests of the OCTA instrument and its measures took 19 of the 42 minutes, three of
@@ -1540,6 +1542,10 @@ and none imports one that stands on it, which a test reads from their syntax tre
 | `retina/nerve_fibre.py` | the capillary bed of the nerve fibre layer, behind the interface through which it is exchanged (12.10) |
 | `retina/places.py` | where the pathways of an eye meet its beds in a field, the removal of what lies on no way from an artery to a vein, and the ties of bare terminals (12.9) |
 | `retina/capillaries.py` | one field: the order in which it is built, its network and, where it is asked for, its blood (12.11, 12.12) |
+
+A twelfth module, `retina/side_trees.py`, stands in that order between `beds.py` and
+`wiring.py` and makes no field: it grows side trees of drawn vessels, imports `tissue` alone,
+and no module of the package imports it (12.15).
 
 `vnv/capillary_anatomy.py` measures a network: 72 quantities, each with the value that it has
 in real eyes or that any network must have, 24 with the source of that value; and
@@ -1603,7 +1609,7 @@ with the type of its vessel, the number of a wave.
   first 64-bit word that numpy's `SeedSequence` makes of the seed. Seeds of any length are
   therefore different eyes, where a seed taken modulo 2^64 would give seed 1 and seed
   2^64 + 1 every number in common.
-- **The use.** `STREAMS` gives every use a name and a number of its own, 37 of them. Five are
+- **The use.** `STREAMS` gives every use a name and a number of its own, 41 of them. Five are
   read by the layer model: `traits` (0), `ring_noise` (1) and `depth_noise_1` to
   `depth_noise_3` (8, 14 and 20). `bed` (777) is the key of a bed, and 31 are the uses of the
   pattern of the beds (51001 to 52012): the seeds of each bed, the turns, the lives and the
@@ -1612,7 +1618,9 @@ with the type of its vessel, the number of a wave.
   pathway, which vessel lies on top at a crossing, the course of a vessel, the waviness of
   the tissue, and three of the bed of the nerve fibre layer. The numbers are not consecutive:
   they are those with which the pattern was built and measured, so that the tissue of an eye
-  is the tissue that was measured. Another number for a use is another tissue in every eye. A
+  is the tissue that was measured. The last four are the uses of the side trees of 12.15
+  (`tree_ask`, `tree_port`, `tree_node` and `tree_rank`, 52020 to 52023), which no build
+  reads. Another number for a use is another tissue in every eye. A
   new use takes a new name and a new number, and a number that has made a tissue is not given
   to another use. A hash is asked for with a number of `STREAMS`: any other number is
   refused, unless `any_stream=True` says that it is meant.
@@ -3237,6 +3245,86 @@ on OCTA-500.
   once, under one preset as it stands and with nothing fitted
   ([validation.md](validation.md), section 7.8); no drawn picture has been held against a
   real one.
+- **Side trees in a field.** The package can grow the small arterioles and venules that
+  leave the drawn vessels (12.15), and no field, network or picture is made with them.
+
+### 12.15 Side trees of drawn vessels, which no build reads yet (`side_trees.py`)
+
+`retina/side_trees.py` grows **side trees**: small arterioles and venules that leave the
+drawn vessels of an eye at their sides and go on from their ends. **No build reads the
+module.** No module of the package imports it, which a test holds; the parameters of the
+beds have none for it; and no field, no network, no picture and no data set is made with a
+side tree. A field is what 12.1 to 12.14 say that it is.
+
+Like the growth of a bed (12.8) the module knows nothing of the retina: of the package it
+imports `tissue` alone, and it takes and returns plain arrays.
+
+    from vivarium_eye_vessels.retina import side_trees, tissue
+
+    forest = side_trees.grow(tissue.seed_key(seed), x, y, radius, vtype, a, b, allowed, box)
+    lumen = side_trees.lumens(forest, capillary_lumen, radius[forest.port_node])
+
+`x`, `y`, `radius` and `vtype` are the nodes of the drawn vessels (mm; 1 artery, 2 vein) and
+`a` and `b` the two nodes of every straight piece, `a` the end away from the root; `allowed`
+is a function of places that says where a tree may stand, and `box` holds every such place.
+With `sends`, one truth value per drawn node, some nodes may send no tree.
+
+- **Ports.** A tree leaves a drawn node, its port. It goes on from the end of a drawn
+  vessel, or it leaves the side of a vessel of 10 um and more: one port in 0.14 mm of vessel
+  by a hash of the 1 um cell of the node, along the normal on a hashed side plus a hashed
+  lean times the tangent. A tree begins with forced nodes 10 um apart: two at an end, and at
+  a side as many as reach 12 um beyond the wall. A candidate is barred where a forced node
+  may not stand or comes within 0.06 mm of a wall of the other kind; it is refused where one
+  of its forced steps crosses the axis of a drawn piece; and of two candidates whose forced
+  nodes come nearer to each other than 0.05 mm (0.06 mm for two kinds) the one of lower rank
+  goes.
+- **Growth.** The trees grow in rounds, 60 at the most and one step of 10 um a round,
+  towards the points of tissue that ask for a vessel of their kind: one point in every cell
+  of a lattice of 25 um at absolute coordinates, anywhere in its cell by two hashes. A point
+  is served by a tree node of its kind within 0.055 mm or by the wall of a drawn vessel of
+  its kind within 0.03 mm; until then it pulls, of the four tree nodes of its kind nearest
+  to it, the nearest within 0.15 mm that has fewer than two children. A new node keeps
+  0.06 mm from the walls and the tree nodes of the other kind, so the arterial and the
+  venous trees stand apart.
+- **A forest** is arrays. For every node: its place, its parent, its vessel type, its name,
+  the round in which it was grown, its tree, how far it lies along its tree from the port
+  (`along`) and how much tree lies beyond the piece that ends at it, that piece with it
+  (`beyond`). For every tree: the place and the type of its port, and whether it goes on from
+  an end. A forest is made once for an eye and is the same whatever is asked of it
+  afterwards: `cut` gives the trees whose port is a drawn node of a box, each whole, and
+  `cut_by_node` every tree node that lies in a box, whatever box its port lies in.
+- **The lumen** of a tree piece (`lumens`) is the capillary lumen of the eye times 1.22 for
+  an arterial and 1.42 for a venous piece, times the cube root of `beyond` over 0.025 mm; not
+  below that first factor and not above 2.59 and 2.72 capillary lumens; at the most 0.9 of
+  the lumen of the drawn vessel that the tree leaves at a side, and the whole of it where
+  the tree goes on from an end; and never wider than the piece before. A tree that goes on
+  from a thin end is therefore as thin as that end.
+- **No rule reads an order of rows**, and every number is a hash under one of four streams
+  of `tissue.STREAMS` (12.1): the same vessels handed over in another order give the same
+  forest, and so does another process. A decision of the growth is sums, differences,
+  products, quotients, square roots and comparisons of 64-bit numbers; a KD tree only
+  proposes neighbours, and which it proposes where two lie equally far to its last bit is
+  the library's. `lumens` takes a cube root, whose last digit is the library's as well.
+- **What is refused**, with a `ValueError` that names the entry and the first row that has
+  it: arrays of other lengths than they must have, a place that is not finite, a radius that
+  is not above 0, a vessel type that is neither 1 nor 2, a piece that names a node which is
+  not there, two drawn nodes of one kind at one place, a node that is the `a` of two pieces,
+  a box that is not four finite numbers with x0 <= x1 and y0 <= y1, and a number of the rule
+  with which no forest can be grown. The 28 numbers of the rule are the record
+  `side_trees.Rule`.
+
+The forest of an eye is large and cheap. That of eye 6001, grown on the drawn vessels of
+its plan over the whole of its finely meshed retina, outside its avascular zone and its nerve
+head and with every drawn node free to send a tree, has 252,703 nodes in 4,360 trees (2,152
+arterial and 2,208 venous, 1,414 of them from ends); it took 16 s, and 67 MB above what
+the process held before (one run on one machine).
+
+The tests of the module (`tests/test_retina_side_trees.py`) hold what the rule says, on
+vessels that are drawn by hand and once on a grown eye: where a tree leaves its vessel, that
+no piece of a tree crosses another or a drawn piece, the distance of the two kinds, the
+lumens, the two cuts, and two forests of made-up vessels as they are, by their digests. They
+say nothing about how a side tree of an eye looks: no test and no command of the package
+holds a forest against a real vessel, and the package makes no picture with one.
 
 ## 13. The OCTA instrument, as far as it is built
 

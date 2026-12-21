@@ -628,16 +628,16 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests: 42 minutes as the three processes below, on four shared cores
+  (vivarium_eye_vessels) :~$ pytest                # all tests: 42 minutes as the three processes below, on four shared cores, when there were 4596
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4596
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4709
 tests are skipped and the others pass. As the three processes named below, one after the
-other, the tests took 42 minutes with the data of every test, in one run at
-``nice -n 15`` on four cores that other jobs shared (a load of 1.4 to 1.7 in the mean of a
-process, the tests among it). With nothing in the cache the three took 44 minutes in an
-earlier run, at a load of 2 to 4. The
+other, the 4596 tests that the suite then had took 42 minutes with the data of every test, in
+one run at ``nice -n 15`` on four cores that other jobs shared (a load of 1.4 to 1.7 in the
+mean of a process, the tests among it). With nothing in the cache the three took 44 minutes
+in an earlier run, at a load of 2 to 4. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field
 of view with the dataset's own masks of the field, which no command fetches

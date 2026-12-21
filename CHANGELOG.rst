@@ -1,5 +1,65 @@
 **Unreleased**
 
+ - A generator of side trees of drawn vessels,
+   ``retina/side_trees.py``: the small arterioles and venules that
+   leave the drawn vessels of an eye at their sides and go on from
+   their ends, grown once for an eye from plain arrays. No build reads
+   the module yet: no module of the package imports it, the parameters
+   of the beds have none for it, and every eye, field, network, picture
+   and data set is what it was
+
+   - **The module.** ``grow`` makes a forest of the drawn vessels in
+     straight pieces, the key of an eye, a mask and a box. A tree goes
+     on from the end of a drawn vessel, or leaves the side of a vessel
+     of 10 um and more by a hashed chance; a candidate one of whose
+     forced steps crosses a drawn piece is refused; the trees grow in
+     rounds towards the points of a lattice of 25 um that ask for a
+     vessel of their kind; and the two kinds keep 0.06 mm from each
+     other. A forest has for every node how far it lies along its tree
+     from the port (``along``) and how much tree lies beyond the piece
+     that ends at it (``beyond``). ``lumens`` gives the lumen of every
+     tree piece by the cube root of the tree beyond it, between the
+     thinnest and the widest piece of its kind and bounded by the
+     drawn vessel at the port; ``cut`` gives the trees whose port is a
+     drawn node of a box and ``cut_by_node`` the tree nodes that lie in
+     a box. ``Rule`` is the frozen record of the 28 numbers. Of the
+     package the module imports ``tissue`` alone; it makes no random
+     generator; no rule reads an order of rows; and what it cannot use
+     it refuses by name (``docs/model.md``, section 12.15)
+   - **Four uses more in** ``tissue.STREAMS``, which has 41:
+     ``tree_ask``, ``tree_port``, ``tree_node`` and ``tree_rank``,
+     52020 to 52023. No use that the table had has another number, so
+     no hash that was asked before is another hash
+   - **Tests.** 113 more (4709; 1944 of them of the instrument and its
+     measures): 112 in ``tests/test_retina_side_trees.py`` and one of
+     the order of the modules, which holds that the module stands
+     between ``beds`` and ``wiring``, imports ``tissue`` alone and is
+     imported by no module of the package. On vessels that are drawn by
+     hand the tests of the module hold: the same forest from the drawn
+     pieces in another order, from a process of its own, from the plain
+     rule of the private argument and while numpy says nothing where it
+     raises in a simulation; where a tree leaves its vessel and how its
+     rows are ordered and named, counted again from the hashes; that no
+     tree piece has a point in common with another or with a drawn
+     piece, and that a candidate whose forced step crosses a drawn
+     piece is refused; the distances that the two kinds keep; ``along``
+     and ``beyond`` on a small tree by hand and node by node; the
+     lumens and the two cuts on forests that are written out by hand;
+     every refusal by the name in its message; and, from its syntax
+     tree, the names of numpy that the module uses as an exact set,
+     with no power operator, no matrix product, no hypotenuse, no sine
+     and no cosine. Two forests of made-up vessels are held as they
+     are, by their digests (``THE_FOREST_OF_THE_TESTS``,
+     ``THE_FOREST_OF_TWO_STRAIGHT_VESSELS``). One test grows the forest
+     of the eye that the session keeps (seed 12) over the whole of its
+     finely meshed retina and holds that it stands on the fine mesh,
+     crosses nothing and is the same from a process of its own; it pins
+     nothing. The file takes 47 to 48 s alone (three runs), 32 to 34 s
+     of them for that test, which laid 71 MB on its process above what
+     stood when it began (one run). The times and the megabytes that
+     the documents give for the three processes of the tests are of the
+     4596 tests that the suite had before these
+
  - The labels of a scan of an OCTA data set are made with less memory, a
    run reads what a scan could show before the labels of the scan are
    made, and a scene that keeps much for a beam keeps nothing from one

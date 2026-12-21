@@ -11,7 +11,9 @@ vessels and the fields of the box (``fields``), the three beds grown from those 
 drawn vessels (``nerve_fibre``). The order in which the modules stand on each other is
 read from their syntax trees, the module of the places (``places``) and that of a field
 (``capillaries``) among them, and so is what stands apart from all of them: the modules
-that make the eye of a seed, its node table and a dataset import none.
+that make the eye of a seed, its node table and a dataset import none. The module of the
+side trees (``side_trees``) stands in that order between the growth of a bed and the
+plan of an eye, and no module of the package imports it: no field is built with it.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
@@ -76,6 +78,7 @@ ORDER = (
     "interchange",
     "bed_params",
     "beds",
+    "side_trees",
     "wiring",
     "fields",
     "nerve_fibre",
@@ -89,6 +92,7 @@ IMPORTS = {
     "interchange": set(),
     "bed_params": set(),
     "beds": {"tissue"},
+    "side_trees": {"tissue"},
     "wiring": {"tissue", "layers", "bed_params"},
     "fields": {"tissue", "layers", "bed_params", "wiring"},
     "nerve_fibre": {"tissue", "layers", "bed_params", "wiring", "fields"},
@@ -156,6 +160,29 @@ def test_no_module_of_the_beds_imports_one_that_stands_on_it() -> None:
     for module in (fields, capillaries):
         assert module.PARAMS is bed_params.PARAMS, module.__name__
         assert module.parameters is bed_params.parameters, module.__name__
+
+
+def test_the_side_trees_know_of_the_tissue_alone_and_no_module_reads_them() -> None:
+    """The module of the side trees stands between the growth of a bed and the plan of
+    an eye. Like the growth of a bed it knows nothing of the retina: of the package it
+    imports ``tissue`` alone, in full and nothing beside it, and it makes no random
+    generator and names none. No module of the package imports it, a component and a
+    module of the validation or of the instrument no more than a module of the beds:
+    nothing that the package builds is built with a side tree."""
+    assert ORDER.index("beds") < ORDER.index("side_trees") < ORDER.index("wiring")
+    path = Path(retina.__file__).with_name("side_trees.py")
+    assert from_the_package(path) == {f"{retina.__name__}.tissue"}
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+    names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
+    assert len(names) > 100, "the module of the side trees was not read"
+    assert not names & {"random", "default_rng", "RandomState", "Generator", "SeedSequence"}
+
+    sources = sorted(Path(vivarium_eye_vessels.__file__).parent.rglob("*.py"))
+    assert len(sources) > 40 and path in sources
+    for source in sources:
+        read = {name for name in from_the_package(source) if "side_trees" in name}
+        assert not read, (source.name, read)
 
 
 def test_what_makes_an_eye_and_its_dataset_reads_nothing_of_the_beds() -> None:

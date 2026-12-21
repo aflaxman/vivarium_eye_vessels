@@ -255,8 +255,9 @@ What a field is, and what it is not:
   hung on how much tissue was built about it. That distance is held at 0.5 mm since
   (``retinal_vasculature.capillaries.greatest_gap``; with 0 it is not held, which gives the
   fields that the package built before), so the seeds of a bed are the same in every field
-  by construction; what growth makes of them, and the rest of a build, stays measured
-  (`docs/model.md <docs/model.md>`__, 12.11).
+  by construction, as far as a field is built with more tissue about it than that distance,
+  which the default, 1.5 mm, is three times over; what growth makes of them, and the rest of
+  a build, stays measured (`docs/model.md <docs/model.md>`__, 12.11).
 - **The pattern was built and measured outside the package**, with a generator that the tests
   call the prototype, and was carried in rule for rule: given that generator's random numbers,
   the package builds its networks of three eyes piece for piece. The bed of a seed is the same
@@ -638,7 +639,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4772
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4773
 tests are skipped and the others pass. As the three processes named below, one after the
 other, the 4596 tests that the suite then had took 42 minutes with the data of every test, in
 one run at ``nice -n 15`` on four cores that other jobs shared (a load of 1.4 to 1.7 in the

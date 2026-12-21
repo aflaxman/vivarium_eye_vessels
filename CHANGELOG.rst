@@ -6,7 +6,9 @@
    its place. This can alter the network of a field whose built box
    holds a seed candidate with a gap above 0.5 mm, which is where a bed
    fades (in the eyes that were counted, the intermediate bed from
-   about 4 mm from the fovea outward), and alters no other. With
+   about 4 mm from the fovea outward, and in five of the ten eyes 2001
+   to 2008 and of the tests also 1 to 6 seeds of the superficial bed,
+   the nearest 12.0 mm from a fovea), and alters no other. With
    ``greatest_gap`` 0 every field is, in its nodes, its segments and
    its layer file, the bytes that it was
 
@@ -100,7 +102,8 @@
      gaps below 0.5 mm, and of the four fields of the tests of the beds
      whose box holds a wider one, one has a candidate that the held gap
      decides otherwise, the temporal field of the eye of the tests,
-     which saves the same pieces both ways
+     which saves the same pieces both ways (the field of the test of
+     the greatest gap, below, is a fifth, built for such a candidate)
    - **Not measured again.** ``vnv_capillary_report`` was not run again.
      The tables of ``docs/validation.md``, section 3.9, stand as they
      were measured: no built box of the fields at the fovea of the eyes
@@ -120,10 +123,11 @@
      of every bed, the pinned beds and the reference with them. And the
      seeds of a field are still those of its built box, not of one
      clash over the eye
-   - **Tests.** 7 more (4772), in ``tests/test_retina_beds.py``, which
-     has 229. On made-up tissue in which a bed fades: a candidate 2 mm
-     away takes a seed out that nothing else takes out, and does not
-     with the gaps held; with a greatest gap the seeds of a box are
+   - **Tests.** 8 more (4773): 7 in ``tests/test_retina_beds.py``, which
+     has 229, and one in ``tests/test_retina_capillaries_rules.py``,
+     which has 22. On made-up tissue in which a bed fades: a candidate
+     2 mm away takes a seed out that nothing else takes out, and does
+     not with the gaps held; with a greatest gap the seeds of a box are
      those of a larger box as far as they lie farther inside its
      lattice than that gap, under the keys of five eyes, on two kinds
      of such tissue and for two pairs of boxes each, where without one
@@ -131,13 +135,25 @@
      otherwise; ``greatest_gap`` 0 is the call without the argument, to
      the bit; what is no greatest gap is refused by name, by ``seeds``
      and by the rules of a bed; and each of the three beds asks for its
-     seeds with the greatest gap of its rules. The eyes of the tests
-     have no field that shows the reach of a wide gap: counted on their
-     candidates, no field of 0.5, 1.5 or 3 mm on a grid of 0.25 mm
-     holds a seed, in what it saves or within 0.3 mm of it, that a
-     wider halo decides otherwise than the default one (the widest gap
-     of the eye of the tests is 1.97 mm), so no test builds such a
-     field of a grown eye
+     seeds with the greatest gap of its rules, and has the places of
+     its second wave, with their distances, the same whatever that gap
+     is. The eyes of the tests have no field that shows the reach of a
+     wide gap: counted on their candidates, no field of 0.5, 1.5 or
+     3 mm on a grid of 0.25 mm holds a seed, in what it saves or within
+     0.3 mm of it, that a wider halo decides otherwise than the default
+     one (the widest gap of the eye of the tests is 1.97 mm), so no
+     test builds such a field of those eyes. The one test of a field
+     builds one of a third eye, which it grows for itself: the field of
+     1.5 mm at (1.5, 5.2) of eye 2007, with the default halo and with
+     one of 3.0 mm, whose box holds a candidate of the intermediate bed
+     with a gap of 8.4 mm where that bed does not stand. Under the
+     default the two halos save the same network, to the last bit, and
+     with ``greatest_gap`` 0 they do not: counted once, on one machine,
+     703 of the 36,912 pieces of the default halo and 867 of the 37,076
+     of the wider one stand in the one alone, by their places and
+     labels, and the test holds a floor of 100 on each. The eye and the
+     four builds are processes of their own (36 s for the five in one
+     run), and nothing of them stands in the process of the tests
 
  - A generator of side trees of drawn vessels,
    ``retina/side_trees.py``: the small arterioles and venules that

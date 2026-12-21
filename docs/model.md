@@ -1494,8 +1494,8 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,772 tests) was timed when it had 4,596, without the 169 tests of the side
-trees of 12.15 and the 7 of the greatest gap of a seed candidate (12.8): they took 42
+The test suite (4,773 tests) was timed when it had 4,596, without the 169 tests of the side
+trees of 12.15 and the 8 of the greatest gap of a seed candidate (12.8, 12.11): they took 42
 minutes with the data of every test cached, run as the
 three processes that the README names, one after the other at `nice -n 15`, on four cores that
 other jobs shared (one run, at a load of 1.4 to 1.7 in the mean of a process, the tests among
@@ -2682,7 +2682,10 @@ it: a candidate 2 mm away takes a seed out that nothing else takes out, and does
 the gaps held; and the seeds of a box are those of a larger box as far as they lie farther
 inside its lattice than 0.5 mm, under the keys of five eyes, on two kinds of such tissue
 and for two pairs of boxes each, where without a bound five of those twenty cases have a
-seed that the larger box decides otherwise.
+seed that the larger box decides otherwise. The greatest gap is a rule of the seeds alone:
+the places of the second wave of a bed, with the distances within which they want a
+vessel, are held to be the same whatever it is. On a field of a grown eye the greatest gap
+is held by a test of the fields (12.11).
 
 ### 12.9 Where the beds meet the trees (`places.py`)
 
@@ -3061,7 +3064,8 @@ a candidate goes whether or not the one that takes it out stays, so nothing is h
 from pair to pair. The seeds of a box are therefore those of every larger box as far as
 they lie farther inside the lattice of the box than 0.5 mm: by construction, for every
 eye, every field and every halo, and a third of the default halo. A test holds it on
-made-up tissue (12.8). On eye 6001, counted on its candidates with the gaps held, none of
+made-up tissue (12.8), and one on a field of a grown eye (below). On eye 6001, counted on
+its candidates with the gaps held, none of
 the 653 and none of the 333 fields is left with such a seed; and built with the package as
 it is, the field at (-4.24, 4.24) saves one network with halos of 1.5, 2.0, 2.5 and 3.0
 mm, 80,791 pieces to the lumen and the strand, and the field at (-4.5, -1.0) one network
@@ -3071,8 +3075,22 @@ eye of the tests has no field that could show the same: its widest gap is 1.97 m
 counted on its candidates no field of 0.5, 1.5 or 3 mm on a grid of 0.25 mm holds a seed
 in what it saves, or within 0.3 mm of it, that a halo of 2.0, 2.5, 3.0 or 4.0 mm decides
 otherwise than the default one, with a bound or without; nor does the second eye of the
-tests, up to a halo of 3.0 mm. What a build reads of its box beside the seeds stays
-measured and not proven:
+tests, up to a halo of 3.0 mm. A test therefore builds a field of a third eye, which it
+grows for itself: 1.5 mm at (1.5, 5.2) of eye 2007, with the default halo and with one of
+3.0 mm, each with the gap held and with `greatest_gap` 0
+(`tests/test_retina_capillaries_rules.py`). A candidate of the intermediate bed of that eye
+at (2.13, 8.93), where the bed does not stand, has a gap of 8.40 mm; the box of the halo of
+3.0 mm holds it and that of the default halo does not, and without a greatest gap it takes
+six candidates out that lie 3.4 to 4.3 mm from it, four of them in what the field saves.
+With the gap held the two halos save the same network, to the last bit, which the test
+holds; with `greatest_gap` 0 they do not, and the test holds that each saves at least 100
+pieces that the other does not have. Counted once, on one machine: 36,912 pieces with
+either halo under the default; with `greatest_gap` 0 36,912 with the default halo and
+37,076 with the wider one, of which 703 and 867 stand in the one alone by their places and
+labels (956 and 1,120 counted with lumen and strand); as the test counts a piece, with its
+lumen and without its strand, 844 and 1,008, all of the deep and of the intermediate bed
+and between beds, as far as 1.02 mm inside what the field saves. That is one field of one
+eye. What a build reads of its box beside the seeds stays measured and not proven:
 growth in rounds; the ways of a grown bed to the nearest draining and from the nearest
 feeding place, which are searched through the whole graph of the bed; the removal of dead
 branches, a search over the whole graph of the box that `prune_reach` bounds and that
@@ -3123,8 +3141,9 @@ away from the fovea of the eyes 2001 and 2002 that the validation document measu
 the same pieces with the gap held as with `greatest_gap` 0, counted and, where a candidate
 is decided otherwise, built both ways (validation.md, 3.9). The reach of the table above
 stands for its fields too: counted, the builds with the smaller halo have the seeds that
-they had; and the six fields away from the fovea of eye 2001, built again with the gap
-held, save with a halo of 2.0 mm what they save with the default one (the same section).
+they had; and the three fields away from the fovea of eye 2001, built again with the gap
+held under both rules for what a network draws, save with a halo of 2.0 mm what they save
+with the default one (the same section).
 Of every other field and scene away from the fovea the numbers are those of
 `greatest_gap` 0, and none was measured again.
 
@@ -3156,10 +3175,13 @@ took 10.1 s and 0.46 GB at its peak for 3 mm at the fovea, 14.0 s and 0.53 GB fo
 (0.5, 0), 23.3 s and 0.66 GB for 6 mm at the fovea, 14.6 s and 0.54 GB for 4.5 mm on the
 nerve head and 8.9 s and 0.34 GB for 3 mm at (-4.24, 4.24).
 
-The tests of a field (`tests/test_retina_capillaries.py`, 79 tests; `_rules.py`, 21;
+The tests of a field (`tests/test_retina_capillaries.py`, 79 tests; `_rules.py`, 22;
 `_flow.py`, 46) build four fields of one eye once for the session, seed 12: 3 mm at the
 fovea, 1.5 mm at (0.6137, -0.4051), 1.5 mm at the edge of the nerve head and 1.5 mm at
 (-4.24, 4.24), under the default rule and, the first two, under the other rule as well.
+The test of the greatest gap on a field (above) is the one that builds a field of another
+eye than those of the session: it grows eye 2007 and builds its field four times in
+processes of their own, so that nothing of that eye stands in the process of the tests.
 They hold every field to the format, its kept pieces to the node table to the last bit, and
 one field as it is (`THE_SMALL_FIELD`). Two rules are stated a second time in full, in the
 numbers of the defaults, and held on every vessel of two fields that they speak of: every

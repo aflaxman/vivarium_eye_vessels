@@ -11,7 +11,10 @@ grows itself.
 With them stand the cost of a field, the bound of the removal of what lies on no way,
 and the refusal of a field that its halo cannot hold. The fields of one eye that the
 whole session shares are those of ``conftest.py``; every other field is built here, and
-the whole file is about twenty builds of a field and two grown eyes: some minutes.
+the whole file is about twenty-five builds of a field and three grown eyes: some minutes.
+The third eye is that of the test of the greatest gap of a seed candidate: it is grown,
+and its field is built four times, in processes of their own, and nothing of it stands in
+the process of the tests.
 
 What a network draws of the node table has two rules: every row, or kept segments and
 stems. The fields here are built under the rule that is in force; the small field is
@@ -25,6 +28,7 @@ another numerical environment stands with the tests of a field
 (``test_retina_capillaries.py``).
 """
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -56,6 +60,12 @@ OTHER_FIELD = ((-0.5, 0.2), 1.5)
 # against which the reach of the rules is held (mm).
 DEFAULT_HALO = 1.5
 WIDE_HALO = 2.0
+# The field on which the greatest gap of a seed candidate is held: a third eye, a field of
+# it far from its fovea, and a halo whose box holds a candidate, 3.7 mm superior of the
+# centre of the field, that the box of the default halo does not hold (mm).
+SEED_OF_THE_FAR_EYE = 2007
+FAR_FIELD = ((1.5, 5.2), 1.5)
+WIDEST_HALO = 3.0
 # What a piece is in two fields that hold it: its two ends, the lumen and the labels.
 PIECE = [
     ("xa", "f8"),
@@ -380,14 +390,17 @@ def test_a_wider_halo_saves_the_same_network(
     field: str, request: pytest.FixtureRequest
 ) -> None:
     """A field that is built with a halo of 2.0 mm saves the network that it saves with
-    the default halo of 1.5 mm, to the last bit: no rule reads farther than the halo.
-    For the field at the fovea of two eyes and for a field far from it, where a bed is
-    thin and a candidate for a seed keeps others away over a longer distance: as far
-    as its greatest gap, 0.5 mm, which the box of the far field holds candidates for.
+    the default halo of 1.5 mm, to the last bit: on these three fields no rule reads
+    farther than 1.5 mm. They are the field at the fovea of two eyes and a field far
+    from it, where a bed is thin.
 
-    The seeds of a field are those of every wider box by that bound. The reach of
-    growth has no proven bound below what is built: this holds what was measured, on
-    these three fields. A failure is a rule that read beyond 1.5 mm."""
+    The reach of growth has no proven bound below what is built: this holds what was
+    measured, on these three fields, and a failure is a rule that read beyond 1.5 mm
+    there. It does not hold the greatest gap of a seed candidate, and passes whether or
+    not a gap is held. The box of the far field has candidates with a gap above 0.5 mm,
+    of which the held gap decides one otherwise, and the field saves the same network
+    with the gap held and without, at both halos (29,255 pieces in all four builds,
+    counted once). The greatest gap is held on a field by the test that follows."""
     if field == "second eye":
         eye = request.getfixturevalue("grown_default_eye")
         centre, side = FOVEA_FIELD
@@ -404,6 +417,130 @@ def test_a_wider_halo_saves_the_same_network(
     for entry in ("saved_length_mm", "saved_share", "left_saved"):
         assert wide[2]["removed"][entry] == default[2]["removed"][entry], entry
     assert len(default[1]) > 25_000
+
+
+# What a process of its own runs to grow the eye of a seed as ``conftest.grown`` grows it
+# and to pickle it, growth state and node table, as ``capillary_eye_file`` holds an eye.
+# It is given where the package and the tests lie, the seed and the file, and prints what
+# it took.
+EYE_IN_A_PROCESS = (
+    """
+import json, pickle, sys, time
+sys.path[:0] = sys.argv[1:3]
+from conftest import grown
+start = time.perf_counter()
+eye = grown(int(sys.argv[3]))
+seconds = time.perf_counter() - start
+with open(sys.argv[4], "wb") as file:
+    pickle.dump(eye, file)
+"""
+    + PEAK_OF_A_PROCESS
+    + """
+print(json.dumps({"seconds": seconds, "peak_bytes": peak}))
+"""
+)
+
+
+def eye_in_a_process(seed: int, path: Path) -> dict[str, Any]:
+    """Grow the eye of a seed with the defaults of the engine in a fresh process, which
+    pickles it to ``path`` as growth state and node table, so that the eye never stands
+    in this process. Given: what the process reports of itself, ``seconds`` for the
+    growth and ``peak_bytes``, the most memory that it held."""
+    package = Path(capillaries.__file__).resolve().parents[2]
+    tests = Path(__file__).resolve().parent
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            EYE_IN_A_PROCESS,
+            str(package),
+            str(tests),
+            str(seed),
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=900,
+    )
+    assert run.returncode == 0, (run.stdout + run.stderr)[-3000:]
+    return dict(json.loads(run.stdout.strip().splitlines()[-1]))
+
+
+def test_with_the_gap_of_a_seed_held_a_far_field_is_one_network_and_without_it_is_not(
+    tmp_path: Path,
+) -> None:
+    """What the greatest gap of a seed candidate is for, on a field of a grown eye: a
+    field of 1.5 mm far from the fovea of eye 2007, at (1.5, 5.2). A candidate for a
+    seed of the intermediate bed lies at (2.13, 8.93), where that bed does not stand,
+    and has a gap of 8.4 mm there. The box of a halo of 3.0 mm holds it, and that of
+    the default halo does not.
+
+    With the gap held, as it is by default, the field is one network however much is
+    built about it: both halos save the same nodes, segments and layer grid, to the
+    last bit. With ``greatest_gap`` 0 it is not: the candidate takes others out that
+    lie 3.4 to 4.3 mm from it, four of them in what the field saves, and each halo
+    saves hundreds of pieces that the other does not have (844 and 1,008 of 37,000,
+    counted once on one machine; a floor of 100 is held, because another numerical
+    environment grows an eye and beds that differ in a few nodes).
+
+    A failure of the first half is a rule that reads beyond the halo through the
+    seeds: what a field saves then hangs on how much is built about it. A failure of
+    the second is a field that does not show it any more, on which the first half
+    holds nothing.
+
+    The eye is grown and the four fields are built in processes of their own: the eye
+    is that of no other test, and nothing of it stands in this process."""
+    eye = tmp_path / "eye.pkl"
+    growth = eye_in_a_process(SEED_OF_THE_FAR_EYE, eye)
+    costs = [f"the eye {growth['seconds']:.1f} s, {growth['peak_bytes'] / 2**20:.0f} MB"]
+    centre, side = FAR_FIELD
+    held = bed_params.PARAMS["greatest_gap"]
+    assert 0.0 < held < DEFAULT_HALO == bed_params.PARAMS["halo"] < WIDEST_HALO
+    overrides: dict[tuple[float, float], dict[str, float]] = {
+        (held, DEFAULT_HALO): {},
+        (held, WIDEST_HALO): {"halo": WIDEST_HALO},
+        (0.0, DEFAULT_HALO): {"greatest_gap": 0.0},
+        (0.0, WIDEST_HALO): {"greatest_gap": 0.0, "halo": WIDEST_HALO},
+    }
+    saved: dict[tuple[float, float], Network] = {}
+    for number, ((greatest, halo), params) in enumerate(overrides.items()):
+        prefix = tmp_path / f"field_{number}"
+        told = field_in_a_process(eye, centre, side, prefix, params)
+        costs.append(f"{told['seconds']:.1f} s, {told['peak_bytes'] / 2**20:.0f} MB")
+        made = interchange.load(prefix)
+        description = made[2]
+        fields = description["parameters"]["fields"]
+        assert description["seed"] == SEED_OF_THE_FAR_EYE
+        assert (description["field"]["centre"], description["field"]["side"]) == (
+            list(centre),
+            side,
+        )
+        assert (fields["greatest_gap"], fields["halo"]) == (greatest, halo)
+        assert description["field"]["built_beyond"] == halo
+        saved[greatest, halo] = made
+    print("\n" + "; ".join(costs))
+
+    default, wide = saved[held, DEFAULT_HALO], saved[held, WIDEST_HALO]
+    alone = same_tissue(default, wide)["alone"]
+    assert not len(alone), first_alone(alone)
+    tables_are_the_same(wide, default)
+    for entry in ("saved_length_mm", "saved_share", "left_saved"):
+        assert wide[2]["removed"][entry] == default[2]["removed"][entry], entry
+    assert len(default[1]) > 25_000
+    assert len(wide[2]["pathways"]) > len(default[2]["pathways"])
+
+    narrow, wider = saved[0.0, DEFAULT_HALO], saved[0.0, WIDEST_HALO]
+    alone = same_tissue(narrow, wider)["alone"]
+    # both save one square: what one of them has alone is its pieces less those of both
+    in_both = (len(narrow[1]) + len(wider[1]) - len(alone)) // 2
+    alone_in_each = (len(narrow[1]) - in_both, len(wider[1]) - in_both)
+    assert min(alone_in_each) >= 100, f"{alone_in_each}: {first_alone(alone)}"
+    print(
+        f"without a greatest gap {alone_in_each[0]} of {len(narrow[1])} pieces stand with "
+        f"the default halo alone and {alone_in_each[1]} of {len(wider[1])} with the halo of "
+        f"{WIDEST_HALO} mm alone; the deepest lies {alone['inside'].max():.3f} mm inside "
+        "what the field saves"
+    )
 
 
 #####################

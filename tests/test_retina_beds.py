@@ -3937,15 +3937,19 @@ def test_the_seeds_of_a_bed_are_asked_with_the_greatest_gap_of_its_rules(bed: in
     its seeds are those of ``seeds`` with that gap, sorted out as a bed sorts them out.
     With 0 no gap is held; with the default nothing is held on this tissue, where no
     candidate comes to it; and with a gap of 0.02 mm, below that of every candidate
-    where the bed stands, more seeds stand."""
+    where the bed stands, more seeds stand. The greatest gap is a rule of the seeds
+    alone: the places of the second wave and the distances within which they want a
+    vessel, which lie above 0.02 mm here, are the same for the three gaps."""
     key = tissue.hash_u64(EYE, tissue.STREAMS["bed"], bed)
     stream = tissue.STREAMS[f"seeds_{bed}"]
     seeds_with = {}
+    second_with = {}
     for greatest in (0.0, bed_params.PARAMS["greatest_gap"], 0.02):
-        standing, _, _, rule = standing_before(
+        standing, _, second, rule = standing_before(
             bed, beds.Places(), least_length=26.0, greatest_gap=greatest
         )
-        assert rule["greatest_gap"] == greatest
+        assert rule["greatest_gap"] == greatest and second is not None
+        second_with[greatest] = second
 
         def asked_for(x: np.ndarray, y: np.ndarray) -> np.ndarray:
             share = np.maximum(a_slope(x, y), 1e-6) / PLATEAU[bed]
@@ -3961,6 +3965,14 @@ def test_the_seeds_of_a_bed_are_asked_with_the_greatest_gap_of_its_rules(bed: in
     assert bed_params.PARAMS["greatest_gap"] == 0.5
     assert seeds_with[0.0] == seeds_with[0.5]
     assert seeds_with[0.0] < seeds_with[0.02] and len(seeds_with[0.0]) > 8
+    for greatest in (0.5, 0.02):
+        for name in ("x", "y", "far", "rank"):
+            np.testing.assert_array_equal(
+                second_with[greatest][name],
+                second_with[0.0][name],
+                err_msg=f"{name} {greatest}",
+            )
+    assert len(second_with[0.0]["x"]) > 100 and second_with[0.0]["far"].min() > 0.02
 
 
 def test_no_seed_stands_on_a_place() -> None:

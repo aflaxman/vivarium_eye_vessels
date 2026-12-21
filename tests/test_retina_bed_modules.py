@@ -13,7 +13,8 @@ read from their syntax trees, the module of the places (``places``) and that of 
 (``capillaries``) among them, and so is what stands apart from all of them: the modules
 that make the eye of a seed, its node table and a dataset import none. The module of the
 side trees (``side_trees``) stands in that order between the growth of a bed and the
-plan of an eye, and no module of the package imports it: no field is built with it.
+plan of an eye, and no module of the package imports it or holds its name in a string,
+by which a module can be loaded as well: no field is built with it.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
@@ -162,13 +163,37 @@ def test_no_module_of_the_beds_imports_one_that_stands_on_it() -> None:
         assert module.parameters is bed_params.parameters, module.__name__
 
 
+def strings_with(path: Path, word: str) -> list[str]:
+    """The string constants of a source that hold a word, read from its syntax tree,
+    where a comment is no string. A string that is a statement of its own, as a
+    docstring is, is handed to nothing and is left out."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    alone = {
+        id(node.value)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+    }
+    found: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and id(node) not in alone:
+            value = node.value
+            if isinstance(value, bytes):
+                value = value.decode("latin-1")
+            if isinstance(value, str) and word in value:
+                found.append(value)
+    return found
+
+
 def test_the_side_trees_know_of_the_tissue_alone_and_no_module_reads_them() -> None:
     """The module of the side trees stands between the growth of a bed and the plan of
     an eye. Like the growth of a bed it knows nothing of the retina: of the package it
     imports ``tissue`` alone, in full and nothing beside it, and it makes no random
     generator and names none. No module of the package imports it, a component and a
     module of the validation or of the instrument no more than a module of the beds:
-    nothing that the package builds is built with a side tree."""
+    nothing that the package builds is built with a side tree. The package loads some
+    modules by their names, so no string of a source of the package but the module
+    itself holds the name of the module either: a docstring may, and the list of the
+    modules in the docstring of ``retina`` does."""
     assert ORDER.index("beds") < ORDER.index("side_trees") < ORDER.index("wiring")
     path = Path(retina.__file__).with_name("side_trees.py")
     assert from_the_package(path) == {f"{retina.__name__}.tissue"}
@@ -183,6 +208,21 @@ def test_the_side_trees_know_of_the_tissue_alone_and_no_module_reads_them() -> N
     for source in sources:
         read = {name for name in from_the_package(source) if "side_trees" in name}
         assert not read, (source.name, read)
+    # no module loads it by its name: the reading finds strings where there are some,
+    # and leaves a docstring out
+    assert strings_with(path, "side_trees"), "the strings of the module were not read"
+    of_the_package = Path(retina.__file__)
+    assert "retina.side_trees" in ast.get_docstring(
+        ast.parse(of_the_package.read_text(encoding="utf-8"))
+    )
+    for source in sources:
+        if source != path:
+            named = strings_with(source, "side_trees")
+            assert not named, (source.name, named)
+            tree = ast.parse(source.read_text(encoding="utf-8"))
+            names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+            names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
+            assert "side_trees" not in names, source.name
 
 
 def test_what_makes_an_eye_and_its_dataset_reads_nothing_of_the_beds() -> None:

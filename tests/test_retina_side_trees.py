@@ -110,7 +110,7 @@ THE_NUMBERS_OF_THE_RULE = dict(
     lumen_port_share=0.9,
 )
 THE_STREAMS_OF_THE_TREES = dict(
-    tree_ask=52020, tree_port=52021, tree_node=52022, tree_rank=52023
+    side_tree_ask=52020, side_tree_port=52021, side_tree_node=52022, side_tree_rank=52023
 )
 
 # The forest of the made-up tissue, held as it is: the SHA-256 of the places, the
@@ -122,7 +122,12 @@ THE_STREAMS_OF_THE_TREES = dict(
 # forest of every eye is another forest: the change says so, the digests and the counts
 # of the two forests that are held here are measured again on their vessels and stored,
 # and whatever was counted on the forest of an eye under the rule as it was is counted
-# again.
+# again. The two forests see a change of a rule only as far as their tissue comes to it,
+# and cases by hand below hold rules that it does not come to. Known to be held by no
+# test of this file, each a tie to the last bit that no forest of the tests has: that of
+# equally near nodes a point pulls the one of the smaller name, that of two equally near
+# drawn nodes the wall is that of the wider, that of two candidates or of two new nodes
+# of equal rank both go, and that a point pulls no node which lies at its pull exactly.
 THE_FOREST_OF_THE_TESTS: dict[str, Any] = dict(
     sha256="0ac384d5412367846abf0277bd855911c617b036d11ffab1f6c6ae4293d1aac1",
     nodes={ARTERY: 2603, VEIN: 3146},
@@ -720,7 +725,7 @@ def test_a_tree_leaves_a_drawn_node_by_the_rule_of_the_ports(
     tx, ty = x[towards] - x[port], y[towards] - y[port]
     long = np.sqrt(tx * tx + ty * ty)
     tx, ty = tx / long, ty / long
-    stream = tissue.STREAMS["tree_port"]
+    stream = tissue.STREAMS["side_tree_port"]
     cells = tissue.cell_names(x[port], y[port])
     chance = tissue.hash01(KEY, stream, kind[port], *cells, 1)
     assert (chance[at_a_side] < long[at_a_side] / RULE.port_every).all()
@@ -769,7 +774,7 @@ def test_the_rows_of_a_forest_stand_in_an_order_that_names_decide(
     number; then round after round, in a round the arterial nodes before the venous,
     and of a kind in the order of their parents. A grown node is named by its parent and
     by how many children the parent had before it."""
-    stream = tissue.STREAMS["tree_node"]
+    stream = tissue.STREAMS["side_tree_node"]
     cells = tissue.cell_names(forest.port_x, forest.port_y)
     port_name = tissue.hash_u64(KEY, stream, forest.port_vtype, *cells)
     assert (port_name[1:] > port_name[:-1]).all()
@@ -827,7 +832,7 @@ def test_the_asking_points_stand_on_one_lattice_whatever_box_asks() -> None:
     i, j = np.floor(x / pitch).astype(np.int64), np.floor(y / pitch).astype(np.int64)
     assert len(np.unique(i * 100_000 + j)) == len(x)
     assert (np.diff(j) >= 0).all() and (np.diff(i)[np.diff(j) == 0] == 1).all()
-    stream = tissue.STREAMS["tree_ask"]
+    stream = tissue.STREAMS["side_tree_ask"]
     u, v = tissue.hash01(KEY, stream, i, j, 1), tissue.hash01(KEY, stream, i, j, 2)
     assert np.array_equal(x, pitch * (i + 0.5 + RULE.jitter * (2.0 * u - 1.0)))
     assert np.array_equal(y, pitch * (j + 0.5 + RULE.jitter * (2.0 * v - 1.0)))
@@ -1006,12 +1011,13 @@ def test_a_forest_of_nothing_and_a_forest_without_a_round() -> None:
 
 
 def test_the_predicate_of_a_crossing_by_hand() -> None:
-    """Two straight pieces that do not lie on one line have a point in common or not,
-    their ends counted: pieces that cross, that touch with an end, that share an end,
-    and pieces that pass each other. Of two pieces on one line the predicate of the
-    module says that they have a point in common also where they lie apart, which the
-    count of these tests does not: it can refuse a candidate more, and lets no crossing
-    pass."""
+    """Two straight pieces have a point in common or not, their ends counted. Pieces
+    that do not lie on one line: pieces that cross, that touch with an end, that share
+    an end, pieces that pass each other, and parallel pieces. Pieces on one line, along
+    an axis and slanted: they have a point in common where they overlap, where one lies
+    in the other and where they touch at one end, and none where they lie apart. A piece
+    of no length is a point: on the other piece, and beside it. The predicate of the
+    module and the count of these tests give the same answer in every case."""
     cases = (
         # p, q, c, d, whether they meet
         ((0.0, 0.0), (1.0, 1.0), (0.0, 1.0), (1.0, 0.0), True),
@@ -1023,6 +1029,27 @@ def test_the_predicate_of_a_crossing_by_hand() -> None:
         ((0.0, 0.0), (1.0, 0.0), (2.0, 1.0), (3.0, -1.0), False),
         ((0.0, 0.0), (0.0, 1.0), (-1.0, 0.5), (1.0, 0.5), True),
         ((0.0, 0.0), (1.0, 1.0), (1.0, 1.0 + 1e-9), (2.0, 0.0), False),
+        # parallel and apart, slanted
+        ((0.0, 0.0), (1.0, 2.0), (1.0, 0.0), (2.0, 2.0), False),
+        # on one line and apart: along x, along y and slanted
+        ((0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (3.0, 0.0), False),
+        ((0.0, 0.0), (0.0, 1.0), (0.0, 2.0), (0.0, 3.0), False),
+        ((0.0, 0.0), (1.0, 2.0), (2.0, 4.0), (3.0, 6.0), False),
+        ((0.0, 0.0), (1.0, -2.0), (3.0, -6.0), (2.0, -4.0), False),
+        # on one line and overlapping, and one in the other
+        ((0.0, 0.0), (2.0, 0.0), (1.0, 0.0), (3.0, 0.0), True),
+        ((0.0, 0.0), (0.0, 2.0), (0.0, 1.0), (0.0, 3.0), True),
+        ((0.0, 0.0), (2.0, 4.0), (1.0, 2.0), (3.0, 6.0), True),
+        ((0.0, 0.0), (3.0, 6.0), (1.0, 2.0), (2.0, 4.0), True),
+        # on one line and touching at one end
+        ((0.0, 0.0), (1.0, 0.0), (1.0, 0.0), (2.0, 0.0), True),
+        ((0.0, 0.0), (0.0, 1.0), (0.0, 1.0), (0.0, 2.0), True),
+        ((0.0, 0.0), (1.0, 2.0), (1.0, 2.0), (3.0, 6.0), True),
+        # a point: on the other piece, at its end, beside it on its line, and off its line
+        ((0.5, 0.0), (0.5, 0.0), (0.0, 0.0), (1.0, 0.0), True),
+        ((1.0, 2.0), (1.0, 2.0), (0.0, 0.0), (1.0, 2.0), True),
+        ((2.0, 0.0), (2.0, 0.0), (0.0, 0.0), (1.0, 0.0), False),
+        ((0.5, 0.5), (0.5, 0.5), (0.0, 0.0), (1.0, 0.0), False),
     )
     columns = [np.array(values) for values in zip(*(sum(case[:4], ()) for case in cases))]
     expected = [case[4] for case in cases]
@@ -1032,12 +1059,64 @@ def test_the_predicate_of_a_crossing_by_hand() -> None:
     px, py, qx, qy, cx, cy, dx, dy = columns
     assert side_trees.crossing(cx, cy, dx, dy, px, py, qx, qy).tolist() == expected
     assert side_trees.crossing(qx, qy, px, py, dx, dy, cx, cy).tolist() == expected
-    # two pieces on one line: one over the other, and one apart from the other
-    over = [np.array([value]) for value in (0.0, 0.0, 2.0, 0.0, 1.0, 0.0, 3.0, 0.0)]
-    apart = [np.array([value]) for value in (0.0, 0.0, 1.0, 0.0, 2.0, 0.0, 3.0, 0.0)]
-    assert side_trees.crossing(*over).tolist() == meet(*over).tolist() == [True]
-    assert side_trees.crossing(*apart).tolist() == [True]
-    assert meet(*apart).tolist() == [False]
+    assert side_trees.crossing(px, py, qx, qy, dx, dy, cx, cy).tolist() == expected
+
+
+def straight_artery_with_short_last_pieces(way_x: float, way_y: float) -> Drawn:
+    """One artery of 12 um from its end at (0.1, 0.2) along a direction to its root 1 mm
+    away: its ten pieces at the end are 3 um long and its 97 others 10 um. Node 0 is its
+    end. The place of a node is one product and one sum of 64-bit numbers."""
+    along = np.concatenate([0.003 * np.arange(11), 0.03 + 0.01 * np.arange(1, 98)])
+    count = len(along)
+    return {
+        "x": 0.1 + way_x * along,
+        "y": 0.2 + way_y * along,
+        "radius": np.full(count, 0.006),
+        "vtype": np.full(count, ARTERY, dtype=np.int64),
+        "a": np.arange(count - 1),
+        "b": np.arange(1, count),
+    }
+
+
+def test_a_tree_goes_on_from_the_end_of_a_straight_vessel_whatever_its_pieces() -> None:
+    """A case by hand: a straight artery whose last pieces are 3 um long and whose
+    others are 10 um. The forced steps of the tree at its end go on in the direction of
+    the vessel, where no drawn piece lies; the search for crossings proposes the second
+    piece from the end, which lies on the line of those steps and apart from them. The
+    candidate is not refused and the tree stands: along x, along y, and in a hundred
+    slanted directions, in which the four differences of products are 0 but for their
+    last bits and the extents of the pieces decide."""
+    ways = [(1.0, 0.0), (0.0, 1.0), (-1.0, 0.0), (0.0, -1.0)]
+    for number in range(100):
+        way_x, way_y = float(3 + number), float(4 + 2 * number)
+        size = math.sqrt(way_x * way_x + way_y * way_y)
+        ways.append((way_x / size, way_y / size))
+    still = dataclasses.replace(RULE, rounds=0)
+    for way_x, way_y in ways:
+        vessel = straight_artery_with_short_last_pieces(way_x, way_y)
+        long = np.hypot(np.diff(vessel["x"]), np.diff(vessel["y"]))
+        assert abs(long[:10] - 0.003).max() < 1e-12 and abs(long[10:] - 0.01).max() < 1e-12
+        tree = grown(
+            vessel,
+            rule=still,
+            sends=only(vessel, 0),
+            allowed=everywhere,
+            box=(-1.5, 1.5, -1.5, 1.5),
+        )
+        record = tree.record
+        assert record["candidates"] == record["candidates_at_ends"] == 1, (way_x, way_y)
+        assert record["refused_for_a_crossing"] == 0, (way_x, way_y)
+        assert record["trees"] == 1 and tree.port_node.tolist() == [0], (way_x, way_y)
+        assert tree.port_tip.tolist() == [True] and tree.parent.tolist() == [-1, 0]
+        reach = np.array([RULE.step, 2 * RULE.step])
+        np.testing.assert_allclose(tree.x, 0.1 - way_x * reach, rtol=0, atol=1e-12)
+        np.testing.assert_allclose(tree.y, 0.2 - way_y * reach, rtol=0, atol=1e-12)
+    # the whole forest of such a vessel has the tree at its end, and crosses nothing
+    vessel = straight_artery_with_short_last_pieces(1.0, 0.0)
+    whole = grown(vessel, allowed=everywhere, box=(-1.5, 1.5, -1.5, 1.5))
+    assert 0 in whole.port_node.tolist() and whole.record["refused_for_a_crossing"] == 0
+    counted = crossings(whole, vessel)
+    assert [counted[what] for what in NO_CROSSING] == [0, 0, 0, 0]
 
 
 def test_the_count_of_crossings_finds_what_is_planted() -> None:
@@ -1135,10 +1214,13 @@ def test_a_candidate_whose_forced_step_crosses_a_drawn_piece_is_refused() -> Non
 
 def test_the_two_kinds_keep_their_distance(drawn: Drawn, forest: side_trees.Forest) -> None:
     """A tree keeps ``apart`` from the other kind: no arterial tree node lies within it
-    of a venous one, no grown node within it of a wall of the other kind, and no forced
-    node nearer to such a wall than ``forced_other``. A grown node keeps ``own_wall``
-    from the walls of its own kind, and two nodes of one kind are no nearer to each other
-    than ``near`` steps. The kinds come as near as they may."""
+    of a venous one, and no forced node lies nearer to a wall of the other kind than
+    ``forced_other``. A grown node keeps ``own_wall`` from the walls of its own kind, and
+    two nodes of one kind are no nearer to each other than ``near`` steps. The kinds
+    come as near as they may. No grown node of this forest lies within ``apart`` of a
+    wall of the other kind either, which is counted here and which in this tissue the
+    other rules see to: the rule of those walls is held by a case by hand,
+    ``test_a_grown_node_keeps_from_the_walls_of_the_other_kind``."""
     assert RULE.apart < least_between(forest, ARTERY, VEIN) < RULE.apart + 0.002
     forced = forest.born < 0
     for kind in (ARTERY, VEIN):
@@ -1196,6 +1278,272 @@ def test_a_forced_node_keeps_from_the_walls_of_the_other_kind() -> None:
     for kind in (ARTERY, VEIN):
         mine = ~forced & (free.vtype == kind)
         assert wall(free.x[mine], free.y[mine], vessels, 3 - kind).min() > RULE.apart
+
+
+def test_a_grown_node_keeps_from_the_walls_of_the_other_kind() -> None:
+    """A case by hand: an artery along y = 0 that ends 0.1 mm before a vein across its
+    way, and the tree that goes on from its end. The points of tissue near the vein ask
+    for no artery, and the tree steps towards the vein all the same: its grown nodes
+    stop ``apart`` from the wall of the vein, none nearer and the nearest within a step
+    of that."""
+    vessels = drawn_by_hand(
+        (
+            (ARTERY, 0.006, ((0.0, 0.0), (1.0, 0.0))),
+            (VEIN, 0.006, ((-0.1, -0.4), (-0.1, 0.4))),
+        ),
+        piece=0.01,
+    )
+    tree = grown(
+        vessels, sends=only(vessels, 0), allowed=everywhere, box=(-0.6, 1.2, -0.6, 0.6)
+    )
+    assert tree.port_node.tolist() == [0] and tree.port_tip.tolist() == [True]
+    made = tree.born >= 0
+    assert made.sum() > 200 and set(tree.vtype.tolist()) == {ARTERY}
+    from_the_vein = wall(tree.x[made], tree.y[made], vessels, VEIN)
+    assert RULE.apart < from_the_vein.min() < RULE.apart + RULE.step
+
+
+##############################################
+# Rules of the growth, each by a case        #
+##############################################
+
+
+def facing_ends(
+    first: int, second: int, gap: float, y: float = 0.0
+) -> tuple[Drawn, list[int]]:
+    """Two vessels of 12 um on the line of one y whose ends face each other, and their
+    two ends: the trees that go on from the ends have two forced nodes each, and the
+    last forced nodes of the two lie ``gap`` apart."""
+    half = 0.5 * gap + 2 * RULE.step
+    vessels = drawn_by_hand(
+        ((first, 0.006, ((-half, y), (-1.0, y))), (second, 0.006, ((half, y), (1.0, y)))),
+        piece=0.01,
+    )
+    as_b = np.bincount(vessels["b"], minlength=len(vessels["x"]))
+    ends = np.flatnonzero(as_b == 0).tolist()
+    assert len(ends) == 2 and vessels["x"][ends].tolist() == [-half, half]
+    return vessels, ends
+
+
+def test_the_forced_nodes_of_two_kinds_keep_apart_from_each_other() -> None:
+    """A case by hand: an artery and a vein on one line whose ends face each other, so
+    that the last forced nodes of the trees at the two ends lie 55 um apart. That is
+    nearer than ``apart`` and farther than ``port_gap``: the two candidates clash
+    because they are of two kinds, the one of lower rank goes and one tree stands. With
+    65 um between them both stand; and two arteries, or two veins, stand both with 55 um
+    between their forced nodes, which is farther than two ports of one kind keep."""
+    still = dataclasses.replace(RULE, rounds=0)
+    box = (-1.5, 1.5, -1.0, 1.0)
+    assert RULE.port_gap < 0.055 < RULE.apart < 0.065
+    for kinds, gap, trees in (
+        ((ARTERY, VEIN), 0.055, 1),
+        ((ARTERY, VEIN), 0.065, 2),
+        ((ARTERY, ARTERY), 0.055, 2),
+        ((VEIN, VEIN), 0.055, 2),
+    ):
+        vessels, ends = facing_ends(*kinds, gap)
+        forest = grown(
+            vessels, rule=still, sends=only(vessels, *ends), allowed=everywhere, box=box
+        )
+        record = forest.record
+        assert record["candidates"] == record["candidates_at_ends"] == 2, (kinds, gap)
+        assert record["barred_by_the_place"] == record["refused_for_a_crossing"] == 0
+        assert (record["lost_a_clash"], record["trees"]) == (2 - trees, trees), (kinds, gap)
+        if trees == 2:
+            last = forest.x[forest.parent >= 0]
+            assert abs(last[0] - last[1]) == pytest.approx(gap, abs=1e-12)
+            assert sorted(forest.port_node.tolist()) == ends
+        else:
+            cells = tissue.cell_names(vessels["x"][ends], vessels["y"][ends])
+            stream = tissue.STREAMS["side_tree_rank"]
+            rank = tissue.hash01(KEY, stream, vessels["vtype"][ends], *cells)
+            assert rank[0] != rank[1]
+            assert forest.port_node.tolist() == [ends[int(np.argmax(rank))]]
+
+
+def test_two_new_nodes_of_one_turn_do_not_both_stay_and_the_lower_rank_goes() -> None:
+    """A case by hand, with a number of the rule under which a tree goes straight on
+    (``straight`` a billion: a node steps in its own direction whatever pulls it). Two
+    arteries on one line whose ends face each other: the trees at the two ends run
+    towards each other, a step a round each, and after two rounds their tips stand 25 um
+    apart. In the third round each tip would lay a node, the two 5 um from each other:
+    nearer than ``near`` steps, and each farther than that from every node that stands.
+    They do not both stay. One node is laid: that of the tip whose new node has the
+    higher rank, a hash of the name that the node is given. On the two lines of this
+    case the tip that stands first in the forest wins once and loses once: no order of
+    rows decides."""
+    straight_on = dataclasses.replace(RULE, straight=1e9)
+    streams = tissue.STREAMS
+    winners = []
+    for y in (0.0, 0.3):
+        vessels, ends = facing_ends(ARTERY, ARTERY, 0.065, y)
+        given = dict(
+            sends=only(vessels, *ends), allowed=everywhere, box=(-1.5, 1.5, -1.0, 1.0)
+        )
+        before = grown(vessels, rule=dataclasses.replace(straight_on, rounds=2), **given)
+        assert before.born.tolist() == [-1, -1, -1, -1, 0, 0, 1, 1]
+        tips = np.flatnonzero(before.born == 1)
+        np.testing.assert_allclose(
+            np.sort(before.x[tips]), [-0.0125, 0.0125], rtol=0, atol=1e-9
+        )
+        np.testing.assert_allclose(before.y, y, rtol=0, atol=1e-9)
+        # the names and the ranks that the next nodes of the two tips are given: neither
+        # tip has a child yet
+        name = tissue.hash_u64(
+            before.name[tips], streams["side_tree_node"], np.zeros(2, dtype=np.int64)
+        )
+        rank = tissue.hash01(name, streams["side_tree_rank"], 0)
+        assert rank[0] != rank[1]
+        winner = int(np.argmax(rank))
+
+        after = grown(vessels, rule=dataclasses.replace(straight_on, rounds=3), **given)
+        assert after.born.tolist() == before.born.tolist() + [2]
+        assert np.array_equal(after.x[:8], before.x) and np.array_equal(after.y[:8], before.y)
+        assert np.array_equal(after.name[:8], before.name)
+        assert after.parent[8] == tips[winner] and after.name[8] == name[winner]
+        # the node that is laid stands a step from its tip towards the other tip, where
+        # the node of the other tip would stand 5 um from it
+        towards = np.sign(before.x[tips[1 - winner]] - before.x[tips[winner]])
+        laid = before.x[tips[winner]] + towards * RULE.step
+        not_laid = before.x[tips[1 - winner]] - towards * RULE.step
+        assert after.x[8] == pytest.approx(laid, abs=1e-9)
+        assert abs(laid - not_laid) == pytest.approx(0.005, abs=1e-9)
+        assert abs(laid - not_laid) < RULE.near * RULE.step < abs(laid - before.x[tips]).min()
+        winners.append(winner)
+    assert sorted(winners) == [0, 1]
+
+
+def planted(points: tuple[tuple[float, float], ...]) -> side_trees.Mask:
+    """A mask for tissue whose asking points are planted by hand: a tree may stand within
+    20 um of the x axis left of the origin, where a lattice of 50 um without jitter has
+    no point, and a point may ask within 1 um of each of the places that are given."""
+
+    def allowed(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+        fine = (np.abs(py) < 0.02) & (px < 0.0)
+        for x, y in points:
+            fine |= (np.abs(px - x) < 0.001) & (np.abs(py - y) < 0.001)
+        return fine
+
+    return allowed
+
+
+def test_a_node_does_not_grow_where_its_pulls_nearly_cancel_or_turn_it_back() -> None:
+    """Cases by hand, in tissue whose asking points are planted: the lattice has a pitch
+    of 50 um and no jitter, so a point is the middle of its cell, and the mask lets a
+    point ask at the places that are given and nowhere else. A tree goes on from the end
+    of an artery at (0.005, 0) along -x, and ``straight`` is 0, so a node steps along
+    the sum of its pulls alone.
+
+    ``weak``: two points pull the tip at (-0.015, 0), from (-0.025, 0.075) and from
+    (-0.025, -0.075). The sum of the two unit pulls is 0.26 long, which is less than
+    ``weak`` (0.2) for each of the two: the tip does not grow. From (-0.075, 0.075) and
+    (-0.075, -0.075) the sum is 1.25 long, and the tip steps straight on; and with
+    ``weak`` 0.1 the first two points make it step as well.
+
+    ``back``: with one child at the most, a tree of three forced nodes is pulled at its
+    tip alone, at (-0.025, 0). A point at (0.025, 0.075) lies behind the tip: the cosine
+    of the pull with the direction of the tip is -0.55, below ``back`` (-0.3), and the
+    tip does not grow. A point at (-0.025, 0.075), straight beside the tip, makes it
+    step sideways; and with ``back`` -0.6 the point behind makes it step back."""
+    artery = drawn_by_hand(((ARTERY, 0.006, ((0.005, 0.0), (1.005, 0.0))),), piece=0.01)
+    box = (-0.5, 1.5, -0.5, 0.5)
+    base = dataclasses.replace(RULE, pitch=0.05, jitter=0.0, straight=0.0, rounds=1)
+
+    def tree(rule: side_trees.Rule, *points: tuple[float, float]) -> side_trees.Forest:
+        forest = grown(
+            artery, rule=rule, sends=only(artery, 0), allowed=planted(points), box=box
+        )
+        record = forest.record
+        assert record["asking_points_allowed"] == len(points)
+        assert record["asking_at_first"][ARTERY] == len(points)
+        assert record["forced_nodes"] == rule.tip_steps and record["trees"] == 1
+        return forest
+
+    near_the_tip = ((-0.025, 0.075), (-0.025, -0.075))
+    ahead = ((-0.075, 0.075), (-0.075, -0.075))
+    # how long the sum of the two unit pulls is, from 10 um and from 60 um ahead of the tip
+    nearly_none = 2 * 0.01 / math.hypot(0.01, 0.075)
+    much = 2 * 0.06 / math.hypot(0.06, 0.075)
+    assert 2 * 0.1 < nearly_none < 2 * RULE.weak < much
+    weak = tree(base, *near_the_tip)
+    assert weak.x.tolist() == pytest.approx([-0.005, -0.015], abs=1e-12)
+    assert weak.record["grown_by_round"] == [0] and weak.born.tolist() == [-1, -1]
+    for rule, points in ((base, ahead), (dataclasses.replace(base, weak=0.1), near_the_tip)):
+        on = tree(rule, *points)
+        assert on.born.tolist() == [-1, -1, 0] and on.parent.tolist() == [-1, 0, 1]
+        assert on.x.tolist() == pytest.approx([-0.005, -0.015, -0.025], abs=1e-12)
+        assert on.y.tolist() == pytest.approx([0.0, 0.0, 0.0], abs=1e-12)
+
+    one_child = dataclasses.replace(base, children=1, tip_steps=3)
+    behind, beside = (0.025, 0.075), (-0.025, 0.075)
+    cosine = -0.05 / math.hypot(0.05, 0.075)
+    assert -0.6 < cosine < RULE.back < 0.0
+    back = tree(one_child, behind)
+    assert back.x.tolist() == pytest.approx([-0.005, -0.015, -0.025], abs=1e-12)
+    assert back.record["grown_by_round"] == [0] and back.born.tolist() == [-1, -1, -1]
+    sideways = tree(one_child, beside)
+    assert sideways.born.tolist() == [-1, -1, -1, 0] and sideways.parent[3] == 2
+    assert (sideways.x[3], sideways.y[3]) == pytest.approx((-0.025, 0.01), abs=1e-12)
+    turned = tree(dataclasses.replace(one_child, back=-0.6), behind)
+    assert turned.born.tolist() == [-1, -1, -1, 0] and turned.parent[3] == 2
+    step = RULE.step / math.hypot(0.05, 0.075)
+    assert (turned.x[3], turned.y[3]) == pytest.approx(
+        (-0.025 + 0.05 * step, 0.075 * step), abs=1e-12
+    )
+
+
+def test_a_side_tree_leaves_a_vessel_of_exactly_the_least_lumen() -> None:
+    """A case by hand: an artery whose lumen is exactly ``port_min_um``, 10 um. A side
+    tree leaves a vessel of 10 um and more: this artery sends trees from its sides, from
+    the nodes from which an artery of 10.2 um sends them; an artery of 9.99 um sends a
+    tree from its end alone."""
+    still = dataclasses.replace(RULE, rounds=0)
+    assert 2e3 * 0.005 == RULE.port_min_um == 10.0
+    at_sides = {}
+    for radius in (0.005, 0.0051, 0.004995):
+        artery = drawn_by_hand(((ARTERY, radius, ((0.0, 0.0), (2.0, 0.0))),), piece=0.01)
+        forest = grown(artery, rule=still, allowed=everywhere, box=(-0.5, 2.5, -0.5, 0.5))
+        record = forest.record
+        assert record["candidates_at_ends"] == 1 and forest.port_tip.sum() == 1
+        at_sides[radius] = (
+            record["candidates"] - 1,
+            sorted(forest.port_node[~forest.port_tip].tolist()),
+        )
+    assert at_sides[0.005][0] >= 10 and len(at_sides[0.005][1]) >= 5
+    assert at_sides[0.005] == at_sides[0.0051]
+    assert at_sides[0.004995] == (0, [])
+
+
+def test_the_search_for_crossings_reaches_pieces_that_cross_at_their_ends() -> None:
+    """A case by hand for how far the search for crossings reaches: half a step and half
+    the longest drawn piece, the farthest that the middle of a forced step lies from the
+    middle of a drawn piece which it crosses. An artery along y = 0 in pieces of 10 um,
+    and a second artery that comes down on it and ends above it, half a um from the end
+    of a piece. The second forced step of the tree at that end crosses the piece half a
+    um from the end of the piece and half a um from its own beginning or its own end:
+    the two middles lie 6.4 um apart, farther than a search of half that reach finds.
+    The candidate is refused for the crossing."""
+    for x, above in ((0.5095, 0.0105), (0.5005, 0.0105), (0.5095, 0.0195)):
+        vessels = drawn_by_hand(
+            (
+                (ARTERY, 0.006, ((0.0, 0.0), (1.0, 0.0))),
+                (ARTERY, 0.006, ((x, above), (x, 0.6))),
+            ),
+            piece=0.01,
+        )
+        (end,) = np.flatnonzero((vessels["x"] == x) & (vessels["y"] == above)).tolist()
+        long = np.hypot(
+            vessels["x"][vessels["a"]] - vessels["x"][vessels["b"]],
+            vessels["y"][vessels["a"]] - vessels["y"][vessels["b"]],
+        )
+        reach = 0.5 * RULE.step + 0.5 * float(long.max())
+        middles = math.hypot(x - 0.505, above - 1.5 * RULE.step)
+        assert 0.5 * reach < middles < reach and long.max() == pytest.approx(0.01, abs=1e-12)
+        record = grown(vessels, sends=only(vessels, end), allowed=everywhere).record
+        assert record["candidates"] == record["candidates_at_ends"] == 1, (x, above)
+        assert record["barred_by_the_place"] == record["lost_a_clash"] == 0
+        assert record["refused_for_a_crossing_alone_at_ends"] == 1, (x, above)
+        assert record["trees"] == 0, (x, above)
 
 
 ##############################################
@@ -1594,6 +1942,7 @@ def on_two_axes(drawn: Drawn) -> Drawn:
 
 
 FINITE_PLACE = "of the drawn vessels is a finite place; node"
+FAR_PLACE = r"of the drawn vessels is a place within 1e\+06 mm of zero; node"
 RADIUS = "'radius' of the drawn vessels is a finite number above 0; node 2 has"
 VTYPE = r"'vtype' of the drawn vessels is 1 \(artery\) or 2 \(vein\); node 4 has"
 NAMES_A_NODE = "of the drawn vessels names a node, 0 to 11; piece 3 names"
@@ -1608,6 +1957,9 @@ VESSELS_REFUSED: dict[str, tuple[Change, str]] = {
     "an x without end": (put("x", 3, np.inf), f"'x' {FINITE_PLACE} 3 has"),
     "a y that is no number": (put("y", [4, 9], np.nan), f"'y' {FINITE_PLACE} 4 has"),
     "a y without end": (put("y", 4, -np.inf), f"'y' {FINITE_PLACE} 4 has"),
+    "an x beyond every retina": (put("x", [3, 7], 1e300), f"'x' {FAR_PLACE} 3 has"),
+    "an x a little too far": (put("x", 5, -1.000001e6), f"'x' {FAR_PLACE} 5 has"),
+    "a y beyond every retina": (put("y", [4, 9], -1e300), f"'y' {FAR_PLACE} 4 has"),
     "a radius of 0": (put("radius", [2, 8], 0.0), RADIUS),
     "a radius below 0": (put("radius", 2, -0.01), RADIUS),
     "a radius that is no number": (put("radius", 2, np.nan), RADIUS),
@@ -1639,10 +1991,11 @@ VESSELS_REFUSED: dict[str, tuple[Change, str]] = {
 def test_drawn_vessels_that_are_none_are_refused_by_name(what: str) -> None:
     """``grow`` refuses drawn vessels that are none, with the name of the entry and the
     first row that has it: arrays of other lengths than they must have, a place that is
-    not finite, a radius that is not above 0, a vessel type that is neither 1 nor 2, a
-    piece that names a node which is not there, two drawn nodes of one kind at one
-    place, a node that is the end away from the root of two pieces, and arrays that are
-    no numbers along one axis."""
+    not finite or lies farther than a million mm from zero (where the arithmetic of the
+    growth would raise while numpy raises), a radius that is not above 0, a vessel type
+    that is neither 1 nor 2, a piece that names a node which is not there, two drawn
+    nodes of one kind at one place, a node that is the end away from the root of two
+    pieces, and arrays that are no numbers along one axis."""
     change, message = VESSELS_REFUSED[what]
     vessels = little()
     assert (len(vessels["x"]), len(vessels["a"])) == (12, 10)
@@ -1664,9 +2017,52 @@ def test_what_drawn_vessels_may_be() -> None:
     whole = put("y", slice(6, 12), 1.0)(vessels)
     whole["y"] = whole["y"].astype(np.int64)
     same_forest(grown(whole), grown(put("y", slice(6, 12), 1.0)(vessels)))
+    # a place a million mm from zero is taken, in a box that holds no asking point
+    far_x = np.tile(1e6 - 0.0078125 * np.arange(5, -1, -1), 2)
+    far = put("x", slice(0, 12), far_x)(vessels)
+    assert far["x"].max() == 1e6 and far["x"].min() == 1e6 - 5 * 0.0078125
+    assert grown(far, box=(0.0, 0.0, 0.0, 0.0)).record["drawn_nodes"] == 12
+
+
+def answers_nothing(px: np.ndarray, py: np.ndarray) -> None:
+    """A mask that is a function and gives no answer."""
+
+
+def answers_for_fewer(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    return np.ones(len(px) - 1, dtype=bool)
+
+
+def answers_on_two_axes(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    return np.ones((len(px), 1), dtype=bool)
+
+
+def answers_once(px: np.ndarray, py: np.ndarray) -> bool:
+    return True
+
+
+def answers_with_twos(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    return np.full(len(px), 2.0)
+
+
+def answers_with_no_number(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    answer = np.ones(len(px))
+    answer[1] = np.nan
+    return answer
+
+
+def answers_with_text(px: np.ndarray, py: np.ndarray) -> str:
+    return "everywhere"
+
+
+def answers_with_words(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+    return np.full(len(px), "yes")
 
 
 BOX_REFUSED = "'box' of the side trees is four finite numbers x0, x1, y0, y1 with x0 <= x1"
+NO_ANSWER = (
+    "'allowed' of the side trees answers with one truth value for every place that it is "
+    r"asked, as an array of booleans, or of 0 and 1, of the shape \(\d+,\); "
+)
 GROW_REFUSED = {
     "a box of three numbers": ({"box": (0.0, 1.0, 0.0)}, BOX_REFUSED),
     "a box inside out in x": ({"box": (1.0, 0.0, 0.0, 1.0)}, BOX_REFUSED),
@@ -1700,10 +2096,52 @@ GROW_REFUSED = {
         r"Number 'step' of the rule of the side trees \(1e-06\) gives a port more than "
         "1000 forced nodes",
     ),
+    "a step of numpy that is next to nothing": (
+        {"rule": dataclasses.replace(RULE, step=np.float64(1e-320))},
+        r"Number 'step' of the rule of the side trees \(1e-320\) gives a port more than "
+        "1000 forced nodes",
+    ),
     "a pitch that lays too many asking points": (
         {"rule": dataclasses.replace(RULE, pitch=1e-4)},
         r"Number 'pitch' of the rule of the side trees \(0.0001\) lays more than "
-        "67108864 asking points in the box",
+        "16777216 asking points in the box",
+    ),
+    "a pitch of numpy that is next to nothing": (
+        {"rule": dataclasses.replace(RULE, pitch=np.float64(1e-320))},
+        r"Number 'pitch' of the rule of the side trees \(1e-320\) lays more than "
+        "16777216 asking points in the box",
+    ),
+    "a mask that answers nothing": (
+        {"allowed": answers_nothing},
+        NO_ANSWER + r"got NoneType, as an array of the type object and the shape \(\)",
+    ),
+    "a mask that answers for fewer places": (
+        {"allowed": answers_for_fewer},
+        NO_ANSWER + r"got ndarray, as an array of the type bool and the shape \(\d+,\)",
+    ),
+    "a mask that answers on two axes": (
+        {"allowed": answers_on_two_axes},
+        NO_ANSWER + r"got ndarray, as an array of the type bool and the shape \(\d+, 1\)",
+    ),
+    "a mask that answers once for all places": (
+        {"allowed": answers_once},
+        NO_ANSWER + r"got bool, as an array of the type bool and the shape \(\)",
+    ),
+    "a mask that answers with numbers that are no truth values": (
+        {"allowed": answers_with_twos},
+        NO_ANSWER + r"place 0 got",
+    ),
+    "a mask that answers with what is no number": (
+        {"allowed": answers_with_no_number},
+        NO_ANSWER + r"place 1 got",
+    ),
+    "a mask that answers with text": (
+        {"allowed": answers_with_text},
+        NO_ANSWER + r"got str, as an array of the type <U10 and the shape \(\)",
+    ),
+    "a mask that answers with a word for every place": (
+        {"allowed": answers_with_words},
+        NO_ANSWER + r"got ndarray, as an array of the type <U3 and the shape \(\d+,\)",
     ),
 }
 
@@ -1714,10 +2152,32 @@ def test_what_grow_cannot_use_is_refused_by_name(what: str) -> None:
     numbers with x0 <= x1 and y0 <= y1, a key that is no ``numpy.uint64``, a mask that
     is no function, numbers of the rule that are no ``Rule``, ``sends`` that is not one
     truth value per drawn node, and two numbers with which a forest would take memory
-    without bound."""
+    without bound, also where they are numbers of numpy so small that a quotient by them
+    would raise while numpy raises. And it holds what the mask answers where it asks:
+    one truth value for every place, as an array of booleans or of 0 and 1 of the shape
+    of the places. A function that returns nothing, an answer for another number of
+    places, numbers that are no truth values and text are refused by the name of the
+    mask."""
     given, message = GROW_REFUSED[what]
     with pytest.raises(ValueError, match=message):
         grown(little(), **given)
+
+
+def test_what_a_mask_may_answer(drawn: Drawn, forest: side_trees.Forest) -> None:
+    """Taken: truth values, 0 and 1 as whole numbers or as fractions, and a list of
+    them. Each gives the forest that the booleans give."""
+
+    def as_whole_numbers(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+        return outside_the_zone(px, py).astype(np.int64)
+
+    def as_fractions(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+        return outside_the_zone(px, py).astype(np.float64)
+
+    def as_a_list(px: np.ndarray, py: np.ndarray) -> list[bool]:
+        return outside_the_zone(px, py).tolist()
+
+    for answer in (as_whole_numbers, as_fractions, as_a_list):
+        same_forest(grown(drawn, allowed=answer), forest)
 
 
 RULE_REFUSED = (
@@ -1740,6 +2200,10 @@ RULE_REFUSED = (
     ("rounds", -1, "is a whole number of 0 or more"),
     ("rounds", 60.0, "is a whole number of 0 or more"),
     ("rounds", True, "is a whole number of 0 or more"),
+    ("rounds", 1001, "is at most 1000"),
+    ("rounds", 10**12, "is at most 1000"),
+    ("lumen_port_share", 1.000001, "is at most 1, the whole lumen of the drawn vessel"),
+    ("lumen_port_share", 5.0, "is at most 1, the whole lumen of the drawn vessel"),
     ("children", 0, "is a whole number of 1 or more"),
     ("tip_steps", 0, "is a whole number of 1 or more"),
     ("tip_steps", 2.5, "is a whole number of 1 or more"),
@@ -1754,7 +2218,8 @@ def test_a_number_with_which_no_forest_can_be_grown_is_refused_by_name(
     name: str, value: Any, words: str
 ) -> None:
     """The record of the numbers refuses, when it is made, a number with which no forest
-    can be grown, by the name of the number."""
+    can be grown, by the name of the number: among them more than 1,000 rounds, and a
+    tree that is wider at a side than the vessel which it leaves."""
     with pytest.raises(ValueError, match=f"Number '{name}' of the rule of the side trees"):
         side_trees.Rule(**{name: value})
     with pytest.raises(ValueError, match=words):
@@ -1764,8 +2229,9 @@ def test_a_number_with_which_no_forest_can_be_grown_is_refused_by_name(
 def test_the_record_of_the_numbers_and_what_it_takes() -> None:
     """Every number of the record is refused by its name when it is given as text; the
     thinnest piece of a kind is not above its widest; the record cannot be written to; a
-    name that it does not have is a ``TypeError`` of the record. Taken: no round at all,
-    a share that goes back, numbers of numpy, and whole numbers for lengths."""
+    name that it does not have is a ``TypeError`` of the record. Taken: no round at all
+    and a thousand rounds, a share that goes back, the whole lumen of a drawn vessel at a
+    side, numbers of numpy, and whole numbers for lengths."""
     for name in THE_NUMBERS_OF_THE_RULE:
         with pytest.raises(ValueError, match=f"Number '{name}' of the rule"):
             side_trees.Rule(**{name: "1"})
@@ -1785,10 +2251,36 @@ def test_the_record_of_the_numbers_and_what_it_takes() -> None:
         rounds=0, back=-1.0, straight=-0.5, pull=np.float64(0.2), children=np.int64(3), near=1
     )
     assert (taken.rounds, taken.back, taken.near) == (0, -1.0, 1)
+    most = side_trees.Rule(rounds=1000, lumen_port_share=1.0)
+    assert (most.rounds, most.lumen_port_share) == (1000, 1.0)
     assert side_trees.Rule(lumen_lo_vein=2.0, lumen_hi_vein=2.0).lumen_hi_vein == 2.0
     assert RULE == side_trees.Rule() and RULE != taken
 
 
+def put_in(values: tuple[float, ...], rows: list[int], value: float) -> np.ndarray:
+    """Numbers as an array, with one value at some rows."""
+    column = np.array(values, dtype=float)
+    column[rows] = value
+    return column
+
+
+def cuts_with(**entries: Any) -> dict[str, np.ndarray]:
+    """The forest of the cuts as a mapping of arrays, with entries in the place of its
+    own; an entry that is given as None is left out."""
+    forest, _, _ = forest_for_the_cuts()
+    for entry, values in entries.items():
+        if values is None:
+            del forest[entry]
+        else:
+            forest[entry] = np.asarray(values)
+    return forest
+
+
+BEYOND_OF_THE_CUTS = tuple(forest_for_the_cuts()[0]["beyond"].tolist())
+NO_BEYOND = (
+    "'beyond' of the side trees is a finite number above 0, the tree beyond a piece with "
+    "the piece itself; node"
+)
 NO_CAPILLARY = "'capillary_lumen' of the side trees is one finite number above 0, mm; got"
 LUMENS_REFUSED = {
     "a capillary lumen of 0": ({"capillary_lumen": 0.0}, NO_CAPILLARY),
@@ -1818,6 +2310,53 @@ LUMENS_REFUSED = {
         {"rule": {"lumen_unit": 0.025}},
         "The numbers of the side trees are a side_trees.Rule, or None",
     ),
+    "a beyond that is no number": (
+        {"forest": cuts_with(beyond=put_in(BEYOND_OF_THE_CUTS, [3, 7], np.nan))},
+        f"{NO_BEYOND} 3 has",
+    ),
+    "a beyond of 0": (
+        {"forest": cuts_with(beyond=put_in(BEYOND_OF_THE_CUTS, [5, 9], 0.0))},
+        f"{NO_BEYOND} 5 has",
+    ),
+    "a beyond below 0": (
+        {"forest": cuts_with(beyond=put_in(BEYOND_OF_THE_CUTS, [1], -0.01))},
+        f"{NO_BEYOND} 1 has",
+    ),
+    "a beyond without end": (
+        {"forest": cuts_with(beyond=put_in(BEYOND_OF_THE_CUTS, [2], np.inf))},
+        f"{NO_BEYOND} 2 has",
+    ),
+    "a beyond that is text": (
+        {"forest": cuts_with(beyond=[str(value) for value in BEYOND_OF_THE_CUTS])},
+        r"'beyond' of the side trees is one number per node \(12\); got an array of the "
+        "type <U",
+    ),
+    "a beyond of truth values": (
+        {"forest": cuts_with(beyond=[True] * 12)},
+        r"'beyond' of the side trees is one number per node \(12\).*type bool",
+    ),
+    "a beyond of another length": (
+        {"forest": cuts_with(beyond=BEYOND_OF_THE_CUTS[:-1])},
+        r"'beyond' of the side trees is one number per node \(12\).*shape \(11,\)",
+    ),
+    "a forest without what lies beyond": (
+        {"forest": cuts_with(beyond=None)},
+        "'forest' of the side trees has an entry 'beyond', which is read here; the "
+        "mapping that was given lacks it",
+    ),
+    "a forest that does not say which trees go on from an end": (
+        {"forest": cuts_with(port_tip=None)},
+        "'forest' of the side trees has an entry 'port_tip', which is read here",
+    ),
+    "no forest": (
+        {"forest": None},
+        "'forest' of the side trees is a side_trees.Forest or a mapping of its arrays, as "
+        "a saved forest is; got NoneType",
+    ),
+    "a list for a forest": (
+        {"forest": [BEYOND_OF_THE_CUTS]},
+        "'forest' of the side trees is a side_trees.Forest or a mapping.*got list",
+    ),
 }
 
 
@@ -1825,12 +2364,145 @@ LUMENS_REFUSED = {
 def test_what_the_lumens_cannot_use_is_refused_by_name(what: str) -> None:
     """``lumens`` refuses, with the name of the argument, a capillary lumen that is not
     one finite number above 0, port radii that are not one finite number above 0 for
-    every tree, and numbers of the rule that are no ``Rule``."""
+    every tree, numbers of the rule that are no ``Rule``, what is neither a forest nor a
+    mapping of its arrays, a mapping that lacks an entry that is read, and a ``beyond``
+    that is not one finite number above 0 for every node."""
     given, message = LUMENS_REFUSED[what]
-    forest, _, _ = forest_for_the_cuts()
-    asked = {"capillary_lumen": CAPILLARY, "port_radius": np.full(5, 0.02), **given}
+    asked = {
+        "forest": cuts_with(),
+        "capillary_lumen": CAPILLARY,
+        "port_radius": np.full(5, 0.02),
+        **given,
+    }
     with pytest.raises(ValueError, match=message):
-        side_trees.lumens(forest, **asked)
+        side_trees.lumens(**asked)
+
+
+def test_the_lumens_end_whatever_they_are_given() -> None:
+    """A forest of three nodes that is written out by hand, as a saved forest is, with a
+    ``beyond`` that is no number: it is refused by name before the lumens are handed
+    down from piece to piece, where a number that is not equal to itself would never
+    come to rest. Without that door this test fails for want of an error, because the
+    passes are counted. And parents that run in a ring, which growth never gives, come
+    to rest as well: every node of the ring has the least lumen of the ring. A forest of
+    nothing has no lumen."""
+    forest = by_hand(
+        vtype=[ARTERY, ARTERY, ARTERY],
+        tree=[0, 0, 0],
+        parent=[-1, 0, 1],
+        beyond=[0.03, np.nan, 0.01],
+        port_tip=[True],
+    )
+    with pytest.raises(ValueError, match=f"{NO_BEYOND} 1 has"):
+        side_trees.lumens(forest, CAPILLARY, np.array([0.02]))
+    forest["beyond"] = np.array([0.03, 0.02, 0.01])
+    assert (np.diff(side_trees.lumens(forest, CAPILLARY, np.array([0.02]))) <= 0).all()
+
+    unit = RULE.lumen_unit
+    ring = by_hand(
+        vtype=[ARTERY] * 5,
+        tree=[0] * 5,
+        parent=[4, 0, 1, 2, 3],
+        beyond=[27 * unit, 8 * unit, 27 * unit, 0.4 * unit, 27 * unit],
+        port_tip=[True],
+    )
+    lumen = side_trees.lumens(ring, CAPILLARY, np.array([0.02]))
+    assert lumen.tolist() == [LO[ARTERY]] * 5
+
+    nothing = {entry: np.zeros(0, dtype=np.int64) for entry in ("vtype", "tree", "parent")}
+    nothing.update(beyond=np.zeros(0), port_tip=np.zeros(0, dtype=bool))
+    assert side_trees.lumens(nothing, CAPILLARY, np.zeros(0)).shape == (0,)
+
+
+LATTICE_REFUSED = {
+    "a pitch of 0": ({"pitch": 0.0}, "'pitch' of the asking lattice of the side trees is"),
+    "a pitch below 0": ({"pitch": -0.025}, "'pitch' of the asking lattice.*above 0, mm"),
+    "a pitch that is no number": ({"pitch": np.nan}, "'pitch' of the asking lattice"),
+    "a pitch without end": ({"pitch": np.inf}, "'pitch' of the asking lattice"),
+    "a pitch that is text": ({"pitch": "0.025"}, "'pitch' of the asking lattice.*'0.025'"),
+    "a pitch that is a truth value": ({"pitch": True}, "'pitch' of the asking lattice"),
+    "a pitch beyond every 64-bit number": ({"pitch": 10**400}, "'pitch' of the asking"),
+    "no pitch": ({"pitch": None}, "'pitch' of the asking lattice.*got None"),
+    "a pitch that lays too many points": (
+        {"pitch": 1e-4},
+        r"'pitch' of the asking lattice of the side trees \(0.0001\) lays more than "
+        "16777216 asking points in the box",
+    ),
+    "a pitch of numpy that is next to nothing": (
+        {"pitch": np.float64(1e-320)},
+        r"'pitch' of the asking lattice of the side trees \(.*1e-320.*\) lays more than",
+    ),
+    "a jitter below 0": ({"jitter": -0.1}, "'jitter' of the asking lattice.*from 0 to 0.5"),
+    "a jitter above a half": ({"jitter": 0.6}, "'jitter' of the asking lattice"),
+    "a jitter of 5": ({"jitter": 5}, "'jitter' of the asking lattice.*got 5"),
+    "a jitter that is no number": ({"jitter": np.nan}, "'jitter' of the asking lattice"),
+    "a jitter that is text": ({"jitter": "0.5"}, "'jitter' of the asking lattice.*'0.5'"),
+    "a jitter that is a truth value": ({"jitter": False}, "'jitter' of the asking lattice"),
+    "a box inside out": ({"box": (1.0, 0.0, 0.0, 1.0)}, BOX_REFUSED),
+}
+
+
+@pytest.mark.parametrize("what", list(LATTICE_REFUSED))
+def test_what_the_asking_lattice_cannot_use_is_refused_by_name(what: str) -> None:
+    """``asking_lattice`` has doors of its own: a pitch that is not one finite number
+    above 0, a jitter that is not one finite number from 0 to 0.5, text and a truth
+    value for either, a box that is none, and a pitch that lays more than 2^24 points in
+    the box are refused by name, before an array is made and also while numpy raises."""
+    given, message = LATTICE_REFUSED[what]
+    asked = {"key": KEY, "pitch": RULE.pitch, "box": BOX, "jitter": RULE.jitter, **given}
+    with pytest.raises(ValueError, match=message):
+        side_trees.asking_lattice(**asked)
+
+
+def test_what_the_asking_lattice_takes() -> None:
+    """Taken: numbers of numpy and whole numbers for the pitch and the jitter, which give
+    the points that the same numbers of Python give. The bound on the points is 2^24: a
+    box of 4,092 by 4,091 cells, which with the five more each way that the count takes
+    are 4,097 by 4,096, is refused before an array is made."""
+    box = (0.0, 6.0, -2.0, 3.0)
+    x, y = side_trees.asking_lattice(KEY, 0.5, box, 0.25)
+    assert len(x) == 120
+    for pitch, jitter in ((np.float64(0.5), np.float64(0.25)), (np.float32(0.5), 0.25)):
+        px, py = side_trees.asking_lattice(KEY, pitch, box, jitter)
+        assert np.array_equal(px, x) and np.array_equal(py, y)
+    wx, wy = side_trees.asking_lattice(KEY, 1, box, 0)
+    assert sorted(wx.tolist()) == sorted([0.5, 1.5, 2.5, 3.5, 4.5, 5.5] * 5)
+    assert sorted(wy.tolist()) == sorted([-1.5, -0.5, 0.5, 1.5, 2.5] * 6)
+    assert (4091 + 5) ** 2 == 2**24 == 16_777_216
+    with pytest.raises(ValueError, match="lays more than 16777216 asking points"):
+        side_trees.asking_lattice(KEY, 1.0, (0.0, 4092.0, 0.0, 4091.0), 0.5)
+
+
+def test_what_the_cuts_cannot_use_is_refused_by_name() -> None:
+    """Both cuts refuse by name what is neither a forest nor a mapping of its arrays, a
+    mapping that lacks an entry that they read, drawn arrays of two lengths or on two
+    axes, and a box that is none. An entry that they do not read may be missing, and
+    what the arrays hold they take as given."""
+    forest, drawn, box = forest_for_the_cuts()
+    given = (drawn["x"], drawn["y"], drawn["vtype"])
+    one_length = "'drawn_x', 'drawn_y' and 'drawn_vtype' of the side trees have one entry"
+    for cut in (side_trees.cut, side_trees.cut_by_node):
+        with pytest.raises(ValueError, match="'forest' of the side trees is a side_trees"):
+            cut(None, *given, box)
+        for entry in ("born", "port_vtype", "parent", "along"):
+            lacks = f"'forest' of the side trees has an entry '{entry}', which is read here"
+            with pytest.raises(ValueError, match=lacks):
+                cut(cuts_with(**{entry: None}), *given, box)
+        for short in range(3):
+            arrays = [
+                values[:-1] if number == short else values
+                for number, values in enumerate(given)
+            ]
+            with pytest.raises(ValueError, match=f"{one_length} per drawn node along one"):
+                cut(forest, *arrays, box)
+        with pytest.raises(ValueError, match=r"got the shapes \(5, 1\), \(5,\) and \(5,\)"):
+            cut(forest, given[0].reshape(5, 1), given[1], given[2], box)
+        with pytest.raises(ValueError, match=BOX_REFUSED):
+            cut(forest, *given, (0.4, 1.6, 0.5))
+        without = cuts_with(port_tip=None)
+        assert np.array_equal(
+            cut(without, *given, box)["of_forest"], cut(forest, *given, box)["of_forest"]
+        )
 
 
 ##############################################
@@ -1865,7 +2537,7 @@ PUBLIC = {
 # rule decides with sums, products, quotients and square roots.
 NOT_OF_THE_RULE = {
     *("hypot", "sin", "cos", "tan", "arctan", "arctan2", "arcsin", "arccos", "exp"),
-    *("log", "log2", "log10", "power", "float_power", "dot", "matmul", "einsum"),
+    *("log", "log2", "log10", "power", "float_power", "pow", "dot", "matmul", "einsum"),
     *("linalg", "deg2rad", "radians", "pi", "math"),
 }
 
@@ -1937,10 +2609,10 @@ def test_the_module_imports_tissue_alone_of_the_package_and_makes_no_generator()
                 assert ast.unparse(value.value) == "tissue.STREAMS"
                 streams[name] = value.slice.value
     assert streams == {
-        "STREAM_ASK": "tree_ask",
-        "STREAM_PORT": "tree_port",
-        "STREAM_NODE": "tree_node",
-        "STREAM_RANK": "tree_rank",
+        "STREAM_ASK": "side_tree_ask",
+        "STREAM_PORT": "side_tree_port",
+        "STREAM_NODE": "side_tree_node",
+        "STREAM_RANK": "side_tree_rank",
     }
     hashes = 0
     for node in ast.walk(tree):

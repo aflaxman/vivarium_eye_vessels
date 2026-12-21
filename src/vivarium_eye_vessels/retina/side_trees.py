@@ -21,7 +21,13 @@ How the rule decides:
   tree only proposes neighbours: a distance that decides something is computed here from
   the two places. ``lumens`` is the one function that takes a cube root.
 * A candidate one of whose forced first steps crosses the axis of a drawn piece is
-  refused, each candidate for itself.
+  refused, each candidate for itself: the step and the piece have a point in common,
+  their ends counted (``crossing``). The predicate answers for the 64-bit numbers as
+  they are handed over: pieces of one straight vessel that lie apart have no point in
+  common whatever its direction, so a tree goes on from the end of a straight vessel
+  whatever the lengths of its pieces, and whether pieces that are meant to overlap or
+  touch on a line that is not along an axis are a crossing is decided by their last
+  bits. The drawn pieces that end at the port itself are not asked.
 * No rule reads an order of rows. The candidates stand in the order of their names, the
   asking points in the order of the lattice, the grown nodes in the order of their
   parents; of two that clash the one of lower rank goes whether or not the other stays
@@ -31,6 +37,11 @@ How the rule decides:
   tree nodes of the other kind, the forced nodes of two candidates of two kinds from each
   other, and a point asks for a kind only farther than that from the other kind. A forced
   node keeps ``forced_other`` from the walls of the other kind.
+* The walls of the drawn vessels are read at their nodes: a wall is the distance to the
+  nearest drawn node of a kind less its radius. A grown tree node keeps its distances
+  from the nearest drawn nodes, and only a forced step is held against a drawn piece.
+  So that no tree piece crosses a drawn piece is a property of short drawn pieces, and
+  no rule: ``grow`` says how short, and refuses no piece for its length.
 
 Two things are done to find neighbours in less time, and neither changes what is grown.
 A turn of a kind does not build the index of the other kind anew: it asks the index that
@@ -72,15 +83,17 @@ Mask = Callable[[np.ndarray, np.ndarray], np.ndarray]
 
 # One stream for every use: the lattice of the points that ask; the ports with the draws
 # 1 (chance), 2 (side) and 3 (lean); the names of the nodes; the ranks.
-STREAM_ASK = tissue.STREAMS["tree_ask"]
-STREAM_PORT = tissue.STREAMS["tree_port"]
-STREAM_NODE = tissue.STREAMS["tree_node"]
-STREAM_RANK = tissue.STREAMS["tree_rank"]
+STREAM_ASK = tissue.STREAMS["side_tree_ask"]
+STREAM_PORT = tissue.STREAMS["side_tree_port"]
+STREAM_NODE = tissue.STREAMS["side_tree_node"]
+STREAM_RANK = tissue.STREAMS["side_tree_rank"]
 
 _SLACK = 1.0 + 1e-9  # a KD tree is asked a little beyond every distance that decides
 _GREATEST = np.uint64(0xFFFFFFFFFFFFFFFF)
 _MOST_FORCED = 1000  # forced nodes of one port
-_MOST_CELLS = 67_108_864  # cells of the asking lattice in a box
+_MOST_CELLS = 16_777_216  # cells of the asking lattice in a box, 2^24
+_MOST_ROUNDS = 1000  # rounds of growth
+_FARTHEST = 1e6  # mm from zero, the place of a drawn node
 
 
 @dataclass(frozen=True)
@@ -159,10 +172,21 @@ def _check_rule(rule: Rule) -> None:
             raise ValueError(
                 f"Number {name!r} of the rule of the side trees is 0 or more; got {value!r}."
             )
+    if rule.rounds > _MOST_ROUNDS:
+        raise ValueError(
+            f"Number 'rounds' of the rule of the side trees is at most {_MOST_ROUNDS}; got "
+            f"{rule.rounds!r}."
+        )
     if rule.jitter > 0.5:
         raise ValueError(
             "Number 'jitter' of the rule of the side trees is at most 0.5, with which a "
             f"point lies anywhere in its cell; got {rule.jitter!r}."
+        )
+    if rule.lumen_port_share > 1:
+        raise ValueError(
+            "Number 'lumen_port_share' of the rule of the side trees is at most 1, the "
+            f"whole lumen of the drawn vessel that a tree leaves; got "
+            f"{rule.lumen_port_share!r}."
         )
     for low, high in (
         ("lumen_lo_artery", "lumen_hi_artery"),
@@ -177,6 +201,8 @@ def _check_rule(rule: Rule) -> None:
 
 
 def _checked_rule(rule: Rule | None) -> Rule:
+    """The numbers of the rule as numbers of Python: a number of numpy raises in the
+    arithmetic of a door where numpy is set to raise, and a number of Python does not."""
     if rule is None:
         return Rule()
     if not isinstance(rule, Rule):
@@ -184,7 +210,12 @@ def _checked_rule(rule: Rule | None) -> Rule:
             "The numbers of the side trees are a side_trees.Rule, or None for the "
             f"defaults; got {type(rule).__name__}."
         )
-    return rule
+    return Rule(
+        **{
+            entry.name: (int if entry.name in _WHOLE else float)(getattr(rule, entry.name))
+            for entry in fields(rule)
+        }
+    )
 
 
 @dataclass(frozen=True, eq=False)
@@ -295,12 +326,30 @@ def crossing(
     dy: np.ndarray,
 ) -> np.ndarray:
     """Whether the straight piece p-q and the straight piece c-d have a point in common
-    (their ends count), one answer per row. Products and differences alone."""
+    (their ends count), one answer per row. They have one where neither lies wholly on
+    one side of the line of the other, by the signs of four differences of products, and
+    the extents of the two meet in x and in y. Where the products are exact, as for
+    pieces along an axis and for coordinates that are whole numbers, two pieces on one
+    line so have a point in common where they overlap or touch, and none where they lie
+    apart. The answer is for the 64-bit numbers as they are given. The nodes of a
+    straight vessel in another direction do not lie on one line as numbers: two of its
+    pieces that lie apart have no point in common, because the extents decide, and
+    whether two pieces that are meant to overlap or touch have one is decided by their
+    last bits. Where a product is rounded the predicate can call a crossing that the
+    numbers miss by a last bit; that it calls none where the numbers have a point in
+    common was counted on half a million pairs and is not proven. Products, differences
+    and comparisons alone."""
     o1, o2 = _sides(px, py, qx, qy, cx, cy), _sides(px, py, qx, qy, dx, dy)
     o3, o4 = _sides(cx, cy, dx, dy, px, py), _sides(cx, cy, dx, dy, qx, qy)
     apart_1 = ((o1 > 0) & (o2 > 0)) | ((o1 < 0) & (o2 < 0))
     apart_2 = ((o3 > 0) & (o4 > 0)) | ((o3 < 0) & (o4 < 0))
-    return ~apart_1 & ~apart_2
+    beside = (
+        (np.maximum(px, qx) < np.minimum(cx, dx))
+        | (np.maximum(cx, dx) < np.minimum(px, qx))
+        | (np.maximum(py, qy) < np.minimum(cy, dy))
+        | (np.maximum(cy, dy) < np.minimum(py, qy))
+    )
+    return ~apart_1 & ~apart_2 & ~beside
 
 
 def _checked_box(box: Box) -> Box:
@@ -320,6 +369,43 @@ def _checked_box(box: Box) -> Box:
     return x0, x1, y0, y1
 
 
+def _as_float(value: object) -> float:
+    """One number of Python or of numpy as a 64-bit number of Python, and infinity for
+    what is none: text, a truth value, a whole number beyond every 64-bit number."""
+    is_number = isinstance(value, (int, float, np.integer, np.floating))
+    if not is_number or isinstance(value, bool):
+        return float(np.inf)
+    try:
+        return float(value)
+    except OverflowError:
+        return float(np.inf)
+
+
+def _checked_pitch(pitch: float, box: Box, entry: str) -> float:
+    """The pitch of the asking lattice as a number of Python, or an error that names the
+    entry: for what is no finite number above 0, and for a pitch that lays more points
+    in a box than a lattice may have. The count is made with numbers of Python, which
+    say infinity where a number of numpy raises."""
+    size = _as_float(pitch)
+    if not 0 < size < np.inf:
+        raise ValueError(
+            f"{entry} of the side trees is one finite number above 0, mm; got {pitch!r}."
+        )
+    x0, x1, y0, y1 = box
+    ends = [x0 / size, x1 / size, y0 / size, y1 / size]
+    cells = np.inf
+    if np.isfinite(ends).all():
+        cells = (float(np.ceil(ends[1])) - float(np.floor(ends[0])) + 5.0) * (
+            float(np.ceil(ends[3])) - float(np.floor(ends[2])) + 5.0
+        )
+    if not cells <= _MOST_CELLS:
+        raise ValueError(
+            f"{entry} of the side trees ({pitch!r}) lays more than {_MOST_CELLS} asking "
+            f"points in the box {(x0, x1, y0, y1)}."
+        )
+    return size
+
+
 def asking_lattice(
     key: np.uint64, pitch: float, box: Box, jitter: float
 ) -> tuple[np.ndarray, np.ndarray]:
@@ -327,8 +413,22 @@ def asking_lattice(
     points of a jittered square lattice at absolute coordinates, row after row. The point
     of cell (i, j) lies at pitch x (i + 0.5 + jitter x (2 u - 1), j + 0.5 + jitter x
     (2 v - 1)), u and v two hashes of the two indices under the key. The same points in
-    the same order from every box that holds them; hashes, sums and products alone."""
+    the same order from every box that holds them; hashes, sums and products alone.
+
+    Refused with a ``ValueError`` that names the entry: a box that is not four finite
+    numbers with x0 <= x1 and y0 <= y1, a pitch that is not one finite number above 0, a
+    jitter that is not one finite number from 0 to 0.5, text or a truth value for
+    either, and a pitch that lays more than 2^24 points in the box. The key is the
+    hash's own to refuse."""
     x0, x1, y0, y1 = _checked_box(box)
+    pitch = _checked_pitch(pitch, (x0, x1, y0, y1), "'pitch' of the asking lattice")
+    share = _as_float(jitter)
+    if not 0 <= share <= 0.5:
+        raise ValueError(
+            "'jitter' of the asking lattice of the side trees is one finite number from "
+            f"0 to 0.5, with which a point lies anywhere in its cell; got {jitter!r}."
+        )
+    jitter = share
     i = np.arange(int(np.floor(x0 / pitch)) - 2, int(np.ceil(x1 / pitch)) + 3, dtype=np.int64)
     j = np.arange(int(np.floor(y0 / pitch)) - 2, int(np.ceil(y1 / pitch)) + 3, dtype=np.int64)
     ii, jj = np.tile(i, len(j)), np.repeat(j, len(i))
@@ -352,6 +452,32 @@ def _pairs_within(
     return np.repeat(np.arange(len(points)), sizes), np.concatenate(
         [np.asarray(f, dtype=np.int64) for f in found if len(f)]
     )
+
+
+def _checked_answer(answer: object, shape: tuple[int, ...]) -> np.ndarray:
+    """What the mask answered for the places that it was asked, as truth values, or an
+    error that names ``allowed``: one truth value for every place, as an array of
+    booleans, or of 0 and 1, of the shape of the places."""
+    refusal = (
+        "'allowed' of the side trees answers with one truth value for every place that it "
+        f"is asked, as an array of booleans, or of 0 and 1, of the shape {shape}; "
+    )
+    try:
+        told = np.asarray(answer)
+    except (TypeError, ValueError):
+        told = np.asarray(None)
+    if told.shape != shape or told.dtype.kind not in "biuf":
+        raise ValueError(
+            f"{refusal}got {type(answer).__name__}, as an array of the type {told.dtype} "
+            f"and the shape {told.shape}."
+        )
+    if told.dtype.kind == "b":
+        return told
+    wrong = (told != 0) & (told != 1)
+    if wrong.any():
+        row = int(np.flatnonzero(wrong)[0])
+        raise ValueError(f"{refusal}place {row} got {told[row]!r}.")
+    return told != 0
 
 
 def _column(values: np.ndarray, entry: str, whole: bool) -> np.ndarray:
@@ -398,6 +524,13 @@ def _checked_vessels(
             raise ValueError(
                 f"{entry!r} of the drawn vessels is a finite place; node {row} has "
                 f"{column[row]!r}."
+            )
+        far = (column > _FARTHEST) | (column < -_FARTHEST)
+        if far.any():
+            row = int(np.flatnonzero(far)[0])
+            raise ValueError(
+                f"{entry!r} of the drawn vessels is a place within {_FARTHEST:g} mm of "
+                f"zero; node {row} has {column[row]!r}."
             )
     wrong = ~(np.isfinite(radius) & (radius > 0))
     if wrong.any():
@@ -465,18 +598,40 @@ def grow(
     artery, 2 vein); ``a`` and ``b`` are the two nodes of every piece, ``a`` the end away
     from the root and ``b`` the end towards it. A node that is the ``a`` of a piece and
     the ``b`` of none is the end of a drawn vessel. ``allowed(x, y)`` says of places
-    whether a tree node and an asking point may stand there; ``box`` (x0, x1, y0, y1)
-    holds every such place. ``rule`` are the numbers of the rule (``Rule()`` without
-    it); ``sends`` (one truth value per node, all True without it) says which drawn nodes
-    may send a tree. The drawn vessels have to be whole wherever a tree may stand and a
-    pull about it: a vessel that is cut off there reads as the end of a vessel.
+    whether a tree node and an asking point may stand there, with one truth value for
+    every place; ``box`` (x0, x1, y0, y1) holds every such place. ``rule`` are the
+    numbers of the rule (``Rule()`` without it); ``sends`` (one truth value per node, all
+    True without it) says which drawn nodes may send a tree.
 
-    Refused with a ``ValueError`` that names the entry: arrays of other lengths than they
-    must have, a place that is not finite, a radius that is not above 0, a vessel type
-    that is neither 1 nor 2, a piece that names a node which is not there, two drawn
-    nodes of one kind at one place, a node that is the ``a`` of two pieces, a box that is
-    not four finite numbers with x0 <= x1 and y0 <= y1, and a number of the rule with
-    which no forest can be grown.
+    The drawn vessels have to be whole wherever a tree may stand and a pull about it: a
+    vessel that is cut off there reads as the end of a vessel. And they have to come in
+    short pieces. The walls of the drawn vessels are read at their nodes: a grown tree
+    node keeps its distances from the nearest drawn nodes, and only a forced step is
+    held against a drawn piece. That no tree piece crosses a drawn piece is therefore a
+    property of short drawn pieces and no rule of the growth. Counted once, on a
+    straight artery of 30 um beside a vein: in pieces of 0.01 mm no tree piece had a
+    point in common with a drawn piece, in pieces of 0.1 mm 3 had and in pieces of
+    0.5 mm 15. By a reckoning, not a proof: with a step of 10 um and 10 um kept from a
+    wall of its own kind, a tree piece between two grown nodes cannot cross a drawn
+    piece of its own kind that is no longer than 17 um. The drawn vessels of an eye come
+    in pieces of at most 12 um (``fields.drawn``). No piece is refused for its length:
+    whoever calls holds the length of its pieces.
+
+    Refused with a ``ValueError`` that names the entry and, for an array, the first row
+    that has it: a key that is no ``np.uint64``; a mask that is no function, and a mask
+    that does not answer with one truth value for every place that it is asked (an array
+    of booleans, or of 0 and 1, of the shape of the places); arrays of the drawn vessels
+    that are no numbers along one axis or of other lengths than they must have, a place
+    that is not finite or lies farther than 1e6 mm from zero, a radius that is not finite
+    or not above 0, a vessel type that is neither 1 nor 2, a piece that names a node
+    which is not there, two drawn nodes of one kind at one place, a node that is the
+    ``a`` of two pieces; a box that is not four finite numbers with x0 <= x1 and y0 <= y1;
+    numbers of the rule that are no ``Rule`` (a ``Rule`` refuses, when it is made, a
+    number with which no forest can be grown); ``sends`` that is not one truth value per
+    drawn node; and two numbers with which a forest would take memory without bound: a
+    pitch that lays more than 2^24 asking points in the box, and a step with which a side
+    port has more than 1,000 forced nodes (``tip_steps``, the forced nodes of a tree at
+    an end, has no bound).
 
     ``_plain`` gives the plain rule, which builds every index anew and asks every point
     in every round. It grows the same forest and is there for the test of that.
@@ -502,14 +657,7 @@ def grow(
                 f"'sends' of the side trees is one truth value per drawn node ({n}); got "
                 f"an array of the type {sends.dtype} and the shape {sends.shape}."
             )
-    cells = (np.ceil(x1 / p.pitch) - np.floor(x0 / p.pitch) + 5.0) * (
-        np.ceil(y1 / p.pitch) - np.floor(y0 / p.pitch) + 5.0
-    )
-    if not cells <= _MOST_CELLS:
-        raise ValueError(
-            f"Number 'pitch' of the rule of the side trees ({p.pitch!r}) lays more than "
-            f"{_MOST_CELLS} asking points in the box {(x0, x1, y0, y1)}."
-        )
+    _checked_pitch(p.pitch, (x0, x1, y0, y1), "Number 'pitch' of the rule")
     if n and (float(radius.max()) + p.beyond_wall) / step > _MOST_FORCED:
         raise ValueError(
             f"Number 'step' of the rule of the side trees ({p.step!r}) gives a port more "
@@ -522,7 +670,7 @@ def grow(
         if len(px) == 0:
             return np.zeros(0, dtype=bool)
         inside = (px >= x0) & (px < x1) & (py >= y0) & (py < y1)
-        return inside & np.asarray(allowed(px, py), dtype=bool)
+        return inside & _checked_answer(allowed(px, py), px.shape)
 
     # ---- the ports ---------------------------------------------------------------------
     as_b = np.bincount(b, minlength=n)
@@ -870,9 +1018,12 @@ def grow(
     )
 
 
-def _getter(forest: Forest | Mapping[str, np.ndarray]) -> Callable[[str], np.ndarray]:
+def _getter(
+    forest: Forest | Mapping[str, np.ndarray], read: tuple[str, ...]
+) -> Callable[[str], np.ndarray]:
     """How the arrays of a forest are read: of the record, or of a mapping of arrays as a
-    saved forest is."""
+    saved forest is. What is neither is refused by name, and so is a mapping that lacks
+    one of the entries that are read."""
 
     def of_record(entry: str) -> np.ndarray:
         return getattr(forest, entry)
@@ -880,7 +1031,23 @@ def _getter(forest: Forest | Mapping[str, np.ndarray]) -> Callable[[str], np.nda
     def of_mapping(entry: str) -> np.ndarray:
         return np.asarray(forest[entry])
 
-    return of_record if isinstance(forest, Forest) else of_mapping
+    if isinstance(forest, Forest):
+        return of_record
+    if not isinstance(forest, Mapping):
+        raise ValueError(
+            "'forest' of the side trees is a side_trees.Forest or a mapping of its arrays, "
+            f"as a saved forest is; got {type(forest).__name__}."
+        )
+    for entry in read:
+        if entry not in forest:
+            raise ValueError(
+                f"'forest' of the side trees has an entry {entry!r}, which is read here; "
+                "the mapping that was given lacks it."
+            )
+    return of_mapping
+
+
+_OF_THE_LUMENS = ("vtype", "tree", "parent", "beyond", "port_tip")
 
 
 def lumens(
@@ -902,11 +1069,36 @@ def lumens(
     and no piece is wider than the piece before it. A lumen is so known when the forest
     is made and is the same in every field. This is the one function of the module that
     takes a cube root.
+
+    Refused with a ``ValueError`` that names the entry: what is neither a ``Forest`` nor
+    a mapping of its arrays, a mapping that lacks an entry that is read here (``vtype``,
+    ``tree``, ``parent``, ``beyond``, ``port_tip``), a ``beyond`` that is not one finite
+    number above 0 for every node (a piece has at least its own length beyond it), a
+    capillary lumen that is not one finite number above 0, port radii that are not one
+    finite number above 0 for every tree, and numbers of the rule that are no ``Rule``.
+    Taken as given: that the arrays are those of one forest, in which every node names
+    its tree and its parent. The least lumen is handed down from a piece to the next in
+    as many passes as there are nodes at the most, so the function ends whatever the
+    parents are.
     """
     p = _checked_rule(rule)
-    get = _getter(forest)
-    vtype, tree, parent, beyond = get("vtype"), get("tree"), get("parent"), get("beyond")
+    get = _getter(forest, _OF_THE_LUMENS)
+    vtype, tree, parent = get("vtype"), get("tree"), get("parent")
     port_tip = np.asarray(get("port_tip"), dtype=bool)
+    beyond = np.asarray(get("beyond"))
+    if beyond.shape != parent.shape or beyond.dtype.kind not in "iuf":
+        raise ValueError(
+            f"'beyond' of the side trees is one number per node ({len(parent)}); got an "
+            f"array of the type {beyond.dtype} and the shape {beyond.shape}."
+        )
+    beyond = beyond.astype(np.float64)
+    wrong = ~(np.isfinite(beyond) & (beyond > 0))
+    if wrong.any():
+        row = int(np.flatnonzero(wrong)[0])
+        raise ValueError(
+            "'beyond' of the side trees is a finite number above 0, the tree beyond a "
+            f"piece with the piece itself; node {row} has {beyond[row]!r}."
+        )
     is_number = isinstance(capillary_lumen, (int, float, np.integer, np.floating))
     if not is_number or isinstance(capillary_lumen, bool) or not capillary_lumen > 0:
         raise ValueError(
@@ -942,13 +1134,15 @@ def lumens(
     at_port = np.where(port_tip, 1.0, p.lumen_port_share) * (2.0 * port_radius)
     lumen = np.minimum(lumen, at_port[tree])
     # never wider than the piece before: the least from the port to the node, handed down
-    # one piece a pass until nothing changes
+    # one piece a pass until nothing changes, which is so after a pass for every node at
+    # the most
     has_parent, above = parent >= 0, np.maximum(parent, 0)
-    while True:
+    for _ in range(len(lumen)):
         narrower = np.where(has_parent, np.minimum(lumen, lumen[above]), lumen)
         if (narrower == lumen).all():
-            return lumen
+            break
         lumen = narrower
+    return lumen
 
 
 def _ports_among(
@@ -959,7 +1153,15 @@ def _ports_among(
 ) -> tuple[np.ndarray, int]:
     """For every tree the number of its port among the drawn nodes that are given, found
     by its place as 64-bit numbers and its vessel type (-1 where it is not among them),
-    and how many of the given places stand a second time."""
+    and how many of the given places stand a second time. Drawn arrays that are not of
+    one length along one axis are refused by name."""
+    shapes = [np.asarray(column).shape for column in (drawn_x, drawn_y, drawn_vtype)]
+    if len(shapes[0]) != 1 or shapes[1] != shapes[0] or shapes[2] != shapes[0]:
+        raise ValueError(
+            "'drawn_x', 'drawn_y' and 'drawn_vtype' of the side trees have one entry per "
+            f"drawn node along one axis; got the shapes {shapes[0]}, {shapes[1]} and "
+            f"{shapes[2]}."
+        )
     place: dict[tuple[int, int, int], int] = {}
     twice = 0
     given = zip(
@@ -980,6 +1182,7 @@ def _ports_among(
 
 
 _PER_NODE = ("x", "y", "vtype", "name", "born", "tree", "along", "beyond")
+_OF_A_CUT = _PER_NODE + ("parent", "port_x", "port_y", "port_vtype")
 
 
 def cut(
@@ -995,8 +1198,14 @@ def cut(
     order of the forest, with what the forest has of each (``x``, ``y``, ``vtype``,
     ``name``, ``born``, ``tree``, ``along``, ``beyond``), ``parent`` numbered among them,
     ``port`` (for the first node of a tree the number of its drawn node among those given,
-    else -1) and ``of_forest`` (the number of the node in the forest), and three counts."""
-    get = _getter(forest)
+    else -1) and ``of_forest`` (the number of the node in the forest), and three counts.
+
+    Refused with a ``ValueError`` that names the entry: what is neither a ``Forest`` nor
+    a mapping of its arrays, a mapping that lacks an entry that is read here, a box that
+    is not four finite numbers with x0 <= x1 and y0 <= y1, and drawn arrays that are not
+    of one length along one axis. Taken as given: that the arrays are those of one
+    forest, and that the drawn arrays hold places and vessel types."""
+    get = _getter(forest, _OF_A_CUT)
     x0, x1, y0, y1 = _checked_box(box)
     here, twice = _ports_among(get, drawn_x, drawn_y, drawn_vtype)
     port_x, port_y = get("port_x"), get("port_y")
@@ -1033,8 +1242,10 @@ def cut_by_node(
     type; -1 where the port is not among them, and for every other node) and
     ``of_forest`` (the number of the node in the forest), and four counts. A node whose
     parent is not kept and that is no first node begins a part of a tree that stands
-    without its foot."""
-    get = _getter(forest)
+    without its foot.
+
+    Refused and taken as given: what ``cut`` refuses and takes."""
+    get = _getter(forest, _OF_A_CUT)
     x0, x1, y0, y1 = _checked_box(box)
     here, twice = _ports_among(get, drawn_x, drawn_y, drawn_vtype)
     x, y, tree, parent = get("x"), get("y"), get("tree"), get("parent")

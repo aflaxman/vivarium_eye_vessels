@@ -15,50 +15,113 @@
      forced steps crosses a drawn piece is refused; the trees grow in
      rounds towards the points of a lattice of 25 um that ask for a
      vessel of their kind; and the two kinds keep 0.06 mm from each
-     other. A forest has for every node how far it lies along its tree
-     from the port (``along``) and how much tree lies beyond the piece
-     that ends at it (``beyond``). ``lumens`` gives the lumen of every
-     tree piece by the cube root of the tree beyond it, between the
-     thinnest and the widest piece of its kind and bounded by the
-     drawn vessel at the port; ``cut`` gives the trees whose port is a
-     drawn node of a box and ``cut_by_node`` the tree nodes that lie in
-     a box. ``Rule`` is the frozen record of the 28 numbers. Of the
-     package the module imports ``tissue`` alone; it makes no random
-     generator; no rule reads an order of rows; and what it cannot use
-     it refuses by name (``docs/model.md``, section 12.15)
+     other. A step crosses a piece where the two have a point in
+     common, their ends counted (``crossing``). The predicate answers
+     for the 64-bit numbers as they are handed over: pieces of one
+     straight vessel that lie apart have no point in common whatever
+     its direction, so a tree goes on from the end of a straight
+     vessel whatever the lengths of its pieces, and whether pieces
+     that are meant to overlap or touch on a line that is not along an
+     axis are a crossing is decided by their last bits; where it errs
+     against the numbers it calls a crossing. A forest has for every
+     node how far it lies along its tree from the port (``along``) and
+     how much tree lies beyond the piece that ends at it (``beyond``).
+     ``lumens`` gives the lumen of every tree piece by the cube root of
+     the tree beyond it, between the thinnest and the widest piece of
+     its kind and bounded by the drawn vessel at the port; ``cut``
+     gives the trees whose port is a drawn node of a box and
+     ``cut_by_node`` the tree nodes that lie in a box. ``Rule`` is the
+     frozen record of the 28 numbers. Of the package the module imports
+     ``tissue`` alone; it makes no random generator; and no rule reads
+     an order of rows (``docs/model.md``, section 12.15)
+   - **The walls are read at the drawn nodes.** A grown tree node keeps
+     its distances from the nearest drawn nodes, and only a forced step
+     is held against a drawn piece: that no tree piece crosses a drawn
+     piece is a property of short drawn pieces and no rule of the
+     growth. Counted once on a straight artery of 30 um beside a vein:
+     in pieces of 0.01 mm no tree piece had a point in common with a
+     drawn piece, in pieces of 0.1 mm 3 had, and 15 had in pieces of
+     0.5 mm. The drawn vessels of an eye come in pieces of at most
+     12 um; ``grow`` refuses no piece for its length
+   - **What the module cannot use it refuses by name.** ``grow``:
+     drawn vessels that are none (arrays that are no numbers along one
+     axis or of other lengths than they must have, a place that is not
+     finite or lies farther than 1e6 mm from zero, a radius that is not
+     finite or not above 0, a vessel type that is neither 1 nor 2, a
+     piece that names a node which is not there, two drawn nodes of
+     one kind at one place, a node that is the ``a`` of two pieces), a
+     box that is
+     none, a key that is no ``np.uint64``, a mask that is no function
+     or that does not answer with one truth value for every place that
+     it is asked, ``sends`` that is not one truth value per drawn node,
+     a step with which a side port has more than 1,000 forced nodes
+     and a pitch that lays more than 2^24 asking points in the box
+     (the box of an eye holds 630,784; ``tip_steps``, the forced nodes
+     of a tree at an end, has no bound). ``Rule``, when it is made: a
+     number with
+     which no forest can be grown, more than 1,000 rounds and more than
+     the whole lumen of a drawn vessel for a tree at its side among
+     them. ``asking_lattice`` has the doors of its box, its pitch, its
+     jitter and that bound itself. ``lumens`` and the two cuts refuse
+     what is neither a forest nor a mapping of its arrays and a mapping
+     that lacks an entry that they read; ``lumens`` a ``beyond`` that
+     is not one finite number above 0 for every node, and it ends
+     whatever it is given, in as many passes as there are nodes at the
+     most; the cuts drawn arrays that are not of one length. No door
+     ends in a ``FloatingPointError`` of its own arithmetic while numpy
+     raises
    - **Four uses more in** ``tissue.STREAMS``, which has 41:
-     ``tree_ask``, ``tree_port``, ``tree_node`` and ``tree_rank``,
-     52020 to 52023. No use that the table had has another number, so
-     no hash that was asked before is another hash
-   - **Tests.** 113 more (4709; 1944 of them of the instrument and its
-     measures): 112 in ``tests/test_retina_side_trees.py`` and one of
+     ``side_tree_ask``, ``side_tree_port``, ``side_tree_node`` and
+     ``side_tree_rank``, 52020 to 52023. No use that the table had has
+     another number, so no hash that was asked before is another hash
+   - **Tests.** 169 more (4765; 1944 of them of the instrument and its
+     measures): 168 in ``tests/test_retina_side_trees.py`` and one of
      the order of the modules, which holds that the module stands
      between ``beds`` and ``wiring``, imports ``tissue`` alone and is
-     imported by no module of the package. On vessels that are drawn by
-     hand the tests of the module hold: the same forest from the drawn
-     pieces in another order, from a process of its own, from the plain
-     rule of the private argument and while numpy says nothing where it
-     raises in a simulation; where a tree leaves its vessel and how its
-     rows are ordered and named, counted again from the hashes; that no
-     tree piece has a point in common with another or with a drawn
-     piece, and that a candidate whose forced step crosses a drawn
-     piece is refused; the distances that the two kinds keep; ``along``
-     and ``beyond`` on a small tree by hand and node by node; the
-     lumens and the two cuts on forests that are written out by hand;
-     every refusal by the name in its message; and, from its syntax
-     tree, the names of numpy that the module uses as an exact set,
-     with no power operator, no matrix product, no hypotenuse, no sine
-     and no cosine. Two forests of made-up vessels are held as they
-     are, by their digests (``THE_FOREST_OF_THE_TESTS``,
-     ``THE_FOREST_OF_TWO_STRAIGHT_VESSELS``). One test grows the forest
-     of the eye that the session keeps (seed 12) over the whole of its
-     finely meshed retina and holds that it stands on the fine mesh,
-     crosses nothing and is the same from a process of its own; it pins
-     nothing. The file takes 47 to 48 s alone (three runs), 32 to 34 s
-     of them for that test, which laid 71 MB on its process above what
-     stood when it began (one run). The times and the megabytes that
-     the documents give for the three processes of the tests are of the
-     4596 tests that the suite had before these
+     read by no module of the package: none imports it, and no string
+     of another source holds its name, by which a module can be loaded
+     as well (a docstring may, and that of ``retina`` names it). On
+     vessels that are drawn by hand the tests of the module hold: the
+     same forest from the drawn pieces in another order, from
+     a process of its own, from the plain rule of the private argument
+     and while numpy says nothing where it raises in a simulation;
+     where a tree leaves its vessel and how its rows are ordered and
+     named, counted again from the hashes; that no tree piece has a
+     point in common with another or with a drawn piece, and that a
+     candidate whose forced step crosses a drawn piece is refused; the
+     distances that the two kinds keep; ``along`` and ``beyond`` on a
+     small tree by hand and node by node; the lumens and the two cuts
+     on forests that are written out by hand; every refusal by the name
+     in its message; and, from its syntax tree, the names of numpy that
+     the module uses as an exact set, with no power operator, no matrix
+     product, no hypotenuse, no sine and no cosine. Two forests of
+     made-up vessels are held as they are, by their digests
+     (``THE_FOREST_OF_THE_TESTS``,
+     ``THE_FOREST_OF_TWO_STRAIGHT_VESSELS``), and cases by hand hold
+     rules that their tissue does not come to: the predicate of a
+     crossing on pieces of one line, and a tree at the end of a
+     straight vessel whose last pieces are shorter than its others; the
+     forced nodes of two kinds that keep 0.06 mm from each other; two
+     new nodes of one turn that do not both stay, and the rank by which
+     one goes; a node that does not grow where its pulls nearly cancel
+     or turn it back; a side tree at a vessel of exactly 10 um; the
+     reach of the search for crossings; and a grown node at the wall of
+     the other kind. Known to be held by no test, each a tie to the
+     last bit that no forest of the tests has: that of equally near
+     nodes a point pulls the one of the smaller name, that of two
+     equally near drawn nodes the wall is that of the wider, that of
+     two candidates or of two new nodes of equal rank both go, and that
+     a point pulls no node which lies at its pull exactly. One test
+     grows the forest of the eye that the session keeps (seed 12) over
+     the whole of its finely meshed retina and holds that it stands on
+     the fine mesh, crosses nothing and is the same from a process of
+     its own; it pins nothing. The file took 50 and 52 s alone (two
+     runs at a load below 1), 32 and 34 s of them for that test and 7 s
+     more for the eye that the session grows for it; in both runs the
+     process of the tests held 342 MB at the most, 62 and 63 MB above
+     the most that it had held before that test. The times and the
+     megabytes that the documents give for the three processes of the
+     tests are of the 4596 tests that the suite had before these
 
  - The labels of a scan of an OCTA data set are made with less memory, a
    run reads what a scan could show before the labels of the scan are

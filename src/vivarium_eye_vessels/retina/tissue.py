@@ -101,10 +101,10 @@ STREAMS: dict[str, int] = {
     "nfl_capillary": 52011,  # its length, level and lumen, the names of its pieces and ends,
     "nfl_wave": 52012,  # and its sideways wave
     # the side trees of drawn vessels
-    "tree_ask": 52020,  # side trees: the lattice of the points of tissue that ask,
-    "tree_port": 52021,  # a port: its chance, its side and its lean,
-    "tree_node": 52022,  # the names of the ports and of the tree nodes
-    "tree_rank": 52023,  # and the rank of a port and of a tree node
+    "side_tree_ask": 52020,  # the lattice of the points of tissue that ask,
+    "side_tree_port": 52021,  # a port: its chance, its side and its lean,
+    "side_tree_node": 52022,  # the names of the ports and of the nodes of a side tree
+    "side_tree_rank": 52023,  # and the rank of a port and of a node of a side tree
 }
 
 _GOLDEN = np.uint64(0x9E3779B97F4A7C15)

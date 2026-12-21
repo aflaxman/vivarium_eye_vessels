@@ -69,14 +69,14 @@ THE_STREAMS = dict(
     nfl_points=52010,
     nfl_capillary=52011,
     nfl_wave=52012,
-    tree_ask=52020,
-    tree_port=52021,
-    tree_node=52022,
-    tree_rank=52023,
+    side_tree_ask=52020,
+    side_tree_port=52021,
+    side_tree_node=52022,
+    side_tree_rank=52023,
 )
 # The uses of the side trees, which were added to the table after the others: no number
 # that the table had before them is another number for them.
-OF_THE_SIDE_TREES = ("tree_ask", "tree_port", "tree_node", "tree_rank")
+OF_THE_SIDE_TREES = ("side_tree_ask", "side_tree_port", "side_tree_node", "side_tree_rank")
 # The table as the module has it, read before any test lists a use of its own.
 THE_TABLE_OF_THE_MODULE = dict(tissue.STREAMS)
 # The uses of an earlier design of the beds, when a stream had the number of its place in

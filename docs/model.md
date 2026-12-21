@@ -1489,7 +1489,7 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,709 tests) was timed when it had 4,596, without the 113 tests of the side
+The test suite (4,765 tests) was timed when it had 4,596, without the 169 tests of the side
 trees of 12.15: they took 42 minutes with the data of every test cached, run as the
 three processes that the README names, one after the other at `nice -n 15`, on four cores that
 other jobs shared (one run, at a load of 1.4 to 1.7 in the mean of a process, the tests among
@@ -1619,8 +1619,8 @@ with the type of its vessel, the number of a wave.
   the tissue, and three of the bed of the nerve fibre layer. The numbers are not consecutive:
   they are those with which the pattern was built and measured, so that the tissue of an eye
   is the tissue that was measured. The last four are the uses of the side trees of 12.15
-  (`tree_ask`, `tree_port`, `tree_node` and `tree_rank`, 52020 to 52023), which no build
-  reads. Another number for a use is another tissue in every eye. A
+  (`side_tree_ask`, `side_tree_port`, `side_tree_node` and `side_tree_rank`, 52020 to
+  52023), which no build reads. Another number for a use is another tissue in every eye. A
   new use takes a new name and a new number, and a number that has made a tissue is not given
   to another use. A hash is asked for with a number of `STREAMS`: any other number is
   refused, unless `any_stream=True` says that it is meant.
@@ -3252,9 +3252,10 @@ on OCTA-500.
 
 `retina/side_trees.py` grows **side trees**: small arterioles and venules that leave the
 drawn vessels of an eye at their sides and go on from their ends. **No build reads the
-module.** No module of the package imports it, which a test holds; the parameters of the
-beds have none for it; and no field, no network, no picture and no data set is made with a
-side tree. A field is what 12.1 to 12.14 say that it is.
+module.** No module of the package imports it or holds its name in a string, by which a
+module can be loaded as well (a docstring may, and that of `retina` names it), which a test
+holds; the parameters of the beds have none for it; and no field, no network, no picture
+and no data set is made with a side tree. A field is what 12.1 to 12.14 say that it is.
 
 Like the growth of a bed (12.8) the module knows nothing of the retina: of the package it
 imports `tissue` alone, and it takes and returns plain arrays.
@@ -3277,7 +3278,18 @@ With `sends`, one truth value per drawn node, some nodes may send no tree.
   may not stand or comes within 0.06 mm of a wall of the other kind; it is refused where one
   of its forced steps crosses the axis of a drawn piece; and of two candidates whose forced
   nodes come nearer to each other than 0.05 mm (0.06 mm for two kinds) the one of lower rank
-  goes.
+  goes. A step crosses a piece where the two have a point in common, their ends counted
+  (`crossing`): neither lies wholly on one side of the line of the other, and their extents
+  in x and in y meet. The predicate answers for the 64-bit numbers as they are handed over.
+  Pieces of one straight vessel that lie apart have no point in common whatever its
+  direction, because the extents decide, so a tree goes on from the end of a straight
+  vessel whatever the lengths of its pieces. Where the products are exact, as for pieces
+  along an axis and for coordinates that are whole numbers, two pieces on one line have a
+  point in common where they overlap or touch; whether pieces that are meant to overlap or
+  touch on a line in another direction are a crossing is decided by their last bits. Where
+  a product is rounded the predicate can call a crossing that the numbers miss by a last
+  bit, and so refuse a candidate more; that it calls none where the numbers have a point
+  in common was counted on half a million pairs and is not proven.
 - **Growth.** The trees grow in rounds, 60 at the most and one step of 10 um a round,
   towards the points of tissue that ask for a vessel of their kind: one point in every cell
   of a lattice of 25 um at absolute coordinates, anywhere in its cell by two hashes. A point
@@ -3305,13 +3317,41 @@ With `sends`, one truth value per drawn node, some nodes may send no tree.
   products, quotients, square roots and comparisons of 64-bit numbers; a KD tree only
   proposes neighbours, and which it proposes where two lie equally far to its last bit is
   the library's. `lumens` takes a cube root, whose last digit is the library's as well.
-- **What is refused**, with a `ValueError` that names the entry and the first row that has
-  it: arrays of other lengths than they must have, a place that is not finite, a radius that
-  is not above 0, a vessel type that is neither 1 nor 2, a piece that names a node which is
-  not there, two drawn nodes of one kind at one place, a node that is the `a` of two pieces,
-  a box that is not four finite numbers with x0 <= x1 and y0 <= y1, and a number of the rule
-  with which no forest can be grown. The 28 numbers of the rule are the record
-  `side_trees.Rule`.
+- **The walls are read at the drawn nodes**: a wall is the distance to the nearest drawn
+  node of a kind less its radius. A grown tree node keeps its distances from the nearest
+  drawn nodes, and only a forced step is held against a drawn piece. That no tree piece
+  crosses a drawn piece is therefore a property of short drawn pieces and no rule of the
+  growth. Counted once on made-up vessels, a straight artery of 30 um beside a vein: in
+  pieces of 0.01 mm no tree piece had a point in common with a drawn piece, in pieces of
+  0.1 mm 3 had, and in pieces of 0.5 mm 15. By a reckoning, which is no proof: with a step
+  of 10 um and 10 um kept from a wall of its own kind, a tree piece between two grown nodes
+  cannot cross a drawn piece of its own kind that is no longer than 17 um. The drawn
+  vessels of an eye come in pieces of at most 12 um (`fields.drawn`, 12.7); `grow` refuses
+  no piece for its length, and whoever calls it holds the length of its pieces.
+- **What is refused**, with a `ValueError` that names the entry and, for an array, the
+  first row that has it. By `grow`: arrays that are no numbers along one axis or of other
+  lengths than they must have, a place that is not finite or lies farther than 1e6 mm from
+  zero, a radius that is not finite or not above 0, a vessel type that is neither 1 nor 2, a
+  piece that names a node which is not there, two drawn nodes of one kind at one place, a
+  node that is the `a` of two pieces, a box that is not four finite numbers with x0 <= x1
+  and y0 <= y1,
+  a key that is no `np.uint64`, a mask that is no function or that does not answer with one
+  truth value for every place that it is asked (booleans, or 0 and 1, of the shape of the
+  places), `sends` that is not one truth value per drawn node, a step with which a side
+  port has more than 1,000 forced nodes and a pitch that lays more than 2^24 asking points
+  in the box, where the box of an eye holds 630,784 (`tip_steps`, the forced nodes of a
+  tree at an end, has no bound). By the record of the 28 numbers of the rule,
+  `side_trees.Rule`, when it is made: a number with which no forest can be grown, more than
+  1,000 rounds and a tree that takes more than the whole lumen of a drawn vessel at its side
+  among them. `asking_lattice` has the doors of its box, its pitch, its jitter and that
+  bound itself. `lumens` refuses a capillary lumen or a port radius that is no finite number
+  above 0 and a `beyond` that is not one finite number above 0 for every node, and hands
+  the least lumen down from piece to piece in as many passes as there are nodes at the
+  most, so it ends whatever it is given; `lumens` and the two cuts refuse what is neither a
+  forest nor a mapping of its arrays and a mapping that lacks an entry that they read, and
+  the cuts drawn arrays that are not of one length. That the arrays of a mapping are those
+  of one forest the three take as given. No door ends in a `FloatingPointError` of its own
+  arithmetic while numpy raises.
 
 The forest of an eye is large and cheap. That of eye 6001, grown on the drawn vessels of
 its plan over the whole of its finely meshed retina, outside its avascular zone and its nerve
@@ -3319,12 +3359,22 @@ head and with every drawn node free to send a tree, has 252,703 nodes in 4,360 t
 arterial and 2,208 venous, 1,414 of them from ends); it took 16 s, and 67 MB above what
 the process held before (one run on one machine).
 
-The tests of the module (`tests/test_retina_side_trees.py`) hold what the rule says, on
-vessels that are drawn by hand and once on a grown eye: where a tree leaves its vessel, that
-no piece of a tree crosses another or a drawn piece, the distance of the two kinds, the
-lumens, the two cuts, and two forests of made-up vessels as they are, by their digests. They
-say nothing about how a side tree of an eye looks: no test and no command of the package
-holds a forest against a real vessel, and the package makes no picture with one.
+The 168 tests of the module hold what the rule says, on vessels that are drawn by hand and
+once on a grown eye: where a tree leaves its vessel, that no piece of a tree crosses
+another or a drawn piece, the distance of the two kinds, the lumens, the two cuts, the
+doors, and two forests of made-up vessels as they are, by their digests. The two forests
+see a change of a rule only as far as their tissue comes to it, so cases by hand hold the
+rules that it does not come to: the predicate of a crossing on pieces of one line, the
+forced nodes of two kinds that keep 0.06 mm from each other, two new nodes of one turn that
+do not both stay and the rank by which one goes, a node that does not grow where its pulls
+nearly cancel or turn it back, a side tree at a vessel of exactly 10 um, the reach of the
+search for crossings, and a grown node at the wall of the other kind. Known to be held by
+no test, each a tie to the last bit that no forest of the tests has: that of equally near
+nodes a point pulls the one of the smaller name, that of two equally near drawn nodes the
+wall is that of the wider, that of two candidates or of two new nodes of equal rank both
+go, and that a point pulls no node which lies at its pull exactly. The tests say nothing
+about how a side tree of an eye looks: no test and no command of the package holds a forest
+against a real vessel, and the package makes no picture with one.
 
 ## 13. The OCTA instrument, as far as it is built
 

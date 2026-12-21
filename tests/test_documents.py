@@ -485,6 +485,7 @@ COUNTED_IN_THE_MODEL = {
         "drawn_table",
         "fields",
         "beds",
+        "side_trees",
         "places",
         "nerve_fibre",
         "capillaries",

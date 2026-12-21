@@ -78,6 +78,16 @@ the module states, with a flow that is conserved and uneven.
   ``split_junctions``, ``chains``, ``faces`` and ``regress``. The module knows nothing
   of the retina: what a bed is to be like where, it is told by functions of the place,
   and ``rules(params, bed)`` gives it the rules of a tip in one bed.
+- :mod:`~vivarium_eye_vessels.retina.side_trees` is a generator of side trees of drawn
+  vessels, the small arterioles and venules of a capillary bed, grown once for an eye.
+  ``grow`` makes a forest of plain arrays: the drawn vessels in straight pieces, the key
+  of the eye, a function of places that says where a tree may stand, and a box. Every
+  tree leaves a drawn node, its port, and grows towards the points of tissue that ask
+  for a vessel of its kind. ``lumens`` gives every tree piece its lumen, ``cut`` the
+  trees whose port lies in a box and ``cut_by_node`` the tree nodes that lie in one;
+  ``Rule`` holds the numbers of the rule. The module knows nothing of the retina, and
+  no build reads it yet: no module of the package imports it, and no field, network,
+  picture or data set is made with it.
 - :mod:`~vivarium_eye_vessels.retina.wiring` is the plan of an eye, made once of a growth
   state and its node table and before any field: ``eye_plan(state, nodes)`` has the
   drawn table (what a network draws of the node table, by a rule), the terminals with

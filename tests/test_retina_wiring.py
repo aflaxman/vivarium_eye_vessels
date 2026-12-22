@@ -1719,6 +1719,50 @@ def test_a_plan_changes_nothing_of_its_eye(
         assert state["rng"].bit_generator.state == state_before["rng"].bit_generator.state
 
 
+def test_a_plan_keeps_what_was_made_once_for_its_eye(
+    trunk: tuple[wiring.EyePlan, dict[str, int]],
+) -> None:
+    """``EyePlan.kept`` makes what it is asked for at the first call under a name and
+    returns that at every later call, without making it again: the same object, whatever
+    the later call would have made. Every name has its own, a subclass has the method,
+    two plans keep apart, and the plan itself is what it was: its table, its pathways
+    and its parameters are not touched."""
+    plan, _ = trunk
+    table, pathways = plan.table.copy(deep=True), plan.pathways.copy(deep=True)
+    params = dict(plan.params)
+    calls: list[str] = []
+
+    def make(name: str) -> dict[str, Any]:
+        calls.append(name)
+        return {"of": name, "values": np.arange(3)}
+
+    first = plan.kept("forest", lambda: make("first"))
+    again = plan.kept("forest", lambda: make("again"))
+    assert again is first and first["of"] == "first" and calls == ["first"]
+    other = plan.kept(("forest", 2), lambda: make("other"))
+    assert other is not first and other["of"] == "other" and calls == ["first", "other"]
+    assert plan.kept(("forest", 2), lambda: make("never")) is other
+    # what is kept may be anything, None too: it is made once all the same
+    assert plan.kept("nothing", lambda: calls.append("nothing")) is None
+    assert plan.kept("nothing", lambda: calls.append("nothing")) is None
+    assert calls == ["first", "other", "nothing"]
+
+    state, nodes, _ = by_hand(TRUNK, MIXED)
+    another = eye_plan(state, nodes)
+    assert another.kept("forest", lambda: make("of another plan")) is not first
+
+    class WithOtherDraws(wiring.EyePlan):
+        """A plan of another class, as the reference of the beds has one."""
+
+    of_a_subclass = WithOtherDraws.of_eye(state, nodes)
+    made = of_a_subclass.kept("forest", lambda: make("of a subclass"))
+    assert of_a_subclass.kept("forest", lambda: make("never")) is made
+
+    pd.testing.assert_frame_equal(plan.table, table, check_exact=True)
+    pd.testing.assert_frame_equal(plan.pathways, pathways, check_exact=True)
+    assert plan.params == params
+
+
 def test_an_eye_whose_plan_is_asked_at_every_step_develops_as_one_left_alone() -> None:
     """The plan of an eye can be made on the way, and making it draws nothing from the
     generator of the engine: the eye goes on as it would have."""

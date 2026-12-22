@@ -30,7 +30,7 @@ GOLDEN = 0x9E3779B97F4A7C15
 
 # The uses of the hashes, each with its number: the five of the layer model, then those
 # of the pattern of the capillary beds under the numbers with which it was built and
-# measured, then the four of the side trees of drawn vessels.
+# measured, then the five of the side trees of drawn vessels.
 THE_STREAMS = dict(
     traits=0,
     ring_noise=1,
@@ -73,10 +73,18 @@ THE_STREAMS = dict(
     side_tree_port=52021,
     side_tree_node=52022,
     side_tree_rank=52023,
+    side_tree_tip=52024,
 )
 # The uses of the side trees, which were added to the table after the others: no number
-# that the table had before them is another number for them.
-OF_THE_SIDE_TREES = ("side_tree_ask", "side_tree_port", "side_tree_node", "side_tree_rank")
+# that the table had before them is another number for them. Four are of their growth,
+# and the last is of the tips that their nodes send into the superficial bed of a field.
+OF_THE_SIDE_TREES = (
+    "side_tree_ask",
+    "side_tree_port",
+    "side_tree_node",
+    "side_tree_rank",
+    "side_tree_tip",
+)
 # The table as the module has it, read before any test lists a use of its own.
 THE_TABLE_OF_THE_MODULE = dict(tissue.STREAMS)
 # The uses of an earlier design of the beds, when a stream had the number of its place in
@@ -611,7 +619,7 @@ def test_a_stream_that_is_not_listed_is_refused_unless_it_is_asked_for(
         again = tissue.hash_u64(key, stream, cells, any_stream=True)
         np.testing.assert_array_equal(again, listed)
     refusal = "number of tissue.STREAMS, one for every use; got {}. A new use takes"
-    not_listed = (2, 9, 47, 99, 776, 51000, 51015, 51033, 52009, 52019, 52024)
+    not_listed = (2, 9, 47, 99, 776, 51000, 51015, 51033, 52009, 52019, 52025)
     not_listed += (2**32, 2**64, 10**30)
     for stream in not_listed:
         assert stream not in tissue.STREAMS.values()
@@ -1619,17 +1627,17 @@ def test_nothing_advances_a_generator() -> None:
 
 def test_the_streams_are_the_listed_uses_with_their_numbers() -> None:
     """Name for name and number for number, in the order of the numbers, and no number
-    twice: two uses under one number would share every random number. The four uses of
+    twice: two uses under one number would share every random number. The five uses of
     the side trees stand last, under numbers above every other: the 37 uses that the
     table had before them are the uses that they were."""
     assert THE_TABLE_OF_THE_MODULE == THE_STREAMS
     assert list(THE_TABLE_OF_THE_MODULE) == list(THE_STREAMS)
     numbers = list(THE_TABLE_OF_THE_MODULE.values())
-    assert len(numbers) == len(set(numbers)) == 41
+    assert len(numbers) == len(set(numbers)) == 42
     assert numbers == sorted(numbers)
     assert all(type(number) is int for number in numbers)
     assert tuple(THE_TABLE_OF_THE_MODULE)[37:] == OF_THE_SIDE_TREES
-    assert numbers[37:] == [52020, 52021, 52022, 52023] and numbers[36] == 52012
+    assert numbers[37:] == [52020, 52021, 52022, 52023, 52024] and numbers[36] == 52012
     # what a test lists for itself is gone with the test: the table is the module's
     assert set(tissue.STREAMS) - set(THE_USES_OF_THE_TESTS) == set(THE_STREAMS)
 

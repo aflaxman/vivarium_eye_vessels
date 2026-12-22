@@ -218,7 +218,10 @@ written; the command makes a usage error of it. Among it:
 - a run that is to grow its eyes and whose params name, in the section ``plexus``,
   ``geometry``, ``layers`` or ``capillaries``, what the model of that section does not
   take: each section is asked of the ``parameters`` of its module;
-- a run that is to grow its eyes with a solved flow (``flow``).
+- a run that is to grow its eyes with a solved flow (``flow``);
+- a run that is to grow its eyes and to build their fields with side trees
+  (``side_trees`` 1 in the section ``capillaries``): data sets with side trees are not
+  written yet, because no sentence of their README knows such networks.
 
 A directory that cannot take the data set is an
 :class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network whose
@@ -421,6 +424,15 @@ _NO_FLOW_OF_A_GROWN_EYE = (
     "picture, label or data set is made with its speeds. Without flow every vessel is "
     "rendered with its full signal. Networks that carry a solved flow can still be "
     "given (networks, --networks)."
+)
+# What is said of a run that is to grow its eyes and to build their fields with side
+# trees, by the switch of the capillary model.
+_SIDE_TREES = "side_trees"
+_NO_SIDE_TREES_YET = (
+    "Data sets with side trees are not written yet: section 'capillaries' of the params "
+    f"asks for them ({_SIDE_TREES} 1). The README of a data set says what its networks "
+    "are, and no sentence of it knows the side trees of the capillary model. Without "
+    "that entry the fields of the eyes are built without side trees."
 )
 
 # The folders of the evaluation harness: the name of the slab as the harness knows it,
@@ -2749,9 +2761,10 @@ def _run(
     (``acquire.check_scan``). And a preset on whose A-scans no truth in depth can be
     drawn, or of whose pitch the README of the data set could not say how a thin lumen
     is counted, unless the networks are of before the exchange format
-    (:func:`_check_pitch`). And of a run that is to grow its eyes: a solved flow, and a
+    (:func:`_check_pitch`). And of a run that is to grow its eyes: a solved flow, a
     name or a value of the params that a model of the eye does not take
-    (:func:`_asked_of_the_eye`)."""
+    (:func:`_asked_of_the_eye`), and fields that are to be built with side trees, of
+    which no sentence of a README knows yet."""
     names = _names(presets, "preset", list(PRESETS))
     names = [name for name in PRESETS if name in names]
     of_fields = tuple(sorted(_fields(fields), key=lambda field: field.code))
@@ -2775,6 +2788,8 @@ def _run(
         raise ValueError(_NO_FLOW_OF_A_GROWN_EYE)
     if not given:
         _asked_of_the_eye(sections)
+        if sections["capillaries"].get(_SIDE_TREES):
+            raise ValueError(_NO_SIDE_TREES_YET)
 
     unused = sorted(str(name) for name in sections["presets"] if name not in names)
     if unused:
@@ -3347,7 +3362,9 @@ def scene_of(
     of its flow. ``flow`` says that the network that is given carries a solved flow,
     and ``params`` holds parameters of the growth engine, the vessel geometry, the
     layer model and the capillary model under ``plexus``, ``geometry``, ``layers`` and
-    ``capillaries``, for an eye that is grown.
+    ``capillaries``, for an eye that is grown. A scene is written into no data set and
+    has no README, so it takes the side trees of the capillary model (``side_trees`` 1
+    under ``capillaries``), which a run of :func:`write_dataset` refuses.
 
     The description is a copy that is the caller's own. ``ValueError`` is raised for
     what is no eye, no field, no preset of the package and no seed, for sections of
@@ -7942,7 +7959,8 @@ def _params_of(path: Path | None) -> Any:
     type=click.Path(dir_okay=False, path_type=Path),
     default=None,
     help="YAML file with overrides, in the sections plexus, geometry, layers, "
-    "capillaries, presets, randomise and labels.",
+    "capillaries, presets, randomise and labels. Side trees (side_trees 1 under "
+    "capillaries) are refused: data sets with side trees are not written yet.",
 )
 @click.option(
     "--no-finish",

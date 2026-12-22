@@ -179,6 +179,26 @@ THE_TABLE = """
     collecting_apart 0.40
     collecting_from_terminal 0.26
 
+    side_trees 0
+    side_tree_port_every 0.14
+    side_tree_apart 0.06
+    side_tree_served 0.055
+    side_tree_widest 2.59 2.72
+    side_tree_lumen_length 0.025
+    side_tree_sprout_every 0.0
+    net_drive 0.47
+    net_response 0.78
+    net_seed_c 0.30
+    net_seed_dev_deg 45.0
+    net_third 0.40
+    net_far 1.0
+    net_far_even 0.5
+    net_branch_mean 7.0
+    net_align 0.15
+    net_wobble_deg 18.0
+    net_wobble_steps 4
+    net_life 12 30
+
     rpc_spacing_um 46.0 0.065 30.0
     rpc_full_um 38.0
     rpc_more 0.75
@@ -201,7 +221,14 @@ BY_BED = """
     wobble_deg wobble_steps lumen_sd
 """.split()
 A_PAIR_BY_BED = ("third_angle_deg", "branch_angle_deg")
-SWITCHES = ("dive", "stems")
+SWITCHES = ("dive", "stems", "side_trees")
+# The rules of a tip of the superficial bed between side trees: each is one number, of
+# the kind of the entries of the rule whose name follows ``net_``; and the life of such a
+# tip, a pair as ``life`` is.
+OF_THE_NET = """
+    drive response seed_c seed_dev_deg third far far_even branch_mean align wobble_deg
+    wobble_steps
+""".split()
 # The entries that are given in micrometres, where every other length is in mm.
 IN_MICROMETRES = """
     under_gap_um under_reach_um icp_keep_um sleeve_kept_um sleeve_twig_um sleeve_least_um
@@ -276,7 +303,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 165
+    assert len(defaults) == 184
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -315,6 +342,9 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
         "ring_arc_nodes",
         "landings",
         "stems",
+        "side_trees",
+        "net_wobble_steps",
+        "net_life",
     }
     counted_and_measured = {
         name
@@ -332,6 +362,45 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
         assert set(entries(bed_params.PARAMS[name])) <= {0, 1}, name
     # a network draws kept segments and stems unless it is told to draw every row
     assert bed_params.PARAMS["stems"] == 1
+    # and a field is built without side trees unless it is told to build with them
+    assert bed_params.PARAMS["side_trees"] == 0
+
+
+def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
+    """Nineteen entries between the plan of an eye and the bed of the nerve fibre layer,
+    in one run: the switch, six numbers of the trees, the eleven rules of a tip of the
+    superficial bed between them and the life of such a tip. A rule between side trees
+    is one number of the kind of the entries of the rule that it stands for, and the life
+    a pair as ``life`` is. The thinnest piece of a side tree is ``a1`` and ``v1``, which
+    the dictionary has: no number is kept twice."""
+    names = list(bed_params.PARAMS)
+    first, last = names.index("side_trees"), names.index("net_life")
+    part = names[first : last + 1]
+    assert len(part) == 19
+    assert names[first - 1] == "collecting_from_terminal"
+    assert names[last + 1] == "rpc_spacing_um"
+    of_the_trees = [name for name in part if name.startswith("side_tree_")]
+    assert of_the_trees == [
+        "side_tree_port_every",
+        "side_tree_apart",
+        "side_tree_served",
+        "side_tree_widest",
+        "side_tree_lumen_length",
+        "side_tree_sprout_every",
+    ]
+    assert part[7:18] == [f"net_{name}" for name in OF_THE_NET]
+    assert [name for name in names if name.startswith(("side_tree", "net_"))] == part
+    for name in OF_THE_NET:
+        rule, between = bed_params.PARAMS[name], bed_params.PARAMS[f"net_{name}"]
+        assert len(rule) == 3 and type(between) is type(rule[0]), name
+    assert type(bed_params.PARAMS["net_life"]) is type(bed_params.PARAMS["life"])
+    assert bed_params.PARAMS["net_life"] == bed_params.PARAMS["life"] == (12, 30)
+    assert len(bed_params.PARAMS["side_tree_widest"]) == 2
+    assert sum(len(entries(bed_params.PARAMS[name])) for name in part) == 21
+    assert not {"side_tree_thinnest", "side_tree_a1", "side_tree_v1"} & set(names)
+    # the comment of the part says what its numbers are
+    said = " ".join(the_comments()["side_trees"])
+    assert "start values" in said and "fitted to nothing" in said
 
 
 def test_a_rule_that_differs_between_the_beds_holds_one_value_for_each() -> None:
@@ -466,6 +535,13 @@ def test_no_number_is_kept_twice() -> None:
         ("drive", ((1.3,), 0.53, 0.40)),
         ("drive", (1.3, 0.53, float("nan"))),
         ("drive", (1.3, 0.53, -float("inf"))),
+        ("net_drive", "0.47"),
+        ("net_drive", (0.47, 0.53, 0.40)),
+        ("side_tree_port_every", None),
+        ("side_tree_apart", [0.06]),
+        ("side_tree_sprout_every", True),
+        ("side_tree_widest", (2.59, "2.72")),
+        ("side_tree_widest", (float("nan"), 2.72)),
     ],
 )
 def test_a_value_of_another_kind_than_its_default_is_refused(name: str, value: Any) -> None:
@@ -498,6 +574,12 @@ def test_a_value_of_another_kind_than_its_default_is_refused(name: str, value: A
         ("dive", (1, 0.5, 0)),
         ("arms_icp_feed", (3.5, 0.085)),
         ("arms_icp_feed", ("3", 0.085)),
+        ("side_trees", 0.5),
+        ("side_trees", True),
+        ("net_wobble_steps", 4.5),
+        ("net_wobble_steps", "4"),
+        ("net_life", (12, 30.5)),
+        ("net_life", (False, 30)),
     ],
 )
 def test_a_fraction_where_the_default_counts_is_refused(name: str, value: Any) -> None:
@@ -537,6 +619,10 @@ def test_a_pair_of_a_count_and_a_length_is_checked_entry_by_entry() -> None:
         ("arms_icp_feed", (3,)),
         ("venous_kinds", bed_params.PARAMS["venous_kinds"][:6]),
         ("keep_um", np.array([15.0, 20.0, 23.5])),
+        ("net_life", 12),
+        ("net_life", (12, 30, 30)),
+        ("side_tree_widest", 2.59),
+        ("side_tree_widest", (2.59, 2.72, 2.9)),
     ],
 )
 def test_a_list_of_another_length_than_its_default_is_refused(name: str, value: Any) -> None:
@@ -555,12 +641,19 @@ def test_a_switch_is_zero_or_one() -> None:
         ("stems", -1),
         ("dive", (1, 2, 0)),
         ("dive", (0, 0, -1)),
+        ("side_trees", 2),
+        ("side_trees", -1),
     ):
         with pytest.raises(
             ValueError, match=f"Parameter '{name}' .* is a switch and takes 0 or 1"
         ):
             bed_params.parameters({name: value})
     assert bed_params.parameters({"stems": 0})["stems"] == 0
+    assert bed_params.parameters({"side_trees": 1.0})["side_trees"] == 1
+    # the merge holds a switch by itself: that side trees are built with stems only is
+    # refused where a field is begun, by the module that builds one
+    both = bed_params.parameters({"side_trees": 1, "stems": 0})
+    assert (both["side_trees"], both["stems"]) == (1, 0)
     assert bed_params.parameters({"stems": 0.0, "dive": [0, 1.0, np.int64(1)]})["dive"] == (
         0,
         1,

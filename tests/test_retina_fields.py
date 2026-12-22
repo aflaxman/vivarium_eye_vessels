@@ -1642,6 +1642,140 @@ def test_the_length_asked_of_a_bed_is_that_of_the_layers_with_a_patchiness_and_a
         )
 
 
+# The passes of (1, 2, 1) / 4 by which a field smooths the length of its side trees.
+PASSES = 18
+
+
+def pieces_by_hand(box: Box, count: int, seed: int) -> tuple[np.ndarray, ...]:
+    """So many straight pieces of 10 um spread over a box, each from (from_x, from_y) to
+    (x, y), denser in the right half of the box: x, y, from_x, from_y."""
+    drawn = np.random.default_rng(seed)
+    x0, x1, y0, y1 = box
+    from_x = np.r_[
+        drawn.uniform(x0, x1, count // 4), drawn.uniform(0.5 * (x0 + x1), x1, count)
+    ]
+    from_y = drawn.uniform(y0, y1, len(from_x))
+    turn = drawn.uniform(-np.pi, np.pi, len(from_x))
+    return from_x + 0.01 * np.cos(turn), from_y + 0.01 * np.sin(turn), from_x, from_y
+
+
+def near_by_the_rule(
+    pieces: tuple[np.ndarray, ...], x: np.ndarray, y: np.ndarray, passes: int
+) -> np.ndarray:
+    """The length of pieces near the cells of places, mm per mm^2, stated a second time:
+    the length of the pieces whose middle lies in a cell, over the area of the cell,
+    weighted over the cells about a cell by the binomial of twice ``passes`` steps
+    along x and along y, which is what so many passes of (1, 2, 1) / 4 come to."""
+    to_x, to_y, from_x, from_y = pieces
+    long = np.hypot(to_x - from_x, to_y - from_y)
+    column = np.floor(0.5 * (to_x + from_x) / PITCH).astype(int)
+    row = np.floor(0.5 * (to_y + from_y) / PITCH).astype(int)
+    weights = np.array([math.comb(2 * passes, k) for k in range(2 * passes + 1)], dtype=float)
+    weights /= weights.sum()
+    cells = {}
+    for i, j in set(
+        zip(
+            np.floor(x / PITCH).astype(int).tolist(), np.floor(y / PITCH).astype(int).tolist()
+        )
+    ):
+        about = (np.abs(column - i) <= passes) & (np.abs(row - j) <= passes)
+        share = weights[column[about] - i + passes] * weights[row[about] - j + passes]
+        cells[i, j] = float((share * long[about]).sum()) / (PITCH * PITCH)
+    at = zip(
+        np.floor(x / PITCH).astype(int).tolist(), np.floor(y / PITCH).astype(int).tolist()
+    )
+    return np.array([cells[cell] for cell in at])
+
+
+def test_the_length_of_the_side_trees_is_taken_off_what_the_superficial_bed_is_asked(
+    eye: wiring.EyePlan,
+) -> None:
+    """Told the pieces of the side trees of an eye, the fields take their length near
+    every cell of the lattice off what the superficial bed is asked there, and not
+    below 0: a piece counts in the cell of its middle with its length, and the sums by
+    cell are smoothed by 18 passes of (1, 2, 1) / 4 along x and along y. The two deeper
+    beds are asked what they were, nothing else that the fields give is another, and
+    without the call the fields are those of a field without side trees.
+
+    Two boxes that hold a cell give it the same number to the last bit, given the same
+    pieces: also where one box holds pieces that the lattice of the other does not
+    reach, and in the outermost cells of a lattice. What was given last counts."""
+    pieces = pieces_by_hand(WIDE, 60_000, seed=41)
+    boxes = {"skew": SKEW, "fovea": FOVEA, "wide": WIDE}
+    told = {name: of_a_box(eye, box)[1] for name, box in boxes.items()}
+    plain = of_a_box(eye, SKEW)[1]
+    x, y = places_in(SKEW, 6000, seed=5, pad=PAD)
+    before = {bed: plain.length(bed, x, y) for bed in (1, 2, 3)}
+    for bed_fields in told.values():
+        bed_fields.set_collecting(*NO_VENULES)
+        bed_fields.set_side_trees(*pieces, PASSES)
+    plain.set_collecting(*NO_VENULES)
+    after = {bed: told["skew"].length(bed, x, y) for bed in (1, 2, 3)}
+
+    near = near_by_the_rule(pieces, x, y, PASSES)
+    np.testing.assert_allclose(
+        after[1], np.maximum(before[1] - near, 0.0), rtol=1e-9, atol=1e-9
+    )
+    assert near.min() >= 0.0 and near.max() > before[1].max()
+    assert (after[1] == 0.0).sum() > 50 and (after[1] > 5.0).sum() > 50
+    assert (after[1] <= before[1]).all() and after[1].min() == 0.0
+    for bed in (2, 3):
+        np.testing.assert_array_equal(after[bed], before[bed])
+    for mine, theirs in zip(told["skew"].axis(1, x, y), plain.axis(1, x, y)):
+        np.testing.assert_array_equal(mine, theirs)
+    np.testing.assert_array_equal(told["skew"].depth(1, x, y), plain.depth(1, x, y))
+    np.testing.assert_array_equal(plain.length(1, x, y), before[1])
+
+    # the same bits in every box that holds a cell: the outermost cells of the smaller
+    # box are cells inside the larger ones
+    for name in ("fovea", "wide"):
+        np.testing.assert_array_equal(told[name].length(1, x, y), after[1], name)
+    at_the_border = ~fields.in_box(SKEW, x, y, PAD - PITCH)
+    assert at_the_border.sum() > 200 and (after[1][at_the_border] > 0.0).any()
+
+    # with no pass a cell is asked less by the pieces of its own cell alone, and with
+    # no piece the bed is asked what it was
+    told["skew"].set_side_trees(*pieces, 0)
+    alone = told["skew"].length(1, x, y)
+    np.testing.assert_allclose(
+        alone,
+        np.maximum(before[1] - near_by_the_rule(pieces, x, y, 0), 0.0),
+        rtol=1e-9,
+        atol=1e-9,
+    )
+    assert not np.array_equal(alone, after[1])
+    none = np.zeros(0)
+    told["skew"].set_side_trees(none, none, none, none, PASSES)
+    np.testing.assert_array_equal(told["skew"].length(1, x, y), before[1])
+
+
+@pytest.mark.parametrize(
+    "given",
+    [
+        (np.zeros(3), np.zeros(3), np.zeros(3), np.zeros(2), 18),
+        (np.zeros((3, 1)), np.zeros((3, 1)), np.zeros((3, 1)), np.zeros((3, 1)), 18),
+        (np.zeros(3), np.array([0.0, np.nan, 0.0]), np.zeros(3), np.zeros(3), 18),
+        (np.zeros(3), np.zeros(3), np.array([0.0, np.inf, 0.0]), np.zeros(3), 18),
+        (0.0, 0.0, 0.0, 0.0, 18),
+        (np.zeros(3), np.zeros(3), np.zeros(3), np.zeros(3), -1),
+        (np.zeros(3), np.zeros(3), np.zeros(3), np.zeros(3), 1.5),
+        (np.zeros(3), np.zeros(3), np.zeros(3), np.zeros(3), True),
+        (np.zeros(3), np.zeros(3), np.zeros(3), np.zeros(3), "18"),
+    ],
+)
+def test_side_trees_that_are_no_pieces_are_refused(
+    given: tuple[Any, ...], skew: tuple[fields.Drawn, fields.BedFields]
+) -> None:
+    """The pieces of the side trees are four flat arrays of one length, all finite, and
+    the passes a whole number from 0 up; anything else is refused in a sentence, and
+    the fields are left as they were."""
+    _, bed_fields = skew
+    refusal = "pieces of the side trees|smoothed by a whole number of passes"
+    with pytest.raises(ValueError, match=refusal):
+        bed_fields.set_side_trees(*given)
+    assert bed_fields._side_trees is None
+
+
 #######################
 # The axis            #
 #######################
@@ -2855,6 +2989,7 @@ def test_the_module_reads_the_plan_the_layers_and_the_tissue_and_makes_no_genera
         "in_sleeve",
         "axis",
         "set_collecting",
+        "set_side_trees",
         "warp_share",
     }
     # the streams of the tissue that are read: by their names where a stream is looked

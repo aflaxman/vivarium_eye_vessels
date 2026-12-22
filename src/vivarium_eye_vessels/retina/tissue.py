@@ -57,9 +57,10 @@ Box = tuple[float, float, float, float]
 # The first five are read by the layer model, and the layers of every eye follow from
 # their numbers. The next 32 are the uses of the pattern of the capillary beds, under
 # the numbers with which that pattern was built and measured, so that the tissue of an
-# eye is the tissue that was measured. The last four are the uses of the side trees of
-# drawn vessels (``side_trees``). Another number for a use is another tissue in every
-# eye.
+# eye is the tissue that was measured. The last five are the uses of the side trees of
+# drawn vessels: four of their growth (``side_trees``) and one of the tips that their
+# nodes send into the superficial bed of a field. Another number for a use is another
+# tissue in every eye.
 STREAMS: dict[str, int] = {
     # the layer model
     "traits": 0,
@@ -105,6 +106,7 @@ STREAMS: dict[str, int] = {
     "side_tree_port": 52021,  # a port: its chance, its side and its lean,
     "side_tree_node": 52022,  # the names of the ports and of the nodes of a side tree
     "side_tree_rank": 52023,  # and the rank of a port and of a node of a side tree
+    "side_tree_tip": 52024,  # the tips that a node of a side tree sends into a bed
 }
 
 _GOLDEN = np.uint64(0x9E3779B97F4A7C15)

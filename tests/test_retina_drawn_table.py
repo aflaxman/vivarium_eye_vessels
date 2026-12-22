@@ -662,7 +662,7 @@ def another(name: str, value: Any) -> Any:
     """Another value of the kind of a parameter of the beds."""
     if isinstance(value, tuple):
         return tuple(another(name, one) for one in value)
-    if name in ("dive", "stems"):
+    if name in ("dive", "stems", "side_trees"):
         return 1 - value
     return value + 1 if isinstance(value, int) else 1.25 * value + 0.01
 
@@ -671,7 +671,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
     drawn_tables: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
 ) -> None:
     """Each of the six parameters of the rule changes the drawn table of a grown eye by
-    itself; the other 159 parameters of the beds, all changed together, change nothing,
+    itself; the other 178 parameters of the beds, all changed together, change nothing,
     the switch ``stems`` among them, which says whether a plan takes this rule and is
     not read by it."""
     nodes, drawn, of_eye = drawn_tables[0]
@@ -686,7 +686,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
         for name, value in bed_params.PARAMS.items()
         if name not in RULES
     }
-    assert len(others) == 159 and "stems" in others
+    assert len(others) == 178 and {"stems", "side_trees"} < set(others)
     unmoved = wiring.drawn_table(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs

@@ -190,7 +190,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (77
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (165 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (184 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table). The growth of the
   eye reads neither; they take effect where ``vessel_network_observer.capillary_fields`` lists
   a field.
@@ -269,6 +269,16 @@ What a field is, and what it is not:
   that a fundus photograph shows and lets the thinner ones end in short stems that hand their
   blood to the beds (``retinal_vasculature.capillaries.stems: 1``); with ``stems: 0`` it draws
   every row of the node table, which is what the pattern and its numbers were set on.
+- **Side trees, behind a switch.** With ``retinal_vasculature.capillaries.side_trees: 1``, or
+  ``capillaries.network(state, table, centre, side, {"side_trees": 1})``, a field is built with
+  *side trees*: small arterioles and venules that leave the drawn vessels and are grown once
+  for an eye, with the capillaries of the superficial bed grown between them. The switch is 0
+  by default, and with it at 0 the package makes what it made without it, but for the
+  description of a network, which names 19 more parameters. The numbers of the side trees and
+  of the net between them are start values: they were chosen by eye on one field of one eye
+  and fitted to nothing. Nobody has judged a picture of such a bed, no measurement of the beds
+  and no label was read on one, and ``octa_dataset`` refuses to write a data set with side
+  trees (`docs/model.md <docs/model.md>`__, 12.15).
 - **Blood** is solved only where it is asked for (``capillaries.network(..., flow=True)``), and
   what it gives is a diagnostic of a build, not the blood of an eye: the solve forces the
   demand of the tissue through every arteriole that reaches the beds, whatever its vessels can
@@ -288,9 +298,10 @@ in the tissue of an eye), ``layers`` (the layers of the retina of one eye, the a
 of its capillaries, where each bed lies and how much of it is asked for, and the depth of a
 drawn vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the
 pressures of a network), ``interchange`` (the files of a network and the rules that make a
-network of them), ``bed_params`` (the 165 parameters of the beds), ``wiring`` (what a field
+network of them), ``bed_params`` (the 184 parameters of the beds), ``wiring`` (what a field
 draws of the node table, and which beds the end of a tree feeds or drains), ``fields`` (what
-the beds read of an eye in one box), ``beds`` (the growth of one bed), ``places`` (where the
+the beds read of an eye in one box), ``beds`` (the growth of one bed), ``side_trees`` (the
+side trees of the drawn vessels of an eye, from plain arrays), ``places`` (where the
 beds meet the trees), ``nerve_fibre`` (the bed of the nerve fibre layer, behind an interface
 through which it can be exchanged) and ``capillaries`` (one field). ``vnv.capillary_anatomy``
 measures a network: 72 quantities, 24 of which name the source of their value.
@@ -429,7 +440,10 @@ drawn artery crosses a drawn vein are a table of their own, with which of the tw
 the volume. With them come a ``README.md`` that is computed from the run and says what the
 pictures and the truth volumes are not, with the lines of code that read a volume, and a
 ``DATA_DICTIONARY.md``. An eye that the command grows is scanned without a solved flow, so that
-every vessel gives its full signal, and ``--flow`` is for networks that are given. One eye with
+every vessel gives its full signal, and ``--flow`` is for networks that are given. The fields
+of the eyes that it grows are built without side trees: the command refuses
+``side_trees: 1`` in the section ``capillaries`` of its params, because data sets with side
+trees are not written yet. One eye with
 one scene of 3 mm at the fovea and two scans of ``plex_3mm`` took 56 seconds and 0.66 to
 0.67 GB in two runs, on four cores that other jobs shared, and wrote 20 MB, of which the
 network of the scene is 7.8 MB and its truth volume 4.2 MB; the runs were made before the
@@ -639,7 +653,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4773
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4843
 tests are skipped and the others pass. As the three processes named below, one after the
 other, the 4596 tests that the suite then had took 42 minutes with the data of every test, in
 one run at ``nice -n 15`` on four cores that other jobs shared (a load of 1.4 to 1.7 in the

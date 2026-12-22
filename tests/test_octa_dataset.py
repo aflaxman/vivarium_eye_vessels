@@ -5314,6 +5314,55 @@ def test_a_run_that_is_to_grow_its_eyes_with_a_solved_flow_is_refused_before_it_
     assert generator.asked == []
 
 
+def test_a_run_that_is_to_grow_its_eyes_with_side_trees_is_refused_before_it_begins(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Data sets with side trees are not written yet. The README of a data set says
+    what its networks are, and no sentence of it knows the side trees of the capillary
+    model: a run that is to grow its eyes and whose params ask for side trees in the
+    section of the capillary beds is an error of the arguments, by the function and by
+    the command, and the help of the command says so. No eye is grown, and nothing is
+    left behind. With the parameter written out as it is by default the run is made.
+    The scene of an eye, which writes no README, is built with side trees: its plan
+    and its network are asked with the parameter."""
+    generator = Generator(monkeypatch)
+    out = tmp_path / "out"
+    said = "Data sets with side trees are not written yet"
+    with_side_trees = {**SMALL, "capillaries": {"side_trees": 1}}
+
+    with pytest.raises(ValueError, match=said):
+        dataset.write_dataset(out, [5], amount=0.0, **{**ASKED, "params": with_side_trees})
+    asked = [
+        str(out),
+        "--eyes",
+        "5",
+        "--presets",
+        "angiovue_3mm",
+        "--fields",
+        "fovea",
+        "--params",
+        str(a_params_file(tmp_path, with_side_trees)),
+    ]
+    result = CliRunner().invoke(dataset.main, asked)
+    assert result.exit_code == 2 and said in sentences(result.output)
+    assert "section 'capillaries' of the params asks for them (side_trees 1)" in sentences(
+        result.output
+    )
+    assert not out.exists() and generator.asked == []
+    shown = sentences(CliRunner().invoke(dataset.main, ["--help"]).output)
+    assert "Side trees (side_trees 1 under capillaries) are refused" in shown
+
+    without = {**SMALL, "capillaries": {"side_trees": 0}}
+    dataset.write_dataset(out, [5], amount=0.0, **{**ASKED, "params": without})
+    assert (out / "README.md").is_file()
+    assert [entry[:2] for entry in generator.asked if entry[0] == "run"] == [("run", 5)]
+
+    generator.asked.clear()
+    dataset.scene_of(5, "fovea", SMALL_DEVICE, params={"capillaries": {"side_trees": 1}})
+    plans = [entry for entry in generator.asked if entry[0] == "eye_plan"]
+    assert len(plans) == 1 and plans[0][2]["side_trees"] == 1
+
+
 def test_an_eye_or_a_field_that_cannot_be_made_stops_the_run_by_name(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

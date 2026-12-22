@@ -491,6 +491,7 @@ COUNTED_IN_THE_MODEL = {
         "capillaries",
         "capillaries_rules",
         "capillaries_flow",
+        "capillaries_side_trees",
     )
 }
 COUNTED_IN_THE_VALIDATION = {

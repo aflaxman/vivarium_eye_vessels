@@ -351,6 +351,31 @@
  "deep_cover": 0.45,
  "collecting_apart": 0.4,
  "collecting_from_terminal": 0.26,
+ "side_trees": 0,
+ "side_tree_port_every": 0.14,
+ "side_tree_apart": 0.06,
+ "side_tree_served": 0.055,
+ "side_tree_widest": [
+  2.59,
+  2.72
+ ],
+ "side_tree_lumen_length": 0.025,
+ "side_tree_sprout_every": 0.0,
+ "net_drive": 0.47,
+ "net_response": 0.78,
+ "net_seed_c": 0.3,
+ "net_seed_dev_deg": 45.0,
+ "net_third": 0.4,
+ "net_far": 1.0,
+ "net_far_even": 0.5,
+ "net_branch_mean": 7.0,
+ "net_align": 0.15,
+ "net_wobble_deg": 18.0,
+ "net_wobble_steps": 4,
+ "net_life": [
+  12,
+  30
+ ],
  "rpc_spacing_um": [
   46.0,
   0.065,

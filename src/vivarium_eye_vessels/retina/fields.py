@@ -735,6 +735,57 @@ class _Lattice:
         row = np.clip(row, 0, self._rows - 1)
         return tuple(values[row, column] for values in self._values)
 
+    def take_off(
+        self,
+        x: np.ndarray,
+        y: np.ndarray,
+        from_x: np.ndarray,
+        from_y: np.ndarray,
+        passes: int,
+    ) -> None:
+        """Take the length of straight pieces near every cell off the first value of
+        the cell, not below 0. A piece runs from (``from_x``, ``from_y``) to (``x``,
+        ``y``).
+
+        Every piece is counted in the cell of its middle with its length in the plane,
+        on an array that reaches ``passes`` cells beyond the lattice on every side; a
+        piece whose middle lies beyond that is left out. The sums, over the area of a
+        cell, are smoothed by ``passes`` passes of (1, 2, 1) / 4 along x and then as
+        many along y, with 0 beyond the array. A pass reaches one cell, so a cell of
+        the lattice is given what all the pieces give it, whatever lattice holds it:
+        the same bits in every box, given the same pieces in the same order. The
+        arithmetic is sums, differences, products, quotients and one square root a
+        piece.
+        """
+        pitch = self._pitch
+        i0, j0 = self._i0 - passes, self._j0 - passes
+        columns, rows = self._columns + 2 * passes, self._rows + 2 * passes
+        dx, dy = x - from_x, y - from_y
+        long = np.sqrt(dx * dx + dy * dy)
+        column = np.floor(0.5 * (x + from_x) / pitch).astype(np.int64) - i0
+        row = np.floor(0.5 * (y + from_y) / pitch).astype(np.int64) - j0
+        on = (column >= 0) & (column < columns) & (row >= 0) & (row < rows)
+        per_cell = np.bincount(
+            row[on] * columns + column[on], weights=long[on], minlength=rows * columns
+        )
+        near = per_cell.reshape(rows, columns) / (pitch * pitch)
+        for axis in (1, 0):
+            for _ in range(passes):
+                near = _one_pass(near, axis)
+        near = near[passes : passes + self._rows, passes : passes + self._columns]
+        self._values = (np.maximum(self._values[0] - near, 0.0), *self._values[1:])
+
+
+def _one_pass(values: np.ndarray, axis: int) -> np.ndarray:
+    """One pass of (1, 2, 1) / 4 along an axis of a table; beyond the table stands 0."""
+    padded = np.zeros([n + (2 if k == axis else 0) for k, n in enumerate(values.shape)])
+    middle = [slice(None), slice(None)]
+    middle[axis] = slice(1, -1)
+    padded[tuple(middle)] = values
+    before, after = [slice(None), slice(None)], [slice(None), slice(None)]
+    before[axis], after[axis] = slice(0, -2), slice(2, None)
+    return 0.25 * (padded[tuple(before)] + padded[tuple(after)]) + 0.5 * values
+
 
 def _mean_axis(parts: list[_Triple]) -> _Triple:
     """The weighted mean of directions whose sign does not matter, as vectors of the
@@ -805,7 +856,10 @@ class BedFields:
 
     The axis of the deep bed leans to its collecting venules, which are laid when the
     two beds above stand: it can be read once :meth:`set_collecting` has said where
-    they are.
+    they are. A field that is built with side trees tells the fields of them before its
+    superficial bed is grown (:meth:`set_side_trees`): the length that is asked of that
+    bed is then what the trees leave for its capillaries. The fields read no parameter
+    for it, and without that call they are those of a field without side trees.
     """
 
     def __init__(self, plan: EyePlan, drawn: Drawn, box: Box, params: dict[str, Any]) -> None:
@@ -872,6 +926,8 @@ class BedFields:
         self._lattices: dict[tuple[str, int], _Lattice] = {}
         self._collecting: tuple[np.ndarray, np.ndarray, np.ndarray, cKDTree | None] | None
         self._collecting = None
+        self._side_trees: tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, int] | None
+        self._side_trees = None
 
     # ------------------------------------------------------------------ the lines
     @whatever_numpy_reports
@@ -930,7 +986,10 @@ class BedFields:
             return self._axis(bed, x, y)
 
         if (what, bed) not in self._lattices:
-            self._lattices[what, bed] = _Lattice(self.padded_box, self._p["axis_pitch"], read)
+            lattice = _Lattice(self.padded_box, self._p["axis_pitch"], read)
+            if what == "length" and bed == _SUPERFICIAL and self._side_trees is not None:
+                lattice.take_off(*self._side_trees)
+            self._lattices[what, bed] = lattice
         return self._lattices[what, bed]
 
     def _asked(self, bed: int, x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -958,7 +1017,10 @@ class BedFields:
         a place, times the patchiness of the bed there (the exponential of
         ``density_noise`` times a noise of the tissue held within two standard
         deviations), and for the superficial bed, where the box applies the rules of
-        the fovea, less in a band outside the declared outline (``foveal_dip``)."""
+        the fovea, less in a band outside the declared outline (``foveal_dip``). Where
+        the fields were told the side trees of the eye (:meth:`set_side_trees`), the
+        superficial bed is asked that less the length of side tree near the cell, and
+        not less than 0: what is left for its capillaries."""
         bed = _bed(bed, _BEDS, "A length that is asked for")
         x, y, shape = _places(x, y)
         return self._lattice("length", bed)(x, y)[0].reshape(shape)
@@ -1386,6 +1448,42 @@ class BedFields:
         tree = cKDTree(points) if len(points) else None
         self._collecting = (points, feet, swirl, tree)
         self._lattices.pop(("axis", _DEEP), None)
+
+    def set_side_trees(
+        self,
+        x: np.ndarray,
+        y: np.ndarray,
+        from_x: np.ndarray,
+        from_y: np.ndarray,
+        passes: int,
+    ) -> None:
+        """Say which side trees the eye has, for a field that is built with them: the
+        straight pieces of the side trees of the whole eye, each from (``from_x``,
+        ``from_y``) to (``x``, ``y``), mm, in the order of the forest of the eye. The
+        length of these pieces near every cell of the lattice is then taken off what
+        the superficial bed is asked there, not below 0 (:meth:`length`): a piece
+        counts in the cell of its middle with its length in the plane, and the sums,
+        mm per mm^2 by cell, are smoothed by ``passes`` passes of (1, 2, 1) / 4 along
+        x and then along y, over the pieces as far as ``passes`` cells beyond the
+        lattice. Given the pieces of the whole eye, a cell is so asked the same in
+        every box that holds it, to the last bit. The length of the superficial bed is
+        read from what was given last."""
+        ends = [np.asarray(values, dtype=float) for values in (x, y, from_x, from_y)]
+        flat = all(values.ndim == 1 and values.shape == ends[0].shape for values in ends)
+        if not flat or not all(np.isfinite(values).all() for values in ends):
+            raise ValueError(
+                "The pieces of the side trees of an eye are given by their two ends, x, y, "
+                "from_x and from_y: four flat arrays of one length, all finite; got the "
+                f"shapes {[values.shape for values in ends]}."
+            )
+        whole = isinstance(passes, Integral) and not isinstance(passes, (bool, np.bool_))
+        if not whole or passes < 0:
+            raise ValueError(
+                "The length of the side trees near a cell is smoothed by a whole number "
+                f"of passes, 0 or more; got {passes!r}."
+            )
+        self._side_trees = (*ends, operator.index(passes))
+        self._lattices.pop(("length", _SUPERFICIAL), None)
 
     # ------------------------------------------------------------------ the waviness
     @whatever_numpy_reports

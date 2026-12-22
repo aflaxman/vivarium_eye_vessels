@@ -700,7 +700,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 77 and len(defaults["capillaries"]) == 165
+    assert len(defaults["layers"]) == 77 and len(defaults["capillaries"]) == 184
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -1093,6 +1093,19 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
             {"retinal_vasculature": {"capillaries": {"stems": 2}}},
             "'stems' of the capillary beds is a switch and takes 0 or 1",
         ),
+        (
+            {"retinal_vasculature": {"capillaries": {"side_trees": 2}}},
+            "'side_trees' of the capillary beds is a switch and takes 0 or 1",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"net_life": [12.5, 30]}}},
+            "retinal_vasculature.capillaries.net_life must be a whole number like 12, "
+            "got 12.5",
+        ),
+        (
+            {"retinal_vasculature": {"capillaries": {"side_tree_widest": [2.59]}}},
+            "'side_tree_widest' of the capillary beds takes 2 values",
+        ),
         # the fields of the capillary beds
         (
             {"observer": {"capillary_fields": 3.0}},
@@ -1152,6 +1165,25 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
             },
             "vessel_network_observer.capillary_fields, field 0: Parameter 'halo' of the "
             f"capillary beds is a distance from 0 mm up, like {HALO}; got -0.5",
+        ),
+        # a field with side trees: with stems only, and on short drawn pieces
+        (
+            {
+                "retinal_vasculature": {"capillaries": {"side_trees": 1, "stems": 0}},
+                "observer": {"capillary_fields": [0.0, 0.0, 1.0]},
+            },
+            "vessel_network_observer.capillary_fields, field 0: Parameter 'side_trees' "
+            "of the capillary beds is 1 and parameter 'stems' is 0: side trees are built "
+            "with stems only",
+        ),
+        (
+            {
+                "retinal_vasculature": {"capillaries": {"side_trees": 1, "tree_piece": 0.02}},
+                "observer": {"capillary_fields": [0.0, 0.0, 1.0]},
+            },
+            "vessel_network_observer.capillary_fields, field 0: Parameter 'tree_piece' "
+            "of the capillary beds is at most 0.017 mm where a field is built with side "
+            "trees",
         ),
         (
             {

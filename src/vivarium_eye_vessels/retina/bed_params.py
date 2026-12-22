@@ -3,8 +3,9 @@
 ``PARAMS`` holds every number of the beds that a user may want to change: the field
 that is built, the rules by which a capillary grows, what the beds read of an eye, where
 they meet the trees of arterioles and venules, what a network draws of the node table,
-the plan of an eye, the bed of the nerve fibre layer, and blood. ``parameters(params)``
-merges overrides into the defaults and refuses what it cannot use.
+the plan of an eye, the side trees of the drawn vessels with the superficial bed between
+them, the bed of the nerve fibre layer, and blood. ``parameters(params)`` merges
+overrides into the defaults and refuses what it cannot use.
 
     params = parameters({"halo": 1.2, "drive": (1.2, 0.53, 0.40)})
 
@@ -418,6 +419,46 @@ PARAMS: dict[str, Any] = dict(
     collecting_apart=0.40,
     # mm: a collecting venule begins within this distance of the terminal of its pathway
     collecting_from_terminal=0.26,
+    # --- side trees, and the superficial bed between them ---------------------------------
+    # the numbers of this part are start values, chosen by eye on one field of one eye
+    # and fitted to nothing; none of them is read while the switch is 0.
+    # a switch: 1 builds a field with the side trees of its eye, small arterioles and
+    # venules that leave the drawn vessels and are grown once for the eye, and grows the
+    # capillaries of the superficial bed between them; 0 builds it without them. Side
+    # trees are built with stems only
+    side_trees=0,
+    # mm of drawn vessel to one side tree
+    side_tree_port_every=0.14,
+    # mm that a side tree keeps from the drawn vessels and from the side trees of the
+    # other kind
+    side_tree_apart=0.06,
+    # mm: a point of tissue is served by a node of a side tree of its kind within this
+    side_tree_served=0.055,
+    # capillary lumens: the widest piece of an arterial and of a venous side tree; the
+    # thinnest are a1 and v1
+    side_tree_widest=(2.59, 2.72),
+    # mm of side tree beyond a piece from which its lumen grows
+    side_tree_lumen_length=0.025,
+    # mm of side tree to one tip that leaves the side of a tree; with 0 the sides send
+    # none, and a tree sends tips from its leaves alone
+    side_tree_sprout_every=0.0,
+    # the rules of a tip of the superficial bed between side trees: each stands in the
+    # place of the first number of the rule whose name follows net_ (the entry of the
+    # superficial bed); the two deeper beds keep theirs
+    net_drive=0.47,
+    net_response=0.78,
+    net_seed_c=0.30,
+    net_seed_dev_deg=45.0,
+    net_third=0.40,
+    net_far=1.0,
+    net_far_even=0.5,
+    net_branch_mean=7.0,
+    net_align=0.15,
+    net_wobble_deg=18.0,
+    net_wobble_steps=4,
+    # steps: the life of a tip of the superficial bed between side trees, in the place of
+    # life; (0, 0) with net_seed_c 0 and net_far 0 is a bed without a net in its plane
+    net_life=(12, 30),
     # --- the bed of the nerve fibre layer -------------------------------------------------
     # um: its capillaries lie the first number less the second times the thickness of
     # the layer apart, across the fibres, and never nearer than the third (Yu 2015)
@@ -449,7 +490,7 @@ PARAMS: dict[str, Any] = dict(
 )
 
 # The switches: whole numbers that are 0 or 1 and nothing else.
-_SWITCHES = ("dive", "stems")
+_SWITCHES = ("dive", "stems", "side_trees")
 _OWNER = "the capillary beds"
 
 

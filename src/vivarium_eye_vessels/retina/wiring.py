@@ -5,7 +5,9 @@ capillary. A network of one field of the eye, its capillary beds in three dimens
 has to know of these trees which of their vessels it draws, where a tree ends in the
 beds, which beds such an end feeds or drains and how much blood passes there. All of
 that is decided here, once for the eye and before any field is laid. No field enters
-the plan, so every field of an eye reads the same one.
+the plan, so every field of an eye reads the same one. What a module that stands on the
+plan makes once for the eye, and not for a field, it can keep with the plan
+(:meth:`EyePlan.kept`).
 
     plan = eye_plan(state, nodes)         # a growth state and its node table
     plan.table                            # the drawn table: one row per drawn node
@@ -63,9 +65,9 @@ from __future__ import annotations
 import copy
 import json
 import operator
-from collections.abc import Callable
+from collections.abc import Callable, Hashable
 from numbers import Integral
-from typing import Any, Self
+from typing import Any, Self, TypeVar
 
 import numpy as np
 import pandas as pd
@@ -78,6 +80,7 @@ from vivarium_eye_vessels.retina.layers import Layers
 # its columns and its attrs), the layer model of the eye and the parameters of the beds
 # in force, and returns the drawn table. :class:`EyePlan` says what the table holds.
 DrawnRule = Callable[[pd.DataFrame, Layers, dict[str, Any]], pd.DataFrame]
+_Made = TypeVar("_Made")
 
 # The roles of the pieces of a drawn vessel in the files of a network.
 _KEPT_SEGMENT, _STEM = 0, 1
@@ -1015,6 +1018,10 @@ class EyePlan:
         The record of the rule that made the drawn table, for the description of a
         network.
 
+    :meth:`kept` keeps with the plan what a module that stands on it made once for the
+    eye, as the build of a field keeps the side trees of its eye there. The plan reads
+    none of it, and nothing else of the plan is changed after it is made.
+
     A subclass may give other draws: the kinds and the beginnings of the collecting
     venules are drawn through :meth:`_kind_draw` and :meth:`_begin_draws`, and the
     three draws of the tissue are methods.
@@ -1030,6 +1037,7 @@ class EyePlan:
     ) -> None:
         self.params = bed_params.parameters(params)
         _meaning(self.params)
+        self._kept: dict[Hashable, Any] = {}
         tree = _node_table(nodes)
         self.anat = _landmarks(state, nodes)
         self.seed, self.layers = _eye(state, layers)
@@ -1286,6 +1294,18 @@ class EyePlan:
         while twig[parent[rows[-1]]] == row:
             rows.append(int(parent[rows[-1]]))
         return np.array(rows, dtype=np.int64)
+
+    def kept(self, name: Hashable, make: Callable[[], _Made]) -> _Made:
+        """What ``make()`` gives, made at the first call under ``name`` and kept with
+        the plan for as long as the plan lives: every later call under that name
+        returns what was made then, and does not call ``make``. It is for what a
+        module that stands on the plan makes once for the eye, of the plan and of what
+        the plan cannot read, as the build of a field makes the side trees of its eye.
+        The plan reads nothing of what it keeps, and whoever makes it closes its
+        arrays to writing, so that no field reads what another wrote."""
+        if name not in self._kept:
+            self._kept[name] = make()
+        return self._kept[name]
 
     # ------------------------------------------------------------------ three draws
     def artery_on_top(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:

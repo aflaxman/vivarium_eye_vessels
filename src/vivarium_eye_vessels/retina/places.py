@@ -25,7 +25,10 @@ whoever lays the vessels between a terminal and its places read it.
 whose kind holds S, each with two tips; nodes of wider veins that take capillaries
 directly; every node of a thin twig, and of a twig at the avascular zone; and the chain
 of the terminal ring, which is laid on the declared outline of the zone, with the tips
-that leave it. All of them are ports. **The intermediate bed** has the ends of the tips
+that leave it. All of them are ports. In a field that is built with side trees, small
+arterioles and venules that leave the drawn vessels (:class:`SideTrees`), the nodes of
+those trees in the box are places as well: their leaves send the tips, and the rows of
+the twigs send none. **The intermediate bed** has the ends of the tips
 that left the superficial bed, a draining place beside the terminal of a venous
 pathway and a hub beside that of an arterial one. **The deep bed** has the ends of the
 tips that left the intermediate bed, the collecting venules, each a chain of draining
@@ -110,6 +113,14 @@ _ARM_SPREAD = 0.5
 _TIPS_ON_A_TWIG = 2
 _AT_A_TERMINAL_DEG, _ELSEWHERE_DEG, _OVER_DEG = 25.0, 75.0, 30.0
 _FREE_STEPS_MORE = 2
+# Tips of a node of a side tree. A leaf sends two, one to either side of straight on,
+# and a node that is no leaf can send one to a side, each between the degrees of a tip
+# of a place on a twig and with so many free steps. The draws of the stream of these
+# tips, under the name of the node: the angle of the tip of a leaf to the one side, or
+# the side of a side tip (1); the angle of the tip of a leaf to the other side, or of a
+# side tip (2); whether a node that is no leaf sends a side tip (3).
+_FREE_STEPS_OF_A_TREE_TIP = 2
+_ONE_SIDE_DRAW, _OTHER_SIDE_DRAW, _SPROUT_DRAW = 1, 2, 3
 # mm: a vein takes capillaries directly where its lower wall lies less than this above
 # the superficial sheet.
 _IN_THE_SHEET = 0.005
@@ -186,6 +197,84 @@ class PathwayPlaces:
     begin: int = -1
     foot: int = -1
     landings: tuple[int, ...] = ()
+
+
+_TREE_ARRAYS = {
+    "x": np.float64,
+    "y": np.float64,
+    "from_x": np.float64,
+    "from_y": np.float64,
+    "vessel": np.int64,
+    "name": np.uint64,
+    "node": np.int64,
+    "leaf": np.bool_,
+}
+
+
+@dataclass(frozen=True, eq=False)
+class SideTrees:
+    """The side trees of an eye in one box, as the places of the superficial bed read
+    them: one entry per tree node that the box keeps, in the order of the forest of the
+    eye. Whoever builds a field writes these nodes into its graph and tells
+    :func:`superficial_places` of them; the arrays are not to be written.
+
+    ``x``, ``y``
+        The place of the node, mm.
+    ``from_x``, ``from_y``
+        The other end of the piece that ends at the node: the node before it on its
+        tree, and for the first node of a tree the port, as the forest of the eye has
+        them, whether or not the box keeps that end.
+    ``vessel``
+        1 for a node of an arterial tree, 2 for a node of a venous one.
+    ``name``
+        The name of the node in the tissue (uint64): the key of the draws of its tips.
+    ``node``
+        The node of the graph of the field that the tree node is.
+    ``leaf``
+        Whether the node has no child in the forest of the eye. A node whose children
+        lie outside the box is no leaf.
+    ``sprout_share``
+        The share of the nodes that are no leaves which send a tip from their side:
+        the step of a tree over the mm of tree to one such tip, and 0 for none.
+
+    Refused with ``ValueError``: arrays that are not flat and of one length, a vessel
+    type that is neither 1 nor 2, and a share that is no finite number of 0 or more.
+    """
+
+    x: np.ndarray
+    y: np.ndarray
+    from_x: np.ndarray
+    from_y: np.ndarray
+    vessel: np.ndarray
+    name: np.ndarray
+    node: np.ndarray
+    leaf: np.ndarray
+    sprout_share: float = 0.0
+
+    def __post_init__(self) -> None:
+        shapes = {name: np.shape(getattr(self, name)) for name in _TREE_ARRAYS}
+        if any(len(shape) != 1 for shape in shapes.values()) or len(set(shapes.values())) > 1:
+            raise ValueError(
+                "The side trees of a box have one entry per tree node in each of "
+                f"{list(_TREE_ARRAYS)}, flat arrays of one length; got the shapes {shapes}."
+            )
+        for name, dtype in _TREE_ARRAYS.items():
+            held = np.array(getattr(self, name), dtype=dtype)
+            held.setflags(write=False)
+            object.__setattr__(self, name, held)
+        if not np.isin(self.vessel, (ARTERY, VEIN)).all():
+            raise ValueError(
+                f"A side tree is arterial ({ARTERY}) or venous ({VEIN}); got the types "
+                f"{np.unique(self.vessel).tolist()}."
+            )
+        share = self.sprout_share
+        a_number = isinstance(share, Real) and not isinstance(share, (bool, np.bool_))
+        if not a_number or not 0.0 <= share < np.inf:
+            raise ValueError(
+                "The share of the nodes of a side tree that send a tip from their side "
+                f"is a finite number of 0 or more; got {share!r}."
+            )
+        object.__setattr__(self, "sprout_share", float(share))
 
 
 # ----------------------------------------------------------------------------------
@@ -498,17 +587,19 @@ class _PlaceList:
         self,
         x: np.ndarray,
         y: np.ndarray,
-        what: int,
+        what: int | np.ndarray,
         node: np.ndarray | None = None,
         port: bool = False,
     ) -> list[int]:
-        """Add places in their order and return their numbers. ``node`` gives for each
-        the node of the drawn vessels that it is; without it they are none."""
+        """Add places in their order and return their numbers. ``what`` is what all of
+        them are to their bed, or one entry for each; ``node`` gives for each the node
+        that it is already, of the drawn vessels or of a side tree, and without it they
+        are none."""
         first = len(self.x)
         count = len(x)
         self.x += np.asarray(x, dtype=float).tolist()
         self.y += np.asarray(y, dtype=float).tolist()
-        self.what += [int(what)] * count
+        self.what += np.broadcast_to(np.asarray(what, dtype=np.int64), (count,)).tolist()
         self.port += [bool(port)] * count
         self.node += [-1] * count if node is None else np.asarray(node).tolist()
         return list(range(first, first + count))
@@ -747,17 +838,84 @@ def _lay_the_ring(listed: _PlaceList, fields: BedFields, eye: _Eye) -> None:
         listed.tip(place[k], float(theta[k] + lean), _FREE_STEPS_OF_A_SPOKE)
 
 
+def _side_tree_places(listed: _PlaceList, trees: SideTrees, fields: BedFields) -> None:
+    """Add the nodes of the side trees of a box as places, and let their tips leave.
+
+    A tree node that lies strictly inside the box on which the beds are grown and in no
+    sleeve is a place, feeding on an arterial tree and draining on a venous one, a port
+    and the node of the graph that the tree node is; in the order of the nodes. With
+    the heading of the piece that ends at a node, a leaf sends two tips, at the heading
+    plus 25 + 30 u1 degrees and at the heading less 25 + 30 u2 degrees, in that order;
+    and with the share ``sprout_share`` a node that is no leaf sends one, at 75 + 30 u2
+    degrees to the side that u1 names, after the tips of all leaves. u1, u2 and the
+    chance of a side tip are hashes of the name of the node. Every such tip has two
+    free steps.
+    """
+    x, y = trees.x, trees.y
+    if len(x) == 0:
+        return
+    x0, x1, y0, y1 = fields.padded_box
+    there = (x > x0) & (x < x1) & (y > y0) & (y < y1)
+    there &= ~fields.in_sleeve(x, y)
+    mine = np.flatnonzero(there)
+    place = np.full(len(x), -1, dtype=np.int64)
+    what = np.where(trees.vessel[mine] == ARTERY, _FEEDING, _DRAINING)
+    place[mine] = listed.add_all(x[mine], y[mine], what, trees.node[mine], port=True)
+    heading = np.arctan2(y - trees.from_y, x - trees.from_x)
+    stream = tissue.STREAMS["side_tree_tip"]
+    one = tissue.hash01(trees.name, stream, _ONE_SIDE_DRAW)
+    other = tissue.hash01(trees.name, stream, _OTHER_SIDE_DRAW)
+    chance = tissue.hash01(trees.name, stream, _SPROUT_DRAW)
+    for t in np.flatnonzero(there & trees.leaf).tolist():
+        for side, share in ((1.0, one[t]), (-1.0, other[t])):
+            angle = heading[t] + side * np.deg2rad(_AT_A_TERMINAL_DEG + _OVER_DEG * share)
+            listed.tip(place[t], angle, _FREE_STEPS_OF_A_TREE_TIP)
+    for t in np.flatnonzero(there & ~trees.leaf & (chance < trees.sprout_share)).tolist():
+        side = 1.0 if one[t] < 0.5 else -1.0
+        angle = heading[t] + side * np.deg2rad(_ELSEWHERE_DEG + _OVER_DEG * other[t])
+        listed.tip(place[t], angle, _FREE_STEPS_OF_A_TREE_TIP)
+
+
+@whatever_numpy_reports
+def superficial_pathways(plan: EyePlan) -> np.ndarray:
+    """Which pathways of a plan have a part in the superficial bed of a field that holds
+    their terminal (bool, one per row of ``plan.pathways``, in their order): those whose
+    kind holds S, and those whose terminal lies on the nerve head, within 1.02 disc
+    radii of the centre of the disc, where a field gives every pathway the kind of the
+    superficial bed alone."""
+    if not isinstance(plan, EyePlan):
+        raise ValueError(
+            "The pathways of an eye are those of its plan, a wiring.EyePlan; got "
+            f"{type(plan).__name__}."
+        )
+    table = plan.pathways
+    disc_x, disc_y = float(plan.anat["disc"][0]), float(plan.anat["disc"][1])
+    from_disc = np.hypot(
+        table["x"].to_numpy(dtype=float) - disc_x, table["y"].to_numpy(dtype=float) - disc_y
+    )
+    on_disc = from_disc < _ON_THE_NERVE_HEAD * float(plan.anat["disc_radius"])
+    by_kind = np.array([_S in str(kind) for kind in table["kind"].to_numpy()], dtype=bool)
+    return by_kind | on_disc
+
+
 @whatever_numpy_reports
 def superficial_places(
-    plan: EyePlan, drawn: Drawn, fields: BedFields, params: dict[str, Any]
+    plan: EyePlan,
+    drawn: Drawn,
+    fields: BedFields,
+    params: dict[str, Any],
+    trees: SideTrees | None = None,
 ) -> tuple[Places, dict[int, PathwayPlaces]]:
     """The places of the superficial bed of a field, and the pathways of the field.
 
     ``plan`` is the plan of the eye, ``drawn`` the drawn vessels of the built box and
     ``fields`` the fields of that box; ``params`` are the parameters of the beds in
-    force, or overrides of ``bed_params.PARAMS``. The second result has, by the name of
-    the pathway and in the order of the rows of the terminals, every pathway of the
-    field with the rows at which its twig meets the bed (:class:`PathwayPlaces`).
+    force, or overrides of ``bed_params.PARAMS``. ``trees`` are the side trees of the
+    eye in the box, for a field that is built with them (:class:`SideTrees`); without
+    them the places are those of a field without side trees. The second result has, by
+    the name of the pathway and in the order of the rows of the terminals, every
+    pathway of the field with the rows at which its twig meets the bed
+    (:class:`PathwayPlaces`); it is the same with and without side trees.
 
     The places, in this order; every one is a port, and a place on a drawn vessel is
     the node of ``drawn`` that ``Places.node`` names:
@@ -790,6 +948,17 @@ def superficial_places(
        ring between neighbours and the tips that leave the ring outward: one per
        ``ring_spoke_every`` of ring, ``ring_spoke_lean_deg`` off the direction from
        the fovea to either side, with one free step.
+    6. *Side trees* (where ``trees`` are given): every tree node that lies strictly
+       inside the box on which the beds are grown and in no sleeve, in the order of
+       the nodes, feeding on an arterial tree and draining on a venous one; it is the
+       node of the graph that ``trees.node`` names. A leaf of the eye, a node without
+       a child in the forest, sends two tips, 25 to 55 degrees to either side of the
+       heading of its piece; with the share ``trees.sprout_share`` a node that is no
+       leaf sends one, 75 to 105 degrees to one side; each has two free steps. With
+       side trees the places of 1 send no tip: the trees leave the twigs in their
+       place. The places of 1 to 5 are those of a field without side trees, in their
+       order, and so are their other tips; the tips of the leaves stand after them,
+       and then those of the sides.
 
     Two limits are those of the generator with which the pattern was built and
     measured, and are kept. Places can stand at one point: a node of a venous twig of
@@ -801,12 +970,19 @@ def superficial_places(
     leaves the box and comes back is measured straight across what lies outside.
     """
     eye = _eye(plan, drawn, fields, params)
+    if trees is not None and not isinstance(trees, SideTrees):
+        raise ValueError(
+            "The side trees of a field are given to the places of its superficial bed as "
+            f"a places.SideTrees, or not at all; got {type(trees).__name__}."
+        )
     p, key, layers = eye.p, eye.key, plan.layers
     row_x = plan.table["x"].to_numpy(dtype=float)
     row_y = plan.table["y"].to_numpy(dtype=float)
     of_box, twigs, along = _pathways_of_the_box(plan, fields, eye)
     count = len(of_box.name)
     feeding, draining = of_box.of_type(ARTERY), of_box.of_type(VEIN)
+    # with side trees the rows of the twigs are places and send no tip
+    tips_on_a_twig = _TIPS_ON_A_TWIG if trees is None else 0
 
     # the rows at which the twigs meet the bed
     kept = [
@@ -849,7 +1025,7 @@ def superficial_places(
     for what, members in ((_DRAINING, draining), (_FEEDING, feeding)):
         rows = np.unique(np.array([row for k in members for row in kept[k]], dtype=np.int64))
         at = eye.node_of_row[rows]
-        with_tips(at[~in_sleeve[at]], what, _TIPS_ON_A_TWIG)
+        with_tips(at[~in_sleeve[at]], what, tips_on_a_twig)
 
     # veins that take capillaries directly
     wide = np.flatnonzero(drawn.vtype == VEIN)
@@ -909,6 +1085,8 @@ def superficial_places(
         on = on[(in_margin > -p["ring_twig_reach"] / band) & ~in_sleeve[on]]
         without_tips(on, drawn.vtype[on])
         _lay_the_ring(listed, fields, eye)
+    if trees is not None:
+        _side_tree_places(listed, trees, fields)
 
     found = {
         name: PathwayPlaces(

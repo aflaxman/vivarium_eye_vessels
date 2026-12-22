@@ -2155,7 +2155,7 @@ def test_the_parameters_of_the_reference_are_pinned() -> None:
 
     # every parameter is pinned, so that none follows a default that changes later
     assert list(pinned) == list(bed_params.PARAMS)
-    assert pinned["stems"] == 0
+    assert pinned["stems"] == 0 and pinned["side_trees"] == 0
     merged = bed_params.parameters(pinned)
     for name, value in merged.items():
         default = bed_params.PARAMS[name]

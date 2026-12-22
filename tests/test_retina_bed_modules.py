@@ -13,8 +13,9 @@ read from their syntax trees, the module of the places (``places``) and that of 
 (``capillaries``) among them, and so is what stands apart from all of them: the modules
 that make the eye of a seed, its node table and a dataset import none. The module of the
 side trees (``side_trees``) stands in that order between the growth of a bed and the
-plan of an eye, and no module of the package imports it or holds its name in a string,
-by which a module can be loaded as well: no field is built with it.
+plan of an eye, and of the package the module of a field alone imports it: a field is
+built with side trees where the parameter of that name asks for them, and no other
+module reads the module or loads it by its name.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
@@ -105,11 +106,20 @@ IMPORTS = {
         "interchange",
         "bed_params",
         "beds",
+        "side_trees",
         "wiring",
         "fields",
         "nerve_fibre",
         "places",
     },
+}
+# The sources of the package, beside the module of the side trees itself, that hold the
+# name of the side trees in a string which is no docstring, each with what the string is
+# there for: the name is that of a parameter of the beds as well as that of the module.
+NAME_THE_SIDE_TREES = {
+    "retina/bed_params.py": "the parameter is a switch",
+    "retina/capillaries.py": "a field reads the parameter, and names it where it refuses",
+    "octa/dataset.py": "a run that grows its eyes refuses the parameter",
 }
 
 
@@ -184,16 +194,22 @@ def strings_with(path: Path, word: str) -> list[str]:
     return found
 
 
-def test_the_side_trees_know_of_the_tissue_alone_and_no_module_reads_them() -> None:
+def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() -> None:
     """The module of the side trees stands between the growth of a bed and the plan of
     an eye. Like the growth of a bed it knows nothing of the retina: of the package it
     imports ``tissue`` alone, in full and nothing beside it, and it makes no random
-    generator and names none. No module of the package imports it, a component and a
-    module of the validation or of the instrument no more than a module of the beds:
-    nothing that the package builds is built with a side tree. The package loads some
-    modules by their names, so no string of a source of the package but the module
-    itself holds the name of the module either: a docstring may, and the list of the
-    modules in the docstring of ``retina`` does."""
+    generator and names none.
+
+    Of the package the module of a field alone imports it and holds its name as a name:
+    a component, a module of the validation or of the instrument and every other module
+    of the beds reach the side trees through a field, or not at all. The places and the
+    fields of a box are told the trees and read neither the module nor the parameter.
+    The package loads some modules by their names, so the strings of the sources are
+    read as well: beside the module itself three sources hold the name in a string that
+    is no docstring, as the name of the parameter of the beds that asks for side trees
+    (``NAME_THE_SIDE_TREES``), and no string of a source is the name by which the module
+    could be loaded. A docstring may name it, and the list of the modules in the
+    docstring of ``retina`` does."""
     assert ORDER.index("beds") < ORDER.index("side_trees") < ORDER.index("wiring")
     path = Path(retina.__file__).with_name("side_trees.py")
     assert from_the_package(path) == {f"{retina.__name__}.tissue"}
@@ -203,11 +219,14 @@ def test_the_side_trees_know_of_the_tissue_alone_and_no_module_reads_them() -> N
     assert len(names) > 100, "the module of the side trees was not read"
     assert not names & {"random", "default_rng", "RandomState", "Generator", "SeedSequence"}
 
-    sources = sorted(Path(vivarium_eye_vessels.__file__).parent.rglob("*.py"))
+    root = Path(vivarium_eye_vessels.__file__).parent
+    sources = sorted(root.rglob("*.py"))
     assert len(sources) > 40 and path in sources
+    of_a_field = Path(capillaries.__file__)
     for source in sources:
         read = {name for name in from_the_package(source) if "side_trees" in name}
-        assert not read, (source.name, read)
+        expected = {f"{retina.__name__}.side_trees"} if source == of_a_field else set()
+        assert read == expected, (source.name, read)
     # no module loads it by its name: the reading finds strings where there are some,
     # and leaves a docstring out
     assert strings_with(path, "side_trees"), "the strings of the module were not read"
@@ -215,14 +234,32 @@ def test_the_side_trees_know_of_the_tissue_alone_and_no_module_reads_them() -> N
     assert "retina.side_trees" in ast.get_docstring(
         ast.parse(of_the_package.read_text(encoding="utf-8"))
     )
+    naming = set()
     for source in sources:
-        if source != path:
-            named = strings_with(source, "side_trees")
-            assert not named, (source.name, named)
-            tree = ast.parse(source.read_text(encoding="utf-8"))
-            names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
-            names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
-            assert "side_trees" not in names, source.name
+        if source == path:
+            continue
+        named = strings_with(source, "side_trees")
+        if named:
+            naming.add(source.relative_to(root).as_posix())
+        loads = [
+            text for text in named if ".side_trees" in text or text.endswith("/side_trees")
+        ]
+        assert not loads, (source.name, loads)
+        tree = ast.parse(source.read_text(encoding="utf-8"))
+        names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+        names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
+        assert ("side_trees" in names) == (source == of_a_field), source.name
+    assert naming == set(NAME_THE_SIDE_TREES)
+    # the two modules that are told the trees read no parameter of the side trees or of
+    # the net between them
+    of_the_trees = [
+        name for name in bed_params.PARAMS if name.startswith(("side_tree", "net_"))
+    ]
+    assert len(of_the_trees) == 19 and "side_trees" in of_the_trees
+    for module in ("places", "fields"):
+        source = Path(retina.__file__).with_name(f"{module}.py")
+        for name in of_the_trees:
+            assert not strings_with(source, name), (module, name)
 
 
 def test_what_makes_an_eye_and_its_dataset_reads_nothing_of_the_beds() -> None:

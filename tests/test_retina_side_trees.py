@@ -2059,6 +2059,11 @@ def answers_with_words(px: np.ndarray, py: np.ndarray) -> np.ndarray:
 
 
 BOX_REFUSED = "'box' of the side trees is four finite numbers x0, x1, y0, y1 with x0 <= x1"
+FAR_BOX = r"'box' of the side trees lies within 1e\+06 mm of zero, as the places of the drawn"
+NO_CELL_NUMBERS = (
+    r"of the side trees \(1e-13\) gives the cells of the box \(1000000.0, 1000000.0, 0.0, "
+    r"0.0\) numbers beyond the whole numbers of 64 bits"
+)
 NO_ANSWER = (
     "'allowed' of the side trees answers with one truth value for every place that it is "
     r"asked, as an array of booleans, or of 0 and 1, of the shape \(\d+,\); "
@@ -2072,6 +2077,14 @@ GROW_REFUSED = {
     "a box that is text": ({"box": ("0", "1", "0", "1")}, BOX_REFUSED),
     "a box of truth values": ({"box": (False, True, False, True)}, BOX_REFUSED),
     "no box": ({"box": None}, BOX_REFUSED),
+    "a box beyond the 64-bit numbers": ({"box": (0, 10**400, 0, 1)}, BOX_REFUSED),
+    "a box beyond every retina": ({"box": (1e19, 1e19, 0.0, 1.0)}, FAR_BOX),
+    "a box beyond every retina the other way": ({"box": (0.0, 1.0, -1e300, 0.0)}, FAR_BOX),
+    "a box a little too far": ({"box": (0.0, 1.000001e6, 0.0, 1.0)}, FAR_BOX),
+    "a pitch with which the cells of a box have no whole numbers": (
+        {"box": (1e6, 1e6, 0.0, 0.0), "rule": dataclasses.replace(RULE, pitch=1e-13)},
+        f"Number 'pitch' of the rule {NO_CELL_NUMBERS}",
+    ),
     "a seed for a key": ({"key": 2026}, "'key' of the side trees is the key of an eye.*int"),
     "a key of another type": ({"key": np.int64(5)}, "'key' of the side trees.*got int64"),
     "an array of keys": ({"key": np.array([KEY])}, "'key' of the side trees.*got ndarray"),
@@ -2149,11 +2162,14 @@ GROW_REFUSED = {
 @pytest.mark.parametrize("what", list(GROW_REFUSED))
 def test_what_grow_cannot_use_is_refused_by_name(what: str) -> None:
     """``grow`` refuses, with the name of the argument: a box that is not four finite
-    numbers with x0 <= x1 and y0 <= y1, a key that is no ``numpy.uint64``, a mask that
-    is no function, numbers of the rule that are no ``Rule``, ``sends`` that is not one
-    truth value per drawn node, and two numbers with which a forest would take memory
-    without bound, also where they are numbers of numpy so small that a quotient by them
-    would raise while numpy raises. And it holds what the mask answers where it asks:
+    numbers with x0 <= x1 and y0 <= y1 or that lies farther from zero than a place may,
+    where the cells of the asking lattice would have no whole numbers (and a pitch so
+    small that they have none in a box that is taken), a key that is no
+    ``numpy.uint64``, a mask that is no function, numbers of the rule that are no
+    ``Rule``, ``sends`` that is not one truth value per drawn node, and two numbers with
+    which a forest would take memory without bound, also where they are numbers of numpy
+    so small that a quotient by them would raise while numpy raises. And it holds what
+    the mask answers where it asks:
     one truth value for every place, as an array of booleans or of 0 and 1 of the shape
     of the places. A function that returns nothing, an answer for another number of
     places, numbers that are no truth values and text are refused by the name of the
@@ -2161,6 +2177,31 @@ def test_what_grow_cannot_use_is_refused_by_name(what: str) -> None:
     given, message = GROW_REFUSED[what]
     with pytest.raises(ValueError, match=message):
         grown(little(), **given)
+
+
+def test_a_mask_is_held_at_every_asking() -> None:
+    """A mask is asked more than once while a forest grows: for the forced nodes of the
+    candidates, for the asking points, and in every round for the nodes that are new.
+    One that answers rightly at its first askings and with nothing at a later one is
+    refused there by the name of the mask, at the second asking as at the fourth; and
+    one that answers rightly at every asking is asked more often than that."""
+    asked: list[int] = []
+
+    def right_at_first(askings: int) -> side_trees.Mask:
+        def allowed(px: np.ndarray, py: np.ndarray) -> Any:
+            asked.append(len(px))
+            return everywhere(px, py) if len(asked) <= askings else None
+
+        return allowed
+
+    whole = grown(little(), allowed=right_at_first(10**6))
+    assert len(asked) > 4 and len(whole.x) > asked[0] > 0
+    assert asked[1] == whole.record["asking_points_in_the_box"]
+    for askings in (1, 3):
+        asked.clear()
+        with pytest.raises(ValueError, match=NO_ANSWER + "got NoneType"):
+            grown(little(), allowed=right_at_first(askings))
+        assert len(asked) == askings + 1
 
 
 def test_what_a_mask_may_answer(drawn: Drawn, forest: side_trees.Forest) -> None:
@@ -2186,6 +2227,8 @@ RULE_REFUSED = (
     ("step", np.nan, "is one finite number"),
     ("step", "0.01", "is one finite number"),
     ("step", True, "is one finite number"),
+    ("step", 10**400, "is one finite number"),
+    ("pull", -(10**400), "is one finite number"),
     ("pitch", 0.0, "is above 0"),
     ("pull", 0.0, "is above 0"),
     ("pull", np.inf, "is one finite number"),
@@ -2207,6 +2250,9 @@ RULE_REFUSED = (
     ("children", 0, "is a whole number of 1 or more"),
     ("tip_steps", 0, "is a whole number of 1 or more"),
     ("tip_steps", 2.5, "is a whole number of 1 or more"),
+    ("tip_steps", 1001, "is at most 1000, the most forced nodes that a port has"),
+    ("tip_steps", 50000, "is at most 1000, the most forced nodes that a port has"),
+    ("tip_steps", 10**400, "is at most 1000, the most forced nodes that a port has"),
     ("lean", np.nan, "is one finite number"),
     ("back", np.nan, "is one finite number"),
     ("straight", None, "is one finite number"),
@@ -2218,8 +2264,10 @@ def test_a_number_with_which_no_forest_can_be_grown_is_refused_by_name(
     name: str, value: Any, words: str
 ) -> None:
     """The record of the numbers refuses, when it is made, a number with which no forest
-    can be grown, by the name of the number: among them more than 1,000 rounds, and a
-    tree that is wider at a side than the vessel which it leaves."""
+    can be grown, by the name of the number: among them more than 1,000 rounds, more
+    than 1,000 forced nodes of a tree at the end of a drawn vessel, a tree that is wider
+    at a side than the vessel which it leaves, and a whole number beyond every 64-bit
+    number, which is no finite number of the rule whatever its sign."""
     with pytest.raises(ValueError, match=f"Number '{name}' of the rule of the side trees"):
         side_trees.Rule(**{name: value})
     with pytest.raises(ValueError, match=words):
@@ -2230,8 +2278,9 @@ def test_the_record_of_the_numbers_and_what_it_takes() -> None:
     """Every number of the record is refused by its name when it is given as text; the
     thinnest piece of a kind is not above its widest; the record cannot be written to; a
     name that it does not have is a ``TypeError`` of the record. Taken: no round at all
-    and a thousand rounds, a share that goes back, the whole lumen of a drawn vessel at a
-    side, numbers of numpy, and whole numbers for lengths."""
+    and a thousand rounds, a thousand forced nodes of a tree at an end, a share that goes
+    back, the whole lumen of a drawn vessel at a side, numbers of numpy, and whole
+    numbers for lengths, also one that only a 64-bit number holds."""
     for name in THE_NUMBERS_OF_THE_RULE:
         with pytest.raises(ValueError, match=f"Number '{name}' of the rule"):
             side_trees.Rule(**{name: "1"})
@@ -2251,8 +2300,9 @@ def test_the_record_of_the_numbers_and_what_it_takes() -> None:
         rounds=0, back=-1.0, straight=-0.5, pull=np.float64(0.2), children=np.int64(3), near=1
     )
     assert (taken.rounds, taken.back, taken.near) == (0, -1.0, 1)
-    most = side_trees.Rule(rounds=1000, lumen_port_share=1.0)
-    assert (most.rounds, most.lumen_port_share) == (1000, 1.0)
+    most = side_trees.Rule(rounds=1000, lumen_port_share=1.0, tip_steps=1000)
+    assert (most.rounds, most.lumen_port_share, most.tip_steps) == (1000, 1.0, 1000)
+    assert side_trees.Rule(pull=10**30).pull == 10**30
     assert side_trees.Rule(lumen_lo_vein=2.0, lumen_hi_vein=2.0).lumen_hi_vein == 2.0
     assert RULE == side_trees.Rule() and RULE != taken
 
@@ -2290,6 +2340,10 @@ LUMENS_REFUSED = {
     "a capillary lumen that is no number": ({"capillary_lumen": np.nan}, NO_CAPILLARY),
     "a capillary lumen that is a truth value": ({"capillary_lumen": True}, NO_CAPILLARY),
     "no capillary lumen": ({"capillary_lumen": None}, NO_CAPILLARY),
+    "a capillary lumen beyond every 64-bit number": (
+        {"capillary_lumen": 10**400},
+        NO_CAPILLARY,
+    ),
     "port radii of another length": (
         {"port_radius": np.full(4, 0.02)},
         r"'port_radius' of the side trees is one number per tree \(5\).*\(4,\)",
@@ -2339,6 +2393,16 @@ LUMENS_REFUSED = {
         {"forest": cuts_with(beyond=BEYOND_OF_THE_CUTS[:-1])},
         r"'beyond' of the side trees is one number per node \(12\).*shape \(11,\)",
     ),
+    "a beyond for nodes whose parents have no axis": (
+        {"forest": cuts_with(parent=np.array(-1))},
+        r"'beyond' of the side trees is one number per node \(an array of the shape \(\)\); "
+        r"got an array of the type float64 and the shape \(12,\)",
+    ),
+    "port radii for trees whose ports have no axis": (
+        {"forest": cuts_with(port_tip=np.array(True))},
+        r"'port_radius' of the side trees is one number per tree \(an array of the shape "
+        r"\(\)\); got an array of the type float64 and the shape \(5,\)",
+    ),
     "a forest without what lies beyond": (
         {"forest": cuts_with(beyond=None)},
         "'forest' of the side trees has an entry 'beyond', which is read here; the "
@@ -2363,10 +2427,12 @@ LUMENS_REFUSED = {
 @pytest.mark.parametrize("what", list(LUMENS_REFUSED))
 def test_what_the_lumens_cannot_use_is_refused_by_name(what: str) -> None:
     """``lumens`` refuses, with the name of the argument, a capillary lumen that is not
-    one finite number above 0, port radii that are not one finite number above 0 for
-    every tree, numbers of the rule that are no ``Rule``, what is neither a forest nor a
-    mapping of its arrays, a mapping that lacks an entry that is read, and a ``beyond``
-    that is not one finite number above 0 for every node."""
+    one finite number above 0, a whole number beyond every 64-bit number among it, port
+    radii that are not one finite number above 0 for every tree, numbers of the rule
+    that are no ``Rule``, what is neither a forest nor a mapping of its arrays, a
+    mapping that lacks an entry that is read, and a ``beyond`` that is not one finite
+    number above 0 for every node. The two refusals that count the nodes and the trees
+    say their words also where the array that is counted has no axis."""
     given, message = LUMENS_REFUSED[what]
     asked = {
         "forest": cuts_with(),
@@ -2439,6 +2505,14 @@ LATTICE_REFUSED = {
     "a jitter that is text": ({"jitter": "0.5"}, "'jitter' of the asking lattice.*'0.5'"),
     "a jitter that is a truth value": ({"jitter": False}, "'jitter' of the asking lattice"),
     "a box inside out": ({"box": (1.0, 0.0, 0.0, 1.0)}, BOX_REFUSED),
+    "a box beyond the 64-bit numbers": ({"box": (0, 10**400, 0, 1)}, BOX_REFUSED),
+    "a box beyond every retina": ({"box": (1e19, 1e19, 0.0, 1.0)}, FAR_BOX),
+    "a box beyond every retina the other way": ({"box": (-1e19, 0.0, 0.0, 1.0)}, FAR_BOX),
+    "a box a little too far": ({"box": (0.0, 1.0, 0.0, 1.000001e6)}, FAR_BOX),
+    "a pitch with which the cells of a box have no whole numbers": (
+        {"pitch": 1e-13, "box": (1e6, 1e6, 0.0, 0.0)},
+        f"'pitch' of the asking lattice {NO_CELL_NUMBERS}",
+    ),
 }
 
 
@@ -2446,8 +2520,10 @@ LATTICE_REFUSED = {
 def test_what_the_asking_lattice_cannot_use_is_refused_by_name(what: str) -> None:
     """``asking_lattice`` has doors of its own: a pitch that is not one finite number
     above 0, a jitter that is not one finite number from 0 to 0.5, text and a truth
-    value for either, a box that is none, and a pitch that lays more than 2^24 points in
-    the box are refused by name, before an array is made and also while numpy raises."""
+    value for either, a box that is none or that lies farther from zero than a place
+    may, a pitch that lays more than 2^24 points in the box and a pitch so small that
+    the cells of the box have no whole numbers of 64 bits are refused by name, before an
+    array is made and also while numpy raises."""
     given, message = LATTICE_REFUSED[what]
     asked = {"key": KEY, "pitch": RULE.pitch, "box": BOX, "jitter": RULE.jitter, **given}
     with pytest.raises(ValueError, match=message):
@@ -2458,7 +2534,8 @@ def test_what_the_asking_lattice_takes() -> None:
     """Taken: numbers of numpy and whole numbers for the pitch and the jitter, which give
     the points that the same numbers of Python give. The bound on the points is 2^24: a
     box of 4,092 by 4,091 cells, which with the five more each way that the count takes
-    are 4,097 by 4,096, is refused before an array is made."""
+    are 4,097 by 4,096, is refused before an array is made. A box may lie as far from
+    zero as a place may, a million mm, and has its points there."""
     box = (0.0, 6.0, -2.0, 3.0)
     x, y = side_trees.asking_lattice(KEY, 0.5, box, 0.25)
     assert len(x) == 120
@@ -2471,13 +2548,19 @@ def test_what_the_asking_lattice_takes() -> None:
     assert (4091 + 5) ** 2 == 2**24 == 16_777_216
     with pytest.raises(ValueError, match="lays more than 16777216 asking points"):
         side_trees.asking_lattice(KEY, 1.0, (0.0, 4092.0, 0.0, 4091.0), 0.5)
+    far_x, far_y = side_trees.asking_lattice(
+        KEY, 0.5, (1e6 - 2.0, 1e6, -1e6, 1.0 - 1e6), 0.25
+    )
+    assert len(far_x) == 8 and far_x.min() >= 1e6 - 2.0 and far_x.max() < 1e6
+    assert far_y.min() >= -1e6 and far_y.max() < 1.0 - 1e6
 
 
 def test_what_the_cuts_cannot_use_is_refused_by_name() -> None:
     """Both cuts refuse by name what is neither a forest nor a mapping of its arrays, a
     mapping that lacks an entry that they read, drawn arrays of two lengths or on two
-    axes, and a box that is none. An entry that they do not read may be missing, and
-    what the arrays hold they take as given."""
+    axes, and a box that is none, one with a side that is a whole number beyond every
+    64-bit number among them. An entry that they do not read may be missing, and what
+    the arrays hold they take as given."""
     forest, drawn, box = forest_for_the_cuts()
     given = (drawn["x"], drawn["y"], drawn["vtype"])
     one_length = "'drawn_x', 'drawn_y' and 'drawn_vtype' of the side trees have one entry"
@@ -2499,6 +2582,8 @@ def test_what_the_cuts_cannot_use_is_refused_by_name() -> None:
             cut(forest, given[0].reshape(5, 1), given[1], given[2], box)
         with pytest.raises(ValueError, match=BOX_REFUSED):
             cut(forest, *given, (0.4, 1.6, 0.5))
+        with pytest.raises(ValueError, match=BOX_REFUSED):
+            cut(forest, *given, (0, 10**400, 0, 1))
         without = cuts_with(port_tip=None)
         assert np.array_equal(
             cut(without, *given, box)["of_forest"], cut(forest, *given, box)["of_forest"]

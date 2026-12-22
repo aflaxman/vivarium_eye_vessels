@@ -122,8 +122,9 @@ NAME_THE_SIDE_TREES = {
     "retina/bed_params.py": "the parameter is a switch",
     "retina/capillaries.py": "a field reads the parameter, names it where it refuses, "
     "and writes the key of a description",
-    "octa/dataset.py": "a run that grows its eyes refuses the parameter, and a run of "
-    "networks that are given refuses the key of a description",
+    "octa/dataset.py": "a data set says by the key of a description which of its "
+    "networks were built with side trees: in a column of its scans, under the same name "
+    "in the row of a scan, and in its README",
 }
 
 

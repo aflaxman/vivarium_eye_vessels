@@ -1,5 +1,190 @@
 **Unreleased**
 
+ - ``octa_dataset`` writes data sets with side trees. A run that grows
+   its eyes builds their fields with side trees where the section
+   ``capillaries`` of its params has ``side_trees`` 1, and a run that
+   is given its networks takes one that was built with side trees,
+   which the description of the network says under the key
+   ``side_trees``; both were refused before (the entry below on a
+   field with side trees). The
+   data set says which of its networks have side trees. That a data
+   set can be written is all that stands of it: nothing was measured
+   on a data set with side trees, no picture of one was judged, and no
+   label was read on one. The format version of a data set stays 1,
+   since none has been passed on. A data set that the code before this
+   change wrote, and that is not closed, is not closed by this code:
+   its rows lack the new column, and it is written anew. A data set
+   without side trees is the
+   bytes that it was but for one column of its scans, one count of
+   ``dataset.json`` and two rows of its data dictionary, and its README
+   is the text that it was (held outside the tests, twice with one
+   outcome, against the module as it was before, on one data set of
+   two scans of one eye)
+
+   - **A door for the parameters of a field.**
+     ``capillaries.check_parameters(params)`` raises what a field
+     raises for its parameters without an eye, in the same words,
+     returns nothing and builds nothing. The command asks it of the
+     section ``capillaries`` of its params before an eye is grown, and
+     ``scene_of`` does, so that what the door refuses is an error of
+     the arguments (exit code 2) which leaves the directory as it was,
+     with side trees or without: a margin or a halo below 0, a longest
+     piece that is no length above 0, and of a field with side trees
+     every row of the node table drawn (``stems`` 0), a ``tree_piece``
+     above 0.017 mm, a number of the side trees with which no forest
+     can be grown and a ``side_tree_sprout_every`` that gives no finite
+     share. A halo below 0 ended a run in one sentence after
+     ``run.json`` was written, and is refused before anything is
+     written now. What only a build finds ends a run as it did, in one
+     sentence that names the eye or the scene: a rule of a tip whose
+     least lies above its greatest, which the growth of a bed refuses,
+     and a halo below the longest side tree of the eye, which is known
+     when the forest of the eye is grown
+   - **What a data set says.** ``scans.parquet`` has one column more,
+     ``side_trees``, a truth value beside ``flow_solved``, in every data
+     set, also in one of networks of before the exchange format:
+     whether the network of the scene was built with side trees, as its
+     description says. The row of a scan in ``scans/`` has it and,
+     where the description has the key, holds that entry under
+     ``network``, as it holds ``drawn``; the entry holds counts of its
+     field and is left out where the closing step asks whether the
+     scans of an eye are of one eye. ``dataset.json`` counts the scenes
+     with such a network (``networks.scenes_with_side_trees``). A
+     network of another maker that has side trees and no such key is
+     not known as one, and no sentence of a data set claims more than
+     the descriptions say
+   - **The key counts only as what the capillary model writes under
+     it**, a mapping that is not empty. A description whose key
+     ``side_trees`` holds anything else (false, nothing, 0, an empty
+     mapping, text) is refused by the name of its network before
+     anything is written, as an error of the arguments, for networks of
+     the exchange format and of before it; ``scene_of``, which passes
+     no door of a run, refuses it in the same words where it reads the
+     network. A network without side trees has no such key
+   - **One eye is one retina.** The networks of one eye are built with
+     side trees or without them, all of them, since two scenes of one
+     eye show the same vessels. A run that is given an eye of which the
+     description of one network has the key and that of another has
+     not is refused before anything is written, as an error of the
+     arguments, by the eye and the two networks; the door is asked of
+     the scenes that a command is still to make. The closing step
+     refuses the scans of an eye of which some rows say ``side_trees``
+     and others do not, by the eye and the scans, since several
+     commands may fill one directory
+   - **The README of a data set**, only where a scene has side trees:
+     how many of its scenes have such a network (the one scene, all of
+     them, or so many of them), what side trees are, and where the data
+     set says it of a scan and of a network; that the numbers of the
+     side trees and of the net between them are start values, chosen
+     by eye on one field of one eye and fitted to nothing, that nobody
+     has judged a picture of such a bed and that no measurement of the
+     beds and no label was read on a field with side trees, with the
+     section of ``docs/model.md`` that says so (12.15, by a constant
+     that a test holds against the heading and the sentences of that
+     section); whose numbers the run used, since the start values are
+     the model's own: which numbers of the side trees and of the net
+     the params of a run give, by their names and where they give one,
+     with the words that nothing stands behind a value that is not the
+     model's own, and of networks that were given, that it is for
+     their descriptions to say with which numbers they were built and
+     that the README does not hold those against the numbers of the
+     package; that the one measurement of pictures of eyes of the
+     model, and for eyes that were grown what was measured on the
+     beds, was made on networks without side trees; what a piece of a
+     side tree is to a label and to the truth in depth, an arteriole or
+     a venule of the superficial bed with the kind of its tree, which
+     the label of the large vessels takes where a piece is as wide as
+     the least lumen of that policy, as with the model's own numbers
+     the widest pieces of side trees can be (the clause says whose
+     numbers it is of, since the params of a run can make the side
+     trees narrower), with
+     the length of the arteries, the veins and the capillaries from the
+     rows of the scenes with side trees, and beside it the share of the
+     scenes without them only where a data set holds both; and, in the
+     section on the truth in depth, that the superficial bed holds the
+     pieces of the side trees, how the counts of the faults of depth
+     read a side tree, and that no crossing of one is listed. The known
+     misses are the 22 that they were. The README does not say that the
+     side trees are all the arterioles and venules of the superficial
+     bed: a few pieces of those two roles in that bed are no pieces of
+     trees
+   - **The truth in depth** of such a scene is drawn by the rule that
+     it has: nothing of ``octa/truth.py`` and ``octa/tubes.py`` changed
+   - **Tests.** 9 more (4876 with those of the next entry; 1954 of
+     them of the instrument and its measures). One in
+     ``tests/test_retina_capillaries_side_trees.py`` holds the door of
+     the parameters: that it refuses by the words of ``check_field``,
+     takes what a field takes and builds nothing. In
+     ``tests/test_octa_dataset.py`` ten tests stand in the place of
+     the two that held the refusals: a run that grows its eyes with
+     side trees, with a stand-in of the generator, by the command and
+     by the function, with and without numbers of the side trees in
+     its params; a data set of given networks of which two of three
+     were built with side trees, with two scans a scene, so that the
+     scenes are counted and not the scans, one eye in two fields whose
+     two networks were, an eye of both kinds refused by the door and by
+     the closing step, a key that holds no mapping refused, and a
+     network of before the exchange format with the key; that a process
+     which imports the module of the data sets has loaded no module of
+     the capillary beds but the exchange format; one run with the
+     generator of the package, on a coarse plexus
+     and a small pattern, whose truth file is held to the rule applied
+     to the network that the run wrote, with the pieces of the side
+     trees among its arteries and veins, and whose labels of arteries
+     and of veins are above 0 where those pieces lie (with it three
+     tests render an eye of the model, and the documents that counted
+     two count three); a data set
+     without side trees,
+     which names them in its scans, in ``dataset.json`` and in two rows
+     of its data dictionary alone; the section of the document that a
+     README names; and four cases of what the door refuses before a run
+     begins, by the function, by the command and for the scene of an
+     eye. The megabytes and the seconds of the test of the grown scene
+     at the largest pattern of a data set are named for six runs more,
+     five of them made beside other work on the machine (1,767 to
+     1,795 MB, 196 to 234 s) and one behind a restart of the machine,
+     with no other job on it (1,794 MB, 305 s; ``docs/model.md``,
+     13.11)
+
+ - Doors of ``retina/side_trees.py`` that ended in an error which named
+   nothing refuse by name, the forced nodes of a tree at the end of a
+   drawn vessel have a bound, and a test holds that a mask is held at
+   every asking. No forest that is grown has changed: the pins of the
+   module are what they were
+
+   - **Refused by name.** A box that lies farther than 1e6 mm from
+     zero, as far as the place of a drawn node may lie, by
+     ``asking_lattice`` and by ``grow``: a box 1e19 mm from zero ended
+     in an ``OverflowError`` where the cells of the lattice are
+     counted, and one 1e17 mm from zero was taken and is refused now.
+     A pitch so small that the cells of a box which is taken have no
+     whole numbers of 64 bits, by the same two. A side of a box that is
+     a whole number beyond every 64-bit number, by those two and by the
+     two cuts. A capillary lumen that is such a number, by ``lumens``.
+     A number of the rule that is no count and is such a number, by
+     ``Rule``, which asks each whatever kind of number it comes as (a
+     ``TypeError`` of numpy before; a finite whole number beyond what
+     numpy takes, as 10**30, is a number of the rule as any other, and
+     of the three counts of the rule ``children``, which has no bound,
+     takes any whole number from 1 up). And the two
+     refusals of ``lumens`` that say how many numbers they expect say
+     their words also where the array that is counted has no axis
+   - **A bound.** ``Rule`` refuses a ``tip_steps`` above 1,000, the
+     most forced nodes that a side port has; 50,000 were taken before
+   - **Held by a test.** A mask that answers its first askings rightly
+     and a later one with nothing is refused at the later asking, the
+     second as the fourth
+   - **Known, and left.** A mapping whose arrays have no axis, all of
+     them or ``port_tip`` alone where the port radii are one number,
+     can end ``lumens`` in an error that names nothing. A length at the
+     very edge of the 64-bit numbers that a door takes (1e-320 mm,
+     1e308 mm) can end the arithmetic behind the door in a
+     ``FloatingPointError`` while numpy raises. And a whole number of
+     more than the 4,300 digits that Python writes out ends in Python's
+     own ``ValueError`` where a refusal would write it. Each was seen
+     once and is held by no test (``docs/model.md``, 12.15)
+   - **Tests.** 19 more, in ``tests/test_retina_side_trees.py`` (187)
+
  - A field of the capillary beds can be built with side trees: with the
    new parameter ``side_trees`` of the beds at 1, a field takes the
    small arterioles and venules that ``retina/side_trees.py`` grows
@@ -80,13 +265,15 @@
      the net is
      refused when the
      superficial bed is grown, under the name of the rule that it
-     stands for. The command ``octa_dataset`` refuses ``side_trees`` 1
-     for the eyes that it grows, and a network that it is given for a
+     stands for. The command ``octa_dataset`` refused ``side_trees`` 1
+     for the eyes that it grows, and a network that it was given for a
      scene and that was built with side trees, which the description
      of the network says under the key ``side_trees``, each as an error
-     of its arguments before anything is written: data sets with side
-     trees are not written yet. A network with side trees whose
-     description has no such key is not known as one
+     of its arguments before anything was written: data sets with side
+     trees were not written then, and are since (the entry above on
+     data sets with side trees). A
+     network with side trees whose description has no such key is not
+     known as one
    - **Held against what was built before.** Three networks of eye 6001
      that were built outside the package while the rules were decided
      (3 mm at the fovea, 1.5 mm at (0.6137, -0.4051), and 3 mm at the
@@ -115,15 +302,17 @@
      search outside the tests, on one
      machine, and no proof (``docs/model.md``, 12.15)
    - **Not built.** Readings of the measurements of the beds and of the
-     labels of the instrument on a field with side trees; data sets
-     with side trees; sleeves about the arterioles of the side trees; a
+     labels of the instrument on a field with side trees; sleeves about
+     the arterioles of the side trees; a
      rule against capillaries that join two vessels of one kind (in the
      one field that was counted, outside the package, a fifth of the
      capillary length of the superficial bed lay on no way along
      capillaries of that bed from an arteriole to a venule); side
      branches as often as in print, and discrete orders of vessels;
      side trees with every row of the node table drawn; and the blood
-     of a field with side trees beyond what the tests hold on one field
+     of a field with side trees beyond what the tests hold on one
+     field. Data sets with side trees stood in this list, and are
+     written since (the entry above on data sets with side trees)
    - **Tests.** 75 more (4848; 1946 of them of the instrument and its
      measures): 29 in a new file,
      ``tests/test_retina_capillaries_side_trees.py``, which builds the

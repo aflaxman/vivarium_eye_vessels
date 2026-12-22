@@ -6,11 +6,11 @@ format, saved to a directory as a command reads them. Three of them make the eye
 the tests: the synthetic network with its avascular zone, a little eye with a deep
 mesh, and a tree. Their pictures are of a small pattern, 100 A-scans over 1 mm, which
 the params of a run put in the place of the pattern of a preset. A run that is given no
-networks grows its eyes: two tests make such a run with the growth engine and the
-capillary model of the package, one on a coarse plexus and the small pattern, and one
-in a process of its own, on an eye of the default plexus at the largest pattern that a
-data set takes, of which it holds the memory; the others put a stand-in in the place
-of both, which counts what a run asks of them.
+networks grows its eyes: three tests make such a run with the growth engine and the
+capillary model of the package, two on a coarse plexus and the small pattern, one of
+them with side trees, and one in a process of its own, on an eye of the default plexus
+at the largest pattern that a data set takes, of which it holds the memory; the others
+put a stand-in in the place of both, which counts what a run asks of them.
 
 Six data sets are made once for the whole file (``two_eyes``, ``harness_set``,
 ``six_presets``, ``off_the_fovea``, ``in_depth``, ``two_patterns``); a test that changes
@@ -27,7 +27,8 @@ and a vessel below the standard depth axis of a volume. What is held:
   scan holds what moved in it;
 - the folders in the layout of the evaluation harness, with whole eyes on either side
   of the cut that the harness makes;
-- that no real picture is read and that Vivarium is not loaded;
+- that no real picture is read, that Vivarium is not loaded, and that importing the
+  module of the data sets loads no module of the capillary beds;
 - the data dictionary against the files, and the README as it is written: its
   versions, its lines of code, its formulas, and the sentences that follow from a run;
 - the fixation offset of a scene and the side of an eye;
@@ -102,6 +103,7 @@ from vivarium_eye_vessels.octa import (
     tubes,
 )
 from vivarium_eye_vessels.octa.presets import PRESETS, preset
+from vivarium_eye_vessels.retina import capillaries as of_the_package
 from vivarium_eye_vessels.retina import geometry, interchange
 from vivarium_eye_vessels.retina import layers as layer_model
 from vivarium_eye_vessels.retina import network as provenance
@@ -1197,6 +1199,71 @@ def test_a_data_set_is_made_without_a_real_picture_and_without_vivarium(
     assert not [name for name in loaded if name.startswith("vivarium_eye_vessels.vnv")]
     assert (out / "README.md").is_file()
     assert list(empty.iterdir()) == [] and list(home.iterdir()) == []
+
+
+# The modules of the capillary beds other than the exchange format, by their names in
+# the package of the retina, and the modules that make the eye of a seed, its node table
+# and a dataset of eyes.
+MODULES_OF_THE_BEDS = (
+    "tissue",
+    "layers",
+    "hemo",
+    "bed_params",
+    "beds",
+    "side_trees",
+    "wiring",
+    "fields",
+    "nerve_fibre",
+    "places",
+    "capillaries",
+)
+MODULES_OF_THE_EYE = ("plexus", "geometry", "network", "dataset")
+
+
+def test_importing_the_module_of_the_data_sets_loads_no_module_of_the_beds() -> None:
+    """A process that imports the module of the data sets, and does nothing else, has
+    loaded none of the eleven modules of the capillary beds other than the exchange
+    format: a run loads the modules that build a field by their names, where it grows an
+    eye or asks the door of the parameters of a field, and a run that is given its
+    networks never does. The eleven names are written out here, and with the exchange
+    format they are the modules that the package of the retina has beside the four that
+    make an eye and a dataset of eyes: a module of the beds that is added is to be named
+    here, and is then held as the others are."""
+    package, format_alone = interchange.__name__.rsplit(".", 1)
+    assert package == "vivarium_eye_vessels.retina" and format_alone == "interchange"
+    of_the_retina = {path.stem for path in Path(interchange.__file__).parent.glob("*.py")}
+    assert len(set(MODULES_OF_THE_BEDS)) == len(MODULES_OF_THE_BEDS) == 11
+    assert of_the_retina - {"__init__"} == {
+        *MODULES_OF_THE_BEDS,
+        format_alone,
+        *MODULES_OF_THE_EYE,
+    }
+    script = "\n".join(
+        [
+            "import sys",
+            "import vivarium_eye_vessels.octa.dataset",
+            "print('\\n'.join(sorted(name for name in sys.modules if 'vivarium' in name)))",
+        ]
+    )
+
+    loaded = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout.split()
+
+    assert "vivarium_eye_vessels.octa.dataset" in loaded
+    assert interchange.__name__ in loaded
+    of_the_beds = {f"{package}.{module}" for module in MODULES_OF_THE_BEDS}
+    assert sorted(of_the_beds & set(loaded)) == []
+    # of the retina it has loaded the exchange format and what makes an eye, and no more
+    in_the_retina = {name for name in loaded if name.startswith(f"{package}.")}
+    assert in_the_retina <= {
+        interchange.__name__,
+        *(f"{package}.{module}" for module in MODULES_OF_THE_EYE),
+    }
 
 
 # ----------------------------------------------------------------------------
@@ -3163,9 +3230,9 @@ OF_ANOTHER_KIND = (
             r"Eye 5: Parameter 'stem_piece' of the capillary beds is a length above 0 mm",
         ),
         (
-            {"capillaries": {"halo": -1.0}},
-            r"Eye 5, field 'fovea', preset 'plex_3mm': Parameter 'halo' of the capillary "
-            r"beds is a distance from 0 mm up",
+            {"capillaries": {"life": [30, 12]}},
+            r"Eye 5, field 'fovea', preset 'plex_3mm': The rules 'life' and 'room_least', "
+            r"'room_most' of a tip hold the least and then the greatest; got \(30, 12\)",
         ),
         (
             {"plexus": {**COARSE_PLEXUS, "h": "wide"}},
@@ -3188,7 +3255,11 @@ def test_a_value_that_only_a_build_refuses_ends_a_run_in_one_sentence(
     with a sentence that names the eye or the scene, by the function and by the command,
     which prints that sentence and no more. So does a value of another kind than a model
     takes, which the growth engine and the vessel geometry do not ask of their
-    parameters: text where a number stands. What the run wrote before stays."""
+    parameters: text where a number stands. What the run wrote before stays. Of the
+    capillary beds these are values that the door of the parameters of a field takes,
+    because only a build finds them: a piece of a stem that is no length, which the plan
+    of the eye refuses, and a life of a tip whose least lies above its greatest, which
+    the growth of a bed refuses."""
     params = {**GROWN, **of_the_eye}
     out = tmp_path / "out"
 
@@ -5034,14 +5105,20 @@ class Generator:
     """What stands in for the two modules of the generator of capillary beds of the
     package, and for the growth engine, for as long as the patch of a test lasts: it
     gives every scene of an eye a network of two vessels about the centre that it is
-    asked for, and counts what it is asked."""
+    asked for, and counts what it is asked. It has the door of the parameters of a
+    field, which a run asks before it grows an eye: what the door is asked is kept by
+    itself (``checked``), and the door refuses what the door of the package refuses.
+    Where the parameters ask for side trees, the description of its network says so
+    under the key of that name, as that of a network of the package does."""
 
     def __init__(self, patch: pytest.MonkeyPatch) -> None:
         self.asked: list[tuple[Any, ...]] = []
+        self.checked: list[dict[str, Any]] = []
         capillaries = types.ModuleType("vivarium_eye_vessels.retina.capillaries")
         wiring = types.ModuleType("vivarium_eye_vessels.retina.wiring")
         capillaries.eye_layers = self.eye_layers  # type: ignore[attr-defined]
         capillaries.check_field = self.check_field  # type: ignore[attr-defined]
+        capillaries.check_parameters = self.check_parameters  # type: ignore[attr-defined]
         capillaries.network = self.network  # type: ignore[attr-defined]
         wiring.eye_plan = self.eye_plan  # type: ignore[attr-defined]
         patch.setitem(sys.modules, capillaries.__name__, capillaries)
@@ -5087,6 +5164,10 @@ class Generator:
             raise ValueError("the field lies beyond what the model builds")
         return 0.4
 
+    def check_parameters(self, params: dict[str, Any]) -> None:
+        self.checked.append(dict(params))
+        of_the_package.check_parameters(params)
+
     def network(
         self,
         state: dict[str, Any],
@@ -5105,7 +5186,14 @@ class Generator:
         made = network(vessels, side=side, centre=(float(centre[0]), float(centre[1])))
         made[2]["seed"] = state["seed"]
         nodes, segments, meta, layer_grid = as_format(made)
-        return nodes, segments, {**meta, "drawn": {"rule": "stems"}}, layer_grid
+        described = {**meta, "drawn": {"rule": "stems"}}
+        if params.get("side_trees"):
+            # what a field says of its trees is of the field: another entry in each
+            described["side_trees"] = {
+                "trees_of_the_box": "by the node",
+                "field": {"about": [float(centre[0]), float(centre[1])]},
+            }
+        return nodes, segments, described, layer_grid
 
 
 def test_a_run_with_a_generator_grows_its_eyes(
@@ -5117,7 +5205,9 @@ def test_a_run_with_a_generator_grows_its_eyes(
     without a solve of its flow, whose side is the field of its preset and whose
     centre holds the fixation offset of the scene. A field that was given by its
     centre is first asked of the capillary model. The parameters of the eye reach the
-    engine, the geometry, the layer model and the capillary model, each its own."""
+    engine, the geometry, the layer model and the capillary model, each its own, and
+    those of the capillary beds are asked of the door of the parameters of a field
+    before an eye is grown."""
     generator = Generator(monkeypatch)
     small = {"presets": {name: dict(PATTERN) for name in ("angiovue_3mm", "plex_3mm")}}
     of_the_eye = {
@@ -5149,6 +5239,9 @@ def test_a_run_with_a_generator_grows_its_eyes(
     assert generator.asked[1] == ("vessel_nodes", 5, {"q_min": 2.0})
     assert generator.asked[2] == ("eye_layers", 5, {"zone_cap": 1.0})
     assert generator.asked[3] == ("eye_plan", 5, {"margin": 0.5}, {"layers": "layers"})
+    # the door of the parameters of a field was asked the section of the capillary beds
+    # once, before the eyes were grown
+    assert generator.checked == [{"margin": 0.5}]
     scans = pd.read_parquet(out / "scans.parquet")
     assert sorted(scans["id"]) == sorted(
         f"e0000{eye}_f{field}_p{number}_s000"
@@ -5314,48 +5407,329 @@ def test_a_run_that_is_to_grow_its_eyes_with_a_solved_flow_is_refused_before_it_
     assert generator.asked == []
 
 
-def test_a_run_that_is_to_grow_its_eyes_with_side_trees_is_refused_before_it_begins(
+# What the README of a data set says where a network was built with side trees, in the
+# words of ``octa/dataset.py``: what side trees are, where a data set says it of a scan
+# and of a network, and what such networks are not, with the section of the document of
+# the model that it names.
+SIDE_TREES_ARE = (
+    "small arterioles and venules that leave the drawn vessels and branch, grown once for "
+    "an eye, with the capillaries of the superficial bed grown between them"
+)
+IN_SCANS_AND_DESCRIPTIONS = (
+    "The column `side_trees` of `scans.parquet` says for every scan whether the network "
+    "of its scene was built with them, and the entry `side_trees` of the description of "
+    "such a network how its trees were grown and what became of them in its field; the "
+    "row of a scan in `scans/` holds that entry under `network`."
+)
+SIDE_TREES_ARE_START_VALUES = (
+    "The numbers of the side trees and of the net of capillaries between them are start "
+    "values of the capillary model of the package: they were chosen by eye on one field "
+    "of one eye and fitted to nothing. Nobody has judged a picture of such a bed, and no "
+    "measurement of the capillary beds and no label was read on a field with side trees "
+    "(in the repository of the package, `docs/model.md`, section 12.15, says how such a "
+    "field is built and what is not known of it)."
+)
+MEASURED_WITHOUT_SIDE_TREES = (
+    "The one measurement that has held pictures of eyes of the model against real ones, "
+    "of which the last of the points above is, was made on networks without side trees"
+)
+A_PIECE_OF_A_SIDE_TREE = (
+    "A piece of a side tree is an arteriole or a venule of the superficial bed: its `kind` "
+    "is that of its tree, artery or vein, its `role` that of an arteriole or of a venule "
+    "of a bed and its `bed` 1; it has a `strand` and no `tree_segment`, since it is no "
+    "drawn vessel, and it belongs to no `pathway`. So it is in `lumen_artery` or in "
+    "`lumen_vein`, in `calibre`, on the centre lines with the kind of its tree, and in "
+    "every policy that takes arteries and veins of its lumen: with the model's own numbers "
+    "the widest pieces of side trees can reach the lumen from which the label of the large "
+    "vessels takes a vessel (`policy_large`, 18.2 um); in the truth in depth its voxels "
+    "have the kind of its tree. In such a network the side trees are arterioles and "
+    "venules of the superficial bed and the vessels that are grown between them are its "
+    "capillaries, so which small vessels a label calls artery or vein is another thing "
+    "there than in a network without side trees."
+)
+# What the README says of the kinds whose lengths it gives for the scenes with side
+# trees, and what its paragraph on what such networks are not says of the numbers of
+# networks that were given.
+EVERY_ARTERIOLE_AND_VENULE = (
+    "of arteries and veins, the drawn ones, the side trees and every other arteriole and "
+    "venule together (`length_mm_<kind>` of `scenes.parquet`, which has the lumen of "
+    "each kind as well, `lumen_mm3_<kind>`)."
+)
+NUMBERS_OF_GIVEN_NETWORKS = (
+    "With which numbers a network that was given was built is for its description to "
+    "say, under `parameters`: this README does not hold those numbers against those of "
+    "the package."
+)
+THE_NETWORKS_OF_ONE_EYE = (
+    "The networks of one eye are built with side trees or without them, all of them: two "
+    "scenes of one eye show the same vessels."
+)
+THE_SECTION_ON_SIDE_TREES = (
+    "### 12.15 Side trees of drawn vessels, behind a switch (`side_trees.py`)"
+)
+
+
+def lengths_by_kind(scenes: Sequence[dict[str, Any]]) -> tuple[float, float, float, float]:
+    """The length of the arteries, of the veins and of the capillaries over the fields of
+    some scenes, each kind drawn by itself, as their rows have them, and the share of
+    the first two in per cent."""
+    artery, vein, capillary = (
+        sum(scene[f"length_mm_{kind}"] for scene in scenes)
+        for kind in ("artery", "vein", "capillary")
+    )
+    return artery, vein, capillary, 100.0 * (artery + vein) / (artery + vein + capillary)
+
+
+def with_side_trees_in(readme: str) -> list[str]:
+    """The paragraphs of a README that name side trees, each as one line."""
+    paragraphs = [sentences(paragraph) for paragraph in readme.split("\n\n")]
+    return [said for said in paragraphs if "side tree" in said or "side_trees" in said]
+
+
+def test_the_readme_names_a_section_on_side_trees_that_the_document_has() -> None:
+    """Where a network of a data set was built with side trees its README says what such
+    networks are not, and names the section of the document of the model that says how
+    a field is built with them and what is not known of it. The section is held here by
+    its heading and by what the README says that it holds: that the numbers are start
+    values, chosen by eye on one field of one eye and fitted to nothing, that nobody has
+    judged a picture of such a bed, and that no measurement of the beds and no label
+    was read on such a field."""
+    assert dataset._SIDE_TREES_KNOWN == "`docs/model.md`, section 12.15,"
+    assert dataset._SIDE_TREES_ARE == SIDE_TREES_ARE
+    assert SIDE_TREES_ARE_START_VALUES.startswith(dataset._SIDE_TREES_ARE_START_VALUES)
+    known = said_in("model.md", THE_SECTION_ON_SIDE_TREES)
+    assert (
+        "start values. They were chosen by eye on one field of one eye, eye 6001, and "
+        "fitted to nothing; nobody has judged a picture of such a bed." in known
+    )
+    assert (
+        "No number of the 72 quantities of `vnv/capillary_anatomy.py` and no label of the "
+        "instrument was read on a field with side trees." in known
+    )
+    assert (
+        "**A field with side trees.**" in known and "**Not built, and not known.**" in known
+    )
+    assert "small arterioles and venules that leave the drawn vessels" in known
+
+
+def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_so(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Data sets with side trees are not written yet. The README of a data set says
-    what its networks are, and no sentence of it knows the side trees of the capillary
-    model: a run that is to grow its eyes and whose params ask for side trees in the
-    section of the capillary beds is an error of the arguments, by the function and by
-    the command, and the help of the command says so. No eye is grown, and nothing is
-    left behind. With the parameter written out as it is by default the run is made.
-    The scene of an eye, which writes no README, is built with side trees: its plan
-    and its network are asked with the parameter."""
+    """A run that is to grow its eyes and whose params ask for side trees in the section
+    of the capillary beds is made, by the command and by the function: the section is
+    asked of the door of the parameters of a field before an eye is grown, the plan and
+    the network of every scene are asked with the parameter, and the data set says what
+    it holds. A stand-in in the place of the generator gives the networks here, each
+    with the key of its description under which the capillary model of the package says
+    that a field was built with side trees.
+
+    The column ``side_trees`` of the scans is true, the row of a scan holds the entry of
+    the description under ``network``, and ``dataset.json`` counts the scenes. What a
+    field says of its trees is of the field, so the scans of an eye in two fields still
+    describe one eye. The README says that the networks of all scenes were built with
+    side trees, as their descriptions say, what side trees are, that the params asked
+    for them, where the data set says it, what such networks are not, with the section
+    of the document that it names, what a piece of a side tree is in the labels and in
+    the truth with the lengths of the kinds from the rows of the scenes, and that what
+    was measured on networks of the capillary model was measured without side trees.
+    The start values of which the README speaks are the model's own: where the params
+    of a run give numbers of the side trees or of the net between them, the README
+    names those numbers and says that nothing stands behind a value that is not the
+    model's own, and a run whose params give none has no such sentence. With the
+    parameter written out as it is by default the data set has none of these
+    sentences."""
     generator = Generator(monkeypatch)
-    out = tmp_path / "out"
-    said = "Data sets with side trees are not written yet"
     with_side_trees = {**SMALL, "capillaries": {"side_trees": 1}}
+    asked = ["--presets", "angiovue_3mm", "--fields", "fovea,0.2,0.1", "--amount", "0"]
+    out = tmp_path / "out"
 
-    with pytest.raises(ValueError, match=said):
-        dataset.write_dataset(out, [5], amount=0.0, **{**ASKED, "params": with_side_trees})
-    asked = [
-        str(out),
-        "--eyes",
-        "5",
-        "--presets",
-        "angiovue_3mm",
-        "--fields",
-        "fovea",
-        "--params",
-        str(a_params_file(tmp_path, with_side_trees)),
-    ]
-    result = CliRunner().invoke(dataset.main, asked)
-    assert result.exit_code == 2 and said in sentences(result.output)
-    assert "section 'capillaries' of the params asks for them (side_trees 1)" in sentences(
-        result.output
+    result = CliRunner().invoke(
+        dataset.main,
+        [
+            str(out),
+            "--eyes",
+            "5,6",
+            *asked,
+            "--params",
+            str(a_params_file(tmp_path, with_side_trees)),
+        ],
     )
-    assert not out.exists() and generator.asked == []
-    shown = sentences(CliRunner().invoke(dataset.main, ["--help"]).output)
-    assert "Side trees (side_trees 1 under capillaries) are refused" in shown
 
+    assert result.exit_code == 0, result.output
+    dataset.check_dictionary(out)
+    assert generator.checked == [{"side_trees": 1}]
+    plans = [entry for entry in generator.asked if entry[0] == "eye_plan"]
+    assert len(plans) == 2 and all(plan[2] == {"side_trees": 1} for plan in plans)
+    scans = pd.read_parquet(out / "scans.parquet")
+    assert len(scans) == 4 and scans["side_trees"].dtype == bool
+    assert scans["side_trees"].tolist() == [True] * 4
+    assert (
+        list(scans.columns).index("side_trees")
+        == list(scans.columns).index("flow_solved") + 1
+    )
+    entries = []
+    for scan in scans["id"]:
+        row = read_json(out / "scans" / f"{scan}.json")
+        described = read_json(out / "networks" / f"{row['scene']}.json")
+        assert row["side_trees"] is True
+        assert row["network"]["side_trees"] == described["side_trees"]
+        assert described["side_trees"]["trees_of_the_box"] == "by the node"
+        entries.append(row["network"]["side_trees"])
+    assert len({tuple(entry["field"]["about"]) for entry in entries}) == 4
+    assert list(pd.read_parquet(out / "eyes.parquet")["scenes"]) == [2, 2]
+    said = read_json(out / "dataset.json")
+    assert said["networks"] == {
+        "given": False,
+        "legacy": False,
+        "flow": False,
+        "drawn": [{"rule": "stems"}],
+        "scenes_with_side_trees": 4,
+    }
+    assert said["params"]["capillaries"] == {"side_trees": 1}
+
+    text = (out / "README.md").read_text(encoding="utf-8")
+    readme = sentences(text)
+    built = (
+        "The networks of all 4 scenes of this data set were built with side trees, as "
+        "their descriptions say"
+    )
+    assert (
+        sentences(section(text, "What the pictures are"))
+        .split(" Half of all real")[0]
+        .endswith(
+            f"{built}: {SIDE_TREES_ARE}. The fields were built with `side_trees` 1 of the "
+            "capillary model, which the params of the run ask for. "
+            f"{IN_SCANS_AND_DESCRIPTIONS}"
+        )
+    )
+    assert "A network is known as one with side trees" not in readme
+    assert "With which numbers a network that was given" not in readme
+    are_not = sentences(section(text, "What the pictures are not"))
+    assert are_not.endswith(
+        "`docs/validation.md`, section 3.9, has what was measured on the beds, row by row. "
+        f"{built}, and less is known of such a network than of one without them. "
+        f"{SIDE_TREES_ARE_START_VALUES} {MEASURED_WITHOUT_SIDE_TREES}, and so was what "
+        "`docs/validation.md`, section 3.9, has of the beds: nothing of the kind was "
+        "measured with side trees."
+    )
+    assert are_not.count("22. Under plex_3mm the deep slab") == 1
+    assert len(dataset.KNOWN_MISSES) == 22
+    of_scenes = scene_rows(out)
+    artery, vein, capillary, share = lengths_by_kind(of_scenes)
+    assert artery > 0.0 and capillary > 0.0 and vein == 0.0
+    assert (
+        "These are two things. "
+        f"{built}. {A_PIECE_OF_A_SIDE_TREE} Over the fields of those 4 scenes, each kind "
+        f"drawn by itself, the arteries are {artery:,.1f} mm long, the veins {vein:,.1f} mm "
+        f"and the capillaries {capillary:,.1f} mm: {share:.1f} % of the length of the "
+        f"vessels is {EVERY_ARTERIOLE_AND_VENULE} No rule of a label was set on such a "
+        "network." in sentences(section(text, "The labels"))
+    )
+    of_depth = of_the_truth(out)
+    assert (
+        "every drawn artery and vein has bed 1, wherever it lies. So has every piece of a "
+        "side tree, which is no drawn vessel and no capillary: an arteriole or a venule of "
+        "that bed, with the `kind` of its tree." in of_depth
+    )
+    assert (
+        "they are not an artery and a vein. In a network with side trees an artery and a "
+        "vein of these counts are what its kinds say, the side trees among them; a side "
+        "tree is a vessel that is not drawn and leaves a drawn vessel at its port, so its "
+        "first stretch is not counted inside the lumen of that vessel." in of_depth
+    )
+    assert "no crossing of a capillary and none of a side tree is listed" in of_depth
+    assert sentences(section(text, "The flow")).endswith(
+        "`docs/validation.md`, section 7.8, has the measurement row by row). Those "
+        "networks were built without side trees: with them, as the networks of all 4 "
+        "scenes of this data set were built, nothing of the kind was measured."
+    )
+    assert (
+        sentences(section(text, "The fields"))
+        .split(" A real picture is not")[0]
+        .endswith(
+            "nothing of it was held against a real one. The report measured networks without "
+            "side trees: of a field with them, as the networks of all 4 scenes of this data "
+            "set have them, it measured nothing."
+        )
+    )
+    assert sentences(section(text, "What the pictures have seen of test data")).endswith(
+        "and not on OCTA-500. Of the numbers of the side trees and of the net of "
+        "capillaries between them `docs/model.md`, section 12.15, says that they are "
+        "start values, chosen by eye on one field of one eye and fitted to nothing."
+    )
+    assert len(with_side_trees_in(text)) == 9
+    shown = sentences(CliRunner().invoke(dataset.main, ["--help"]).output)
+    assert (
+        "With side_trees 1 under capillaries the fields of eyes that are grown are built "
+        "with side trees, and the data set says so." in shown
+    )
+    assert "refused" not in shown.split("--params")[1].split("--no-finish")[0]
+
+    # by the function, the same data set; and one eye in one field, in the singular
+    by_function = tmp_path / "by_function"
+    dataset.write_dataset(
+        by_function,
+        [5, 6],
+        ["angiovue_3mm"],
+        ["fovea", (0.2, 0.1)],
+        amount=0.0,
+        params=with_side_trees,
+    )
+    same_data_set(out, by_function)
+    one = tmp_path / "one"
+    dataset.write_dataset(one, [5], amount=0.0, **{**ASKED, "params": with_side_trees})
+    of_one = sentences((one / "README.md").read_text(encoding="utf-8"))
+    assert (
+        "The network of the one scene of this data set was built with side trees, as its "
+        f"description says: {SIDE_TREES_ARE}." in of_one
+    )
+    assert "Over the field of that scene, each kind drawn by itself," in of_one
+    assert "as the network of the one scene of this data set was built, nothing of" in of_one
+    assert "The params of the run give" not in readme + of_one
+
+    # where the params of a run give numbers of the side trees or of the net between
+    # them, the README names those, in the order of their names, and says that nothing
+    # stands behind a value that is not the model's own; another parameter of the beds
+    # is not named. The names are found by how they begin, which finds every number of
+    # the side trees and of the net and not the switch
+    numbers = [
+        name
+        for name in of_the_package.PARAMS
+        if name.startswith(dataset._NUMBERS_OF_SIDE_TREES)
+    ]
+    assert len(numbers) == 18 and "side_trees" not in numbers and "halo" not in numbers
+    assert {"side_tree_port_every", "side_tree_sprout_every", "net_far"} <= set(numbers)
+    own = {"side_trees": 1, "side_tree_port_every": 0.2, "halo": 1.6, "net_far": 0.0}
+    with_numbers = tmp_path / "with_numbers"
+    dataset.write_dataset(
+        with_numbers,
+        [5],
+        amount=0.0,
+        **{**ASKED, "params": {**SMALL, "capillaries": own}},
+    )
+    assert generator.checked[-1] == own
+    assert read_json(with_numbers / "dataset.json")["params"]["capillaries"] == own
+    of_numbers = (with_numbers / "README.md").read_text(encoding="utf-8")
+    assert sentences(section(of_numbers, "What the pictures are not")).endswith(
+        f"{SIDE_TREES_ARE_START_VALUES} The params of the run give `net_far` and "
+        "`side_tree_port_every` of those numbers, which `dataset.json` holds under "
+        "`params`: nothing stands behind a value that is not the model's own. "
+        f"{MEASURED_WITHOUT_SIDE_TREES}, and so was what `docs/validation.md`, section "
+        "3.9, has of the beds: nothing of the kind was measured with side trees."
+    )
+    assert len(with_side_trees_in(of_numbers)) == 8
+
+    # with the parameter written out as it is by default the fields have no side trees,
+    # and the data set no sentence of them
     without = {**SMALL, "capillaries": {"side_trees": 0}}
-    dataset.write_dataset(out, [5], amount=0.0, **{**ASKED, "params": without})
-    assert (out / "README.md").is_file()
-    assert [entry[:2] for entry in generator.asked if entry[0] == "run"] == [("run", 5)]
+    plain = tmp_path / "plain"
+    dataset.write_dataset(plain, [5], amount=0.0, **{**ASKED, "params": without})
+    assert generator.checked[-1] == {"side_trees": 0}
+    assert pd.read_parquet(plain / "scans.parquet")["side_trees"].tolist() == [False]
+    assert read_json(plain / "dataset.json")["networks"]["scenes_with_side_trees"] == 0
+    of_plain = (plain / "README.md").read_text(encoding="utf-8")
+    assert not with_side_trees_in(of_plain)
+    assert "no crossing of a capillary is listed" in sentences(of_plain)
 
     generator.asked.clear()
     dataset.scene_of(5, "fovea", SMALL_DEVICE, params={"capillaries": {"side_trees": 1}})
@@ -5363,96 +5737,631 @@ def test_a_run_that_is_to_grow_its_eyes_with_side_trees_is_refused_before_it_beg
     assert len(plans) == 1 and plans[0][2]["side_trees"] == 1
 
 
-def test_a_network_that_was_built_with_side_trees_is_refused_before_a_run_begins(
+def test_a_data_set_of_given_networks_says_which_were_built_with_side_trees(
     tmp_path: Path,
 ) -> None:
-    """Data sets with side trees are not written yet: no run takes a network whose
-    description says that it was built with them. A
-    network that the capillary model built with side trees says so in its description,
-    under the key ``side_trees``, and a run that is given such a network is an error of
-    its arguments, by the function and by the command, as a run that is to grow such
-    eyes is: the README of a data set says what its networks are, and no sentence of it
-    knows the side trees of the capillary model. The message names the network, and the
-    help of the command says that such a network is refused.
+    """A run that is given networks takes a network whose description says that it was
+    built with side trees, under the key ``side_trees`` which the capillary model of
+    the package writes, as it takes any other. The data set then says which of its
+    networks have side trees, as far as their descriptions say: the column of the scans
+    marks the scans of those scenes and no others, the row of such a scan holds the
+    entry of the description, ``dataset.json`` counts the scenes, and the README says
+    that so many of its scenes have such a network, by what alone a network is known as
+    one, that it is for the description of a network to say with which numbers it was
+    built, and, since the rows of the scenes say it, how long the arteries, the veins and
+    the capillaries are in the scenes with side trees and what share of the length
+    arteries and veins have in the scenes without. Scenes are counted, not scans: the
+    data set has two scans a scene.
 
-    The description is all that is asked: no table of the network is read, nothing is
-    written, and a directory that holds a data set which was begun is as it was. A run
-    of networks of before the exchange format refuses the key as well. The same network
-    without the key is taken as before. And the scene of such a network, which is
-    written into no data set and has no README, is built as it is."""
+    Two scenes of one eye show the same vessels, so the networks of one eye are of one
+    kind. An eye in two fields whose two networks both have side trees is one eye,
+    though what each network says of its trees is of its field. An eye of which one
+    network has the key and another has not is refused before anything is written, by
+    the function and by the command, by the eye and the two networks; and the closing
+    step refuses the scans of such an eye, since several commands may fill one
+    directory. The key counts only as what the capillary model writes under it, a
+    mapping that is not empty: a description whose key holds false, nothing, 0, an empty
+    mapping or text is refused by the name of the network before anything is written,
+    for a network of the format and for one of before it, and for the scene of such a
+    network.
+
+    A network of before the exchange format with the key is taken as well: its pieces
+    keep their kinds and lose their roles and their strands, and the README says of a
+    piece of a side tree what the kinds give."""
     given = tmp_path / "networks"
     given.mkdir()
-    saved(given, "e00003_ffovea", forked_tree())
     nodes, segments, meta, grid = as_format(forked_tree())
     assert "side_trees" not in meta
-    with_trees = {**meta, "side_trees": {"trees_of_the_box": "by the node"}}
-    for name in ("e00004_ffovea", "e00005_ffovea"):
-        interchange.save(given / name, nodes, segments, with_trees, grid)
-    (given / "e00005_ffovea_nodes.parquet").write_bytes(b"no table")
-    out = tmp_path / "out"
 
-    def said_of(name: str) -> str:
-        return (
-            f"Data sets with side trees are not written yet: the network {name} was "
-            "built with them (its description has the key 'side_trees'). The README of "
-            "a data set says what its networks are, and no sentence of it knows the "
-            "side trees of the capillary model."
+    def save(name: str, seed: int, pieces: int | None) -> None:
+        """The tree as the network of an eye, built with side trees where a number of
+        pieces is given, which the entry of its description then counts."""
+        described = {**meta, "seed": seed}
+        if pieces is not None:
+            described["side_trees"] = {
+                "trees_of_the_box": "by the node",
+                "field": {"pieces_saved": pieces},
+            }
+        interchange.save(given / name, nodes, segments, described, grid)
+
+    # eye 3 without side trees and the eyes 4 and 5 with them; eye 5 with them in a
+    # second field as well, where its network says another thing of its trees; and the
+    # eyes 6 and 7 in two fields, one network with side trees and one without
+    for name, seed, pieces in (
+        ("e00003_ffovea", 3, None),
+        ("e00003_fc+0100_-0050", 3, None),
+        ("e00004_ffovea", 44, 7),
+        ("e00005_ffovea", 45, 9),
+        ("e00005_fc+0100_-0050", 45, 11),
+        ("e00006_ffovea", 46, 5),
+        ("e00006_fc+0100_-0050", 46, None),
+        ("e00007_ffovea", 47, None),
+        ("e00007_fc+0100_-0050", 47, 6),
+    ):
+        save(name, seed, pieces)
+    two_fields = ["fovea", (0.1, -0.05)]
+    out = written(tmp_path / "out", [3, 4, 5], given, amount=0.0, scans_per_scene=2)
+
+    dataset.check_dictionary(out)
+    scans = pd.read_parquet(out / "scans.parquet")
+    assert len(scans) == 6 and scans["scan"].tolist() == [0, 1] * 3
+    assert scans.groupby("eye")["side_trees"].agg(list).to_dict() == {
+        3: [False, False],
+        4: [True, True],
+        5: [True, True],
+    }
+    for eye, pieces in ((3, None), (4, 7), (5, 9)):
+        for scan in scan_ids([eye], 2):
+            row = read_json(out / "scans" / f"{scan}.json")
+            assert row["side_trees"] is (pieces is not None)
+            if pieces is None:
+                assert "side_trees" not in row["network"]
+            else:
+                assert row["network"]["side_trees"]["field"] == {"pieces_saved": pieces}
+        described = read_json(out / "networks" / f"e{eye:05d}_ffovea_p0.json")
+        assert ("side_trees" in described) is (pieces is not None)
+    # the scenes are counted, of which there are three with six scans: two scenes have
+    # side trees, with four scans
+    said = read_json(out / "dataset.json")
+    assert said["networks"]["scenes_with_side_trees"] == 2 and said["networks"]["given"]
+    assert int(scans["side_trees"].sum()) == 4 and len(scene_rows(out)) == 3
+    text = (out / "README.md").read_text(encoding="utf-8")
+    built = (
+        "The networks of 2 of the 3 scenes of this data set were built with side trees, as "
+        "their descriptions say"
+    )
+    assert "of the 3 scenes of this data set" in sentences(text)
+    assert not re.search(r"\b[013-9]\d* of the 3 scenes", sentences(text))
+    assert (
+        sentences(section(text, "What the pictures are"))
+        .split(" Half of all real")[0]
+        .endswith(
+            f"{built}: {SIDE_TREES_ARE}. A network is known as one with side trees by the key "
+            "`side_trees` of its description alone, which holds a mapping, what the "
+            "capillary model of the package writes there: a network of another maker that "
+            f"has side trees and no such key is not counted here. {IN_SCANS_AND_DESCRIPTIONS}"
         )
+    )
+    assert "The fields were built with `side_trees` 1" not in sentences(text)
+    assert "The params of the run give" not in sentences(text)
+    are_not = sentences(section(text, "What the pictures are not"))
+    assert are_not.endswith(
+        f"{built}, and less is known of such a network than of one without them. "
+        f"{SIDE_TREES_ARE_START_VALUES} {NUMBERS_OF_GIVEN_NETWORKS} "
+        f"{MEASURED_WITHOUT_SIDE_TREES}: nothing of the kind was measured with side trees."
+    )
+    of_scenes = {scene["eye"]: scene for scene in scene_rows(out)}
+    artery, vein, capillary, share = lengths_by_kind([of_scenes[4], of_scenes[5]])
+    *_, of_the_other = lengths_by_kind([of_scenes[3]])
+    assert (
+        f"{built}. {A_PIECE_OF_A_SIDE_TREE} Over the fields of those 2 scenes, each kind "
+        f"drawn by itself, the arteries are {artery:,.1f} mm long, the veins {vein:,.1f} mm "
+        f"and the capillaries {capillary:,.1f} mm: {share:.1f} % of the length of the "
+        f"vessels is {EVERY_ARTERIOLE_AND_VENULE} Over the field of the 1 scene whose "
+        f"network has no side trees that share is {of_the_other:.1f} %. No rule of a label "
+        "was set on such a network." in sentences(section(text, "The labels"))
+    )
+    assert sentences(section(text, "The flow")).endswith(
+        "The slabs are then fuller than real ones. That was found on networks without "
+        "side trees: with them, as the networks of 2 of the 3 scenes of this data set "
+        "were built, nothing of the kind was measured."
+    )
+    # the number of the clause on the label of the large vessels is that of its record,
+    # and the clause stands where the data set has that label under the record of the
+    # package: not where the params of the run changed the record, of which nothing of
+    # the kind is known, nor where the slab of the policy is not rendered. It says whose
+    # numbers it is of, the model's own: the params of a run can make the side trees
+    # narrower, and the clause is to be true of every run that it stands in
+    assert labels.POLICIES["policy_large"].lumen_um == 18.2
+    assert dataset._CALIBRATED_POLICY == "policy_large"
+    without_the_clause = (
+        "and in every policy that takes arteries and veins of its lumen; in the truth in "
+        "depth its voxels have the kind of its tree."
+    )
+    another_cut = {"policy_large": {"lumen_um": 25.0, "tag": "tried"}}
+    for name, more in (
+        ("another_cut", {"params": {**SMALL, "labels": another_cut}}),
+        ("no_such_slab", {"slabs": ["superficial", "deep"]}),
+    ):
+        other = written(tmp_path / name, [4], given, amount=0.0, **more)
+        of_labels = sentences(
+            section((other / "README.md").read_text(encoding="utf-8"), "The labels")
+        )
+        assert "A piece of a side tree is an arteriole or a venule" in of_labels, name
+        assert without_the_clause in of_labels, name
+        assert "the widest pieces of side trees" not in of_labels, name
+    assert without_the_clause not in sentences(section(text, "The labels"))
 
-    for eyes, name in (([3, 4], "e00004_ffovea"), ([5], "e00005_ffovea")):
-        with pytest.raises(ValueError, match=re.escape(said_of(name))) as refused:
-            written(out, eyes, given, amount=0.0)
-        assert not isinstance(refused.value, DatasetError)
-        assert not out.exists(), name
-    asked = ["--presets", "angiovue_3mm", "--fields", "fovea", "--networks", str(given)]
-    asked += ["--params", str(a_params_file(tmp_path, SMALL)), "--amount", "0"]
+    # one eye in two fields whose two networks have side trees is one eye: what a
+    # network says of its trees is of its field, and the two say other things
+    second = written(tmp_path / "second", [5], given, amount=0.0, fields=two_fields)
+    assert list(pd.read_parquet(second / "eyes.parquet")["scenes"]) == [2]
+    in_two_fields = pd.read_parquet(second / "scans.parquet").set_index("field")
+    assert in_two_fields["side_trees"].to_dict() == {"fovea": True, "c+0100_-0050": True}
+    counted = {
+        row["field"]: row["network"]["side_trees"]["field"]["pieces_saved"]
+        for row in (read_json(path) for path in sorted((second / "scans").iterdir()))
+    }
+    assert counted == {"fovea": 9, "c+0100_-0050": 11}
+    assert read_json(second / "dataset.json")["networks"]["scenes_with_side_trees"] == 2
+    of_second = sentences((second / "README.md").read_text(encoding="utf-8"))
+    assert (
+        "The networks of all 2 scenes of this data set were built with side trees, as "
+        "their descriptions say" in of_second
+    )
+    assert "Two scenes of one eye show the same vessels" in of_second
+    # the closing step refuses the scans of an eye of both kinds, which several commands
+    # can leave in one directory: a copy in which the row of one scan says that its
+    # network was built without side trees
+    mixed = a_copy(second, tmp_path)
+    path = mixed / "scans" / "e00005_fc+0100_-0050_p0_s000.json"
+    row = read_json(path)
+    without_them = {name: entry for name, entry in row["network"].items()}
+    del without_them["side_trees"]
+    path.write_text(
+        json.dumps({**row, "side_trees": False, "network": without_them}), encoding="utf-8"
+    )
+    with pytest.raises(DatasetError) as not_closed:
+        dataset.finish_dataset(mixed)
+    assert sentences(str(not_closed.value)) == (
+        "The scans of eye 5 are of networks of both kinds: 'e00005_ffovea_p0_s000' of a "
+        "network that was built with side trees, as the rows of the scans say "
+        "(`side_trees`), and 'e00005_fc+0100_-0050_p0_s000' of one that was built without "
+        f"them. {THE_NETWORKS_OF_ONE_EYE}"
+    )
+    assert not (mixed / "README.md").exists()
+    path.write_bytes((second / "scans" / path.name).read_bytes())
+    dataset.finish_dataset(mixed)
+    assert files_of(mixed) == files_of(second)
+
+    # two scenes of two eyes in a field away from the fovea, one with side trees: 1 of 2
+    one_of_two = written(
+        tmp_path / "one_of_two", [3, 5], given, amount=0.0, fields=[(0.1, -0.05)]
+    )
+    assert pd.read_parquet(one_of_two / "scans.parquet")["side_trees"].tolist() == [
+        False,
+        True,
+    ]
+    of_two = sentences((one_of_two / "README.md").read_text(encoding="utf-8"))
+    assert (
+        "The network of 1 of the 2 scenes of this data set was built with side trees, as "
+        "its description says" in of_two
+    )
+    assert "Over the field of that scene, each kind drawn by itself," in of_two
+    assert (
+        "The report measured networks without side trees: of a field with them, as the "
+        "network of 1 of the 2 scenes of this data set has them, it measured nothing."
+        in of_two
+    )
+    # by the command, the same data set
+    by_command = tmp_path / "by_command"
+    of_a_run = ["--presets", "angiovue_3mm", "--amount", "0"]
+    of_a_run += ["--params", str(a_params_file(tmp_path, SMALL))]
+    asked = [*of_a_run, "--networks", str(given), "--fields", "fovea"]
     runner = CliRunner()
-    result = runner.invoke(dataset.main, [str(out), "--eyes", "3,4", *asked])
-    assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
-    assert said_of("e00004_ffovea") in sentences(result.output), result.output
-    assert not out.exists()
+    result = runner.invoke(
+        dataset.main, [str(by_command), "--eyes", "3-5", *asked, "--scans-per-scene", "2"]
+    )
+    assert result.exit_code == 0, result.output
+    same_data_set(by_command, out)
     shown = sentences(runner.invoke(dataset.main, ["--help"]).output)
     assert (
-        "A network that was built with side trees is refused: data sets with side trees "
-        "are not written yet." in shown
+        "A network that was built with side trees is taken as any other, and the data set "
+        "says which of its scenes have one." in shown
     )
 
-    # a data set that was begun is as it was: no file more, and none with other bytes
-    written(out, [3], given, amount=0.0, finish=False)
-    begun = files_of(out)
-    assert "run.json" in begun and "scans/e00003_ffovea_p0_s000.json" in begun
-    with pytest.raises(ValueError, match=re.escape(said_of("e00004_ffovea"))):
-        written(out, [3, 4], given, amount=0.0)
-    result = runner.invoke(dataset.main, [str(out), "--eyes", "4", *asked])
-    assert result.exit_code == 2 and said_of("e00004_ffovea") in sentences(result.output)
-    assert files_of(out) == begun
+    # an eye of which one network has side trees and another has none is refused before
+    # anything is written, whichever of the two the run comes to first: an error of the
+    # arguments by the function and by the command, which names the eye and the two
+    refused = tmp_path / "refused"
+    for eye, with_them, without in (
+        (6, "e00006_ffovea", "e00006_fc+0100_-0050"),
+        (7, "e00007_fc+0100_-0050", "e00007_ffovea"),
+    ):
+        both_kinds = (
+            f"Eye {eye} is given networks of both kinds: the description of the network "
+            f"{with_them} has the key 'side_trees', under which a network says that it "
+            f"was built with side trees, and that of the network {without} has no such "
+            f"key. {THE_NETWORKS_OF_ONE_EYE}"
+        )
+        with pytest.raises(ValueError) as not_made:
+            written(refused, [3, eye], given, amount=0.0, fields=two_fields)
+        assert sentences(str(not_made.value)) == both_kinds
+        assert not isinstance(not_made.value, DatasetError) and not refused.exists()
+        in_two = [*of_a_run, "--networks", str(given), "--fields", "fovea,0.1,-0.05"]
+        result = runner.invoke(dataset.main, [str(refused), "--eyes", f"3,{eye}", *in_two])
+        assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
+        assert both_kinds in sentences(result.output), result.output
+        assert not refused.exists()
+        # in one field alone the eye is of one kind, and its scene is made
+        made, described = dataset.scene_of(eye, "fovea", SMALL_DEVICE, networks=given)
+        assert isinstance(made, scene.Scene) and ("side_trees" in described) is (eye == 6)
 
-    # networks of before the exchange format are asked the same
+    # a network of before the exchange format with the key: taken, and marked
     older = tmp_path / "older"
     older.mkdir()
-    saved_as_before_the_format(older, "e00002_ffovea", little_eye())
-    described = read_json(older / "e00002_ffovea.json")
+    saved_as_before_the_format(older, "e00002_ffovea", with_speed(little_eye(), np.nan))
+    before_the_format = read_json(older / "e00002_ffovea.json")
     (older / "e00002_ffovea.json").write_text(
-        json.dumps({**described, "side_trees": {}}), encoding="utf-8"
+        json.dumps({**before_the_format, "side_trees": {"field": {}}}), encoding="utf-8"
     )
-    with pytest.raises(ValueError, match=re.escape(said_of("e00002_ffovea"))):
-        written(tmp_path / "old", [2], older, amount=0.0, legacy_networks=True)
-    assert not (tmp_path / "old").exists()
+    old = written(tmp_path / "old", [2], older, amount=0.0, legacy_networks=True)
+    assert pd.read_parquet(old / "scans.parquet")["side_trees"].tolist() == [True]
+    row = read_json(old / "scans" / "e00002_ffovea_p0_s000.json")
+    assert row["network"]["side_trees"] == {"field": {}}
+    assert read_json(old / "dataset.json")["networks"]["scenes_with_side_trees"] == 1
+    of_old = (old / "README.md").read_text(encoding="utf-8")
+    assert (
+        "The network of the one scene of this data set was built with side trees, as its "
+        "description says. A piece of a side tree is an arteriole or a venule of the "
+        "superficial bed, and its `kind` is that of its tree, artery or vein. So it is in "
+        "`lumen_artery` or in `lumen_vein`, in `calibre`, and on the centre lines with the "
+        "kind of its tree. In such a network the side trees are arterioles and venules of "
+        "the superficial bed and the vessels that are grown between them are its "
+        "capillaries, so which small vessels a label calls artery or vein is another "
+        "thing there than in a network without side trees. No rule of a label was set on "
+        "such a network." in sentences(section(of_old, "The labels"))
+    )
+    assert "`strand`" not in sentences(section(of_old, "The labels"))
+    assert "the widest pieces of side trees" not in sentences(of_old)
+    assert sentences(section(of_old, "What the pictures are not")).endswith(
+        f"{SIDE_TREES_ARE_START_VALUES} {NUMBERS_OF_GIVEN_NETWORKS} "
+        f"{MEASURED_WITHOUT_SIDE_TREES}: nothing of the kind was measured with side trees."
+    )
 
-    # the scene of such a network is built: it is written into no data set
+    # the key counts only as what the capillary model writes under it, a mapping that is
+    # not empty. A description whose key holds anything else is refused by the name of
+    # its network before anything is written, for a network of the format and for one of
+    # before it, by the function, by the command and for the scene of such a network
+    says_no, said_no_before = tmp_path / "says_no", tmp_path / "said_no_before"
+    says_no.mkdir()
+    said_no_before.mkdir()
+    not_a_mapping = (False, None, 0, {}, "none")
+    for number, held in enumerate(not_a_mapping):
+        name = f"e{10 + number:05d}_ffovea"
+        interchange.save(says_no / name, nodes, segments, {**meta, "side_trees": held}, grid)
+        saved_as_before_the_format(said_no_before, name, with_speed(little_eye(), np.nan))
+        (said_no_before / f"{name}.json").write_text(
+            json.dumps({**before_the_format, "side_trees": held}), encoding="utf-8"
+        )
+    for number, held in enumerate(not_a_mapping):
+        eye = 10 + number
+        holds_no_mapping = (
+            f"The description of the network e{eye:05d}_ffovea holds {held!r} under the "
+            "key 'side_trees'. That key holds what the capillary model of the package "
+            "writes for a field that it built with side trees, a mapping that says how "
+            "its trees were grown and what became of them, and a network without side "
+            "trees has no such key."
+        )
+        for directory, legacy in ((says_no, False), (said_no_before, True)):
+            with pytest.raises(ValueError) as not_made:
+                written(refused, [eye], directory, amount=0.0, legacy_networks=legacy)
+            assert sentences(str(not_made.value)) == holds_no_mapping
+            assert not isinstance(not_made.value, DatasetError) and not refused.exists()
+        with pytest.raises(DatasetError) as no_scene:
+            dataset.scene_of(eye, "fovea", SMALL_DEVICE, networks=says_no)
+        assert sentences(str(no_scene.value)) == holds_no_mapping
+        of_no = [*of_a_run, "--networks", str(says_no), "--fields", "fovea"]
+        result = runner.invoke(dataset.main, [str(refused), "--eyes", str(eye), *of_no])
+        assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
+        assert holds_no_mapping in sentences(result.output), result.output
+        assert not refused.exists()
+
+    # the scene of a network with side trees is built as the run builds it
     made, described = dataset.scene_of(4, "fovea", SMALL_DEVICE, networks=given)
     assert isinstance(made, scene.Scene) and "side_trees" in described
-    assert files_of(out) == begun
 
-    # the same network without the key is taken as before
-    interchange.save(given / "e00004_ffovea", nodes, segments, meta, grid)
-    written(out, [3, 4], given, amount=0.0)
-    assert (out / "README.md").is_file()
-    assert sorted(path.name for path in (out / "scans").iterdir()) == [
-        "e00003_ffovea_p0_s000.json",
-        "e00004_ffovea_p0_s000.json",
+
+def test_a_run_grows_an_eye_with_side_trees_and_says_what_its_network_holds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Once with the growth engine and the capillary model of the package, and nothing
+    in their place: the eye of the test that grows an eye, on its coarse plexus and its
+    small pattern, with ``side_trees`` 1 in the section of the capillary beds. The run
+    grows the forest of the eye, builds the field of its scene with side trees and
+    writes and closes the data set.
+
+    Held of it: the data dictionary describes its files; the description of its network
+    says that the field was built with side trees, the column of the scan is true and
+    the row of the scan holds that entry; the pieces of the side trees are arterioles
+    and venules of the superficial bed, with a strand and without a pathway; the truth
+    file is the rule of the tubes applied to the network of the files, of one mind, with
+    the numbers of its row, and the voxels whose widest piece is of a side tree have the
+    kind of that tree; the labels of arteries and of veins lie over the side trees; the
+    README says what the network holds, with the lengths of the kinds from the row of
+    the scene; and its lines of code on the truth run as they are written. Nothing of
+    the pictures is measured, and nothing here says that such a bed looks like one of a
+    retina."""
+    params = {**GROWN, "capillaries": {"side_trees": 1}}
+    out = tmp_path / "out"
+
+    dataset.write_dataset(out, [GROWN_EYE], ["plex_3mm"], ["fovea"], params=params)
+
+    dataset.check_dictionary(out)
+    (scan,) = scan_ids([GROWN_EYE], 1, number=4)
+    row = read_json(out / "scans" / f"{scan}.json")
+    kept = interchange.load(out / "networks" / row["scene"])
+    interchange.validate(*kept)
+    nodes, segments, meta, _ = kept
+    # the description says that the field was built with side trees, and what became of
+    # them; the data set says it of the scan, with that entry, and counts the scene
+    entry = meta["side_trees"]
+    assert (
+        meta["parameters"]["fields"]["side_trees"] == 1 and meta["drawn"]["rule"] == "stems"
+    )
+    assert entry["trees_of_the_box"] == "by the node" and entry["forest"]["trees"] > 1000
+    assert entry["field"]["pieces_saved"] > 500
+    assert row["side_trees"] is True and row["network"]["side_trees"] == entry
+    assert list(pd.read_parquet(out / "scans.parquet")["side_trees"]) == [True]
+    said = read_json(out / "dataset.json")
+    assert said["networks"]["scenes_with_side_trees"] == 1
+    assert said["params"]["capillaries"] == {"side_trees": 1}
+    # the pieces of the side trees: arterioles and venules of the superficial bed by
+    # their role, with the kind of their tree, a strand, no pathway and no segment of
+    # the node table. A piece near its port is cut along its course, so the files hold
+    # at least as many pieces of the two roles as pieces of trees were saved. The two
+    # roles are found by what they are in the tables of the format, not by a name or a
+    # number: the first role whose only kind is the artery, and the first whose only
+    # kind is the vein, of those whose beds hold the superficial bed
+    role, bed, kind = (segments[name].to_numpy() for name in ("role", "bed", "kind"))
+    of_the_format = list(zip(interchange.ROLE_KINDS, interchange.ROLE_BEDS))
+    of_a_bed = [
+        next(
+            number
+            for number, (kinds, beds) in enumerate(of_the_format)
+            if kinds == (vessel,) and interchange.SUPERFICIAL in beds
+        )
+        for vessel in (1, 2)
     ]
-    assert "side_trees" not in read_json(out / "networks" / "e00004_ffovea_p0.json")
+    assert len(set(of_a_bed)) == 2 and not set(of_a_bed) & set(interchange.TREE_ROLES)
+    of_trees = np.isin(role, of_a_bed) & (bed == interchange.SUPERFICIAL)
+    assert of_trees.sum() >= entry["field"]["pieces_saved"]
+    assert of_trees.sum() < 1.2 * entry["field"]["pieces_saved"]
+    assert set(kind[of_trees]) == {1, 2}
+    assert (kind[of_trees] == np.where(role[of_trees] == of_a_bed[0], 1, 2)).all()
+    assert (segments["strand"].to_numpy()[of_trees] >= 0).all()
+    assert (segments["pathway"].to_numpy()[of_trees] == -1).all()
+    assert (segments["tree_segment"].to_numpy()[of_trees] == -1).all()
+    assert not np.isin(role[of_trees], interchange.TREE_ROLES).any()
+
+    # the truth in depth: the rule of the tubes applied to the network of the files, of
+    # one mind, with the digest and the numbers of its row
+    (of_scene,) = scene_rows(out)
+    prefix = of_scene["scene"]
+    in_truth = arrays_of(out / "truth" / f"{prefix}.npz")
+    centre = (of_scene["centre_x_mm"], of_scene["centre_y_mm"])
+    again = truth.volume(*kept, centre, of_scene["field_mm"], of_scene["a_scans"])
+    as_written = truth.flipped(again) if of_scene["mirrored"] else again
+    assert list(as_written) == list(in_truth) == list(truth.VOLUMES["truth"])
+    for name, array in in_truth.items():
+        assert as_written[name].dtype == array.dtype, name
+        assert np.array_equal(as_written[name], array), name
+    truth.check(in_truth, segments)
+    assert of_scene["truth_sha256"] == sha256_of(in_truth)
+    for name, value in truth.measures(*kept, in_truth, centre, of_scene["field_mm"]).items():
+        in_row = of_scene[name]
+        if name in ("lumen_units_by_bed_and_layer", "voxels_drawn_and_beds_by_layer"):
+            in_row = json.loads(in_row)
+        assert in_row == value or (in_row is None and math.isnan(value)), name
+    through = truth.through_each_other(nodes, segments, meta, centre, of_scene["field_mm"])
+    assert through == {name: of_scene[name] for name in through}
+    # a voxel whose widest piece is of a side tree has the kind of that tree and the
+    # label of the superficial bed
+    piece = in_truth["piece"]
+    of_a_tree = (piece >= 0) & of_trees[np.maximum(piece, 0)]
+    assert of_a_tree.sum() > 1000
+    assert np.array_equal(in_truth["kind"][of_a_tree], kind[piece[of_a_tree]])
+    assert set(np.unique(in_truth["kind"][of_a_tree])) == {1, 2}
+    assert (in_truth["bed"][of_a_tree] == interchange.SUPERFICIAL).all()
+
+    # the labels of arteries and of veins lie over the side trees: at the pixel that
+    # holds the middle of a piece of a tree, by the formula of the README for the place
+    # of a pixel, the label of its kind is above 0
+    assert row["a_scans_displaced"] == 0
+    in_labels = arrays_of(out / "labels" / f"{scan}.npz")
+    a, b = (segments[name].to_numpy() for name in ("a", "b"))
+    middle = (nodes[["x", "y"]].to_numpy()[a] + nodes[["x", "y"]].to_numpy()[b]) / 2.0
+    step_mm, half = row["pixel_um"] / 1000.0, row["field_mm"] / 2.0
+    across = middle[:, 0] - row["centre_x_mm"]
+    column = np.floor(((-across if row["mirrored"] else across) + half) / step_mm).astype(int)
+    line = np.floor((row["centre_y_mm"] + half - middle[:, 1]) / step_mm).astype(int)
+    inside = (column >= 0) & (column < row["pixels"]) & (line >= 0) & (line < row["pixels"])
+    for code, name in ((1, "lumen_artery"), (2, "lumen_vein")):
+        of_kind = of_trees & (kind == code) & inside
+        assert of_kind.sum() > 100, name
+        assert (in_labels[name][line[of_kind], column[of_kind]] > 0).all(), name
+    widest = 2000.0 * segments["radius"].to_numpy()[of_trees].max()
+    assert 10.0 < widest < 25.0 and in_labels["calibre"].max() >= widest
+
+    # what the README says of it, as it is written
+    text = (out / "README.md").read_text(encoding="utf-8")
+    built = (
+        "The network of the one scene of this data set was built with side trees, as its "
+        "description says"
+    )
+    assert (
+        sentences(section(text, "What the pictures are"))
+        .split(" Half of all real")[0]
+        .endswith(
+            "under `provenance`. "
+            f"{built}: {SIDE_TREES_ARE}. The fields were built with `side_trees` 1 of the "
+            "capillary model, which the params of the run ask for. "
+            f"{IN_SCANS_AND_DESCRIPTIONS}"
+        )
+    )
+    assert (
+        "but for the values that the params of the run give for the growth engine "
+        "(`plexus`) and the capillary model (`capillaries`), which `dataset.json` holds "
+        "under `params`." in sentences(text)
+    )
+    assert sentences(section(text, "What the pictures are not")).endswith(
+        f"{built}, and less is known of such a network than of one without them. "
+        f"{SIDE_TREES_ARE_START_VALUES} {MEASURED_WITHOUT_SIDE_TREES}, and so was what "
+        "`docs/validation.md`, section 3.9, has of the beds: nothing of the kind was "
+        "measured with side trees."
+    )
+    artery, vein, capillary, share = lengths_by_kind([of_scene])
+    assert min(artery, vein) > 1.0 and capillary > artery + vein and 10.0 < share < 50.0
+    assert (
+        f"{built}. {A_PIECE_OF_A_SIDE_TREE} Over the field of that scene, each kind drawn "
+        f"by itself, the arteries are {artery:,.1f} mm long, the veins {vein:,.1f} mm and "
+        f"the capillaries {capillary:,.1f} mm: {share:.1f} % of the length of the vessels "
+        f"is {EVERY_ARTERIOLE_AND_VENULE} No rule of a label was set on such a network."
+        in sentences(section(text, "The labels"))
+    )
+    assert sentences(section(text, "The flow")).endswith(
+        "Those networks were built without side trees: with them, as the network of the "
+        "one scene of this data set was built, nothing of the kind was measured."
+    )
+    assert len(with_side_trees_in(text)) == 8 and len(dataset.KNOWN_MISSES) == 22
+    dictionary = (out / "DATA_DICTIONARY.md").read_text(encoding="utf-8")
+    assert (
+        "| `side_trees` | true or false |  | Whether the network of the scene" in dictionary
+    )
+    # the lines of code of the README on the truth run as they are written
+    by_the_readme: dict[str, Any] = {}
+    with monkeypatch.context() as patch:
+        patch.chdir(out)
+        exec("\n".join(lines_on_the_truth(out)), by_the_readme)
+    assert by_the_readme["same"] and by_the_readme["scan"]["id"] == scan
+    assert by_the_readme["lumen_mm3"] == pytest.approx(of_scene["lumen_mm3"], rel=1e-12)
+    # a piece of a side tree has a strand, which the lines give for its voxels
+    assert (by_the_readme["strand"][of_a_tree] >= 0).all()
+
+
+def test_a_data_set_without_side_trees_names_them_in_one_column_and_one_entry(
+    two_eyes: Path,
+) -> None:
+    """A data set whose networks were built without side trees is, but for one column,
+    one entry and the sentences of its data dictionary on them, what it was before a
+    data set could take side trees. As far as a test can hold that: its README has no
+    sentence of side trees; the column ``side_trees`` of its scans is false in every
+    row, and the rows hold no entry of side trees under ``network``; ``dataset.json``
+    counts no scene; the data dictionary names side trees in the row of the column and
+    in that of the row of a scan, and nowhere else; and no other file of the data set
+    holds the name."""
+    readme = (two_eyes / "README.md").read_text(encoding="utf-8")
+    assert not with_side_trees_in(readme)
+    scans = pd.read_parquet(two_eyes / "scans.parquet")
+    assert scans["side_trees"].tolist() == [False] * 4
+    naming = {
+        place: data.count(b"side_trees")
+        for place, data in files_of(two_eyes).items()
+        if b"side_tree" in data or b"side tree" in data
+    }
+    in_rows = {f"scans/{scan}.json": 1 for scan in scan_ids([0, 1], 2)}
+    assert set(naming) == {"DATA_DICTIONARY.md", "dataset.json", "scans.parquet", *in_rows}
+    assert naming["dataset.json"] == 1 and all(naming[place] == 1 for place in in_rows)
+    for scan in scan_ids([0, 1], 2):
+        row = read_json(two_eyes / "scans" / f"{scan}.json")
+        assert row["side_trees"] is False and "side_trees" not in row["network"]
+        assert list(row).index("side_trees") == list(row).index("flow_solved") + 1
+    said = read_json(two_eyes / "dataset.json")
+    assert said["networks"]["scenes_with_side_trees"] == 0
+    dictionary = (two_eyes / "DATA_DICTIONARY.md").read_text(encoding="utf-8")
+    naming_lines = [line for line in dictionary.splitlines() if "side" in line.lower()]
+    of_column, of_row = (line for line in naming_lines if "side_trees" in line)
+    assert of_column == (
+        "| `side_trees` | true or false |  | Whether the network of the scene was built "
+        "with side trees, as its description says: true where the description has the key "
+        "`side_trees`, which holds a mapping, what the capillary model of the package "
+        "writes for a field that it built with side trees, the small arterioles and "
+        "venules that leave the drawn vessels and branch. A network of another maker "
+        "without that key is not known as one. |"
+    )
+    assert of_row.startswith("| `scans/<id>.json` | The row of one scan:")
+    assert of_row.endswith(
+        "Where the description has the key `side_trees`, that entry is under `network` as "
+        "well: how the side trees of the network were grown, and what became of them in "
+        "its field. |"
+    )
+    assert dataset.other_files()["scans/<id>.json"] in of_row
+    assert len([line for line in dictionary.splitlines() if "side tree" in line]) == 2
+
+
+BEDS_REFUSED_AT_THE_DOOR = [
+    (
+        {"side_trees": 1, "stems": 0},
+        "Section 'capillaries' of the params: Parameter 'side_trees' of the capillary beds "
+        "is 1 and parameter 'stems' is 0: side trees are built with stems only.",
+    ),
+    (
+        {"side_trees": 1, "tree_piece": 0.018},
+        "Section 'capillaries' of the params: Parameter 'tree_piece' of the capillary beds "
+        "is at most 0.017 mm where a field is built with side trees ('side_trees' 1), "
+        "like 0.012; got 0.018.",
+    ),
+    (
+        {"halo": -1.0},
+        "Section 'capillaries' of the params: Parameter 'halo' of the capillary beds is a "
+        "distance from 0 mm up, like 1.5; got -1.0.",
+    ),
+    (
+        {"side_trees": 1, "halo": -0.5},
+        "Section 'capillaries' of the params: Parameter 'halo' of the capillary beds is a "
+        "distance from 0 mm up, like 1.5; got -0.5.",
+    ),
+]
+
+
+@pytest.mark.parametrize("of_the_beds, said", BEDS_REFUSED_AT_THE_DOOR)
+def test_a_value_with_which_no_field_is_built_is_refused_before_a_run_begins(
+    tmp_path: Path, of_the_beds: dict[str, Any], said: str
+) -> None:
+    """The section of the capillary beds is asked of the door of the parameters of a
+    field before a run that is to grow its eyes begins, with the capillary model of the
+    package and with side trees or without: side trees with every row of the node table
+    drawn, drawn pieces that are too long for side trees and a halo below 0 are errors
+    of the arguments, by the function, by the command (exit code 2) and for the scene
+    of an eye. No eye is grown, nothing is written, and the directory is as it was:
+    one that does not exist is not made, and an empty one stays empty."""
+    params = {**GROWN, "capillaries": of_the_beds}
+    out, empty = tmp_path / "out", tmp_path / "empty"
+    empty.mkdir()
+    grown: list[int] = []
+
+    def no_eye(seed: int, *given: Any, **more: Any) -> None:
+        grown.append(seed)
+        raise AssertionError("an eye was grown before the door of the beds was asked")
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(plexus, "run", no_eye)
+        for directory in (out, empty):
+            with pytest.raises(ValueError, match=re.escape(said)) as refused:
+                dataset.write_dataset(
+                    directory, [GROWN_EYE], ["plex_3mm"], ["fovea"], params=params
+                )
+            assert not isinstance(refused.value, DatasetError)
+        with pytest.raises(ValueError, match=re.escape(said)):
+            dataset.scene_of(
+                GROWN_EYE, "fovea", PRESETS["plex_3mm"], params={"capillaries": of_the_beds}
+            )
+        asked = [*ASKED_OF_A_GROWN_EYE, "--params", str(a_params_file(tmp_path, params))]
+        for directory in (out, empty):
+            result = CliRunner().invoke(dataset.main, [str(directory), *asked])
+            assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
+            assert said in sentences(result.output), result.output
+    assert grown == [] and not out.exists() and list(empty.iterdir()) == []
 
 
 def test_an_eye_or_a_field_that_cannot_be_made_stops_the_run_by_name(
@@ -7498,9 +8407,12 @@ def test_the_readme_counts_the_lumen_of_both_kinds_for_every_size_of_voxel(
         }
 
     def said(scenes: list[dict[str, Any]]) -> str:
-        """What a README says of the faults of depth of a data set with these scenes."""
+        """What a README says of the faults of depth of a data set with these scenes, no
+        scan of which says that its network was built with side trees."""
         of_presets = {row["preset"]: {} for row in scenes}
-        closed = types.SimpleNamespace(scenes=scenes, settings={"presets": of_presets})
+        closed = types.SimpleNamespace(
+            scenes=scenes, rows=[], settings={"presets": of_presets}
+        )
         return sentences(" ".join(dataset._of_the_faults(closed)))
 
     # 20 voxels in both of 60 + 60 - 20 that either holds: a fifth, and a sixth of the sum
@@ -7564,8 +8476,8 @@ def test_the_readme_counts_voxels_out_of_place_and_vessels_through_each_other() 
             "length_mm_in_drawn_lumen": inside_mm,
         }
 
-    def said(scenes: list[dict[str, Any]]) -> str:
-        closed = types.SimpleNamespace(scenes=scenes)
+    def said(scenes: list[dict[str, Any]], scans: Sequence[dict[str, Any]] = ()) -> str:
+        closed = types.SimpleNamespace(scenes=scenes, rows=list(scans))
         return " ".join(
             [dataset._of_the_layers(closed), dataset._of_vessels_through_each_other(closed)]
         )
@@ -7606,6 +8518,19 @@ def test_the_readme_counts_voxels_out_of_place_and_vessels_through_each_other() 
     none = said([scene([[0] * 12 for _ in range(6)], 0, 0.0)])
     assert "0 of the 0 voxels with lumen, 0 of them at or below" in none
     assert "in 0 pairs" in none and "over 0.00 mm" in none
+    # where a scan says that the network of its scene was built with side trees, the
+    # paragraph says how these counts read a side tree, and the counts are the same
+    scan = {"eye": 1, "field": "fovea", "preset": "plex_3mm", "side_trees": True}
+    with_trees = said([scene(every, 1, 0.004)], [scan])
+    assert with_trees.startswith(one) and with_trees != one
+    assert with_trees.endswith(
+        "In a network with side trees an artery and a vein of these counts are what its "
+        "kinds say, the side trees among them; a side tree is a vessel that is not drawn "
+        "and leaves a drawn vessel at its port, so its first stretch is not counted inside "
+        "the lumen of that vessel."
+    )
+    assert "side tree" not in one
+    assert said([scene(every, 1, 0.004)], [{**scan, "side_trees": False}]) == one
 
 
 def test_the_readme_counts_the_crossings(in_depth: Path, two_patterns: Path) -> None:

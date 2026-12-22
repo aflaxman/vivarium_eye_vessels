@@ -1023,6 +1023,82 @@ def test_the_longest_drawn_piece_under_side_trees_is_taken_at_its_bound(
         )
 
 
+def test_the_parameters_of_a_field_are_asked_without_an_eye(
+    capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``check_parameters`` is the door of the parameters of a field for whoever has no
+    eye yet. It refuses what ``check_field`` refuses of the parameters, in the same
+    words: what the parameters of the beds themselves refuse, a margin or a halo below
+    0, a longest piece that is no length, and under the switch every row drawn, drawn
+    pieces that are too long, and a number of the side trees with which no forest is
+    grown or no share of the sides is a finite number. It takes what a field takes,
+    None for the defaults among it, and returns nothing. What only a build finds it
+    takes as ``check_field`` does: a wrong value of a rule of the net, and a halo that
+    may be below the longest side tree of an eye. And it builds nothing: no plan is
+    made, no drawn vessel is cut, no forest and no bed is grown."""
+    state, _ = capillary_eye
+    centre, side = SMALL_FIELD
+
+    def not_to_be_asked(*given: Any, **more: Any) -> None:
+        raise AssertionError("the door of the parameters builds nothing")
+
+    for module, name in (
+        (wiring, "eye_plan"),
+        (fields, "drawn"),
+        (side_trees, "grow"),
+        (beds, "grow_bed"),
+    ):
+        monkeypatch.setattr(module, name, not_to_be_asked)
+
+    no_dictionary: Any = 0.4
+    refused: list[tuple[Any, str]] = [
+        ({"margin": -0.1}, "Parameter 'margin' of the capillary beds is a distance from 0"),
+        ({"halo": -1.5}, "Parameter 'halo' of the capillary beds is a distance from 0 mm up"),
+        ({"piece": 0.0}, "Parameter 'piece' of the capillary beds is a length above 0 mm"),
+        ({"hallo": 1.0}, "Unknown parameters"),
+        ({"side_trees": 2}, "side_trees"),
+        ({"margin": "0.4"}, "margin"),
+        (no_dictionary, "given as a dictionary of overrides"),
+        ({"side_trees": 1, "stems": 0}, "side trees are built with stems only"),
+        ({**WITH_SIDE_TREES, "tree_piece": 0.018}, "Parameter 'tree_piece' of the capillary"),
+        ({**WITH_SIDE_TREES, "side_tree_port_every": 0.0}, "is a length above 0 mm, like"),
+        ({**WITH_SIDE_TREES, "side_tree_apart": -0.01}, "is a distance from 0 mm up, like"),
+        ({**WITH_SIDE_TREES, "side_tree_widest": (1.0, 2.72)}, "each not below the thinnest"),
+        ({**WITH_SIDE_TREES, "side_tree_sprout_every": -0.1}, "is a length from 0 mm up, 0"),
+        ({**WITH_SIDE_TREES, "side_tree_sprout_every": 1e-320}, "is no finite number"),
+    ]
+    for params, words in refused:
+        with pytest.raises(ValueError) as of_a_field:
+            capillaries.check_field(state, centre, side, params)
+        with pytest.raises(ValueError, match=words) as without_an_eye:
+            capillaries.check_parameters(params)
+        assert str(without_an_eye.value) == str(of_a_field.value), params
+
+    in_force = capillaries.parameters()
+    taken: list[Any] = [
+        None,
+        {},
+        in_force,
+        {"halo": 0.0, "margin": 0.0},
+        {"stems": 0},
+        WITH_SIDE_TREES,
+        {**in_force, **WITH_SIDE_TREES},
+        {**WITH_SIDE_TREES, "tree_piece": LONGEST_DRAWN_PIECE},
+        {**WITH_SIDE_TREES, "side_tree_sprout_every": 0.5},
+        # what only a build finds: a rule of the net that the growth of a bed refuses,
+        # and a halo that the longest side tree of an eye may reach beyond
+        {**WITH_SIDE_TREES, "net_drive": -1.0},
+        {**WITH_SIDE_TREES, "halo": 0.3},
+    ]
+    for params in taken:
+        assert capillaries.check_parameters(params) is None
+        if params is not None:
+            assert capillaries.check_field(state, centre, side, params) > 0.0
+    # a field off the fine mesh is none of the parameters: the door of a field refuses it
+    with pytest.raises(ValueError, match="finely meshed part"):
+        capillaries.check_field(state, (13.0, 3.0), 3.0, {})
+
+
 ###########################################
 # In processes of their own               #
 ###########################################

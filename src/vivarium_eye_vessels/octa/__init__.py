@@ -250,11 +250,19 @@ that retina. The package has no Vivarium dependency.
   networks that it is given. For a run that is given none it grows its eyes: the eye of
   a number is the eye of that seed, grown by the growth engine, and the network of every
   scene is made by the capillary model of the package
-  (:mod:`~vivarium_eye_vessels.retina.capillaries`), without a solved flow. Every scan
+  (:mod:`~vivarium_eye_vessels.retina.capillaries`), without a solved flow, and with
+  side trees where the params of the run ask for them (``side_trees`` 1 in the section
+  ``capillaries``). A network that is given and was built with side trees is taken as
+  any other. A data set says which of its scenes have such a network, as far as the
+  descriptions of the networks say by their key ``side_trees``: in the column
+  ``side_trees`` of its scans, in ``dataset.json`` and in its README, which says what
+  such networks are and what they are not. Every scan
   of a data set is rendered as the randomiser draws it, with its motion and its blinks.
   A run that cannot be made is refused before anything is written: one whose networks
   do not hold its scenes, as far as their descriptions say, one that is to grow its eyes
-  with a solved flow or with a parameter that a model of the eye does not take, one of
+  with a solved flow, with a parameter that a model of the eye does not take or with a
+  value of the capillary beds with which no field is built, as far as that is known
+  without an eye (``capillaries.check_parameters``), one of
   which the chain would refuse a scan (``acquire.check_scan``), a preset with more than
   512 A-scans a side or with pictures of more than 1,024 pixels, the bounds at which
   tests hold a stand-in and the scene of a grown eye under 2 GB, a preset whose A-scans

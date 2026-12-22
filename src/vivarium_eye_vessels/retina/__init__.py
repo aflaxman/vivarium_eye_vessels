@@ -125,6 +125,8 @@ the module states, with a flow that is conserved and uneven.
   ``network(state, nodes, centre, side)`` gives the nodes, the segments, the description
   and the layer grid of its network, which ``interchange.save`` writes as four files.
   ``check_field`` says whether a field lies on the finely meshed part of the retina,
+  ``check_parameters`` whether a field can be built with parameters of the beds, as far
+  as that is known without an eye (it raises what a field would, and builds nothing),
   ``eye_layers`` is the layer model that a field has without one of its own, and
   ``PARAMS`` and ``parameters`` are those of ``bed_params``, given again. With the
   parameter ``side_trees`` at 1 it builds the field with the side trees of its eye,

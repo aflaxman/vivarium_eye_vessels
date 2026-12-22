@@ -92,8 +92,21 @@ _SLACK = 1.0 + 1e-9  # a KD tree is asked a little beyond every distance that de
 _GREATEST = np.uint64(0xFFFFFFFFFFFFFFFF)
 _MOST_FORCED = 1000  # forced nodes of one port
 _MOST_CELLS = 16_777_216  # cells of the asking lattice in a box, 2^24
+_MOST_CELL = 4_611_686_018_427_387_904.0  # the number of a cell of the lattice, 2^62
 _MOST_ROUNDS = 1000  # rounds of growth
-_FARTHEST = 1e6  # mm from zero, the place of a drawn node
+_FARTHEST = 1e6  # mm from zero, the place of a drawn node and the sides of a box
+
+
+def _as_float(value: object) -> float:
+    """One number of Python or of numpy as a 64-bit number of Python, and infinity for
+    what is none: text, a truth value, a whole number beyond every 64-bit number."""
+    is_number = isinstance(value, (int, float, np.integer, np.floating))
+    if not is_number or isinstance(value, bool):
+        return float(np.inf)
+    try:
+        return float(value)
+    except OverflowError:
+        return float(np.inf)
 
 
 @dataclass(frozen=True)
@@ -105,6 +118,13 @@ class Rule:
     piece (``lumens``): the lumen of the thinnest and of the widest piece of a kind in
     capillary lumens, the length of tree beyond a piece at which its lumen begins to
     grow, and the share of the lumen of a drawn vessel that a tree has at its side.
+
+    A number with which no forest can be grown is refused when the record is made, with
+    a ``ValueError`` that names it and whatever kind of number it comes as: what is no
+    finite number (a whole number beyond every 64-bit number among it), a length that is
+    not above 0, more than 1,000 rounds, more than 1,000 forced nodes of a tree at the
+    end of a drawn vessel (``tip_steps``), a jitter above 0.5, more than the whole lumen
+    of a drawn vessel at a side, and a thinnest piece that is wider than the widest.
     """
 
     step: float = 0.010  # a step of a tree and the length of a piece
@@ -159,7 +179,7 @@ def _check_rule(rule: Rule) -> None:
                     f"{least} or more; got {value!r}."
                 )
             continue
-        if not is_number or not np.isfinite(value):
+        if not is_number or not -np.inf < _as_float(value) < np.inf:
             raise ValueError(
                 f"Number {name!r} of the rule of the side trees is one finite number; got "
                 f"{value!r}."
@@ -176,6 +196,11 @@ def _check_rule(rule: Rule) -> None:
         raise ValueError(
             f"Number 'rounds' of the rule of the side trees is at most {_MOST_ROUNDS}; got "
             f"{rule.rounds!r}."
+        )
+    if rule.tip_steps > _MOST_FORCED:
+        raise ValueError(
+            f"Number 'tip_steps' of the rule of the side trees is at most {_MOST_FORCED}, "
+            f"the most forced nodes that a port has; got {rule.tip_steps!r}."
         )
     if rule.jitter > 0.5:
         raise ValueError(
@@ -353,14 +378,15 @@ def crossing(
 
 
 def _checked_box(box: Box) -> Box:
-    """A box as four 64-bit numbers, or an error that says what a box is."""
+    """A box as four 64-bit numbers, or an error that says what a box is: also for a
+    side that is a whole number beyond every 64-bit number, which is no finite one."""
     refusal = (
         "'box' of the side trees is four finite numbers x0, x1, y0, y1 with x0 <= x1 "
         f"and y0 <= y1; got {box!r}."
     )
     try:
         x0, x1, y0, y1 = (float(v) for v in box)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         raise ValueError(refusal) from None
     if any(isinstance(v, (str, bytes, bool, np.bool_)) for v in box) or not (
         np.isfinite([x0, x1, y0, y1]).all() and x0 <= x1 and y0 <= y1
@@ -369,23 +395,25 @@ def _checked_box(box: Box) -> Box:
     return x0, x1, y0, y1
 
 
-def _as_float(value: object) -> float:
-    """One number of Python or of numpy as a 64-bit number of Python, and infinity for
-    what is none: text, a truth value, a whole number beyond every 64-bit number."""
-    is_number = isinstance(value, (int, float, np.integer, np.floating))
-    if not is_number or isinstance(value, bool):
-        return float(np.inf)
-    try:
-        return float(value)
-    except OverflowError:
-        return float(np.inf)
+def _box_of_the_tissue(box: Box) -> Box:
+    """A box in which points of the tissue are laid: four numbers as ``_checked_box``
+    gives them, none farther from zero than the place of a drawn node may lie. Beyond
+    that the cells of a lattice have no whole numbers to be counted with."""
+    x0, x1, y0, y1 = _checked_box(box)
+    if not (-_FARTHEST <= x0 and x1 <= _FARTHEST and -_FARTHEST <= y0 and y1 <= _FARTHEST):
+        raise ValueError(
+            f"'box' of the side trees lies within {_FARTHEST:g} mm of zero, as the places "
+            f"of the drawn vessels do; got {box!r}."
+        )
+    return x0, x1, y0, y1
 
 
 def _checked_pitch(pitch: float, box: Box, entry: str) -> float:
     """The pitch of the asking lattice as a number of Python, or an error that names the
-    entry: for what is no finite number above 0, and for a pitch that lays more points
-    in a box than a lattice may have. The count is made with numbers of Python, which
-    say infinity where a number of numpy raises."""
+    entry: for what is no finite number above 0, for a pitch that lays more points in a
+    box than a lattice may have, and for one so small that the cells of the box have no
+    whole numbers of 64 bits. The count is made with numbers of Python, which say
+    infinity where a number of numpy raises."""
     size = _as_float(pitch)
     if not 0 < size < np.inf:
         raise ValueError(
@@ -403,6 +431,11 @@ def _checked_pitch(pitch: float, box: Box, entry: str) -> float:
             f"{entry} of the side trees ({pitch!r}) lays more than {_MOST_CELLS} asking "
             f"points in the box {(x0, x1, y0, y1)}."
         )
+    if max(-ends[0], ends[1], -ends[2], ends[3]) > _MOST_CELL:
+        raise ValueError(
+            f"{entry} of the side trees ({pitch!r}) gives the cells of the box "
+            f"{(x0, x1, y0, y1)} numbers beyond the whole numbers of 64 bits."
+        )
     return size
 
 
@@ -416,11 +449,13 @@ def asking_lattice(
     the same order from every box that holds them; hashes, sums and products alone.
 
     Refused with a ``ValueError`` that names the entry: a box that is not four finite
-    numbers with x0 <= x1 and y0 <= y1, a pitch that is not one finite number above 0, a
-    jitter that is not one finite number from 0 to 0.5, text or a truth value for
-    either, and a pitch that lays more than 2^24 points in the box. The key is the
-    hash's own to refuse."""
-    x0, x1, y0, y1 = _checked_box(box)
+    numbers with x0 <= x1 and y0 <= y1 or that lies farther than 1e6 mm from zero, as
+    far as the place of a drawn node may lie, a pitch that is not one finite number
+    above 0, a jitter that is not one finite number from 0 to 0.5, text or a truth value
+    for either, a pitch that lays more than 2^24 points in the box, and a pitch so small
+    that the cells of the box have no whole numbers of 64 bits. The key is the hash's
+    own to refuse."""
+    x0, x1, y0, y1 = _box_of_the_tissue(box)
     pitch = _checked_pitch(pitch, (x0, x1, y0, y1), "'pitch' of the asking lattice")
     share = _as_float(jitter)
     if not 0 <= share <= 0.5:
@@ -625,13 +660,15 @@ def grow(
     that is not finite or lies farther than 1e6 mm from zero, a radius that is not finite
     or not above 0, a vessel type that is neither 1 nor 2, a piece that names a node
     which is not there, two drawn nodes of one kind at one place, a node that is the
-    ``a`` of two pieces; a box that is not four finite numbers with x0 <= x1 and y0 <= y1;
-    numbers of the rule that are no ``Rule`` (a ``Rule`` refuses, when it is made, a
-    number with which no forest can be grown); ``sends`` that is not one truth value per
-    drawn node; and two numbers with which a forest would take memory without bound: a
-    pitch that lays more than 2^24 asking points in the box, and a step with which a side
-    port has more than 1,000 forced nodes (``tip_steps``, the forced nodes of a tree at
-    an end, has no bound).
+    ``a`` of two pieces; a box that is not four finite numbers with x0 <= x1 and y0 <= y1
+    or that lies farther than 1e6 mm from zero, as far as a place may lie; numbers of the
+    rule that are no ``Rule`` (a ``Rule`` refuses, when it is made, a number with which
+    no forest can be grown, more than 1,000 forced nodes of a tree at an end,
+    ``tip_steps``, among them); ``sends`` that is not one truth value per drawn node; two
+    numbers with which a forest would take memory without bound: a pitch that lays more
+    than 2^24 asking points in the box, and a step with which a side port has more than
+    1,000 forced nodes; and a pitch so small that the cells of the box have no whole
+    numbers of 64 bits. The mask is held at every asking, the first as the last.
 
     ``_plain`` gives the plain rule, which builds every index anew and asks every point
     in every round. It grows the same forest and is there for the test of that.
@@ -648,7 +685,7 @@ def grow(
             f"a tree may stand; got {type(allowed).__name__}."
         )
     x, y, radius, vtype, a, b = _checked_vessels(x, y, radius, vtype, a, b)
-    x0, x1, y0, y1 = _checked_box(box)
+    x0, x1, y0, y1 = _box_of_the_tissue(box)
     n, step = len(x), float(p.step)
     if sends is not None:
         sends = np.asarray(sends)
@@ -1050,6 +1087,14 @@ def _getter(
 _OF_THE_LUMENS = ("vtype", "tree", "parent", "beyond", "port_tip")
 
 
+def _entries(column: np.ndarray) -> str:
+    """How many entries an array has, as a refusal says it: the number along its one
+    axis, and its shape where it has no axis or several."""
+    return (
+        str(column.shape[0]) if column.ndim == 1 else f"an array of the shape {column.shape}"
+    )
+
+
 def lumens(
     forest: Forest | Mapping[str, np.ndarray],
     capillary_lumen: float,
@@ -1074,8 +1119,9 @@ def lumens(
     a mapping of its arrays, a mapping that lacks an entry that is read here (``vtype``,
     ``tree``, ``parent``, ``beyond``, ``port_tip``), a ``beyond`` that is not one finite
     number above 0 for every node (a piece has at least its own length beyond it), a
-    capillary lumen that is not one finite number above 0, port radii that are not one
-    finite number above 0 for every tree, and numbers of the rule that are no ``Rule``.
+    capillary lumen that is not one finite number above 0 (a whole number beyond every
+    64-bit number among it), port radii that are not one finite number above 0 for every
+    tree, and numbers of the rule that are no ``Rule``.
     Taken as given: that the arrays are those of one forest, in which every node names
     its tree and its parent. The least lumen is handed down from a piece to the next in
     as many passes as there are nodes at the most, so the function ends whatever the
@@ -1088,8 +1134,8 @@ def lumens(
     beyond = np.asarray(get("beyond"))
     if beyond.shape != parent.shape or beyond.dtype.kind not in "iuf":
         raise ValueError(
-            f"'beyond' of the side trees is one number per node ({len(parent)}); got an "
-            f"array of the type {beyond.dtype} and the shape {beyond.shape}."
+            f"'beyond' of the side trees is one number per node ({_entries(parent)}); got "
+            f"an array of the type {beyond.dtype} and the shape {beyond.shape}."
         )
     beyond = beyond.astype(np.float64)
     wrong = ~(np.isfinite(beyond) & (beyond > 0))
@@ -1099,14 +1145,8 @@ def lumens(
             "'beyond' of the side trees is a finite number above 0, the tree beyond a "
             f"piece with the piece itself; node {row} has {beyond[row]!r}."
         )
-    is_number = isinstance(capillary_lumen, (int, float, np.integer, np.floating))
-    if not is_number or isinstance(capillary_lumen, bool) or not capillary_lumen > 0:
-        raise ValueError(
-            "'capillary_lumen' of the side trees is one finite number above 0, mm; got "
-            f"{capillary_lumen!r}."
-        )
-    capillary = float(capillary_lumen)
-    if not np.isfinite(capillary):
+    capillary = _as_float(capillary_lumen)
+    if not 0 < capillary < np.inf:
         raise ValueError(
             "'capillary_lumen' of the side trees is one finite number above 0, mm; got "
             f"{capillary_lumen!r}."
@@ -1114,8 +1154,9 @@ def lumens(
     port_radius = np.asarray(port_radius)
     if port_radius.shape != port_tip.shape or port_radius.dtype.kind not in "iuf":
         raise ValueError(
-            f"'port_radius' of the side trees is one number per tree ({len(port_tip)}); "
-            f"got an array of the type {port_radius.dtype} and the shape {port_radius.shape}."
+            f"'port_radius' of the side trees is one number per tree "
+            f"({_entries(port_tip)}); got an array of the type {port_radius.dtype} and the "
+            f"shape {port_radius.shape}."
         )
     port_radius = port_radius.astype(np.float64)
     wrong = ~(np.isfinite(port_radius) & (port_radius > 0))

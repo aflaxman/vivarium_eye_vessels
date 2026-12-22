@@ -278,9 +278,11 @@ What a field is, and what it is not:
   specification that Vivarium writes beside a run, which lists them. The numbers of the side
   trees and
   of the net between them are start values: they were chosen by eye on one field of one eye
-  and fitted to nothing. Nobody has judged a picture of such a bed, no measurement of the beds
-  and no label was read on one, and ``octa_dataset`` refuses to write a data set with side
-  trees (`docs/model.md <docs/model.md>`__, 12.15).
+  and fitted to nothing. Nobody has judged a picture of such a bed, and no measurement of the
+  beds and no label was read on one. ``octa_dataset`` writes a data set with side trees where
+  its params ask for them or the networks that it is given were built with them, and the data
+  set says so; nothing was measured on such a data set
+  (`docs/model.md <docs/model.md>`__, 12.15 and 13.8).
 - **Blood** is solved only where it is asked for (``capillaries.network(..., flow=True)``), and
   what it gives is a diagnostic of a build, not the blood of an eye: the solve forces the
   demand of the tissue through every arteriole that reaches the beds, whatever its vessels can
@@ -341,10 +343,12 @@ have been measured against real pictures once, outside the package: 24 scans of 
 under one preset as it stands, against the scans of one set of one device and one site, with
 nothing fitted (`docs/validation.md <docs/validation.md>`__, section 7.8, reports it row by
 row). The package has no command and no test that makes that measurement. The instrument
-was built and is tested on networks made by hand and on test networks; two tests render a
+was built and is tested on networks made by hand and on test networks; three tests render a
 field of an eye of the model: of a small field nothing is measured but that there are
-pictures, and of a field at the largest pattern that the command takes nothing but the
-memory of the run. What is there, in ``vivarium_eye_vessels.octa`` and
+pictures, of that field of the eye with side trees nothing of its pictures (the test holds
+where the labels of arteries and of veins lie), and of a field at the largest pattern that
+the command takes nothing but the memory of the run. What is there, in
+``vivarium_eye_vessels.octa`` and
 ``vivarium_eye_vessels.vnv``:
 
 - ``octa.presets``: six devices as numbers (AngioVue, Triton and PLEX Elite, each at 3 and at
@@ -442,11 +446,13 @@ drawn artery crosses a drawn vein are a table of their own, with which of the tw
 the volume. With them come a ``README.md`` that is computed from the run and says what the
 pictures and the truth volumes are not, with the lines of code that read a volume, and a
 ``DATA_DICTIONARY.md``. An eye that the command grows is scanned without a solved flow, so that
-every vessel gives its full signal, and ``--flow`` is for networks that are given. The fields
-of the eyes that it grows are built without side trees: the command refuses
-``side_trees: 1`` in the section ``capillaries`` of its params, because data sets with side
-trees are not written yet, and for the same reason a network that it is given and that was
-built with side trees, which the description of the network says. One eye with
+every vessel gives its full signal, and ``--flow`` is for networks that are given. By default
+the fields of the eyes that it grows are built without side trees. With ``side_trees: 1`` in
+the section ``capillaries`` of its params they are built with them, and a network that is
+given and that was built with side trees, which the description of the network says, is read
+as any other: the data set then says which of its scenes have such a network, in the column
+``side_trees`` of its scans and in its README, with what such networks are not. Nothing was
+measured on a data set with side trees, and no picture of one was judged. One eye with
 one scene of 3 mm at the fovea and two scans of ``plex_3mm`` took 56 seconds and 0.66 to
 0.67 GB in two runs, on four cores that other jobs shared, and wrote 20 MB, of which the
 network of the scene is 7.8 MB and its truth volume 4.2 MB; the runs were made before the
@@ -656,7 +662,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4848
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4876
 tests are skipped and the others pass. As the three processes named below, one after the
 other, the 4596 tests that the suite then had took 42 minutes with the data of every test, in
 one run at ``nice -n 15`` on four cores that other jobs shared (a load of 1.4 to 1.7 in the

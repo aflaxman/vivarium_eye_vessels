@@ -130,7 +130,8 @@ the share of the tree nodes that send a tip from their side is no finite number
 is there, a halo that is smaller than the longest side tree of the eye along its
 course, so that no part of a tree whose foot lies outside the built box reaches what
 is saved, and a plan that keeps the side trees of another fine mesh than the growth
-state has, neither of which :func:`check_field` can refuse.
+state has, neither of which :func:`check_field` can refuse. What a field refuses of its
+parameters alone, :func:`check_parameters` refuses without an eye and without a field.
 
 Nothing here makes a random generator or advances one: every choice is a hash of whole
 numbers that name something in the tissue. The growth state and the node table are
@@ -708,6 +709,37 @@ def _in_force(params: dict[str, Any] | None) -> dict[str, Any]:
     return p
 
 
+def check_parameters(params: dict[str, Any] | None) -> None:
+    """Whether a field can be built with parameters of the beds, as far as that is known
+    without an eye. Nothing is built, no eye is read and nothing is returned: what is
+    refused is refused with ``ValueError``, by the name of the parameter and in the
+    words in which :func:`check_field` and :func:`network` refuse it.
+
+    ``params`` are overrides of ``PARAMS`` or the parameters of the beds in force;
+    None stands for the defaults. Refused: what ``bed_params.parameters`` refuses (what
+    is no dictionary, a name that the beds do not have, a value of another kind than
+    its default, a list of another length, a switch that is neither 0 nor 1); a margin
+    or a halo below 0; a longest piece (``piece``) that is no length above 0; and of a
+    field with side trees (``side_trees`` 1) every row of the node table drawn
+    (``stems`` 0), drawn pieces of more than 0.017 mm (``tree_piece``), a parameter of
+    the side trees with which no forest can be grown, and a ``side_tree_sprout_every``
+    with which the share of the tree nodes that send a tip from their side is no
+    finite number.
+
+    What only a build finds is not known here, because it takes the eye or the field
+    to find it: a field that does not lie on the fine mesh of its eye, which
+    :func:`check_field` asks of a growth state; a halo that is too small for a field
+    beside the fovea; a halo below the longest side tree of the eye and a plan that
+    keeps the side trees of another fine mesh, both of which need the forest of the
+    eye; and a wrong value of a rule of a tip, one of the net between side trees among
+    them, which the growth of a bed refuses under the name of the rule. Nor is what the
+    plan of an eye and the fields of a box refuse of the parameters that they read, as
+    a longest piece of a stem that is no length (``stem_piece``): that is refused where
+    the plan or the fields are made.
+    """
+    _in_force(params)
+
+
 def _centre_and_side(centre: tuple[float, float], side: float) -> tuple[float, float, float]:
     """The centre and the side of a field as three numbers, or an error."""
     try:
@@ -746,7 +778,8 @@ def check_field(
     are the parameters of the beds in force or overrides of ``PARAMS``, of which
     ``margin`` and ``fine_inset`` are read. Parameters with which a field is none are
     refused as a field refuses them where it is begun, side trees with every row of
-    the node table drawn among them (``side_trees`` 1 with ``stems`` 0). What a field
+    the node table drawn among them (``side_trees`` 1 with ``stems`` 0);
+    :func:`check_parameters` refuses the same where there is no eye yet. What a field
     with side trees refuses only where it is built, when the forest of its eye is
     there, is not asked here: a halo below the longest side tree of the eye, and a
     plan that keeps the side trees of another fine mesh.

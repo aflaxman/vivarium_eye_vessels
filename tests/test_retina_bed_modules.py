@@ -115,11 +115,15 @@ IMPORTS = {
 }
 # The sources of the package, beside the module of the side trees itself, that hold the
 # name of the side trees in a string which is no docstring, each with what the string is
-# there for: the name is that of a parameter of the beds as well as that of the module.
+# there for: the name is that of a parameter of the beds as well as that of the module,
+# and that of the key under which the description of a network with side trees says
+# what became of them.
 NAME_THE_SIDE_TREES = {
     "retina/bed_params.py": "the parameter is a switch",
-    "retina/capillaries.py": "a field reads the parameter, and names it where it refuses",
-    "octa/dataset.py": "a run that grows its eyes refuses the parameter",
+    "retina/capillaries.py": "a field reads the parameter, names it where it refuses, "
+    "and writes the key of a description",
+    "octa/dataset.py": "a run that grows its eyes refuses the parameter, and a run of "
+    "networks that are given refuses the key of a description",
 }
 
 
@@ -207,6 +211,7 @@ def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() 
     The package loads some modules by their names, so the strings of the sources are
     read as well: beside the module itself three sources hold the name in a string that
     is no docstring, as the name of the parameter of the beds that asks for side trees
+    or of the key under which the description of a network says what became of them
     (``NAME_THE_SIDE_TREES``), and no string of a source is the name by which the module
     could be loaded. A docstring may name it, and the list of the modules in the
     docstring of ``retina`` does."""

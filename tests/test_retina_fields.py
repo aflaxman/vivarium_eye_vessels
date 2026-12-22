@@ -1749,6 +1749,94 @@ def test_the_length_of_the_side_trees_is_taken_off_what_the_superficial_bed_is_a
     np.testing.assert_array_equal(told["skew"].length(1, x, y), before[1])
 
 
+def near_to_the_bit(
+    pieces: tuple[np.ndarray, ...],
+    x: np.ndarray,
+    y: np.ndarray,
+    passes: int,
+    along: tuple[str, str] = ("x", "y"),
+) -> np.ndarray:
+    """The length of pieces near the cells of places, mm per mm^2, by the arithmetic of
+    the fields written out a second time, operation for operation.
+
+    The length of a piece is the square root of the sum of the squares of its two
+    extents. The pieces are summed by the cell of their middle, each sum in the order
+    of the pieces, on a table that holds every cell within ``passes`` cells of a cell
+    that is asked: a piece beyond it reaches none of those. The sums over the area of a
+    cell are smoothed by ``passes`` passes of (1, 2, 1) / 4 along x and then by as many
+    along y, each a quarter of the sum of the two neighbours plus half the cell, with 0
+    beyond the table. ``along`` gives the two axes in another order, which is another
+    arithmetic."""
+    to_x, to_y, from_x, from_y = pieces
+    dx, dy = to_x - from_x, to_y - from_y
+    long = np.sqrt(dx * dx + dy * dy)
+    column = np.floor(0.5 * (to_x + from_x) / PITCH).astype(int)
+    row = np.floor(0.5 * (to_y + from_y) / PITCH).astype(int)
+    at_column = np.floor(x / PITCH).astype(int)
+    at_row = np.floor(y / PITCH).astype(int)
+    first_column, first_row = int(at_column.min()) - passes, int(at_row.min()) - passes
+    columns = int(at_column.max()) + passes + 1 - first_column
+    rows = int(at_row.max()) + passes + 1 - first_row
+    sums = [[0.0] * columns for _ in range(rows)]
+    in_order = zip(
+        (column - first_column).tolist(), (row - first_row).tolist(), long.tolist()
+    )
+    for i, j, length in in_order:
+        if 0 <= i < columns and 0 <= j < rows:
+            sums[j][i] += length
+    near = np.array(sums) / (PITCH * PITCH)
+    for axis in along:
+        for _ in range(passes):
+            if axis == "x":
+                beside = np.pad(near, ((0, 0), (1, 1)))
+                near = 0.25 * (beside[:, :-2] + beside[:, 2:]) + 0.5 * near
+            else:
+                beside = np.pad(near, ((1, 1), (0, 0)))
+                near = 0.25 * (beside[:-2, :] + beside[2:, :]) + 0.5 * near
+    return np.asarray(near[at_row - first_row, at_column - first_column])
+
+
+def test_the_length_that_side_trees_take_off_keeps_its_arithmetic(
+    eye: wiring.EyePlan,
+) -> None:
+    """What the superficial bed is asked enters its growth, where the last digit of a
+    length is another course of a few capillaries: so the length that the side trees
+    take off is held to its arithmetic, bit for bit, and not to a tolerance.
+
+    Told pieces that are made by hand, the fields ask the superficial bed at every
+    place exactly what a second statement of the rule gives, written out here: the
+    sum of the lengths by cell in the order of the pieces, 18 passes of (1, 2, 1) / 4
+    along x and then 18 along y with 0 beyond the table, and the larger of 0 and what
+    was asked less that. The same with no pass at all. The order of the two axes is
+    part of the rule: smoothed along y first the numbers are the same to twelve digits
+    and are other numbers in their last bits, at more than a tenth of the places, so
+    fields that took the passes in that order would not pass here."""
+    assert PITCH == bed_params.PARAMS["axis_pitch"]
+    pieces = pieces_by_hand(WIDE, 60_000, seed=41)
+    bed_fields = of_a_box(eye, SKEW)[1]
+    bed_fields.set_collecting(*NO_VENULES)
+    x, y = places_in(SKEW, 6000, seed=5, pad=PAD)
+    before = bed_fields.length(1, x, y)
+
+    bed_fields.set_side_trees(*pieces, PASSES)
+    after = bed_fields.length(1, x, y)
+    near = near_to_the_bit(pieces, x, y, PASSES)
+    np.testing.assert_array_equal(after, np.maximum(before - near, 0.0))
+    assert (after == 0.0).sum() > 50 and ((after > 0.0) & (after < before)).sum() > 3000
+    np.testing.assert_allclose(near, near_by_the_rule(pieces, x, y, PASSES), rtol=1e-9)
+
+    other_order = near_to_the_bit(pieces, x, y, PASSES, along=("y", "x"))
+    np.testing.assert_allclose(other_order, near, rtol=1e-12)
+    assert (other_order != near).mean() > 0.1
+    assert (np.maximum(before - other_order, 0.0) != after).mean() > 0.1
+
+    bed_fields.set_side_trees(*pieces, 0)
+    np.testing.assert_array_equal(
+        bed_fields.length(1, x, y),
+        np.maximum(before - near_to_the_bit(pieces, x, y, 0), 0.0),
+    )
+
+
 @pytest.mark.parametrize(
     "given",
     [

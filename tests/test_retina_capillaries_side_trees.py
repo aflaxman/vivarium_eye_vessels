@@ -13,18 +13,21 @@ The field is built once in the process of the tests, on a plan of its own that a
 side trees: the plans of the session ask for none, and a field takes the parameters of
 its plan. Held of that build: it is a network of the format and says what became of its
 trees; its trees are those of the forest of the eye, piece for piece, in the graph and in
-the files; nothing of it that is not drawn ends blind or lies on no way in the field
-proper; the forest is grown once and kept with the plan; and what a field with side trees
-cannot be built with is refused. In processes of their own the same field with its blood,
-a second field that overlaps it, the same field from a fresh process and the same field
-with a wider halo are built and held against it. And the field is pinned, as the field
-without side trees is in ``test_retina_capillaries.py``.
+the files, and their leaves are leaves of the eye; nothing of it that is not drawn ends
+blind or lies on no way in the field proper; the forest is grown once and kept with the
+plan; and what a field with side trees cannot be built with is refused. Held without an
+eye: the rule of the side trees and the dictionary of rules with which the net between
+them is grown, as the parameters of the beds give them. In processes of their own the
+same field with its blood, a second field that overlaps it, the same field from a fresh
+process and the same field with a wider halo are built and held against it. And the field
+is pinned, as the field without side trees is in ``test_retina_capillaries.py``.
 
 The numbers of the side trees and of the net between them are start values, chosen by eye
 on one field of one eye: nothing here says that such a bed looks like one of a retina.
 What is pinned is to be measured again when a rule or a number of it is meant to change.
 """
 
+import copy
 import dataclasses
 import json
 from pathlib import Path
@@ -57,6 +60,7 @@ from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
     bed_params,
+    beds,
     capillaries,
     fields,
     interchange,
@@ -75,7 +79,7 @@ ARTERIOLE, VENULE = (
 )
 # The rules of a field with side trees that are no parameters, stated here a second time:
 # how far a tree node and an asking point keep from the margin of the avascular zone (mm)
-# and from the centre of the disc (disc radii), over what length of tree a node comes down
+# and from the centre of the disc (disc radii), over what length of tree a node passes
 # from the depth of its port to the superficial sheet and takes up the waviness of the
 # tissue (mm), how many passes smooth the length of the trees that is taken off what the
 # superficial bed is asked, and the longest drawn piece with which side trees are built
@@ -97,6 +101,56 @@ GIVEN_BY_PARAMETERS = {
     "lumen_lo_vein": "v1",
     "lumen_hi_vein": "side_tree_widest",
     "lumen_unit": "side_tree_lumen_length",
+}
+# The eleven rules of a tip whose entry of the superficial bed a field with side trees
+# takes from a parameter of its own, ``net_`` and the name of the rule, stated here a
+# second time. The twelfth parameter of the net, ``net_life``, stands for ``life``.
+RULES_OF_THE_NET = (
+    "drive",
+    "response",
+    "seed_c",
+    "seed_dev_deg",
+    "third",
+    "far",
+    "far_even",
+    "branch_mean",
+    "align",
+    "wobble_deg",
+    "wobble_steps",
+)
+# Other values for everything that the dictionary of the net reads or sets, each of the
+# kind of its default: the eleven rules with their three entries, the twelve parameters
+# of the net, none equal to the entry in whose place it stands, the life of a tip, the
+# two factors up to which a piece becomes wider by what it gathers, and the greatest
+# gap of a seed candidate, which the net keeps.
+OTHER_RULES_OF_A_TIP: dict[str, Any] = {
+    "drive": (1.2, 0.6, 0.45),
+    "response": (0.5, 0.6, 0.7),
+    "seed_c": (0.2, 0.25, 0.35),
+    "seed_dev_deg": (20.0, 40.0, 25.0),
+    "third": (0.15, 0.35, 0.3),
+    "far": (1.1, 1.2, 0.9),
+    "far_even": (0.1, 0.4, 0.6),
+    "branch_mean": (13.0, 10.0, 8.0),
+    "align": (0.3, 0.25, 0.4),
+    "wobble_deg": (5.0, 11.0, 13.0),
+    "wobble_steps": (5, 3, 7),
+    "net_drive": 0.5,
+    "net_response": 0.8,
+    "net_seed_c": 0.1,
+    "net_seed_dev_deg": 30.0,
+    "net_third": 0.2,
+    "net_far": 0.95,
+    "net_far_even": 0.3,
+    "net_branch_mean": 6.0,
+    "net_align": 0.2,
+    "net_wobble_deg": 15.0,
+    "net_wobble_steps": 2,
+    "life": (10, 26),
+    "net_life": (8, 20),
+    "widest_venous": 1.6,
+    "widest_arterial": 1.2,
+    "greatest_gap": 0.3,
 }
 # What a field with side trees counts of its trees, in the order of its steps.
 COUNTS_OF_A_FIELD = (
@@ -261,6 +315,70 @@ def test_the_parameters_of_the_beds_give_the_rule_of_the_side_trees() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    "overrides", [{}, OTHER_RULES_OF_A_TIP], ids=["the defaults", "other values"]
+)
+def test_the_net_between_side_trees_is_grown_with_a_dictionary_of_its_own(
+    overrides: dict[str, Any],
+) -> None:
+    """The superficial bed of a field with side trees is grown with a dictionary of
+    parameters of its own, made of those of the build for that one bed. In it the entry
+    of the superficial bed in each of eleven rules of a tip, the first of three, is the
+    value of the parameter ``net_`` and the name of the rule, and the entries of the
+    intermediate and of the deep bed are those of the build; the life of a tip is
+    ``net_life``; and the two factors up to which a piece becomes wider by what it
+    gathers, ``widest_venous`` and ``widest_arterial``, are 1, so that the arterioles
+    and venules of the bed are its side trees. So the rules that the growth of a bed
+    takes out of that dictionary for the superficial bed are those of the net.
+
+    Every other parameter is that of the build, the greatest gap of a seed candidate
+    among them, which acts in the middle of a field where trees are dense. And the
+    parameters of the build are left as they are: the description of the network
+    writes them, and the two deeper beds are grown with them.
+
+    Held for the defaults and for one set of other values, without an eye. A field
+    that is grown with another dictionary differs in the last digits of a few lumens or
+    in a few seeds, which the pin of the small field sees only where it holds the field
+    to the bit."""
+    assert capillaries._RULES_OF_THE_NET == RULES_OF_THE_NET
+    of_the_net = {name for name in bed_params.PARAMS if name.startswith("net_")}
+    assert of_the_net == {f"net_{name}" for name in RULES_OF_THE_NET} | {"net_life"}
+    assert set(RULES_OF_THE_NET) <= set(beds.BY_BED) and "life" not in beds.BY_BED
+    p = capillaries.parameters({**WITH_SIDE_TREES, **overrides})
+    assert all(p[name] == value for name, value in overrides.items())
+    as_it_was = copy.deepcopy(p)
+    between = capillaries._rules_between_side_trees(p)
+    assert between is not p and p == as_it_was
+    assert set(between) == set(p)
+
+    for name in RULES_OF_THE_NET:
+        rule, of_net = p[name], p[f"net_{name}"]
+        assert len(rule) == 3 and between[name] == (of_net, rule[1], rule[2]), name
+        assert type(between[name]) is tuple and rule[0] != of_net, name
+    assert between["life"] == p["net_life"]
+    if overrides:
+        assert p["life"] != p["net_life"]
+    for name in ("widest_venous", "widest_arterial"):
+        assert between[name] == 1.0 and type(between[name]) is float, name
+        assert p[name] > 1.0, name
+    set_for_the_net = {*RULES_OF_THE_NET, "life", "widest_venous", "widest_arterial"}
+    others = [name for name in p if name not in set_for_the_net]
+    assert len(others) == len(p) - 14 > 150
+    for name in others:
+        assert between[name] == p[name], name
+    assert between["greatest_gap"] == p["greatest_gap"] > 0.0
+
+    # what the growth of a bed reads of it for the superficial bed
+    of_bed = beds.rules(between, SUPERFICIAL)
+    for name in RULES_OF_THE_NET:
+        assert of_bed[name] == p[f"net_{name}"], name
+    assert of_bed["life"] == p["net_life"] and of_bed["greatest_gap"] == p["greatest_gap"]
+    assert of_bed["widest_venous"] == of_bed["widest_arterial"] == 1.0
+    for deeper in (2, 3):
+        for name in RULES_OF_THE_NET:
+            assert beds.rules(between, deeper)[name] == beds.rules(p, deeper)[name], name
+
+
 ###########################################
 # The small field with side trees         #
 ###########################################
@@ -364,6 +482,12 @@ def test_the_side_trees_of_a_field_are_those_of_the_forest_of_its_eye(field: Any
     node of a tree hangs on the drawn node of its port, which is of the kind of the
     tree.
 
+    The places of the superficial bed are told which of the kept nodes are leaves, and
+    a leaf is a leaf of the eye: a node that has no child in the whole forest. Where
+    the border of the box cuts a tree, a kept node whose children all lie outside the
+    box has no child among the kept nodes and is no leaf all the same, so it sends no
+    tips of a leaf: the build has such nodes, and none of them is told as a leaf.
+
     A piece of a side tree runs to its node from the node before, with half the lumen
     that the forest gives the node for its radius, the kind of its tree, the label of
     the superficial bed, the role of an arteriole or of a venule of a bed, the name of
@@ -407,6 +531,19 @@ def test_the_side_trees_of_a_field_are_those_of_the_forest_of_its_eye(field: Any
     assert np.array_equal(
         trees.upper[~first], np.where(above[~first] >= 0, above[~first], -1)
     )
+    # a leaf is a leaf of the eye: a node without a child in the whole forest. A kept
+    # node whose children the box does not keep is none, though no child of it stands
+    # in the graph
+    has_parent = forest.parent >= 0
+    children = np.bincount(forest.parent[has_parent], minlength=len(forest.x))
+    told = trees.as_places
+    assert told.leaf.dtype == bool and np.array_equal(told.leaf, children[kept] == 0)
+    assert np.array_equal(told.node, node) and 1_000 < told.leaf.sum() < len(kept)
+    is_kept = np.zeros(len(forest.x), dtype=bool)
+    is_kept[kept] = True
+    kept_children = np.bincount(forest.parent[has_parent & is_kept], minlength=len(forest.x))
+    cut_off = (children[kept] > 0) & (kept_children[kept] == 0)
+    assert cut_off.sum() > 0 and not told.leaf[cut_off].any()
 
     of_trees = capillaries._of_side_trees(field)
     lumen, kind = np.full(len(graph.x), np.nan), np.zeros(len(graph.x), dtype=np.int64)
@@ -835,6 +972,12 @@ def test_side_trees_are_refused_with_every_row_of_the_node_table_drawn(
         ("side_tree_widest", (1.0, 2.72), "each not below the thinnest piece of its kind"),
         ("side_tree_widest", (2.59, 1.4), "each not below the thinnest piece of its kind"),
         ("side_tree_sprout_every", -0.1, "is a length from 0 mm up, 0 for no tip"),
+        (
+            "side_tree_sprout_every",
+            1e-320,
+            "got 1e-320, with which the share of the tree nodes that send such a tip, "
+            "the step of a tree (0.01 mm) over it, is no finite number",
+        ),
     ],
 )
 def test_a_field_with_side_trees_refuses_what_no_forest_is_grown_with(
@@ -845,8 +988,11 @@ def test_a_field_with_side_trees_refuses_what_no_forest_is_grown_with(
     anything is built: drawn pieces of more than 0.017 mm, for which the generator of
     the side trees does not keep a tree from crossing a drawn vessel; a length that is
     not above 0; a distance below 0; and a widest piece that is thinner than the
-    thinnest of its kind. Without side trees the same value is not read, and the field
-    is checked as it was."""
+    thinnest of its kind. So is a length of tree to one tip from its side that is above
+    0 and so small that the share of the tree nodes which send such a tip, the step of
+    a tree over it, is no finite number: the places of the superficial bed would refuse
+    that share when the field is built, and name no parameter. Without side trees the
+    same value is not read, and the field is checked as it was."""
     state, table = capillary_eye
     centre, side = SMALL_FIELD
     assert LONGEST_DRAWN_PIECE == capillaries._LONGEST_PIECE_UNDER_TREES
@@ -952,8 +1098,10 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
     has (counted once). It does not show what the bound is for: with ``greatest_gap`` 0
     the two halos saved one network too, because the candidate that the wider box alone
     holds decides none. A field in which a wider box decides a seed otherwise without
-    the bound is held without side trees (``test_retina_capillaries_rules.py``); none
-    was looked for under side trees."""
+    the bound is held without side trees (``test_retina_capillaries_rules.py``). Under
+    side trees one was looked for once, on the seed candidates of the superficial bed
+    of eleven eyes, and not found (``docs/model.md``, 12.15): a search outside the
+    tests, and no proof."""
     centre, side = SMALL_FIELD
     wide_halo = 2.0
     told = field_in_a_process(
@@ -1056,10 +1204,18 @@ def test_the_small_field_with_side_trees_is_the_field_that_is_pinned(
     held within tolerances, as the field without side trees is: its nodes, its pieces
     by role, its length by bed and the mean lumen of every role near the pinned ones,
     and of the stored pieces, two of every role, all but two at most in it. These
-    tolerances are twice those of the field without side trees and were measured on no
-    other machine: the trees of an eye follow its drawn vessels, so a node table with a
-    node more or fewer moves the trees about that node with the capillaries, and how
-    far a field then lies from the pinned one is not known."""
+    tolerances are twice those of the field without side trees. They were held once,
+    on one machine: in a process whose numpy was told to leave its code beyond AVX2
+    unused (the features that ``reference.other_environment.numpy_features_beyond_avx2``
+    names) and that grew the eye itself, the eye had another node table, with the same
+    number of rows, and the field had 37,058 nodes against 37,056; its pieces by role
+    moved by 5 at the most, its length by bed by 0.051 mm at the most and the mean
+    lumen of a role by 4.8e-4 of itself at the most, and all 24 stored pieces were in
+    it; and the tests of this file passed in such a process, the 26 that it then had.
+    That is one measurement and no bound. The trees of an eye follow its drawn
+    vessels, so a node table with a node more or fewer moves the trees about that node
+    with the capillaries: how far a field then lies from the pinned one is not known,
+    and a machine with another kernel of the linear algebra library was not measured."""
     made = field.result
     nodes, segments = made[0], made[1]
     pinned, found = THE_SMALL_FIELD_WITH_SIDE_TREES, counted(made)

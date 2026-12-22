@@ -124,10 +124,13 @@ also: every row of the node table drawn (``stems`` 0), because such a field can 
 vessels on no way from a drawn artery to a drawn vein, which stands until a rule keeps
 capillaries from joining two vessels of one kind; drawn pieces of more than 0.017 mm
 (``tree_piece``), because a side tree reads the walls of the drawn vessels at their
-nodes; a parameter of the side trees with which no forest can be grown; a halo that is
-smaller than the longest side tree of the eye along its course, so that no part of a
-tree whose foot lies outside the built box reaches what is saved; and a plan that
-keeps the side trees of another fine mesh than the growth state has.
+nodes; a parameter of the side trees with which no forest can be grown, or with which
+the share of the tree nodes that send a tip from their side is no finite number
+(``side_tree_sprout_every``); and, where the field is built and the forest of its eye
+is there, a halo that is smaller than the longest side tree of the eye along its
+course, so that no part of a tree whose foot lies outside the built box reaches what
+is saved, and a plan that keeps the side trees of another fine mesh than the growth
+state has, neither of which :func:`check_field` can refuse.
 
 Nothing here makes a random generator or advances one: every choice is a hash of whole
 numbers that name something in the tissue. The growth state and the node table are
@@ -643,12 +646,21 @@ def _side_tree_rule(p: dict[str, Any]) -> side_trees.Rule:
     )
 
 
+def _share_of_the_sides(step: float, sprout_every: float) -> float:
+    """The share of the nodes of a side tree that are no leaves and send a tip from
+    their side: the step of a tree over ``side_tree_sprout_every``, the mm of tree to
+    one such tip, and 0 where that parameter is 0."""
+    return step / sprout_every if sprout_every > 0.0 else 0.0
+
+
 def _in_force(params: dict[str, Any] | None) -> dict[str, Any]:
     """The parameters of the beds in force, or an error for those with which a field
     is none: a margin or a halo below 0, and a longest piece that is no length. A field
     with side trees (``side_trees`` 1) is none with every row of the node table drawn
-    (``stems`` 0), with drawn pieces of more than 0.017 mm (``tree_piece``), and with a
-    parameter of the side trees with which no forest can be grown."""
+    (``stems`` 0), with drawn pieces of more than 0.017 mm (``tree_piece``), with a
+    parameter of the side trees with which no forest can be grown, and with a
+    ``side_tree_sprout_every`` so small that the share of the tree nodes which send a
+    tip from their side is no finite number."""
     p = bed_params.parameters(params)
     for name in ("margin", "halo"):
         if not p[name] >= 0.0:
@@ -681,10 +693,18 @@ def _in_force(params: dict[str, Any] | None) -> dict[str, Any]:
     if not p["side_tree_sprout_every"] >= 0.0:
         raise ValueError(
             "Parameter 'side_tree_sprout_every' of the capillary beds is a length from "
-            f"0 mm up, 0 for no tip from the side of a tree, like "
+            "0 mm up, 0 for no tip from the side of a tree, like "
             f"{PARAMS['side_tree_sprout_every']}; got {p['side_tree_sprout_every']}."
         )
-    _side_tree_rule(p)
+    step = _side_tree_rule(p).step
+    if not math.isfinite(_share_of_the_sides(step, p["side_tree_sprout_every"])):
+        raise ValueError(
+            "Parameter 'side_tree_sprout_every' of the capillary beds is the mm of side "
+            "tree to one tip from its side, 0 for no such tip, like "
+            f"{PARAMS['side_tree_sprout_every']}; got {p['side_tree_sprout_every']}, "
+            "with which the share of the tree nodes that send such a tip, the step of a "
+            f"tree ({step} mm) over it, is no finite number."
+        )
     return p
 
 
@@ -726,7 +746,10 @@ def check_field(
     are the parameters of the beds in force or overrides of ``PARAMS``, of which
     ``margin`` and ``fine_inset`` are read. Parameters with which a field is none are
     refused as a field refuses them where it is begun, side trees with every row of
-    the node table drawn among them (``side_trees`` 1 with ``stems`` 0).
+    the node table drawn among them (``side_trees`` 1 with ``stems`` 0). What a field
+    with side trees refuses only where it is built, when the forest of its eye is
+    there, is not asked here: a halo below the longest side tree of the eye, and a
+    plan that keeps the side trees of another fine mesh.
     """
     cx, cy, side = _centre_and_side(centre, side)
     p = _in_force(params)
@@ -1204,7 +1227,7 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
             name=found["name"],
             node=node,
             leaf=of_eye.children[of_forest] == 0,
-            sprout_share=step / sprout_every if sprout_every > 0.0 else 0.0,
+            sprout_share=_share_of_the_sides(step, sprout_every),
         ),
         record={
             "tree_nodes_kept": int(len(x)),
@@ -2957,8 +2980,9 @@ def network(
     a plan that is given serves every such field of its eye with one forest, and a
     field without a plan grows the trees for itself. Such a field is refused with
     ``stems`` 0, with a ``tree_piece`` above 0.017 mm, with a parameter of the side
-    trees with which no forest can be grown and with a halo below the length of the
-    longest side tree of the eye.
+    trees with which no forest can be grown or with which the share of the tree nodes
+    that send a tip from their side is no finite number (``side_tree_sprout_every``),
+    and with a halo below the length of the longest side tree of the eye.
     """
     build = _built(state, nodes, centre, side, params, layers, plan, flow, nerve_fibre_bed)
     return _made(build.result)

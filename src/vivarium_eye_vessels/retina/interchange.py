@@ -84,14 +84,19 @@ lies on, which ends at a tip of its own. That tip can lie inside a segment, so a
 of a stem need not be a row of the node table. The pieces on the segment of one row
 have one role, one kind and one pathway.
 
-An arteriole or a venule of a bed (roles 2 and 3) lies in the plane of its bed and
-carries its label: the first steps of a vessel that a pathway sends into the bed, a
-grown vessel of the bed that is wide enough to be one, or a short tie, of the bare end
-of a drawn vessel to a bed or of a radial capillary to a drawn vessel. A vessel between
-beds (roles 4, 5 and 11) carries the label 4: it runs from one bed to another, or
-between the end of a drawn vessel and a bed below it. "Capillary" is a piece of the
-roles 7 to 11, whatever its lumen; the terminal ring (``RING_ROLE``) is the innermost
-of the superficial bed, and role 9 that of the intermediate and of the deep bed.
+An arteriole or a venule of a bed (roles 2 and 3) carries the label of its bed: the
+first steps of a vessel that a pathway sends into the bed, a grown vessel of the bed
+that is wide enough to be one, a short tie, of the bare end of a drawn vessel to a bed
+or of a radial capillary to a drawn vessel, or, in a field that is built with side
+trees, a piece of a side tree of a drawn vessel, which carries the label of the
+superficial bed and belongs to no pathway. It lies in the plane of its bed, but for a
+tie and for a piece of a side tree near the drawn vessel that it leaves: over the first
+0.06 mm of its tree such a piece passes from the depth of that vessel to the sheet of
+the bed. A vessel between beds (roles 4, 5 and 11) carries the label 4: it runs from
+one bed to another, or between the end of a drawn vessel and a bed below it.
+"Capillary" is a piece of the roles 7 to 11, whatever its lumen; the terminal ring
+(``RING_ROLE``) is the innermost of the superficial bed, and role 9 that of the
+intermediate and of the deep bed.
 
 Only the pieces of the roles 1 to 6 (``PATHWAY_ROLES``) can belong to a pathway: a stem
 to the one on whose twig it lies, an arteriole or a venule to the one that it was made

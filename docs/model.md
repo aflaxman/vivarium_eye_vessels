@@ -1497,13 +1497,13 @@ the seconds and the memory of fields of several sizes, each in a process of its 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (4,843 tests) was timed when it had 4,596, without the 169 tests of the
+The test suite (4,848 tests) was timed when it had 4,596, without the 169 tests of the
 generator of the side trees of 12.15, the 8 of the greatest gap of a seed candidate (12.8,
-12.11) and the 70 of the fields with side trees and of what stands about them (12.15): they
+12.11) and the 75 of the fields with side trees and of what stands about them (12.15): they
 took 42 minutes with the data of every test cached, run as the
 three processes that the README names, one after the other at `nice -n 15`, on four cores that
 other jobs shared (one run, at a load of 1.4 to 1.7 in the mean of a process, the tests among
-it); the 1,945 tests of the OCTA instrument and its measures, 1,944 at that run, took 19 of
+it); the 1,946 tests of the OCTA instrument and its measures, 1,944 at that run, took 19 of
 the 42 minutes, three of
 them the test that writes the scene of a grown eye at the largest pattern of a data set (191 s
 in that run, 172 to 193 s in eight runs before it; 13.11). With an empty data directory, in
@@ -2327,13 +2327,15 @@ table (12.6), counted with the superficial bed. A kept segment is a segment of t
 table as it is. A stem is drawn where a network does not keep a part of a tree: a vessel
 along the course of the node table, never wider than the segment that it lies on, which
 ends at a tip of its own; that tip can lie inside a segment, so a node of a stem need not be
-a row of the node table. An arteriole or a venule of a bed (roles 2 and 3) lies in the plane
+a row of the node table. An arteriole or a venule of a bed (roles 2 and 3) carries the label
 of its bed: the first steps of a vessel that a pathway sends into the bed, a grown vessel
-of the bed that is wide enough to be one, or a short tie. In a field that is built with side
-trees (12.15) the pieces of the side trees have these two roles as well, with the label of
-the superficial bed: near its port such a piece comes down from the depth of the drawn
-vessel that it leaves and does not lie in the plane of the bed, and it belongs to no
-pathway. A vessel between beds (roles 4, 5
+of the bed that is wide enough to be one, a short tie, of the bare end of a drawn vessel to
+a bed or of a radial capillary to a drawn vessel, or, in a field that is built with side
+trees (12.15), a piece of a side tree of a drawn vessel, which carries the label of the
+superficial bed and belongs to no pathway. It lies in the plane of its bed, but for a tie
+and for a piece of a side tree near the drawn vessel that it leaves: over the first 0.06 mm
+of its tree such a piece passes from the depth of that vessel to the sheet of the bed. A
+vessel between beds (roles 4, 5
 and 11) carries the label 4. A **capillary** is a piece of the roles 7 to 11, whatever its
 lumen; the terminal ring (`RING_ROLE`) is the innermost of the superficial bed, and role 9
 that of the intermediate and of the deep bed. Only the pieces of the roles 1 to 6
@@ -2634,12 +2636,19 @@ cell, smoothed by so many passes of the weights 1, 2, 1 over 4 along x and then 
 taken off what is asked there, and what is asked is never below 0. The pieces are those of
 the whole eye and the lattice lies at absolute coordinates, so a place is asked the same
 number in every box, to the last bit, which a test holds on two boxes: what a bed is asked
-stays a function of the place, as the bound on the gap of a seed needs it (12.8). The
+stays a function of the place, as the bound on the gap of a seed needs it (12.8). What is
+asked enters the growth of the bed, so the arithmetic is held as well, bit for bit: a test
+writes the rule out a second time (the sum of the lengths by cell in the order of the
+pieces, the passes along x and then along y with 0 beyond the table, the larger of 0 and
+what was asked less that) and compares exactly, on pieces made by hand. The order of the
+two axes is part of the rule: with the passes along y first the numbers are other numbers
+in their last bits, at 1,011 of the 6,000 places of that test (counted once, on one
+machine). The
 fields read no parameter of the side trees; a field tells them where it is built with side
 trees (12.15), and no other length, depth or barrier changes.
 
 The drawn vessels and the fields of one seed are held as they are
-(`THE_FIELDS_OF_THE_SEED`, `tests/test_retina_fields.py`, 77 tests).
+(`THE_FIELDS_OF_THE_SEED`, `tests/test_retina_fields.py`, 78 tests).
 
 ### 12.8 The growth of one bed (`beds.py`)
 
@@ -3046,8 +3055,9 @@ its built box does not hold the fovea, which a halo that is too small does (the 
 vessels of a bed are marked only in a box that holds the fovea); a plan of another eye, of
 another node table or made with other parameters, and a layer model that is not the plan's;
 parameters that `bed_params.parameters` refuses, a margin or a halo below 0 and a longest
-piece that is no length. A field with side trees refuses more, each by the name of its
-parameter (12.15).
+piece that is no length. A field with side trees refuses more, by the name of the parameter
+where one is at fault, and two things of it only where the field is built, when the forest
+of its eye is there (12.15).
 
 **What two fields share, and the reach.** The same place of an eye is to hold the same
 vessels in every field that saves it, and a field is to be the same bytes from every
@@ -3246,7 +3256,7 @@ took 10.1 s and 0.46 GB at its peak for 3 mm at the fovea, 14.0 s and 0.53 GB fo
 nerve head and 8.9 s and 0.34 GB for 3 mm at (-4.24, 4.24).
 
 The tests of a field (`tests/test_retina_capillaries.py`, 79 tests; `_rules.py`, 22;
-`_flow.py`, 46; `_side_trees.py`, 26) build four fields of one eye once for the session,
+`_flow.py`, 46; `_side_trees.py`, 29) build four fields of one eye once for the session,
 seed 12: 3 mm at the fovea, 1.5 mm at (0.6137, -0.4051), 1.5 mm at the edge of the nerve
 head and 1.5 mm at (-4.24, 4.24), under the default rule and, the first two, under the
 other rule as well.
@@ -3511,9 +3521,11 @@ drawn vessels of an eye at their sides and go on from their ends. **A field is b
 them where the parameter `side_trees` of the beds is 1, and it is 0 by default.** With it
 at 0 a field is what 12.1 to 12.14 say that it is, and nothing that the package makes has
 changed by the side trees but the description of a network, which names the 19 parameters
-of 12.5 that belong to them, as it names every parameter of the beds: the nodes, the
-segments and the layer file of a field are the bytes that they were, which the pinned
-fields and the reference test hold. **The numbers of the side trees and of the net between
+of 12.5 that belong to them, as it names every parameter of the beds, and the complete
+specification that Vivarium writes beside a run of a simulation, which lists them in its
+section `capillaries`: the nodes, the segments and the layer file of a field are the bytes
+that they were, which the pinned fields and the reference test hold. **The numbers of the
+side trees and of the net between
 them are start values. They were chosen by eye on one field of one eye, eye 6001, and
 fitted to nothing; nobody has judged a picture of such a bed.** This section says first
 what the module does by itself, and then how a field is built with a forest ("A field with
@@ -3522,8 +3534,10 @@ side trees", below).
 Like the growth of a bed (12.8) the module knows nothing of the retina: of the package it
 imports `tissue` alone, and it takes and returns plain arrays. Of the package
 `capillaries.py` alone imports it. The name of the module is also the name of the
-parameter, and three sources hold it in a string for that: `bed_params.py`,
-`capillaries.py` and `octa/dataset.py`, which refuses it (below). A test holds both.
+parameter and of the key under which the description of a network says what became of its
+side trees, and three sources hold it in a string for that: `bed_params.py`,
+`capillaries.py`, which writes that key, and `octa/dataset.py`, which refuses both (below).
+A test holds both.
 
     from vivarium_eye_vessels.retina import side_trees, tissue
 
@@ -3713,7 +3727,7 @@ parameters of the side trees: the fields and the places of a box are told the tr
   keeps, the trees that they are of, the parts without their foot and their nodes, the
   pieces, the tree nodes that are places and those to which a piece of the bed came, the
   tips of leaves and of sides, and the pieces of trees that the removal took, that it left
-  standing, that the last step took and that the files hold.
+  standing, that the last step took and of which the files hold a part.
 
 **What a field with side trees refuses**, with a `ValueError` that names the parameter,
 where it is asked for and where it is checked (`check_field`, and so at the setup of a
@@ -3732,14 +3746,43 @@ simulation that lists a field), before anything is built:
 - A `side_tree_port_every` or a `side_tree_lumen_length` that is not above 0, a
   `side_tree_apart`, a `side_tree_served` or a `side_tree_sprout_every` below 0, and a
   widest piece of `side_tree_widest` that is thinner than the thinnest of its kind.
-- A halo below the longest side tree of the eye, when the forest is there; and a plan that
-  keeps the side trees of another fine mesh than the growth state of the field has.
+- A `side_tree_sprout_every` above 0 that is so small that the share of the tree nodes
+  which send a tip from their side, the step of a tree over it, is no finite number.
 
-A value of a rule of the net is refused by the growth of a bed, under the name of the rule
-that it stands for. The command `octa_dataset` refuses `side_trees` 1 for the eyes that it
-grows, as an error of its arguments and before an eye is grown: the README of a data set
-says what its networks are, and no sentence of it knows side trees (13.8). `scene_of`,
-which writes no README, and the observer of a simulation take the parameter as any other.
+Two things are refused later, where the field is built and the forest of the eye is there,
+which it is not when a field is checked. `check_field` takes both. A simulation can meet the
+first alone, since its observer makes the plan of the growth state that it has: it passes its
+setup, grows its eye and writes it, and is refused then, with the entry and the number of the
+field, as everything is that is found only where a field is built:
+
+- A halo below the longest side tree of the eye along its course, by the name of the
+  parameter and with that length.
+- A plan that keeps the side trees of another fine mesh than the growth state of the field
+  has, in a sentence that gives the two meshes and names no parameter of the beds: none is
+  at fault.
+
+And a value of a rule of the net is refused by the growth of a bed, when the superficial
+bed is grown, under the name of the rule that it stands for: `net_drive` -1 as the rule
+`drive`. `check_field` takes it.
+
+A field whose box keeps the first node of a tree, or a node nearer to its port along its
+tree than 0.06 mm, and whose drawn vessels do not hold that port, ends with the error of
+"Depth and waviness" above, a `RuntimeError`, in the place of a network. That no field
+meets it rests on a count and on no rule: a box takes the segments of the drawn table both
+of whose rows lie within 0.25 mm of it and keeps the tree nodes within 0.08 mm of it, so
+such a field exists exactly where such a node lies more than 0.17 mm, along x or along y,
+from a row of the segment of its port. Counted once, on the whole forests of four eyes
+(11, 12, 2005 and 6001) and outside the tests: of the 22,202 to 24,154 such nodes of an eye
+none lies that far, the farthest row 0.093 to 0.105 mm away. Nothing bounds what a tree
+leaves: the drawn tables of those eyes have segments of up to 0.185 mm on the fine mesh,
+and an eye that was not counted can have such a field.
+
+The command `octa_dataset` refuses `side_trees` 1 for the eyes that it grows, as an error
+of its arguments and before an eye is grown, and for the same reason a network that it is
+given and that was built with side trees, which the description of the network says under
+the key `side_trees`: the README of a data set says what its networks are, and no sentence
+of it knows side trees (13.8). `scene_of`, which writes no README, and the observer of a
+simulation take the parameter as any other, and `scene_of` reads such a network as it is.
 
 **What was built.** Three networks of eye 6001 were built outside the package while the
 rules of a field with side trees were decided: 3 mm at the fovea, 1.5 mm at
@@ -3759,7 +3802,10 @@ the longest 0.65 mm along its course, and took 15 s; a field of 3 mm on the kept
 took 7 s. That field has 118,298 nodes and 123,811 pieces: its box keeps 37,734 tree nodes
 of 888 trees, 1,358 of them in 69 parts without their foot; 36,251 are places, to 5,144 of
 which a piece of the bed came; the leaves send 5,938 tips; the removal took 1,223 pieces
-of trees and left none standing; and the files hold 10,424 pieces of trees.
+of trees and left none standing; and the files hold 11,156 pieces of 10,424 pieces of
+trees, a piece near its port being cut along its course as below, and 26 more pieces of
+the two roles in the superficial bed that are no pieces of trees (counted once, with the
+reading of the tests).
 
 The tests build the small field of their eye (seed 12, 1.5 mm at (0.6137, -0.4051)) with
 side trees: 37,056 nodes and 38,763 pieces, where the field without side trees has 37,315
@@ -3777,9 +3823,21 @@ The tests (`tests/test_retina_capillaries_side_trees.py`) hold that field to the
 and to the forest, piece for piece, in the graph and in the files; hold the same field
 with its blood, a second field that overlaps it, the same field from another process and
 the same field with a halo of 2.0 mm against it, each built in a process of its own; hold
-what is refused; and pin the field (`THE_SMALL_FIELD_WITH_SIDE_TREES`). The tolerances of
-that pin on another machine are twice those of the field without side trees and were
-measured on none.
+what is refused; and pin the field (`THE_SMALL_FIELD_WITH_SIDE_TREES`). They hold as well,
+without an eye, the dictionary of rules with which the net is grown, for the defaults and
+for other values, and, on the build of the field, that a leaf is a leaf of the eye: of the
+22,110 tree nodes that its box keeps 1,859 are leaves, and 49 more have children in the
+forest and none among the kept nodes, where the border of the box cuts their trees, and
+are told as no leaves. The tolerances of
+that pin on another machine are twice those of the field without side trees. They were
+held once, on one machine: in a process whose numpy was told to leave its code beyond AVX2
+unused (the features that `reference.other_environment.numpy_features_beyond_avx2` names)
+and that grew the eye itself, the eye had another node table, with the same number of
+rows, the field had 37,058 nodes against 37,056, its pieces by role moved by 5 at the
+most, its length by bed by 0.051 mm at the most, the mean lumen of a role by 4.8e-4 of
+itself at the most, and all 24 stored pieces were in it; and the whole test file passed in
+such a process, the 26 tests that it then had. A machine with another kernel of the linear
+algebra library was not measured.
 
 **The seeds of the net, and the greatest gap.** Where side trees are dense the
 superficial bed is asked little, so its seed candidates have wide gaps in the middle of
@@ -3797,8 +3855,41 @@ intermediate bed; the two fields at (-4.24, 4.24) are other networks with the bo
 with `greatest_gap` 0 (32,365 pieces against 32,362, and 85,659 against 85,679), and the
 seven others are the same bytes both ways. What the bound holds, it holds because what a
 bed is asked stays a function of the place under side trees (12.7). With `greatest_gap` 0
-the two halos of the small field saved one network too: no field was looked for under
-side trees in which a wider box decides a seed otherwise without the bound.
+the two halos of the small field saved one network too, so that field does not show what
+the bound is for.
+
+A field with side trees in which a wider box decides a seed otherwise without the bound
+was looked for once, and not found. The search was made on the seed candidates of the
+superficial bed of eleven eyes (11, 12, 2001 to 2008 and 6001), which a build with side
+trees hands to `beds.seeds`, and by `beds.seeds` itself with `greatest_gap` 0. Under the
+switch every one of those eyes has 24 to 51 candidates with a gap above the bound, over
+its whole fine mesh (the widest 0.92 to 3.47 mm), where without side trees the
+superficial bed has such candidates in five eyes of ten, far from the fovea (12.11). In
+851 fields of 1.5 mm of each eye, on a grid of 0.5 mm, no halo of 2.0 or of 3.0 mm
+decides a seed otherwise than the default halo in what the field saves or within 0.3 mm of
+it. On a grid of 0.1 mm about four wide candidates (gaps of 2.5 to 3.5 mm, in the eyes
+11, 2003 and 2006) halos of 1.5 and of 2.0 mm do decide seeds otherwise, the nearest of
+them 0.12 mm outside what its field saves and none inside. The two fields that the search
+chose as the
+likeliest were built, 1.5 mm at (-1.405, -1.179) of eye 11 and at (-0.664, -5.444) of eye
+2006, each with halos of 1.5 and of 2.0 mm, with the bound and with `greatest_gap` 0: in
+both fields all four builds are the same bytes in nodes, segments and layer file. That is
+a search outside the tests, on one machine, and no proof: an eye that was not looked at
+can have such a field, and `beds.seeds` gives the seeds of the clash, of which a bed
+sorts candidates out afterwards (12.8), so a seed that the search calls decided otherwise
+can be none in the end. As far as it was seen, what the bound changes under side trees is
+the bed in the middle of a field and not the agreement of two halos: of three fields with
+side trees that were built with the default and with `greatest_gap` 0, one is another
+network (the small field of the tests, by the 86 pieces above) and two are the same bytes
+(the two fields of the search).
+
+**On the nerve head**, where no tree node may stand and the rows of the twigs send no
+tips, a field with side trees leaves a few more terminals bare than the field without.
+Counted once, on one field of 1.5 mm on the nerve head of eye 12, at (4.698, 0.772): with
+side trees 41 of 75 bare terminals are left untied, 36 of them in the field proper, where
+the same field without side trees leaves 34 of 78, 33 of them in the field proper. The
+network is valid and nothing of it lies on no way; the beds end at the nerve head with
+and without side trees, and the truth in depth is no model of it (13.7).
 
 **The blood** of a field with side trees is solved as that of every field (12.12): a side
 tree is solved with the beds, and the nodes at which trees stand on kept vessels are
@@ -5786,8 +5877,15 @@ asked of the `parameters` of their modules (`plexus`, `geometry`, `layers`, `bed
 before the directory of the run is prepared, so that a name which a model does not have leaves
 nothing behind. And side trees (`side_trees` 1 in the section `capillaries`, 12.15) are
 refused: data sets with side trees are not written yet, because the README of a data set says
-what its networks are and no sentence of it knows them. `scene_of`, which writes no README,
-builds the scene of an eye with side trees; and networks that are given are read as they are.
+what its networks are and no sentence of it knows them. For the same reason a run that is given
+its networks refuses the network of a scene that was built with side trees: the description of
+such a network has the key `side_trees`, and the door that reads the description of the network
+of every scene that the run is still to make, where a solved flow against `--flow` is found,
+refuses the key by the name of the network, for networks of the format and of before it. So no
+data set is written of a network whose description says that it was built with side trees; a
+network with side trees of another maker, whose description has no such key, is not known as
+one. `scene_of`, which writes no README, builds the scene of an eye with side trees and reads a
+network that is given as it is.
 
 **A run that the chain would refuse is refused before anything is written.** Every preset of
 the run is held against the acquisition, by its name, and then every scan that the command is

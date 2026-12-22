@@ -274,7 +274,9 @@ What a field is, and what it is not:
   *side trees*: small arterioles and venules that leave the drawn vessels and are grown once
   for an eye, with the capillaries of the superficial bed grown between them. The switch is 0
   by default, and with it at 0 the package makes what it made without it, but for the
-  description of a network, which names 19 more parameters. The numbers of the side trees and
+  description of a network, which names 19 more parameters, and for the complete model
+  specification that Vivarium writes beside a run, which lists them. The numbers of the side
+  trees and
   of the net between them are start values: they were chosen by eye on one field of one eye
   and fitted to nothing. Nobody has judged a picture of such a bed, no measurement of the beds
   and no label was read on one, and ``octa_dataset`` refuses to write a data set with side
@@ -443,7 +445,8 @@ pictures and the truth volumes are not, with the lines of code that read a volum
 every vessel gives its full signal, and ``--flow`` is for networks that are given. The fields
 of the eyes that it grows are built without side trees: the command refuses
 ``side_trees: 1`` in the section ``capillaries`` of its params, because data sets with side
-trees are not written yet. One eye with
+trees are not written yet, and for the same reason a network that it is given and that was
+built with side trees, which the description of the network says. One eye with
 one scene of 3 mm at the fovea and two scans of ``plex_3mm`` took 56 seconds and 0.66 to
 0.67 GB in two runs, on four cores that other jobs shared, and wrote 20 MB, of which the
 network of the scene is 7.8 MB and its truth volume 4.2 MB; the runs were made before the
@@ -653,7 +656,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4843
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4848
 tests are skipped and the others pass. As the three processes named below, one after the
 other, the 4596 tests that the suite then had took 42 minutes with the data of every test, in
 one run at ``nice -n 15`` on four cores that other jobs shared (a load of 1.4 to 1.7 in the

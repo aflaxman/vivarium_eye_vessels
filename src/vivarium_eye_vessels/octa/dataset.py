@@ -220,8 +220,10 @@ written; the command makes a usage error of it. Among it:
   take: each section is asked of the ``parameters`` of its module;
 - a run that is to grow its eyes with a solved flow (``flow``);
 - a run that is to grow its eyes and to build their fields with side trees
-  (``side_trees`` 1 in the section ``capillaries``): data sets with side trees are not
-  written yet, because no sentence of their README knows such networks.
+  (``side_trees`` 1 in the section ``capillaries``), and a run that is given a network
+  which was built with them (its description has the key ``side_trees``): data sets
+  with side trees are not written yet, because no sentence of their README knows such
+  networks.
 
 A directory that cannot take the data set is an
 :class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network whose
@@ -426,13 +428,19 @@ _NO_FLOW_OF_A_GROWN_EYE = (
     "given (networks, --networks)."
 )
 # What is said of a run that is to grow its eyes and to build their fields with side
-# trees, by the switch of the capillary model.
+# trees, by the switch of the capillary model, and of a network that is given and was
+# built with them: the description of such a network has a key of the name of the
+# switch.
 _SIDE_TREES = "side_trees"
+_NOT_WITH_SIDE_TREES = "Data sets with side trees are not written yet"
+_NO_SENTENCE_OF_SIDE_TREES = (
+    "The README of a data set says what its networks are, and no sentence of it knows "
+    "the side trees of the capillary model."
+)
 _NO_SIDE_TREES_YET = (
-    "Data sets with side trees are not written yet: section 'capillaries' of the params "
-    f"asks for them ({_SIDE_TREES} 1). The README of a data set says what its networks "
-    "are, and no sentence of it knows the side trees of the capillary model. Without "
-    "that entry the fields of the eyes are built without side trees."
+    f"{_NOT_WITH_SIDE_TREES}: section 'capillaries' of the params asks for them "
+    f"({_SIDE_TREES} 1). {_NO_SENTENCE_OF_SIDE_TREES} Without that entry the fields of "
+    "the eyes are built without side trees."
 )
 
 # The folders of the evaluation harness: the name of the slab as the harness knows it,
@@ -3106,6 +3114,16 @@ def _other_flow(where: str, name: str, asked: bool) -> str:
     )
 
 
+def _given_with_side_trees(name: str) -> str:
+    """What is said of a network that is given to a run and whose description says
+    that it was built with side trees."""
+    return (
+        f"{_NOT_WITH_SIDE_TREES}: the network {name} was built with them (its "
+        f"description has the key {_SIDE_TREES!r}). {_NO_SENTENCE_OF_SIDE_TREES} A "
+        "network that was built without them has no such key."
+    )
+
+
 def _room_mm(
     field: Mapping[str, Any], centre: tuple[float, float], device: Preset
 ) -> tuple[float, float]:
@@ -3188,11 +3206,16 @@ class _Source:
         the networks cannot give the network, as far as the names of its files and its
         description say: no network or more than one, a description that cannot be
         read, a network of the exchange format where the run reads networks of before
-        the format had a version, or the other way round, and a network that carries a
-        solved flow where the data set is asked for without one, or the other way
-        round. Where the description does not say whether the flow is solved, the
-        speeds of the pieces do. A :class:`DatasetError` names the network or the
-        scene; no table of nodes and no layer file is read."""
+        the format had a version, or the other way round, a network that was built
+        with side trees, which its description says under a key of that name, and a
+        network that carries a solved flow where the data set is asked for without
+        one, or the other way round. Where the description does not say whether the
+        flow is solved, the speeds of the pieces do. A :class:`DatasetError` names the
+        network or the scene; no table of nodes and no layer file is read.
+
+        This is the door of a run that writes a data set, whose README says what its
+        networks are: :meth:`scene`, which :func:`scene_of` asks as well, reads a
+        network with side trees as any other."""
         assert self.directory is not None
         prefix = self._prefix(eye, field.name, _number_of(device))
         if prefix not in self._checked:
@@ -3211,6 +3234,8 @@ class _Source:
                     "of before the format had a version is read with legacy_networks "
                     "(--legacy-networks)."
                 )
+            if _SIDE_TREES in described:
+                raise DatasetError(_given_with_side_trees(prefix.name))
             solved = _flow_said(described)
             if solved is None:
                 segments = prefix.with_name(f"{prefix.name}{_NETWORK_FILES[1]}")
@@ -3364,7 +3389,8 @@ def scene_of(
     layer model and the capillary model under ``plexus``, ``geometry``, ``layers`` and
     ``capillaries``, for an eye that is grown. A scene is written into no data set and
     has no README, so it takes the side trees of the capillary model (``side_trees`` 1
-    under ``capillaries``), which a run of :func:`write_dataset` refuses.
+    under ``capillaries``) and a network that is given and was built with them, both
+    of which a run of :func:`write_dataset` refuses.
 
     The description is a copy that is the caller's own. ``ValueError`` is raised for
     what is no eye, no field, no preset of the package and no seed, for sections of
@@ -3562,9 +3588,10 @@ def _check_scans(run: _Run, to_make: Sequence[tuple[int, _Field, Preset, list[in
 def _check_networks(
     source: _Source, to_make: Sequence[tuple[int, _Field, Preset, list[int]]]
 ) -> None:
-    """Refuse a run whose networks are given and do not hold what its scenes need, as
-    far as their descriptions say (:meth:`_Source.check`), with a ``ValueError`` that
-    names the scene."""
+    """Refuse a run whose networks are given and do not hold what its scenes need, or
+    were built with side trees, as far as their descriptions say
+    (:meth:`_Source.check`), with a ``ValueError`` that names the scene or the
+    network."""
     for eye, field, device, _ in to_make:
         try:
             source.check(eye, field, device)
@@ -3623,11 +3650,12 @@ def _prepared(
     run whose networks are given and do not hold what its scenes need, as far as the
     names of their files and their descriptions say: no network of an eye in a field,
     more than one, a description that cannot be read, a network of the other kind than
-    ``legacy_networks`` says, or a flow that is solved where the run asks for none, or
-    the other way round (:func:`_check_networks`). And a run of which the chain would
-    refuse a scan: the settings of every scan that the command is still to make are
-    drawn and held against the acquisition (:func:`_check_scans`). And a run that is
-    to grow its eyes with a solved flow, or with a name or a value of the params that
+    ``legacy_networks`` says, a network that was built with side trees, or a flow that
+    is solved where the run asks for none, or the other way round
+    (:func:`_check_networks`). And a run of which the chain would refuse a scan: the
+    settings of every scan that the command is still to make are drawn and held
+    against the acquisition (:func:`_check_scans`). And a run that is to grow its eyes
+    with a solved flow, with side trees, or with a name or a value of the params that
     a model of the eye does not take (:func:`_run`).
     """
     directory = _directory(out)
@@ -4301,9 +4329,14 @@ def write_dataset(
     with ``flow``, or one of the exchange format where ``legacy_networks`` is set, or
     the other way round. And a run that is to grow its eyes with ``flow``, or whose
     ``params`` name, in a section that is for an eye, what the model of that section
-    does not take. And so is a preset whose A-scans lie more than 20 um apart, on which
-    no truth in depth is drawn, and one whose A-scans lie less than 0.075 um apart, of
-    which the README could not say how a thin lumen along the beam is counted, unless
+    does not take. And a run with side trees, of which no sentence of a README knows
+    yet: one that is to grow its eyes and whose ``params`` ask for them (``side_trees``
+    1 under ``capillaries``), and one that is given, for one of its scenes, a network
+    that was built with them, which its description says under the key ``side_trees``.
+    And so is a
+    preset whose A-scans lie more than 20 um apart, on which no truth in depth is
+    drawn, and one whose A-scans lie less than 0.075 um apart, of which the README
+    could not say how a thin lumen along the beam is counted, unless
     ``legacy_networks`` is set. A network whose tables cannot be read or that does not
     hold its field, an eye that is not finished, an eye or a field that a model of the
     eye refuses to build, or cannot compute, with the values that it is given, a scene
@@ -7910,7 +7943,8 @@ def _params_of(path: Path | None) -> Any:
     "scene the files that begin with e<eye>_f<field>_p<number of the preset>, or with "
     "e<eye>_f<field>. Without it the eyes are grown: the eye of a number is the eye of "
     "that seed, and the network of every scene is made by the capillary model of the "
-    "package, without a solved flow.",
+    "package, without a solved flow. A network that was built with side trees is "
+    "refused: data sets with side trees are not written yet.",
 )
 @click.option(
     "--legacy-networks",

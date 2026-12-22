@@ -5363,6 +5363,98 @@ def test_a_run_that_is_to_grow_its_eyes_with_side_trees_is_refused_before_it_beg
     assert len(plans) == 1 and plans[0][2]["side_trees"] == 1
 
 
+def test_a_network_that_was_built_with_side_trees_is_refused_before_a_run_begins(
+    tmp_path: Path,
+) -> None:
+    """Data sets with side trees are not written yet: no run takes a network whose
+    description says that it was built with them. A
+    network that the capillary model built with side trees says so in its description,
+    under the key ``side_trees``, and a run that is given such a network is an error of
+    its arguments, by the function and by the command, as a run that is to grow such
+    eyes is: the README of a data set says what its networks are, and no sentence of it
+    knows the side trees of the capillary model. The message names the network, and the
+    help of the command says that such a network is refused.
+
+    The description is all that is asked: no table of the network is read, nothing is
+    written, and a directory that holds a data set which was begun is as it was. A run
+    of networks of before the exchange format refuses the key as well. The same network
+    without the key is taken as before. And the scene of such a network, which is
+    written into no data set and has no README, is built as it is."""
+    given = tmp_path / "networks"
+    given.mkdir()
+    saved(given, "e00003_ffovea", forked_tree())
+    nodes, segments, meta, grid = as_format(forked_tree())
+    assert "side_trees" not in meta
+    with_trees = {**meta, "side_trees": {"trees_of_the_box": "by the node"}}
+    for name in ("e00004_ffovea", "e00005_ffovea"):
+        interchange.save(given / name, nodes, segments, with_trees, grid)
+    (given / "e00005_ffovea_nodes.parquet").write_bytes(b"no table")
+    out = tmp_path / "out"
+
+    def said_of(name: str) -> str:
+        return (
+            f"Data sets with side trees are not written yet: the network {name} was "
+            "built with them (its description has the key 'side_trees'). The README of "
+            "a data set says what its networks are, and no sentence of it knows the "
+            "side trees of the capillary model."
+        )
+
+    for eyes, name in (([3, 4], "e00004_ffovea"), ([5], "e00005_ffovea")):
+        with pytest.raises(ValueError, match=re.escape(said_of(name))) as refused:
+            written(out, eyes, given, amount=0.0)
+        assert not isinstance(refused.value, DatasetError)
+        assert not out.exists(), name
+    asked = ["--presets", "angiovue_3mm", "--fields", "fovea", "--networks", str(given)]
+    asked += ["--params", str(a_params_file(tmp_path, SMALL)), "--amount", "0"]
+    runner = CliRunner()
+    result = runner.invoke(dataset.main, [str(out), "--eyes", "3,4", *asked])
+    assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
+    assert said_of("e00004_ffovea") in sentences(result.output), result.output
+    assert not out.exists()
+    shown = sentences(runner.invoke(dataset.main, ["--help"]).output)
+    assert (
+        "A network that was built with side trees is refused: data sets with side trees "
+        "are not written yet." in shown
+    )
+
+    # a data set that was begun is as it was: no file more, and none with other bytes
+    written(out, [3], given, amount=0.0, finish=False)
+    begun = files_of(out)
+    assert "run.json" in begun and "scans/e00003_ffovea_p0_s000.json" in begun
+    with pytest.raises(ValueError, match=re.escape(said_of("e00004_ffovea"))):
+        written(out, [3, 4], given, amount=0.0)
+    result = runner.invoke(dataset.main, [str(out), "--eyes", "4", *asked])
+    assert result.exit_code == 2 and said_of("e00004_ffovea") in sentences(result.output)
+    assert files_of(out) == begun
+
+    # networks of before the exchange format are asked the same
+    older = tmp_path / "older"
+    older.mkdir()
+    saved_as_before_the_format(older, "e00002_ffovea", little_eye())
+    described = read_json(older / "e00002_ffovea.json")
+    (older / "e00002_ffovea.json").write_text(
+        json.dumps({**described, "side_trees": {}}), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match=re.escape(said_of("e00002_ffovea"))):
+        written(tmp_path / "old", [2], older, amount=0.0, legacy_networks=True)
+    assert not (tmp_path / "old").exists()
+
+    # the scene of such a network is built: it is written into no data set
+    made, described = dataset.scene_of(4, "fovea", SMALL_DEVICE, networks=given)
+    assert isinstance(made, scene.Scene) and "side_trees" in described
+    assert files_of(out) == begun
+
+    # the same network without the key is taken as before
+    interchange.save(given / "e00004_ffovea", nodes, segments, meta, grid)
+    written(out, [3, 4], given, amount=0.0)
+    assert (out / "README.md").is_file()
+    assert sorted(path.name for path in (out / "scans").iterdir()) == [
+        "e00003_ffovea_p0_s000.json",
+        "e00004_ffovea_p0_s000.json",
+    ]
+    assert "side_trees" not in read_json(out / "networks" / "e00004_ffovea_p0.json")
+
+
 def test_an_eye_or_a_field_that_cannot_be_made_stops_the_run_by_name(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

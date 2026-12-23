@@ -347,15 +347,16 @@ class RetinalVasculature(Component):
     phase, sees the state at the event time whatever its place in the specification.
 
     **For other components and tools:** :meth:`vessel_nodes` (the vessels as they are
-    now), :attr:`state` (the engine state, to read only), :attr:`development_complete`,
-    :attr:`developmental_day` and :meth:`elements`; and, for whoever builds the vessels
-    of a field in depth, :attr:`layer_params` and :attr:`capillary_params`, the two
-    dictionaries in force: ``capillaries.network(state, vessel_nodes(), centre, side,
-    capillary_params, capillaries.eye_layers(state, layer_params))`` is the network of
-    a field of the finished eye as the observer writes it. The state can be read at any
-    step, but a field is built on a finished eye only: while the eye still develops, or
-    where the step limit of the engine ended its development, that call is refused
-    with ``ValueError`` (``capillaries.unfinished(state)`` says why).
+    now), :attr:`state` (the engine state, to read only),
+    :attr:`development_complete`, :attr:`developmental_day` and :meth:`elements`;
+    and, for whoever builds the vessels of a field in depth, :attr:`layer_params` and
+    :attr:`capillary_params`, the two dictionaries in force, each with every
+    parameter: ``capillaries.network(state, vessel_nodes(), centre, side,
+    capillary_params, capillaries.eye_layers(state, layer_params))`` is the network
+    of a field of the finished eye as the observer writes it. The state can be read
+    at any step, but a field is built on a finished eye only: while the eye still
+    develops, or where the step limit of the engine ended its development, that call
+    is refused with ``ValueError`` (``capillaries.unfinished(state)`` says why).
 
     **Configuration** (section ``retinal_vasculature``): ``plexus`` and ``geometry``
     hold every parameter of the growth engine and of the vessel geometry, with the
@@ -367,6 +368,15 @@ class RetinalVasculature(Component):
     field of the finished eye is built in depth, capillary beds and all
     (:func:`vivarium_eye_vessels.retina.capillaries.network`), which
     :class:`VesselNetworkObserver` does for the fields that it is asked for.
+
+    The section ``layers`` always holds every name, so it does not say which entries were
+    written: **an entry that stands at its default counts as not given**. Without side
+    trees that makes no difference. With ``capillaries.side_trees`` 1 the layer model of the
+    fields has the parameters that belong to the side trees (``layers.SIDE_TREE_LAYERS``,
+    five of them), and an entry of the section that is not at its default stands over the
+    one of its name there; :attr:`layer_params` is what comes of the two. So one of these
+    five cannot be set to the default of the layer model for fields with side trees.
+
     ``geometry_interval`` is the number of steps between two computations of the vessel
     geometry while the eye develops, a whole number; with 0 it is not computed on the
     way. On the grown network of the default model the geometry costs as much as some
@@ -449,11 +459,6 @@ class RetinalVasculature(Component):
         self.geometry_interval = whole_number(
             settings["geometry_interval"], f"{self.name}.geometry_interval", 0
         )
-        self.layer_params = layers.parameters(
-            engine_parameters(
-                settings["layers"], layers.LAYER_PARAMS, "layers", "The layer model has"
-            )
-        )
         self.capillary_params = bed_params.parameters(
             engine_parameters(
                 settings["capillaries"],
@@ -461,6 +466,19 @@ class RetinalVasculature(Component):
                 "capillaries",
                 "The capillary beds have",
             )
+        )
+        of_layers = layers.parameters(
+            engine_parameters(
+                settings["layers"], layers.LAYER_PARAMS, "layers", "The layer model has"
+            )
+        )
+        given = {
+            name: value
+            for name, value in of_layers.items()
+            if value != layers.LAYER_PARAMS[name]
+        }
+        self.layer_params = layers.parameters(
+            wiring.layer_overrides(given, self.capillary_params)
         )
 
         self.state = plexus.init_state(self.seed, self.plexus_params)
@@ -732,7 +750,8 @@ class VesselNetworkObserver(Component):
     listed the observer builds, when the simulation ends, the network of that field of
     the finished eye: its drawn vessels, each at its depth, and its four capillary beds
     between them (:func:`vivarium_eye_vessels.retina.capillaries.network`, with the
-    parameters of ``retinal_vasculature.layers`` and ``retinal_vasculature.capillaries``).
+    parameters of ``retinal_vasculature.layers`` and ``retinal_vasculature.capillaries``
+    as :class:`RetinalVasculature` has them in force).
     It writes each as the four files of the exchange format
     (:mod:`vivarium_eye_vessels.retina.interchange`), whose names begin with
     ``capillaries_seed<seed>_field<k>``, where k counts the fields of the list from 0

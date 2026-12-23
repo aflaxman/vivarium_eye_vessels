@@ -3954,6 +3954,12 @@ def segments_kept(
     type exactly. ``wide_stem_pieces`` is the number of pieces of stems with such a
     lumen, which a network that keeps those segments does not have.
 
+    This is a question to a network without side trees. One that is built with them draws
+    its vessels with lumens of their own and beside the segments of the node table, so
+    nearly every segment counts as not whole there, and stems can be as wide as that. Held
+    against the rows as the plan of the eye has them (``wiring.EyePlan.x``, ``y`` and
+    ``radius``) its places can be asked; its lumens cannot, which change along a segment.
+
     ``nodes`` is the node table of the eye, with its rows numbered from 0 and its
     landmarks in ``attrs["anat"]``, whose caliber traits are read; a table that is
     not so is refused.

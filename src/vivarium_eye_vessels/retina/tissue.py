@@ -57,10 +57,12 @@ Box = tuple[float, float, float, float]
 # The first five are read by the layer model, and the layers of every eye follow from
 # their numbers. The next 32 are the uses of the pattern of the capillary beds, under
 # the numbers with which that pattern was built and measured, so that the tissue of an
-# eye is the tissue that was measured. The last five are the uses of the side trees of
-# drawn vessels: four of their growth (``side_trees``) and one of the tips that their
-# nodes send into the superficial bed of a field. Another number for a use is another
-# tissue in every eye.
+# eye is the tissue that was measured. The last 15 are the uses of a field with side
+# trees: 11 of the bed that is laid in lines (``lines``) and four of the side trees
+# themselves (``side_trees``). Another number for a use is another tissue in every eye.
+#
+# The numbers 52020 to 52024 were those of an earlier generator of side trees. Nothing
+# reads them any more, and they are not given out again.
 STREAMS: dict[str, int] = {
     # the layer model
     "traits": 0,
@@ -88,25 +90,37 @@ STREAMS: dict[str, int] = {
     "second_wave": 51026,  # the places of the second wave of growth
     "rim": 51027,  # where the pull along the avascular zone acts
     "sleeve": 51030,  # the clearance along an artery
-    "ring": 51031,  # the terminal ring: its lumen, the vessels that leave it
+    "ring": 51031,  # the terminal ring: its lumen, the vessels that leave it, its gaps
     "levels": 51032,  # the level of a junction and of a strand in the intermediate bed
     "pathway_kind": 52001,  # the kind of a pathway
     "collecting_begin": 52002,  # where a collecting venule begins
     "crossing": 52003,  # which vessel is on top where an artery and a vein cross
     "course": 52004,  # the bow and the swing of a course
     "warp_x": 52005,  # the waviness of the tissue in x
-    "warp_y": 52006,  # and in y
+    "warp_y": 52006,  # and in y; under side trees also the meander of the drawn vessels
     "strand": 52007,  # the name of a vessel between beds
     "pathway": 52008,  # the name of a pathway
     "nfl_points": 52010,  # nerve fibre layer: the points from which a capillary is traced,
     "nfl_capillary": 52011,  # its length, level and lumen, the names of its pieces and ends,
     "nfl_wave": 52012,  # and its sideways wave
+    # a bed that is laid in lines
+    "line_noise": 52040,  # the noise of whose ridges the lines are made,
+    "line_lean": 52041,  # how much they lean along a vessel beside it,
+    "line_edge": 52042,  # the sides of the inner edge along which they lie,
+    "line_wander": 52043,  # how their directions stray over a long way,
+    "line_patch": 52044,  # the unevenness of their distance
+    "line_steer": 52045,  # and of how closely they keep to their directions,
+    "line_rank": 52046,  # the rank of a node of a line,
+    "line_join": 52047,  # whether an end goes on to another line,
+    "line_wiggle": 52048,  # how their directions stray over a short way
+    "line_beyond": 52049,  # and the unevenness of the free strip beside a vessel
     # the side trees of drawn vessels
-    "side_tree_ask": 52020,  # the lattice of the points of tissue that ask,
-    "side_tree_port": 52021,  # a port: its chance, its side and its lean,
-    "side_tree_node": 52022,  # the names of the ports and of the nodes of a side tree
-    "side_tree_rank": 52023,  # and the rank of a port and of a node of a side tree
-    "side_tree_tip": 52024,  # the tips that a node of a side tree sends into a bed
+    "side_tree_port": 52050,  # where branches leave a drawn vessel,
+    "side_tree_way": 52051,  # how a branch is planned and runs,
+    "side_tree_child": 52052,  # the names of the branches
+    "side_tree_node": 52053,  # and those of their nodes
+    # and of a bed in lines once more
+    "line_left_out": 52054,  # which lines are left out
 }
 
 _GOLDEN = np.uint64(0x9E3779B97F4A7C15)
@@ -474,6 +488,8 @@ def waves(
     noises of the layer model and the two of the waviness of the tissue (``warp_x``,
     ``warp_y``) are made without a component, each in a stream of its own, and every
     other noise of the pattern of the capillary beds with one, 0 where it has no other.
+    The two streams of the waviness hold one noise more each, their component 7, by which
+    the drawn vessels of a field with side trees wind.
 
     The two are also computed in two ways, each as the tissue that reads it was made.
     With a wavelength between a and b at the share s of the way, in the logarithm, a

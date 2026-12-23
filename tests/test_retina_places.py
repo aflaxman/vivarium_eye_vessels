@@ -1549,7 +1549,7 @@ def superficial_by_the_rules(
         if k in place_of and after in place_of:
             own = float(tissue.hash_normal(KEY, RING, k // p["ring_arc_nodes"]))
             own = np.clip(np.exp(p["vessel_lumen_sd"] * own), narrowest, widest)
-            radius = 0.5 * lumen * p["lumen_base"] * own
+            radius = 0.5 * lumen * p["ring_lumen"] * p["lumen_base"] * own
             stated.links.append(
                 (place_of[k], place_of[after], float(radius), CAPILLARY, TERMINAL_RING, -1)
             )
@@ -3909,6 +3909,7 @@ OTHER_VALUES: dict[str, Any] = dict(
     ring_twig_reach=0.2,
     ring_offset=0.003,
     ring_arc_nodes=4,
+    ring_lumen=1.1,
     lumen_base=0.9,
     vessel_lumen_sd=0.2,
     lumen_clip=(0.9, 1.1),
@@ -4001,10 +4002,10 @@ def test_the_places_read_the_parameters_that_the_rules_name(
 def test_every_parameter_that_the_places_read_moves_them_and_no_other_does(
     eye: wiring.EyePlan, grown: dict[str, Field]
 ) -> None:
-    """Each of the thirty parameters that the places of a field read changes them, by
-    itself, in a box at the fovea; the other 154 parameters of the beds, all changed
-    together, change nothing. (The fields of the box read parameters of their own;
-    they are those of the defaults here.)"""
+    """Each of the 31 parameters that the places of a field read changes them, by itself,
+    in a box at the fovea; the other 295 parameters of the beds, all changed together,
+    change nothing, those of a field with side trees among them. (The fields of the box
+    read parameters of their own; they are those of the defaults here.)"""
     box = BOXES["fovea"]
     with_defaults = grown["fovea"]
     drawn = with_defaults.drawn
@@ -4029,13 +4030,13 @@ def test_every_parameter_that_the_places_read_moves_them_and_no_other_does(
 
     usual = with_parameters({})
     assert same(usual, all_of_it(with_defaults)) and same(usual, with_parameters(dict(P)))
-    assert len(OTHER_VALUES) == 30 and set(OTHER_VALUES) < set(P)
+    assert len(OTHER_VALUES) == 31 and set(OTHER_VALUES) < set(P)
     for name, value in OTHER_VALUES.items():
         assert value != P[name] and not same(usual, with_parameters({name: value})), name
     others = {
         name: another(name, value) for name, value in P.items() if name not in OTHER_VALUES
     }
-    assert len(others) == len(P) - 30 == 154
+    assert len(others) == len(P) - 31 == 295
     assert same(usual, with_parameters(others))
 
 
@@ -4063,6 +4064,7 @@ def test_parameters_with_which_the_rules_say_nothing_are_refused(
         ("Parameter 'ring_spoke_every' .* is a number above 0", {"ring_spoke_every": 0.0}),
         ("Parameter 'flow_per_landing' .* is a number above 0", {"flow_per_landing": 0.0}),
         ("Parameter 'lumen_base' .* is a number above 0", {"lumen_base": 0.0}),
+        ("Parameter 'ring_lumen' .* is a number above 0", {"ring_lumen": 0.0}),
         ("Parameter 'a1' .* is a number above 0", {"a1": -1.0}),
         ("Parameter 'v1' .* is a number above 0", {"v1": 0.0}),
         ("Parameter 'v3' .* is a number above 0", {"v3": 0.0}),
@@ -4180,240 +4182,6 @@ def test_what_is_no_field_of_one_eye_is_refused(
 
 
 #########################################
-# Side trees                            #
-#########################################
-
-TREE_TIP = tissue.STREAMS["side_tree_tip"]
-
-
-def trees_by_hand(field: Field, count: int, seed: int, sprout_share: float = 0.0) -> Any:
-    """Tree nodes that are made up, in the box on which the beds of a field are grown
-    and a little beyond it, four of them on its border: about a third are leaves, and
-    each has a piece of 10 um that ends at it. They stand for the side trees of an eye
-    in a box, whose nodes a field writes into its graph after the drawn ones."""
-    drawn = np.random.default_rng(seed)
-    x0, x1, y0, y1 = field.of_box.padded_box
-    x = drawn.uniform(x0 - 0.05, x1 + 0.05, count)
-    y = drawn.uniform(y0 - 0.05, y1 + 0.05, count)
-    x[:4] = (x0, x1, 0.5 * (x0 + x1), 0.5 * (x0 + x1))
-    y[:4] = (0.5 * (y0 + y1), 0.5 * (y0 + y1), y0, y1)
-    turn = drawn.uniform(-np.pi, np.pi, count)
-    return places.SideTrees(
-        x=x,
-        y=y,
-        from_x=x - 0.01 * np.cos(turn),
-        from_y=y - 0.01 * np.sin(turn),
-        vessel=np.where(drawn.uniform(size=count) < 0.5, ARTERY, VEIN),
-        name=tissue.hash_u64(KEY, tissue.STREAMS["side_tree_node"], np.arange(count)),
-        node=len(field.drawn.x) + np.arange(count),
-        leaf=drawn.uniform(size=count) < 0.3,
-        sprout_share=sprout_share,
-    )
-
-
-@pytest.mark.parametrize("box", tuple(BOXES))
-def test_without_side_trees_the_places_are_those_of_the_call_without_them(
-    box: str, grown: dict[str, Field]
-) -> None:
-    """The argument for the side trees is the last and has a default: told that a field
-    has none, the function gives the places and the pathways that it gives when it is
-    told nothing, to the last bit and in the same order."""
-    field = grown[box]
-    about = (field.plan, field.drawn, field.of_box, {})
-    for made, ways in (
-        places.superficial_places(*about, None),
-        places.superficial_places(*about, trees=None),
-    ):
-        assert not what_differs(made, field.places[1])
-        assert ways == field.pathways[1] and list(ways) == list(field.pathways[1])
-
-
-@pytest.mark.parametrize("box", ("fovea", "nerve head"))
-def test_the_nodes_of_side_trees_are_places_and_their_leaves_send_the_tips(
-    box: str, grown: dict[str, Field]
-) -> None:
-    """Told the side trees of its box, the function gives the places of a field
-    without side trees first, as they are and in their order, with their vessels; of
-    their tips those of the rows of twigs are gone, which are the places with two tips
-    on a drawn node, and the others stand as they stood. The pathways are what they
-    were.
-
-    Then every tree node that lies strictly inside the box on which the beds are grown
-    and in no sleeve is a place, in the order of the nodes: feeding on an arterial tree
-    and draining on a venous one, a port, and the node of the graph that it is. A leaf
-    sends two tips, the first at the heading of its piece plus 25 + 30 u1 degrees and
-    the second at the heading less 25 + 30 u2 degrees, u1 and u2 the draws 1 and 2 of
-    the stream of these tips under the name of the node, each with two free steps; and
-    no other tree node sends one while the share of the sides is 0."""
-    field = grown[box]
-    today = field.places[1]
-    trees = trees_by_hand(field, 6000, seed=7)
-    made, ways = places.superficial_places(field.plan, field.drawn, field.of_box, {}, trees)
-    assert ways == field.pathways[1]
-
-    count = len(today.xy)
-    for name in ("xy", "what", "port", "node"):
-        np.testing.assert_array_equal(getattr(made, name)[:count], getattr(today, name))
-    pd.testing.assert_frame_equal(made.links, today.links, check_exact=True)
-    pd.testing.assert_frame_equal(made.arms, today.arms, check_exact=True)
-    tips_of = np.bincount(today.tips["place"].to_numpy(), minlength=count)
-    on_a_twig = (tips_of == 2) & (today.node >= 0)
-    left = today.tips[~on_a_twig[today.tips["place"].to_numpy()]].reset_index(drop=True)
-    pd.testing.assert_frame_equal(made.tips.iloc[: len(left)], left, check_exact=True)
-    assert on_a_twig.sum() > (20 if box == "fovea" else 5)
-    if box == "fovea":
-        assert len(left) > 20 and (today.node[left["place"].to_numpy()] == -1).any()
-
-    x0, x1, y0, y1 = field.of_box.padded_box
-    x, y = trees.x, trees.y
-    inside = (x > x0) & (x < x1) & (y > y0) & (y < y1)
-    in_a_sleeve = field.of_box.in_sleeve(x, y)
-    there = inside & ~in_a_sleeve
-    assert not inside[:4].any() and (~inside).sum() > 100
-    assert (inside & in_a_sleeve).sum() > (5 if box == "fovea" else 0)
-    np.testing.assert_array_equal(made.xy[count:], np.column_stack([x[there], y[there]]))
-    np.testing.assert_array_equal(
-        made.what[count:], np.where(trees.vessel[there] == ARTERY, FEEDING, DRAINING)
-    )
-    assert made.port[count:].all() and made.what.dtype == today.what.dtype
-    np.testing.assert_array_equal(made.node[count:], trees.node[there])
-    assert {FEEDING, DRAINING} == set(made.what[count:].tolist())
-
-    place_of = np.full(len(x), -1)
-    place_of[there] = count + np.arange(int(there.sum()))
-    leaves = np.flatnonzero(there & trees.leaf)
-    heading = np.arctan2(y - trees.from_y, x - trees.from_x)
-    one = tissue.hash01(trees.name, TREE_TIP, 1)
-    other = tissue.hash01(trees.name, TREE_TIP, 2)
-    of_trees = made.tips.iloc[len(left) :]
-    assert len(of_trees) == 2 * len(leaves) > 1000
-    assert of_trees["place"].tolist() == np.repeat(place_of[leaves], 2).tolist()
-    assert (of_trees["free"] == 2).all() and (of_trees["arm"] == 0).all()
-    assert (of_trees["attribute"] == -1).all()
-    angle = of_trees["angle"].to_numpy()
-    np.testing.assert_allclose(
-        angle[0::2],
-        heading[leaves] + np.deg2rad(25.0 + 30.0 * one[leaves]),
-        rtol=0,
-        atol=1e-12,
-    )
-    np.testing.assert_allclose(
-        angle[1::2],
-        heading[leaves] - np.deg2rad(25.0 + 30.0 * other[leaves]),
-        rtol=0,
-        atol=1e-12,
-    )
-    off = np.rad2deg(angle[0::2] - heading[leaves]), np.rad2deg(heading[leaves] - angle[1::2])
-    for turned in off:
-        assert turned.min() >= 25.0 - 1e-9 and turned.max() < 55.0
-        assert turned.min() < 26.0 and turned.max() > 54.0
-    assert np.abs(off[0] - off[1]).max() > 20.0
-
-
-def test_with_a_share_of_the_sides_a_node_that_is_no_leaf_sends_one_tip(
-    grown: dict[str, Field],
-) -> None:
-    """With a share above 0 a tree place that is no leaf sends one tip where the third
-    draw under its name is below the share: to the side that the first draw names, 75
-    + 30 u2 degrees off the heading of its piece, with two free steps. These tips stand
-    after those of all leaves, in the order of the nodes; the places and every other
-    tip are those of the same trees without a share."""
-    field = grown["beside the fovea"]
-    about = (field.plan, field.drawn, field.of_box, {})
-    without, _ = places.superficial_places(*about, trees_by_hand(field, 4000, seed=9))
-    trees = trees_by_hand(field, 4000, seed=9, sprout_share=0.4)
-    made, _ = places.superficial_places(*about, trees)
-
-    for name in ("xy", "what", "port", "node"):
-        np.testing.assert_array_equal(getattr(made, name), getattr(without, name))
-    pd.testing.assert_frame_equal(
-        made.tips.iloc[: len(without.tips)], without.tips, check_exact=True
-    )
-    x0, x1, y0, y1 = field.of_box.padded_box
-    x, y = trees.x, trees.y
-    there = (x > x0) & (x < x1) & (y > y0) & (y < y1) & ~field.of_box.in_sleeve(x, y)
-    one, other, chance = (tissue.hash01(trees.name, TREE_TIP, draw) for draw in (1, 2, 3))
-    sides = np.flatnonzero(there & ~trees.leaf & (chance < 0.4))
-    of_sides = made.tips.iloc[len(without.tips) :]
-    assert len(of_sides) == len(sides) > 500
-    assert len(sides) == pytest.approx(0.4 * (there & ~trees.leaf).sum(), rel=0.1)
-    count = len(field.places[1].xy)
-    place_of = np.full(len(x), -1)
-    place_of[there] = count + np.arange(int(there.sum()))
-    assert of_sides["place"].tolist() == place_of[sides].tolist()
-    assert (of_sides["free"] == 2).all() and (of_sides["attribute"] == -1).all()
-    heading = np.arctan2(y - trees.from_y, x - trees.from_x)[sides]
-    side = np.where(one[sides] < 0.5, 1.0, -1.0)
-    np.testing.assert_allclose(
-        of_sides["angle"].to_numpy(),
-        heading + side * np.deg2rad(75.0 + 30.0 * other[sides]),
-        rtol=0,
-        atol=1e-12,
-    )
-    assert 0.4 < (side > 0).mean() < 0.6
-
-
-def test_side_trees_that_are_none_are_refused(grown: dict[str, Field]) -> None:
-    """The side trees of a box are flat arrays of one length, of trees that are arterial
-    or venous, with a share of the sides that is a finite number of 0 or more; they are
-    closed to writing; and the places take a ``SideTrees`` or nothing."""
-    field = grown["beside the fovea"]
-    trees = trees_by_hand(field, 50, seed=1)
-    given = {name: getattr(trees, name) for name in places._TREE_ARRAYS}
-    for name in given:
-        assert not getattr(trees, name).flags.writeable, name
-        with pytest.raises(ValueError, match="one entry per tree node"):
-            places.SideTrees(**{**given, name: given[name][:-1]})
-    with pytest.raises(ValueError, match="one entry per tree node"):
-        places.SideTrees(**{name: held.reshape(5, 10) for name, held in given.items()})
-    with pytest.raises(ValueError, match="arterial .1. or venous .2.; got the types"):
-        places.SideTrees(**{**given, "vessel": np.full(50, 3)})
-    for share in (-0.1, float("nan"), float("inf"), True, "0.1", None):
-        with pytest.raises(ValueError, match="share of the nodes of a side tree"):
-            places.SideTrees(**given, sprout_share=share)
-    assert places.SideTrees(**given, sprout_share=1).sprout_share == 1.0
-    about = (field.plan, field.drawn, field.of_box, {})
-    for no_trees in ("trees", given, 1, [trees]):
-        with pytest.raises(ValueError, match="given to the places of its superficial bed"):
-            places.superficial_places(*about, no_trees)
-    # no tree node at all is a field whose box holds none: the places of today, and
-    # the rows of the twigs without their tips
-    none = places.SideTrees(**{name: held[:0] for name, held in given.items()})
-    made, _ = places.superficial_places(*about, none)
-    today = field.places[1]
-    np.testing.assert_array_equal(made.xy, today.xy)
-    assert len(made.tips) < len(today.tips)
-
-
-def test_the_pathways_with_a_part_in_the_superficial_bed(
-    eye: wiring.EyePlan, grown: dict[str, Field]
-) -> None:
-    """``superficial_pathways`` says of every pathway of a plan whether a field that
-    holds its terminal gives it a part in the superficial bed: its kind holds S, or
-    its terminal lies on the nerve head, within 1.02 disc radii of the centre of the
-    disc. It is what the fields say of their pathways, pathway for pathway."""
-    holds = places.superficial_pathways(eye)
-    table = eye.pathways
-    assert holds.shape == (len(table),) and holds.dtype == bool
-    by_kind = np.array(["S" in kind for kind in table["kind"]])
-    disc = np.array(eye.anat["disc"], dtype=float)
-    from_disc = np.hypot(table["x"].to_numpy() - disc[0], table["y"].to_numpy() - disc[1])
-    on_the_head = from_disc < 1.02 * eye.anat["disc_radius"]
-    np.testing.assert_array_equal(holds, by_kind | on_the_head)
-    assert holds.any() and (~holds).any() and on_the_head.any()
-    assert (on_the_head & ~by_kind).any()
-    of_name = dict(zip(table["name"].tolist(), holds.tolist()))
-    seen = 0
-    for field in grown.values():
-        for name, entry in field.pathways[1].items():
-            assert ("S" in entry.kind) == of_name[name], (name, entry.kind)
-            seen += 1
-    assert seen > 300
-    with pytest.raises(ValueError, match="those of its plan, a wiring.EyePlan"):
-        places.superficial_pathways(table)
-
-
-#########################################
 # The module, and the places of a seed  #
 #########################################
 
@@ -4423,8 +4191,8 @@ def test_the_module_reads_what_stands_above_it_and_makes_no_generator() -> None:
     types, the parameters of the beds, the tissue, the places and the strands of the
     growth of a bed, the plan of an eye and the drawn vessels and fields of a box, and
     nothing of the module that builds a field; it needs no graph library; it makes no
-    random generator; the hashes that it draws are those of five streams; and it
-    offers eight names."""
+    random generator; the hashes that it draws are those of four streams; and it
+    offers six names."""
     tree = ast.parse(Path(places.__file__).read_text(encoding="utf-8"))
     imported = set()
     for node in ast.walk(tree):
@@ -4465,14 +4233,8 @@ def test_the_module_reads_what_stands_above_it_and_makes_no_generator() -> None:
         and node.value.attr == "STREAMS"
         and isinstance(node.slice, ast.Constant)
     }
-    assert streams == {"place", "ring", "collecting", "swirl", "side_tree_tip"}
-    assert {tissue.STREAMS[name] for name in streams} == {
-        PLACE,
-        RING,
-        COLLECTING,
-        SWIRL,
-        TREE_TIP,
-    }
+    assert streams == {"place", "ring", "collecting", "swirl"}
+    assert {tissue.STREAMS[name] for name in streams} == {PLACE, RING, COLLECTING, SWIRL}
     offered = [
         node.name
         for node in tree.body
@@ -4480,8 +4242,6 @@ def test_the_module_reads_what_stands_above_it_and_makes_no_generator() -> None:
     ]
     assert offered == [
         "PathwayPlaces",
-        "SideTrees",
-        "superficial_pathways",
         "superficial_places",
         "intermediate_places",
         "deep_places",

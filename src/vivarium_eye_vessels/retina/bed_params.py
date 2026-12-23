@@ -3,9 +3,9 @@
 ``PARAMS`` holds every number of the beds that a user may want to change: the field
 that is built, the rules by which a capillary grows, what the beds read of an eye, where
 they meet the trees of arterioles and venules, what a network draws of the node table,
-the plan of an eye, the side trees of the drawn vessels with the superficial bed between
-them, the bed of the nerve fibre layer, and blood. ``parameters(params)`` merges
-overrides into the defaults and refuses what it cannot use.
+the plan of an eye, the side trees of the drawn vessels with the superficial bed in
+lines between them, the bed of the nerve fibre layer, and blood. ``parameters(params)``
+merges overrides into the defaults and refuses what it cannot use.
 
     params = parameters({"halo": 1.2, "drive": (1.2, 0.53, 0.40)})
 
@@ -190,7 +190,8 @@ PARAMS: dict[str, Any] = dict(
     density_lengths=(0.25, 0.7),
     # the superficial bed is asked for less in a band outside the avascular zone: by this
     # share at most; then mm outside the declared outline of the zone: where the band
-    # begins, where it is deepest and where it ends
+    # begins, where it is deepest and where it ends. A field with side trees has no such
+    # band and does not read it
     foveal_dip=(0.17, 0.03, 0.27, 0.75),
     # mm: margin before the nerve head, and before the avascular zone for the deeper beds
     vessel_band=0.012,
@@ -202,6 +203,8 @@ PARAMS: dict[str, Any] = dict(
     ring_shift=1.0,
     # mm: the terminal ring is laid this far outside the declared outline
     ring_offset=0.0015,
+    # capillary lumens: the terminal ring
+    ring_lumen=1.0,
     # nodes of the terminal ring that share one lumen
     ring_arc_nodes=6,
     # mm outside the declared outline: a node nearer than the first takes ring_warp of
@@ -419,46 +422,354 @@ PARAMS: dict[str, Any] = dict(
     collecting_apart=0.40,
     # mm: a collecting venule begins within this distance of the terminal of its pathway
     collecting_from_terminal=0.26,
-    # --- side trees, and the superficial bed between them ---------------------------------
-    # the numbers of this part are start values, chosen by eye on one field of one eye
-    # and fitted to nothing; none of them is read while the switch is 0.
-    # a switch: 1 builds a field with the side trees of its eye, small arterioles and
-    # venules that leave the drawn vessels and are grown once for the eye, and grows the
-    # capillaries of the superficial bed between them; 0 builds it without them. Side
-    # trees are built with stems only
+    # --- side trees: the drawn vessels under them -----------------------------------------
+    # side_tree_*, line_* and ring_lumen: the numbers of a field with side trees. None of
+    # them but ring_lumen is read while the switch is 0.
+    # a switch: 1 builds a field with the side trees of its eye, branches of the drawn
+    # vessels down to capillaries that are grown once for the eye, and lays the capillaries
+    # of the superficial bed in lines between them; 0 builds it without them. Side trees are
+    # built with stems only
     side_trees=0,
-    # mm of drawn vessel to one side tree
-    side_tree_port_every=0.14,
-    # mm that a side tree keeps from the drawn vessels and from the side trees of the
-    # other kind
-    side_tree_apart=0.06,
-    # mm: a point of tissue is served by a node of a side tree of its kind within this
-    side_tree_served=0.055,
-    # capillary lumens: the widest piece of an arterial and of a venous side tree; the
-    # thinnest are a1 and v1
-    side_tree_widest=(2.59, 2.72),
-    # mm of side tree beyond a piece from which its lumen grows
-    side_tree_lumen_length=0.025,
-    # mm of side tree to one tip that leaves the side of a tree; with 0 the sides send
-    # none, and a tree sends tips from its leaves alone
-    side_tree_sprout_every=0.0,
-    # the rules of a tip of the superficial bed between side trees: each stands in the
-    # place of the first number of the rule whose name follows net_ (the entry of the
-    # superficial bed); the two deeper beds keep theirs
-    net_drive=0.47,
-    net_response=0.78,
-    net_seed_c=0.30,
-    net_seed_dev_deg=45.0,
-    net_third=0.40,
-    net_far=1.0,
-    net_far_even=0.5,
-    net_branch_mean=7.0,
-    net_align=0.15,
-    net_wobble_deg=18.0,
-    net_wobble_steps=4,
-    # steps: the life of a tip of the superficial bed between side trees, in the place of
-    # life; (0, 0) with net_seed_c 0 and net_far 0 is a bed without a net in its plane
-    net_life=(12, 30),
+    # um of lumen: the knee about which the lumens of the node table are drawn apart
+    side_tree_knee_um=32.5,
+    # a lumen over the knee goes with these powers of itself, the first below the knee and
+    # the second from it on: above 1, thin vessels become thinner and wide ones wider
+    side_tree_knee_powers=(1.03, 1.39),
+    # um of lumen: that law makes no vessel thinner than the first and none wider than the
+    # second
+    side_tree_held_um=(9.0, 90.0),
+    # um: the drawn vessels wind: every row of the node table is displaced by two smooth
+    # noises of the tissue, one along x and one along y, with this standard deviation each;
+    # 0: the vessels stand where the node table has them. So much for the wavelengths that
+    # vessels would come to cross is refused
+    side_tree_meander_um=12.0,
+    # mm: the wavelengths of these noises
+    side_tree_meander_lengths=(0.28, 0.7),
+    # mm from the avascular zone and from the rim of the nerve head outward over which the
+    # displacement comes in; nearer to either there is none
+    side_tree_meander_fade=0.3,
+    # um of lumen in an eye of average calibre, by that law: a segment of the node table is
+    # kept from this lumen on, at every distance from the fovea, in the place of keep_um
+    side_tree_keep_um=19.2,
+    # mm from axis to axis: an end of a kept vessel goes where it runs into a wider vessel
+    # of the other type that is nearer than this; 0: none does
+    side_tree_end_apart=0.12,
+    # degrees: it goes where it turns round by more than this within about 0.3 mm; 0: none
+    # does
+    side_tree_end_turn_deg=48.0,
+    # mm from axis to axis: it goes where it runs beside another vessel of its own type that
+    # is nearer than this; 0: none does
+    side_tree_end_twin=0.13,
+    # um of lumen, and um of lumen per mm: a kept vessel has at most the first at its end and
+    # the second more for every mm of its longest way on to an end
+    side_tree_taper_um=(21.0, 30.3),
+    # um of lumen in an eye of average calibre: a kept vessel is no wider than this at the
+    # avascular zone, and no wider than so much more for every mm from it
+    side_tree_zone_um=9.5,
+    side_tree_zone_rise_um=42.0,
+    # um of lumen per mm: the main stem at the end of a kept vessel begins with the lumen of
+    # that end and thins by this until it has the lumen of its blood; 0: it has that lumen
+    # from its beginning
+    side_tree_stem_taper_um=30.3,
+    # --- side trees: how they branch ------------------------------------------------------
+    # mm: a step of a branch, which is the length of a piece of a side tree
+    side_tree_step=0.008,
+    # mm along one side of a drawn vessel of 20 um, from branch to branch
+    side_tree_every=0.28,
+    # mm along a branch, its two sides together, from branch to branch
+    side_tree_every_branch=0.4,
+    # standard deviation of the logarithm of these two distances
+    side_tree_uneven=0.415,
+    # mm: the least and the greatest length that is planned for a branch
+    side_tree_shortest=0.06,
+    side_tree_longest=0.26,
+    # a length is planned the less often by this power of it
+    side_tree_power=1.79,
+    # lumens of the vessel: the longest branch that a drawn vessel sends
+    side_tree_per_lumen=35.1,
+    # share of what a branch has left: the longest branch that it sends
+    side_tree_of_host=0.597,
+    # degrees: the angle to its vessel at which a longest and at which a shortest branch
+    # leaves it, and the standard deviation of that angle
+    side_tree_leave_long=38.8,
+    side_tree_leave_short=67.1,
+    side_tree_leave_sd=9.0,
+    # degrees: standard deviation of the bend that a step adds to a shortest branch
+    side_tree_wind=10.0,
+    # share of that which a longest branch has
+    side_tree_wind_long=0.66,
+    # share of its last bend that a step keeps
+    side_tree_wind_kept=0.72,
+    # share of the turn back to its first direction that a branch makes in a step
+    side_tree_back=0.07,
+    # radians by which a step turns from a side where something is near to a free one
+    side_tree_room=0.0605,
+    # degrees: the farthest from its first direction, of an end of a drawn vessel that goes
+    # on and of every other branch
+    side_tree_turn_run=50.0,
+    side_tree_turn=50.0,
+    # mm: the radius of the tightest curve of a longest and of a shortest branch; with 0 for
+    # the longest a branch may turn in any curve
+    side_tree_curve_long=0.16,
+    side_tree_curve_short=0.05,
+    # passes that draw the nodes of a branch between their neighbours; and of those that
+    # fill free places, of ends that go on and of vessels on their way to the avascular zone
+    side_tree_even=12,
+    side_tree_even_long=24,
+    # mm: a branch that is planned at least so long forks,
+    side_tree_fork_from=0.138,
+    # between these two shares of its planned length,
+    side_tree_fork_low=0.45,
+    side_tree_fork_high=0.80,
+    # degrees: and each arm turns off by an angle between these two
+    side_tree_fork_deg_low=14.0,
+    side_tree_fork_deg_high=34.0,
+    # generations of branches: the first leave drawn vessels, and the last have none
+    side_tree_generations=4,
+    # mm in a straight line: no node of a side tree lies farther from the node of the drawn
+    # vessel that its tree leaves. The halo of a field is not below it
+    side_tree_farthest=1.4,
+    # mm: the longest and the shortest length that is planned for a branch that fills a wide
+    # free place; with 0 for the longest none does
+    side_tree_fill_long=1.76,
+    side_tree_fill_short=0.406,
+    # these branches run in classes of length: the shortest of a class over its longest
+    side_tree_fill_ratio=0.72,
+    # share of its planned length that such a branch keeps from vessels; from those of its
+    # own type so many times that, and from those of the other one over it
+    side_tree_fill_apart=0.25,
+    side_tree_fill_same=1.39,
+    # longest lengths of the class, from place to place at which one may leave a side
+    side_tree_fill_every=0.55,
+    # share of the shortest length of its class: one that ends before that is taken away
+    side_tree_fill_least=0.60,
+    # lumens of the vessel: the longest such branch that a drawn vessel sends
+    side_tree_fill_per_lumen=61.2,
+    # mm: a place that is this far from every vessel after that gets a branch of the nearest
+    # vessel of the type that is the farther away, in so many rounds at the most; with 0
+    # none does
+    side_tree_fill_farthest=0.195,
+    side_tree_fill_rounds=6,
+    # degrees: the farthest from its first direction that such a branch turns, and the angle
+    # to its vessel at which it leaves
+    side_tree_fill_turn=60.0,
+    side_tree_fill_leave=42.8,
+    # share of these branches that does not keep from the vessels of the other type and may
+    # become 1.6 times as long as planned, so that it can come up to a wall of theirs
+    side_tree_fill_reach=0.6,
+    # mm: at its end such a branch parts into two that are planned about so long; 0: it
+    # does not
+    side_tree_fill_fan=0.16,
+    # mm that a shortest and that a longest branch keeps from others
+    side_tree_clear_short=0.0195,
+    side_tree_clear_long=0.0315,
+    # mm: the end of a drawn vessel of 20 um goes on over a length between these two; a wider
+    # one goes farther
+    side_tree_run_low=0.253,
+    side_tree_run_high=0.497,
+    # mm: an end that is this near to the middle of the avascular zone turns towards it,
+    side_tree_aim_from=2.2,
+    # degrees: by so much at the most,
+    side_tree_aim_deg=40.0,
+    # and goes on over a share of the way there between these two,
+    side_tree_aim_low=0.55,
+    side_tree_aim_high=0.95,
+    # mm: but no farther than this
+    side_tree_aim_most=1.2,
+    # capillary lumens: a branch at its end, and the thinnest piece of a side tree
+    side_tree_end_lumen=1.08,
+    # mm of side tree beyond a piece from which its lumen grows,
+    side_tree_beyond=0.0298,
+    # with one over this power of that length,
+    side_tree_law=2.55,
+    # capillary lumens: to this at the most
+    side_tree_widest=5.36,
+    # lumens of the vessel: a branch at the side of a drawn vessel at the most
+    side_tree_of_wall=0.80,
+    # mm over which an end that goes on comes from the lumen of its vessel to that law
+    side_tree_ease=0.42,
+    # mm of lumen per mm: no vessel thins faster than this towards its end, a drawn vessel
+    # and the side tree that goes on from its end taken as one; 0: this is not held
+    side_tree_thin=0.0379,
+    # share of the waviness of the tissue that a node of a side tree takes
+    side_tree_waviness=0.32,
+    # --- side trees: the avascular zone ---------------------------------------------------
+    # mm: an end of a drawn vessel that is this near to the declared outline goes on to it,
+    side_tree_rim_ends=1.4,
+    # mm: but not to a place that is this near to one at which another arrives
+    side_tree_rim_apart=0.372,
+    # mm: the longest stretch of the outline to which nothing comes; a longer one gets a
+    # branch
+    side_tree_rim_gap=0.564,
+    # mm: such a branch leaves a vessel between so near and so far from its goal
+    side_tree_rim_from_low=0.10,
+    side_tree_rim_from_high=1.3,
+    # capillary lumens: the thinnest vessel that comes to the outline, where it arrives and
+    # farther out
+    side_tree_rim_lumen=1.17,
+    side_tree_rim_lumen_out=1.61,
+    # mm between the two
+    side_tree_rim_over=0.35,
+    # mm of lumen per mm: no side tree is wider than side_tree_rim_lumen at the outline and
+    # so much more for every mm from it, but for a vessel on its way there; 0: this is not
+    # held
+    side_tree_rim_slope=0.042,
+    # share of the angle to its goal that a vessel on its way there takes back in a step
+    side_tree_rim_pull=0.10,
+    # degrees: the farthest that it points beside its goal
+    side_tree_rim_turn=65.0,
+    # mm that it keeps from others
+    side_tree_rim_clear=0.022,
+    # mm before the outline: no branch leaves it nearer than this
+    side_tree_rim_bare=0.16,
+    # mm that every other branch keeps from the outline
+    side_tree_rim_keep=0.10,
+    # share of a bare stretch over which the goal of its branch is drawn
+    side_tree_rim_aside=0.60,
+    # mm: the rim, the line from arrival to arrival on which the superficial bed ends, lies
+    # at most so far inside the outline,
+    side_tree_rim_deepest=0.045,
+    # at this share of the way from the outline to the chord of two arrivals,
+    side_tree_rim_taut=0.2,
+    # mm: and strays by this
+    side_tree_rim_wavy=0.00903,
+    # capillary lumens: the terminal ring, in the place of ring_lumen
+    side_tree_ring_lumen=0.916,
+    # mm: the line at which the vessels arrive lies so far outside the declared outline
+    side_tree_ring_farther=0.015,
+    # share of the terminal ring that has no capillary, in stretches of about 0.1 mm away
+    # from the vessels that arrive
+    side_tree_ring_broken=0.18,
+    # --- the superficial bed in lines between side trees ----------------------------------
+    # mm: a cell of the lattice on which lines are found
+    line_cell=0.005,
+    # the distance between lines, times the mm of vessel per mm^2 that the bed is asked for
+    line_amount=1.16,
+    # mm: the least and the greatest distance between lines
+    line_between=(0.024, 0.130),
+    # standard deviation of the logarithm of the distance from place to place, and mm: the
+    # wavelengths of that
+    line_uneven=0.409,
+    line_uneven_lengths=(0.35, 0.80),
+    # mm: the distance between lines at the edge of the avascular zone, whatever is asked
+    # for there,
+    line_edge_between=0.13,
+    # and mm outside the edge over which it goes over to that of the bed, and over which
+    # line_steer_edge fades
+    line_edge_between_mm=0.17,
+    # share, of 0.35 of that distance, by which the lines lie closer on the sides of the
+    # edge that they do not follow
+    line_edge_sides=1.0,
+    # relative: how sharply the lines keep to their distance
+    line_distance_sd=0.332,
+    # standard deviations of the filtered noise above which it is a ridge, whose middle is a
+    # line
+    line_level=0.298,
+    # degrees: how sharply a filter keeps to its direction, and so many over half a turn
+    line_direction_sd_deg=18.7,
+    line_directions=16,
+    # how closely a line keeps to the direction of its place, standard deviation of the
+    # logarithm of that from place to place, and mm: the wavelengths of that
+    line_steer=4.5,
+    line_steer_uneven=0.7,
+    line_steer_lengths=(0.50, 1.20),
+    # relative: by so much more closely at a wall, and mm beyond the wall over which that
+    # fades
+    line_steer_wall=2.04,
+    line_steer_wall_mm=0.06,
+    # how closely at the edge of the avascular zone
+    line_steer_edge=5.6,
+    # mm: a vessel that is farther away than this says nothing of the direction of a line,
+    line_sight=0.622,
+    # capillary lumens: and neither does one that is thinner than this
+    line_way_lumen=2.22,
+    # a line leaves a wall at a slant towards the tip of its vessel: the part along the
+    # vessel over the part away from it, and mm beyond the wall over which the slant fades
+    line_lean=1.58,
+    line_lean_mm=0.0788,
+    # standard deviation of the logarithm of the slant from place to place, and mm: the
+    # wavelengths of that
+    line_lean_uneven=0.0,
+    line_lean_lengths=(0.35, 0.80),
+    # relative: the slant beside a vein to that beside an artery
+    line_lean_vein=1.0,
+    # mm over which the directions are smoothed between the vessels
+    line_smooth=0.0991,
+    # degrees: standard deviation by which the directions stray over a long way and over a
+    # short one, and mm: the wavelengths of the two
+    line_wander_deg=11.3,
+    line_wander_lengths=(0.50, 1.10),
+    line_wiggle_deg=20.0,
+    line_wiggle_lengths=(0.10, 0.22),
+    # mm outside the edge of the avascular zone within which lines run along it
+    line_edge_mm=0.105,
+    # they do so on some sides: their share of a side is the first number plus the second
+    # times a noise of the tissue, held between 0 and 1, and mm: the wavelengths of that
+    line_edge_level=0.2,
+    line_edge_contrast=0.8,
+    line_edge_lengths=(0.35, 0.80),
+    # weight of the direction round the zone farther out, and mm over which it fades
+    line_around=0.7,
+    line_around_mm=0.639,
+    # mm beyond the wall of an artery and of a vein: there a line is cut and stands on the
+    # vessel,
+    line_beyond_artery=0.0176,
+    line_beyond_vein=0.0117,
+    # lumens of that vessel: but no farther than this from its wall
+    line_beyond_lumens=1.0,
+    # standard deviation of the logarithm of that strip from place to place, and mm: the
+    # wavelengths of that
+    line_beyond_uneven=0.588,
+    line_beyond_lengths=(0.40, 0.90),
+    # share of the lines between two junctions that are left out, and mm: none that is longer
+    # than this; 0: whatever their length
+    line_left_out=0.0224,
+    line_left_out_most=0.12,
+    # mm: lines that are joined to each other and are together shorter than this go
+    line_shortest=0.03,
+    # mm: an end in the open goes on to a line ahead that is this near, with this chance
+    line_join_mm=0.0542,
+    line_join_share=0.482,
+    # mm of lines that stand on arteries alone or on veins alone to one that leaves the
+    # plane for the intermediate bed
+    line_dive_every=0.35,
+    # mm: where no such bed is, they are tied to another vessel or line that is this near;
+    # 0: they are not
+    line_rung_mm=0.2,
+    # share of its length by which such a tie counts as longer where it is square to the line
+    # on which it stands, and as much again where it is to the line at its other end; by the
+    # first also the way of an end that goes on there
+    line_rung_aside=2.5,
+    # mm: from the end of a side tree a capillary goes on to a line, or to a vessel of another
+    # type, that lies ahead of it within this; 0: none does
+    line_tip_mm=0.09,
+    # share of its length by which such a capillary counts as longer where it is square to
+    # the branch
+    line_tip_aside=2.0,
+    # rounds that draw a line towards the middle of its neighbours, and the share of that way
+    # in a round
+    line_ease_rounds=30,
+    line_ease=0.2,
+    # mm: two pieces of a line that are together no longer than this become one
+    line_piece=0.0125,
+    # capillary lumens: a line in the open
+    line_lumen=1.06,
+    # relative: a line is wider by this where it stands on a vessel, and mm beyond the wall
+    # over which that fades
+    line_foot=0.0816,
+    line_foot_mm=0.055,
+    # relative: and by this at the edge of the avascular zone, and mm over which that fades
+    line_edge_lumen=0.18,
+    line_edge_lumen_mm=0.20,
+    # standard deviation of the logarithm of the lumen from line to line, and what that
+    # factor is held within
+    line_lumen_sd=0.0435,
+    line_lumen_held=(0.75, 1.35),
+    # mm beyond the wall over which a line comes from the depth of the vessel to that of the
+    # bed
+    line_sink=0.05,
+    # share of the waviness of the tissue that a node of a line takes
+    line_waviness=0.21,
     # --- the bed of the nerve fibre layer -------------------------------------------------
     # um: its capillaries lie the first number less the second times the thickness of
     # the layer apart, across the fibres, and never nearer than the third (Yu 2015)

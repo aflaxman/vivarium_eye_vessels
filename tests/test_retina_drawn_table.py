@@ -1,4 +1,5 @@
-"""What a network draws of the node table: kept segments and stems.
+"""What a network draws of the node table: kept segments and stems, and what a field with
+side trees draws of it.
 
 The rule (``wiring.drawn_table``) keeps the wider segments of the node table as they are
 and lets every thinner vessel that leaves a kept one end in a short stem. It is held
@@ -20,6 +21,17 @@ here in six ways.
   rows of the table in other orders the pathways keep their names and their draws.
 - Where the reference files are present, the rule is the code of the design from which
   it was taken, row for row, on three eyes.
+
+A field with side trees (``side_trees`` 1) draws kept segments and stems by a rule of its own
+(``wiring.drawn_with_side_trees``), which draws the lumens apart about a knee, displaces every
+row by a smooth map of the tissue so that the vessels wind, lets some ends of kept vessels go
+and thins the vessels towards their ends and towards the avascular zone. It is held in the
+same ways as far as they are its own: the law of the lumens, the ends, the thinning and the
+main stems on numbers and vessels that are drawn by hand; the map of the tissue against its
+text, against its own derivative and on lattices of places; the whole rule, stated a second
+time, on the two grown eyes, with what any table of it keeps and with its rows in another
+order; which parameters it reads and what it refuses; and the plan that takes it. Fields that
+are built so have their tests in ``test_retina_capillaries_side_trees.py``.
 """
 
 import math
@@ -479,10 +491,11 @@ def by_the_text(
     one row and one stem at a time: the columns of the table, as arrays.
 
     ``capillary_um`` is the capillary lumen of the eye and ``p`` holds the six
-    parameters of the rule.
+    parameters of the rule. Here is what is kept, steps 1 to 3 of the text; what is laid of
+    it states ``laid_by_the_text``.
     """
     x, y, parent, radius = columns(nodes, "x", "y", "parent", "radius")
-    vtype, flow, site = columns(nodes, "vtype", "flow", "site")
+    vtype = nodes["vtype"].to_numpy()
     eye = nodes.attrs["anat"]["eye"]
     factor = {ARTERY: eye["caliber"], VEIN: eye["caliber"] * eye["vein_to_artery"]}
     count = len(nodes)
@@ -512,6 +525,33 @@ def by_the_text(
         for child in children[row]:
             kept[child] = kept[row] and average[child] >= cut(child)
             reached.append(child)
+    return laid_by_the_text(
+        nodes, capillary_um, p, kept, [not held for held in kept], radius, radius
+    )
+
+
+def laid_by_the_text(
+    nodes: pd.DataFrame,
+    capillary_um: float,
+    p: dict[str, Any],
+    kept: list[bool],
+    begins: list[bool],
+    of_the_law: Any,
+    as_drawn: Any,
+) -> dict[str, np.ndarray]:
+    """The columns of a drawn table of kept rows and stems by the text of the rule, steps 4
+    to 6, one stem at a time. ``kept`` says which rows are kept and ``begins`` with which a
+    stem begins where their parent is kept; the law of lumen against flow is read from the
+    radii ``of_the_law``, and the kept rows have the radii ``as_drawn``."""
+    x, y, parent = columns(nodes, "x", "y", "parent")
+    vtype, flow, site = columns(nodes, "vtype", "flow", "site")
+    eye = nodes.attrs["anat"]["eye"]
+    factor = {ARTERY: eye["caliber"], VEIN: eye["caliber"] * eye["vein_to_artery"]}
+    count = len(nodes)
+    average = [2000.0 * of_the_law[row] / factor[vtype[row]] for row in range(count)]
+    children: list[list[int]] = [[] for _ in range(count)]
+    for row in np.flatnonzero(parent >= 0).tolist():
+        children[parent[row]].append(row)
 
     # 4: the law of lumen against flow of each vessel type
     table: dict[int, tuple[list[float], list[float]]] = {}
@@ -544,7 +584,7 @@ def by_the_text(
         "x": [x[row] for row in kept_rows],
         "y": [y[row] for row in kept_rows],
         "parent": [number.get(parent[row], -1) for row in kept_rows],
-        "radius": [radius[row] for row in kept_rows],
+        "radius": [as_drawn[row] for row in kept_rows],
         "vtype": [vtype[row] for row in kept_rows],
         "site": [site[row] for row in kept_rows],
         "node": list(kept_rows),
@@ -598,7 +638,7 @@ def by_the_text(
 
     stems = 0
     for row in range(count):
-        if parent[row] >= 0 and kept[parent[row]] and not kept[row]:
+        if parent[row] >= 0 and kept[parent[row]] and begins[row]:
             stems += 1
             walk(row, number[parent[row]], flow[row], tip_share * flow[row], 0.0)
     stated = {name: np.array(values) for name, values in made.items()}
@@ -671,7 +711,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
     drawn_tables: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
 ) -> None:
     """Each of the six parameters of the rule changes the drawn table of a grown eye by
-    itself; the other 178 parameters of the beds, all changed together, change nothing,
+    itself; the other 320 parameters of the beds, all changed together, change nothing,
     the switch ``stems`` among them, which says whether a plan takes this rule and is
     not read by it."""
     nodes, drawn, of_eye = drawn_tables[0]
@@ -686,7 +726,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
         for name, value in bed_params.PARAMS.items()
         if name not in RULES
     }
-    assert len(others) == 178 and {"stems", "side_trees"} < set(others)
+    assert len(others) == 320 and {"stems", "side_trees"} < set(others)
     unmoved = wiring.drawn_table(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -992,6 +1032,1415 @@ def test_what_is_no_node_table_and_what_is_no_layer_model_is_refused(layers: Lay
     empty = wiring.drawn_table(nodes.iloc[:0], layers, {})
     assert len(empty) == 0 and list(empty.columns) == DRAWN_COLUMNS
     assert empty.attrs["drawn"]["rows_of_the_node_table"] == 0
+
+
+#######################################################
+# The drawn vessels of a field with side trees        #
+#######################################################
+
+# The 14 parameters that the rule has of its own, with their defaults, stated a second
+# time; of the six of the rule of stems it reads the four of the stems.
+UNDER_SIDE_TREES = {
+    "side_tree_knee_um": 32.5,
+    "side_tree_knee_powers": (1.03, 1.39),
+    "side_tree_held_um": (9.0, 90.0),
+    "side_tree_meander_um": 12.0,
+    "side_tree_meander_lengths": (0.28, 0.7),
+    "side_tree_meander_fade": 0.3,
+    "side_tree_keep_um": 19.2,
+    "side_tree_end_apart": 0.12,
+    "side_tree_end_turn_deg": 48.0,
+    "side_tree_end_twin": 0.13,
+    "side_tree_taper_um": (21.0, 30.3),
+    "side_tree_zone_um": 9.5,
+    "side_tree_zone_rise_um": 42.0,
+    "side_tree_stem_taper_um": 30.3,
+}
+OF_THE_STEMS = ("stem_give", "stem_tip_share", "stem_piece", "stem_least")
+# Values for eleven of them with which the rule changes no lumen, moves no row, takes no end
+# and thins nothing: kept segments and stems from one lumen on, near the fovea as far from
+# it. The lengths and the fading of a meander of 0 um are not read.
+NOTHING_MORE = {
+    "side_tree_knee_um": 32.0,
+    "side_tree_knee_powers": (1.0, 1.0),
+    "side_tree_held_um": (0.0, 1e6),
+    "side_tree_meander_um": 0.0,
+    "side_tree_keep_um": 23.5,
+    "side_tree_end_apart": 0.0,
+    "side_tree_end_turn_deg": 0.0,
+    "side_tree_end_twin": 0.0,
+    "side_tree_taper_um": (1e6, 0.0),
+    "side_tree_zone_um": 1e6,
+    "side_tree_stem_taper_um": 1e6,
+}
+RECORD_UNDER_SIDE_TREES = [
+    "rule",
+    "rows_of_the_node_table",
+    "rows_kept",
+    "stems",
+    "rows_of_stems",
+    "meander",
+    "ends_that_went",
+    "rows_of_those_ends",
+    "rows_thinner_towards_an_end",
+    "rows_thinner_towards_the_zone",
+    "rows_of_stems_made_wider",
+]
+
+
+def test_lumens_are_drawn_apart_about_a_knee() -> None:
+    """A lumen below the knee follows the first power and one from the knee on the second:
+    with a knee of 32 um and the powers 2 and 1.5 a vessel of 24 um has 18 and one of 50 um
+    has 62.5. The law holds between the two lumens that are given, 8 and 64 um: a vessel
+    that it would make thinner than 8 um keeps 8, or its own lumen if that is less, and one
+    that it would make wider than 64 um keeps 64, or its own if that is more. A radius that
+    is no finite number stays what it is.
+
+    The law never falls. With the defaults a vessel below 32.5 um becomes thinner and one
+    above it wider, and nothing under 9 um or over 90 um changes."""
+    lumens = {6: 6, 8: 8, 12: 8, 16: 8, 24: 18, 32: 32, 50: 62.5, 56: 64, 64: 64, 72: 72}
+    radius = np.array([*lumens, np.nan, np.inf]) / 2000.0
+    made = wiring.steepened(radius, 32.0, (2.0, 1.5), (8.0, 64.0))
+    assert 2000.0 * made[:-2] == pytest.approx(list(lumens.values()), rel=1e-14)
+    assert np.isnan(made[-2]) and np.isinf(made[-1])
+    assert 2000.0 * radius[: len(lumens)] == pytest.approx(list(lumens), rel=1e-14)
+
+    lumen = np.linspace(0.5, 200.0, 4000)
+    knee, powers, held = (
+        UNDER_SIDE_TREES[f"side_tree_{name}"]
+        for name in ("knee_um", "knee_powers", "held_um")
+    )
+    drawn = 2000.0 * wiring.steepened(lumen / 2000.0, knee, powers, held)
+    assert (np.diff(drawn) >= 0.0).all()
+    assert drawn[lumen < 9.0] == pytest.approx(lumen[lumen < 9.0], rel=1e-14)
+    assert drawn[lumen > 90.0] == pytest.approx(lumen[lumen > 90.0], rel=1e-14)
+    thin, wide = (lumen > 9.5) & (lumen < 32.4), (lumen > 32.6) & (lumen < 89.0)
+    assert (drawn[thin] < lumen[thin]).all() and (drawn[wide] > lumen[wide]).all()
+
+
+def whole_displacement(
+    x: np.ndarray, y: np.ndarray, seed: int, p: dict[str, Any]
+) -> tuple[np.ndarray, np.ndarray]:
+    """By how much (mm) the meander displaces places along x and along y where nothing of it
+    fades, as the text of the rule has it: two smooth noises of the tissue, the component 7
+    of the two streams of its waviness, times ``side_tree_meander_um``."""
+    key, places = tissue.seed_key(seed), np.column_stack([x, y])
+    along_x, along_y = (
+        tissue.waves(key, tissue.STREAMS[stream], p["side_tree_meander_lengths"], component=7)
+        for stream in ("warp_x", "warp_y")
+    )
+    mm = p["side_tree_meander_um"] / 1000.0
+    return mm * tissue.noise(places, along_x), mm * tissue.noise(places, along_y)
+
+
+def moved_by_the_text(
+    x: np.ndarray, y: np.ndarray, of_eye: Layers, anat: dict[str, Any], p: dict[str, Any]
+) -> tuple[np.ndarray, np.ndarray]:
+    """Where places of an eye come to lie by the meander of its drawn vessels, as the text
+    of the rule has it: a place takes the share 3 t^2 - 2 t^3 of the whole displacement,
+    where t is its distance from the nearer of the avascular zone and the nerve head over
+    that of the fading, held between 0 and 1."""
+    disc_x, disc_y = anat["disc"]
+    from_the_zone = np.hypot(x, y) - of_eye.zone_radius(np.arctan2(y, x))
+    from_the_head = np.hypot(x - disc_x, y - disc_y) - anat["disc_radius"]
+    t = np.minimum(from_the_zone, from_the_head) / p["side_tree_meander_fade"]
+    t = np.clip(t, 0.0, 1.0)
+    share = 3.0 * t**2 - 2.0 * t**3
+    by_x, by_y = whole_displacement(x, y, of_eye.seed, p)
+    return x + share * by_x, y + share * by_y
+
+
+def meander_of(of_eye: Layers, anat: dict[str, Any], um: float) -> wiring.Meander:
+    """The meander of an eye with the lengths and the fading of the defaults."""
+    p = UNDER_SIDE_TREES
+    return wiring.Meander(
+        tissue.seed_key(of_eye.seed),
+        um,
+        p["side_tree_meander_lengths"],
+        p["side_tree_meander_fade"],
+        of_eye,
+        anat["disc"],
+        anat["disc_radius"],
+    )
+
+
+def test_the_drawn_vessels_wind_by_two_smooth_noises_of_the_tissue(young_eye: Eye) -> None:
+    """The map by which the drawn vessels of an eye wind is the one of its text: a place is
+    displaced along x and along y by two smooth noises, each of 12 um in the root mean square.
+    A place in the avascular zone or on the nerve head stays where it is, to the bit; one
+    that lies 0.3 mm and more from both has all of the displacement, and between the two it
+    comes in. Where an eye has no contour of the zone the displacement fades towards the fovea.
+    With 0 um nothing is displaced, and neither landmark is read."""
+    state, nodes = young_eye
+    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
+    draws = np.random.default_rng(5)
+    x, y = np.vstack(
+        [
+            draws.uniform(-1.2, 1.2, (3000, 2)),
+            draws.uniform(-1.5, 1.5, (3000, 2)) + anat["disc"],
+            draws.uniform(-9.0, 9.0, (20_000, 2)),
+        ]
+    ).T
+    to_x, to_y = meander_of(of_eye, anat, 12.0).moved(x, y)
+    by_text = moved_by_the_text(x, y, of_eye, anat, UNDER_SIDE_TREES)
+    assert to_x == pytest.approx(by_text[0], rel=0, abs=1e-14)
+    assert to_y == pytest.approx(by_text[1], rel=0, abs=1e-14)
+
+    from_the_zone = np.hypot(x, y) - of_eye.zone_radius(np.arctan2(y, x))
+    disc_x, disc_y = anat["disc"]
+    from_the_head = np.hypot(x - disc_x, y - disc_y) - anat["disc_radius"]
+    for inside in (from_the_zone <= 0.0, from_the_head <= 0.0):
+        assert inside.sum() > 100
+        assert np.array_equal(to_x[inside], x[inside])
+        assert np.array_equal(to_y[inside], y[inside])
+    whole = np.minimum(from_the_zone, from_the_head) >= 0.3
+    for to, at in ((to_x, x), (to_y, y)):
+        assert np.sqrt(np.mean((to - at)[whole] ** 2)) == pytest.approx(0.012, rel=0.03)
+
+    class WithoutAZone(Layers):
+        """The layer model of the eye, whose retina is nowhere thin enough for a zone."""
+
+        def zone_radius(self, theta: Any, *more: Any) -> np.ndarray:
+            return np.full(np.shape(theta), np.nan)
+
+    near = np.array([0.0, 0.15, 0.3, 0.6]), np.zeros(4)
+    whole_of_it = whole_displacement(*near, SEED, UNDER_SIDE_TREES)
+    without = meander_of(WithoutAZone.of_state(state), anat, 12.0).moved(*near)
+    for to, at, by in zip(without, near, whole_of_it):
+        assert to - at == pytest.approx(np.array([0.0, 0.5, 1.0, 1.0]) * by, abs=1e-15)
+
+    nowhere = {"disc": (np.nan, np.nan), "disc_radius": np.nan}
+    still = meander_of(of_eye, nowhere, 0.0)
+    assert np.array_equal(still.moved(x, y), [x, y]) and not still.change(x, y).any()
+
+
+def test_the_map_of_the_tissue_folds_nowhere_where_it_changes_by_less_than_one(
+    young_eye: Eye,
+) -> None:
+    """``Meander.change`` is how much the displacement changes from place to place, the
+    greatest singular value of its derivative: it is held against differences over 20 nm,
+    where nothing fades and where the displacement fades towards the nerve head. (Towards the
+    zone it leaves the wobble of the contour out and is off by a few hundredths.)
+
+    With the default 12 um it is below 1 everywhere, and the map is one-to-one: of a lattice
+    of places 0.02 mm apart over 8 x 8 mm, which holds the avascular zone, no triangle of
+    neighbours turns over, so that no two lines that do not cross come to cross. With 30 um
+    it passes 1, and triangles do turn over."""
+    state, nodes = young_eye
+    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
+    draws, half = np.random.default_rng(6), 1e-5
+    x, y = np.vstack(
+        [
+            draws.uniform(-1.5, 1.5, (3000, 2)) + anat["disc"],
+            draws.uniform(-9.0, 9.0, (10_000, 2)),
+        ]
+    ).T
+    from_the_head = np.hypot(x - anat["disc"][0], y - anat["disc"][1]) - anat["disc_radius"]
+    # not at the two circles at which the fading begins and ends, nor beside the zone
+    smooth = (np.abs(from_the_head) > 1e-4) & (np.abs(from_the_head - 0.3) > 1e-4)
+    x, y = (column[smooth & (np.hypot(x, y) > 1.0)] for column in (x, y))
+    winds = meander_of(of_eye, anat, 12.0)
+
+    def displaced(at_x: np.ndarray, at_y: np.ndarray) -> np.ndarray:
+        return np.stack(winds.moved(at_x, at_y)) - np.stack([at_x, at_y])
+
+    by_x = (displaced(x + half, y) - displaced(x - half, y)) / (2.0 * half)
+    by_y = (displaced(x, y + half) - displaced(x, y - half)) / (2.0 * half)
+    of_places = np.linalg.norm(np.stack([by_x, by_y], axis=-1).transpose(1, 0, 2), 2, (1, 2))
+    change = winds.change(x, y)
+    assert change == pytest.approx(of_places, abs=1e-7) and 0.5 < change.max() < 0.9
+
+    lattice = np.meshgrid(np.arange(-7.0, 1.0, 0.02), np.arange(-4.0, 4.0, 0.02))
+
+    def turned_over(um: float) -> int:
+        """How many triangles of neighbours of the lattice turn over by the map: a place
+        with the one to its right and the one above it, and the two with the fourth corner."""
+        moved = meander_of(of_eye, anat, um).moved(*(at.ravel() for at in lattice))
+        at = np.stack(moved).reshape(2, *lattice[0].shape)
+        here, right, above, across = (
+            at[:, :-1, :-1],
+            at[:, :-1, 1:],
+            at[:, 1:, :-1],
+            at[:, 1:, 1:],
+        )
+
+        def area(one: np.ndarray, two: np.ndarray, three: np.ndarray) -> np.ndarray:
+            (ax, ay), (bx, by) = two - one, three - one
+            return ax * by - ay * bx
+
+        areas = np.stack([area(here, right, above), area(across, above, right)])
+        return int((areas <= 0.0).sum())
+
+    assert turned_over(12.0) == 0 < turned_over(30.0)
+
+
+# A vessel that is drawn by its corners: its type, its lumen (um) and the corners (mm).
+Line = tuple[int, float, list[tuple[float, float]]]
+Lines = dict[str, Line]
+
+
+def by_corners(
+    vessels: Lines, piece: float = 0.02
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
+    """Vessels that are drawn by their corners, in straight pieces of ``piece`` mm, as the
+    columns of a node table that the rule of the ends reads, and the rows of every vessel
+    from its beginning to its tip. A vessel whose first corner is a node of an earlier one of
+    its type hangs on that node; any other begins with a root of its own, which is none of
+    its rows."""
+    x: list[float] = []
+    y: list[float] = []
+    parent: list[int] = []
+    radius: list[float] = []
+    vtype: list[int] = []
+    rows: dict[str, np.ndarray] = {}
+
+    def add(at: tuple[float, float], up: int, lumen: float, kind: int) -> int:
+        for column, value in zip(
+            (x, y, parent, radius, vtype), (*at, up, lumen / 2000, kind)
+        ):
+            column.append(value)
+        return len(x) - 1
+
+    for name, (kind, lumen, corners) in vessels.items():
+        course = []
+        for (x0, y0), (x1, y1) in zip(corners, corners[1:]):
+            parts = round(math.hypot(x1 - x0, y1 - y0) / piece)
+            shares = [part / parts for part in range(1, parts + 1)]
+            course += [(x0 + (x1 - x0) * s, y0 + (y1 - y0) * s) for s in shares]
+        first = corners[0]
+        there = [
+            row
+            for row in range(len(x))
+            if vtype[row] == kind and math.hypot(x[row] - first[0], y[row] - first[1]) < 1e-9
+        ]
+        up = there[0] if there else add(first, -1, lumen, kind)
+        own = []
+        for at in course:
+            up = add(at, up, lumen, kind)
+            own.append(up)
+        rows[name] = np.array(own)
+    columns_of = {
+        "x": np.array(x),
+        "y": np.array(y),
+        "parent": np.array(parent),
+        "radius": np.array(radius),
+        "vtype": np.array(vtype),
+    }
+    return columns_of, rows
+
+
+# What goes of an end: vessels that are drawn by hand, how many mm of each stay where not the
+# whole of it does, and how many ends go because they run into another vessel, turn round, or
+# run beside another. An artery comes up and forks at (1, 0): a branch goes straight on from
+# there, and a wide arm of 2.2 mm leaves to the side, so that the branch has an end of its
+# own. Most vessels lie on a lattice of 0.02 mm, and no node lies at a distance on which a
+# rule turns.
+TO_THE_FORK: Lines = {
+    "below": (ARTERY, 40.0, [(1.0, -2.0), (1.0, 0.0)]),
+    "arm": (ARTERY, 40.0, [(1.0, 0.0), (3.0, -1.0)]),
+}
+
+
+def a_branch(*corners: tuple[float, float]) -> Lines:
+    """The artery up to its fork, its arm, and a branch of 20 um from (1, 0) through the
+    corners that are given."""
+    return {**TO_THE_FORK, "branch": (ARTERY, 20.0, [(1.0, 0.0), *corners])}
+
+
+def across(y: float, lumen: float) -> Line:
+    """A vein that runs across, ``y`` mm above the fork."""
+    return (VEIN, lumen, [(0.0, y), (3.0, y)])
+
+
+def types_exchanged(vessels: Lines) -> Lines:
+    """The same vessels, the arteries as veins and the veins as arteries."""
+    return {
+        name: (ARTERY + VEIN - kind, lumen, corners)
+        for name, (kind, lumen, corners) in vessels.items()
+    }
+
+
+STRAIGHT = a_branch((1.0, 1.0))
+ENDS: dict[str, tuple[Lines, dict[str, float], tuple[int, int, int]]] = {
+    "it runs into a wider vein": (
+        {**STRAIGHT, "vein": across(1.05, 30.0)},
+        {"branch": 0.92},
+        (1, 0, 0),
+    ),
+    "it runs into a thinner vein": ({**STRAIGHT, "vein": across(1.05, 15.0)}, {}, (0, 0, 0)),
+    "an artery runs into a vein as wide": (
+        {**STRAIGHT, "vein": across(1.05, 20.0)},
+        {"branch": 0.92},
+        (1, 0, 0),
+    ),
+    "a vein runs into an artery as wide": (
+        types_exchanged({**STRAIGHT, "other": across(1.05, 20.0)}),
+        {},
+        (0, 0, 0),
+    ),
+    "a vein runs into a wider artery": (
+        types_exchanged({**STRAIGHT, "other": across(1.05, 30.0)}),
+        {"branch": 0.92},
+        (1, 0, 0),
+    ),
+    "its last 0.48 mm lie along a wider vein": (
+        {**STRAIGHT, "vein": (VEIN, 30.0, [(1.1, 2.0), (1.1, 0.6)])},
+        {"branch": 0.52},
+        (1, 0, 0),
+    ),
+    "its last 0.78 mm lie along a wider vein": (
+        {**STRAIGHT, "vein": (VEIN, 30.0, [(1.1, 2.0), (1.1, 0.3)])},
+        {},
+        (0, 0, 0),
+    ),
+    "it turns by a right angle 0.2 mm from its tip": (
+        a_branch((1.0, 1.0), (1.2, 1.0)),
+        {"branch": 0.98},
+        (0, 1, 0),
+    ),
+    "it turns by 30 degrees 0.2 mm from its tip": (
+        a_branch((1.0, 1.0), (1.1, 1.0 + 0.1 * math.sqrt(3.0))),
+        {},
+        (0, 0, 0),
+    ),
+    "it turns by a right angle 1 mm from its tip": (
+        a_branch((1.0, 1.0), (2.0, 1.0)),
+        {},
+        (0, 0, 0),
+    ),
+    "it leaves the vessel below by a right angle, 0.4 mm long": (
+        {
+            "below": TO_THE_FORK["below"],
+            "goes on": (ARTERY, 40.0, [(1.0, 0.0), (1.0, 3.0)]),
+            "branch": (ARTERY, 20.0, [(1.0, 0.0), (1.4, 0.0)]),
+        },
+        {"branch": 0.0},
+        (0, 1, 0),
+    ),
+    "it runs 0.1 mm beside a longer artery": (
+        {**STRAIGHT, "longer": (ARTERY, 20.0, [(1.1, 0.1), (1.1, 3.0)])},
+        {"branch": 0.0},
+        (0, 0, 1),
+    ),
+    "it runs 0.2 mm beside a longer artery": (
+        {**STRAIGHT, "longer": (ARTERY, 20.0, [(1.2, 0.1), (1.2, 3.0)])},
+        {},
+        (0, 0, 0),
+    ),
+    "less than 0.25 mm of it would stay": (
+        {**a_branch((1.0, 0.3)), "vein": across(0.35, 30.0)},
+        {"branch": 0.0},
+        (1, 0, 0),
+    ),
+    "more than 0.25 mm of it stay": (
+        {**a_branch((1.0, 0.4)), "vein": across(0.45, 30.0)},
+        {"branch": 0.32},
+        (1, 0, 0),
+    ),
+    "both arms of its fork go, and then its own end": (
+        {
+            **STRAIGHT,
+            "to the left": (ARTERY, 20.0, [(1.0, 1.0), (0.88, 1.16)]),
+            "to the right": (ARTERY, 20.0, [(1.0, 1.0), (1.12, 1.16)]),
+            "vein": across(1.09, 30.0),
+        },
+        {"to the left": 0.0, "to the right": 0.0, "branch": 0.96},
+        (3, 0, 0),
+    ),
+}
+REASONS = ("met", "turned", "beside")
+# The three numbers of the rule of the ends, in the order of its arguments.
+ENDS_GO_BY = {
+    name: UNDER_SIDE_TREES[f"side_tree_end_{name}"] for name in ("apart", "turn_deg", "twin")
+}
+
+
+@pytest.mark.parametrize("why", list(ENDS))
+def test_an_end_of_a_kept_vessel_goes_where_it_meets_turns_or_runs_beside(why: str) -> None:
+    """What goes of the ends of vessels that are drawn by hand, in mm. An end that runs into
+    a vessel of the other type nearer than 0.12 mm goes as far as it is that near, where the
+    other is the wider, and of two as wide the artery's goes; one that lies along the other
+    for more than 0.55 mm stays. An end that turns by more than 48 degrees within its last
+    0.55 mm, against its direction 0.32 mm farther up, goes up to the turn; the way farther up
+    is followed past the fork, so a short branch that leaves at a right angle has turned too.
+    One that runs nearer than 0.13 mm beside another vessel of its type over a good part of
+    its length goes whole, the first 0.22 mm from its fork not counted. An end of which less
+    than 0.25 mm would stay goes whole. And the ends that are left are looked at again: where
+    both arms of a fork have gone, the vessel that bore them has an end of its own.
+
+    With 0 in the place of the number of a reason no end goes for it. The vessels in any
+    other order of their rows lose the same rows, and what the rule is given stays as it
+    was."""
+    vessels, left, counts = ENDS[why]
+    given, rows = by_corners(vessels)
+    before = {name: column.copy() for name, column in given.items()}
+    every = np.ones(len(given["x"]), dtype=bool)
+    stays, went = wiring.shortened(**given, kept=every, **ENDS_GO_BY)
+    assert went == dict(zip(REASONS, counts))
+    for name in vessels:
+        of_it = stays[rows[name]]
+        # what stays of a vessel is its beginning
+        assert not (np.diff(of_it.astype(int)) > 0).any(), name
+        mm = 0.02 * of_it.sum() if name in left else 0.0
+        assert mm == pytest.approx(left.get(name, 0.0), abs=1e-9), name
+        assert of_it.all() == (name not in left), name
+    assert every.all() and stays[given["parent"] < 0].all()
+    for name, column in before.items():
+        assert np.array_equal(given[name], column), name
+
+    for reason, number, count in zip(REASONS, ENDS_GO_BY, counts):
+        without, less = wiring.shortened(**given, kept=every, **{**ENDS_GO_BY, number: 0.0})
+        assert less[reason] == 0 and (without.all() or not count)
+
+    order = np.random.default_rng(4).permutation(len(every))
+    moved_to = np.argsort(order)
+    moved = {name: column[order] for name, column in given.items()}
+    above = moved["parent"]
+    moved["parent"] = np.where(above >= 0, moved_to[np.maximum(above, 0)], -1)
+    again, counted_again = wiring.shortened(**moved, kept=every, **ENDS_GO_BY)
+    assert np.array_equal(again, stays[order]) and counted_again == went
+
+
+def test_a_kept_vessel_thins_towards_its_ends() -> None:
+    """A kept row has at most the lumen that is given for an end and so much more for every
+    mm of its way on, by the longest way along the kept vessels: with 20 um at an end and 10
+    um per mm a row 1.5 mm before the farthest end has 35 um at the most, where the vessel
+    forks into an arm of 1 mm and one of 0.5 mm. A row that is thinner already stays as it
+    is. A root keeps its lumen, and so does a row that is not kept, whose way does not count
+    for the kept row on which it hangs."""
+    given, rows = by_corners(
+        {
+            "stem": (ARTERY, 60.0, [(0.0, 0.0), (1.0, 0.0)]),
+            "long arm": (ARTERY, 60.0, [(1.0, 0.0), (1.0, 1.0)]),
+            "short arm": (ARTERY, 60.0, [(1.0, 0.0), (1.0, -0.5)]),
+            "not kept": (ARTERY, 60.0, [(1.0, -0.5), (1.0, -4.5)]),
+        },
+        piece=0.5,
+    )
+    given["radius"][rows["long arm"][0]] = 0.011
+    kept = np.ones(len(given["x"]), dtype=bool)
+    kept[rows["not kept"]] = False
+    x, y, parent, radius, _ = given.values()
+    before = radius.copy()
+    lumen = 2000.0 * wiring.tapered(x, y, parent, radius, kept, 20.0, 10.0)
+    assert lumen[rows["stem"]] == pytest.approx([35.0, 30.0], rel=1e-14)
+    assert lumen[rows["long arm"]] == pytest.approx([22.0, 20.0], rel=1e-14)
+    assert lumen[rows["short arm"]] == pytest.approx([20.0], rel=1e-14)
+    assert lumen[rows["not kept"]] == pytest.approx([60.0] * 8, rel=1e-14)
+    assert lumen[parent < 0] == pytest.approx([60.0], rel=1e-14)
+    assert np.array_equal(radius, before)
+
+
+def test_a_kept_row_is_no_wider_than_its_bound_and_than_the_row_before_it() -> None:
+    """A kept row that has a parent has at most the lumen that is given for its place, and is
+    no wider than the row before it where that has a parent: a vessel that has become thin at
+    one place does not become wide again beyond it. A root keeps its lumen, a row that hangs
+    on a root is held to its own bound alone, and a row that is not kept stays as it is. The
+    rows may stand in any order."""
+    # an artery of five rows with a side branch that is not kept, and a vein of two rows;
+    # the bound in the middle of the artery is 10 um, and beyond it there is none
+    parent = np.array([-1, 0, 1, 2, 3, 2, -1, 6])
+    lumen = np.array([80.0, 40.0, 36.0, 32.0, 6.0, 24.0, 60.0, 60.0])
+    most = np.array([1.0, np.inf, 10.0, 26.0, np.inf, 5.0, 1.0, 58.0])
+    kept = np.array([True, True, True, True, True, False, True, True])
+    expected = np.array([80.0, 40.0, 10.0, 10.0, 6.0, 24.0, 60.0, 58.0])
+    for order in (np.arange(8), np.arange(8)[::-1], np.array([4, 7, 2, 0, 5, 3, 6, 1])):
+        moved_to = np.argsort(order)
+        up = np.where(parent[order] >= 0, moved_to[np.maximum(parent[order], 0)], -1)
+        given = lumen[order] / 2000.0, kept[order], most[order] / 2000.0
+        before = [column.copy() for column in given]
+        assert 2000.0 * wiring.narrowed(up, *given) == pytest.approx(expected[order])
+        assert all(np.array_equal(one, other) for one, other in zip(given, before))
+    no_root_wider = wiring.narrowed(parent[:2], np.array([np.nan, 0.03]), kept[:2], most[:2])
+    assert np.isnan(no_root_wider[0]) and no_root_wider[1] == 0.03
+
+
+def test_a_drawn_vessel_is_thin_at_the_avascular_zone(layers: Layers) -> None:
+    """The hand-made tree, laid so that its artery runs through the avascular zone: its
+    trunk ends 1.1 mm nasal of the fovea, the next segment inside the zone and the last 0.9
+    mm temporal of the fovea. With 10 um at the contour of the zone and 40 um more for every
+    mm from it, the trunk of 80 um has what its distance from the contour allows, the second
+    row 10 um, and the last, whose own 24 um are allowed at its place, no more than the row
+    before it. The bound is one of the lumen in an eye of average calibre, so that of a vein
+    of this eye, whose veins are half as wide, is half as large. The places, the stems and
+    everything else of the table stay; and a vessel that is thin enough stays as it is."""
+    nodes, row = by_hand(TREE)
+    nodes["x"] = 2.1 - (nodes["x"] - CORNER[0])
+    nodes["y"] = nodes["y"] - CORNER[1]
+    under = {**BY_HAND, **NOTHING_MORE}
+    held = {**under, "side_tree_zone_um": 10.0, "side_tree_zone_rise_um": 40.0}
+    as_wide = wiring.drawn_with_side_trees(nodes, layers, under)
+    thin = wiring.drawn_with_side_trees(nodes, layers, held)
+    lumen = dict(zip(thin["segment"], 2000.0 * thin["radius"]))
+    nasal, temporal = layers.zone_radius(np.array([0.0, np.pi]))
+    assert 0.1 < nasal < 0.9 and 0.1 < temporal < 0.9
+    assert lumen[row["trunk"]] == pytest.approx(10.0 + 40.0 * (1.1 - nasal), rel=1e-12)
+    assert lumen[row["trunk"]] < 80.0 and 24.0 < 10.0 + 40.0 * (0.9 - temporal)
+    assert lumen[row["on"]] == lumen[row["end"]] == pytest.approx(10.0, rel=1e-12)
+    beside = math.hypot(1.1, 1.0) - layers.zone_radius(np.array([math.atan2(-1.0, 1.1)]))[0]
+    assert lumen[row["v1"]] == pytest.approx(0.5 * (10.0 + 40.0 * beside), rel=1e-12)
+    assert lumen[row["v1"]] < 0.5 * 80.0 and math.isclose(lumen[row["root"]], 80.0)
+    record = thin.attrs["drawn"]
+    assert record["rows_thinner_towards_the_zone"] == 4
+    assert record["rows_thinner_towards_an_end"] == 0
+    assert as_wide.attrs["drawn"]["rows_thinner_towards_the_zone"] == 0
+    for name in set(DRAWN_COLUMNS) - {"radius"}:
+        assert np.array_equal(thin[name], as_wide[name]), name
+
+
+def test_the_main_stem_at_the_end_of_a_kept_vessel_begins_with_its_lumen(
+    layers: Layers,
+) -> None:
+    """With the numbers that do nothing more, the drawn table of the hand-made tree is that
+    of kept segments and stems, but for the record. With a stem that thins by 64 um per mm
+    from the end of a kept vessel, two stems of the tree begin with the lumen of that end:
+    the arterial one that is added at the end of the kept artery, which forks, and the venous
+    one. Along each the widest row that hangs there goes on, over the fork in the wider of
+    the two arms, and has the lumen of the end less 64 um for every mm of its way, until the
+    lumen of its blood is the wider. The other arm keeps its lumens, and so do the stems that
+    leave a kept vessel which goes on.
+
+    A stem of the vein is held to lumens as they are drawn: its end has 40 um, half of what
+    it would have in an eye of average calibre."""
+    tree = {
+        **TREE,
+        "s1": ("end", 3.0, 1 / 16, 1.0, 16.0, ARTERY, 30),
+        "s2": ("s1", 3.0 + 1 / 16, 1 / 16, 0.75, 14.0, ARTERY, -1),
+        "s3": ("s1", 3.0 - 1 / 32, 1 / 16, 0.25, 10.0, ARTERY, 31),
+        "s4": ("s2", 3.0 + 1 / 8, 1 / 16, 0.75, 14.0, ARTERY, 32),
+    }
+    nodes, row = by_hand(tree)
+    before = nodes.copy(deep=True)
+    plain = wiring.drawn_table(nodes, layers, {**BY_HAND, "keep_um": (23.5, 23.5)})
+    under = {**BY_HAND, **NOTHING_MORE, "stems": 1}
+    same = wiring.drawn_with_side_trees(nodes, layers, under)
+    for name in DRAWN_COLUMNS:
+        assert same[name].to_numpy() == pytest.approx(plain[name].to_numpy(), rel=1e-14), name
+    record = dict(same.attrs["drawn"])
+    assert list(record) == RECORD_UNDER_SIDE_TREES
+    assert record.pop("rule") == "stems with side trees"
+    assert record.pop("meander") == {"farthest_mm": 0.0, "greatest_change": 0.0}
+    assert record.pop("ends_that_went") == dict.fromkeys(REASONS, 0)
+    for name in RECORD_UNDER_SIDE_TREES[-4:]:
+        assert record.pop(name) == 0, name
+    assert {"rule": "stems", **record} == plain.attrs["drawn"]
+
+    eased = wiring.drawn_with_side_trees(
+        nodes, layers, {**under, "side_tree_stem_taper_um": 64.0}
+    )
+    pd.testing.assert_frame_equal(nodes, before, check_exact=True)
+    for name in set(DRAWN_COLUMNS) - {"radius"}:
+        assert eased[name].to_numpy().tobytes() == same[name].to_numpy().tobytes(), name
+    lumen, by_blood = 2000.0 * eased["radius"], 2000.0 * same["radius"]
+    segment, along = columns(eased, "segment", "along")
+    main = {"s1": 24.0, "s2": 24.0, "w1": 40.0, "w2": 40.0}
+    moved = np.zeros(len(eased), dtype=bool)
+    for name, at_the_end in main.items():
+        of_it = segment == row[name]
+        moved |= of_it
+        assert of_it.sum() in (1, 2), name
+        assert lumen[of_it].tolist() == pytest.approx(
+            (at_the_end - 64.0 * along[of_it]).tolist(), rel=1e-13
+        ), name
+    assert moved.sum() == eased.attrs["drawn"]["rows_of_stems_made_wider"] == 7
+    assert (lumen > by_blood)[moved].all() and (lumen == by_blood)[~moved].all()
+    assert row["s3"] in set(segment[~moved]) and row["a1"] in set(segment[~moved])
+
+    # a stem that thins faster: after the first row the lumen of its blood is the wider
+    fast = wiring.drawn_with_side_trees(
+        nodes, layers, {**under, "side_tree_stem_taper_um": 256.0}
+    )
+    first = (segment == row["s1"]) & (along == 1 / 32)
+    assert 2000.0 * fast["radius"][first].iloc[0] == pytest.approx(24.0 - 8.0, rel=1e-13)
+    rest = np.isin(segment, [row["s1"], row["s2"]]) & ~first
+    assert (fast["radius"] == same["radius"])[rest].all()
+
+
+def test_the_lumen_of_a_stem_follows_vessels_that_are_not_thinned_yet(layers: Layers) -> None:
+    """The law of lumen against flow, by which a stem thins with its blood, is read from the
+    lumens that the first step gives, and not from those of vessels that are thinned towards
+    their ends. Here a kept twig of 28 um carries less than a vessel of 16 um that leaves the
+    root, so by the law that vessel has 28 um; and it has them where every kept vessel is
+    held to 20."""
+    tree: dict[str, Row] = {
+        "root": (None, 0.0, 0.0, 4.0, 40.0, ARTERY, 1),
+        "kept": ("root", 1.0, 0.0, 2.0, 24.0, ARTERY, 2),
+        "wide": ("kept", 2.0, 0.0, 0.75, 28.0, ARTERY, 3),
+        "from_root": ("root", 0.0, 1 / 16, 1.0, 16.0, ARTERY, 5),
+    }
+    nodes, row = by_hand(tree)
+    held = {**BY_HAND, **NOTHING_MORE, "side_tree_taper_um": (20.0, 0.0)}
+    drawn = wiring.drawn_with_side_trees(nodes, layers, held)
+    lumen = dict(zip(drawn["segment"], 2000.0 * drawn["radius"]))
+    assert [lumen[row[name]] for name in ("kept", "wide")] == pytest.approx([20.0, 20.0])
+    assert drawn["role"].tolist() == [KEPT, KEPT, KEPT, STEM, STEM]
+    assert lumen[row["from_root"]] == pytest.approx(28.0, rel=1e-13)
+
+
+def ends_by_the_text(
+    x: np.ndarray,
+    y: np.ndarray,
+    parent: np.ndarray,
+    radius: list[float],
+    vtype: np.ndarray,
+    kept: list[bool],
+    p: dict[str, Any],
+) -> tuple[list[bool], dict[str, int]]:
+    """Which kept rows of a node table stay when ends go, by the rule as its text has it, one
+    end after the other, and how many ends went for each reason."""
+    apart, turn, twin = (p[f"side_tree_end_{name}"] for name in ("apart", "turn_deg", "twin"))
+    kept = list(kept)
+    counts = dict.fromkeys(REASONS, 0)
+    for _ in range(8):
+        drawn = [row for row in range(len(x)) if kept[row] and parent[row] >= 0]
+        children = [0] * len(x)
+        for row in drawn:
+            children[parent[row]] += 1
+        # the axes of either type as points at most 10 um apart
+        points: dict[int, list[tuple[float, float]]] = {ARTERY: [], VEIN: []}
+        owner: dict[int, list[int]] = {ARTERY: [], VEIN: []}
+        for row in drawn:
+            up, kind = parent[row], int(vtype[row])
+            parts = max(1, math.ceil(math.hypot(x[row] - x[up], y[row] - y[up]) / 0.010))
+            for part in range(parts):
+                share = part / parts
+                points[kind].append(
+                    (x[row] + share * (x[up] - x[row]), y[row] + share * (y[up] - y[row]))
+                )
+                owner[kind].append(row)
+        near_to = {kind: cKDTree(np.array(points[kind])) for kind in (ARTERY, VEIN)}
+        goes: list[list[int]] = []
+        for tip in drawn:
+            if children[tip]:
+                continue
+            # the way up from the tip, and the fork at which the end begins
+            way, long, fork, row = [tip], [0.0], None, tip
+            while long[-1] < 1.6 and parent[row] >= 0:
+                up = int(parent[row])
+                long.append(long[-1] + math.hypot(x[row] - x[up], y[row] - y[up]))
+                way.append(up)
+                if fork is None and children[up] > 1:
+                    fork = len(way) - 1
+                row = up
+            end = len(way) - 1 if fork is None else fork
+            course = [(float(x[row]), float(y[row])) for row in way]
+            kind, other = int(vtype[tip]), ARTERY + VEIN - int(vtype[tip])
+
+            def heading(at: float, half: float) -> float:
+                """The direction towards the tip about a place of the way."""
+                at_x, at_y = zip(*course)
+                one, two = (
+                    (np.interp(where, long, at_x), np.interp(where, long, at_y))
+                    for where in (at - half, at + half)
+                )
+                return math.atan2(one[1] - two[1], one[0] - two[0])
+
+            went, why = 0, ""
+            if apart > 0:
+                away = near_to[other].query(course[:end])[0]
+                near = 0
+                while near < end and away[near] < apart:
+                    near += 1
+                at_the_tip = near_to[other].query_ball_point(course[0], away[0] * (1 + 1e-12))
+                widest = max(radius[owner[other][point]] for point in at_the_tip)
+                thinner = radius[tip] < widest or (radius[tip] == widest and kind == ARTERY)
+                if near and long[near] < 0.55 and thinner:
+                    went, why = near, "met"
+            if turn > 0 and long[end] > 0.12 and long[-1] > 0.45:
+                places = np.arange(0.03, min(0.55, long[end], long[-1] - 0.42), 0.02)
+                turned = [
+                    abs(
+                        math.remainder(
+                            heading(at, 0.03) - heading(at + 0.32, 0.08), 2 * math.pi
+                        )
+                    )
+                    for at in places
+                ]
+                in_a_turn = [k for k, by in enumerate(turned) if by > math.radians(turn)]
+                if in_a_turn:
+                    last = in_a_turn[-1]
+                    while last + 1 < len(places) and turned[last + 1] > math.radians(
+                        turn / 2
+                    ):
+                        last += 1
+                    up_to = min(sum(one < places[last] for one in long), end)
+                    if up_to > went:
+                        went, why = up_to, "turned"
+            if twin > 0 and long[end] > 0.5:
+                own, along = set(way[:end]), 0.0
+                for k in range(end):
+                    others = near_to[kind].query_ball_point(course[k], twin)
+                    beside = any(owner[kind][point] not in own for point in others)
+                    if beside and math.dist(course[k], course[end]) > 0.22:
+                        along += long[k + 1] - long[k]
+                if along > 0.25 and along > 0.45 * max(long[end] - 0.22, 0.1):
+                    went, why = end, "beside"
+            if went:
+                if fork is not None and long[end] - long[went] < 0.25:
+                    went = end
+                goes.append(way[:went])
+                counts[why] += 1
+        if not goes:
+            break
+        for rows in goes:
+            for row in rows:
+                kept[row] = False
+    return kept, counts
+
+
+def under_side_trees_by_the_text(
+    nodes: pd.DataFrame, of_eye: Layers, p: dict[str, Any]
+) -> dict[str, Any]:
+    """The drawn table of a field with side trees by the rule as the text of its eight steps
+    has it: the columns of the table, as arrays, with the counts of its record."""
+    parent, vtype = columns(nodes, "parent", "vtype")
+    eye = nodes.attrs["anat"]["eye"]
+    factor = {ARTERY: eye["caliber"], VEIN: eye["caliber"] * eye["vein_to_artery"]}
+    count = len(nodes)
+
+    # 1: the lumens
+    knee, powers = p["side_tree_knee_um"], p["side_tree_knee_powers"]
+    least, most = p["side_tree_held_um"]
+    steep = []
+    for radius in nodes["radius"].tolist():
+        lumen = 2000.0 * radius
+        drawn = knee * (lumen / knee) ** powers[0 if lumen < knee else 1]
+        drawn = min(max(drawn, min(lumen, least)), max(lumen, most))
+        steep.append(drawn / 2000.0 if math.isfinite(radius) else radius)
+
+    # 2: the places
+    of_table = columns(nodes, "x", "y")
+    x, y = moved_by_the_text(*of_table, of_eye, nodes.attrs["anat"], p)
+    farthest = float(np.hypot(x - of_table[0], y - of_table[1]).max())
+    nodes = nodes.assign(x=x, y=y)
+
+    # 3: what is kept
+    order = wiring._levels(parent).argsort(kind="stable").tolist()
+    wide = [False] * count
+    for row in order:
+        above = parent[row]
+        wide[row] = above < 0 or (
+            wide[above] and 2000.0 * steep[row] / factor[vtype[row]] >= p["side_tree_keep_um"]
+        )
+
+    # 4: the ends that go
+    kept, went = ends_by_the_text(x, y, parent, steep, vtype, wide, p)
+
+    # 5: thinner towards the ends
+    at_an_end, per_mm = p["side_tree_taper_um"]
+    beyond = [0.0] * count
+    for row in reversed(order):
+        above = parent[row]
+        if kept[row] and above >= 0:
+            long = math.hypot(x[row] - x[above], y[row] - y[above])
+            beyond[above] = max(beyond[above], beyond[row] + long)
+    to_the_ends = [
+        (
+            min(steep[row], (at_an_end + per_mm * beyond[row]) / 2000.0)
+            if kept[row] and parent[row] >= 0
+            else steep[row]
+        )
+        for row in range(count)
+    ]
+
+    # 6: thin at the avascular zone, and no wider than the row before it
+    at_the_zone, per_mm = p["side_tree_zone_um"], p["side_tree_zone_rise_um"]
+    contour = of_eye.zone_radius(np.arctan2(y, x)).tolist()
+    drawn_with = list(to_the_ends)
+    for row in order:
+        above = parent[row]
+        if kept[row] and above >= 0:
+            outside = max(0.0, math.hypot(x[row], y[row]) - contour[row])
+            bound = factor[vtype[row]] * (at_the_zone + per_mm * outside) / 2000.0
+            before = drawn_with[above] if parent[above] >= 0 else math.inf
+            drawn_with[row] = min(drawn_with[row], bound, before)
+
+    # 7: the stems, which begin with rows that were too thin to be kept
+    made = laid_by_the_text(
+        nodes,
+        of_eye.traits["lumen"],
+        p,
+        kept,
+        [not held for held in wide],
+        steep,
+        drawn_with,
+    )
+
+    # 8: the main stem at the end of a kept vessel
+    hangs: dict[int, list[int]] = {}
+    for number, up in enumerate(made["parent"].tolist()):
+        hangs.setdefault(up, []).append(number)
+    wider = 0
+    for number in np.flatnonzero(made["role"] == KEPT).tolist():
+        if made["parent"][number] < 0 or any(
+            made["role"][one] == KEPT for one in hangs.get(number, [])
+        ):
+            continue
+        at, gone = number, 0.0
+        while at in hangs:
+            main = max(
+                hangs[at], key=lambda k: (made["radius"][k], made["x"][k], made["y"][k])
+            )
+            gone += math.hypot(
+                made["x"][main] - made["x"][at], made["y"][main] - made["y"][at]
+            )
+            eased = made["radius"][number] - p["side_tree_stem_taper_um"] * gone / 2000.0
+            if eased <= made["radius"][main]:
+                break
+            made["radius"][main] = eased
+            wider += 1
+            at = main
+    record = {
+        "ends_that_went": went,
+        "rows_of_those_ends": sum(w and not k for w, k in zip(wide, kept)),
+        "rows_thinner_towards_an_end": sum(d < s for d, s in zip(to_the_ends, steep)),
+        "rows_thinner_towards_the_zone": sum(d < s for d, s in zip(drawn_with, to_the_ends)),
+        "rows_of_stems_made_wider": wider,
+    }
+    return {**made, "record": record, "farthest_mm": farthest}
+
+
+# Other values for the 14 parameters of the rule and for the four of the stems.
+OTHER_VESSELS = {
+    "side_tree_knee_um": 26.0,
+    "side_tree_knee_powers": (1.2, 1.1),
+    "side_tree_held_um": (15.0, 60.0),
+    "side_tree_meander_um": 15.0,
+    "side_tree_meander_lengths": (0.4, 0.9),
+    "side_tree_meander_fade": 0.6,
+    "side_tree_keep_um": 18.0,
+    "side_tree_end_apart": 0.09,
+    "side_tree_end_turn_deg": 65.0,
+    "side_tree_end_twin": 0.4,
+    "side_tree_taper_um": (18.0, 20.0),
+    "side_tree_zone_um": 5.0,
+    "side_tree_zone_rise_um": 6.0,
+    "side_tree_stem_taper_um": 60.0,
+    **{name: OTHER_RULES[name] for name in OF_THE_STEMS},
+}
+
+
+@pytest.fixture(scope="module")
+def young_eye() -> Eye:
+    """An eye on a coarse plexus after 40 steps of its development: its growth state and its
+    node table, which has about 10,000 rows. A test that makes many drawn tables makes them
+    of it."""
+    state = plexus.init_state(SEED, {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0})
+    for _ in range(40):
+        plexus.step(state)
+    return state, geometry.vessel_nodes(state)
+
+
+@pytest.fixture(scope="module")
+def drawn_of_the_young_eye(young_eye: Eye) -> tuple[pd.DataFrame, pd.DataFrame, Layers]:
+    """The node table of the young eye, its drawn table under side trees with the defaults,
+    and its layer model."""
+    state, nodes = young_eye
+    of_eye = Layers.of_state(state)
+    return nodes, wiring.drawn_with_side_trees(nodes, of_eye, {}), of_eye
+
+
+@pytest.fixture(scope="module")
+def drawn_under_side_trees(
+    grown_eyes: list[Eye],
+) -> list[tuple[pd.DataFrame, pd.DataFrame, Layers]]:
+    """For each of the two grown eyes its node table, its drawn table under side trees with
+    the defaults, and its layer model."""
+    made = []
+    for state, nodes in grown_eyes:
+        of_eye = Layers.of_state(state)
+        made.append((nodes, wiring.drawn_with_side_trees(nodes, of_eye, {}), of_eye))
+    return made
+
+
+def test_the_rule_under_side_trees_does_what_its_text_says(
+    drawn_under_side_trees: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
+    drawn_of_the_young_eye: tuple[pd.DataFrame, pd.DataFrame, Layers],
+) -> None:
+    """The drawn table of a field with side trees is the table of the rule as the text of its
+    eight steps states it, one row, one end and one stem at a time: of two grown eyes with
+    the defaults, and of a young one with another value for every parameter that it reads.
+    The defaults are those that the rule was taken with, and the counts of the record are
+    those of the text. The record also says how far a row was displaced at the most and how
+    much the displacement changes at the row at which it changes most."""
+    assert {name: bed_params.PARAMS[name] for name in UNDER_SIDE_TREES} == UNDER_SIDE_TREES
+    others = {name: RULES[name] for name in OF_THE_STEMS}
+    for nodes, drawn, of_eye in drawn_under_side_trees:
+        stated = under_side_trees_by_the_text(nodes, of_eye, {**UNDER_SIDE_TREES, **others})
+        assert_as_stated(drawn, stated)
+        record = drawn.attrs["drawn"]
+        assert list(record) == RECORD_UNDER_SIDE_TREES
+        assert {name: record[name] for name in stated["record"]} == stated["record"]
+        assert record["rule"] == "stems with side trees"
+        winds = record["meander"]
+        assert winds["farthest_mm"] == pytest.approx(stated["farthest_mm"], abs=1e-12)
+        by_the_map = meander_of(of_eye, nodes.attrs["anat"], 12.0)
+        assert winds["greatest_change"] == by_the_map.change(*columns(nodes, "x", "y")).max()
+        assert 0.04 < winds["farthest_mm"] < 0.07 and 0.5 < winds["greatest_change"] < 0.8
+        assert record["rows_of_the_node_table"] == len(nodes)
+        assert (
+            record["ends_that_went"]["met"] > 10 and record["ends_that_went"]["turned"] > 100
+        )
+        assert record["rows_of_those_ends"] > 1_000
+        assert record["rows_thinner_towards_an_end"] > 500
+        assert record["rows_of_stems_made_wider"] > 500
+    nodes, _, of_eye = drawn_of_the_young_eye
+    other = wiring.drawn_with_side_trees(nodes, of_eye, OTHER_VESSELS)
+    stated = under_side_trees_by_the_text(nodes, of_eye, OTHER_VESSELS)
+    assert_as_stated(other, stated)
+    record = other.attrs["drawn"]
+    assert {name: record[name] for name in stated["record"]} == stated["record"]
+    assert min(record["ends_that_went"].values()) > 0
+    assert record["rows_thinner_towards_the_zone"] > 100
+
+
+def test_every_parameter_of_the_rule_under_side_trees_moves_the_table(
+    drawn_of_the_young_eye: tuple[pd.DataFrame, pd.DataFrame, Layers],
+) -> None:
+    """Each of the 14 parameters of the rule and each of the four of the stems changes the
+    drawn table of an eye by itself: where all have other values than their defaults, the
+    table is another one with any of them at its default. (With the defaults the bound at the
+    avascular zone holds no row of this eye, whose vessels are still far from the fovea.) The
+    other 307 parameters of the beds, all changed together, change nothing, the two of the
+    rule of stems among them that say what is kept there (``keep_um``, ``keep_radii``). The
+    switch ``stems`` is read: with it at 0 there is no such table."""
+    nodes, drawn, of_eye = drawn_of_the_young_eye
+    assert set(OTHER_VESSELS) == {*UNDER_SIDE_TREES, *OF_THE_STEMS}
+    all_other = wiring.drawn_with_side_trees(nodes, of_eye, OTHER_VESSELS)
+    for name in OTHER_VESSELS:
+        params = {**OTHER_VESSELS, name: bed_params.PARAMS[name]}
+        changed = wiring.drawn_with_side_trees(nodes, of_eye, params)
+        same = len(changed) == len(all_other) and all(
+            np.array_equal(changed[column], all_other[column]) for column in DRAWN_COLUMNS
+        )
+        assert not same, name
+    others = {
+        name: another(name, value)
+        for name, value in bed_params.PARAMS.items()
+        if name not in OTHER_VESSELS and name != "stems"
+    }
+    assert len(others) == 307 and {"keep_um", "keep_radii", "side_trees"} < set(others)
+    unmoved = wiring.drawn_with_side_trees(nodes, of_eye, others)
+    pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
+    assert unmoved.attrs == drawn.attrs
+
+
+def test_what_a_drawn_table_under_side_trees_keeps(
+    drawn_under_side_trees: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
+) -> None:
+    """What holds of the drawn table of any grown eye under side trees, asked of it directly.
+
+    A kept row is a row of the node table with its type, its tissue site and its flow to the
+    last bit. It stands beside its place there, up to a few hundredths of a mm, and has a
+    lumen of its own, which is never wider than the law makes the lumen of its row and has
+    19.2 um or more in an eye of average calibre before it is thinned. The end of every kept
+    vessel has 21.0 um at the most, and nothing is wider than 21.0 um and 30.3 um more for
+    every mm to it, nor, in an eye of average calibre, than 9.5 um and 42 um more for every
+    mm from the avascular zone. No stem begins with a row that went with an end: a stem lies
+    on rows that were too thin to be kept. No row of a stem is wider than the row on which it
+    hangs, where that is no root, and some are wider than the row of the node table on whose
+    segment they lie."""
+    for nodes, drawn, of_eye in drawn_under_side_trees:
+        x, y, parent, radius, vtype = columns(nodes, "x", "y", "parent", "radius", "vtype")
+        eye = nodes.attrs["anat"]["eye"]
+        factor = np.where(
+            vtype == VEIN, eye["caliber"] * eye["vein_to_artery"], eye["caliber"]
+        )
+        law = wiring.steepened(radius, 32.5, (1.03, 1.39), (9.0, 90.0))
+        role, node, segment, up, lumen = columns(
+            drawn, "role", "node", "segment", "parent", "radius"
+        )
+        kept, stems = np.flatnonzero(role == KEPT), np.flatnonzero(role == STEM)
+        rows = node[kept]
+        for name in ("vtype", "site", "flow"):
+            held = nodes[name].to_numpy()[rows]
+            assert drawn[name].to_numpy()[kept].tobytes() == held.tobytes(), name
+        has_parent = parent[rows] >= 0
+        assert (lumen[kept] <= law[rows])[has_parent].all()
+        with np.errstate(invalid="ignore"):
+            assert (2000.0 * law[rows] / factor[rows] >= 19.2)[has_parent].all()
+        assert 0.2 < len(rows) / len(nodes) < 0.5
+
+        # beside its place in the node table
+        at_x, at_y = columns(drawn, "x", "y")
+        beside = np.hypot(at_x[kept] - x[rows], at_y[kept] - y[rows])
+        assert beside.max() <= drawn.attrs["drawn"]["meander"]["farthest_mm"] < 0.07
+        assert 0.012 < np.sqrt(np.mean(beside**2)) < 0.02
+
+        # by the avascular zone, on the line from the fovea
+        contour = of_eye.zone_radius(np.arctan2(at_y[kept], at_x[kept]))
+        outside = np.maximum(np.hypot(at_x[kept], at_y[kept]) - contour, 0.0)
+        bound = factor[rows] * (9.5 + 42.0 * outside) / 2000.0
+        assert (lumen[kept] <= bound * (1 + 1e-12))[has_parent].all()
+
+        # towards an end: at most 21.0 um there and 30.3 um more per mm up from it
+        goes_on = np.bincount(up[kept][up[kept] >= 0], minlength=len(drawn))[kept] > 0
+        ends = kept[~goes_on & has_parent]
+        assert len(ends) > 200 and 2000.0 * lumen[ends].max() <= 21.0 * (1 + 1e-12)
+        above = up[kept][has_parent]
+        long = np.hypot(
+            at_x[kept][has_parent] - at_x[above], at_y[kept][has_parent] - at_y[above]
+        )
+        rises = 2000.0 * (lumen[above] - lumen[kept][has_parent])
+        thinned = lumen[above] < law[node[above]] * (1 - 1e-12)
+        assert (
+            thinned.sum() > 200
+            and (rises[thinned] <= 30.3 * long[thinned] + 1e-9).mean() > 0.9
+        )
+
+        # the stems: on rows too thin to be kept, and not wider than what they hang on
+        on, above = segment[stems], up[stems]
+        begins = role[above] == KEPT
+        assert (2000.0 * law[on[begins]] / factor[on[begins]] < 19.2).all()
+        on_a_segment = up[above] >= 0
+        assert (lumen[stems] <= lumen[above] * (1 + 1e-12))[on_a_segment].all()
+        wider = lumen[stems] > law[on] * (1 + 1e-12)
+        assert 100 < wider.sum() <= drawn.attrs["drawn"]["rows_of_stems_made_wider"]
+        assert (2000.0 * lumen[stems]).min() >= of_eye.traits["lumen"] * (1 - 1e-12)
+
+
+def test_vessels_that_wind_cross_where_they_crossed(
+    drawn_under_side_trees: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
+) -> None:
+    """The drawn vessels of an eye wind by one map of its tissue, so they do not come to
+    cross: on the two grown eyes no drawn artery crosses an artery and no drawn vein a vein,
+    their stems among them; and of the kept vessels an artery crosses a vein where it does
+    with every row at its place in the node table, about a hundred times in an eye: on the
+    same two segments, but for a few crossings beside a row, which lie on the next segment.
+    That is held of these eyes. Vessels that nearly touch can change sides, since their
+    pieces are straight between two rows, and so can the end of a stem that lies on the axis
+    of another vessel."""
+    for nodes, drawn, _ in drawn_under_side_trees:
+        role, vtype, node, up = columns(drawn, "role", "vtype", "node", "parent")
+        hangs = np.flatnonzero(up >= 0)
+        pieces = pd.DataFrame({"a": hangs, "b": up[hangs]})
+        for vessel in (ARTERY, VEIN):
+            of_kind = np.flatnonzero(vtype[hangs] == vessel)
+            assert len(of_kind) > 10_000
+            assert pieces_that_cross(drawn, pieces, of_kind) == 0
+        kept = np.flatnonzero(role[hangs] == KEPT)
+        of_table = nodes[["x", "y"]].to_numpy()[np.maximum(node, 0)]
+        in_place = drawn.assign(x=of_table[:, 0], y=of_table[:, 1])
+        # the rows at the two ends of the artery and of the vein of every crossing
+        rows = np.column_stack([hangs, up[hangs]])[kept]
+        as_drawn, as_they_were = (
+            rows[crossing_pairs(table, pieces, kept)] for table in (drawn, in_place)
+        )
+        assert 60 < len(as_drawn) == len(as_they_were) < 150
+        alike = (as_drawn[:, None] == as_they_were[None]).all(axis=(2, 3))
+        assert alike.sum() >= len(alike) - 5
+        shared = as_drawn[:, None, :, :, None] == as_they_were[None, :, :, None, :]
+        beside = shared.any(axis=(3, 4)).all(axis=2)
+        assert beside.any(axis=0).all() and beside.any(axis=1).all()
+
+
+def test_an_eye_whose_vessels_could_come_to_cross_by_their_meander_is_refused(
+    drawn_of_the_young_eye: tuple[pd.DataFrame, pd.DataFrame, Layers], young_eye: Eye
+) -> None:
+    """How much the displacement changes from place to place goes with its size and with the
+    waves that an eye has. Where it changes by 1 mm a mm or more at a row of the node table
+    the map need not be one-to-one, and the eye is refused with these numbers: by the name of
+    the parameter, with the place and the change there, by the rule and by the plan of the
+    eye. The door of the numbers, which knows no eye, takes them. A little less is taken. A
+    node table that does not say where the nerve head of its eye lies is refused as well,
+    unless nothing is displaced."""
+    nodes, drawn, of_eye = drawn_of_the_young_eye
+    greatest = drawn.attrs["drawn"]["meander"]["greatest_change"]
+    just_one = 12.0 / greatest
+    assert 13.0 < just_one < 24.0
+    taken = {"side_tree_meander_um": 0.999 * just_one}
+    record = wiring.drawn_with_side_trees(nodes, of_eye, taken).attrs["drawn"]
+    assert record["meander"]["greatest_change"] == pytest.approx(0.999, rel=1e-9)
+    too_much = {"side_tree_meander_um": 1.001 * just_one}
+    assert wiring.side_tree_numbers(too_much)["side_tree_meander_um"] == 1.001 * just_one
+    change = meander_of(of_eye, nodes.attrs["anat"], 12.0).change(*columns(nodes, "x", "y"))
+    x, y = (nodes[name][int(np.argmax(change))] for name in ("x", "y"))
+    words = (
+        f"Parameter 'side_tree_meander_um' of the capillary beds is {1.001 * just_one}, and "
+        f"with it the drawn vessels of this eye could come to cross: at ({x:.3f}, {y:.3f}) "
+        "mm the displacement changes by 1.001 mm a mm"
+    )
+    state, _ = young_eye
+    for refuses in (
+        lambda: wiring.drawn_with_side_trees(nodes, of_eye, too_much),
+        lambda: wiring.eye_plan(state, nodes, {**too_much, "side_trees": 1}),
+    ):
+        with pytest.raises(ValueError) as refused:
+            refuses()
+        assert str(refused.value).startswith(words)
+
+    without_a_head = nodes.copy()
+    without_a_head.attrs["anat"] = {"eye": nodes.attrs["anat"]["eye"]}
+    with pytest.raises(ValueError, match="the nerve head of its eye in attrs"):
+        wiring.drawn_with_side_trees(without_a_head, of_eye, {})
+    still = {"side_tree_meander_um": 0.0}
+    unmoved = wiring.drawn_with_side_trees(without_a_head, of_eye, still)
+    rows = unmoved["node"].to_numpy()[unmoved["role"] == KEPT]
+    for name in ("x", "y"):
+        assert np.array_equal(unmoved[name][unmoved["role"] == KEPT], nodes[name][rows])
+
+
+def test_the_rule_under_side_trees_reads_no_order_of_rows_and_changes_nothing(
+    drawn_of_the_young_eye: tuple[pd.DataFrame, pd.DataFrame, Layers],
+) -> None:
+    """The rows of a node table in another order give the same drawn vessels: the same rows
+    are kept with the same lumens to the last bit, and the same stems leave them, whose blood
+    is a sum over the children of a row and can differ in its last digits. The record is the
+    same. The node table is afterwards what it was, no generator is drawn from, and the rule
+    runs while numpy raises on every floating-point event."""
+    nodes, drawn, of_eye = drawn_of_the_young_eye
+    before, numpy_before = nodes.copy(deep=True), np.random.get_state()[1].tobytes()
+    order = np.random.default_rng(12).permutation(len(nodes))
+    moved_to = np.argsort(order)
+    moved = nodes.iloc[order].reset_index(drop=True)
+    above = moved["parent"].to_numpy()
+    moved["parent"] = np.where(above >= 0, moved_to[np.maximum(above, 0)], -1)
+    moved.attrs = dict(nodes.attrs)
+    with np.errstate(all="raise"):
+        again = wiring.drawn_with_side_trees(moved, of_eye, {})
+        same = wiring.drawn_with_side_trees(nodes, of_eye, {})
+    pd.testing.assert_frame_equal(same, drawn, check_exact=True)
+    pd.testing.assert_frame_equal(nodes, before, check_exact=True)
+    assert np.random.get_state()[1].tobytes() == numpy_before
+    assert again.attrs == drawn.attrs
+
+    def by_place(table: pd.DataFrame) -> pd.DataFrame:
+        names = ["role", "vtype", "x", "y"]
+        return table.sort_values(names, kind="stable").reset_index(drop=True)
+
+    one, other = by_place(drawn), by_place(again)
+    of_kept = one["role"] == KEPT
+    for name in ("x", "y", "radius", "flow", "site"):
+        assert np.array_equal(one[name][of_kept], other[name][of_kept]), name
+        assert other[name].to_numpy() == pytest.approx(
+            one[name].to_numpy(), rel=1e-11, abs=1e-12
+        ), name
+
+
+NO_VESSELS: dict[str, tuple[dict[str, Any], str]] = {
+    "every row drawn": ({"stems": 0}, "side trees are built with stems only"),
+    "a knee of nothing": (
+        {"side_tree_knee_um": 0.0},
+        "'side_tree_knee_um' .* a lumen above 0",
+    ),
+    "a power of nothing": (
+        {"side_tree_knee_powers": (0.0, 1.39)},
+        "'side_tree_knee_powers' .* two powers above 0 and at most 10, like",
+    ),
+    "a power above 10": (
+        {"side_tree_knee_powers": (1.03, 10.5)},
+        "'side_tree_knee_powers' .* two powers above 0 and at most 10, like",
+    ),
+    "two lumens that are turned": (
+        {"side_tree_held_um": (90.0, 9.0)},
+        "'side_tree_held_um' .* from 0 up and the smaller first",
+    ),
+    "a displacement below nothing": (
+        {"side_tree_meander_um": -12.0},
+        "'side_tree_meander_um' .* a displacement from 0 um up",
+    ),
+    "waves that are turned": (
+        {"side_tree_meander_lengths": (0.7, 0.28)},
+        "'side_tree_meander_lengths' .* above 0 mm, the shorter first",
+    ),
+    "a wave of nothing": (
+        {"side_tree_meander_lengths": (0.0, 0.7)},
+        "'side_tree_meander_lengths' .* above 0 mm, the shorter first",
+    ),
+    "a displacement that comes in at once": (
+        {"side_tree_meander_fade": 0.0},
+        "'side_tree_meander_fade' .* a distance above 0 mm",
+    ),
+    "a displacement that folds the tissue of every eye": (
+        {"side_tree_meander_um": 30.0},
+        "'side_tree_meander_um' of the capillary beds is 30.0: over waves of 0.28 to 0.7 mm "
+        ".* changes by 0.48 mm a mm .* With more than 0.45 the map of the tissue folds",
+    ),
+    "waves that are too short for the displacement": (
+        {"side_tree_meander_lengths": (0.05, 0.1)},
+        "'side_tree_meander_um' .* over waves of 0.05 to 0.1 mm",
+    ),
+    "a displacement that comes in too soon": (
+        {"side_tree_meander_fade": 0.02},
+        "'side_tree_meander_um' .* a fading over 0.02 mm",
+    ),
+    "a lumen below nothing": ({"side_tree_keep_um": -1.0}, "'side_tree_keep_um'"),
+    "a distance below nothing": (
+        {"side_tree_end_apart": -0.01},
+        "'side_tree_end_apart' .* a distance from 0 to 0.5 mm",
+    ),
+    "a distance above half a millimetre": (
+        {"side_tree_end_twin": 0.51},
+        "'side_tree_end_twin' .* a distance from 0 to 0.5 mm",
+    ),
+    "more than a turn round": (
+        {"side_tree_end_turn_deg": 181.0},
+        "'side_tree_end_turn_deg' .* an angle from 0 to 180 degrees",
+    ),
+    "an end without a lumen": (
+        {"side_tree_taper_um": (0.0, 30.3)},
+        "'side_tree_taper_um' .* a lumen above 0 um and a rise from 0 um per mm up",
+    ),
+    "a vessel that widens towards its end": (
+        {"side_tree_taper_um": (21.0, -1.0)},
+        "'side_tree_taper_um'",
+    ),
+    "no lumen at the avascular zone": (
+        {"side_tree_zone_um": 0.0},
+        "'side_tree_zone_um' .* a lumen above 0 um",
+    ),
+    "a vessel that widens towards the avascular zone": (
+        {"side_tree_zone_rise_um": -1.0},
+        "'side_tree_zone_rise_um' .* a rise from 0 um per mm up",
+    ),
+    "a stem that widens": ({"side_tree_stem_taper_um": -30.3}, "'side_tree_stem_taper_um'"),
+    "a share of the stems": ({"stem_tip_share": 1.5}, "'stem_tip_share'"),
+    "an unknown name": ({"side_tree_knee": 32.5}, "Unknown parameters"),
+}
+
+
+@pytest.mark.parametrize("fault", list(NO_VESSELS))
+def test_numbers_with_which_no_vessels_are_drawn_under_side_trees_are_refused(
+    fault: str, layers: Layers
+) -> None:
+    """A number of the rule with which it says nothing is refused by the name of its
+    parameter, by the rule and by the door that a field asks before it has an eye
+    (``side_tree_numbers``), in the same words; and so are ``stems`` 0 and what the rule of
+    stems refuses. What the numbers may be at their bounds is taken."""
+    params, words = NO_VESSELS[fault]
+    nodes, _ = by_hand(TREE)
+    said = []
+    for refuses in (
+        lambda: wiring.side_tree_numbers(params),
+        lambda: wiring.drawn_with_side_trees(nodes, layers, params),
+    ):
+        with pytest.raises(ValueError, match=words) as refused:
+            refuses()
+        said.append(str(refused.value))
+    assert said[0] == said[1]
+    at_the_bounds = {
+        **NOTHING_MORE,
+        "side_tree_knee_powers": (10.0, 10.0),
+        "side_tree_held_um": (9.0, 9.0),
+        "side_tree_keep_um": 0.0,
+        "side_tree_end_apart": 0.5,
+        "side_tree_end_turn_deg": 180.0,
+        "side_tree_end_twin": 0.5,
+        "side_tree_zone_rise_um": 0.0,
+        "side_tree_stem_taper_um": 0.0,
+    }
+    assert wiring.side_tree_numbers(at_the_bounds) == bed_params.parameters(at_the_bounds)
+    assert len(wiring.drawn_with_side_trees(nodes, layers, at_the_bounds)) > 0
+
+
+@pytest.mark.parametrize("fault", list(NO_NODE_TABLES))
+def test_a_node_table_of_which_no_vessels_can_be_drawn_under_side_trees_is_refused(
+    fault: str, layers: Layers
+) -> None:
+    """What the rule of stems refuses of a node table and of a layer model, the rule under
+    side trees refuses in the same words."""
+    given, attrs, words = NO_NODE_TABLES[fault]
+    nodes = pd.DataFrame(given)
+    nodes.attrs.update(attrs)
+    with pytest.raises(ValueError, match=words):
+        wiring.drawn_with_side_trees(nodes, layers, {})
+    no_layers: Any = {"lumen": 6.5}
+    with pytest.raises(ValueError, match="from its layer model, a layers.Layers; got dict"):
+        wiring.drawn_with_side_trees(by_hand(TREE)[0], no_layers, {})
+
+
+def test_a_plan_with_side_trees_takes_the_rule_with_its_places_and_lumens(
+    young_eye: Eye,
+) -> None:
+    """With ``side_trees`` 1 the plan of an eye makes its drawn table by the rule under side
+    trees, with the layers and the parameters of the plan. Whatever rule is given or not, it
+    holds the table against the places to which the meander displaces the rows of the node
+    table, against the lumens that the law gives them, and a row of a stem against the row on
+    which it hangs.
+
+    ``EyePlan.x``, ``y`` and ``radius`` are the place and the radius with which every row of
+    the node table is drawn: the radius that of the drawn table for a kept row, and for any
+    other what the law makes of its own. They are closed to writing. Without side trees they
+    are those of the node table, under either rule. The node table keeps its own. A terminal
+    whose row has no tissue site is named by the cell of the displaced node of its segment."""
+    state, nodes = young_eye
+    untouched = nodes.copy(deep=True)
+    before = nodes["radius"].to_numpy().copy()
+    plan = wiring.eye_plan(state, nodes, {"side_trees": 1})
+    drawn = wiring.drawn_with_side_trees(nodes, plan.layers, plan.params)
+    assert plan.drawn_record == drawn.attrs["drawn"]
+    for name in DRAWN_COLUMNS[:-1]:
+        assert plan.table[name].to_numpy().tobytes() == drawn[name].to_numpy().tobytes(), name
+    in_place = columns(nodes, "x", "y")
+    winds = moved_by_the_text(*in_place, plan.layers, plan.anat, UNDER_SIDE_TREES)
+    assert plan.x == pytest.approx(winds[0], rel=0, abs=1e-14)
+    assert plan.y == pytest.approx(winds[1], rel=0, abs=1e-14)
+    law = wiring.steepened(before, 32.5, (1.03, 1.39), (9.0, 90.0))
+    kept = drawn["role"].to_numpy() == KEPT
+    rows = drawn["node"].to_numpy()[kept]
+    assert np.array_equal(plan.x[rows], drawn["x"].to_numpy()[kept])
+    assert np.array_equal(plan.y[rows], drawn["y"].to_numpy()[kept])
+    others = np.setdiff1d(np.arange(len(nodes)), rows)
+    assert np.array_equal(plan.radius[rows], drawn["radius"].to_numpy()[kept], equal_nan=True)
+    assert np.array_equal(plan.radius[others], law[others]) and len(others) > 3_000
+    assert (plan.radius[rows] < law[rows]).sum() > 100
+    for name in ("x", "y", "radius"):
+        with pytest.raises(ValueError, match="read-only"):
+            getattr(plan, name)[0] = 0.01
+        for stems in (STEMS, EVERY_ROW):
+            without = getattr(wiring.eye_plan(state, nodes, {"stems": stems}), name)
+            assert np.array_equal(without, nodes[name], equal_nan=True), name
+            assert not without.flags.writeable, name
+    pd.testing.assert_frame_equal(nodes, untouched, check_exact=True)
+
+    ends = plan.pathways["terminal"].to_numpy()
+    site, segment = columns(plan.table, "site", "segment")
+    ends = ends[site[ends] < 0]
+    at = segment[ends]
+    by_cell = tissue.hash_u64(
+        tissue.seed_key(SEED),
+        tissue.STREAMS["pathway"],
+        nodes["vtype"].to_numpy()[at],
+        *tissue.cell_names(plan.x[at], plan.y[at]),
+    )
+    names = plan.pathways.set_index("terminal")["name"][ends].to_numpy()
+    assert len(ends) > 300 and np.array_equal(names, (by_cell >> np.uint64(1)).astype(int))
+
+    # a rule of one's own is held against these places and against these lumens: those of
+    # the node table are none
+    with pytest.raises(ValueError, match="at a row of the node table has its place"):
+        wiring.eye_plan(state, nodes, {"side_trees": 1}, drawn_rule=wiring.drawn_table)
+
+    def of_displaced_rows(
+        table: pd.DataFrame, layers: Layers, params: dict[str, Any]
+    ) -> pd.DataFrame:
+        """Kept segments and stems with the lumens of the node table, where the rows of the
+        plan stand."""
+        return wiring.drawn_table(table.assign(x=plan.x, y=plan.y), layers, params)
+
+    with pytest.raises(ValueError, match="no row is wider than the row of the node table"):
+        wiring.eye_plan(state, nodes, {"side_trees": 1}, drawn_rule=of_displaced_rows)
+
+    def with_a_wide_row(by: float) -> wiring.DrawnRule:
+        """The rule with one row of a stem ``by`` times as wide as the row on which it
+        hangs, which is no root."""
+
+        def rule(table: pd.DataFrame, layers: Layers, params: dict[str, Any]) -> pd.DataFrame:
+            made = wiring.drawn_with_side_trees(table, layers, params)
+            up = made["parent"].to_numpy()
+            hangs = (made["role"] == STEM).to_numpy() & (up[np.maximum(up, 0)] >= 0)
+            one = int(np.flatnonzero(hangs)[-1])
+            made.loc[one, "radius"] = by * made["radius"][up[one]]
+            return made
+
+        return rule
+
+    with pytest.raises(
+        ValueError, match="no row of a stem is wider than the row on which it"
+    ):
+        wiring.eye_plan(state, nodes, {"side_trees": 1}, drawn_rule=with_a_wide_row(1.001))
+    taken = wiring.eye_plan(state, nodes, {"side_trees": 1}, drawn_rule=with_a_wide_row(1.0))
+    assert taken.drawn_record["rule"] == "stems with side trees"
 
 
 #######################################
@@ -1410,9 +2859,12 @@ def test_no_piece_of_a_stem_is_wider_than_its_place_in_the_node_table(
     assert on_kept.sum() > 50 and (lumen[stems][on_kept] < lumen[hangs_on[on_kept]]).any()
 
 
-def pieces_that_cross(nodes: pd.DataFrame, segments: pd.DataFrame, which: np.ndarray) -> int:
-    """How many pairs of the pieces ``which`` of a network cross in the plane without
-    a node in common: each with its two ends strictly on either side of the other."""
+def crossing_pairs(
+    nodes: pd.DataFrame, segments: pd.DataFrame, which: np.ndarray
+) -> np.ndarray:
+    """The pairs of the pieces ``which`` of a network that cross in the plane without a node
+    in common, each with its two ends strictly on either side of the other: (n, 2) places
+    in ``which``, the smaller first, in their order."""
     x, y = columns(nodes, "x", "y")
     a, b = (segments[name].to_numpy()[which] for name in ("a", "b"))
     middle = np.column_stack([(x[a] + x[b]) / 2, (y[a] + y[b]) / 2])
@@ -1431,7 +2883,13 @@ def pieces_that_cross(nodes: pd.DataFrame, segments: pd.DataFrame, which: np.nda
     crosses = (side(one, a[other]) * side(one, b[other]) < 0.0) & (
         side(other, a[one]) * side(other, b[one]) < 0.0
     )
-    return int(crosses.sum())
+    found = np.sort(np.column_stack([one, other])[crosses], axis=1)
+    return found[np.lexsort((found[:, 1], found[:, 0]))]
+
+
+def pieces_that_cross(nodes: pd.DataFrame, segments: pd.DataFrame, which: np.ndarray) -> int:
+    """How many pairs of the pieces ``which`` of a network cross (``crossing_pairs``)."""
+    return len(crossing_pairs(nodes, segments, which))
 
 
 def test_no_drawn_vessel_crosses_another_of_its_kind(field_with_stems: Any) -> None:

@@ -637,6 +637,12 @@ def of_a_box(plan: wiring.EyePlan, box: Box) -> tuple[fields.Drawn, fields.BedFi
     return drawn, fields.BedFields(plan, drawn, box, {})
 
 
+def without_a_dip(plan: wiring.EyePlan, box: Box) -> fields.BedFields:
+    """The fields of a box whose superficial bed has no dip round the avascular zone."""
+    no_dip = {"foveal_dip": (0.0, *P["foveal_dip"][1:])}
+    return fields.BedFields(plan, fields.drawn(plan, box, {}), box, no_dip)
+
+
 @pytest.fixture(scope="module")
 def fovea(eye: wiring.EyePlan) -> tuple[fields.Drawn, fields.BedFields]:
     """The drawn vessels and the fields of the grown eye about its fovea."""
@@ -1693,7 +1699,8 @@ def test_the_length_of_the_side_trees_is_taken_off_what_the_superficial_bed_is_a
     """Told the pieces of the side trees of an eye, the fields take their length near
     every cell of the lattice off what the superficial bed is asked there, and not
     below 0: a piece counts in the cell of its middle with its length, and the sums by
-    cell are smoothed by 18 passes of (1, 2, 1) / 4 along x and along y. The two deeper
+    cell are smoothed by 18 passes of (1, 2, 1) / 4 along x and along y. And the bed has
+    no dip round the avascular zone any more, whatever ``foveal_dip`` says. The two deeper
     beds are asked what they were, nothing else that the fields give is another, and
     without the call the fields are those of a field without side trees.
 
@@ -1706,6 +1713,8 @@ def test_the_length_of_the_side_trees_is_taken_off_what_the_superficial_bed_is_a
     plain = of_a_box(eye, SKEW)[1]
     x, y = places_in(SKEW, 6000, seed=5, pad=PAD)
     before = {bed: plain.length(bed, x, y) for bed in (1, 2, 3)}
+    with_a_dip, before[1] = before[1], without_a_dip(eye, SKEW).length(1, x, y)
+    assert (with_a_dip <= before[1]).all() and (with_a_dip < 0.9 * before[1]).sum() > 200
     for bed_fields in told.values():
         bed_fields.set_collecting(*NO_VENULES)
         bed_fields.set_side_trees(*pieces, PASSES)
@@ -1724,7 +1733,7 @@ def test_the_length_of_the_side_trees_is_taken_off_what_the_superficial_bed_is_a
     for mine, theirs in zip(told["skew"].axis(1, x, y), plain.axis(1, x, y)):
         np.testing.assert_array_equal(mine, theirs)
     np.testing.assert_array_equal(told["skew"].depth(1, x, y), plain.depth(1, x, y))
-    np.testing.assert_array_equal(plain.length(1, x, y), before[1])
+    np.testing.assert_array_equal(plain.length(1, x, y), with_a_dip)
 
     # the same bits in every box that holds a cell: the outermost cells of the smaller
     # box are cells inside the larger ones
@@ -1734,7 +1743,7 @@ def test_the_length_of_the_side_trees_is_taken_off_what_the_superficial_bed_is_a
     assert at_the_border.sum() > 200 and (after[1][at_the_border] > 0.0).any()
 
     # with no pass a cell is asked less by the pieces of its own cell alone, and with
-    # no piece the bed is asked what it was
+    # no piece the bed is asked what it was, without the dip
     told["skew"].set_side_trees(*pieces, 0)
     alone = told["skew"].length(1, x, y)
     np.testing.assert_allclose(
@@ -1806,17 +1815,17 @@ def test_the_length_that_side_trees_take_off_keeps_its_arithmetic(
     Told pieces that are made by hand, the fields ask the superficial bed at every
     place exactly what a second statement of the rule gives, written out here: the
     sum of the lengths by cell in the order of the pieces, 18 passes of (1, 2, 1) / 4
-    along x and then 18 along y with 0 beyond the table, and the larger of 0 and what
-    was asked less that. The same with no pass at all. The order of the two axes is
-    part of the rule: smoothed along y first the numbers are the same to twelve digits
-    and are other numbers in their last bits, at more than a tenth of the places, so
-    fields that took the passes in that order would not pass here."""
+    along x and then 18 along y with 0 beyond the table, and the larger of 0 and what is
+    asked of a bed without a dip less that. The same with no pass at all. The order of
+    the two axes is part of the rule: smoothed along y first the numbers are the same to
+    twelve digits and are other numbers in their last bits, at more than a tenth of the
+    places, so fields that took the passes in that order would not pass here."""
     assert PITCH == bed_params.PARAMS["axis_pitch"]
     pieces = pieces_by_hand(WIDE, 60_000, seed=41)
     bed_fields = of_a_box(eye, SKEW)[1]
     bed_fields.set_collecting(*NO_VENULES)
     x, y = places_in(SKEW, 6000, seed=5, pad=PAD)
-    before = bed_fields.length(1, x, y)
+    before = without_a_dip(eye, SKEW).length(1, x, y)
 
     bed_fields.set_side_trees(*pieces, PASSES)
     after = bed_fields.length(1, x, y)
@@ -2477,6 +2486,162 @@ def test_the_ring_takes_little_of_the_waviness_of_the_tissue(
 
 
 #######################
+# The outline to which vessels arrive  #
+#######################
+
+
+def a_rim_of(plan: wiring.EyePlan) -> np.ndarray:
+    """A closed line about the fovea of the kind that arriving vessels make: that of the
+    declared outline drawn in by a twentieth to a quarter of its radius, in 150 points."""
+    theta = np.linspace(-np.pi, np.pi, 150, endpoint=False)
+    inward = 0.85 + 0.1 * np.cos(3.0 * theta + 0.4)
+    radius = inward * line_radius(edge_of(plan.layers, 1), theta)
+    return np.column_stack([radius * np.cos(theta), radius * np.sin(theta)])
+
+
+def declared_as(plan: wiring.EyePlan, outline: np.ndarray) -> wiring.EyePlan:
+    """The plan of the eye with a layer model whose declared outline of the avascular zone
+    is a line that is given; the inner edges of the two deeper beds stay."""
+    of_eye = plan.layers
+
+    class Declared(type(of_eye)):  # type: ignore[misc]
+        """The layer model of the eye with another outline."""
+
+        def inner_edge(self, extra_um: float = 0.0, spacing: float = 0.032) -> np.ndarray:
+            if extra_um == 0.0:
+                return np.array(outline)
+            return of_eye.inner_edge(extra_um, spacing)
+
+    layers = copy.copy(of_eye)
+    layers.__class__ = Declared
+    changed = copy.copy(plan)
+    changed.layers = layers
+    return changed
+
+
+def test_a_rim_that_is_given_stands_in_the_place_of_the_declared_outline(
+    eye: wiring.EyePlan, fovea: tuple[fields.Drawn, fields.BedFields]
+) -> None:
+    """Told the line that the arriving vessels make about the fovea (``set_rim``), the fields
+    of a box answer everywhere as those of an eye would whose declared outline of the
+    avascular zone is that line, to the last bit, also where the length and the axis of the
+    superficial bed had been read before: its inner edge, how far places lie outside it, what
+    it may not enter, its axis along the zone, its length with the dip round the zone, the
+    share of the waviness, and the distance that the two deeper beds keep from the zone.
+
+    Nothing else is another: the inner edges of the two deeper beds, their rims, their
+    lengths, axes and depths, where they can have places, the sleeves and the superficial
+    sheet are those that they were. The line is held as a copy that is closed to writing."""
+    drawn, plain = fovea
+    rim = a_rim_of(eye)
+    given = rim.copy()
+    told = fields.BedFields(eye, drawn, FOVEA, {})
+    of_that_outline = fields.BedFields(declared_as(eye, rim), drawn, FOVEA, {})
+    turn, r = places_in((-np.pi, np.pi, 0.0, 1.0), 8000, seed=31)
+    x, y = r * np.cos(turn), r * np.sin(turn)
+    for bed_fields in (told, of_that_outline, plain):
+        bed_fields.set_collecting(*NO_VENULES)
+    before = everything(told, x, y)
+    assert not moved(before, everything(plain, x, y))
+
+    told.set_rim(given)
+    after = everything(told, x, y)
+    assert not moved(after, everything(of_that_outline, x, y))
+    assert moved(before, after) == {
+        "warp_share",
+        "length 1",
+        "outside 1",
+        *(f"barrier 1.{number}" for number in range(3)),
+        *(f"axis 1.{number}" for number in range(3)),
+        "barrier 2.0",
+        "barrier 3.0",
+    }
+    np.testing.assert_allclose(after["outside 1"], outside_of(rim, x, y), atol=1e-12)
+    inside = after["outside 1"] <= 0.0
+    let_in = inside < (before["outside 1"] <= 0.0)
+    assert inside.sum() > 500 and let_in.sum() > 200
+    assert (after["barrier 1.0"][inside] >= 1.0).all()
+    kept_deep = after["outside 1"] <= 0.015
+    assert (after["barrier 2.0"][kept_deep] >= 1.0).all()
+    np.testing.assert_allclose(told.edge_radius(1, turn), line_radius(rim, turn), rtol=1e-12)
+    for bed in (2, 3):
+        np.testing.assert_array_equal(
+            told.edge_radius(bed, turn), plain.edge_radius(bed, turn)
+        )
+
+    # the line is the one that was given, and stays what it was
+    np.testing.assert_array_equal(told.outline, rim)
+    assert not told.outline.flags.writeable and given.flags.writeable
+    given *= 2.0
+    np.testing.assert_array_equal(told.outline, rim)
+    # under side trees the length has no dip, whatever line the bed has: what is asked of a
+    # bed without one, less the pieces of the trees
+    told.set_side_trees(*(np.zeros(0) for _ in range(4)), 0)
+    np.testing.assert_array_equal(
+        told.length(1, x, y), without_a_dip(eye, FOVEA).length(1, x, y)
+    )
+
+
+def test_a_rim_is_the_same_line_in_every_box_and_can_bring_a_box_near_the_fovea(
+    eye: wiring.EyePlan,
+) -> None:
+    """Two boxes that are told the same line give the same numbers at the places that both
+    hold. A box applies the rules of the fovea when it comes nearer to it, in both
+    coordinates, than the widest of the lines and 0.75 mm: a line that is wider than the three
+    of the eye brings a box near that was not, and a narrower one leaves a box as near as the
+    edges of the two deeper beds have it."""
+    rim = a_rim_of(eye)
+    boxes = [of_a_box(eye, box)[1] for box in (SKEW, WIDE)]
+    x, y = places_in(SKEW, 6000, seed=5)
+    said = []
+    for bed_fields in boxes:
+        bed_fields.set_rim(rim)
+        told = [bed_fields.length(1, x, y), bed_fields.outside(1, x, y)]
+        told += [bed_fields.warp_share(x, y), bed_fields.barrier(2, x, y)[0]]
+        said.append(told)
+    for one, other in zip(*said):
+        np.testing.assert_array_equal(one, other)
+
+    layers = eye.layers
+    reach = max(np.hypot(*edge_of(layers, bed).T).max() for bed in (1, 2, 3)) + NEUTRAL
+    wide_line = rim * (reach - NEUTRAL + 0.3) / np.hypot(*rim.T).max()
+    for away, line, before, after in (
+        (reach + 0.01, rim, False, False),
+        (reach + 0.29, wide_line, False, True),
+        (reach + 0.31, wide_line, False, False),
+        (reach - 0.01, 0.1 * rim, True, True),
+    ):
+        box: Box = (away, away + 0.6, -0.3, 0.3)
+        bed_fields = of_a_box(eye, box)[1]
+        assert bed_fields.near_fovea == before, away
+        bed_fields.set_rim(line)
+        assert bed_fields.near_fovea == after, away
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        np.zeros((2, 2)),
+        np.ones((12, 3)),
+        np.ones(24),
+        np.r_[np.ones((11, 2)), [[0.3, np.nan]]],
+        np.r_[np.ones((11, 2)), [[0.3, np.inf]]],
+    ],
+    ids=["two points", "three numbers a point", "one axis", "no number", "no finite one"],
+)
+def test_a_rim_that_is_no_polygon_is_refused(line: np.ndarray, eye: wiring.EyePlan) -> None:
+    """A rim is a closed polygon of three points or more, each with a finite x and y. What is
+    none is refused in words, with the shape that was given, and the fields are left with the
+    line that they had."""
+    bed_fields = of_a_box(eye, SKEW)[1]
+    before = bed_fields.outline
+    with pytest.raises(ValueError, match="The rim of the avascular zone is a closed polygon"):
+        bed_fields.set_rim(line)
+    assert bed_fields.outline is before
+    np.testing.assert_array_equal(before, edge_of(eye.layers, 1))
+
+
+#######################
 # Functions of place  #
 #######################
 
@@ -3077,6 +3242,7 @@ def test_the_module_reads_the_plan_the_layers_and_the_tissue_and_makes_no_genera
         "in_sleeve",
         "axis",
         "set_collecting",
+        "set_rim",
         "set_side_trees",
         "warp_share",
     }

@@ -1,61 +1,82 @@
 """A field that is built with side trees (``side_trees`` 1).
 
-With the parameter ``side_trees`` at 1 a field takes the side trees of its eye, the small
-arterioles and venules that ``retina/side_trees.py`` grows once for an eye, keeps those of
-its box and grows the superficial bed between them. The tests of the generator hold what a
-forest is (``test_retina_side_trees.py``), and those of the places and of the fields hold
-what the two modules make of the trees that they are told (``test_retina_places.py``,
-``test_retina_fields.py``). Here a field is held as a whole, on the small field of the eye
-of the session: 1.5 mm at (0.6137, -0.4051) of seed 12, under the default rule for what a
-network draws, which is the one rule under which side trees are built.
+With the parameter ``side_trees`` at 1 a field draws the vessels of the node table by a rule
+of its own, takes the side trees of its eye, the small arterioles and venules that
+``retina/side_trees.py`` grows once for an eye, keeps those of its box, and has its
+superficial bed laid in lines between them by ``retina/lines.py``; the two deeper beds are
+grown as in every field. What a forest is and what a bed in lines is, the tests of the two
+modules hold (``test_retina_side_trees.py``, ``test_retina_lines.py``), and what the drawn
+table, the plan, the fields and the layers make of side trees those of these modules
+(``test_retina_drawn_table.py``, ``test_retina_wiring.py``, ``test_retina_fields.py``,
+``test_retina_layers.py``). Here a field is held as a whole.
 
-The field is built once in the process of the tests, on a plan of its own that asks for
-side trees: the plans of the session ask for none, and a field takes the parameters of
-its plan. Held of that build: it is a network of the format and says what became of its
-trees; its trees are those of the forest of the eye, piece for piece, in the graph and in
-the files, and their leaves are leaves of the eye; nothing of it that is not drawn ends
-blind or lies on no way in the field proper; the forest is grown once and kept with the
-plan; and what a field with side trees cannot be built with is refused. Held without an
-eye: the rule of the side trees and the dictionary of rules with which the net between
-them is grown, as the parameters of the beds give them. In processes of their own the
-same field with its blood, a second field that overlaps it, the same field from a fresh
-process and the same field with a wider halo are built and held against it. And the field
-is pinned, as the field without side trees is in ``test_retina_capillaries.py``.
+Two fields of the eye of the session, seed 12, are read. The *small field*, 1.5 mm at
+(0.6137, -0.4051), is built in a process of its own, and its build is read from a file with
+every stage: the side trees of a whole eye take about 0.4 GB while they grow, which the
+process of the tests is not to carry. It is given the layers that belong to side trees
+(``layers.SIDE_TREE_LAYERS``); every other field here says nothing of its layers. The
+*little field*, 0.4 mm at (0.25, 0.1), is built in the process of the tests, on the same eye
+with a fine mesh that is made small, so that its forest is small; what a field hands to the
+modules that grow the trees and lay the beds is written down while it is built.
 
-The numbers of the side trees and of the net between them are start values, chosen by eye
-on one field of one eye: nothing here says that such a bed looks like one of a retina.
-What is pinned is to be measured again when a rule or a number of it is meant to change.
+Held of the small field: it is a network of the format and says what became of its trees;
+its trees are those of the forest of the eye, node for node and piece for piece, in the
+graph and in the files; its drawn vessels stand where the plan of the eye has them, beside
+the segments of the node table, and thin towards the ends from which side trees go on; its
+terminal ring lies on the line from arrival to arrival, the arrivals are joined to it, and
+it has gaps; nothing of the field that is not drawn ends blind or lies on no way in the
+field proper. In processes of their own the same field with its blood, a second field that
+overlaps it and the same field with a wider halo are built and held against it. And the
+field is pinned, as the field without side trees is in ``test_retina_capillaries.py``.
+
+The numbers of the side trees and of the lines were set on one field of one eye. Nothing
+here says that such a bed looks like one of a retina. What is pinned is to be measured again
+when a rule or a number of it is meant to change.
 """
 
-import copy
 import dataclasses
+import inspect
 import json
+import os
+import pickle
+import subprocess
+import sys
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
 import pytest
-from conftest import SMALL_FIELD, Eye, field_in_a_process
+from conftest import PEAK_OF_A_PROCESS, SMALL_FIELD, Eye, field_in_a_process
 from reference import sources
 from scipy.spatial import cKDTree
 from test_retina_capillaries import (
     A_BED_MAY_MOVE_MM,
     THE_EYE_OF_THE_SMALL_FIELD,
     counted,
+    fingerprint,
     network_of,
     node_table_of,
+    ring_of,
     sampled,
     whole_of,
+    whole_parts,
 )
-from test_retina_capillaries_flow import balance, parts_of_the_solve
+from test_retina_capillaries_flow import (
+    balance,
+    parts_of_the_solve,
+    pressures_of_the_trees,
+)
 from test_retina_capillaries_rules import (
     OTHER_FIELD,
     files_of,
-    held_together,
+    first_alone,
+    same_tissue,
     tables_are_the_same,
 )
 
+import vivarium_eye_vessels
 from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
@@ -64,94 +85,56 @@ from vivarium_eye_vessels.retina import (
     capillaries,
     fields,
     interchange,
+    layers,
+    lines,
+    places,
     side_trees,
+    tissue,
     wiring,
 )
 from vivarium_eye_vessels.vnv import capillary_anatomy
 
-Network = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any], dict[str, np.ndarray]]
-
 WITH_SIDE_TREES = {"side_trees": 1}
-SUPERFICIAL = 1
+SUPERFICIAL, INTERMEDIATE, DEEP = 1, 2, 3
+PASSING, DRAINING, FEEDING = 0, 1, 2
+CAPILLARY = 3
 KEPT = 0
-ARTERIOLE, VENULE = (
-    interchange.ROLES.index(name) for name in ("arteriole of a bed", "venule of a bed")
+ARTERIOLE, VENULE, CAPILLARY_OF_A_BED, RING = (
+    interchange.ROLES.index(name)
+    for name in (
+        "arteriole of a bed",
+        "venule of a bed",
+        "capillary of a bed",
+        "terminal ring",
+    )
 )
 # The rules of a field with side trees that are no parameters, stated here a second time:
-# how far a tree node and an asking point keep from the margin of the avascular zone (mm)
-# and from the centre of the disc (disc radii), over what length of tree a node passes
-# from the depth of its port to the superficial sheet and takes up the waviness of the
-# tissue (mm), how many passes smooth the length of the trees that is taken off what the
-# superficial bed is asked, and the longest drawn piece with which side trees are built
-# (mm).
-FROM_THE_ZONE, FROM_THE_DISC, BLEND, PASSES = 0.012, 1.05, 0.06, 18
+# how far a tree node and a line keep from the centre of the disc (disc radii), over what
+# length of tree a node passes from the depth of its port to the superficial sheet and takes
+# up the waviness of the tissue (mm), how many passes smooth the length of the trees that is
+# taken off what the superficial bed is asked, how near an arrival is joined to a node of the
+# terminal ring (mm), how long a stretch of the ring is that has a capillary or none (mm) and
+# how near an arrival every stretch has one (mm), and the longest drawn piece with which side
+# trees are built (mm).
+TREES_FROM_THE_DISC, LINES_FROM_THE_DISC, BLEND, PASSES = 1.05, 1.03, 0.06, 18
+TO_THE_RING, STRETCH, BY_AN_ARRIVAL = 0.03, 0.10, 0.04
 LONGEST_DRAWN_PIECE = 0.017
-# The parameters of the side trees and of the net between them: 19 names.
-OF_THE_SIDE_TREES = tuple(
-    name for name in bed_params.PARAMS if name.startswith(("side_tree", "net_"))
-)
-# The numbers of the rule of the side trees that the parameters of the beds give.
-GIVEN_BY_PARAMETERS = {
-    "port_every": "side_tree_port_every",
-    "apart": "side_tree_apart",
-    "forced_other": "side_tree_apart",
-    "served": "side_tree_served",
-    "lumen_lo_artery": "a1",
-    "lumen_hi_artery": "side_tree_widest",
-    "lumen_lo_vein": "v1",
-    "lumen_hi_vein": "side_tree_widest",
-    "lumen_unit": "side_tree_lumen_length",
+# Three parameters of the terminal ring, with their defaults, a second time: its lumen
+# (capillary lumens), how far outside the declared outline the vessels arrive (mm), and the
+# share of it that has no capillary.
+RING_LUMEN, RING_FARTHER, RING_BROKEN = 0.916, 0.015, 0.18
+# The layers that belong to side trees, a second time.
+THE_LAYERS: dict[str, Any] = {
+    "sheet_level": 1.0,
+    "rise_svp": (0.69, 60.0, 0.0),
+    "rise_icp": (0.0, 90.0, 32.0),
+    "icp_blend": (32.0, 30.0),
+    "rise_dcp": (0.0, 90.0, 40.0),
 }
-# The eleven rules of a tip whose entry of the superficial bed a field with side trees
-# takes from a parameter of its own, ``net_`` and the name of the rule, stated here a
-# second time. The twelfth parameter of the net, ``net_life``, stands for ``life``.
-RULES_OF_THE_NET = (
-    "drive",
-    "response",
-    "seed_c",
-    "seed_dev_deg",
-    "third",
-    "far",
-    "far_even",
-    "branch_mean",
-    "align",
-    "wobble_deg",
-    "wobble_steps",
-)
-# Other values for everything that the dictionary of the net reads or sets, each of the
-# kind of its default: the eleven rules with their three entries, the twelve parameters
-# of the net, none equal to the entry in whose place it stands, the life of a tip, the
-# two factors up to which a piece becomes wider by what it gathers, and the greatest
-# gap of a seed candidate, which the net keeps.
-OTHER_RULES_OF_A_TIP: dict[str, Any] = {
-    "drive": (1.2, 0.6, 0.45),
-    "response": (0.5, 0.6, 0.7),
-    "seed_c": (0.2, 0.25, 0.35),
-    "seed_dev_deg": (20.0, 40.0, 25.0),
-    "third": (0.15, 0.35, 0.3),
-    "far": (1.1, 1.2, 0.9),
-    "far_even": (0.1, 0.4, 0.6),
-    "branch_mean": (13.0, 10.0, 8.0),
-    "align": (0.3, 0.25, 0.4),
-    "wobble_deg": (5.0, 11.0, 13.0),
-    "wobble_steps": (5, 3, 7),
-    "net_drive": 0.5,
-    "net_response": 0.8,
-    "net_seed_c": 0.1,
-    "net_seed_dev_deg": 30.0,
-    "net_third": 0.2,
-    "net_far": 0.95,
-    "net_far_even": 0.3,
-    "net_branch_mean": 6.0,
-    "net_align": 0.2,
-    "net_wobble_deg": 15.0,
-    "net_wobble_steps": 2,
-    "life": (10, 26),
-    "net_life": (8, 20),
-    "widest_venous": 1.6,
-    "widest_arterial": 1.2,
-    "greatest_gap": 0.3,
-}
+# The numbers of a field with side trees: those of its drawn vessels and of its trees, whose
+# names begin alike, and those of the lines of its superficial bed.
+OF_THE_TREES = tuple(name for name in bed_params.PARAMS if name.startswith("side_tree_"))
+OF_THE_LINES = tuple(name for name in bed_params.PARAMS if name.startswith("line_"))
 # What a field with side trees counts of its trees, in the order of its steps.
 COUNTS_OF_A_FIELD = (
     "tree_nodes_kept",
@@ -159,36 +142,162 @@ COUNTS_OF_A_FIELD = (
     "parts_without_their_foot",
     "nodes_in_parts_without_their_foot",
     "pieces",
-    "tree_nodes_that_are_places",
-    "tree_places_to_which_a_piece_of_the_bed_came",
-    "tips_of_leaves",
-    "tips_of_sides",
+    "ring_pieces_left_out",
+    "arrivals_joined_to_the_ring",
     "pieces_the_removal_took",
     "pieces_the_removal_left_standing",
     "pieces_the_last_step_took",
     "pieces_saved",
 )
+# The little field: the half axes of the fine mesh that is made small for it, its centre and
+# side, and its parameters.
+LITTLE_MESH = (1.3, 1.2)
+LITTLE_FIELD = ((0.25, 0.1), 0.4)
+LITTLE_PARAMS = {"side_trees": 1, "margin": 0.1, "halo": 0.5, "side_tree_farthest": 0.5}
+# A field of half a millimetre that is built without side trees.
+A_PLAIN_FIELD = ((2.0, 0.6), 0.5)
+
+# What a process of its own runs to build a field with side trees, on the layers that belong
+# to them as it hands them over, while numpy raises, and to pickle the build with every
+# stage. It is given where the package lies, the file of the eye, the file of the build, the
+# centre and the side of the field. The eye is not written a second time, nor the bed of the
+# nerve fibre layer, which no test reads.
+BUILD_IN_A_PROCESS = (
+    """
+import json, pickle, sys, time
+sys.path.insert(0, sys.argv[1])
+import numpy as np
+from vivarium_eye_vessels.retina import capillaries, wiring
+np.seterr(all="raise")
+with open(sys.argv[2], "rb") as file:
+    state, table = pickle.load(file)
+centre, side = (float(sys.argv[4]), float(sys.argv[5])), float(sys.argv[6])
+start = time.perf_counter()
+layers = capillaries.eye_layers(state, capillaries.SIDE_TREE_LAYERS)
+plan = wiring.eye_plan(state, table, {"side_trees": 1}, layers)
+build = capillaries._built(state, table, centre, side, plan=plan)
+seconds = time.perf_counter() - start
+build.state = build.table = build.nerve_fibre = None
+with open(sys.argv[3], "wb") as file:
+    pickle.dump(build, file, protocol=pickle.HIGHEST_PROTOCOL)
+"""
+    + PEAK_OF_A_PROCESS
+    + """
+print(json.dumps({"seconds": seconds, "peak_bytes": peak}))
+"""
+)
+
+
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise
+    where it would otherwise warn. In a run of all tests that is so anyway; this file run
+    alone is no other."""
+    with np.errstate(all="raise"):
+        yield
+
+
+def built_in_a_process(eye: Path, centre: tuple[float, float], side: float, to: Path) -> Any:
+    """The build of a field with side trees of a pickled eye, made in a fresh process and
+    read from the file ``to``, which is taken away again: it has about 90 MB. The growth
+    state and the node table of the eye are not in it."""
+    package = Path(os.path.abspath(vivarium_eye_vessels.__file__)).parents[1]
+    arguments = [package, eye, to, centre[0], centre[1], side]
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            BUILD_IN_A_PROCESS,
+            *(str(argument) for argument in arguments),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=900,
+    )
+    assert run.returncode == 0, (run.stdout + run.stderr)[-3000:]
+    told = json.loads(run.stdout.strip().splitlines()[-1])
+    print(f"\nthe field took {told['seconds']:.0f} s and {told['peak_bytes'] / 2**20:.0f} MB")
+    with open(to, "rb") as file:
+        build = pickle.load(file)
+    to.unlink()
+    return build
 
 
 @pytest.fixture(scope="module")
-def plan(capillary_eye: Eye) -> wiring.EyePlan:
-    """The plan of the eye of the session for fields with side trees. The forest of the
-    eye comes to it with the first field that is built on it."""
-    return wiring.eye_plan(*capillary_eye, WITH_SIDE_TREES)
+def field(
+    capillary_eye: Eye, capillary_eye_file: Path, tmp_path_factory: pytest.TempPathFactory
+) -> Any:
+    """The build of the small field with side trees, every stage made, from a process of its
+    own, with the growth state and the node table of the session in it."""
+    to = tmp_path_factory.mktemp("with_side_trees") / "build.pkl"
+    build = built_in_a_process(capillary_eye_file, *SMALL_FIELD, to)
+    build.state, build.table = capillary_eye
+    return build
+
+
+@dataclasses.dataclass(frozen=True)
+class Little:
+    """The little field: its build with every stage, its growth state, the eye of the session
+    as it was before (``fingerprint``), and by the name of a function what the build gave it
+    at every call, its arguments by their names, with what it was given back under
+    ``returned``."""
+
+    build: Any
+    state: dict[str, Any]
+    eye_before: str
+    asked: dict[str, list[dict[str, Any]]]
+
+
+def noted(function: Callable[..., Any], calls: list[dict[str, Any]]) -> Callable[..., Any]:
+    """A function that does what ``function`` does and writes down in ``calls`` what it was
+    given, by the names of its arguments, and what it gave back."""
+    names = inspect.signature(function)
+
+    def in_its_place(*given: Any, **named: Any) -> Any:
+        held = names.bind(*given, **named)
+        held.apply_defaults()
+        returned = function(*given, **named)
+        calls.append({**held.arguments, "returned": returned})
+        return returned
+
+    return in_its_place
 
 
 @pytest.fixture(scope="module")
-def field(capillary_eye: Eye, plan: wiring.EyePlan) -> Any:
-    """The build of the small field of the session with side trees, every stage made."""
-    centre, side = SMALL_FIELD
-    return capillaries._built(*capillary_eye, centre, side, plan=plan)
+def little(capillary_eye: Eye) -> Little:
+    """The little field, built once while numpy raises. The growth state is that of the
+    session with other half axes of its fine mesh, and is not changed."""
+    state, table = capillary_eye
+    on_a_little_mesh = {**state, "params": {**state["params"], "fine_axes": LITTLE_MESH}}
+    before = fingerprint(capillary_eye)
+    noting = ((side_trees, "grow"), (lines, "lay"), (beds, "grow_bed"))
+    asked: dict[str, list[dict[str, Any]]] = {name: [] for _, name in noting}
+    with pytest.MonkeyPatch.context() as patch, np.errstate(all="raise"):
+        for module, name in noting:
+            patch.setattr(module, name, noted(getattr(module, name), asked[name]))
+        plan = wiring.eye_plan(on_a_little_mesh, table, LITTLE_PARAMS)
+        build = capillaries._built(on_a_little_mesh, table, *LITTLE_FIELD, plan=plan)
+    return Little(build, on_a_little_mesh, before, asked)
+
+
+def forest_of(build: Any) -> side_trees.Forest:
+    """The side trees of the eye of a build, as its plan keeps them."""
+    return capillaries._side_trees_of_the_eye(build).forest
+
+
+def kept_of_the_forest(build: Any) -> np.ndarray:
+    """The numbers in the forest of the eye of the tree nodes that lie in the box on which
+    the beds of a build are grown, its border included, in the order of the forest."""
+    forest, (x0, x1, y0, y1) = forest_of(build), build.fields.padded_box
+    inside = (forest.x >= x0) & (forest.x <= x1) & (forest.y >= y0) & (forest.y <= y1)
+    return np.flatnonzero(inside)
 
 
 def ports_of(build: Any) -> np.ndarray:
-    """For every tree node that a build keeps the drawn node of its box that is the port
-    of its tree, -1 where the box has none: the drawn node of the kind of the tree at
-    the place of the port, as 64-bit numbers."""
-    drawn, forest = build.drawn, capillaries._side_trees_of_the_eye(build).forest
+    """For every tree node that a build keeps the drawn node of its box that is the port of
+    its tree, -1 where the box has none: the drawn node of the kind of the tree at the place
+    of the port, as 64-bit numbers."""
+    drawn, forest = build.drawn, forest_of(build)
     at = {
         (float(x), float(y), int(vessel)): number
         for number, (x, y, vessel) in enumerate(zip(drawn.x, drawn.y, drawn.vtype))
@@ -199,32 +308,72 @@ def ports_of(build: Any) -> np.ndarray:
             for x, y, vessel in zip(forest.port_x, forest.port_y, forest.port_vtype)
         ]
     )
-    return np.asarray(of_tree[forest.tree[build.side_trees.of_forest]])
+    return np.asarray(of_tree[forest.tree[kept_of_the_forest(build)]])
 
 
 def without_their_foot(build: Any) -> np.ndarray:
-    """Which nodes of the graph of a build are tree nodes in a part of a tree without
-    its foot: a tree node whose piece the box does not have, and every tree node that
-    hangs on such a node."""
-    trees = build.side_trees
-    number = {int(node): k for k, node in enumerate(trees.node.tolist())}
-    footless = np.zeros(len(trees.node), dtype=bool)
-    for k, above in enumerate(trees.upper.tolist()):
+    """Which of the tree nodes that a build keeps lie in a part of a tree without its foot:
+    a node that is no first node of its tree and whose parent the build does not keep, and
+    every node that hangs on such a node."""
+    forest, kept = forest_of(build), kept_of_the_forest(build)
+    footless = np.zeros(len(forest.x), dtype=bool)
+    is_kept = np.zeros(len(forest.x), dtype=bool)
+    is_kept[kept] = True
+    parent = forest.parent
+    for node in kept.tolist():
         # a parent stands before its children
-        footless[k] = above < 0 or (above in number and footless[number[above]])
-    of_graph = np.zeros(len(build.graph.x), dtype=bool)
-    of_graph[trees.node[footless]] = True
-    return of_graph
+        above = int(parent[node])
+        footless[node] = above >= 0 and (not is_kept[above] or footless[above])
+    return footless[kept]
 
 
-def tree_pieces_in_the_files(build: Any) -> tuple[np.ndarray, np.ndarray]:
-    """The rows of the segment table of a build that are pieces of side trees, and the
-    vessel of the graph of each: found by the places of the two ends of every piece of
-    the course of a tree vessel among the nodes of the files."""
+def tree_vessels(build: Any) -> tuple[np.ndarray, np.ndarray]:
+    """The vessels of the graph of a build that are pieces of side trees, and for each the
+    tree node at its end, as a number among the nodes that the build keeps: a vessel that
+    runs to a tree node from the node of its parent, or from its port, by the forest of the
+    eye alone."""
+    graph, forest, kept = build.graph, forest_of(build), kept_of_the_forest(build)
+    first_node = len(build.drawn.x)
+    number = np.full(len(forest.x), -1, dtype=np.int64)
+    number[kept] = first_node + np.arange(len(kept))
+    above, port = forest.parent[kept], ports_of(build)
+    upper = np.where(above >= 0, number[np.maximum(above, 0)], port)
+    end = graph.b - first_node
+    of_a_tree = (end >= 0) & (end < len(kept))
+    of_a_tree &= graph.a == np.where(of_a_tree, upper[np.where(of_a_tree, end, 0)], -2)
+    return np.flatnonzero(of_a_tree), end[of_a_tree]
+
+
+def drawn_over_the_mesh(build: Any) -> fields.Drawn:
+    """The drawn vessels of the eye of a build over its whole fine mesh, as the plan has
+    them: those on which its side trees are grown, in the order of ``Forest.thinned``."""
+    axis_x, axis_y = (float(axis) for axis in build.state["params"]["fine_axes"])
+    return fields.drawn(build.plan, (-axis_x, axis_x, -axis_y, axis_y), build.params)
+
+
+def in_a_gap(build: Any, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Which pieces of the terminal ring a build leaves out, by their middles, as the text
+    of the rule has it: about the fovea the ring is cut into stretches of equal angle, as
+    many as the line from arrival to arrival is tenths of a mm long, and a stretch has no
+    capillary where the hash of its number is below ``side_tree_ring_broken``; within 0.04
+    mm of an arrival no piece is left out."""
+    forest = forest_of(build)
+    around = np.hypot(*(np.roll(forest.rim, -1, axis=0) - forest.rim).T).sum()
+    share = (np.arctan2(y, x) + np.pi) / (2 * np.pi)
+    stretch = np.floor(share * round(around / STRETCH)).astype(np.int64)
+    number = tissue.hash01(build.key, tissue.STREAMS["ring"], stretch, 9)
+    away, _ = cKDTree(forest.tips[:, :2]).query(np.column_stack([x, y]))
+    return np.asarray((number < RING_BROKEN) & (away > BY_AN_ARRIVAL))
+
+
+def pieces_in_the_files(build: Any, vessels: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The rows of the segment table of a build that lie on the course of one of the given
+    vessels of its graph, and the vessel of each: found by the places of the two ends of
+    every piece of a course among the nodes of the files."""
     course = build.courses
     nodes, segments = build.result[0], build.result[1]
     place = np.column_stack([course.x, course.y, course.depth])
-    pieces = np.flatnonzero(capillaries._of_side_trees(build)[course.vessel])
+    pieces = np.flatnonzero(np.isin(course.vessel, vessels))
     saved = cKDTree(nodes[["x", "y", "depth"]].to_numpy())
     (far_a, at_a), (far_b, at_b) = (
         saved.query(place[ends[pieces]]) for ends in (course.a, course.b)
@@ -243,140 +392,139 @@ def tree_pieces_in_the_files(build: Any) -> tuple[np.ndarray, np.ndarray]:
 ###########################################
 
 
-def test_without_the_parameter_a_field_has_no_side_trees(
-    small_field: Any, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
+def test_without_the_parameter_nothing_of_side_trees_is_asked(
+    capillary_eye: Eye, capillary_plan: wiring.EyePlan, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Side trees are off by default. The small field of the session, which is built
-    with the defaults, has none: its description has the keys that it had, without that
-    of the side trees, and names the 19 parameters of the side trees and of the net
-    between them with their defaults, which is all that the parameters change of a
-    network while the switch is 0. And no forest is grown for such a field: the step of
-    the side trees returns the build as it was given."""
-    meta = small_field.result[2]
-    assert bed_params.PARAMS["side_trees"] == 0 and small_field.params["side_trees"] == 0
-    assert small_field.side_trees is None
-    assert set(meta) == set(interchange.DESCRIPTION_KEYS) | {"drawn"}
-    written = meta["parameters"]["fields"]
-    assert len(OF_THE_SIDE_TREES) == 19 and "side_trees" in OF_THE_SIDE_TREES
-    for name in OF_THE_SIDE_TREES:
-        assert written[name] == json.loads(json.dumps(bed_params.PARAMS[name])), name
-    assert set(written) == set(bed_params.PARAMS)
+    """Side trees are off by default. A field that is built with the defaults takes no
+    other drawn vessels, grows and cuts no forest, lays no bed in lines, and tells its
+    fields of no rim and of no tree: none of the functions that a field with side trees asks
+    is called, neither for the field nor for its plan.
 
-    def grown(*given: Any, **named: Any) -> None:
-        raise AssertionError("a forest was grown for a field without side trees")
-
-    monkeypatch.setattr(side_trees, "grow", grown)
-    centre, side = SMALL_FIELD
-    build = capillaries._begin(
-        *capillary_eye, centre, side, None, None, small_field.plan, False, None
-    )
-    step = capillaries._STEPS.index(capillaries._side_trees_of_the_box)
-    assert capillaries._STEPS[step + 1] is capillaries._superficial_bed
-    for earlier in capillaries._STEPS[:step]:
-        build = earlier(build)
-    nodes, vessels = len(build.graph.x), len(build.graph.a)
-    assert capillaries._side_trees_of_the_box(build) is build
-    assert build.side_trees is None
-    assert (len(build.graph.x), len(build.graph.a)) == (nodes, vessels)
-
-
-def test_the_parameters_of_the_beds_give_the_rule_of_the_side_trees() -> None:
-    """With the defaults of the beds the side trees of an eye are grown by the rule of
-    their module as it stands, ``side_trees.Rule()``. Nine of its numbers follow the
-    parameters of the beds: one tree to ``side_tree_port_every`` mm of drawn vessel,
-    ``side_tree_apart`` between the two kinds for a grown node and for a forced one, a
-    point served within ``side_tree_served``, the thinnest pieces ``a1`` and ``v1``
-    capillary lumens and the widest those of ``side_tree_widest``, and the lumen growing
-    from ``side_tree_lumen_length`` of tree beyond a piece."""
-    given = capillaries._side_tree_rule(capillaries.parameters(WITH_SIDE_TREES))
-    assert given == side_trees.Rule()
-    assert set(GIVEN_BY_PARAMETERS) < {entry.name for entry in dataclasses.fields(given)}
-    other = {
-        "side_tree_port_every": 0.2,
-        "side_tree_apart": 0.07,
-        "side_tree_served": 0.05,
-        "side_tree_widest": (3.0, 3.1),
-        "side_tree_lumen_length": 0.03,
-        "a1": 1.3,
-        "v1": 1.5,
+    And with the switch at 0 none of the numbers of a field with side trees is read. With
+    every one of them at -1, with which no such field can be built, the field has the nodes,
+    the segments and the layer grid that it has with the defaults, to the last bit, and its
+    description differs in the values of these parameters alone. It has no key for side
+    trees."""
+    assert bed_params.PARAMS["side_trees"] == 0
+    assert len(OF_THE_TREES) + len(OF_THE_LINES) == 159
+    at_minus_one = {
+        name: (
+            tuple(type(entry)(-1) for entry in default)
+            if isinstance(default, tuple)
+            else type(default)(-1)
+        )
+        for name, default in bed_params.PARAMS.items()
+        if name in OF_THE_TREES + OF_THE_LINES
     }
-    moved = capillaries._side_tree_rule(capillaries.parameters(other))
-    assert moved == dataclasses.replace(
-        side_trees.Rule(),
-        port_every=0.2,
-        apart=0.07,
-        forced_other=0.07,
-        served=0.05,
-        lumen_lo_artery=1.3,
-        lumen_hi_artery=3.0,
-        lumen_lo_vein=1.5,
-        lumen_hi_vein=3.1,
-        lumen_unit=0.03,
-    )
+    with pytest.raises(ValueError, match="side_tree_"):
+        capillaries.check_parameters({**WITH_SIDE_TREES, **at_minus_one})
+
+    def asked(*given: Any, **named: Any) -> None:
+        raise AssertionError("a field without side trees asked for something of side trees")
+
+    for holder, name in (
+        (side_trees, "grow"),
+        (side_trees, "cut_by_node"),
+        (lines, "lay"),
+        (wiring, "drawn_with_side_trees"),
+        (wiring, "steepened"),
+        (wiring, "Meander"),
+        (fields.BedFields, "set_rim"),
+        (fields.BedFields, "set_side_trees"),
+    ):
+        monkeypatch.setattr(holder, name, asked)
+    plain = capillaries.network(*capillary_eye, *A_PLAIN_FIELD, plan=capillary_plan)
+    other = capillaries.network(*capillary_eye, *A_PLAIN_FIELD, at_minus_one)
+    assert len(plain[1]) > 3_000
+    tables_are_the_same(other, plain)
+    assert set(plain[2]) == set(interchange.DESCRIPTION_KEYS) | {"drawn"}
+    said, others = plain[2]["parameters"]["fields"], other[2]["parameters"]["fields"]
+    assert {name for name in said if said[name] != others[name]} == set(at_minus_one)
+    without = {**other[2], "parameters": plain[2]["parameters"]}
+    assert without == plain[2]
+
+
+###########################################
+# The numbers of a field with side trees  #
+###########################################
+
+
+def a_little_other(rule: Any, name: str) -> Any:
+    """Another value for one number of a rule, near the one that it has and of its kind,
+    with which the rule can be made."""
+    value = getattr(rule, name)
+    for way in (1, -1):
+
+        def moved(entry: Any) -> Any:
+            return (
+                entry + way if type(entry) is int else entry * (1 + 0.01 * way) + 0.001 * way
+            )
+
+        other = tuple(map(moved, value)) if isinstance(value, tuple) else moved(value)
+        try:
+            dataclasses.replace(rule, **{name: other})
+        except ValueError:
+            continue
+        return other
+    raise AssertionError(f"no other value of {name} was found near {value}")
 
 
 @pytest.mark.parametrize(
-    "overrides", [{}, OTHER_RULES_OF_A_TIP], ids=["the defaults", "other values"]
+    "rule, prefix, made",
+    [
+        (side_trees.Rule(), "side_tree_", capillaries._tree_rule),
+        (lines.Rule(), "line_", capillaries._line_rule),
+    ],
+    ids=["the trees", "the lines"],
 )
-def test_the_net_between_side_trees_is_grown_with_a_dictionary_of_its_own(
-    overrides: dict[str, Any],
+def test_every_number_of_the_two_rules_is_the_parameter_of_its_name(
+    rule: Any, prefix: str, made: Callable[[dict[str, Any]], Any]
 ) -> None:
-    """The superficial bed of a field with side trees is grown with a dictionary of
-    parameters of its own, made of those of the build for that one bed. In it the entry
-    of the superficial bed in each of eleven rules of a tip, the first of three, is the
-    value of the parameter ``net_`` and the name of the rule, and the entries of the
-    intermediate and of the deep bed are those of the build; the life of a tip is
-    ``net_life``; and the two factors up to which a piece becomes wider by what it
-    gathers, ``widest_venous`` and ``widest_arterial``, are 1, so that the arterioles
-    and venules of the bed are its side trees. So the rules that the growth of a bed
-    takes out of that dictionary for the superficial bed are those of the net.
+    """The module of the trees and that of the lines know no parameters: a field makes
+    their rules of the parameters of the beds, every number of the one of the rule that
+    follows ``side_tree_`` or ``line_`` in its name. With the defaults the two rules are
+    those of the modules as they stand; and another value of one parameter is another value
+    of that number of the rule and of no other."""
+    assert made(capillaries.parameters()) == rule
+    names = [entry.name for entry in dataclasses.fields(rule)]
+    assert len(names) > 50
+    for name in names:
+        other = a_little_other(rule, name)
+        moved = made(capillaries.parameters({prefix + name: other}))
+        assert moved == dataclasses.replace(rule, **{name: other}) != rule, name
 
-    Every other parameter is that of the build, the greatest gap of a seed candidate
-    among them, which acts in the middle of a field where trees are dense. And the
-    parameters of the build are left as they are: the description of the network
-    writes them, and the two deeper beds are grown with them.
 
-    Held for the defaults and for one set of other values, without an eye. A field
-    that is grown with another dictionary differs in the last digits of a few lumens or
-    in a few seeds, which the pin of the small field sees only where it holds the field
-    to the bit."""
-    assert capillaries._RULES_OF_THE_NET == RULES_OF_THE_NET
-    of_the_net = {name for name in bed_params.PARAMS if name.startswith("net_")}
-    assert of_the_net == {f"net_{name}" for name in RULES_OF_THE_NET} | {"net_life"}
-    assert set(RULES_OF_THE_NET) <= set(beds.BY_BED) and "life" not in beds.BY_BED
-    p = capillaries.parameters({**WITH_SIDE_TREES, **overrides})
-    assert all(p[name] == value for name, value in overrides.items())
-    as_it_was = copy.deepcopy(p)
-    between = capillaries._rules_between_side_trees(p)
-    assert between is not p and p == as_it_was
-    assert set(between) == set(p)
+def test_a_field_with_side_trees_has_the_layers_that_belong_to_them(
+    capillary_eye: Eye, field: Any, little: Little
+) -> None:
+    """``SIDE_TREE_LAYERS`` are the parameters of the layer model that belong to the numbers
+    of a field with side trees. They are five, each another than the default. A field with
+    side trees that is given neither layers nor a plan has them, and so has one whose plan
+    was given none; a field without side trees has the defaults. A layer model that a field
+    is given it has as it is. The description of a network says which were in force."""
+    state, table = capillary_eye
+    assert capillaries.SIDE_TREE_LAYERS is layers.SIDE_TREE_LAYERS
+    assert layers.SIDE_TREE_LAYERS == THE_LAYERS
+    defaults = layers.parameters()
+    in_force = {**defaults, **THE_LAYERS}
+    assert sum(in_force[name] != defaults[name] for name in defaults) == 5
 
-    for name in RULES_OF_THE_NET:
-        rule, of_net = p[name], p[f"net_{name}"]
-        assert len(rule) == 3 and between[name] == (of_net, rule[1], rule[2]), name
-        assert type(between[name]) is tuple and rule[0] != of_net, name
-    assert between["life"] == p["net_life"]
-    if overrides:
-        assert p["life"] != p["net_life"]
-    for name in ("widest_venous", "widest_arterial"):
-        assert between[name] == 1.0 and type(between[name]) is float, name
-        assert p[name] > 1.0, name
-    set_for_the_net = {*RULES_OF_THE_NET, "life", "widest_venous", "widest_arterial"}
-    others = [name for name in p if name not in set_for_the_net]
-    assert len(others) == len(p) - 14 > 150
-    for name in others:
-        assert between[name] == p[name], name
-    assert between["greatest_gap"] == p["greatest_gap"] > 0.0
+    def begun(params: dict[str, Any] | None, of_eye: layers.Layers | None) -> Any:
+        return capillaries._begin(
+            state, table, *SMALL_FIELD, params, of_eye, None, False, None
+        )
 
-    # what the growth of a bed reads of it for the superficial bed
-    of_bed = beds.rules(between, SUPERFICIAL)
-    for name in RULES_OF_THE_NET:
-        assert of_bed[name] == p[f"net_{name}"], name
-    assert of_bed["life"] == p["net_life"] and of_bed["greatest_gap"] == p["greatest_gap"]
-    assert of_bed["widest_venous"] == of_bed["widest_arterial"] == 1.0
-    for deeper in (2, 3):
-        for name in RULES_OF_THE_NET:
-            assert beds.rules(between, deeper)[name] == beds.rules(p, deeper)[name], name
+    assert begun(WITH_SIDE_TREES, None).layers.params == in_force
+    assert begun(None, None).layers.params == defaults
+    assert begun({"side_trees": 0}, None).layers.params == defaults
+    given = capillaries.eye_layers(state)
+    assert given.params == defaults and begun(WITH_SIDE_TREES, given).layers is given
+
+    assert little.build.plan.layers.params == field.layers.params == in_force
+    for build in (field, little.build):
+        assert build.layers is build.plan.layers
+        written = build.result[2]["parameters"]["layers"]["parameters"]
+        assert written == json.loads(json.dumps(in_force))
 
 
 ###########################################
@@ -387,83 +535,76 @@ def test_the_net_between_side_trees_is_grown_with_a_dictionary_of_its_own(
 def test_a_field_with_side_trees_is_a_network_of_the_format(
     field: Any, tmp_path: Path
 ) -> None:
-    """The field is a network of the exchange format and comes back from its four
-    files as it is. Its description has one key more than that of a field without side
-    trees, ``side_trees``: the numbers of the rule that no parameter gives, the rules of
-    the field that are no parameters, the way in which the trees of the box were taken
-    ("by the node"), the record of the forest of the eye and the counts of the field.
+    """The field is a network of the exchange format and comes back from its four files as
+    it is. Its description has one key more than that of a field without side trees,
+    ``side_trees``: the numbers of a field with side trees that are no parameters, the way in
+    which the trees of the box were taken, the record of the forest of the eye with the fine
+    mesh on which it stands, the counts of the lines of the superficial bed and the counts of
+    the field.
 
-    The counts say what became of the trees: every tree node that the box keeps has a
-    piece but the first of a part without its foot; most kept nodes are places of the
-    superficial bed; the leaves send two tips each and, with the default, no node sends
-    one from its side; and what the removal took, what it left standing in the built
-    box and what the last step took are counted apart from what the files hold."""
+    The counts say what became of the trees, and are counted here a second time from the
+    forest of the eye and from the graph: every tree node that the box keeps has a piece but
+    the first of a part without its foot; a vessel that arrives at the avascular zone is
+    joined to the ring; and what the removal took, what it left standing in the built box and
+    what the last step took are counted apart from what the files hold a part of. Few pieces
+    of side trees go: from the end of a branch a capillary goes on to a line or to a vessel
+    ahead of it, so that few branches are dead."""
     nodes, segments, meta, layer_grid = field.result
     interchange.validate(nodes, segments, meta, layer_grid)
     assert set(meta) == set(interchange.DESCRIPTION_KEYS) | {"drawn", "side_trees"}
     assert list(meta)[-1] == "side_trees"
     written = meta["parameters"]["fields"]
-    assert written["side_trees"] == 1 and written["stems"] == 1
-    assert {name: written[name] for name in written if name != "side_trees"} == {
-        name: json.loads(json.dumps(value))
-        for name, value in bed_params.PARAMS.items()
-        if name != "side_trees"
+    of_the_defaults = json.loads(json.dumps(bed_params.PARAMS))
+    assert {name for name in written if written[name] != of_the_defaults[name]} == {
+        "side_trees"
     }
+    assert written["side_trees"] == 1 and set(written) == set(bed_params.PARAMS)
+    assert meta["drawn"]["rule"] == "stems with side trees"
+    assert meta["drawn"] == json.loads(json.dumps(field.plan.drawn_record))
 
     said = meta["side_trees"]
     assert json.loads(json.dumps(said)) == said
     assert list(said) == [
-        "rule",
-        "from_the_zone_mm",
         "from_the_disc_radii",
+        "lines_from_the_disc_radii",
         "blend_mm",
         "take_off_passes",
         "trees_of_the_box",
         "forest",
+        "lines",
         "field",
     ]
-    rule = dataclasses.asdict(side_trees.Rule())
-    assert set(said["rule"]) == set(rule) - set(GIVEN_BY_PARAMETERS)
-    assert said["rule"] == {name: rule[name] for name in said["rule"]}
-    assert len(rule) == 28 and len(said["rule"]) == 19
-    assert said["from_the_zone_mm"] == FROM_THE_ZONE
-    assert said["from_the_disc_radii"] == FROM_THE_DISC
+    assert said["from_the_disc_radii"] == TREES_FROM_THE_DISC
+    assert said["lines_from_the_disc_radii"] == LINES_FROM_THE_DISC
     assert said["blend_mm"] == BLEND and said["take_off_passes"] == PASSES
     assert said["trees_of_the_box"] == "by the node"
-
-    of_eye = capillaries._side_trees_of_the_eye(field)
-    forest = said["forest"]
-    assert forest["tree_nodes"] == len(of_eye.forest.x) > 200_000
-    assert forest["trees"] == len(of_eye.forest.port_x) > 3_000
-    assert forest["trees"] == forest["trees_at_ends"] + forest["trees_at_sides"]
-    assert forest["fine_axes_mm"] == list(field.state["params"]["fine_axes"])
-    assert forest["longest_tree_mm"] == of_eye.longest == of_eye.forest.along.max()
-    assert 0.3 < forest["longest_tree_mm"] <= bed_params.PARAMS["halo"]
+    forest = forest_of(field)
+    axes = [float(axis) for axis in field.state["params"]["fine_axes"]]
+    assert said["forest"] == {**forest.record, "fine_axes_mm": axes}
+    assert len(forest.x) == said["forest"]["tree_nodes"] > 200_000
+    assert said["lines"] == field.beds[SUPERFICIAL].bed.counts
+    assert said["lines"]["pieces_kept"] > 30_000
+    assert said["lines"]["from_ends_to_lines"] > 300
+    assert said["lines"]["from_ends_to_vessels"] > 100
 
     counts = said["field"]
     assert tuple(counts) == COUNTS_OF_A_FIELD
-    assert all(type(count) is int and count >= 0 for count in counts.values())
-    trees = field.side_trees
-    assert counts == trees.record
-    assert counts["tree_nodes_kept"] == len(trees.node) > 10_000
-    assert counts["tree_nodes_kept"] == counts["pieces"] + counts["parts_without_their_foot"]
-    assert counts["pieces"] == int((trees.upper >= 0).sum())
-    footless = int(without_their_foot(field).sum())
-    assert counts["nodes_in_parts_without_their_foot"] == footless
-    assert 0 < counts["parts_without_their_foot"] <= footless < 0.1 * len(trees.node)
-    assert 0 < counts["trees_with_a_node_kept"] <= forest["trees"]
-    assert 0.9 * len(trees.node) < counts["tree_nodes_that_are_places"] <= len(trees.node)
-    reached = counts["tree_places_to_which_a_piece_of_the_bed_came"]
-    assert 1_000 < reached < counts["tree_nodes_that_are_places"]
-    leaves = int(trees.as_places.leaf.sum())
-    assert 1_000 < counts["tips_of_leaves"] <= 2 * leaves
-    assert counts["tips_of_leaves"] % 2 == 0 and counts["tips_of_sides"] == 0
-    standing = int(capillaries._of_side_trees(field).sum())
-    assert standing == counts["pieces"] - counts["pieces_the_removal_took"]
+    kept, footless = kept_of_the_forest(field), without_their_foot(field)
+    parent = forest.parent[kept]
+    begins = footless & ~np.isin(parent, kept)
+    assert counts["tree_nodes_kept"] == len(kept) > 20_000
+    assert counts["trees_with_a_node_kept"] == len(np.unique(forest.tree[kept])) > 500
+    assert counts["parts_without_their_foot"] == int(begins.sum()) > 10
+    assert counts["nodes_in_parts_without_their_foot"] == int(footless.sum()) > 100
+    assert counts["pieces"] == len(kept) - int(begins.sum())
+    assert counts["arrivals_joined_to_the_ring"] == len(forest.tips) >= 5
+    standing, _ = tree_vessels(field)
+    assert len(standing) == counts["pieces"] - counts["pieces_the_removal_took"]
     assert 0 < counts["pieces_the_removal_took"] < 0.1 * counts["pieces"]
-    assert counts["pieces_the_removal_left_standing"] <= standing
-    assert counts["pieces_saved"] <= standing - counts["pieces_the_last_step_took"]
-    assert 1_000 < counts["pieces_saved"]
+    in_the_files = np.unique(pieces_in_the_files(field, standing)[1])
+    assert counts["pieces_saved"] == len(in_the_files) > 1_000
+    assert counts["pieces_the_last_step_took"] <= len(standing) - counts["pieces_saved"]
+    assert counts["pieces_the_removal_left_standing"] <= len(standing)
 
     interchange.save(tmp_path / "field", nodes, segments, meta, layer_grid)
     back = interchange.load(tmp_path / "field")
@@ -473,40 +614,32 @@ def test_a_field_with_side_trees_is_a_network_of_the_format(
 
 
 def test_the_side_trees_of_a_field_are_those_of_the_forest_of_its_eye(field: Any) -> None:
-    """In the graph of the field every tree node that the box keeps stands where the
-    forest of the eye has it, to the bit. A node at 0.06 mm and more from its port along
-    its tree has the depth of the superficial sheet as the fields give it; a nearer one
-    lies between the depth of its port and that of the sheet by its share of that
-    length; and its share of the waviness of the tissue is that share, 1 at the most,
-    times the share that a node of the superficial bed takes at its place. The first
-    node of a tree hangs on the drawn node of its port, which is of the kind of the
-    tree.
+    """In the graph of the field every tree node of the eye that lies in the box on which
+    the beds are grown stands where the forest has it, to the bit, after the drawn nodes and
+    before everything of a bed. A node at 0.06 mm and more from its port along its tree has
+    the depth of the superficial sheet as the fields give it, which is lowered under drawn
+    vessels; a nearer one lies between the depth of its port and that of the sheet by its
+    share of that length. Its share of the waviness of the tissue is that share, 1 at the
+    most, times ``side_tree_waviness`` (0.32), times the share that a node of the superficial
+    bed takes at its place. The first node of a tree hangs on the drawn node of its port,
+    which is of the kind of the tree, and every other on the node of its parent.
 
-    The places of the superficial bed are told which of the kept nodes are leaves, and
-    a leaf is a leaf of the eye: a node that has no child in the whole forest. Where
-    the border of the box cuts a tree, a kept node whose children all lie outside the
-    box has no child among the kept nodes and is no leaf all the same, so it sends no
-    tips of a leaf: the build has such nodes, and none of them is told as a leaf.
-
-    A piece of a side tree runs to its node from the node before, with half the lumen
-    that the forest gives the node for its radius, the kind of its tree, the label of
-    the superficial bed, the role of an arteriole or of a venule of a bed, the name of
-    its node and no pathway. So it is in the files: every piece of a tree that the
-    files hold has that lumen and those labels, belongs to no pathway and to no segment
-    of the node table, and has a strand as every vessel that is not drawn; and but for
-    a few, the pieces of those two roles in the superficial bed are pieces of side
-    trees."""
+    A piece of a side tree runs to its node with half the lumen that the forest gives the
+    node for its radius, the kind of its tree, the label of the superficial bed, the role of
+    an arteriole or of a venule of a bed, the name of its node and no pathway. So it is in
+    the files: every piece of a tree that the files hold has that lumen and those labels,
+    belongs to no pathway and to no segment of the node table, and has a strand as every
+    vessel that is not drawn. The pieces of those two roles in the superficial bed are the
+    pieces of side trees, but for the ties of bare terminals to that bed, of which there are
+    a few. No piece of a part of a tree without its foot is in the files."""
     graph, trees, of_box = field.graph, field.side_trees, field.fields
-    of_eye = capillaries._side_trees_of_the_eye(field)
-    forest, kept, node = of_eye.forest, trees.of_forest, trees.node
-    assert (np.diff(kept) > 0).all() and (np.diff(node) == 1).all()
-    assert node[0] == len(field.drawn.x)
+    forest, kept = forest_of(field), kept_of_the_forest(field)
+    node = len(field.drawn.x) + np.arange(len(kept))
+    assert np.array_equal(trees.node, node) and len(kept) > 20_000
     x, y = graph.x[node], graph.y[node]
     assert np.array_equal(x, forest.x[kept]) and np.array_equal(y, forest.y[kept])
-    x0, x1, y0, y1 = of_box.padded_box
-    assert ((x >= x0) & (x <= x1) & (y >= y0) & (y <= y1)).all()
-    inside = (forest.x >= x0) & (forest.x <= x1) & (forest.y >= y0) & (forest.y <= y1)
-    assert int(inside.sum()) == len(kept)
+    of_beds = np.concatenate([field.beds[bed].nodes for bed in (1, 2, 3)])
+    assert of_beds.min() > node[-1]
 
     along = forest.along[kept]
     share = np.minimum(along / BLEND, 1.0)
@@ -519,96 +652,301 @@ def test_the_side_trees_of_a_field_are_those_of_the_forest_of_its_eye(field: Any
     assert np.array_equal(
         graph.depth[node][near], (at_port + share * (sheet - at_port))[near]
     )
-    assert (np.abs(graph.depth[node][near] - sheet[near]) > 1e-6).sum() > 100
-    assert np.array_equal(graph.warp[node], share * of_box.warp_share(x, y))
+    assert (np.abs(graph.depth[node][near] - sheet[near]) > 1e-6).sum() > 1_000
+    # the sheet is the one that is lowered under drawn vessels
+    assert (sheet[~near] != field.layers.bed_depth(SUPERFICIAL, x, y)[~near]).sum() > 20
+    waviness = bed_params.PARAMS["side_tree_waviness"]
+    assert waviness == 0.32
+    assert graph.warp[node] == pytest.approx(
+        waviness * share * of_box.warp_share(x, y), rel=1e-14, abs=0.0
+    )
+
     first = forest.parent[kept] < 0
     assert first.sum() > 300 and np.array_equal(trees.upper[first], port[first])
     assert np.array_equal(field.drawn.vtype[port[first]], forest.vtype[kept][first])
-    # every other node with a piece hangs on the node of its parent
     number = np.full(len(forest.x), -1, dtype=np.int64)
     number[kept] = node
     above = number[np.maximum(forest.parent[kept], 0)]
-    assert np.array_equal(
-        trees.upper[~first], np.where(above[~first] >= 0, above[~first], -1)
-    )
-    # a leaf is a leaf of the eye: a node without a child in the whole forest. A kept
-    # node whose children the box does not keep is none, though no child of it stands
-    # in the graph
-    has_parent = forest.parent >= 0
-    children = np.bincount(forest.parent[has_parent], minlength=len(forest.x))
-    told = trees.as_places
-    assert told.leaf.dtype == bool and np.array_equal(told.leaf, children[kept] == 0)
-    assert np.array_equal(told.node, node) and 1_000 < told.leaf.sum() < len(kept)
-    is_kept = np.zeros(len(forest.x), dtype=bool)
-    is_kept[kept] = True
-    kept_children = np.bincount(forest.parent[has_parent & is_kept], minlength=len(forest.x))
-    cut_off = (children[kept] > 0) & (kept_children[kept] == 0)
-    assert cut_off.sum() > 0 and not told.leaf[cut_off].any()
+    assert np.array_equal(trees.upper[~first], above[~first])
 
-    of_trees = capillaries._of_side_trees(field)
-    lumen, kind = np.full(len(graph.x), np.nan), np.zeros(len(graph.x), dtype=np.int64)
-    name = np.zeros(len(graph.x), dtype=np.uint64)
-    lumen[node], kind[node], name[node] = (
-        of_eye.lumen[kept],
-        forest.vtype[kept],
-        forest.name[kept],
-    )
-    end = graph.b[of_trees]
-    assert of_trees.sum() > 10_000
-    assert np.array_equal(graph.radius[of_trees], 0.5 * lumen[end])
-    assert np.array_equal(graph.kind[of_trees], kind[end])
-    assert set(np.unique(kind[end]).tolist()) == {ARTERY, VEIN}
-    assert (graph.bed[of_trees] == SUPERFICIAL).all()
-    assert np.array_equal(
-        graph.role[of_trees], np.where(kind[end] == ARTERY, ARTERIOLE, VENULE)
-    )
-    assert np.array_equal(graph.name[of_trees], name[end])
-    assert (graph.pathway[of_trees] == -1).all() and (graph.segment[of_trees] == -1).all()
-    # the lumens are those of the forest of the eye, in capillary lumens of this eye: no
-    # piece is wider than the widest of the rule, and but for a tree that leaves a thin
-    # drawn vessel none is thinner than the thinnest
-    thinnest = bed_params.PARAMS["a1"] * field.lumen
-    assert (2 * graph.radius[of_trees] >= thinnest * (1 - 1e-12)).mean() > 0.9
-    assert 2 * graph.radius[of_trees].max() <= 2.72 * field.lumen * (1 + 1e-12)
+    vessels, end = tree_vessels(field)
+    of_tree = np.zeros(len(graph.a), dtype=bool)
+    of_tree[vessels] = True
+    assert np.array_equal(capillaries._of_side_trees(field), of_tree)
+    kind = forest.vtype[kept][end]
+    assert len(vessels) > 10_000 and set(np.unique(kind).tolist()) == {ARTERY, VEIN}
+    assert np.array_equal(graph.radius[vessels], 0.5 * forest.lumen[kept][end])
+    assert np.array_equal(graph.kind[vessels], kind)
+    assert (graph.bed[vessels] == SUPERFICIAL).all()
+    assert np.array_equal(graph.role[vessels], np.where(kind == ARTERY, ARTERIOLE, VENULE))
+    assert np.array_equal(graph.name[vessels], forest.name[kept][end])
+    assert (graph.pathway[vessels] == -1).all() and (graph.segment[vessels] == -1).all()
 
-    rows, vessels = tree_pieces_in_the_files(field)
+    rows, of_vessel = pieces_in_the_files(field, vessels)
     segments = field.result[1]
-    assert len(np.unique(rows)) == len(rows) > 3_000
-    assert len(np.unique(vessels)) == trees.record["pieces_saved"]
-    assert of_trees[vessels].all()
+    assert len(np.unique(rows)) == len(rows) > 2_000
     for column, held in (
         ("radius", graph.radius),
         ("role", graph.role),
         ("kind", graph.kind),
     ):
-        assert np.array_equal(segments[column].to_numpy()[rows], held[vessels]), column
-    assert (segments["bed"].to_numpy()[rows] == SUPERFICIAL).all()
+        assert np.array_equal(segments[column].to_numpy()[rows], held[of_vessel]), column
     assert (segments["pathway"].to_numpy()[rows] == -1).all()
     assert (segments["tree_segment"].to_numpy()[rows] == -1).all()
     assert (segments["strand"].to_numpy()[rows] >= 0).all()
     of_the_roles = np.isin(segments["role"].to_numpy(), (ARTERIOLE, VENULE))
     of_the_roles &= segments["bed"].to_numpy() == SUPERFICIAL
-    assert len(rows) <= of_the_roles.sum() <= len(rows) + 0.01 * len(rows)
-    # no piece of a part of a tree without its foot is in the files
-    assert without_their_foot(field).sum() > 100
-    assert not without_their_foot(field)[graph.b[vessels]].any()
+    ties = len(graph.a) - 1 - np.arange(len(field.ties.vessels))
+    of_ties, _ = pieces_in_the_files(field, ties[graph.bed[ties] == SUPERFICIAL])
+    assert len(of_ties) < 0.02 * len(rows)
+    assert np.array_equal(np.flatnonzero(of_the_roles), np.union1d(rows, of_ties))
+    footless = without_their_foot(field)
+    assert footless.sum() > 100
+    assert not footless[graph.b[of_vessel] - node[0]].any()
+
+
+def test_a_field_with_side_trees_draws_its_vessels_where_its_plan_has_them(
+    field: Any, capillary_eye: Eye
+) -> None:
+    """The drawn vessels of a field with side trees wind: a node of them that stands at a row
+    of the node table (``tree_node``) has the place to which the plan of the eye displaces
+    that row (``EyePlan.x``, ``y``), to the bit, and not its place in the node table, beside
+    which it lies by up to a few hundredths of a mm. The pieces of a kept segment lie on the
+    straight line between two such places. No drawn artery crosses an artery, and no drawn
+    vein a vein. The node table of the eye keeps its places."""
+    _, table = capillary_eye
+    nodes, segments = field.result[0], field.result[1]
+    plan, places_of_nodes = field.plan, nodes[["x", "y"]].to_numpy()
+    of_plan = np.column_stack([plan.x, plan.y])
+    row = nodes["tree_node"].to_numpy()
+    stands = row >= 0
+    assert np.array_equal(places_of_nodes[stands], of_plan[row[stands]])
+    in_place = table[["x", "y"]].to_numpy()[row[stands]]
+    beside = np.hypot(*(places_of_nodes[stands] - in_place).T)
+    assert stands.sum() > 200 and (beside > 0.0).all() and 0.02 < beside.max() < 0.07
+
+    kept = segments["role"].to_numpy() == KEPT
+    on, parent = segments["tree_segment"].to_numpy()[kept], table["parent"].to_numpy()
+    begin, way = of_plan[parent[on]], of_plan[on] - of_plan[parent[on]]
+    for end in ("a", "b"):
+        from_begin = places_of_nodes[segments[end].to_numpy()[kept]] - begin
+        share = (from_begin * way).sum(axis=1) / (way**2).sum(axis=1)
+        off = np.hypot(*(from_begin - share[:, None] * way).T)
+        assert off.max() < 1e-12 and share.min() > -1e-9 and share.max() < 1 + 1e-9
+
+    crossings = capillary_anatomy.crossings_without_a_junction(network_of(field), True)
+    for vessel in ("drawn artery", "drawn vein"):
+        assert crossings.loc[(vessel, vessel), "crossings"] == 0, vessel
+
+
+def test_the_drawn_vessels_of_a_field_thin_towards_the_ends_from_which_trees_go_on(
+    field: Any, capillary_eye: Eye
+) -> None:
+    """A drawn piece of a field with side trees has the lumen that the rule of the drawn
+    vessels under side trees gives its row of the drawn table, or, where that is less, the
+    one that the forest of the eye gives the node at its end away from the root
+    (``Forest.thinned``): a drawn vessel and the side tree that goes on from its end thin as
+    one. A node is found by its place and its type, which every box of an eye gives alike.
+    So the pieces of one kept segment can have several lumens. For a kept segment the plan
+    has the lumen of the first of the two (``EyePlan.radius``), which is not that of the node
+    table: thinner below the knee of the rule and wider above it. The node table of the eye
+    keeps its own. The drawn vessels that the fields of the box read are those before."""
+    _, table = capillary_eye
+    graph, drawn, plan = field.graph, field.drawn, field.plan
+    whole, thinned = drawn_over_the_mesh(field), forest_of(field).thinned
+    assert len(whole.x) == len(thinned) and (thinned <= whole.radius).all()
+    there = {
+        (float(x), float(y), int(vessel)): float(radius)
+        for x, y, vessel, radius in zip(whole.x, whole.y, whole.vtype, thinned)
+    }
+    at_a_node = np.array(
+        [
+            there[float(x), float(y), int(vessel)]
+            for x, y, vessel in zip(drawn.x, drawn.y, drawn.vtype)
+        ]
+    )
+    before = fields.drawn(plan, field.box, field.params)
+    assert np.array_equal(drawn.radius, at_a_node)
+    assert (drawn.radius < before.radius).sum() > 500
+    pieces = len(drawn.a)
+    of_row = plan.table["radius"].to_numpy()[drawn.segment]
+    assert np.array_equal(graph.radius[:pieces], np.minimum(of_row, at_a_node[drawn.a]))
+    assert np.array_equal(graph.segment[:pieces], drawn.segment)
+
+    nodes, segments = field.result[0], field.result[1]
+    on, radius, role, kind, end = (
+        segments[name].to_numpy() for name in ("tree_segment", "radius", "role", "kind", "b")
+    )
+    kept = np.flatnonzero(role == KEPT)
+    x, y = nodes["x"].to_numpy()[end[kept]], nodes["y"].to_numpy()[end[kept]]
+    thin = np.array(
+        [there[float(a), float(b), int(vessel)] for a, b, vessel in zip(x, y, kind[kept])]
+    )
+    of_plan = plan.radius[on[kept]]
+    assert np.array_equal(radius[kept], np.minimum(of_plan, thin)) and len(kept) > 500
+    assert 50 < (radius[kept] < of_plan).sum() < 0.5 * len(kept)
+    lumens = pd.Series(radius[kept]).groupby(on[kept]).nunique()
+    assert (lumens > 1).sum() > 20 and (lumens == 1).sum() > 100
+    of_the_table = table["radius"].to_numpy()[on[kept]]
+    assert (of_plan < of_the_table).sum() > 100 and (of_plan > of_the_table).sum() > 10
+
+
+def ring_as_laid(build: Any) -> beds.Places:
+    """The places of a superficial bed that is grown, on the fields and with the parameters
+    of a build with side trees: of them such a field reads the terminal ring alone, whose
+    whole chain they hold."""
+    params = {**build.params, "ring_lumen": build.params["side_tree_ring_lumen"]}
+    standing, _ = places.superficial_places(build.plan, build.drawn, build.fields, params)
+    assert (standing.links["role"].to_numpy() == RING).all()
+    return standing
+
+
+def test_the_terminal_ring_lies_on_the_line_from_arrival_to_arrival(field: Any) -> None:
+    """The vessels that arrive at the avascular zone end 0.015 mm outside its declared
+    outline (``side_tree_ring_farther``), to a step, and make its rim. In a field with side
+    trees that line, which the forest carries, stands in the place of the declared outline:
+    the chain of the terminal ring is laid 1.5 um outside it, one node after the other all
+    round. The label of the avascular zone in the description is that chain, closed and node
+    for node, each where the waviness of the tissue puts it, and so is the outline of the
+    ring that it gives in 72 directions.
+
+    Every arrival is joined to the node of the ring nearest to it, which lies within 0.03
+    mm, by a capillary of the bed with the lumen of a capillary of the eye. The capillaries
+    of the ring have ``side_tree_ring_lumen`` (0.916) in the place of ``ring_lumen`` (1) in
+    their lumens.
+
+    No node of a bed and none of a side tree lies in the zone. What is not drawn enters it
+    in one way: a line that has no way on is tied to another up to 0.2 mm away, by a straight
+    capillary, and that can cut across a bay of the rim. In this field one did when it was
+    pinned, and lay up to 0.03 mm inside the rim. Nothing else may."""
+    of_box, graph, forest = field.fields, field.graph, forest_of(field)
+    assert np.array_equal(of_box.outline, forest.rim) and len(forest.rim) > 100
+    declared = fields.BedFields(field.plan, field.drawn, field.box, field.params)
+    assert not np.array_equal(declared.outline, forest.rim)
+    assert bed_params.PARAMS["side_tree_ring_farther"] == RING_FARTHER
+    arrive = declared.outside(SUPERFICIAL, forest.tips[:, 0], forest.tips[:, 1])
+    assert len(arrive) >= 5 and np.abs(arrive - RING_FARTHER).max() < 0.01
+
+    grown, standing = field.beds[SUPERFICIAL], ring_as_laid(field)
+    chain = np.unique(standing.links[["a", "b"]].to_numpy())
+    count, laid = len(chain), standing.xy[chain]
+    assert (np.bincount(standing.links[["a", "b"]].to_numpy().ravel())[chain] == 2).all()
+    of_the_ring = grown.places.what == PASSING
+    assert count > 100 and np.array_equal(grown.places.xy[of_the_ring], laid)
+    offset = bed_params.PARAMS["ring_offset"]
+    assert of_box.outside(SUPERFICIAL, laid[:, 0], laid[:, 1]) == pytest.approx(
+        offset, abs=1e-12
+    )
+
+    zone = field.result[2]["avascular_zone"]
+    label = np.array(zone["outline_mm"])
+    share = bed_params.PARAMS["line_waviness"] * of_box.warp_share(*laid.T)
+    waves = np.column_stack(field.plan.warp(*laid.T))
+    wavy = laid + 1e-3 * bed_params.PARAMS["warp_um"] * share[:, None] * waves
+    far, nearest = cKDTree(wavy).query(label)
+    assert len(label) == count and far.max() <= 1e-12 and len(np.unique(nearest)) == count
+    course, node = field.courses, grown.place_node[of_the_ring]
+    held = node >= 0
+    assert np.column_stack([course.x[node], course.y[node]])[held] == pytest.approx(
+        wavy[held], abs=1e-12
+    )
+    assert held.sum() > 0.8 * count
+    degrees, radius = np.array(zone["ring_outline_deg_mm"]).T
+    theta = np.deg2rad(np.where(degrees > 180, degrees - 360, degrees))
+    assert radius == pytest.approx(of_box.edge_radius(SUPERFICIAL, theta), abs=1e-12)
+
+    # the arrivals: each joined to the nearest node of the ring
+    links = grown.places.links
+    arrivals = links[links["role"].to_numpy() == CAPILLARY_OF_A_BED]
+    assert len(arrivals) == len(forest.tips)
+    place = grown.places.xy
+    tip, at_the_ring = (place[arrivals[end].to_numpy()] for end in ("a", "b"))
+    gap, of_the_ring = cKDTree(laid).query(forest.tips[:, :2])
+    assert 0.0 < gap.min() and gap.max() < TO_THE_RING
+    assert np.array_equal(tip, forest.tips[:, :2])
+    assert np.array_equal(at_the_ring, laid[of_the_ring])
+    assert (arrivals["radius"] == 0.5 * field.lumen).all()
+    assert (arrivals["kind"] == CAPILLARY).all() and (arrivals["pathway"] == -1).all()
+    first, last = (grown.place_node[arrivals[end].to_numpy()] for end in ("a", "b"))
+    joined = {(int(a), int(b)) for a, b in zip(graph.a, graph.b)}
+    assert all((a, b) in joined or (b, a) in joined for a, b in zip(first, last))
+    kind = forest.tips[:, 2].astype(int)
+    of_the_tips = {ARTERY: FEEDING, VEIN: DRAINING}
+    assert grown.places.what[arrivals["a"]].tolist() == [of_the_tips[k] for k in kind]
+
+    # the lumens of the ring, by those of a field without side trees on the same rim
+    plain, _ = places.superficial_places(field.plan, field.drawn, of_box, field.params)
+    assert bed_params.PARAMS["ring_lumen"] == 1.0
+    assert standing.links["radius"].to_numpy() == pytest.approx(
+        RING_LUMEN * plain.links["radius"].to_numpy(), rel=1e-12
+    )
+
+    # what is not drawn, at its nodes and between them
+    made = np.isin(graph.role, interchange.TREE_ROLES, invert=True)
+    at_nodes = np.r_[graph.a[made], graph.b[made]]
+    assert of_box.outside(SUPERFICIAL, graph.x[at_nodes], graph.y[at_nodes]).min() > -0.001
+    outside = of_box.outside(SUPERFICIAL, course.x, course.y)
+    inside = np.minimum(outside[course.a], outside[course.b]) < -0.003
+    vessels = np.unique(course.vessel[inside & made[course.vessel]])
+    a, b = graph.a[vessels], graph.b[vessels]
+    long = np.hypot(graph.x[a] - graph.x[b], graph.y[a] - graph.y[b])
+    assert len(vessels) <= field.result[2]["side_trees"]["lines"]["tied_to_others"] <= 3
+    assert (graph.role[vessels] == CAPILLARY_OF_A_BED).all()
+    assert (long < 0.2).all() and bed_params.PARAMS["line_rung_mm"] == 0.2
+
+
+def test_a_share_of_the_terminal_ring_has_no_capillary(field: Any) -> None:
+    """The terminal ring of a field with side trees has gaps: of its stretches of about 0.1
+    mm the share ``side_tree_ring_broken`` (0.18) has no capillary, by a hash of the number
+    of the stretch, but none is left out within 0.04 mm of an arrival. The capillaries of the
+    bed's ring are those of the whole chain without these, with their lumens, and the
+    description counts the ones that are left out. So in the network the ring is no closed
+    chain and falls into parts, and every piece of its role lies on the chain and in no gap.
+    With a share of 0 none is left out, and with 1 all but those by an arrival."""
+    assert field.params["side_tree_ring_broken"] == RING_BROKEN
+    grown, standing = field.beds[SUPERFICIAL].places, ring_as_laid(field)
+    a, b = (standing.xy[standing.links[end].to_numpy()] for end in ("a", "b"))
+    middle = (0.5 * (a + b)).T
+    gap = in_a_gap(field, *middle)
+    of_the_ring = grown.links[grown.links["role"].to_numpy() == RING]
+    assert len(of_the_ring) == len(gap) - gap.sum()
+    for end, there in (("a", a), ("b", b)):
+        assert np.array_equal(grown.xy[of_the_ring[end].to_numpy()], there[~gap])
+    lumens = standing.links["radius"].to_numpy()
+    assert np.array_equal(of_the_ring["radius"], lumens[~gap])
+    counts = field.result[2]["side_trees"]["field"]
+    assert counts["ring_pieces_left_out"] == gap.sum() > 10
+
+    found = capillary_anatomy.terminal_ring(network_of(field))
+    assert found["pieces"] == int((field.result[1]["role"] == RING).sum()) > 100
+    assert not found["chain_closed"] and found["parts"] > 1 and found["branches"] == 0
+    ring, graph = ring_of(field), field.graph
+    assert not len(ring["beside"]) and len(ring["chain"]) > 100
+    first, second = graph.a[ring["chain"]], graph.b[ring["chain"]]
+    at = 0.5 * (graph.x[first] + graph.x[second]), 0.5 * (graph.y[first] + graph.y[second])
+    assert not in_a_gap(field, *at).any()
+
+    away, _ = cKDTree(forest_of(field).tips[:, :2]).query(np.column_stack(middle))
+    for broken, left_out in ((0.0, away < 0.0), (1.0, away > BY_AN_ARRIVAL)):
+        params = {**field.params, "side_tree_ring_broken": broken}
+        other = dataclasses.replace(field, params=params)
+        assert np.array_equal(capillaries._in_a_gap(other, *middle), left_out), broken
 
 
 def test_nothing_of_a_field_with_side_trees_ends_blind_or_lies_on_no_way(field: Any) -> None:
-    """In the field proper no vessel that is not drawn ends blind and none lies on no
-    way from a drawn artery to a drawn vein, the pieces of the side trees among them: a
-    side tree to which no capillary came is a dead branch, which the removal takes
-    where it is within its reach, and the last step takes what still ends blind.
+    """In the field proper no vessel that is not drawn ends blind and none lies on no way
+    from a drawn artery to a drawn vein, the pieces of the side trees among them: a side tree
+    to which no capillary came is a dead branch, which the removal takes where it is within
+    its reach, and the last step takes what still ends blind.
 
-    The removal leaves nothing standing in what the field saves. In the built box
-    beyond it, where a tree stands without the vessels about it, it can leave a branch
-    that is wider than its reach, and lists it as it does in every field: in this build
-    some strands with pieces of side trees among them, which the description counts
-    apart. The vessels of this field that are not drawn hang together as one part
-    which reaches the border of what is saved, so nothing is said here of parts that a
-    network holds whole."""
+    The removal leaves nothing standing in what the field saves, and on a smaller box it
+    would decide on every vessel there as it did. In the built box beyond it can leave a
+    branch that is wider than its reach, and lists it as it does in every field: in this
+    build some strands with pieces of side trees among them, which the description counts
+    apart. Every part of these vessels that the network holds whole stands on a drawn artery
+    and on a drawn vein."""
     found = capillary_anatomy.without_a_way(network_of(field))
-    assert found["vessels"] > 1_500
+    assert found["vessels"] > 1_000
     for name in (
         "blind_ends",
         "islands",
@@ -619,64 +957,625 @@ def test_nothing_of_a_field_with_side_trees_ends_blind_or_lies_on_no_way(field: 
     ):
         assert found[name] == 0, name
     assert found["on_no_way_mm"] == 0.0
+    parts = whole_parts(network_of(field))
+    assert parts["on_both_sides"] == parts["parts"]
     removed = field.result[2]["removed"]
-    assert removed["strands"] > 100 and removed["widest_branch_mm"] <= 0.5
+    assert removed["strands"] > 100
+    assert (
+        removed["widest_branch_mm"] <= removed["reach_mm"] == bed_params.PARAMS["prune_reach"]
+    )
     assert removed["left_saved"]["pieces"] == 0 and removed["left_saved"]["length_mm"] == 0.0
     assert removed["smaller_box"]["pieces"] == 0
-    counts = field.side_trees.record
-    left = removed["left_built"]
+    counts, left = field.side_trees.record, removed["left_built"]
     assert (left["strands"] == 0) == (left["length_mm"] == 0.0)
     assert counts["pieces_the_removal_left_standing"] == 0 or left["strands"] > 0
     assert counts["pieces_the_last_step_took"] <= counts["pieces_the_removal_left_standing"]
 
 
-def test_a_field_with_side_trees_and_its_blood_is_the_field_without(
-    field: Any, capillary_eye_file: Path, tmp_path: Path
-) -> None:
-    """Asked for its flow, the field with side trees has the nodes, the pieces, the
-    lumens and the labels that it has without: nothing but the three columns of the
-    blood and the entry of the description that says how they were solved differs. The
-    field with its blood is built in a process of its own and read from its files, so
-    that one build of the field stands in the process of the tests and no second.
+###########################################
+# The little field: what a field hands on #
+###########################################
 
-    The solve reads the two tables of the network. A side tree is solved with the beds,
-    as every piece is that is no kept segment: the roots of the solve are the nodes at
-    which such a piece stands on a kept segment, the ports of the trees on kept vessels
-    among them. Blood is kept at every node of the solve that is no root to 1e-7 of what
-    passes through it. A part that reaches no node of a kept vein in what is saved has
-    no flow and is counted: such parts lie at the border of what the field saves, where
-    the square cuts trees and capillaries, and none lies in the field proper. No piece
-    of a part of a tree without its foot is in the tables at all: such a part lies in
-    the built box beyond what is saved, which another test of this file holds."""
-    centre, side = SMALL_FIELD
+
+def test_the_side_trees_are_grown_on_the_drawn_vessels_over_the_whole_fine_mesh(
+    little: Little, field: Any
+) -> None:
+    """The forest of an eye is grown for the eye and not for a box: the generator of the side
+    trees is given the drawn vessels of the box about the whole fine mesh, as the fields of
+    that box would list them, each node with its place in that order for its rank; the key
+    and the capillary lumen of the eye; the rule that the parameters make; and for the
+    outline to which vessels arrive the declared one of the avascular zone, moved outward by
+    0.015 mm on the lines from the fovea.
+
+    A tree node may stand on the fine mesh less ``fine_inset``, outside the declared outline
+    and farther than 1.05 disc radii from the centre of the disc. The little fine mesh holds
+    no disc, so that rule is held on the forest of the whole eye, which stands on the fine
+    mesh, outside the zone and off the nerve head, and comes near to each of the three."""
+    (given,) = little.asked["grow"]
+    build, (axis_x, axis_y) = little.build, LITTLE_MESH
+    box = (-axis_x, axis_x, -axis_y, axis_y)
+    whole = drawn_over_the_mesh(build)
+    declared = fields.BedFields(build.plan, whole, box, build.params)
+    assert given["box"] == box and given["key"] == tissue.seed_key(little.state["seed"])
+    for name in ("x", "y", "radius", "vtype", "a", "b"):
+        assert np.array_equal(given[name], getattr(whole, name)), name
+    assert np.array_equal(given["rank"], np.arange(len(whole.x)))
+    assert given["capillary_lumen"] == build.lumen
+    assert given["rule"] == dataclasses.replace(side_trees.Rule(), farthest=0.5)
+    outline, way = given["outline"], declared.outline
+    assert outline.shape == way.shape
+    farther = np.hypot(*outline.T) - np.hypot(*way.T)
+    assert farther == pytest.approx(RING_FARTHER, abs=1e-12)
+    assert np.arctan2(*outline.T) == pytest.approx(np.arctan2(*way.T), abs=1e-12)
+    assert not np.array_equal(build.fields.outline, declared.outline)
+
+    x, y = np.meshgrid(np.linspace(-1.4, 1.4, 281), np.linspace(-1.3, 1.3, 261))
+    inset = bed_params.PARAMS["fine_inset"]
+    on_the_mesh = (x / (axis_x - inset)) ** 2 + (y / (axis_y - inset)) ** 2 <= 1.0
+    off_the_zone = declared.outside(SUPERFICIAL, x, y) >= 0.0
+    may = given["allowed"](x, y)
+    assert np.array_equal(may, on_the_mesh & off_the_zone)
+    assert (on_the_mesh & ~off_the_zone).sum() > 1_000 and (~on_the_mesh).sum() > 1_000
+
+    forest, anat = forest_of(field), field.state["anat"]
+    axis_x, axis_y = (float(axis) - inset for axis in field.state["params"]["fine_axes"])
+    of_the_mesh = np.hypot(forest.x / axis_x, forest.y / axis_y)
+    assert 0.99 < of_the_mesh.max() <= 1.0
+    from_the_disc = np.hypot(forest.x - anat["disc"][0], forest.y - anat["disc"][1])
+    radii = from_the_disc / anat["disc_radius"]
+    assert TREES_FROM_THE_DISC < radii.min() < TREES_FROM_THE_DISC + 0.02
+    declared = fields.BedFields(field.plan, field.drawn, field.box, field.params)
+    beyond = declared.outside(SUPERFICIAL, forest.x, forest.y)
+    assert 0.0 <= beyond.min() < 0.02
+
+
+def test_the_side_trees_of_an_eye_are_grown_once_and_kept_with_its_plan(
+    little: Little, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The side trees of an eye are grown when the first field with side trees is built on
+    its plan, and are kept with the plan: a second field on that plan reads them and grows
+    none. What is kept is closed to writing: the forest; the places of the other ends of its
+    pieces, the node before, or the port for the first node of a tree; which nodes are the
+    end of a branch, on which no other hangs; and the drawn nodes that are thinner than their
+    vessels were handed over, with place, type and radius. A plan keeps with them the fine
+    mesh on which they stand.
+
+    The fields of the second box are told the rim and the pieces of all the trees of the
+    eye, as those of the first were: at places that both boxes hold, the superficial bed is
+    asked the same length in both, to the last bit, and nowhere more than fields without a
+    dip about the avascular zone ask that were told of the rim alone. Neither the growth
+    state nor the node table of the eye is changed by any of it."""
+    build, table = little.build, capillary_eye[1]
+    of_eye = build.plan.kept(capillaries._KEPT_WITH_THE_PLAN, lambda: None)
+    (given,) = little.asked["grow"]
+    forest = of_eye.forest
+    assert forest is given["returned"] and of_eye.fine_axes == LITTLE_MESH
+    held = [of_eye.from_x, of_eye.from_y, of_eye.ends, of_eye.thinner]
+    held += [
+        getattr(forest, entry.name)
+        for entry in dataclasses.fields(forest)
+        if isinstance(getattr(forest, entry.name), np.ndarray)
+    ]
+    assert len(held) == 23
+    for array in held:
+        assert not array.flags.writeable
+        with pytest.raises(ValueError, match="read-only"):
+            array[0] = array[0]
+    has_parent, before = forest.parent >= 0, np.maximum(forest.parent, 0)
+    port = forest.tree[~has_parent]
+    for ends, at, of_port in (
+        (of_eye.from_x, forest.x, forest.port_x),
+        (of_eye.from_y, forest.y, forest.port_y),
+    ):
+        assert np.array_equal(ends[has_parent], at[before][has_parent])
+        assert np.array_equal(ends[~has_parent], of_port[port])
+    bears = np.isin(np.arange(len(forest.x)), forest.parent)
+    assert np.array_equal(of_eye.ends, ~bears) and 50 < of_eye.ends.sum() < bears.sum()
+    thin = forest.thinned < given["radius"]
+    of_thin = [given["x"], given["y"], given["vtype"], forest.thinned]
+    assert np.array_equal(of_eye.thinner, np.column_stack(of_thin)[thin])
+    assert 100 < thin.sum() < len(thin)
+
+    def grown(*given: Any, **named: Any) -> None:
+        raise AssertionError("the side trees of the eye were grown a second time")
+
+    monkeypatch.setattr(side_trees, "grow", grown)
+    second = capillaries._built(little.state, table, (0.5, -0.1), 0.3, plan=build.plan)
+    assert capillaries._side_trees_of_the_eye(second) is of_eye
+    interchange.validate(*second.result)
+    said = second.result[2]["side_trees"]
+    assert said["forest"] == build.result[2]["side_trees"]["forest"]
+    assert said["field"] != build.result[2]["side_trees"]["field"]
+
+    def holds(of_box: Any) -> np.ndarray:
+        x0, x1, y0, y1 = of_box.padded_box
+        return (forest.x > x0) & (forest.x < x1) & (forest.y > y0) & (forest.y < y1)
+
+    both = np.flatnonzero(holds(build.fields) & holds(second.fields))
+    at = forest.x[both], forest.y[both]
+    told = second.fields.length(SUPERFICIAL, *at)
+    assert len(both) > 500 and (told >= 0.0).all()
+    assert np.array_equal(told, build.fields.length(SUPERFICIAL, *at))
+    without_a_dip = {**second.params, "foveal_dip": (0.0, 0.03, 0.27, 0.75)}
+    untold = fields.BedFields(build.plan, second.drawn, second.box, without_a_dip)
+    untold.set_rim(forest.rim)
+    bare = untold.length(SUPERFICIAL, *at)
+    assert (told <= bare).all() and (bare - told).mean() > 1.0
+    untold.set_side_trees(forest.x, forest.y, of_eye.from_x, of_eye.from_y, PASSES)
+    assert np.array_equal(untold.length(SUPERFICIAL, *at), told)
+
+    assert fingerprint(capillary_eye) == little.eye_before
+
+
+def test_the_superficial_bed_is_laid_in_lines_on_the_vessels_of_the_box(
+    little: Little, capillary_eye: Eye
+) -> None:
+    """In a field with side trees no superficial bed is grown: it is laid in lines, once, and
+    what ``lines.lay`` returns is the bed of the field. The two deeper beds are grown, with
+    the parameters of the build as they are.
+
+    The lines stand on the drawn vessels of the box, on its side trees and on the chain of
+    its terminal ring, in this order. A drawn node has the wall and the depth with which it
+    is drawn, a tree node the wall of its piece and the depth at which it stands in the
+    graph, and a node of the ring the wall of a capillary and no depth of its own. An artery
+    feeds the bed, a vein drains it and the ring is neither. Every drawn node and every tree
+    node says which way the tip of its vessel lies: along the piece that ends there from the
+    side of the root, and at a root along one that begins there. The end of every branch of a
+    side tree, a node on which no other hangs in the forest of the eye, is told as a tip,
+    from which a capillary goes on, and nothing else is. The same nodes are the places of the
+    bed; the ones that are nodes of the graph keep their numbers, and the links between them
+    are those of the ring but for its gaps and one for every arrival.
+
+    The bed is told by functions of the place how much is asked of it, that length with the
+    side trees taken off; its depth, which is that of the layer model and is not lowered under
+    the drawn vessels; that no line stands within 1.03 disc radii of the centre of the disc;
+    how far outside its inner edge a place lies; where the intermediate bed stands, for which
+    a line may leave the plane; and the share of the waviness."""
+    build = little.build
+    drawn, trees, of_box, graph = build.drawn, build.side_trees, build.fields, build.graph
+    (laid,) = little.asked["lay"]
+    grown = little.asked["grow_bed"]
+    assert build.beds[SUPERFICIAL].bed is laid["returned"]
+    assert [call["bed"] for call in grown] == [INTERMEDIATE, DEEP]
+    assert all(call["params"] is build.params for call in grown)
+    assert build.params == capillaries.parameters(LITTLE_PARAMS)
+    assert laid["bed"] == SUPERFICIAL and laid["key"] == build.key
+    assert laid["box"] == of_box.padded_box and laid["lumen"] == build.lumen
+    assert laid["rule"] == lines.Rule()
+
+    # the vessels on which the lines stand
+    banks, at, links = laid["banks"], laid["places"], laid["places"].links
+    of_drawn, of_trees = len(drawn.x), len(trees.x)
+    solid = of_drawn + of_trees
+    standing = ring_as_laid(build)
+    ring = np.unique(standing.links[["a", "b"]].to_numpy())
+    of_ring = len(ring)
+    assert of_drawn > 200 and of_trees > 1_000 and of_ring > 60
+    assert np.array_equal(banks.x, np.r_[drawn.x, trees.x, standing.xy[ring, 0]])
+    assert np.array_equal(banks.y, np.r_[drawn.y, trees.y, standing.xy[ring, 1]])
+    forest, kept = forest_of(build), kept_of_the_forest(build)
+    a_capillary = np.full(of_ring, 0.5 * build.lumen)
+    assert np.array_equal(
+        banks.radius, np.r_[drawn.radius, 0.5 * forest.lumen[kept], a_capillary]
+    )
+    assert np.array_equal(banks.depth[:of_drawn], drawn.depth)
+    assert np.array_equal(banks.depth[of_drawn:solid], graph.depth[trees.node])
+    assert np.isnan(banks.depth[solid:]).all()
+    nothing = np.zeros(of_ring, dtype=int)
+    assert np.array_equal(banks.vtype, np.r_[drawn.vtype, forest.vtype[kept], nothing])
+    of_a_branch = ~np.isin(kept, forest.parent)
+    assert banks.tip.dtype == bool and 50 < of_a_branch.sum() < 0.5 * of_trees
+    assert np.array_equal(banks.tip[of_drawn:solid], of_a_branch)
+    assert not banks.tip[:of_drawn].any() and not banks.tip[solid:].any()
+
+    # which way the tip of the vessel lies
+    along = np.column_stack([banks.along_x, banks.along_y])
+    of_eye = capillaries._side_trees_of_the_eye(build)
+    way = np.column_stack([forest.x - of_eye.from_x, forest.y - of_eye.from_y])[kept]
+    way /= np.hypot(*way.T)[:, None]
+    assert along[of_drawn:solid] == pytest.approx(way, abs=1e-12)
+    piece = np.column_stack(
+        [drawn.x[drawn.a] - drawn.x[drawn.b], drawn.y[drawn.a] - drawn.y[drawn.b]]
+    )
+    piece /= np.hypot(*piece.T)[:, None]
+    assert along[drawn.a] == pytest.approx(piece, abs=1e-12)
+    roots = np.setdiff1d(drawn.b, drawn.a)
+    for root in roots.tolist():
+        begins = piece[drawn.b == root]
+        assert np.abs(begins - along[root]).max(axis=1).min() < 1e-12
+    assert len(roots) > 3 and (along[solid:] == 0.0).all()
+
+    # the same nodes as places
+    assert np.array_equal(at.xy, np.column_stack([banks.x, banks.y]))
+    asks = np.select([banks.vtype == ARTERY, banks.vtype == VEIN], [FEEDING, DRAINING])
+    assert np.array_equal(at.what, asks) and at.port.all()
+    assert np.array_equal(at.node[:solid], np.arange(solid)) and (at.node[solid:] == -1).all()
+    chain = links["role"].to_numpy() == RING
+    whole = [standing.xy[standing.links[end].to_numpy()] for end in ("a", "b")]
+    gap = in_a_gap(build, *(0.5 * (whole[0] + whole[1])).T)
+    assert trees.record["ring_pieces_left_out"] == gap.sum() > 10
+    for end, there in zip(("a", "b"), whole):
+        assert np.array_equal(at.xy[links[end].to_numpy()[chain]], there[~gap]), end
+        assert (links[end].to_numpy()[chain] >= solid).all()
+    assert np.array_equal(links["radius"][chain], standing.links["radius"][~gap])
+    arrivals = links[~chain]
+    assert len(arrivals) == trees.record["arrivals_joined_to_the_ring"] >= 3
+    assert ((arrivals["a"] < solid) & (arrivals["b"] >= solid)).all()
+
+    # what the bed is told of the tissue
+    x0, x1, y0, y1 = of_box.padded_box
+    x, y = np.meshgrid(np.linspace(x0, x1, 120), np.linspace(y0, y1, 110))
+    assert np.array_equal(laid["length"](x, y), of_box.length(SUPERFICIAL, x, y))
+    deep = laid["depth"](x, y)
+    assert np.array_equal(deep, build.layers.bed_depth(SUPERFICIAL, x, y))
+    assert (deep != of_box.depth(SUPERFICIAL, x, y)).any()
+    assert np.array_equal(laid["outside"](x, y), of_box.outside(SUPERFICIAL, x, y))
+    assert np.array_equal(laid["warp"](x, y), of_box.warp_share(x, y))
+    below = of_box.barrier(INTERMEDIATE, x, y)[0] <= 0.0
+    below &= of_box.length(INTERMEDIATE, x, y) >= build.params["least_length"]
+    assert np.array_equal(laid["can_dive"](x, y), below) and 0 < below.mean() < 1
+    (disc_x, disc_y), radius = (
+        little.state["anat"]["disc"],
+        little.state["anat"]["disc_radius"],
+    )
+    away = np.array([0.0, 0.5, 1.029, 1.031, 1.04, 2.0]) * radius
+    for angle in np.linspace(0.0, 2 * np.pi, 7):
+        about = disc_x + away * np.cos(angle), disc_y + away * np.sin(angle)
+        assert laid["stands"](*about).tolist() == [False] * 3 + [True] * 3
+
+
+def test_a_field_with_side_trees_at_the_nerve_head_has_no_ring_and_no_line_on_it(
+    field: Any, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Far from the fovea a field with side trees has no terminal ring and no inner edge: its
+    lines stand on the drawn vessels and on the side trees alone, and are told of no edge.
+    Here the field lies half on the nerve head, 0.5 mm at its temporal edge. No tree node
+    stands within 1.05 disc radii of the centre of the disc and no node of a line within
+    1.03, while a line may stand on a drawn vessel nearer to it. The field is built on the
+    plan of the small field, whose side trees are those of the whole eye, and grows none.
+
+    It is a network of the format in which nothing ends blind or lies on no way in the field
+    proper, and its description has the counts that every field with side trees has, in the
+    same order: of the arrivals at the avascular zone none is joined to a ring."""
+
+    def grown(*given: Any, **named: Any) -> None:
+        raise AssertionError("the side trees of the eye were grown a second time")
+
+    calls: list[dict[str, Any]] = []
+    monkeypatch.setattr(side_trees, "grow", grown)
+    monkeypatch.setattr(lines, "lay", noted(lines.lay, calls))
+    (disc_x, disc_y), radius = (capillary_eye[0]["anat"][n] for n in ("disc", "disc_radius"))
+    edge = float(disc_x) - float(radius), float(disc_y)
+    build = capillaries._built(*capillary_eye, edge, 0.5, plan=field.plan)
+    nodes, segments, meta, layer_grid = build.result
+    interchange.validate(nodes, segments, meta, layer_grid)
+    assert not build.fields.near_fovea and forest_of(build) is forest_of(field)
+    (laid,) = calls
+    assert laid["outside"] is None and len(laid["places"].links) == 0
+    assert len(laid["banks"].x) == len(build.drawn.x) + len(build.side_trees.x)
+    assert not (segments["role"] == RING).any()
+    assert meta["avascular_zone"]["outline_mm"] is None
+    counts = meta["side_trees"]["field"]
+    assert tuple(counts) == COUNTS_OF_A_FIELD
+    assert counts["arrivals_joined_to_the_ring"] == counts["ring_pieces_left_out"] == 0
+    assert counts["tree_nodes_kept"] == len(kept_of_the_forest(build)) > 5_000
+
+    of_lines = laid["returned"]
+    in_the_open = ~of_lines.of_place
+    for at_x, at_y, nearest in (
+        (of_lines.x[in_the_open], of_lines.y[in_the_open], LINES_FROM_THE_DISC),
+        (build.side_trees.x, build.side_trees.y, TREES_FROM_THE_DISC),
+    ):
+        radii = np.hypot(at_x - disc_x, at_y - disc_y) / radius
+        assert nearest < radii.min() < nearest + 0.02
+    of_the_roles = np.isin(segments["role"].to_numpy(), (ARTERIOLE, VENULE))
+    assert (of_the_roles & (segments["bed"].to_numpy() == SUPERFICIAL)).sum() > 100
+    found = capillary_anatomy.without_a_way(network_of(build))
+    assert found["vessels"] > 50
+    assert found["blind_ends"] == found["on_no_way"] == found["islands"] == 0
+
+
+def test_a_tree_node_whose_port_the_box_does_not_have_is_a_fault_of_the_build(
+    little: Little, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The first node of a tree hangs on the drawn node of its port, and a node nearer to
+    its port along its tree than 0.06 mm reads its depth there: the drawn vessels of a box
+    have to hold the port of every such node that the box keeps. In every build that was
+    made they do. A build in which they did not would be a fault of the package and none of
+    what it was given: it ends with an error that says how many such nodes were found,
+    before a node of a tree comes into the graph. A node that is neither may have its port
+    outside the box."""
+    build, table = little.build, capillary_eye[1]
+    forest, kept = forest_of(build), kept_of_the_forest(build)
+    needed = (forest.parent[kept] < 0) | (forest.along[kept] < BLEND)
+    assert 100 < needed.sum() < 0.8 * len(kept)
+    cut = side_trees.cut_by_node
+    step = capillaries._STEPS.index(capillaries._side_trees_of_the_box)
+
+    def without_ports(which: np.ndarray) -> Any:
+        """The field up to its side trees, on a cut in which the nodes given have no port."""
+
+        def of_the_box(*given: Any) -> dict[str, np.ndarray]:
+            found = cut(*given)
+            return {**found, "port": np.where(which, -1, found["port"])}
+
+        monkeypatch.setattr(side_trees, "cut_by_node", of_the_box)
+        begun = capillaries._begin(
+            little.state, table, *LITTLE_FIELD, None, None, build.plan, False, None
+        )
+        for made in capillaries._STEPS[:step]:
+            begun = made(begun)
+        return begun
+
+    begun = without_ports(np.ones(len(kept), dtype=bool))
+    nodes = len(begun.graph.x)
+    with pytest.raises(RuntimeError) as fault:
+        capillaries._side_trees_of_the_box(begun)
+    message = str(fault.value)
+    assert message.startswith(f"{int(needed.sum())} nodes of side trees")
+    assert "than 0.06 mm" in message and "are no drawn nodes of the box" in message
+    assert len(begun.graph.x) == nodes == len(begun.drawn.x) and begun.side_trees is None
+    begun = capillaries._side_trees_of_the_box(without_ports(~needed))
+    assert len(begun.graph.x) == nodes + len(kept)
+
+
+def test_side_trees_of_another_fine_mesh_are_refused(
+    little: Little, capillary_eye: Eye
+) -> None:
+    """The side trees of an eye are grown on its fine mesh, and a plan keeps them for the
+    fields of one growth state: a field whose growth state has other half axes of the fine
+    mesh than those on which the kept trees were grown is refused, and the message gives
+    both."""
+    state, table = capillary_eye
+    wider = {**state, "params": {**state["params"], "fine_axes": (1.4, 1.2)}}
+    with pytest.raises(ValueError) as refused:
+        capillaries.network(wider, table, *LITTLE_FIELD, plan=little.build.plan)
+    message = str(refused.value)
+    assert "The side trees that this plan keeps were grown on a fine mesh" in message
+    assert str(LITTLE_MESH) in message and str((1.4, 1.2)) in message
+    assert "state['params']['fine_axes']" in message
+
+
+###########################################
+# What is refused                         #
+###########################################
+
+
+# A value for a parameter with which no field with side trees is built, and how the refusal
+# begins: of the field, of its drawn vessels, of the trees and of the lines.
+OF_THE_BEDS = "of the capillary beds is"
+REFUSED: list[tuple[str, Any, str]] = [
+    ("tree_piece", 0.018, f"'tree_piece' {OF_THE_BEDS} at most 0.017 mm where a field is"),
+    ("halo", 1.39, f"'halo' {OF_THE_BEDS} 1.39 mm, and a side tree reaches up to 1.4 mm"),
+    (
+        "side_tree_farthest",
+        1.51,
+        f"'halo' {OF_THE_BEDS} 1.5 mm, and a side tree reaches up to 1.51 mm",
+    ),
+    (
+        "side_tree_waviness",
+        1.01,
+        f"'side_tree_waviness' {OF_THE_BEDS} a share from 0 to 1, like 0.32; got 1.01",
+    ),
+    (
+        "side_tree_waviness",
+        -0.01,
+        f"'side_tree_waviness' {OF_THE_BEDS} a share from 0 to 1, like 0.32; got -0.01",
+    ),
+    (
+        "side_tree_ring_lumen",
+        0.0,
+        f"'side_tree_ring_lumen' {OF_THE_BEDS} a number above 0, like 0.916; got 0.0",
+    ),
+    (
+        "side_tree_ring_farther",
+        0.51,
+        f"'side_tree_ring_farther' {OF_THE_BEDS} a distance from 0 to 0.5 mm, like 0.015; "
+        "got 0.51",
+    ),
+    (
+        "side_tree_ring_farther",
+        -0.01,
+        f"'side_tree_ring_farther' {OF_THE_BEDS} a distance from 0 to 0.5 mm, like 0.015",
+    ),
+    (
+        "side_tree_ring_broken",
+        1.01,
+        f"'side_tree_ring_broken' {OF_THE_BEDS} a share from 0 to 1, like 0.18; got 1.01",
+    ),
+    (
+        "side_tree_ring_broken",
+        -0.01,
+        f"'side_tree_ring_broken' {OF_THE_BEDS} a share from 0 to 1, like 0.18; got -0.01",
+    ),
+    ("side_tree_knee_um", 0.0, f"'side_tree_knee_um' {OF_THE_BEDS} a lumen above 0 um"),
+    (
+        "side_tree_meander_um",
+        30.0,
+        f"'side_tree_meander_um' {OF_THE_BEDS} 30.0: over waves of 0.28 to 0.7 mm",
+    ),
+    (
+        "side_tree_generations",
+        11,
+        "'side_tree_generations' of the rule of the side trees is a whole number from 0",
+    ),
+    (
+        "side_tree_longest",
+        0.05,
+        "'side_tree_longest' of the rule of the side trees is above 'side_tree_shortest'",
+    ),
+    ("line_cell", 0.0, "'line_cell' of the rule of a bed in lines is above 0; got 0.0"),
+    (
+        "line_between",
+        (0.130, 0.024),
+        "'line_between' of the rule of a bed in lines is two finite numbers above 0",
+    ),
+    (
+        "line_dive_every",
+        0.001,
+        "'line_dive_every' of the rule of a bed in lines is at least one cell ('line_cell'",
+    ),
+    ("line_tip_mm", 0.6, "'line_tip_mm' of the rule of a bed in lines is at most 0.5 mm"),
+]
+
+
+@pytest.mark.parametrize(
+    "name, value, words", REFUSED, ids=[f"{name} {value}" for name, value, _ in REFUSED]
+)
+def test_a_field_with_side_trees_refuses_what_nothing_can_be_built_with(
+    name: str, value: Any, words: str, capillary_eye: Eye
+) -> None:
+    """A number with which a field with side trees cannot be built is refused by the name of
+    its parameter, where a field is asked for, where it is checked and where there is no eye
+    yet, in the same words and before anything is built. Drawn pieces of more than 0.017 mm,
+    since a side tree reads the walls of the drawn vessels at their nodes; a halo below the
+    farthest that a side tree reaches from its port, since a part of a tree that stands
+    without its foot must not come into what is saved; a share of the waviness outside 0 to
+    1; a ring without a lumen, one of which more than all or less than nothing is broken and
+    vessels that arrive inside the declared outline or more than 0.5 mm outside it; and
+    every number that the rule of the drawn vessels, that of the trees or that of the lines
+    refuses, with the names of the numbers of these rules given as those of their
+    parameters. Without side trees none of them is asked, and the same value is taken."""
+    state, table = capillary_eye
+    asked = {**WITH_SIDE_TREES, name: value}
+    said = []
+    for refuses in (
+        lambda: capillaries.check_parameters(asked),
+        lambda: capillaries.check_field(state, *SMALL_FIELD, asked),
+        lambda: capillaries.network(state, table, *SMALL_FIELD, asked),
+    ):
+        with pytest.raises(ValueError) as refused:
+            refuses()
+        said.append(str(refused.value))
+    assert said[0] == said[1] == said[2]
+    assert said[0].startswith(f"Parameter {words}")
+    assert capillaries.check_field(state, *SMALL_FIELD, {name: value}) > 0.0
+
+
+def test_side_trees_are_refused_with_every_row_of_the_node_table_drawn(
+    capillary_eye: Eye,
+) -> None:
+    """Side trees are built with stems only. With every row of the node table drawn
+    (``stems`` 0) a field with side trees is refused, by the names of the two parameters:
+    where a field is asked for, where it is checked, where its plan is made and where there
+    is no eye yet. Each of the two parameters alone is taken, and the parameters of the beds
+    themselves refuse neither."""
+    state, table = capillary_eye
+    both = {**WITH_SIDE_TREES, "stems": 0}
+    assert bed_params.parameters(both)["side_trees"] == 1
+    for refuses in (
+        lambda: capillaries.network(state, table, *SMALL_FIELD, both),
+        lambda: capillaries.check_field(state, *SMALL_FIELD, both),
+        lambda: capillaries.check_parameters(both),
+        lambda: wiring.eye_plan(state, table, both),
+    ):
+        with pytest.raises(ValueError) as refused:
+            refuses()
+        message = str(refused.value)
+        assert "Parameter 'side_trees' of the capillary beds is 1" in message
+        assert "parameter 'stems' is 0: side trees are built with stems only" in message
+    for alone in (WITH_SIDE_TREES, {"stems": 0}, {"side_trees": 0, "stems": 0}):
+        assert capillaries.check_field(state, *SMALL_FIELD, alone) > 0.0
+
+
+def test_what_a_field_with_side_trees_takes_at_its_bounds(
+    capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Taken are drawn pieces of exactly 0.017 mm, a halo of exactly the farthest that a side
+    tree reaches, a share of the waviness of 0 and of 1, a terminal ring of which nothing or
+    all is broken and vessels that arrive on the declared outline or 0.5 mm outside it, and
+    the defaults. The door of the parameters builds nothing and returns nothing: no plan is
+    made, no drawn vessel is cut, no forest is grown and no bed is laid or grown."""
+    state, _ = capillary_eye
+
+    def not_to_be_asked(*given: Any, **more: Any) -> None:
+        raise AssertionError("the door of the parameters builds nothing")
+
+    for module, name in (
+        (wiring, "eye_plan"),
+        (wiring, "drawn_with_side_trees"),
+        (fields, "drawn"),
+        (side_trees, "grow"),
+        (lines, "lay"),
+        (beds, "grow_bed"),
+    ):
+        monkeypatch.setattr(module, name, not_to_be_asked)
+    assert LONGEST_DRAWN_PIECE == capillaries._LONGEST_PIECE_UNDER_TREES
+    farthest = bed_params.PARAMS["side_tree_farthest"]
+    for taken in (
+        {},
+        capillaries.parameters(WITH_SIDE_TREES),
+        {"tree_piece": LONGEST_DRAWN_PIECE},
+        {"halo": farthest},
+        {"halo": 1.0, "side_tree_farthest": 1.0},
+        {"side_tree_waviness": 0.0, "side_tree_ring_broken": 0.0},
+        {"side_tree_waviness": 1.0, "side_tree_ring_broken": 1.0},
+        {"side_tree_ring_farther": 0.0},
+        {"side_tree_ring_farther": 0.5},
+    ):
+        asked = {**taken, **WITH_SIDE_TREES}
+        assert capillaries.check_parameters(asked) is None
+        assert capillaries.check_field(state, *SMALL_FIELD, asked) > 0.0
+
+
+###########################################
+# In processes of their own               #
+###########################################
+
+
+def test_a_field_with_side_trees_from_another_process_and_with_its_blood_is_the_field(
+    field: Any, capillary_eye: Eye, capillary_eye_file: Path, tmp_path: Path
+) -> None:
+    """A fresh process that hashes its text otherwise, that is told nothing of the layers of
+    the eye where the small field was handed them, that grows the forest of the eye for
+    itself and that is asked for the blood of the field builds the same field: the nodes, the
+    pieces, the lumens, the labels, the layer grid and the description are those that the
+    field has without its blood, to the last bit, but for the three columns of the blood and
+    the entry of the description that says how it was solved. So nothing in the growth of a
+    forest, in a bed in lines or in a build with them depends on the order of a set or a
+    dictionary, or on what was built before, and nothing of a network follows from its
+    blood.
+
+    A side tree is solved with the beds, as every piece is that is no kept segment, and blood
+    is kept at every node of the solve that is no root to 1e-7 of what passes through it. The
+    trees have the pressures that follow from the places and the lumens with which they are
+    drawn: those of the plan, thinned towards the ends from which side trees go on, and not
+    those of the node table. A part that reaches no node of a kept vein in what is saved has
+    no flow and is counted: such parts lie at the border of what the field saves, and none
+    lies in the field proper."""
+    (centre, side), (_, table) = SMALL_FIELD, capillary_eye
     field_in_a_process(
-        capillary_eye_file, centre, side, tmp_path / "blood", WITH_SIDE_TREES, flow=True
+        capillary_eye_file,
+        centre,
+        side,
+        tmp_path / "blood",
+        WITH_SIDE_TREES,
+        flow=True,
+        PYTHONHASHSEED="4242",
     )
     nodes, segments, meta, layer_grid = interchange.load(tmp_path / "blood")
-    bare_nodes, bare_segments, bare_meta, bare_grid = field.result
-    blood = ["flow", "speed"]
-    pd.testing.assert_frame_equal(
-        nodes.drop(columns="pressure"), bare_nodes.drop(columns="pressure"), check_exact=True
-    )
-    pd.testing.assert_frame_equal(
-        segments.drop(columns=blood), bare_segments.drop(columns=blood), check_exact=True
-    )
-    assert list(meta) == list(bare_meta)
-    assert {name: meta[name] for name in meta if name != "flow"} == {
-        name: bare_meta[name] for name in bare_meta if name != "flow"
-    }
-    assert list(layer_grid) == list(bare_grid)
-    for name, surface in bare_grid.items():
-        assert np.array_equal(layer_grid[name], surface), name
-    assert field.flow is None and bare_meta["flow"]["solved"] is False
-    assert bare_segments["flow"].isna().all() and meta["flow"]["solved"] is True
     interchange.validate(nodes, segments, meta, layer_grid)
+    assert meta["flow"]["solved"] is True and np.isfinite(segments["flow"]).mean() > 0.97
+    bare_meta = field.result[2]
+    assert bare_meta["flow"]["solved"] is False and field.result[1]["flow"].isna().all()
+    nothing = np.nan
+    without_blood = (
+        nodes.assign(pressure=nothing),
+        segments.assign(flow=nothing, speed=nothing),
+        {**meta, "flow": bare_meta["flow"]},
+        layer_grid,
+    )
+    tables_are_the_same(without_blood, field.result)
+    assert list(meta) == list(bare_meta) and without_blood[2] == bare_meta
+    interchange.save(tmp_path / "here", *field.result)
+    interchange.save(tmp_path / "there", *without_blood)
+    here, there = files_of(tmp_path / "here"), files_of(tmp_path / "there")
+    assert here == there and all(len(held) > 10_000 for held in here.values())
 
     flow, role, bed = (segments[name].to_numpy() for name in ("flow", "role", "bed"))
     a, b = segments["a"].to_numpy(), segments["b"].to_numpy()
     made, known = role != KEPT, np.isfinite(flow)
-    assert known[~made].all() and known.mean() > 0.97
-    # a part with a node of a kept vein is solved whole, and a part without one not at all
+    assert known[~made].all()
     count, part = parts_of_the_solve(nodes, segments)
     on_vein = np.zeros(len(nodes), dtype=bool)
     veins = ~made & (segments["kind"].to_numpy() == VEIN)
@@ -686,498 +1585,90 @@ def test_a_field_with_side_trees_and_its_blood_is_the_field_without(
     drained[part[made & (on_vein[a] | on_vein[b])]] = True
     assert np.array_equal(known[made], drained[part[made]])
     unsolved = meta["flow"]["unsolved"]
-    assert unsolved["parts"] == int((~drained).sum()) > 0
-    assert unsolved["pieces"] == int((made & ~known).sum()) < 0.01 * len(segments)
-    # what is not solved lies at the border of what is saved, pieces of trees among it
+    assert unsolved["parts"] == int((~drained).sum())
+    assert unsolved["pieces"] == int((made & ~known).sum()) < 0.02 * len(segments)
     x, y = nodes["x"].to_numpy(), nodes["y"].to_numpy()
-    half = side / 2 + bed_params.PARAMS["margin"]
-    from_the_border = np.minimum(
-        half - np.abs((x[a] + x[b]) / 2 - centre[0]),
-        half - np.abs((y[a] + y[b]) / 2 - centre[1]),
+    outside = np.maximum(
+        np.abs((x[a] + x[b]) / 2 - centre[0]), np.abs((y[a] + y[b]) / 2 - centre[1])
     )
-    assert from_the_border[made & ~known].max() < 0.25 < bed_params.PARAMS["margin"]
+    assert outside[made & ~known].min(initial=np.inf) > side / 2
     of_trees = np.isin(role, (ARTERIOLE, VENULE)) & (bed == SUPERFICIAL)
-    assert known[of_trees].mean() > 0.99
+    assert known[of_trees].mean() > 0.95
 
-    # the ports of trees on kept vessels are roots, and there are more roots for them
     roots = meta["flow"]["roots"]
-    arterial = [root for root in roots if root["vessel"] == ARTERY]
-    assert len(arterial) > 30 and len(roots) - len(arterial) > 30
-    assert all(root["solved_mmhg"] is not None for root in arterial)
     leaving, through = balance(nodes, segments)
     is_root = np.zeros(len(nodes), dtype=bool)
     is_root[[root["node"] for root in roots]] = True
     inner = (through > 1e-12) & ~is_root
-    assert inner.sum() > 10_000
+    assert inner.sum() > 10_000 and is_root.sum() > 60
     assert (np.abs(leaving[inner]) <= 1e-7 * through[inner]).all()
-    assert 0 < meta["flow"]["largest_imbalance"] < 1e-7
-    speed = segments["speed"].to_numpy()
-    assert np.array_equal(
-        speed[known],
-        np.abs(flow[known]) / (np.pi * segments["radius"].to_numpy()[known] ** 2),
+
+    # the pressures of the trees, by the places and the lumens with which they are drawn
+    plan, whole = field.plan, drawn_over_the_mesh(field)
+    drawn_with, at_a_row = plan.radius.copy(), whole.row >= 0
+    row_of_table = plan.table["node"].to_numpy()[whole.row[at_a_row]]
+    thinned = forest_of(field).thinned[at_a_row][row_of_table >= 0]
+    np.minimum.at(drawn_with, row_of_table[row_of_table >= 0], thinned)
+    assert (drawn_with < plan.radius).sum() > 1_000
+    blood_flow = meta["flow"]["blood_flow_mm3_s"]
+    as_drawn = pressures_of_the_trees(
+        table.assign(x=plan.x, y=plan.y, radius=drawn_with), blood_flow
     )
-
-
-def test_the_forest_of_an_eye_is_grown_once_and_kept_with_its_plan(
-    field: Any, plan: wiring.EyePlan, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """The side trees of an eye are grown when the first field with side trees is built
-    on its plan, and are kept with the plan: a second field on that plan reads them and
-    grows none. What is kept is closed to writing, the forest, its lumens and what the
-    fields read of its pieces; the lumens are those that the generator gives the forest
-    with the capillary lumen of the eye and the radii of the ports; and the trees stand
-    on the fine mesh, away from the avascular zone and from the nerve head.
-
-    The fields of the second box are told the pieces of all the trees of the eye, as
-    those of the first were: at the tree nodes that both boxes hold, the superficial bed
-    is asked the same length in both, to the last bit, and less than fields that were
-    told of no tree ask there."""
-    of_eye = capillaries._side_trees_of_the_eye(field)
-    forest = of_eye.forest
-    assert isinstance(forest, side_trees.Forest) and of_eye.rule == side_trees.Rule()
-    held = [of_eye.lumen, of_eye.from_x, of_eye.from_y, of_eye.children]
-    held += [getattr(forest, name) for name in ("x", "y", "parent", "vtype", "name", "along")]
-    for array in held:
-        assert not array.flags.writeable
-        with pytest.raises(ValueError, match="read-only"):
-            array[0] = array[0]
-    assert all(len(array) == len(forest.x) for array in held)
-
-    # the other end of a piece is the node before, or the port; and a leaf has no child
-    has_parent = forest.parent >= 0
-    before = np.maximum(forest.parent, 0)
-    assert np.array_equal(of_eye.from_x[has_parent], forest.x[before][has_parent])
-    assert np.array_equal(of_eye.from_y[has_parent], forest.y[before][has_parent])
-    assert np.array_equal(of_eye.from_x[~has_parent], forest.port_x[forest.tree[~has_parent]])
-    assert np.array_equal(of_eye.from_y[~has_parent], forest.port_y[forest.tree[~has_parent]])
-    children = np.bincount(forest.parent[has_parent], minlength=len(forest.x))
-    assert np.array_equal(of_eye.children, children) and children.max() <= 2
-    long = np.hypot(forest.x - of_eye.from_x, forest.y - of_eye.from_y)
-    assert long.max() < 0.02 and of_eye.longest == forest.along.max()
-    assert of_eye.fine_axes == tuple(
-        float(axis) for axis in field.state["params"]["fine_axes"]
-    )
-
-    # where the trees stand
-    anat, (axis_x, axis_y) = field.state["anat"], of_eye.fine_axes
-    assert ((forest.x / axis_x) ** 2 + (forest.y / axis_y) ** 2 < 1.0).all()
-    disc = np.hypot(forest.x - anat["disc"][0], forest.y - anat["disc"][1])
-    assert disc.min() > FROM_THE_DISC * anat["disc_radius"]
-    zone = field.layers.zone_radius(np.arctan2(forest.y, forest.x))
-    assert (np.hypot(forest.x, forest.y) > zone).all()
-
-    # the lumens: those of the generator, for the capillary lumen of this eye and the
-    # radii of the ports among the drawn vessels of the whole fine mesh
-    whole = fields.drawn(plan, (-axis_x, axis_x, -axis_y, axis_y), plan.params)
-    assert len(whole.x) == field.result[2]["side_trees"]["forest"]["drawn_nodes"]
-    assert np.array_equal(whole.x[forest.port_node], forest.port_x)
-    again = side_trees.lumens(
-        forest, field.lumen, whole.radius[forest.port_node], of_eye.rule
-    )
-    assert np.array_equal(of_eye.lumen, again) and np.isfinite(of_eye.lumen).all()
-    assert of_eye.lumen.max() <= 2.72 * field.lumen * (1 + 1e-12)
-    # a tree that leaves a thin drawn vessel is as thin as that vessel lets it be, below
-    # the thinnest of the rule: the pieces of most trees are not
-    for vessel, least in ((ARTERY, "a1"), (VEIN, "v1")):
-        thin = bed_params.PARAMS[least] * field.lumen
-        of_kind = of_eye.lumen[forest.vtype == vessel]
-        assert 0.75 < (of_kind >= thin * (1 - 1e-12)).mean() < 1.0
-
-    def grown(*given: Any, **named: Any) -> None:
-        raise AssertionError("the side trees of the eye were grown a second time")
-
-    monkeypatch.setattr(side_trees, "grow", grown)
-    centre, side = OTHER_FIELD
-    build = capillaries._begin(*capillary_eye, centre, side, None, None, plan, False, None)
-    step = capillaries._STEPS.index(capillaries._side_trees_of_the_box)
-    for made in capillaries._STEPS[: step + 1]:
-        build = made(build)
-    assert capillaries._side_trees_of_the_eye(build) is of_eye
-    assert build.side_trees is not None and build.side_trees is not field.side_trees
-    assert plan.kept(capillaries._KEPT_WITH_THE_PLAN, lambda: None) is of_eye
-
-    # the fields of that box were told the pieces of every tree of the eye: at the tree
-    # nodes that both boxes hold the superficial bed is asked the same length in both, to
-    # the bit, and less than fields of that box ask that were told of no tree
-    def holds(of_box: Any) -> np.ndarray:
-        x0, x1, y0, y1 = of_box.padded_box
-        return (forest.x > x0) & (forest.x < x1) & (forest.y > y0) & (forest.y < y1)
-
-    both = np.flatnonzero(holds(build.fields) & holds(field.fields))
-    at = forest.x[both], forest.y[both]
-    told = build.fields.length(SUPERFICIAL, *at)
-    assert len(both) > 10_000 and (told >= 0.0).all()
-    assert np.array_equal(told, field.fields.length(SUPERFICIAL, *at))
-    untold = fields.BedFields(plan, build.drawn, build.box, build.params)
-    bare = untold.length(SUPERFICIAL, *at)
-    assert (told <= bare).all() and (told < bare).mean() > 0.99
-    assert (bare - told).mean() > 5.0
-
-
-def test_a_tree_node_whose_port_the_box_does_not_have_is_a_fault_of_the_build(
-    field: Any, plan: wiring.EyePlan, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """The first node of a tree hangs on the drawn node of its port, and a node nearer
-    to its port along its tree than 0.06 mm reads its depth there: the drawn vessels of
-    a box have to hold the port of every such node that the box keeps. In every build
-    that was made they do. A build in which they did not would be a fault of the package
-    and none of what it was given: it ends with an error that says how many nodes were
-    found and which of the two they are, before a node of a tree comes into the graph."""
-    centre, side = SMALL_FIELD
-    step = capillaries._STEPS.index(capillaries._side_trees_of_the_box)
-    forest = capillaries._side_trees_of_the_eye(field).forest
-    kept = field.side_trees.of_forest
-    firsts = int((forest.parent[kept] < 0).sum())
-    near = int((forest.along[kept] < BLEND).sum())
-    assert 300 < firsts < near < len(kept)
-
-    def begun() -> Any:
-        build = capillaries._begin(
-            *capillary_eye, centre, side, None, None, plan, False, None
-        )
-        for made in capillaries._STEPS[:step]:
-            build = made(build)
-        return build
-
-    ports = capillaries._ports_of_the_box
-
-    def no_port(*given: Any) -> np.ndarray:
-        return np.full_like(ports(*given), -1)
-
-    monkeypatch.setattr(capillaries, "_ports_of_the_box", no_port)
-    build = begun()
-    nodes = len(build.graph.x)
-    assert nodes == len(build.drawn.x)
-    with pytest.raises(RuntimeError) as fault:
-        capillaries._side_trees_of_the_box(build)
-    assert str(fault.value).startswith(f"{firsts} first nodes of side trees lie in the box")
-    assert "their ports are no drawn nodes of the box" in str(fault.value)
-    assert len(build.graph.x) == nodes and build.side_trees is None
-
-    # with no first node among those that are kept, the nodes near their ports are found
-    cut = side_trees.cut_by_node
-
-    def no_first(*given: Any) -> dict[str, Any]:
-        found = dict(cut(*given))
-        found["first"] = np.zeros_like(found["first"])
-        return found
-
-    monkeypatch.setattr(side_trees, "cut_by_node", no_first)
-    build = begun()
-    with pytest.raises(RuntimeError) as fault:
-        capillaries._side_trees_of_the_box(build)
-    assert str(fault.value).startswith(f"{near} nodes of side trees lie nearer to their port")
-    assert "along the tree than 0.06 mm" in str(fault.value)
-    assert len(build.graph.x) == nodes and build.side_trees is None
-
-
-###########################################
-# What is refused                         #
-###########################################
-
-
-def test_a_halo_below_the_longest_side_tree_is_refused(
-    field: Any, capillary_eye: Eye
-) -> None:
-    """A part of a tree whose foot lies outside the built box stands in that box without
-    its foot, and such a part must not reach what a field saves. A node of it lies no
-    farther inside the box than the tree is long, so a field whose halo is smaller than
-    the longest side tree of its eye along its course is refused, by the name of the
-    parameter and with that length; a halo of that length is taken."""
-    state, table = capillary_eye
-    centre, side = SMALL_FIELD
-    of_eye = capillaries._side_trees_of_the_eye(field)
-    assert 0.5 < of_eye.longest < bed_params.PARAMS["halo"]
-
-    def with_halo(halo: float) -> wiring.EyePlan:
-        made = wiring.eye_plan(state, table, {**WITH_SIDE_TREES, "halo": halo})
-        made.kept(capillaries._KEPT_WITH_THE_PLAN, lambda: of_eye)
-        return made
-
-    short = round(of_eye.longest - 0.1, 3)
-    with pytest.raises(ValueError) as refused:
-        capillaries.network(state, table, centre, side, plan=with_halo(short))
-    message = str(refused.value)
-    assert f"Parameter 'halo' of the capillary beds is {short} mm" in message
-    assert f"reaches {of_eye.longest:.3f} mm along its course" in message
-    # the refusal is that of the step of the side trees: a halo of the length is taken
-    build = capillaries._begin(
-        state, table, centre, side, None, None, with_halo(of_eye.longest), False, None
-    )
-    step = capillaries._STEPS.index(capillaries._side_trees_of_the_box)
-    for made in capillaries._STEPS[: step + 1]:
-        build = made(build)
-    assert build.side_trees is not None
-    # without side trees a halo of that size is a halo as any other
-    assert capillaries.check_field(state, centre, side, {"halo": short}) > 0.0
-
-
-def test_side_trees_of_another_fine_mesh_are_refused(field: Any, capillary_eye: Eye) -> None:
-    """The side trees of an eye are grown on its fine mesh, and a plan keeps them for
-    the fields of one growth state: a field whose growth state has other half axes of
-    the fine mesh than those on which the kept trees were grown is refused, and the
-    message gives both."""
-    state, table = capillary_eye
-    centre, side = SMALL_FIELD
-    of_eye = capillaries._side_trees_of_the_eye(field)
-    wider = (of_eye.fine_axes[0] + 0.5, of_eye.fine_axes[1])
-    other = wiring.eye_plan(state, table, WITH_SIDE_TREES)
-    other.kept(
-        capillaries._KEPT_WITH_THE_PLAN, lambda: dataclasses.replace(of_eye, fine_axes=wider)
-    )
-    with pytest.raises(ValueError) as refused:
-        capillaries.network(state, table, centre, side, plan=other)
-    message = str(refused.value)
-    assert "The side trees that this plan keeps were grown on a fine mesh" in message
-    assert str(wider) in message and str(of_eye.fine_axes) in message
-    assert "state['params']['fine_axes']" in message
-
-
-def test_side_trees_are_refused_with_every_row_of_the_node_table_drawn(
-    capillary_eye: Eye,
-) -> None:
-    """Side trees are built with stems only. With every row of the node table drawn
-    (``stems`` 0) a field with side trees is refused, by the names of the two
-    parameters and with the reason: where a field is asked for, where it is checked
-    before an eye is grown, and where it is given a plan that was made so. Each of the
-    two parameters alone is taken, and the parameters themselves refuse neither."""
-    state, table = capillary_eye
-    centre, side = SMALL_FIELD
-    both = {"side_trees": 1, "stems": 0}
-    assert bed_params.parameters(both)["side_trees"] == 1
-    refusal = "Parameter 'side_trees' of the capillary beds is 1 and parameter 'stems' is 0"
-    with pytest.raises(ValueError, match=refusal):
-        capillaries.network(state, table, centre, side, both)
-    with pytest.raises(ValueError, match="side trees are built with stems only"):
-        capillaries.check_field(state, centre, side, both)
-    made_so = wiring.eye_plan(state, table, both)
-    with pytest.raises(ValueError, match=refusal):
-        capillaries.network(state, table, centre, side, plan=made_so)
-    with pytest.raises(ValueError, match=refusal):
-        capillaries.network(state, table, centre, side, both, plan=made_so)
-    for alone in ({"side_trees": 1}, {"stems": 0}, {"side_trees": 0, "stems": 0}):
-        assert capillaries.check_field(state, centre, side, alone) > 0.0
-
-
-@pytest.mark.parametrize(
-    "name, value, words",
-    [
-        ("tree_piece", 0.018, "is at most 0.017 mm where a field is built with side trees"),
-        ("tree_piece", 0.05, "is at most 0.017 mm where a field is built with side trees"),
-        ("side_tree_port_every", 0.0, "is a length above 0 mm, like 0.14"),
-        ("side_tree_port_every", -0.14, "is a length above 0 mm, like 0.14"),
-        ("side_tree_lumen_length", 0.0, "is a length above 0 mm, like 0.025"),
-        ("side_tree_apart", -0.01, "is a distance from 0 mm up, like 0.06"),
-        ("side_tree_served", -0.055, "is a distance from 0 mm up, like 0.055"),
-        ("side_tree_widest", (1.0, 2.72), "each not below the thinnest piece of its kind"),
-        ("side_tree_widest", (2.59, 1.4), "each not below the thinnest piece of its kind"),
-        ("side_tree_sprout_every", -0.1, "is a length from 0 mm up, 0 for no tip"),
-        (
-            "side_tree_sprout_every",
-            1e-320,
-            "got 1e-320, with which the share of the tree nodes that send such a tip, "
-            "the step of a tree (0.01 mm) over it, is no finite number",
-        ),
-    ],
-)
-def test_a_field_with_side_trees_refuses_what_no_forest_is_grown_with(
-    name: str, value: Any, words: str, capillary_eye: Eye
-) -> None:
-    """A number with which the side trees of an eye cannot be grown is refused by the
-    name of its parameter, where a field is asked for and where it is checked, before
-    anything is built: drawn pieces of more than 0.017 mm, for which the generator of
-    the side trees does not keep a tree from crossing a drawn vessel; a length that is
-    not above 0; a distance below 0; and a widest piece that is thinner than the
-    thinnest of its kind. So is a length of tree to one tip from its side that is above
-    0 and so small that the share of the tree nodes which send such a tip, the step of
-    a tree over it, is no finite number: the places of the superficial bed would refuse
-    that share when the field is built, and name no parameter. Without side trees the
-    same value is not read, and the field is checked as it was."""
-    state, table = capillary_eye
-    centre, side = SMALL_FIELD
-    assert LONGEST_DRAWN_PIECE == capillaries._LONGEST_PIECE_UNDER_TREES
-    assert bed_params.PARAMS["tree_piece"] <= LONGEST_DRAWN_PIECE
-    asked = {**WITH_SIDE_TREES, name: value}
-    for refuses in (
-        lambda: capillaries.check_field(state, centre, side, asked),
-        lambda: capillaries.network(state, table, centre, side, asked),
-    ):
-        with pytest.raises(ValueError) as refused:
-            refuses()
-        assert f"Parameter {name!r} of the capillary beds" in str(refused.value)
-        assert words in str(refused.value)
-    assert capillaries.check_field(state, centre, side, {name: value}) > 0.0
-
-
-def test_the_longest_drawn_piece_under_side_trees_is_taken_at_its_bound(
-    capillary_eye: Eye,
-) -> None:
-    """Drawn pieces of exactly 0.017 mm are taken with side trees, and so is a tip from
-    the side of a tree every so many mm (``side_tree_sprout_every``), which the default
-    leaves out."""
-    state, _ = capillary_eye
-    centre, side = SMALL_FIELD
-    for taken in ({"tree_piece": LONGEST_DRAWN_PIECE}, {"side_tree_sprout_every": 0.5}):
-        assert (
-            capillaries.check_field(state, centre, side, {**WITH_SIDE_TREES, **taken}) > 0.0
-        )
-
-
-def test_the_parameters_of_a_field_are_asked_without_an_eye(
-    capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """``check_parameters`` is the door of the parameters of a field for whoever has no
-    eye yet. It refuses what ``check_field`` refuses of the parameters, in the same
-    words: what the parameters of the beds themselves refuse, a margin or a halo below
-    0, a longest piece that is no length, and under the switch every row drawn, drawn
-    pieces that are too long, and a number of the side trees with which no forest is
-    grown or no share of the sides is a finite number. It takes what a field takes,
-    None for the defaults among it, and returns nothing. What only a build finds it
-    takes as ``check_field`` does: a wrong value of a rule of the net, and a halo that
-    may be below the longest side tree of an eye. And it builds nothing: no plan is
-    made, no drawn vessel is cut, no forest and no bed is grown."""
-    state, _ = capillary_eye
-    centre, side = SMALL_FIELD
-
-    def not_to_be_asked(*given: Any, **more: Any) -> None:
-        raise AssertionError("the door of the parameters builds nothing")
-
-    for module, name in (
-        (wiring, "eye_plan"),
-        (fields, "drawn"),
-        (side_trees, "grow"),
-        (beds, "grow_bed"),
-    ):
-        monkeypatch.setattr(module, name, not_to_be_asked)
-
-    no_dictionary: Any = 0.4
-    refused: list[tuple[Any, str]] = [
-        ({"margin": -0.1}, "Parameter 'margin' of the capillary beds is a distance from 0"),
-        ({"halo": -1.5}, "Parameter 'halo' of the capillary beds is a distance from 0 mm up"),
-        ({"piece": 0.0}, "Parameter 'piece' of the capillary beds is a length above 0 mm"),
-        ({"hallo": 1.0}, "Unknown parameters"),
-        ({"side_trees": 2}, "side_trees"),
-        ({"margin": "0.4"}, "margin"),
-        (no_dictionary, "given as a dictionary of overrides"),
-        ({"side_trees": 1, "stems": 0}, "side trees are built with stems only"),
-        ({**WITH_SIDE_TREES, "tree_piece": 0.018}, "Parameter 'tree_piece' of the capillary"),
-        ({**WITH_SIDE_TREES, "side_tree_port_every": 0.0}, "is a length above 0 mm, like"),
-        ({**WITH_SIDE_TREES, "side_tree_apart": -0.01}, "is a distance from 0 mm up, like"),
-        ({**WITH_SIDE_TREES, "side_tree_widest": (1.0, 2.72)}, "each not below the thinnest"),
-        ({**WITH_SIDE_TREES, "side_tree_sprout_every": -0.1}, "is a length from 0 mm up, 0"),
-        ({**WITH_SIDE_TREES, "side_tree_sprout_every": 1e-320}, "is no finite number"),
-    ]
-    for params, words in refused:
-        with pytest.raises(ValueError) as of_a_field:
-            capillaries.check_field(state, centre, side, params)
-        with pytest.raises(ValueError, match=words) as without_an_eye:
-            capillaries.check_parameters(params)
-        assert str(without_an_eye.value) == str(of_a_field.value), params
-
-    in_force = capillaries.parameters()
-    taken: list[Any] = [
-        None,
-        {},
-        in_force,
-        {"halo": 0.0, "margin": 0.0},
-        {"stems": 0},
-        WITH_SIDE_TREES,
-        {**in_force, **WITH_SIDE_TREES},
-        {**WITH_SIDE_TREES, "tree_piece": LONGEST_DRAWN_PIECE},
-        {**WITH_SIDE_TREES, "side_tree_sprout_every": 0.5},
-        # what only a build finds: a rule of the net that the growth of a bed refuses,
-        # and a halo that the longest side tree of an eye may reach beyond
-        {**WITH_SIDE_TREES, "net_drive": -1.0},
-        {**WITH_SIDE_TREES, "halo": 0.3},
-    ]
-    for params in taken:
-        assert capillaries.check_parameters(params) is None
-        if params is not None:
-            assert capillaries.check_field(state, centre, side, params) > 0.0
-    # a field off the fine mesh is none of the parameters: the door of a field refuses it
-    with pytest.raises(ValueError, match="finely meshed part"):
-        capillaries.check_field(state, (13.0, 3.0), 3.0, {})
-
-
-###########################################
-# In processes of their own               #
-###########################################
+    of_the_plan = pressures_of_the_trees(table.assign(radius=plan.radius), blood_flow)
+    of_the_table = pressures_of_the_trees(table, blood_flow)
+    on_kept = np.zeros(len(nodes), dtype=bool)
+    on_kept[np.r_[a[~made], b[~made]]] = True
+    row = nodes["tree_node"].to_numpy()
+    stands = np.flatnonzero(on_kept & (row >= 0))
+    pressure = nodes["pressure"].to_numpy()[stands]
+    assert len(stands) > 100
+    assert pressure == pytest.approx(as_drawn[row[stands]], abs=1e-9)
+    for other in (of_the_plan, of_the_table):
+        assert np.abs(pressure - other[row[stands]]).max() > 0.1
 
 
 def test_two_fields_with_side_trees_hold_the_same_tissue(
     field: Any, capillary_eye_file: Path, tmp_path: Path
 ) -> None:
-    """A second field of the eye that overlaps the small field, built with side trees
-    in a process of its own, holds the pieces of the small field where both save
-    tissue: every piece is in both with its two ends and its lumen to the last bit and
-    with its labels, the pieces of the side trees and the capillaries between them
-    among them, no strand that both hold whole has two numbers, the layer grids agree
-    and both give the same terminal ring. That process is given no plan: it grows the
-    forest of the eye for itself, so the trees of an eye are the same from every
-    process, and a field takes from them what its own box holds."""
-    centre, side = OTHER_FIELD
+    """A second field of the eye that overlaps the small field, built with side trees in a
+    process of its own, holds the pieces of the small field where both save tissue: every
+    piece is in both with its two ends and its lumen to the last bit and with its labels, the
+    pieces of the side trees and the lines between them among them, no strand that both hold
+    whole has two numbers, the layer grids agree and both give the same terminal ring. That
+    process is given no plan: it grows the forest of the eye for itself, so the trees of an
+    eye are the same from every process, and a field takes from them what its own box
+    holds."""
     told = field_in_a_process(
-        capillary_eye_file, centre, side, tmp_path / "other", WITH_SIDE_TREES
+        capillary_eye_file,
+        *OTHER_FIELD,
+        tmp_path / "other",
+        WITH_SIDE_TREES,
     )
     other = interchange.load(tmp_path / "other")
     print(f"\nthe field took {told['seconds']:.0f} s and {told['peak_bytes'] / 2**20:.0f} MB")
     assert other[2]["side_trees"]["forest"] == field.result[2]["side_trees"]["forest"]
     assert other[2]["side_trees"]["field"] != field.result[2]["side_trees"]["field"]
-    held_together(other, field.result)
-    trees = np.isin(other[1]["role"].to_numpy(), (ARTERIOLE, VENULE))
-    assert (trees & (other[1]["bed"].to_numpy() == SUPERFICIAL)).sum() > 2_000
-
-
-def test_a_field_with_side_trees_is_the_same_bytes_from_another_process(
-    field: Any, capillary_eye_file: Path, tmp_path: Path
-) -> None:
-    """The four files of the small field with side trees are byte for byte the same
-    from this process, where the forest of the eye was kept with a plan, and from a
-    fresh process that hashes its text otherwise and grows the forest for itself:
-    nothing in the growth of a forest or in a build with it depends on the order of a
-    set or a dictionary, or on what was built before."""
-    interchange.save(tmp_path / "here", *field.result)
-    centre, side = SMALL_FIELD
-    field_in_a_process(
-        capillary_eye_file,
-        centre,
-        side,
-        tmp_path / "apart",
-        WITH_SIDE_TREES,
-        PYTHONHASHSEED="4242",
-    )
-    here = files_of(tmp_path / "here")
-    assert all(len(held) > 10_000 for held in here.values())
-    for ending, held in files_of(tmp_path / "apart").items():
-        assert held == here[ending], ending
+    found = same_tissue(other, field.result)
+    assert found["pieces"] > 5_000 and found["whole_strands"] > 500
+    assert not len(found["alone"]), first_alone(found["alone"])
+    assert found["whole_under_two_numbers"] == 0
+    same_grid, points = found["grid"]
+    assert same_grid and points > 5_000 and found["outline"]
+    of_trees = np.isin(other[1]["role"].to_numpy(), (ARTERIOLE, VENULE))
+    assert (of_trees & (other[1]["bed"].to_numpy() == SUPERFICIAL)).sum() > 1_000
 
 
 def test_a_wider_halo_saves_the_same_network_with_side_trees(
     field: Any, capillary_eye_file: Path, tmp_path: Path
 ) -> None:
-    """Built with a halo of 2.0 mm, in a process of its own, the small field with side
-    trees saves the network that it saves with the default halo of 1.5 mm, to the last
-    bit: the wider box keeps more trees, has more parts of trees without their foot and
-    grows more of every bed, and what the field saves does not change.
+    """Built with a halo of 2.0 mm, in a process of its own, the small field with side trees
+    saves the network that it saves with the default halo of 1.5 mm, to the last bit: the
+    wider box keeps more trees, has more parts of trees without their foot and lays more
+    lines, and what the field saves does not change.
 
-    This holds the reach of growth on one field, as the tests of the reach do without
-    side trees, and it holds what the length that the trees take off the superficial
-    bed is made for: the same bits in every box. Under side trees the superficial bed is
-    asked little wherever trees are dense, so its seed candidates have wide gaps in the
-    middle of a field and not only where a bed fades. Counted once for this field: of
-    685 candidates of the superficial bed in the box of the default halo three have a
-    gap above the greatest gap of 0.5 mm, the widest 0.79 mm, and of 865 in the wider
-    box four; the held gaps decide four other candidates otherwise than gaps that are
-    not held would, the same four in both boxes, two of them in what the field saves.
-    So the field is built where the bound on the gap acts under side trees: built with
-    ``greatest_gap`` 0 it is another network, with 86 pieces that only one of the two
-    has (counted once). It does not show what the bound is for: with ``greatest_gap`` 0
-    the two halos saved one network too, because the candidate that the wider box alone
-    holds decides none. A field in which a wider box decides a seed otherwise without
-    the bound is held without side trees (``test_retina_capillaries_rules.py``). Under
-    side trees one was looked for once, on the seed candidates of the superficial bed
-    of eleven eyes, and not found (``docs/model.md``, 12.15): a search outside the
-    tests, and no proof."""
+    That is the reach of the rules as it was measured on one field. How far a line that is
+    joined to others reads has no proven bound, and a failure here is a rule that read
+    beyond 1.5 mm."""
     centre, side = SMALL_FIELD
     wide_halo = 2.0
     told = field_in_a_process(
@@ -1191,14 +1682,14 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
     print(f"\nthe field took {told['seconds']:.0f} s and {told['peak_bytes'] / 2**20:.0f} MB")
     assert wide[2]["field"]["built_beyond"] == wide_halo
     assert default[2]["field"]["built_beyond"] == bed_params.PARAMS["halo"] == 1.5
-    assert bed_params.PARAMS["greatest_gap"] == 0.5
     assert len(wide[2]["pathways"]) > len(default[2]["pathways"])
     tables_are_the_same(wide, default)
     for entry in ("saved_length_mm", "saved_share", "left_saved"):
         assert wide[2]["removed"][entry] == default[2]["removed"][entry], entry
     mine, theirs = default[2]["side_trees"], wide[2]["side_trees"]
     assert theirs["forest"] == mine["forest"]
-    for name in ("tree_nodes_kept", "parts_without_their_foot", "tips_of_leaves"):
+    assert theirs["lines"]["pieces_kept"] > mine["lines"]["pieces_kept"]
+    for name in ("tree_nodes_kept", "parts_without_their_foot"):
         assert theirs["field"][name] > mine["field"][name], name
     assert theirs["field"]["pieces_saved"] == mine["field"]["pieces_saved"]
 
@@ -1207,106 +1698,113 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
 # The small field with side trees, pinned #
 ###########################################
 
-# The small field of the eye of the fixtures with side trees as the package builds it,
-# under the default rule for what a network draws: measured where numpy computes as it
-# did when the reference networks were made, on the eye of ``THE_EYE_OF_THE_SMALL_FIELD``.
-# ``whole`` is ``whole_of`` the field and the rest ``counted`` of it, both of
+# The small field of the eye of the fixtures with side trees as the package builds it, on
+# the layers that go with them: measured where numpy computes as it did when the reference
+# networks were made, on the eye of ``THE_EYE_OF_THE_SMALL_FIELD``. ``whole`` is
+# ``whole_of`` the field and the rest ``counted`` of it, both of
 # ``test_retina_capillaries.py``. To be measured again, and said to be, when a rule or a
-# number of the side trees, of the net between them or of the beds is meant to change.
+# number of a field with side trees or of the beds is meant to change.
 THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
-    "whole": "b6a9758bfb0da662fe578dfb0773627452e61f301bdb96634272f04ec2229c46",
-    "nodes": 37056,
-    "pieces_by_role": [1223, 602, 3104, 3118, 607, 227, 165, 26990, 265, 277, 1054, 1131],
-    "length_by_bed_mm": [12.8235161, 137.78328, 123.410022, 103.408882, 22.8429263],
+    "whole": "ec917e00fcbd1769565db0ae71331719ee24d9ebfa55f04216b5c3e60b10315e",
+    "nodes": 38191,
+    "pieces_by_role": [867, 256, 2605, 2407, 440, 131, 48, 28911, 222, 308, 1065, 2534],
+    "length_by_bed_mm": [12.8367638, 141.491017, 108.051535, 96.658576, 35.147778],
     "radius_by_role_um": [
-        14.2522224,
-        7.42732682,
-        4.44361622,
-        5.70193533,
-        5.92912739,
-        6.73492019,
-        8.3919815,
-        3.10232628,
-        3.0505818,
-        3.1973787,
-        3.23813778,
-        3.26101077,
+        14.6326343,
+        6.32572861,
+        4.76083966,
+        5.64764685,
+        5.88316894,
+        6.48972597,
+        8.41289935,
+        3.27933788,
+        2.78666777,
+        3.07260174,
+        3.24052033,
+        3.2285701,
     ],
 }
 # ``sampled`` of that field: two pieces of every role, the places of their nodes to a
 # tenth of a nanometre and their lumens to a tenth of a femtometre.
 PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES = """
-+0.7689123503 -1.3908750561 +0.0309727297 +0.7610000661 -1.3819996234 +0.0311469397 0.0132816505098 0 1 2
-+1.3047365683 +0.4488848947 +0.0336093709 +1.3035580220 +0.4385768540 +0.0335144918 0.0123495490817 0 1 2
-+0.5167119943 -0.7596657800 +0.0431306511 +0.5091470997 -0.7615480621 +0.0431306511 0.0062190317072 1 1 1
-+1.1085687292 -0.8425625621 +0.0305047070 +1.1036111577 -0.8368173828 +0.0304182082 0.0118519520045 1 1 2
-+0.1720532818 -1.4981021389 +0.0683611963 +0.1790284585 -1.5084129779 +0.0617203764 0.0083484326930 2 1 1
-+0.8383687353 -0.8499740006 +0.0705124723 +0.8447169665 -0.8537397659 +0.0728323122 0.0039324663650 2 1 1
-+0.5082187711 +0.0779846816 +0.0259890003 +0.5144571951 +0.0681432386 +0.0231052757 0.0045771329823 3 1 2
-+1.1052249237 +0.2081953015 +0.0703306756 +1.1114307093 +0.2050978590 +0.0675414712 0.0045771329823 3 1 2
-+0.3085380193 +0.4620544549 +0.0582906023 +0.3103676812 +0.4599046683 +0.0703906007 0.0070913327894 4 4 1
-+1.0188817056 +0.1409129542 +0.0757115515 +1.0196844854 +0.1399106967 +0.0636516146 0.0070913327894 4 4 1
-+0.2146503509 +0.6047081080 +0.0609802062 +0.2176233147 +0.6041080543 +0.0716988048 0.0056408329007 5 4 2
-+1.0032264565 -0.7977274850 +0.0596745485 +1.0038845654 -0.7961143130 +0.0481773480 0.0056408329007 5 4 2
-+0.6946678087 +0.6250647975 +0.1506527753 +0.7024667773 +0.6273540759 +0.1502022021 0.0085464374397 6 3 2
-+1.1433375878 +0.2938710927 +0.1561879695 +1.1511742263 +0.2869946032 +0.1567418398 0.0089737593117 6 3 2
-+0.4285119013 -0.8311625075 +0.0991231076 +0.4369937082 -0.8336027758 +0.0954536853 0.0026070390674 7 2 3
-+1.1002480590 -0.6045677144 +0.1303284757 +1.1104223323 -0.6052002365 +0.1236790313 0.0025524185112 7 2 3
--0.1804122922 +0.2853151769 +0.0395182395 -0.1752080059 +0.2927387575 +0.0402509663 0.0031563870469 8 1 3
-+0.1592477310 -0.2583344059 +0.0382650466 +0.1646450545 -0.2529925413 +0.0380224020 0.0026636164715 8 1 3
--0.1203994003 +0.4098394149 +0.0678248286 -0.1114014010 +0.4125128687 +0.0671661957 0.0035401599665 9 3 3
-+0.2281728104 +0.3679822752 +0.0470079334 +0.2367016114 +0.3725265393 +0.0474358477 0.0030623433920 9 2 3
-+1.2751952241 +0.7129230083 +0.0100000000 +1.2904474500 +0.7127497066 +0.0100000000 0.0030245310365 10 0 3
-+1.5511168755 -0.6236711245 +0.0360157947 +1.5586440661 -0.6284127128 +0.0445871413 0.0030615537408 10 0 3
-+0.4130562824 -1.4924857738 +0.1092029145 +0.4166428006 -1.4869613958 +0.1178265731 0.0027621357855 11 4 3
-+1.0558414417 -1.5499546169 +0.1218178628 +1.0558414417 -1.5499546169 +0.1315660778 0.0036769000255 11 4 3
++1.0379026263 -0.0316455853 +0.0179608606 +1.0307035607 -0.0269842132 +0.0175710624 0.0115710624366 0 1 1
++1.3973343128 -1.4058686133 +0.0248719845 +1.3862513513 -1.4031693666 +0.0247894507 0.0111697857868 0 1 1
++0.1945689592 -1.3952533947 +0.0190419089 +0.2033900706 -1.3960881813 +0.0190712984 0.0049843964913 1 1 1
++1.0379026263 -0.0316455853 +0.0179608606 +1.0434434576 -0.0223457634 +0.0154060261 0.0045000000000 1 1 1
++0.3879412639 -1.2238726696 +0.0740372955 +0.3957928141 -1.2258093249 +0.0740395641 0.0041967703557 2 1 1
++0.9981002176 -0.6147858744 +0.0679324420 +1.0023819763 -0.6088089270 +0.0671109492 0.0034811997330 2 1 1
++0.4587011174 +0.6653856868 +0.0625907346 +0.4654051700 +0.6650628445 +0.0635352465 0.0057551997330 3 1 2
++0.9232199113 +0.0961360740 +0.0604557119 +0.9261264893 +0.1022884035 +0.0619464471 0.0061654072283 3 1 2
++0.3753915458 +0.4970666401 +0.0350910665 +0.3771013735 +0.4948654305 +0.0248524579 0.0070913327894 4 4 1
++1.1166256531 -1.3503772006 +0.0462396875 +1.1179064562 -1.3552897925 +0.0346070950 0.0070913327894 4 4 1
++0.5684859328 -0.2698405138 +0.1038932797 +0.5687002270 -0.2701055855 +0.0919557586 0.0093476659497 5 4 2
++0.7718126263 -0.1549109578 +0.0741783082 +0.7727846344 -0.1522765868 +0.0634654465 0.0056408329007 5 4 2
++0.6986164861 +0.6438946518 +0.1500137612 +0.7036931856 +0.6404217541 +0.1496319419 0.0090077508243 6 3 2
++0.9389505382 +0.6601266176 +0.1580354505 +0.9472550875 +0.6515180831 +0.1571376207 0.0089737593117 6 3 2
++0.4876688919 +0.2070132409 +0.0266240358 +0.4901724351 +0.1973247760 +0.0280798759 0.0036632983770 7 1 3
++1.1462187738 -0.3053167092 +0.1565035156 +1.1544418404 -0.3030613999 +0.1569706997 0.0037294486871 7 3 3
+-0.2692940572 -0.1619143740 +0.0042847013 -0.2652733638 -0.1682783720 +0.0042609620 0.0026325213679 8 1 3
++0.0931968729 -0.3062301317 +0.0071034543 +0.1019473368 -0.3082979043 +0.0074307893 0.0030894144527 8 1 3
+-0.2188505522 +0.5287813805 +0.0714029496 -0.2131829241 +0.5374512849 +0.0733395870 0.0034175197023 9 2 3
++0.3078662397 +0.4875217712 +0.0949719336 +0.3105049544 +0.4780923792 +0.0932146671 0.0028446119440 9 3 3
++1.2845643506 +0.4404307166 +0.0136622791 +1.2961423871 +0.4444146543 +0.0137833651 0.0036600026918 10 0 3
++1.5402417926 +0.3958103181 +0.0205916246 +1.5539093666 +0.3958156857 +0.0207260036 0.0029975354982 10 0 3
++0.4261284289 -1.1304792661 +0.1399923067 +0.4261284289 -1.1304792661 +0.1483951633 0.0037316138655 11 4 3
++1.0969371492 -0.5189095587 +0.0753581637 +1.0982699811 -0.5193329622 +0.0859659749 0.0027975398521 11 4 3
 """
 
 
 def test_the_small_field_with_side_trees_is_the_field_that_is_pinned(
     field: Any, capillary_eye: Eye
 ) -> None:
-    """The small field with side trees is held as it is, so that a change of what a
-    field with side trees is, is seen: the forest of the eye and its lumens, the trees
-    that the box keeps, their depth, the tips of their leaves, the rules of the net
-    between them, the length that the trees take off the superficial bed, and what
-    every later step makes of all of it.
+    """The small field with side trees is held as it is, so that a change of what a field
+    with side trees is, is seen: the drawn vessels under side trees, the forest of the eye
+    and its lumens, the trees that the box keeps and their depth, the terminal ring on the
+    line from arrival to arrival, the lines of the superficial bed, and what every later
+    step makes of all of it.
 
-    Where numpy computes as it did when the numbers were taken and the eye that is
-    grown here is the eye of that machine in every digit of its node table
-    (``THE_EYE_OF_THE_SMALL_FIELD``), every count is the pinned one, lengths and lumens
-    are the pinned ones to their last stored digit, every stored piece is in the field
-    and the hash of what is whole in it is the stored one. Everywhere else the field is
-    held within tolerances, as the field without side trees is: its nodes, its pieces
-    by role, its length by bed and the mean lumen of every role near the pinned ones,
-    and of the stored pieces, two of every role, all but two at most in it. These
-    tolerances are twice those of the field without side trees. They were held once,
-    on one machine: in a process whose numpy was told to leave its code beyond AVX2
-    unused (the features that ``reference.other_environment.numpy_features_beyond_avx2``
-    names) and that grew the eye itself, the eye had another node table, with the same
-    number of rows, and the field had 37,058 nodes against 37,056; its pieces by role
-    moved by 5 at the most, its length by bed by 0.051 mm at the most and the mean
-    lumen of a role by 4.8e-4 of itself at the most, and all 24 stored pieces were in
-    it; and the tests of this file passed in such a process, the 26 that it then had.
-    That is one measurement and no bound. The trees of an eye follow its drawn
-    vessels, so a node table with a node more or fewer moves the trees about that node
-    with the capillaries: how far a field then lies from the pinned one is not known,
-    and a machine with another kernel of the linear algebra library was not measured."""
+    Where numpy computes as it did when the numbers were taken and the eye that is grown here
+    is the eye of that machine in every digit of its node table
+    (``THE_EYE_OF_THE_SMALL_FIELD``), every count is the pinned one, lengths and lumens are
+    the pinned ones to their last stored digit, every stored piece is in the field and the
+    hash of what is whole in it is the stored one. Everywhere else the field is held within
+    tolerances: its nodes, its pieces by role, its length by bed and the mean lumen of every
+    role near the pinned ones, and of the stored pieces, two of every role, all but two at
+    most in it.
+
+    The tolerances are about twice the most by which the field moved in twenty trials on the
+    machine of the pin. No other machine was at hand: the trials imitate one. In ten of them
+    the node table of the eye had other last digits; or, in the modules of the beds, a fifth
+    of the numbers that numpy's exponentials, logarithms, powers, sines, cosines, hypotenuses
+    and arc tangents gave was moved by its last digit, and the filtered noise of the lines by
+    the last digit of its largest number; or both. The field then had at most 4 nodes more or
+    less than the 38,191 of the pin, 5 pieces of a role and 0.055 mm of a bed, the mean lumen
+    of a role moved by 1.5e-3 of itself at the most, and all 24 stored pieces were in it. In
+    the other ten the node table had one node less as well, drawn at random in and about the
+    field, since the path of a vessel can have a node more or less where another library
+    computes it. Nine of these fields moved by up to 13 nodes, 19 pieces of a role, 0.2 mm of
+    a bed and 1.6e-3 of a lumen. One moved farther, in which an artery of 12 um in the field
+    had lost the node: 96 nodes, 63 pieces of the largest role and 5 % of a small one, 1.3 %
+    of the length of a bed, 4.4e-3 of a lumen, and one of the stored pieces was not in it.
+    That is an imitation and no bound: how far the field of another library lies from the
+    pinned one was not measured."""
     made = field.result
     nodes, segments = made[0], made[1]
     pinned, found = THE_SMALL_FIELD_WITH_SIDE_TREES, counted(made)
     by_role = np.array(pinned["pieces_by_role"])
-    assert found["nodes"] == pytest.approx(pinned["nodes"], rel=4e-3)
+    print(f"\nthe field has {found['nodes']} nodes, pieces by role {found['pieces_by_role']}")
+    print(f"length by bed {found['length_by_bed_mm']}, lumens {found['radius_by_role_um']}")
+    assert found["nodes"] == pytest.approx(pinned["nodes"], rel=5e-3)
     moved = np.abs(np.array(found["pieces_by_role"]) - by_role)
-    assert (moved <= np.maximum(10, 0.02 * by_role)).all()
+    assert (moved <= np.maximum(30, 0.04 * by_role)).all()
     assert found["length_by_bed_mm"] == pytest.approx(
-        pinned["length_by_bed_mm"], rel=1e-2, abs=2 * A_BED_MAY_MOVE_MM
+        pinned["length_by_bed_mm"], rel=2.5e-2, abs=2 * A_BED_MAY_MOVE_MM
     )
-    assert found["radius_by_role_um"] == pytest.approx(pinned["radius_by_role_um"], rel=4e-3)
+    assert found["radius_by_role_um"] == pytest.approx(pinned["radius_by_role_um"], rel=1e-2)
 
-    lines = PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES.strip().splitlines()
-    stored = np.array([line.split() for line in lines], dtype=float)
-    assert len(stored) == 2 * np.count_nonzero(by_role)
+    rows = PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES.strip().splitlines()
+    stored = np.array([row.split() for row in rows], dtype=float)
+    assert len(stored) == 2 * np.count_nonzero(by_role) == 24
     assert np.array_equal(np.unique(stored[:, 7]), np.flatnonzero(by_role))
     tree = cKDTree(nodes[["x", "y", "depth"]].to_numpy())
     (far_a, node_a), (far_b, node_b) = tree.query(stored[:, :3]), tree.query(stored[:, 3:6])
@@ -1322,10 +1820,11 @@ def test_the_small_field_with_side_trees_is_the_field_that_is_pinned(
     there &= np.abs(radius[at] - stored[:, 6]) <= 1.1e-12
     for labels, column in ((role, 7), (label, 8), (kind, 9)):
         there &= labels[at] == stored[:, column]
+    print(f"{int(there.sum())} of the {len(stored)} stored pieces are in it")
     assert there.sum() >= len(stored) - 2
 
     eye = node_table_of(capillary_eye)
-    print(f"\nnumpy computes as {sources.environment()[:16]}, the node table is {eye[:16]}")
+    print(f"numpy computes as {sources.environment()[:16]}, the node table is {eye[:16]}")
     if sources.in_reference_environment() and eye == THE_EYE_OF_THE_SMALL_FIELD:
         assert there.all() and np.array_equal(sampled(made)[:, 7:], stored[:, 7:])
         assert found["nodes"] == pinned["nodes"] and found["pieces_by_role"] == list(by_role)

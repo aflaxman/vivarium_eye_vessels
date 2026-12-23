@@ -2156,6 +2156,7 @@ def test_the_parameters_of_the_reference_are_pinned() -> None:
     # every parameter is pinned, so that none follows a default that changes later
     assert list(pinned) == list(bed_params.PARAMS)
     assert pinned["stems"] == 0 and pinned["side_trees"] == 0
+    assert pinned["greatest_gap"] == 0.0 and pinned["ring_lumen"] == 1.0
     merged = bed_params.parameters(pinned)
     for name, value in merged.items():
         default = bed_params.PARAMS[name]
@@ -2187,6 +2188,7 @@ def test_the_parameters_of_the_reference_are_pinned() -> None:
     assert merged["ring_wobble"][1:] == sources.RING_NOISE_LENGTHS
     assert merged["depth_noise"] == sources.DEPTH_NOISE_LENGTHS
     assert merged["ring_wobble"][0] == 0.09 and merged["large_from_disc"] == 0.3
+    assert merged["sheet_level"] == 0.0
     assert sources.LUMEN_CLIP == bed_params.parameters(pinned)["lumen_clip"]
 
 

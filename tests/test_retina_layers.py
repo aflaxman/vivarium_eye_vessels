@@ -1684,8 +1684,8 @@ def test_a_list_of_another_length_than_its_default_is_refused(name: str, value: 
 
 def test_a_value_that_means_nothing_is_refused() -> None:
     """The distances of a table of the fall of a bed ascend, or the table is read as
-    another; and the zone of the capillaries is a share above nothing of the planned
-    one."""
+    another; the zone of the capillaries is a share above nothing of the planned one; and
+    the level of the single sheet is a share from 0 to 1, both ends among them."""
     ascending = layers.LAYER_PARAMS["svp_fall"]
     for name in ("svp_fall", "dcp_fall"):
         for distances in (
@@ -1709,6 +1709,15 @@ def test_a_value_that_means_nothing_is_refused() -> None:
         with pytest.raises(ValueError, match="Parameter 'zone_cap' of the layer model takes"):
             layers_of(SEED, {"zone_cap": cap})
     assert layers.parameters({"zone_cap": 1e-3})["zone_cap"] == 1e-3
+    for share in (-0.01, 1.01):
+        for refuses in (layers.parameters, lambda given: layers_of(SEED, given)):
+            with pytest.raises(
+                ValueError,
+                match="Parameter 'sheet_level' of the layer model is a share from 0 to 1, like 0",
+            ):
+                refuses({"sheet_level": share})
+    for share in (0.0, 1.0):
+        assert layers.parameters({"sheet_level": share})["sheet_level"] == share
 
 
 def test_parameters_come_back_as_numbers_and_tuples_of_numbers() -> None:
@@ -2402,6 +2411,118 @@ def test_on_the_foveal_slope_two_beds_meet_on_one_sheet() -> None:
             else:
                 assert (superficial < intermediate - 5 * UM).all()
                 assert (intermediate < one_sheet).all()
+
+
+def test_the_single_sheet_lies_as_far_from_its_layer_as_sheet_level_says() -> None:
+    """``sheet_level`` says where the single sheet lies between the middle of the inner
+    nuclear layer (0, the default) and the own depth of the superficial bed in the ganglion
+    cell layer (1). The two beds leave the sheet by their blends as before. So with 1 the
+    superficial bed has its own depth everywhere, on the foveal slope and up to the edge of
+    the avascular zone as elsewhere, and never lies more than a twentieth of the ganglion cell
+    layer below that layer, where by default it runs into the inner nuclear layer; and the
+    intermediate bed begins 2 um above it.
+
+    Nothing else of the layers is another: no thickness and no surface, no line about the
+    fovea, no blend, no length of a bed and no depth of the deep bed or of a drawn vessel."""
+    theta = np.deg2rad(np.arange(0.0, 360.0, 0.5))
+    for seed in (SEED, 3, 2**63):
+        model = layers_of(seed)
+        x, y = places_of(model, 4000)
+        surfaces, thickness = model.boundaries(x, y), model.thickness(x, y)
+        level = 0.15 + 0.75 * smoothstep((thickness["gcl"] / UM - 15.0) / 25.0)
+        level = np.clip(level + 0.18 * model.depth_noise(1, x, y), 0.1, 1.05)
+        own = surfaces["z_nfl_gcl"] + level * thickness["gcl"]
+        of_the_intermediate = np.clip(
+            surfaces["z_ipl_inl"] + UM * (1.5 + 5.0 * model.depth_noise(2, x, y)),
+            surfaces["z_gcl_ipl"] + 0.6 * thickness["ipl"],
+            surfaces["z_ipl_inl"] + 0.45 * thickness["inl"],
+        )
+        middle = model.single_sheet(x, y)
+        left = {bed: model.blend(bed, x, y) for bed in (1, 2)}
+        on_the_slope = left[1] < 0.5
+        assert on_the_slope.sum() > 100
+        in_the_ganglion_cells = surfaces["z_nfl_gcl"] + 1.05 * thickness["gcl"] + 1e-12
+        by_default = model.bed_depth(1, x, y)
+        assert (by_default > in_the_ganglion_cells)[on_the_slope].mean() > 0.9
+        for share in (0.25, 1.0):
+            moved = layers_of(seed, {"sheet_level": share})
+            sheet = (1.0 - share) * middle + share * own
+            for asked, stated in (
+                (moved.single_sheet(x, y), sheet),
+                (moved.bed_depth(1, x, y), (1.0 - left[1]) * sheet + left[1] * own),
+                (
+                    moved.bed_depth(2, x, y),
+                    (1.0 - left[2]) * (sheet - 2 * UM) + left[2] * of_the_intermediate,
+                ),
+            ):
+                np.testing.assert_allclose(asked, stated, rtol=0, atol=1e-15)
+            unchanged = {
+                "thickness": lambda one: np.stack(list(one.thickness(x, y).values())),
+                "surfaces": lambda one: np.stack(list(one.boundaries(x, y).values())),
+                "zone": lambda one: one.zone_radius(theta),
+                "edges": lambda one: np.vstack(
+                    [one.inner_edge(to) for to in (0.0, 2.0, 32.0)]
+                ),
+                "blends": lambda one: np.stack([one.blend(bed, x, y) for bed in (1, 2, 3)]),
+                "lengths": lambda one: np.stack(
+                    [one.bed_length(bed, x, y) for bed in (0, 1, 2, 3)]
+                ),
+                "the deep bed": lambda one: one.bed_depth(3, x, y),
+                "the nerve fibre bed": lambda one: one.bed_depth(0, x, y, 1),
+                "a drawn vessel": lambda one: one.vessel_depth(x, y, 0.012, ARTERY),
+            }
+            for name, ask in unchanged.items():
+                assert ask(moved).tobytes() == ask(model).tobytes(), name
+        superficial = moved.bed_depth(1, x, y)
+        np.testing.assert_allclose(superficial, own, rtol=0, atol=1e-15)
+        assert (superficial <= in_the_ganglion_cells).all()
+        begins = left[2] == 0.0
+        assert begins.sum() > 30
+        np.testing.assert_allclose(
+            moved.bed_depth(2, x, y)[begins], superficial[begins] - 2 * UM, atol=1e-12
+        )
+        assert moved.describe() != model.describe()
+
+
+def test_the_layers_that_belong_to_side_trees_change_the_beds_on_the_foveal_slope() -> None:
+    """``SIDE_TREE_LAYERS`` are five parameters that belong to fields with side trees. The
+    model never takes them by itself: an eye that is given nothing has the defaults. With
+    them the superficial bed keeps its own depth in the ganglion cell layer up to the edge of
+    the avascular zone and is asked more on the foveal slope; the intermediate and the deep
+    bed begin farther from the fovea, where they have filled in to next to nothing and by
+    default have to a quarter, and are asked more nowhere. The surfaces of the retina, the
+    avascular zone, where the superficial bed is and, beyond the foveal slope, the length of
+    every bed are those of the defaults."""
+    of_side_trees = layers.SIDE_TREE_LAYERS
+    assert len(of_side_trees) == 5 and set(of_side_trees) < set(layers.LAYER_PARAMS)
+    for seed in (SEED, 3, 2**63):
+        plain, model = layers_of(seed), layers_of(seed, of_side_trees)
+        assert plain.params == layers.parameters()
+        assert model.params == {**plain.params, **of_side_trees}
+        x, y = places_of(plain, 4000)
+        surfaces = [np.stack(list(one.boundaries(x, y).values())) for one in (plain, model)]
+        assert surfaces[0].tobytes() == surfaces[1].tobytes()
+        assert plain.inner_edge().tobytes() == model.inner_edge().tobytes()
+        depth = model.bed_depth(1, x, y)
+        np.testing.assert_allclose(depth, model.single_sheet(x, y), rtol=0, atol=1e-15)
+        assert np.abs(plain.bed_depth(1, x, y) - depth).max() > 0.03
+
+        beyond = np.hypot(x, y) >= plain.params["foveal_reach"][1]
+        for bed in (1, 2, 3):
+            was, now = (one.bed_length(bed, x, y) for one in (plain, model))
+            assert was[beyond].tobytes() == now[beyond].tobytes()
+            there, still = (one.bed_present(bed, x, y) for one in (plain, model))
+            if bed == 1:
+                assert (now >= was).all() and (now > was).sum() > 200
+                assert np.array_equal(there, still)
+                continue
+            assert (now <= was).all() and (now < was).sum() > 500
+            assert not (still & ~there).any() and (there & ~still).sum() > 20
+            begins = {2: "rise_icp", 3: "rise_dcp"}[bed]
+            for one, least, most in ((plain, 0.25, 0.45), (model, 0.0, 0.2)):
+                edge = one.inner_edge(one.params[begins][2])
+                filled = one.filled(bed, *edge.T)
+                assert filled.min() == pytest.approx(least, abs=1e-6) and filled.max() < most
 
 
 def test_the_sheets_of_the_nerve_fibre_layer_keep_their_order_and_their_distances(

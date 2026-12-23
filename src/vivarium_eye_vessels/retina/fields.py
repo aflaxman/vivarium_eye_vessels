@@ -36,7 +36,9 @@ line. A box applies them when it comes nearer to the fovea than the widest of th
 lines and those 0.75 mm, in both coordinates (``BedFields.near_fovea``); a box that
 does not is the same tissue, because none of them touches a place of it. Its padding
 may be touched by the weak end of one of them: the pull of the deep bed round the fovea
-ends 0.70 mm outside the edge of that bed, 0.05 mm short of the 0.75.
+ends 0.70 mm outside the edge of that bed, 0.05 mm short of the 0.75. In a field with
+side trees the first of the three lines is the one that the vessels make which arrive
+at the zone (``BedFields.set_rim``), and the superficial bed has no dip.
 
 **The lattice.** The length that is asked of a bed and the axis of a bed are read on a
 square lattice of ``axis_pitch`` at absolute coordinates: the value at a place is that
@@ -846,7 +848,8 @@ class BedFields:
         in both coordinates, than the widest of the three lines about it and 0.75 mm.
     ``outline``
         The declared outline of the avascular zone, on which the terminal ring is
-        laid: the points (n, 2) of a closed polygon, mm.
+        laid: the points (n, 2) of a closed polygon, mm. Another line where the fields
+        were told one (:meth:`set_rim`).
 
     **A barrier** is given as three arrays: how deep a place lies in the margin
     before what may not be entered (0 outside the margin, 1 and more inside what is
@@ -856,10 +859,12 @@ class BedFields:
 
     The axis of the deep bed leans to its collecting venules, which are laid when the
     two beds above stand: it can be read once :meth:`set_collecting` has said where
-    they are. A field that is built with side trees tells the fields of them before its
-    superficial bed is grown (:meth:`set_side_trees`): the length that is asked of that
-    bed is then what the trees leave for its capillaries. The fields read no parameter
-    for it, and without that call they are those of a field without side trees.
+    they are. A field that is built with side trees tells the fields two things before
+    its superficial bed is laid: the line about the fovea at which that bed ends
+    (:meth:`set_rim`), and the side trees (:meth:`set_side_trees`), after which the bed
+    is asked the length that the trees leave for its capillaries. The fields read no
+    parameter for it, and without these calls they are those of a field without side
+    trees.
     """
 
     def __init__(self, plan: EyePlan, drawn: Drawn, box: Box, params: dict[str, Any]) -> None:
@@ -890,7 +895,7 @@ class BedFields:
         self._lumen = _UM * self._layers.traits["lumen"]
 
         edges = _edges(self._layers, p)
-        self._lines = edges.lines
+        self._lines, self._reach = edges.lines, edges.reach
         self.near_fovea = _comes_near(self.box, edges.reach)
         self.outline = edges.polygons[_SUPERFICIAL].copy()
         self.outline.setflags(write=False)
@@ -995,12 +1000,14 @@ class BedFields:
     def _asked(self, bed: int, x: np.ndarray, y: np.ndarray) -> np.ndarray:
         """The length asked of a bed at places, mm per mm^2: what the layer model asks
         for, times the patchiness of the bed, times the dip of the superficial bed
-        round the avascular zone."""
+        round the avascular zone, which that bed does not have between side trees."""
         p = self._p
         wave = np.clip(tissue.noise(np.column_stack([x, y]), self._patch[bed]), -2.0, 2.0)
         asked = self._layers.bed_length(bed, x, y) * np.exp(p["density_noise"] * wave)
         deepest, begins, most, ends = p["foveal_dip"]
         if bed != _SUPERFICIAL or not self.near_fovea or deepest <= 0.0:
+            return asked
+        if self._side_trees is not None:
             return asked
         outside = _beyond(self._lines[_SUPERFICIAL], x, y)
         return asked * (
@@ -1019,8 +1026,9 @@ class BedFields:
         deviations), and for the superficial bed, where the box applies the rules of
         the fovea, less in a band outside the declared outline (``foveal_dip``). Where
         the fields were told the side trees of the eye (:meth:`set_side_trees`), the
-        superficial bed is asked that less the length of side tree near the cell, and
-        not less than 0: what is left for its capillaries."""
+        superficial bed has no such band, whatever ``foveal_dip`` says, and is asked the
+        length without it less the length of side tree near the cell, and not less than
+        0: what is left for its capillaries."""
         bed = _bed(bed, _BEDS, "A length that is asked for")
         x, y, shape = _places(x, y)
         return self._lattice("length", bed)(x, y)[0].reshape(shape)
@@ -1449,6 +1457,33 @@ class BedFields:
         self._collecting = (points, feet, swirl, tree)
         self._lattices.pop(("axis", _DEEP), None)
 
+    def set_rim(self, polygon: np.ndarray) -> None:
+        """Say where the superficial bed ends about the fovea, for a field whose vessels
+        make that line themselves: the points (n, 2) of a closed polygon about the
+        fovea, mm, in the place of the declared outline of the avascular zone.
+
+        Every answer that was read from the outline is read from this line afterwards:
+        ``outline``, the inner edge of the superficial bed (:meth:`edge_radius`,
+        :meth:`outside`), what it may not enter (:meth:`barrier`), its axis and the
+        waviness (:meth:`warp_share`), and the distance ``zone_keep_deep`` that the two
+        deeper beds keep from the zone. Their own inner edges stay. The line is given
+        before anything of the superficial bed is read."""
+        polygon = np.array(polygon, dtype=float)
+        shaped = polygon.ndim == 2 and polygon.shape[1:] == (2,) and len(polygon) >= 3
+        if not shaped or not np.isfinite(polygon).all():
+            raise ValueError(
+                "The rim of the avascular zone is a closed polygon about the fovea, an "
+                "array of three points or more with a finite x and y each; got an array of "
+                f"the shape {polygon.shape}."
+            )
+        polygon.setflags(write=False)
+        self.outline = polygon
+        self._lines = {**self._lines, _SUPERFICIAL: _as_line(polygon)}
+        widest = float(np.hypot(*polygon.T).max())
+        self.near_fovea = _comes_near(self.box, max(self._reach, widest + _NEUTRAL_BEYOND))
+        for what in ("length", "axis"):
+            self._lattices.pop((what, _SUPERFICIAL), None)
+
     def set_side_trees(
         self,
         x: np.ndarray,
@@ -1461,7 +1496,8 @@ class BedFields:
         straight pieces of the side trees of the whole eye, each from (``from_x``,
         ``from_y``) to (``x``, ``y``), mm, in the order of the forest of the eye. The
         length of these pieces near every cell of the lattice is then taken off what
-        the superficial bed is asked there, not below 0 (:meth:`length`): a piece
+        the superficial bed is asked there, not below 0, and the bed has no dip round
+        the avascular zone any more (:meth:`length`): a piece
         counts in the cell of its middle with its length in the plane, and the sums,
         mm per mm^2 by cell, are smoothed by ``passes`` passes of (1, 2, 1) / 4 along
         x and then along y, over the pieces as far as ``passes`` cells beyond the

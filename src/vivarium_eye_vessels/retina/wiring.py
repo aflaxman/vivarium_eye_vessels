@@ -18,13 +18,26 @@ plan makes once for the eye, and not for a field, it can keep with the plan
 know of the trees. A rule makes it of the node table (``DrawnRule``): a rule may leave
 rows of the node table out and may lay rows of its own on segments of the node table,
 never wider than the segment; it moves nothing and adds no course that the node table
-does not have. The package has two, and the parameter ``stems`` says which a plan
-takes. :func:`drawn_table` (``stems`` 1, the default) keeps the wider segments as they
-are and lets every thinner vessel that leaves a kept one end in a short stem: the stem
-follows the course of the node table, hands its blood to the capillary beds on its
-way, thins with the blood that it has left and ends where half of it is gone; what
-the node table has beyond is not drawn, its tissue being supplied through the beds.
-:func:`every_row` (``stems`` 0) draws every row as it is.
+does not have. The package has three, and the parameters ``stems`` and ``side_trees``
+say which a plan takes. :func:`drawn_table` (``stems`` 1, the default) keeps the wider
+segments as they are and lets every thinner vessel that leaves a kept one end in a
+short stem: the stem follows the course of the node table, hands its blood to the
+capillary beds on its way, thins with the blood that it has left and ends where half
+of it is gone; what the node table has beyond is not drawn, its tissue being supplied
+through the beds. :func:`every_row` (``stems`` 0) draws every row as it is.
+
+The third is an exception to what a rule may do. :func:`drawn_with_side_trees`
+(``side_trees`` 1) is the first of the two for a field whose drawn vessels branch on in
+side trees. It gives the node table lumens and places of its own before anything is drawn
+of it: thin vessels become thinner and wide ones wider, and every node is displaced by a
+smooth map of the tissue, so that the vessels wind (:class:`Meander`). Then it leaves out
+ends of kept vessels that run into others or turn round, and thins the vessels towards
+their ends and towards the avascular zone. Its rows are held against the lumens and the
+places that it gives the node table, and a stem of its may be wider than the segment on
+which it lies, but not wider than the vessel on which it hangs. The node table itself is
+not changed, so the drawn vessels of such a field do not lie on it: they lie up to 0.06
+mm beside it, and a plan has the places that its rows have in a network (``EyePlan.x``,
+``EyePlan.y``).
 
 **Terminals, twigs and pathways.** A terminal is a row of the drawn table that has a
 parent and no child. Its twig is the last unbranched stretch of its tree: the terminal
@@ -54,18 +67,20 @@ the four numbers of the course of a vessel (:meth:`EyePlan.course_draws`).
 Everything random here is a hash of the eye and of whole numbers that name something in
 its tissue (:mod:`~vivarium_eye_vessels.retina.tissue`): a terminal is named by its
 vessel type and its tissue site, or, where its row has no site, by its vessel type and
-the 1 um cell of the node of the segment of the node table on which it lies; never by
-the number of a row. No random generator is made, and the growth state and the node
-table are read and not changed. Lengths are mm, and places are in the frame of the
-growth engine: the fovea at the origin, the disc at positive x.
+the 1 um cell of the node of the segment on which it lies, at the place that the plan
+gives that node; never by the number of a row. No random generator is made, and the
+growth state and the node table are read and not changed. Lengths are mm, and places are
+in the frame of the growth engine: the fovea at the origin, the disc at positive x.
 """
 
 from __future__ import annotations
 
 import copy
 import json
+import math
 import operator
-from collections.abc import Callable, Hashable
+from collections.abc import Callable, Hashable, Mapping
+from dataclasses import dataclass
 from numbers import Integral
 from typing import Any, Self, TypeVar
 
@@ -74,7 +89,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 from vivarium_eye_vessels.retina import ARTERY, VEIN, bed_params, tissue
-from vivarium_eye_vessels.retina.layers import Layers
+from vivarium_eye_vessels.retina.layers import SIDE_TREE_LAYERS, Layers
 
 # A rule for what a network draws of the node table: it is given the node table (all
 # its columns and its attrs), the layer model of the eye and the parameters of the beds
@@ -117,6 +132,34 @@ _LEAST_BLOOD = 1e-12
 # keeps a division from nothing.
 _LEAST_BETWEEN_RADII = 1e-9
 _LEAST_HANDED = 1e-12
+# Under side trees, mm: how far up from its tip the end of a kept vessel is looked at;
+# the longest stretch at a tip that goes because it runs into another vessel or turns
+# round; how much farther up the direction lies with which that of a place is compared;
+# what of an end that runs beside another vessel does not count, from its fork on; what
+# would stay of an end at the least; and the distance between the points of an axis.
+_LOOKS_UP = 1.6
+_MOST_OF_AN_END = 0.55
+_TURNS_WITHIN = 0.32
+_ABOUT_A_FORK = 0.22
+_STUMP = 0.25
+_ALONG_AXES = 0.010
+# So many times at the most the ends that are left are looked at again.
+_ROUNDS_OF_ENDS = 8
+# The two distances at which an end lies near another vessel are at most this (mm), and
+# the two powers of the law of lumens at most that.
+_FARTHEST_BESIDE = 0.5
+_GREATEST_POWER = 10.0
+# The component of the two noises of the waviness of the tissue (``warp_x``, ``warp_y``) by
+# which the drawn vessels wind; the waviness is made of the same streams without a component.
+_MEANDER = 7
+# How much the displacement of a meander may change from place to place (mm a mm): with
+# more than the first, root mean square, the map of the tissue folds whatever the eye (it did
+# for each of 400 keys), and where it is below the second everywhere the map is one-to-one.
+_FOLDS_IN_EVERY_EYE = 0.45
+_ONE_TO_ONE = 1.0
+# mm: farther from the fovea than this no place lies inside an avascular zone, which the
+# layer model looks for within 1.2 mm.
+_BEYOND_EVERY_ZONE = 2.0
 
 # What a drawn table is held to: a row lies within this (mm) of the segment of the node
 # table that it names, and of the row of the node table at which it stands; a radius and
@@ -352,6 +395,7 @@ def _kept(parent: np.ndarray, wide_enough: np.ndarray) -> np.ndarray:
 def _stems(
     tree: dict[str, np.ndarray],
     kept: np.ndarray,
+    thin: np.ndarray,
     factors: dict[int, float],
     laws: dict[int, Callable[[float], float]],
     p: dict[str, Any],
@@ -359,13 +403,14 @@ def _stems(
     """The rows of the stems of a node table, in the order in which they are laid,
     and the number of stems.
 
-    ``kept`` says which rows of the node table are kept, ``factors`` gives the calibre
-    factor of each vessel type and ``laws`` its law of lumen against flow in an eye of
-    average calibre (um for mm^2 of tissue). A stem begins with every row that is not
-    kept and whose parent is, in the order of the rows, and is walked branch by
-    branch: the first child of a row of the node table first, and its whole branch
-    before the next child. A row of a stem names its parent by the number that it has
-    in the drawn table, in which the kept rows stand first.
+    ``kept`` says which rows of the node table are kept and ``thin`` which are not
+    because they are too thin, ``factors`` gives the calibre factor of each vessel type
+    and ``laws`` its law of lumen against flow in an eye of average calibre (um for mm^2
+    of tissue). A stem begins with every row that is too thin and whose parent is kept,
+    in the order of the rows, and is walked branch by branch: the first child of a row
+    of the node table first, and its whole branch before the next child. A row of a
+    stem names its parent by the number that it has in the drawn table, in which the
+    kept rows stand first.
     """
     x, y, parent, flow = tree["x"], tree["y"], tree["parent"], tree["flow"]
     vtype, site, radius = tree["vtype"], tree["site"], tree["radius"]
@@ -399,7 +444,7 @@ def _stems(
     )
     laid: dict[str, list[Any]] = {name: [] for name in names}
 
-    begins = np.flatnonzero(~kept & has_parent & kept[np.maximum(parent, 0)])
+    begins = np.flatnonzero(thin & has_parent & kept[np.maximum(parent, 0)])
     for begin in begins:
         blood = float(flow[begin])
         # a branch that is still to be walked: the row of the node table whose segment
@@ -523,6 +568,28 @@ def drawn_table(nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]) -> 
     ``bed_params.parameters`` refuses or with which the rule says nothing.
     """
     p = _stem_rules(params)
+    tree, factors = _vessels(nodes, layers)
+    parent = tree["parent"]
+    with np.errstate(all="ignore"):
+        average = _average_lumens(tree, factors)
+        (inner, outer), (near, far) = p["keep_um"], p["keep_radii"]
+        beyond = np.hypot(tree["x"], tree["y"]) - near
+        beyond = beyond / max(far - near, _LEAST_BETWEEN_RADII)
+        cut = inner + (outer - inner) * np.clip(beyond, 0.0, 1.0)
+        kept = _kept(parent, average >= cut)
+        laws = _lumen_laws(tree, average, factors, float(layers.traits["lumen"]))
+        laid, stems = _stems(tree, kept, ~kept, factors, laws, p)
+    drawn = _table_of(tree, kept, laid)
+    drawn.attrs["drawn"] = {"rule": "stems", **_counted(kept, laid, stems)}
+    return drawn
+
+
+def _vessels(
+    nodes: pd.DataFrame, layers: Layers
+) -> tuple[dict[str, np.ndarray], dict[int, float]]:
+    """The columns of a node table of which kept segments and stems are made, and the
+    calibre factor of each vessel type of its eye; or an error for a node table, or a layer
+    model, of which none can be made."""
     tree = _node_table(nodes)
     factors = _calibre_factors(nodes)
     if not isinstance(layers, Layers):
@@ -530,13 +597,11 @@ def drawn_table(nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]) -> 
             "The rule of kept segments and stems reads the capillary lumen of the eye "
             f"from its layer model, a layers.Layers; got {type(layers).__name__}."
         )
-    x, y, parent, radius = tree["x"], tree["y"], tree["parent"], tree["radius"]
-    vtype, flow, site = tree["vtype"], tree["flow"], tree["site"]
-    has_parent = parent >= 0
+    parent, radius, vtype, flow = (tree[n] for n in ("parent", "radius", "vtype", "flow"))
     with np.errstate(all="ignore"):
         no_tree = ~_hangs_on_a_root(parent)
         no_vessel = ~np.isin(vtype, (ARTERY, VEIN))
-        no_lumen = has_parent & ~(np.isfinite(radius) & (radius > 0.0))
+        no_lumen = (parent >= 0) & ~(np.isfinite(radius) & (radius > 0.0))
         no_flow = ~(np.isfinite(flow) & (flow >= 0.0))
     for broken, rule in (
         (no_tree, "every row hangs on a root, and none on itself"),
@@ -550,39 +615,56 @@ def drawn_table(nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]) -> 
                 f"Row {int(np.flatnonzero(broken)[0])} is the first of "
                 f"{int(broken.sum())} that are otherwise."
             )
+    return tree, factors
 
-    with np.errstate(all="ignore"):
-        factor = np.where(vtype == VEIN, factors[VEIN], factors[ARTERY])
-        average = np.where(has_parent, 2000.0 * radius / factor, np.inf)
-        (inner, outer), (near, far) = p["keep_um"], p["keep_radii"]
-        beyond = (np.hypot(x, y) - near) / max(far - near, _LEAST_BETWEEN_RADII)
-        cut = inner + (outer - inner) * np.clip(beyond, 0.0, 1.0)
-        kept = _kept(parent, average >= cut)
-        capillary = float(layers.traits["lumen"])
-        laws = {}
-        for kind in (ARTERY, VEIN):
-            of_kind = has_parent & (vtype == kind)
-            if of_kind.any():
-                laws[kind] = _lumen_law(
-                    flow[of_kind], average[of_kind], capillary / factors[kind]
-                )
-        laid, stems = _stems(tree, kept, factors, laws, p)
 
-    rows = np.flatnonzero(kept)
+def _average_lumens(tree: dict[str, np.ndarray], factors: dict[int, float]) -> np.ndarray:
+    """The average lumen of every row of a node table: the lumen (um) that its segment
+    would have in an eye of average calibre, infinite for a root."""
+    factor = np.where(tree["vtype"] == VEIN, factors[VEIN], factors[ARTERY])
+    return np.where(tree["parent"] >= 0, 2000.0 * tree["radius"] / factor, np.inf)
+
+
+def _lumen_laws(
+    tree: dict[str, np.ndarray],
+    average: np.ndarray,
+    factors: dict[int, float],
+    capillary_um: float,
+) -> dict[int, Callable[[float], float]]:
+    """The law of average lumen against flow of every vessel type that a node table has."""
+    laws = {}
+    for kind in (ARTERY, VEIN):
+        of_kind = (tree["parent"] >= 0) & (tree["vtype"] == kind)
+        if of_kind.any():
+            laws[kind] = _lumen_law(
+                tree["flow"][of_kind], average[of_kind], capillary_um / factors[kind]
+            )
+    return laws
+
+
+def _table_of(
+    tree: dict[str, np.ndarray], kept: np.ndarray, laid: dict[str, list[Any]]
+) -> pd.DataFrame:
+    """The drawn table of the kept rows of a node table, whose columns are ``tree``, and of
+    the rows ``laid`` of its stems (:func:`_stems`)."""
+    parent = tree["parent"]
+    rows, of_stems = np.flatnonzero(kept), len(laid["x"])
     row_of = np.full(len(parent), -1, np.int64)
     row_of[rows] = np.arange(len(rows))
-    of_stems = len(laid["x"])
-    drawn = pd.DataFrame(
+    above = np.where(parent[rows] >= 0, row_of[np.maximum(parent[rows], 0)], -1)
+
+    def column(name: str) -> np.ndarray:
+        """A column of the node table for the kept rows, and behind it that of the stems."""
+        return np.r_[tree[name][rows], np.array(laid[name], dtype=tree[name].dtype)]
+
+    return pd.DataFrame(
         {
-            "x": np.r_[x[rows], np.array(laid["x"], dtype=float)],
-            "y": np.r_[y[rows], np.array(laid["y"], dtype=float)],
-            "parent": np.r_[
-                np.where(has_parent[rows], row_of[np.maximum(parent[rows], 0)], -1),
-                np.array(laid["parent"], dtype=np.int64),
-            ],
-            "radius": np.r_[radius[rows], np.array(laid["radius"], dtype=float)],
-            "vtype": np.r_[vtype[rows], np.array(laid["vtype"], dtype=np.int64)],
-            "site": np.r_[site[rows], np.array(laid["site"], dtype=np.int64)],
+            "x": column("x"),
+            "y": column("y"),
+            "parent": np.r_[above, np.array(laid["parent"], dtype=np.int64)],
+            "radius": column("radius"),
+            "vtype": column("vtype"),
+            "site": column("site"),
             "node": np.r_[rows, np.array(laid["node"], dtype=np.int64)],
             "segment": np.r_[rows, np.array(laid["segment"], dtype=np.int64)],
             "role": np.r_[
@@ -590,15 +672,757 @@ def drawn_table(nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]) -> 
                 np.full(of_stems, _STEM, dtype=np.int64),
             ],
             "along": np.r_[np.zeros(len(rows)), np.array(laid["along"], dtype=float)],
-            "flow": np.r_[flow[rows], np.array(laid["flow"], dtype=float)],
+            "flow": column("flow"),
         }
     )
-    drawn.attrs["drawn"] = {
-        "rule": "stems",
-        "rows_of_the_node_table": len(parent),
-        "rows_kept": len(rows),
+
+
+def _counted(kept: np.ndarray, laid: dict[str, list[Any]], stems: int) -> dict[str, int]:
+    """The counts that every record of a drawn table has, for kept segments and stems."""
+    return {
+        "rows_of_the_node_table": len(kept),
+        "rows_kept": int(kept.sum()),
         "stems": stems,
-        "rows_of_stems": of_stems,
+        "rows_of_stems": len(laid["x"]),
+    }
+
+
+# ----------------------------------------------------------------------------------
+# the drawn vessels of a field with side trees
+# ----------------------------------------------------------------------------------
+def steepened(
+    radius: np.ndarray,
+    knee_um: float,
+    powers: tuple[float, float],
+    held_um: tuple[float, float],
+) -> np.ndarray:
+    """The radii (mm) of vessels whose lumens are drawn apart about a knee.
+
+    A lumen d below the knee k becomes k (d / k)^p with the first of the two ``powers``,
+    one from the knee on with the second, so a power above 1 makes thin vessels thinner and
+    wide ones wider. Between the two lumens ``held_um`` the law holds: a vessel that it would
+    make thinner than the first keeps that lumen, or its own if that is thinner still, and
+    one that it would make wider than the second keeps that, or its own if that is wider
+    still. The law never falls: of two vessels the one that was the wider is not the thinner
+    afterwards. A radius that is no finite number stays what it is.
+    """
+    radius = np.asarray(radius, dtype=float)
+    least, most = held_um
+    with np.errstate(all="ignore"):
+        lumen = 2000.0 * radius
+        steep = np.where(
+            lumen < knee_um,
+            knee_um * (lumen / knee_um) ** powers[0],
+            knee_um * (np.maximum(lumen, 1e-6) / knee_um) ** powers[1],
+        )
+        steep = np.maximum(steep, np.minimum(lumen, least))
+        steep = np.minimum(steep, np.maximum(lumen, most))
+        return np.where(np.isfinite(radius), steep / 2000.0, radius)
+
+
+@dataclass(frozen=True, eq=False)
+class _End:
+    """The end of a drawn vessel as it is looked at from its tip: the ``rows`` of the node
+    table from the tip upward, to a root or to the first that lies ``_LOOKS_UP`` along the
+    vessel or more, the place of each (``course``) and its way from the tip (``way``, mm);
+    the place among them of the fork at which the end begins, or of the last where there is
+    none (``fork``); and whether there is one (``forks``). The rows before the fork are the
+    end; the row of the fork is no part of it."""
+
+    rows: np.ndarray
+    course: np.ndarray
+    way: np.ndarray
+    fork: int
+    forks: bool
+
+    @property
+    def long(self) -> float:
+        """How long the end is from its tip to the fork, as far as it is looked at."""
+        return float(self.way[self.fork])
+
+    def heading(self, at: float, half: float) -> float:
+        """The direction towards the tip ``at`` mm from it, over ``half`` to either side."""
+        nearer, farther = (
+            [float(np.interp(where, self.way, self.course[:, k])) for k in (0, 1)]
+            for where in (at - half, at + half)
+        )
+        return math.atan2(nearer[1] - farther[1], nearer[0] - farther[0])
+
+
+def _end_of(
+    tip: int, x: np.ndarray, y: np.ndarray, parent: np.ndarray, children: np.ndarray
+) -> _End:
+    """The end of a drawn vessel whose tip is a row of the node table. ``children`` is the
+    number of drawn children of every row."""
+    rows, way, fork = [tip], [0.0], -1
+    row = tip
+    while way[-1] < _LOOKS_UP and parent[row] >= 0:
+        up = int(parent[row])
+        way.append(way[-1] + math.hypot(x[row] - x[up], y[row] - y[up]))
+        rows.append(up)
+        if children[up] > 1 and fork < 0:
+            fork = len(rows) - 1
+        row = up
+    number = np.array(rows)
+    return _End(
+        rows=number,
+        course=np.column_stack([x[number], y[number]]),
+        way=np.array(way),
+        fork=fork if fork >= 0 else len(rows) - 1,
+        forks=fork >= 0,
+    )
+
+
+class _Axes:
+    """The axes of the drawn vessels of one type as points at most ``_ALONG_AXES`` apart,
+    and the row of the node table on whose segment each lies."""
+
+    def __init__(
+        self, x: np.ndarray, y: np.ndarray, parent: np.ndarray, rows: np.ndarray
+    ) -> None:
+        up = parent[rows]
+        long = np.hypot(x[rows] - x[up], y[rows] - y[up])
+        parts = np.maximum(1, np.ceil(long / _ALONG_AXES)).astype(int)
+        self.row = np.repeat(rows, parts)
+        first = np.repeat(np.cumsum(parts) - parts, parts)
+        share = (np.arange(len(self.row)) - first) / np.repeat(parts, parts)
+        up = parent[self.row]
+        self.tree = cKDTree(
+            np.column_stack(
+                [
+                    x[self.row] + share * (x[up] - x[self.row]),
+                    y[self.row] + share * (y[up] - y[self.row]),
+                ]
+            )
+        )
+
+
+def _met(end: _End, others: _Axes, radius: np.ndarray, artery: bool, apart: float) -> int:
+    """How many rows of an end go because it runs into a vessel of the other type: those
+    from the tip on that lie nearer than ``apart`` to one, where that is a stretch of less
+    than ``_MOST_OF_AN_END`` and the vessel nearest to the tip is the wider. Of two as wide
+    the artery ends; of vessels as near the widest counts."""
+    away, _ = others.tree.query(end.course[: end.fork])
+    near = int(np.argmin(np.append(away < apart, False)))
+    if near == 0 or not end.way[near] < _MOST_OF_AN_END:
+        return 0
+    at_the_tip = others.tree.query_ball_point(end.course[0], away[0] * (1.0 + 1e-12))
+    widest = float(radius[others.row[at_the_tip]].max())
+    mine = float(radius[end.rows[0]])
+    return near if mine < widest or (mine == widest and artery) else 0
+
+
+def _turned_round(end: _End, most_deg: float) -> int:
+    """How many rows of an end go because it turns round: those up to the turn. A place is
+    in a turn where the direction there differs by more than ``most_deg`` from the one
+    ``_TURNS_WITHIN`` farther up; the turn that is farthest from the tip counts, with what
+    follows on it as long as the difference is more than half as large. An end is looked at
+    over ``_MOST_OF_AN_END`` from its tip."""
+    if not (end.long > 0.12 and end.way[-1] > 0.45):
+        return 0
+    last = min(_MOST_OF_AN_END, end.long, float(end.way[-1]) - 0.42)
+    at = np.arange(0.03, last, 0.02)
+    turn = np.array(
+        [
+            abs(
+                math.remainder(
+                    end.heading(one, 0.03) - end.heading(one + _TURNS_WITHIN, 0.08),
+                    2.0 * math.pi,
+                )
+            )
+            for one in at.tolist()
+        ]
+    )
+    in_a_turn = np.flatnonzero(turn > math.radians(most_deg))
+    if not len(in_a_turn):
+        return 0
+    place = int(in_a_turn[-1])
+    while place + 1 < len(at) and turn[place + 1] > math.radians(0.5 * most_deg):
+        place += 1
+    return min(int(np.searchsorted(end.way, at[place])), end.fork)
+
+
+def _runs_beside(end: _End, own: _Axes, twin: float) -> int:
+    """How many rows of an end go because it runs beside another vessel of its own type: all
+    of them, where it does so nearer than ``twin`` over more than 0.25 mm and over more than
+    0.45 of its length. The first ``_ABOUT_A_FORK`` from the fork at which it begins do not
+    count: there it lies near the vessel that it leaves."""
+    if not end.long > 0.5:
+        return 0
+    course, mine = end.course[: end.fork], end.rows[: end.fork]
+    near = own.tree.query_ball_point(course, twin)
+    place = np.repeat(np.arange(len(course)), [len(found) for found in near])
+    other = ~np.isin(own.row[np.concatenate(near).astype(np.int64)], mine)
+    beside = np.bincount(place[other], minlength=len(course)) > 0
+    beside &= np.hypot(*(course - end.course[end.fork]).T) > _ABOUT_A_FORK
+    along = float((np.diff(end.way)[: end.fork] * beside).sum())
+    enough = max(0.25, 0.45 * max(end.long - _ABOUT_A_FORK, 0.1))
+    return end.fork if along > enough else 0
+
+
+def shortened(
+    x: np.ndarray,
+    y: np.ndarray,
+    parent: np.ndarray,
+    radius: np.ndarray,
+    vtype: np.ndarray,
+    kept: np.ndarray,
+    apart: float,
+    turn_deg: float,
+    twin: float,
+) -> tuple[np.ndarray, dict[str, int]]:
+    """Which kept rows of a node table stay when some ends of its vessels go, and how many
+    ends went for each of three reasons.
+
+    The columns are those of the node table (mm; ``parent`` -1 for a root) and ``kept`` says
+    of every row whether it is kept, a row only with its parent. An end is a vessel from its
+    tip, a kept row without a kept child, up to the first fork of the kept vessels. A part
+    of it from the tip on goes, or all of it,
+
+    - ``met``: where it runs into a wider vessel of the other type (nearer than ``apart``
+      mm, axis to axis, at its tip);
+    - ``turned``: where it turns round (by more than ``turn_deg`` degrees within about 0.3
+      mm);
+    - ``beside``: where it runs beside another vessel of its own type (nearer than ``twin``
+      mm over a good part of its length).
+
+    With 0 in the place of one of the three numbers no end goes for that reason. Of the
+    first two the longer part goes. An end of which less than 0.25 mm would stay goes whole.
+    The direction farther up is that of the way on past the fork, so a short end that leaves
+    its vessel by more than ``turn_deg`` has turned round as well.
+    All ends are looked at with the vessels as they stand, and then those go that have to;
+    that is done again, eight times at the most, until none has to, since what stays has new
+    ends. So nothing depends on the order of the rows: every rule reads places, lengths and
+    radii, and a tie between two types is an artery's to lose.
+    """
+    kept = np.array(kept, dtype=bool)
+    counts = {"met": 0, "turned": 0, "beside": 0}
+    for _ in range(_ROUNDS_OF_ENDS):
+        rows = np.flatnonzero(kept & (parent >= 0))
+        children = np.bincount(parent[rows], minlength=len(parent))
+        axes = {
+            kind: _Axes(x, y, parent, rows[vtype[rows] == kind]) for kind in (ARTERY, VEIN)
+        }
+        goes: list[np.ndarray] = []
+        for tip in rows[children[rows] == 0].tolist():
+            end, kind = _end_of(tip, x, y, parent, children), int(vtype[tip])
+            went, why = 0, ""
+            if apart > 0.0:
+                went, why = (
+                    _met(end, axes[ARTERY + VEIN - kind], radius, kind == ARTERY, apart),
+                    "met",
+                )
+            if turn_deg > 0.0:
+                turned = _turned_round(end, turn_deg)
+                went, why = (turned, "turned") if turned > went else (went, why)
+            if twin > 0.0 and _runs_beside(end, axes[kind], twin):
+                went, why = end.fork, "beside"
+            if not went:
+                continue
+            if end.forks and end.long - end.way[went] < _STUMP:
+                went = end.fork
+            goes.append(end.rows[:went])
+            counts[why] += 1
+        if not goes:
+            break
+        kept[np.concatenate(goes)] = False
+    return kept, counts
+
+
+def tapered(
+    x: np.ndarray,
+    y: np.ndarray,
+    parent: np.ndarray,
+    radius: np.ndarray,
+    kept: np.ndarray,
+    end_um: float,
+    um_per_mm: float,
+) -> np.ndarray:
+    """The radii (mm) of the rows of a node table, those of its kept vessels held to thin
+    towards their ends: a kept row that has a parent has at most the lumen ``end_um`` and
+    ``um_per_mm`` more for every mm of the longest way from its node along the kept vessels
+    to an end. A row that is not kept and a root keep their radii."""
+    beyond, level = np.zeros(len(x)), _levels(parent)
+    has_parent = parent >= 0
+    up = np.maximum(parent, 0)
+    long = np.hypot(x - x[up], y - y[up])
+    # from the farthest level inward, all rows of a level at one time
+    inward = np.argsort(-level, kind="stable")
+    rows = inward[(kept & has_parent)[inward]]
+    for some in np.split(rows, np.flatnonzero(np.diff(level[rows])) + 1):
+        np.maximum.at(beyond, parent[some], beyond[some] + long[some])
+    held = np.minimum(radius, 0.5e-3 * (end_um + um_per_mm * beyond))
+    return np.where(kept & has_parent, held, radius)
+
+
+def _outside_the_zone(x: np.ndarray, y: np.ndarray, layers: Layers) -> np.ndarray:
+    """How far (mm) places lie outside the smooth contour of the avascular zone, on the line
+    from the fovea: below 0 inside it. An eye without that contour has none about the fovea,
+    and its places lie as far outside as they lie from the fovea."""
+    contour = np.nan_to_num(layers.zone_radius(np.arctan2(y, x)), nan=0.0)
+    return np.hypot(x, y) - contour
+
+
+class Meander:
+    """The displacement by which the drawn vessels of an eye with side trees wind: a smooth
+    map of the plane of the eye, the same for every vessel and every field.
+
+    A place is displaced along x by one smooth noise of the tissue and along y by another
+    (``tissue.noise``), each of ``um`` in the root mean square and of waves between the two
+    ``lengths`` (mm). Towards the avascular zone and the nerve head the displacement fades to
+    nothing, and neither is moved: with t the distance of a place from the nearer of the two
+    over ``fade`` (mm), held between 0 and 1, a place takes the share 3 t^2 - 2 t^3 of it. The
+    zone is the smooth contour of the ``layers`` (``Layers.zone_radius``), or the fovea in an
+    eye that has none, and the nerve head the circle of ``disc_radius`` about ``disc`` (mm).
+    ``key`` is the key of the eye. With ``um`` 0 nothing is displaced, and neither the zone
+    nor the nerve head is read.
+
+    The two noises are the component 7 of the streams ``warp_x`` and ``warp_y``. The waviness
+    of the tissue (:meth:`EyePlan.warp`), which displaces the vessels that are not drawn, is
+    made of the same streams without a component. Nothing else reads them.
+
+    **Whether vessels come to cross.** Where the map is one-to-one, two lines that do not
+    cross have images that do not, and two that cross have images that cross as often. It is
+    one-to-one as long as the displacement changes by less than 1 mm from a place to any other
+    1 mm away (:meth:`change`). That is a matter of the numbers and of the waves that an eye
+    has: the change goes with ``um`` over the lengths. Its root mean square for one noise is
+    0.18 with the default numbers, and the greatest change over a square of 16 mm was 2.5 to
+    4.6 times the root mean square for 400 keys, 0.55 to 0.84 with the defaults. With a root
+    mean square above 0.43 the map folded for each of these keys. Numbers with which it is
+    above 0.45 are refused (:func:`side_tree_numbers`), and with others it depends on the eye:
+    :func:`drawn_with_side_trees` refuses an eye in which the displacement changes by 1 or
+    more at a node of its vessels.
+
+    What the map does to lines it does to the drawn vessels but for one thing: their pieces
+    are straight between two displaced nodes, and where two nodes lie far apart a straight
+    piece lies beside the image of the segment that it stands for, by 0.022 mm at the most in
+    eleven eyes. Vessels that lie nearer to each other than that can change sides. In these
+    eyes one pair of arteries came to cross, whose axes lay 0.002 mm apart in the node table,
+    far outside the fine mesh; and of 1,098 crossings of an artery with a vein one went and
+    one came, each at the end of a stem within 0.001 mm of the axis of the other vessel.
+    """
+
+    def __init__(
+        self,
+        key: np.uint64,
+        um: float,
+        lengths: tuple[float, float],
+        fade: float,
+        layers: Layers,
+        disc: tuple[float, float],
+        disc_radius: float,
+    ) -> None:
+        self.um, self.lengths, self.fade = float(um), lengths, float(fade)
+        self._layers = layers
+        self._disc_x, self._disc_y = float(disc[0]), float(disc[1])
+        self._disc_radius = float(disc_radius)
+        self._noises = tuple(
+            tissue.waves(key, tissue.STREAMS[stream], lengths, component=_MEANDER)
+            for stream in ("warp_x", "warp_y")
+        )
+
+    def _room(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """How far (mm) places lie from the nearer of the avascular zone and the nerve head,
+        and whether that is the zone. A place that is far from the fovea is not asked of the
+        layer model, which takes its time."""
+        room = np.hypot(x - self._disc_x, y - self._disc_y) - self._disc_radius
+        of_zone = np.zeros(len(x), dtype=bool)
+        near = np.flatnonzero(np.hypot(x, y) < _BEYOND_EVERY_ZONE + self.fade)
+        outside = _outside_the_zone(x[near], y[near], self._layers)
+        of_zone[near] = outside < room[near]
+        room[near] = np.minimum(outside, room[near])
+        return room, of_zone
+
+    def moved(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Where the places ``x``, ``y`` (mm, one-dimensional arrays) come to lie."""
+        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+        if not self.um:
+            return x.copy(), y.copy()
+        xy = np.column_stack([x, y])
+        along_x, along_y = (tissue.noise(xy, waves) for waves in self._noises)
+        room, _ = self._room(x, y)
+        t = np.clip(room / self.fade, 0.0, 1.0)
+        much = 1e-3 * self.um * t * t * (3.0 - 2.0 * t)
+        return x + much * along_x, y + much * along_y
+
+    def change(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """How much the displacement changes at the places ``x``, ``y`` (mm, one-dimensional
+        arrays), in mm a mm over a small step in the direction in which it changes most: the
+        greatest singular value of its derivative. The wobble of the contour of the zone is
+        left out of the direction in which the displacement fades there."""
+        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+        if not self.um:
+            return np.zeros(len(x))
+        room, of_zone = self._room(x, y)
+        t = np.clip(room / self.fade, 0.0, 1.0)
+        share = t * t * (3.0 - 2.0 * t)
+        from_x = np.where(of_zone, x, x - self._disc_x)
+        from_y = np.where(of_zone, y, y - self._disc_y)
+        steep = 6.0 * t * (1.0 - t) / self.fade / np.maximum(np.hypot(from_x, from_y), 1e-12)
+        fades = steep * from_x, steep * from_y
+        by = []
+        for vectors, phase in self._noises:
+            size = 1e-3 * self.um * math.sqrt(2.0 / len(phase))
+            value, slope_x, slope_y = (np.zeros(len(x)) for _ in range(3))
+            for (per_x, per_y), shift in zip(vectors.tolist(), phase.tolist()):
+                at = x * per_x + y * per_y + shift
+                falls = np.sin(at)
+                value += np.cos(at)
+                slope_x -= per_x * falls
+                slope_y -= per_y * falls
+            by.append(size * (share * slope_x + fades[0] * value))
+            by.append(size * (share * slope_y + fades[1] * value))
+        xx, xy, yx, yy = by
+        return 0.5 * (np.hypot(xx + yy, yx - xy) + np.hypot(xx - yy, xy + yx))
+
+
+def _meander(nodes: pd.DataFrame, layers: Layers, p: dict[str, Any]) -> Meander:
+    """The meander of the drawn vessels of the eye of a node table, with the numbers of the
+    parameters of the beds; or an error for a table that does not say where the nerve head
+    of its eye lies, which one of 0 um does not need."""
+    um = p["side_tree_meander_um"]
+    try:
+        anat = nodes.attrs["anat"]
+        disc_x, disc_y = (float(value) for value in np.asarray(anat["disc"]).ravel()[:2])
+        disc_radius = float(anat["disc_radius"])
+    except (KeyError, IndexError, TypeError, ValueError):
+        disc_x = disc_y = disc_radius = math.nan
+    known = math.isfinite(disc_x) and math.isfinite(disc_y) and disc_radius >= 0.0
+    if um and not known:
+        raise ValueError(
+            "A node table carries the nerve head of its eye in attrs['anat'] (disc and "
+            "disc_radius), as geometry.vessel_nodes and network.load_network give them: "
+            "the drawn vessels of a field with side trees wind, and there they do not. This "
+            "table has none."
+        )
+    return Meander(
+        tissue.seed_key(layers.seed),
+        um,
+        p["side_tree_meander_lengths"],
+        p["side_tree_meander_fade"],
+        layers,
+        (disc_x, disc_y),
+        disc_radius,
+    )
+
+
+def narrowed(
+    parent: np.ndarray, radius: np.ndarray, kept: np.ndarray, most: np.ndarray
+) -> np.ndarray:
+    """The radii (mm) of the rows of a node table, those of its kept vessels held below a
+    bound that every row has: a kept row that has a parent has at most the radius ``most``
+    (mm) of its row, and it is no wider than the row before it where that has a parent. So a
+    vessel that has become thin at one place does not become wide again beyond it. A row that
+    is not kept and a root keep their radii. ``kept`` has a row only with its parent."""
+    of_vessel = kept & (parent >= 0)
+    held = np.where(of_vessel, np.minimum(radius, most), radius)
+    level = _levels(parent)
+    outward = np.argsort(level, kind="stable")
+    rows = outward[of_vessel[outward]]
+    # from the roots outward, all rows of a level at one time
+    for some in np.split(rows, np.flatnonzero(np.diff(level[rows])) + 1):
+        up = parent[some]
+        held[some] = np.where(parent[up] < 0, held[some], np.minimum(held[some], held[up]))
+    return held
+
+
+def _most_near_the_zone(
+    tree: dict[str, np.ndarray],
+    factors: dict[int, float],
+    layers: Layers,
+    at_um: float,
+    um_per_mm: float,
+) -> np.ndarray:
+    """The greatest radius (mm) that a drawn vessel may have at the place of every row of a
+    node table: an average lumen of ``at_um`` at the smooth contour of the avascular zone and
+    ``um_per_mm`` more for every mm outside it. A row that is thinner wherever the contour
+    lies has no bound (infinite), and the layer model is not asked for it."""
+    x, y, radius = tree["x"], tree["y"], tree["radius"]
+    factor = np.where(tree["vtype"] == VEIN, factors[VEIN], factors[ARTERY])
+    from_fovea = np.hypot(x, y)
+    nearest = np.maximum(from_fovea - _BEYOND_EVERY_ZONE, 0.0)
+    read = np.flatnonzero(radius > 0.5e-3 * (at_um + um_per_mm * nearest) * factor)
+    outside = np.maximum(_outside_the_zone(x[read], y[read], layers), 0.0)
+    most = np.full(len(x), np.inf)
+    most[read] = 0.5e-3 * (at_um + um_per_mm * outside) * factor[read]
+    return most
+
+
+def _eased(
+    laid: dict[str, list[Any]],
+    tree: dict[str, np.ndarray],
+    kept: np.ndarray,
+    um_per_mm: float,
+) -> int:
+    """Let the main stem at the end of every kept vessel begin with the lumen of that end
+    and thin by ``um_per_mm`` until it has the lumen of its blood; how many rows of stems
+    became wider. ``laid`` are the rows of the stems as :func:`_stems` lays them, whose radii
+    are changed, and ``tree`` the columns of the node table with the radii that are drawn.
+
+    The main stem goes from row to row by the widest that hangs there (of two as wide the
+    one that lies farther to positive x, and then to positive y).
+    """
+    x, y, parent, radius = tree["x"], tree["y"], tree["parent"], tree["radius"]
+    rows = np.flatnonzero(kept)
+    row_of = np.full(len(parent), -1, np.int64)
+    row_of[rows] = np.arange(len(rows))
+    up = parent[rows]
+    goes_on = np.bincount(up[up >= 0], minlength=len(parent)) > 0
+    hangs: dict[int, list[int]] = {}
+    for number, above in enumerate(laid["parent"]):
+        hangs.setdefault(int(above), []).append(number)
+    wider = 0
+    for end in rows[(up >= 0) & ~goes_on[rows]].tolist():
+        node, from_x, from_y = int(row_of[end]), float(x[end]), float(y[end])
+        begins, gone = float(radius[end]), 0.0
+        while node in hangs:
+            one = max(
+                hangs[node], key=lambda k: (laid["radius"][k], laid["x"][k], laid["y"][k])
+            )
+            gone += float(np.hypot(laid["x"][one] - from_x, laid["y"][one] - from_y))
+            held = begins - 0.5e-3 * um_per_mm * gone
+            if held <= laid["radius"][one]:
+                break
+            laid["radius"][one] = held
+            wider += 1
+            node, from_x, from_y = len(rows) + one, laid["x"][one], laid["y"][one]
+    return wider
+
+
+def _usual_change(um: float, lengths: tuple[float, float], fade: float) -> float:
+    """How much the displacement of a :class:`Meander` with these numbers changes from place
+    to place (mm a mm), root mean square: that of one noise, whose waves lie between two
+    lengths evenly in their logarithm, and what the fading adds where it is steepest."""
+    shortest, longest = lengths
+    spread = 2.0 * (math.log(longest) - math.log(shortest))
+    of_the_shortest = -math.expm1(-spread) / spread if spread > 0.0 else 1.0
+    of_waves = 2.0 * math.pi * math.sqrt(of_the_shortest) / shortest
+    return 1e-3 * um * math.hypot(of_waves, 1.5 / fade)
+
+
+def side_tree_numbers(params: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The parameters of the beds in force, for the drawn vessels of a field with side
+    trees; or an error that names the parameter for those with which their rule
+    (:func:`drawn_with_side_trees`) says nothing. ``params`` are overrides of
+    ``bed_params.PARAMS``."""
+    p = _stem_rules(params)
+    if not p["stems"]:
+        raise ValueError(
+            "Parameter 'side_trees' of the capillary beds is 1 and parameter 'stems' is "
+            "0: side trees are built with stems only. The drawn vessels of such a field are "
+            "kept segments and stems, and no rule makes them of every row of the node table."
+        )
+    least, most = p["side_tree_held_um"]
+    at_the_end, per_mm = p["side_tree_taper_um"]
+    meander, fade = p["side_tree_meander_um"], p["side_tree_meander_fade"]
+    shorter, longer = p["side_tree_meander_lengths"]
+    near = _FARTHEST_BESIDE
+    for name, holds, what in (
+        ("side_tree_knee_um", p["side_tree_knee_um"] > 0.0, "a lumen above 0 um"),
+        (
+            "side_tree_knee_powers",
+            0.0 < min(p["side_tree_knee_powers"])
+            and max(p["side_tree_knee_powers"]) <= _GREATEST_POWER,
+            f"two powers above 0 and at most {_GREATEST_POWER:g}",
+        ),
+        (
+            "side_tree_held_um",
+            0.0 <= least <= most,
+            "two lumens in um, from 0 up and the smaller first",
+        ),
+        ("side_tree_meander_um", meander >= 0.0, "a displacement from 0 um up"),
+        (
+            "side_tree_meander_lengths",
+            0.0 < shorter <= longer,
+            "two wavelengths above 0 mm, the shorter first",
+        ),
+        ("side_tree_meander_fade", fade > 0.0, "a distance above 0 mm"),
+        ("side_tree_keep_um", p["side_tree_keep_um"] >= 0.0, "a lumen from 0 um up"),
+        (
+            "side_tree_end_apart",
+            0.0 <= p["side_tree_end_apart"] <= near,
+            f"a distance from 0 to {near} mm",
+        ),
+        (
+            "side_tree_end_turn_deg",
+            0.0 <= p["side_tree_end_turn_deg"] <= 180.0,
+            "an angle from 0 to 180 degrees",
+        ),
+        (
+            "side_tree_end_twin",
+            0.0 <= p["side_tree_end_twin"] <= near,
+            f"a distance from 0 to {near} mm",
+        ),
+        (
+            "side_tree_taper_um",
+            at_the_end > 0.0 and per_mm >= 0.0,
+            "a lumen above 0 um and a rise from 0 um per mm up",
+        ),
+        ("side_tree_zone_um", p["side_tree_zone_um"] > 0.0, "a lumen above 0 um"),
+        (
+            "side_tree_zone_rise_um",
+            p["side_tree_zone_rise_um"] >= 0.0,
+            "a rise from 0 um per mm up",
+        ),
+        (
+            "side_tree_stem_taper_um",
+            p["side_tree_stem_taper_um"] >= 0.0,
+            "a fall from 0 um per mm up",
+        ),
+    ):
+        if not holds:
+            raise ValueError(
+                f"Parameter {name!r} of the capillary beds is {what}, like "
+                f"{bed_params.PARAMS[name]}; got {p[name]}."
+            )
+    change = _usual_change(meander, (shorter, longer), fade) if meander else 0.0
+    if not change <= _FOLDS_IN_EVERY_EYE:
+        raise ValueError(
+            f"Parameter 'side_tree_meander_um' of the capillary beds is {meander}: over "
+            f"waves of {shorter} to {longer} mm ('side_tree_meander_lengths') and a fading "
+            f"over {fade} mm ('side_tree_meander_fade') the displacement of the drawn "
+            f"vessels changes by {change:.3g} mm a mm in the root mean square. With more "
+            f"than {_FOLDS_IN_EVERY_EYE} the map of the tissue folds, and vessels that do "
+            "not cross come to cross."
+        )
+    return p
+
+
+def _steep(radius: np.ndarray, p: dict[str, Any]) -> np.ndarray:
+    """The radii of the rows of a node table by the law of :func:`steepened` with the
+    parameters of the beds."""
+    return steepened(
+        radius, p["side_tree_knee_um"], p["side_tree_knee_powers"], p["side_tree_held_um"]
+    )
+
+
+def drawn_with_side_trees(
+    nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]
+) -> pd.DataFrame:
+    """The drawn vessels of a field with side trees: kept segments and stems, as
+    :func:`drawn_table` lays them, of vessels that wind and that thin sooner towards their
+    ends and towards the avascular zone.
+
+    The arguments are those of every rule; of the parameters it reads those of
+    :func:`drawn_table` but for ``keep_um`` and ``keep_radii``, and 14 of its own. Like that
+    rule it is made for the whole eye. Its one random ingredient is the two noises of the
+    second step, which are fixed in the tissue of the eye. Where a drawn vessel ends a side
+    tree goes on, so this rule says where that is and how wide the vessel is there. In this
+    order:
+
+    1. **Lumens.** Every row of the node table gets the lumen that the law of
+       :func:`steepened` makes of its own: ``side_tree_knee_powers`` about the knee
+       ``side_tree_knee_um``, held within ``side_tree_held_um``. Everything below reads
+       these lumens, and nothing the lumens of the node table.
+    2. **Places.** Every row of the node table is displaced by a :class:`Meander`: by two
+       smooth noises of ``side_tree_meander_um`` and of waves between the two
+       ``side_tree_meander_lengths``, which fade to nothing over ``side_tree_meander_fade``
+       towards the avascular zone and the nerve head. Everything below reads these places,
+       and nothing the places of the node table. With ``side_tree_meander_um`` 0 the rows
+       stay where they are.
+    3. **What is kept.** A root, and a row whose parent is kept and whose average lumen is
+       at least ``side_tree_keep_um``, near the fovea as far from it.
+    4. **Ends that go** (:func:`shortened`): an end of a kept vessel that runs into a wider
+       vessel of the other type (``side_tree_end_apart``), that turns round
+       (``side_tree_end_turn_deg``) or that runs beside another vessel of its own type
+       (``side_tree_end_twin``) goes in part or whole. Such rows are not drawn, and no stem
+       begins with them.
+    5. **Thinner towards the ends** (:func:`tapered`): a kept row has at most the first
+       lumen of ``side_tree_taper_um`` and the second more for every mm of its way on to an
+       end.
+    6. **Thin at the avascular zone** (:func:`narrowed`): a kept row has at most an average
+       lumen of ``side_tree_zone_um`` at the smooth contour of the zone and inside it, and
+       ``side_tree_zone_rise_um`` more for every mm outside it; and it is no wider than
+       the row before it.
+    7. **Stems.** Every row that was too thin to be kept and whose parent stays begins a
+       stem, as in :func:`drawn_table`. The law of lumen against flow is read from the
+       lumens of the first step.
+    8. **The main stem at the end of a kept vessel**, the widest there and on from fork to
+       fork, begins with the lumen of that end and thins by ``side_tree_stem_taper_um`` per
+       mm until it has the lumen of its blood. So a drawn vessel does not become thinner in
+       one step where its stem begins. Such a row of a stem can be wider than the row of
+       the node table on whose segment it lies; it is no wider than the row on which it
+       hangs.
+
+    The rows of the result stand as those of :func:`drawn_table` and have its columns; a
+    kept row has the type, the tissue site and the flow of its row of the node table to the
+    last bit, its own radius, and the place to which that row is displaced. So a drawn vessel
+    does not lie on the segments of the node table but on those between the displaced rows,
+    and the number of a row under ``node`` says which row stands there, not that the node
+    table has a node at that place. Vessels that do not cross in the node table do not cross
+    here, but for such as nearly touch there (:class:`Meander` says when, and why).
+
+    The record in ``attrs["drawn"]`` has the ``rule`` "stems with side trees", the four
+    counts of every record, and ``meander`` (``farthest_mm``, how far a row of the node table
+    is displaced at the most, and ``greatest_change``, :meth:`Meander.change` at the node at
+    which it is greatest), ``ends_that_went`` (how many ends went, in part or whole, by the
+    reason: ``met``, ``turned``, ``beside``), ``rows_of_those_ends``,
+    ``rows_thinner_towards_an_end``, ``rows_thinner_towards_the_zone`` and
+    ``rows_of_stems_made_wider``.
+
+    Raises ``ValueError`` for what :func:`drawn_table` refuses, for ``stems`` 0, for a number
+    of this rule with which it says nothing (:func:`side_tree_numbers`), for a node table
+    that does not say where the nerve head lies (not with ``side_tree_meander_um`` 0), and
+    for an eye whose vessels could come to cross by the meander: one in which the
+    displacement changes by 1 mm a mm or more at a row.
+    """
+    p = side_tree_numbers(params)
+    tree, factors = _vessels(nodes, layers)
+    parent, vtype = tree["parent"], tree["vtype"]
+    with np.errstate(all="ignore"):
+        tree["radius"] = _steep(tree["radius"], p)
+        meander = _meander(nodes, layers, p)
+        change = meander.change(tree["x"], tree["y"])
+        steepest = int(np.argmax(change)) if len(change) else 0
+        if len(change) and not change[steepest] < _ONE_TO_ONE:
+            raise ValueError(
+                f"Parameter 'side_tree_meander_um' of the capillary beds is {meander.um}, "
+                "and with it the drawn vessels of this eye could come to cross: at "
+                f"({tree['x'][steepest]:.3f}, {tree['y'][steepest]:.3f}) mm the displacement "
+                f"changes by {change[steepest]:.3f} mm a mm, and the map of the tissue is "
+                f"one-to-one only where it changes by less than {_ONE_TO_ONE:g} everywhere."
+            )
+        x, y = meander.moved(tree["x"], tree["y"])
+        farthest = float(np.hypot(x - tree["x"], y - tree["y"]).max(initial=0.0))
+        tree["x"], tree["y"] = x, y
+        average = _average_lumens(tree, factors)
+        laws = _lumen_laws(tree, average, factors, float(layers.traits["lumen"]))
+        wide = _kept(parent, average >= p["side_tree_keep_um"])
+        kept, went = shortened(
+            x,
+            y,
+            parent,
+            tree["radius"],
+            vtype,
+            wide,
+            p["side_tree_end_apart"],
+            p["side_tree_end_turn_deg"],
+            p["side_tree_end_twin"],
+        )
+        radius = tapered(x, y, parent, tree["radius"], kept, *p["side_tree_taper_um"])
+        thinner = int((radius < tree["radius"]).sum())
+        tree["radius"] = radius
+        most = _most_near_the_zone(
+            tree, factors, layers, p["side_tree_zone_um"], p["side_tree_zone_rise_um"]
+        )
+        radius = narrowed(parent, tree["radius"], kept, most)
+        at_the_zone = int((radius < tree["radius"]).sum())
+        tree["radius"] = radius
+        laid, stems = _stems(tree, kept, ~wide, factors, laws, p)
+        wider = _eased(laid, tree, kept, p["side_tree_stem_taper_um"])
+    drawn = _table_of(tree, kept, laid)
+    drawn.attrs["drawn"] = {
+        "rule": "stems with side trees",
+        **_counted(kept, laid, stems),
+        "meander": {
+            "farthest_mm": farthest,
+            "greatest_change": float(change.max(initial=0.0)),
+        },
+        "ends_that_went": went,
+        "rows_of_those_ends": int((wide & ~kept).sum()),
+        "rows_thinner_towards_an_end": thinner,
+        "rows_thinner_towards_the_zone": at_the_zone,
+        "rows_of_stems_made_wider": wider,
     }
     return drawn
 
@@ -664,19 +1488,23 @@ def _record(
 
 
 def _contract(
-    drawn: pd.DataFrame, tree: dict[str, np.ndarray]
+    drawn: pd.DataFrame, tree: dict[str, np.ndarray], eased: bool = False
 ) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
     """The columns of the drawn table that a rule returned, and its record; or an
     error that names the first rule of a drawn table that it breaks, with the first
     row that breaks it.
 
-    ``tree`` are the columns of the node table of which the rule made it. What is held:
+    ``tree`` are the columns of the node table of which the rule made it, with the radii
+    and the places that its rows are held against: those of the node table, and under side
+    trees the lumens and the places that their rule gives its rows. What is held:
     the table has its columns and its record; its rows are trees whose roots are roots
     of the node table; every row lies on the segment of the node table that it names,
     hanging on the row above that segment or on a row inside it; a row that stands at
     a row of the node table has its place and its tissue site, and no row of the node
     table is named twice; no row is wider, or carries more, than the row of the node
-    table on whose segment it lies, and none carries more than its parent.
+    table on whose segment it lies, and none carries more than its parent. Where the
+    stems may be ``eased``, a row of a stem that hangs on a row with a parent is held
+    against that row in the place of the segment on which it lies: it is not wider.
     """
     if not isinstance(drawn, pd.DataFrame):
         raise ValueError(
@@ -782,8 +1610,13 @@ def _contract(
             ~(np.isfinite(radius) & (radius > 0.0)),
             "the radius of a row is a length above 0 mm",
         )
+        hangs = eased & (role == _STEM) & has_parent & (parent[above] >= 0)
         _refuse(
-            radius > tree["radius"][segment] * (1.0 + _RADIUS_SLACK),
+            hangs & (radius > radius[above] * (1.0 + _RADIUS_SLACK)),
+            "no row of a stem is wider than the row on which it hangs",
+        )
+        _refuse(
+            ~hangs & (radius > tree["radius"][segment] * (1.0 + _RADIUS_SLACK)),
             "no row is wider than the row of the node table on whose segment it lies",
         )
         _refuse(
@@ -962,17 +1795,18 @@ class EyePlan:
     """What is decided once for an eye before any field of it is laid: the drawn
     table, the terminals with their twigs, and the pathways.
 
-    ``state`` is the growth state of the eye and ``nodes`` its node table.
-    ``params`` are overrides of ``bed_params.PARAMS``, refused as
-    ``bed_params.parameters`` refuses them; of the parameters the plan reads
-    ``stems``, ``artery_fed_straight``, ``venous_kinds``, ``deep_cover``,
-    ``collecting_apart``, ``collecting_from_terminal``, ``artery_on_top``,
-    ``crossing_cell`` and ``warp_lengths``. ``layers`` is the layer model of the eye;
-    without one it is ``Layers.of_state(state)``. ``drawn_rule`` makes the drawn table
-    of the node table; without one the parameter ``stems`` names the rule:
-    :func:`every_row` for 0 and :func:`drawn_table` for 1, which reads the parameters
-    of its own (``keep_um``, ``keep_radii``, ``stem_give``, ``stem_tip_share``,
-    ``stem_piece``, ``stem_least``).
+    ``state`` is the growth state of the eye and ``nodes`` its node table. ``params``
+    are overrides of ``bed_params.PARAMS``, refused as ``bed_params.parameters``
+    refuses them; of the parameters the plan reads ``stems``, ``side_trees``,
+    ``artery_fed_straight``, ``venous_kinds``, ``deep_cover``, ``collecting_apart``,
+    ``collecting_from_terminal``, ``artery_on_top``, ``crossing_cell`` and
+    ``warp_lengths``. ``layers`` is the layer model of the eye, taken as it is;
+    without one it is that of :func:`eye_layers` for these parameters. ``drawn_rule``
+    makes the drawn table of the node table; without one two parameters name the rule:
+    :func:`every_row` for ``stems`` 0, :func:`drawn_table` for 1, which reads the
+    parameters of its own (``keep_um``, ``keep_radii``, ``stem_give``,
+    ``stem_tip_share``, ``stem_piece``, ``stem_least``), and with ``side_trees`` 1
+    :func:`drawn_with_side_trees`, which has 14 more.
 
     A drawn table that breaks what a rule has to keep is refused with ``ValueError``,
     by the name of what it breaks and the first row. A rule returns the columns ``x``,
@@ -992,7 +1826,11 @@ class EyePlan:
     its place and its tissue site, and no row of the node table is the ``node`` of two
     rows; one that stands at none has no site. A row is not wider than the row of the
     node table on whose segment it lies, and it carries no more than that row or than
-    its own parent, but for what rounding adds.
+    its own parent, but for what rounding adds. With ``side_trees`` 1 all of this is held
+    against the node table as :func:`drawn_with_side_trees` reads it, whatever rule is
+    given: with the lumens that the law of :func:`steepened` gives its rows and with the
+    places to which its :class:`Meander` displaces them; and the lumen of a row of a stem is
+    held against the row on which it hangs, where that has a parent.
 
     The attributes:
 
@@ -1000,6 +1838,13 @@ class EyePlan:
         The seed of the eye, its layer model and the parameters of the beds in force.
     ``anat``
         The landmarks and the traits of the eye as the node table carries them.
+    ``x``, ``y``, ``radius``
+        The place and the radius (mm) of every row of the node table as the trees of a
+        network have them. They are those of the node table without side trees. With
+        ``side_trees`` 1 the places are those to which the drawn vessels are displaced
+        (:class:`Meander`), and the radius is that of the drawn table for a row that is
+        kept and what the law of :func:`steepened` makes of its own for any other. Closed to
+        writing.
     ``table``
         The drawn table, one row per node: the columns of the rule, with ``children``
         (their number), ``twig`` (the terminal on whose twig the row lies, -1 for a
@@ -1039,9 +1884,18 @@ class EyePlan:
         _meaning(self.params)
         self._kept: dict[Hashable, Any] = {}
         tree = _node_table(nodes)
+        between_side_trees = bool(self.params["side_trees"])
+        if between_side_trees:
+            side_tree_numbers(self.params)
         self.anat = _landmarks(state, nodes)
-        self.seed, self.layers = _eye(state, layers)
+        self.seed, self.layers = _eye(state, layers, self.params)
         self._key = tissue.seed_key(self.seed)
+        if between_side_trees:
+            tree["radius"] = _steep(tree["radius"], self.params)
+            with np.errstate(all="ignore"):
+                tree["x"], tree["y"] = _meander(nodes, self.layers, self.params).moved(
+                    tree["x"], tree["y"]
+                )
         self._disc = (float(self.anat["disc"][0]), float(self.anat["disc"][1]))
         self._disc_radius = float(self.anat["disc_radius"])
         self._warp = tuple(
@@ -1057,8 +1911,13 @@ class EyePlan:
                 f"wiring.drawn_table and wiring.every_row are; got {rule!r}."
             )
         drawn, self.drawn_record = _contract(
-            rule(nodes, self.layers, dict(self.params)), tree
+            rule(nodes, self.layers, dict(self.params)), tree, eased=between_side_trees
         )
+        kept = drawn["role"] == _KEPT_SEGMENT
+        self.x, self.y, self.radius = (tree[name].copy() for name in ("x", "y", "radius"))
+        self.radius[drawn["segment"][kept]] = drawn["radius"][kept]
+        for held in (self.x, self.y, self.radius):
+            held.setflags(write=False)
         segment = drawn["segment"]
         self._segment_cell = tissue.cell_names(tree["x"][segment], tree["y"][segment])
 
@@ -1161,8 +2020,8 @@ class EyePlan:
 
         A terminal is named by its vessel type and its tissue site. One whose row has
         no site is named by its vessel type and the 1 um cell of the node of the
-        segment of the node table on which it lies. ``hashed`` is the hash function of
-        the tissue that gives the number.
+        segment of the node table on which it lies (``x`` and ``y`` of the plan at that
+        row). ``hashed`` is the hash function of the tissue that gives the number.
         """
         vtype, site = np.asarray(vtype, dtype=np.int64), np.asarray(site, dtype=np.int64)
         of_site = site >= 0
@@ -1331,7 +2190,8 @@ class EyePlan:
         """The waviness of the tissue at the places ``x``, ``y`` (mm): two smooth
         noises of zero mean and unit variance with the wavelengths ``warp_lengths``,
         by which a node there is displaced in x and in y. Whoever displaces a node
-        gives them the amplitude and the share of the node."""
+        gives them the amplitude and the share of the node. Under side trees the drawn
+        vessels are displaced by two other noises (:class:`Meander`)."""
         x, y = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
         places = np.stack([x, y], axis=-1)
         return tissue.noise(places, self._warp[0]), tissue.noise(places, self._warp[1])
@@ -1354,9 +2214,50 @@ class EyePlan:
         return np.stack(draws, axis=-1)
 
 
-def _eye(state: dict[str, Any], layers: Layers | None) -> tuple[int, Layers]:
+def layer_overrides(
+    layer_params: dict[str, Any] | None, params: dict[str, Any] | None
+) -> dict[str, Any] | None:
+    """The overrides of the layer model with which the fields of an eye are built: those that
+    are given, and under side trees those that belong to the numbers of the side trees.
+
+    ``layer_params`` are overrides of ``layers.LAYER_PARAMS``, None for none, and ``params``
+    the parameters of the beds in force or overrides of ``bed_params.PARAMS``. Where they ask
+    for side trees (``side_trees`` 1) the overrides are ``layers.SIDE_TREE_LAYERS``, and each
+    of ``layer_params`` stands in the place of the one of its name there, one that says the
+    default of the layer model as well. Otherwise ``layer_params`` come back as they are.
+    What they may hold is for ``layers.parameters`` to say.
+    """
+    if not bed_params.parameters(params)["side_trees"]:
+        return layer_params
+    if layer_params is not None and not isinstance(layer_params, Mapping):
+        return layer_params
+    return {**SIDE_TREE_LAYERS, **(layer_params or {})}
+
+
+def eye_layers(
+    state: dict[str, Any],
+    layer_params: dict[str, Any] | None = None,
+    params: dict[str, Any] | None = None,
+) -> Layers:
+    """The layer model of the eye of a growth state: ``Layers.of_state`` with ``layer_params``
+    in place of the defaults of the layer model. It is the model that a plan and a field have
+    where they are given none.
+
+    ``params`` are the parameters of the beds for whose fields the model is made, in force or
+    as overrides of ``bed_params.PARAMS``. They decide one thing: with ``side_trees`` 1 among
+    them the model has the overrides ``layers.SIDE_TREE_LAYERS``, with which the numbers of
+    the side trees were set, and ``layer_params`` stand over them name by name
+    (:func:`layer_overrides`). Without side trees, and without ``params``, the model is that
+    of ``layer_params`` alone."""
+    return Layers.of_state(state, layer_overrides(layer_params, params))
+
+
+def _eye(
+    state: dict[str, Any], layers: Layers | None, params: dict[str, Any]
+) -> tuple[int, Layers]:
     """The seed of the eye of a growth state and its layer model: the one that is
-    given, if it is of that eye, or the one of the state."""
+    given, if it is of that eye, or the one that an eye has under the parameters of the beds
+    (:func:`eye_layers`)."""
     try:
         seed = operator.index(state["seed"])
     except (KeyError, IndexError, TypeError):
@@ -1365,7 +2266,7 @@ def _eye(state: dict[str, Any], layers: Layers | None) -> tuple[int, Layers]:
             f"plexus.run give it; got {type(state).__name__} without the seed of an eye."
         ) from None
     if layers is None:
-        return seed, Layers.of_state(state)
+        return seed, eye_layers(state, None, params)
     if not isinstance(layers, Layers):
         raise ValueError(
             "The layers of a plan are the layer model of the eye, a layers.Layers; got "
@@ -1381,7 +2282,10 @@ def _eye(state: dict[str, Any], layers: Layers | None) -> tuple[int, Layers]:
 
 def _rule_of(params: dict[str, Any]) -> DrawnRule:
     """The rule for what is drawn that the parameters ask for: every row of the node
-    table for ``stems`` 0, kept segments and stems for 1."""
+    table for ``stems`` 0, kept segments and stems for 1, and those of a field with side
+    trees for ``side_trees`` 1."""
+    if params["side_trees"]:
+        return drawn_with_side_trees
     return every_row if params["stems"] == 0 else drawn_table
 
 
@@ -1398,10 +2302,12 @@ def eye_plan(
     read and not changed. Of the state the plan reads the seed and the anatomy and,
     where no layer model is given, what ``Layers.of_state`` reads, so an eye whose
     node table was saved need not be grown again. ``params`` are overrides of
-    ``bed_params.PARAMS``, ``layers`` the layer model of the eye, and ``drawn_rule``
-    the rule that makes the drawn table of the node table: without one
-    :func:`every_row` where the parameter ``stems`` is 0 and :func:`drawn_table`
-    where it is 1. It is ``EyePlan.of_eye`` with the same arguments; :class:`EyePlan`
-    says what the plan holds and what is refused.
+    ``bed_params.PARAMS``, ``layers`` the layer model of the eye (without one that of
+    :func:`eye_layers` for these parameters, which under side trees is another than
+    without), and ``drawn_rule`` the rule that makes the drawn table of the node
+    table: without one :func:`every_row` where the parameter ``stems`` is 0,
+    :func:`drawn_table` where it is 1 and :func:`drawn_with_side_trees` where
+    ``side_trees`` is 1. It is ``EyePlan.of_eye`` with the same arguments;
+    :class:`EyePlan` says what the plan holds and what is refused.
     """
     return EyePlan.of_eye(state, nodes, params, layers, drawn_rule)

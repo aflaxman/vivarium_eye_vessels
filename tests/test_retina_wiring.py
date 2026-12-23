@@ -31,7 +31,7 @@ from vivarium_eye_vessels.retina import (
     tissue,
     wiring,
 )
-from vivarium_eye_vessels.retina.layers import Layers
+from vivarium_eye_vessels.retina.layers import LAYER_PARAMS, SIDE_TREE_LAYERS, Layers
 
 SEED = 11
 # mm between tissue sites: about a quarter of the sites of the default plexus
@@ -1329,6 +1329,59 @@ def test_a_plan_is_made_of_the_layers_and_the_landmarks_of_its_eye(
     assert back.sum() > ((plan.pathways["begin_x"] == plan.pathways["x"]) & usual).sum()
 
 
+def test_the_layers_of_an_eye_follow_what_is_asked_of_its_beds(
+    grown: list[tuple[dict[str, Any], pd.DataFrame]], plans: list[wiring.EyePlan]
+) -> None:
+    """The numbers of the side trees belong to layers of their own, five overrides of the
+    layer model (``layers.SIDE_TREE_LAYERS``). Where the parameters of the beds ask for side
+    trees the layers of an eye have them without a word, those of ``eye_layers`` as those of
+    a plan; overrides that are given stand over them name by name, also one that says the
+    default of the layer model. Where the parameters do not ask for side trees, or nothing is
+    said of the beds, the overrides that are given are all and none of the five is taken. A
+    layer model that a plan is given is taken as it is. What overrides may be is for the
+    layer model to say, in its own words, with side trees as without."""
+    state, nodes = grown[0]
+    asked = {"side_trees": 1}
+    own = {"sheet_level": LAYER_PARAMS["sheet_level"], "cover": 7.0}
+    over_them = {**SIDE_TREE_LAYERS, **own}
+    assert len(over_them) == 6 and SIDE_TREE_LAYERS["sheet_level"] == 1.0
+    before = copy.deepcopy(SIDE_TREE_LAYERS), dict(own)
+
+    def described(overrides: dict[str, Any] | None) -> dict[str, Any]:
+        return Layers.of_state(state, overrides).describe()
+
+    models = [described(each) for each in (None, own, SIDE_TREE_LAYERS, over_them)]
+    assert all(models.count(model) == 1 for model in models)
+
+    for of_beds in (None, {}, {"side_trees": 0}, bed_params.parameters()):
+        assert wiring.layer_overrides(None, of_beds) is None
+        assert wiring.layer_overrides(own, of_beds) is own
+        assert wiring.eye_layers(state, None, of_beds).describe() == described(None)
+        assert wiring.eye_layers(state, own, of_beds).describe() == described(own)
+    for of_beds in (asked, bed_params.parameters(asked)):
+        for nothing in (None, {}):
+            assert wiring.layer_overrides(nothing, of_beds) == SIDE_TREE_LAYERS
+        assert wiring.layer_overrides(own, of_beds) == over_them
+        made = wiring.eye_layers(state, None, of_beds)
+        assert type(made) is Layers and made.describe() == described(SIDE_TREE_LAYERS)
+        assert wiring.eye_layers(state, own, of_beds).describe() == described(over_them)
+    assert (SIDE_TREE_LAYERS, own) == before
+
+    assert plans[0].layers.describe() == described(None)
+    plan = wiring.eye_plan(state, nodes, asked)
+    assert plan.layers.describe() == described(SIDE_TREE_LAYERS)
+    given = Layers.of_state(state)
+    assert wiring.eye_plan(state, nodes, asked, given).layers is given
+    for refused, words in (
+        ({"sheet": 1.0}, "Unknown parameters of the layer model"),
+        ({"sheet_level": 1.5}, "'sheet_level' of the layer model is a share from 0 to 1"),
+        ("sheet_level", "parameters of the layer model are given as a dictionary"),
+    ):
+        for of_beds in ({}, asked):
+            with pytest.raises(ValueError, match=words):
+                wiring.eye_layers(state, refused, of_beds)  # type: ignore[arg-type]
+
+
 def test_the_parameters_of_the_plan_are_read(
     grown: list[tuple[dict[str, Any], pd.DataFrame]],
 ) -> None:
@@ -1836,8 +1889,10 @@ def test_the_module_reads_the_tissue_the_layers_and_the_parameters_and_makes_no_
     """Of the modules of the capillary beds the plan imports the randomness of the
     tissue, the layer model and the parameters, and none that is built on it; like
     them it makes no random generator. Its public names are the plan, the kind of
-    rule that says what is drawn, and the two rules: every row, and kept segments and
-    stems."""
+    rule that says what is drawn, and the three rules: every row, kept segments and
+    stems, and kept segments and stems under side trees, with the steps of the last that
+    are made on plain arrays, the map by which its vessels wind and the check of its
+    numbers; and the layers that an eye has under the parameters of its beds."""
     tree = ast.parse(Path(wiring.__file__).read_text(encoding="utf-8"))
     imported: set[str] = set()
     for node in ast.walk(tree):
@@ -1855,6 +1910,7 @@ def test_the_module_reads_the_tissue_the_layers_and_the_parameters_and_makes_no_
         f"{retina}.bed_params",
         f"{retina}.tissue",
         f"{retina}.layers.Layers",
+        f"{retina}.layers.SIDE_TREE_LAYERS",
     }
     for module in imported:
         assert "random" not in module and "networkx" not in module, module
@@ -1867,7 +1923,21 @@ def test_the_module_reads_the_tissue_the_layers_and_the_parameters_and_makes_no_
         for node in tree.body
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and not node.name.startswith("_")
     }
-    assert public == {"EyePlan", "every_row", "drawn_table", "eye_plan"}
+    assert public == {
+        "EyePlan",
+        "every_row",
+        "drawn_table",
+        "drawn_with_side_trees",
+        "steepened",
+        "Meander",
+        "shortened",
+        "tapered",
+        "narrowed",
+        "side_tree_numbers",
+        "layer_overrides",
+        "eye_layers",
+        "eye_plan",
+    }
     assigned = {
         target.id
         for node in tree.body

@@ -2434,7 +2434,7 @@ def _lose(left: _Left, bed_key: np.uint64, places: int, tiny: float) -> None:
     left.held = np.r_[left.held, np.zeros(len(left.x) - len(left.held), bool)]
 
 
-def _ways(
+def ways(
     nodes: int,
     a: np.ndarray,
     b: np.ndarray,
@@ -2469,7 +2469,7 @@ def _ways(
 
 def _gathered(following: np.ndarray, cost: np.ndarray, reach: float) -> np.ndarray:
     """The number of nodes whose way passes through each node, itself included.
-    ``following`` and ``cost`` are those of :func:`_ways`. A node is counted when its
+    ``following`` and ``cost`` are those of :func:`ways`. A node is counted when its
     way is at most ``reach`` long; one whose way is up to 1e-6 mm longer has a way and
     is not counted."""
     steps = np.zeros(len(following), np.int32)
@@ -2684,8 +2684,8 @@ def grow_bed(
     reach = read.gather_reach
     draining = np.flatnonzero(standing.what == _DRAINING)
     feeding = np.flatnonzero(standing.what == _FEEDING)
-    out, next_out = _ways(nodes, a, b, long, draining, reach)
-    back, next_back = _ways(nodes, a, b, long, feeding, reach)
+    out, next_out = ways(nodes, a, b, long, draining, reach)
+    back, next_back = ways(nodes, a, b, long, feeding, reach)
     on_out = (next_out[a] == b) | (next_out[b] == a)
     on_back = (next_back[a] == b) | (next_back[b] == a)
     far_out = np.where(next_out[a] == b, a, b)

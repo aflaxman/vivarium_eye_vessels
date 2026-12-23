@@ -45,23 +45,47 @@ place of an eye holds the same vessels in every field that holds it. In this ord
 11. where it is asked for, the blood of the network is solved.
 
 **Side trees.** With the parameter ``side_trees`` at 1 a field is built with the side
-trees of its eye: small arterioles and venules that leave the drawn vessels
-(:mod:`~vivarium_eye_vessels.retina.side_trees`). They are grown once for the eye, on
-its drawn vessels over the whole fine mesh, when the first such field asks for them,
-and are kept with the plan of the eye, so that every field reads the same trees. Between
-the steps 2 and 3 the nodes of the trees that lie in the box on which the beds are
-grown come into the graph with their pieces, as arterioles and venules of the
-superficial bed with the lumens that the forest gives them; near its port a tree comes
-down from the depth of the drawn vessel to the sheet of the bed. The length of the
-trees is taken off what the superficial bed is asked, the nodes of the trees are places
-of that bed, the tips of the bed leave the leaves of the trees and no longer the twigs
-of the drawn vessels, and the capillaries are grown between the trees with rules of a
-tip of their own, the parameters whose names begin with ``net_``. Every later step is
-the step that it is without side trees, and the description of the network says under
-``side_trees`` what became of the trees. The switch is 0 by default, and with it at 0 a
-field is the field that it was. The numbers of the side trees and of the net between
-them are start values that were chosen by eye on one field of one eye and fitted to
-nothing. Side trees are built with stems only (``stems`` 1).
+trees of its eye: the branches by which its drawn vessels go on down to capillaries
+(:mod:`~vivarium_eye_vessels.retina.side_trees`). Its superficial bed is then not grown
+but laid in lines between them, fine vessels that run from the arteries to the veins
+beside them (:mod:`~vivarium_eye_vessels.retina.lines`). What is other in such a field:
+
+- *Step 1.* The drawn vessels are those of a rule of their own
+  (``wiring.drawn_with_side_trees``): where one ends, a side tree goes on. They wind: a
+  smooth map of the tissue displaces every node of them, so the drawn vessels of such a
+  field do not lie on the segments of the node table. The column ``tree_node`` of its nodes
+  names the row of the node table whose node stands there; where that is says the plan
+  (``wiring.EyePlan.x``, ``y``), not the node table. The layer model is one of its own as
+  well: without layers that are given it has the parameters :data:`SIDE_TREE_LAYERS`, with
+  which the numbers of the trees and of the lines were set (:func:`eye_layers`).
+- *Between the steps 2 and 3.* The trees are grown once for the eye, on its drawn vessels
+  over the whole fine mesh, when the first such field asks for them, and are kept with the
+  plan of the eye, so that every field reads the same trees. The drawn vessels become
+  thinner towards the ends from which trees go on, by what the forest says
+  (``side_trees.Forest.thinned``). The nodes of the trees that lie in the box on which the
+  beds are grown come into the graph with their pieces, as arterioles and venules of the
+  superficial bed with the lumens that the forest gives them; near its port a tree comes
+  down from the depth of the drawn vessel to the sheet of the bed. Vessels that arrive at
+  the avascular zone end ``side_tree_ring_farther`` outside its declared outline and make a
+  line about it, the *rim*, and that line stands in the place of the declared outline from
+  here on: the bed ends there, and the terminal ring is laid on it. The length of the trees
+  is taken off what the superficial bed is asked, which has no dip round the zone
+  (``foveal_dip``).
+- *Step 3.* The lines are laid on the drawn vessels, on the trees and on the terminal
+  ring. Of the places of the bed the ring alone is read. It has gaps, stretches of about 0.1
+  mm that have no capillary (the share ``side_tree_ring_broken``), but none where a vessel
+  arrives at the zone; such a vessel is joined to the ring by a capillary. From the end of
+  a branch a capillary goes on to a line or to a vessel of the other kind, where one lies
+  near and ahead of it. An end of a line, and some nodes of lines that stand on vessels of
+  one kind alone, leave the plane where the intermediate bed stands, as the tips of a grown
+  bed do.
+
+Every later step is the step that it is without side trees. The end of a branch beyond the
+last line that stands on it is a dead branch and goes in step 8, so a network does not hold
+its trees whole; their lumens and the length that they take off the bed are those of the
+whole trees. The description of the network says under ``side_trees`` what became of the
+trees and of the lines. The switch is 0 by default, and with it at 0 a field is the field
+that it was. Side trees are built with stems only (``stems`` 1).
 
 A bed reads of the bed that was built before it where its own tips may leave their
 plane, where the tips of the bed above arrived, and whether a vessel of a bed above is
@@ -70,7 +94,7 @@ stands and that is no place: no node of a drawn vessel, no node that was laid be
 growth.
 
 **Names.** Every vessel that is not drawn has a name in the tissue, an unsigned 64-bit
-number: a piece of a grown bed that of its bed, a piece of the nerve fibre bed that of
+number: a piece of a bed that of its bed, a piece of the nerve fibre bed that of
 its generator, a piece of a side tree that of the tree node at which it ends, and a
 vessel between beds or a tie a hash of its role and of the 1 um cells of its two ends.
 The ``strand`` of a piece is the least name on its vessel between two junctions of the
@@ -90,7 +114,8 @@ and one for every other vessel.
   its root, and that of the venous tree rises from ``vein_pressure`` at its root, row
   by row by flow over conductance, with the length of a segment in the plane; along a
   segment it goes by the share of the length. The nodes of the kept segments have
-  that pressure.
+  that pressure. In a field with side trees the places and the lumens are those with which
+  the segments are drawn, and not those of the node table.
 - *The beds.* Every piece that is no kept segment, the stems among them, is solved
   with the others. A node of a kept segment on which such a piece stands is a *root*:
   venous if it is a node of a kept vein, arterial if it is a node of a kept artery
@@ -120,18 +145,18 @@ parameters that ``bed_params.parameters`` refuses, a margin or a halo below 0 an
 longest piece that is no length; and, where the flow is asked for, a ``flow`` that is
 neither True nor False, a growth state without the tissue of an eye, a kernel without
 a reach and a haematocrit that is no share of the blood. Of a field with side trees
-also: every row of the node table drawn (``stems`` 0), because such a field can hold
-vessels on no way from a drawn artery to a drawn vein, which stands until a rule keeps
-capillaries from joining two vessels of one kind; drawn pieces of more than 0.017 mm
-(``tree_piece``), because a side tree reads the walls of the drawn vessels at their
-nodes; a parameter of the side trees with which no forest can be grown, or with which
-the share of the tree nodes that send a tip from their side is no finite number
-(``side_tree_sprout_every``); and, where the field is built and the forest of its eye
-is there, a halo that is smaller than the longest side tree of the eye along its
-course, so that no part of a tree whose foot lies outside the built box reaches what
-is saved, and a plan that keeps the side trees of another fine mesh than the growth
-state has, neither of which :func:`check_field` can refuse. What a field refuses of its
-parameters alone, :func:`check_parameters` refuses without an eye and without a field.
+also, each by the name of the parameter: every row of the node table drawn (``stems`` 0),
+because the drawn vessels of such a field are kept segments and stems; drawn pieces of
+more than 0.017 mm (``tree_piece``), because a side tree reads the walls of the drawn
+vessels at their nodes; a halo below ``side_tree_farthest``, how far a side tree reaches
+from its port in a straight line, so that no part of a tree whose foot lies outside the
+built box comes into what is saved; and a number of the drawn vessels, of the trees, of the
+lines or of the terminal ring with which nothing can be laid (``side_tree_*``, ``line_*``).
+Two things are refused only where the plan or the field is made, which :func:`check_field`
+cannot do: a meander by which the drawn vessels of this eye could come to cross
+(``side_tree_meander_um``), and a plan that keeps the side trees of another fine mesh than
+the growth state has. What a field refuses of its parameters alone,
+:func:`check_parameters` refuses without an eye and without a field.
 
 Nothing here makes a random generator or advances one: every choice is a hash of whole
 numbers that name something in the tissue. The growth state and the node table are
@@ -147,6 +172,7 @@ import dataclasses
 import functools
 import math
 import operator
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from numbers import Integral, Real
@@ -166,6 +192,7 @@ from vivarium_eye_vessels.retina import (
     fields,
     hemo,
     interchange,
+    lines,
     nerve_fibre,
     places,
     plexus,
@@ -176,11 +203,11 @@ from vivarium_eye_vessels.retina import (
 )
 from vivarium_eye_vessels.retina.bed_params import PARAMS, parameters
 from vivarium_eye_vessels.retina.fields import BedFields, Drawn
-from vivarium_eye_vessels.retina.layers import Layers
+from vivarium_eye_vessels.retina.layers import SIDE_TREE_LAYERS, Layers
 from vivarium_eye_vessels.retina.nerve_fibre import NerveFibreBed, NerveFibreRequest
 from vivarium_eye_vessels.retina.places import PathwayPlaces
 from vivarium_eye_vessels.retina.tissue import Box
-from vivarium_eye_vessels.retina.wiring import EyePlan
+from vivarium_eye_vessels.retina.wiring import EyePlan, eye_layers
 
 _UM = 1e-3  # mm in one um
 
@@ -237,6 +264,8 @@ _SHORTEST_OF_THE_SOLVE = 1e-6
 # A segment of a tree whose length squared (mm^2) is below this has no shares of its
 # length: a node on it has the pressure at its upper end.
 _NO_LENGTH = 1e-18
+# mm: an outline that comes nearer to the fovea than this is there at the fovea.
+_NO_RADIUS = 1e-9
 # A node carries blood when the flows of its pieces add up to more than this (mm^3/s),
 # and a venous root gives blood when it gives more than this share of the most that any
 # venous root takes or gives.
@@ -263,11 +292,12 @@ _FLOW_NOTE = (
     "cell_free_layer_um / 1000)^2) with the radius in mm."
 )
 _NO_FLOW_NOTE = "The flow of this network was not solved: flow, speed and pressure are NaN."
-# The side trees of a field (``side_trees`` 1). mm: a side tree, and a point of tissue
-# that asks for one, keeps this far outside the declared outline of the avascular zone;
-# and neither stands within so many disc radii of the centre of the disc.
-_TREES_FROM_THE_ZONE = 0.012
+# The side trees of a field (``side_trees`` 1). Neither a side tree stands within so many
+# disc radii of the centre of the disc, nor a line of the superficial bed within so many.
 _TREES_FROM_THE_DISC = 1.05
+_LINES_FROM_THE_DISC = 1.03
+# mm: farther from the fovea than this no place lies inside an avascular zone.
+_BEYOND_EVERY_ZONE = 2.0
 # mm along a side tree from its port: over this much the depth of the port gives way to
 # that of the superficial sheet, and the waviness of the tissue comes in.
 _TREE_BLEND = 0.06
@@ -276,32 +306,34 @@ _TREE_BLEND = 0.06
 # is asked: a width of three cells.
 _TAKE_OFF_PASSES = 18
 # mm: the longest piece of a drawn vessel with which a field is built with side trees. A
-# side tree keeps its distances from the walls of the drawn vessels at their nodes, so
-# the drawn pieces have to be short.
+# side tree reads the walls of the drawn vessels at their nodes, so the drawn pieces have to
+# be short.
 _LONGEST_PIECE_UNDER_TREES = 0.017
-# The roles of the pieces of an arterial and of a venous side tree, how a field takes the
-# side trees of its box, and the name under which a plan keeps those of its eye.
+# mm: a vessel that arrives at the avascular zone is joined to a node of the terminal ring
+# within this, and is a node of its tree that lies within the second of its place.
+_ARRIVAL_TO_THE_RING = 0.03
+_SAME_PLACE = 1e-6
+# The terminal ring of a field with side trees has gaps. mm: a stretch of it that is one or
+# is none is about so long; a piece of the ring as near to a vessel that arrives as the
+# second is in no gap. The number under which the stretches are drawn. And mm: the line on
+# which the vessels that arrive end lies at most so far outside the declared outline.
+_STRETCH_OF_THE_RING = 0.10
+_NEAR_AN_ARRIVAL = 0.04
+_DRAW_GAP = 9
+_FARTHEST_OUTSIDE = 0.5
+# The roles of the pieces of an arterial and of a venous side tree and of a line, how a
+# field takes the side trees of its box, and the name under which a plan keeps those of its
+# eye.
 _ARTERIOLE_OF_A_BED = interchange.ROLES.index("arteriole of a bed")
 _VENULE_OF_A_BED = interchange.ROLES.index("venule of a bed")
+_CAPILLARY_OF_A_BED = interchange.ROLES.index("capillary of a bed")
 _TREES_OF_A_BOX = "by the node"
 _KEPT_WITH_THE_PLAN = "the side trees of the eye"
-# The rules of a tip that the superficial bed between side trees has under names of its
-# own: each ``net_`` value stands in the place of the first entry of the rule.
-_RULES_OF_THE_NET = (
-    "drive",
-    "response",
-    "seed_c",
-    "seed_dev_deg",
-    "third",
-    "far",
-    "far_even",
-    "branch_mean",
-    "align",
-    "wobble_deg",
-    "wobble_steps",
-)
+# What the names of the parameters of the side trees and of the lines begin with.
+_OF_THE_TREES, _OF_THE_LINES = "side_tree_", "line_"
 
 _Made = TypeVar("_Made")
+_Rule = TypeVar("_Rule")
 # The four parts of a network: nodes, segments, description and layer grid.
 _Network = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any], dict[str, np.ndarray]]
 
@@ -512,37 +544,41 @@ class _Flow:
 @dataclass(frozen=True)
 class _SideTreesOfTheEye:
     """The side trees of an eye as a field keeps them with the plan of the eye, made
-    once and closed to writing: the forest; the lumen of the piece that ends at every
-    node (mm, a diameter); for every node the place of the other end of that piece,
-    which is the node before it or, for the first node of a tree, its port, and the
-    number of its children in the forest; the numbers of the rule; the half axes of the
-    fine mesh on which the forest was grown; and how far the longest tree reaches along
-    its course from its port, mm."""
+    once and closed to writing: the forest; for every node the place of the other end of
+    the piece that ends there, which is the node before it or, for the first node of a
+    tree, its port, and whether the node is the end of a branch, a node on which no other
+    of the forest hangs; the drawn nodes that are thinner than their vessels are drawn,
+    because these end in side trees (``thinner``: x, y, vessel type and radius, one row
+    each); and the half axes of the fine mesh on which the forest was grown."""
 
     forest: side_trees.Forest
-    lumen: np.ndarray
     from_x: np.ndarray
     from_y: np.ndarray
-    children: np.ndarray
-    rule: side_trees.Rule
+    ends: np.ndarray
+    thinner: np.ndarray
     fine_axes: tuple[float, float]
-    longest: float
 
 
 @dataclass
 class _SideTreesOfTheBox:
     """The side trees of an eye in the built box of a field, as they stand in its
-    graph. For every tree node that the box keeps, in the order of the forest: its
-    number in the forest, its node of the graph, and the node of the graph at the other
-    end of its piece, -1 for a node whose piece the box does not have, which begins a
-    part of a tree without its foot. With them what the places of the superficial bed
-    read of the trees, and the counts for the description of the network, to which the
-    later steps add theirs."""
+    graph. For every tree node that the box keeps, in the order of the forest: its node of
+    the graph; the node of the graph at the other end of its piece, -1 for a node whose
+    piece the box does not have, which begins a part of a tree without its foot; its place
+    and that of the other end of its piece in the forest (mm); whether it is the end of a
+    branch, in the whole forest; the kind of its tree and the lumen of its piece (mm, a
+    diameter). With them the counts for the description of the network, to which the later
+    steps add theirs."""
 
-    of_forest: np.ndarray
     node: np.ndarray
     upper: np.ndarray
-    as_places: places.SideTrees
+    x: np.ndarray
+    y: np.ndarray
+    from_x: np.ndarray
+    from_y: np.ndarray
+    ends: np.ndarray
+    vessel: np.ndarray
+    lumen: np.ndarray
     record: dict[str, Any]
 
 
@@ -597,71 +633,84 @@ def _made(stage: _Made | None) -> _Made:
     return stage
 
 
-def eye_layers(state: dict[str, Any], layer_params: dict[str, Any] | None = None) -> Layers:
-    """The layer model of the eye of a growth state: ``Layers.of_state(state,
-    layer_params)``, with ``layer_params`` in place of the defaults of the layer model.
-    It is the model that :func:`network` makes where it is given none."""
-    return Layers.of_state(state, layer_params)
-
-
-def _side_tree_rule(p: dict[str, Any]) -> side_trees.Rule:
-    """The numbers of the rule of the side trees as the parameters of the beds give
-    them, the others as the generator has them: one tree to ``side_tree_port_every`` mm
-    of drawn vessel; ``side_tree_apart`` between the two kinds, for a grown node and
-    for a forced one; a point served within ``side_tree_served``; the thinnest piece of
-    an arterial and of a venous tree ``a1`` and ``v1`` capillary lumens and the widest
-    those of ``side_tree_widest``; and the lumen growing from ``side_tree_lumen_length``
-    of tree beyond a piece. With the defaults it is ``side_trees.Rule()``. A parameter
-    with which no forest can be grown is refused by its name."""
-    for name in ("side_tree_port_every", "side_tree_lumen_length"):
-        if not p[name] > 0.0:
-            raise ValueError(
-                f"Parameter {name!r} of the capillary beds is a length above 0 mm, like "
-                f"{PARAMS[name]}; got {p[name]}."
-            )
-    for name in ("side_tree_apart", "side_tree_served"):
-        if not p[name] >= 0.0:
-            raise ValueError(
-                f"Parameter {name!r} of the capillary beds is a distance from 0 mm up, "
-                f"like {PARAMS[name]}; got {p[name]}."
-            )
-    thinnest, widest = (p["a1"], p["v1"]), p["side_tree_widest"]
-    if not all(0.0 < thin <= wide for thin, wide in zip(thinnest, widest)):
-        raise ValueError(
-            "Parameter 'side_tree_widest' of the capillary beds takes the widest piece "
-            "of an arterial and of a venous side tree in capillary lumens, like "
-            f"{PARAMS['side_tree_widest']}, each not below the thinnest piece of its "
-            f"kind, which is 'a1' and 'v1' ({p['a1']} and {p['v1']}, numbers above 0); "
-            f"got {widest}."
+def _of_parameters(rule: Callable[..., _Rule], prefix: str, p: dict[str, Any]) -> _Rule:
+    """The numbers of a rule that knows no parameters, a record whose every field is the
+    parameter of its name behind ``prefix``. A number that the rule refuses is refused by
+    the name of its parameter, in the words of the rule."""
+    names = [entry.name for entry in dataclasses.fields(rule)]
+    try:
+        return rule(**{name: p[prefix + name] for name in names})
+    except ValueError as refusal:
+        named = re.sub(
+            r"'(\w+)'",
+            lambda found: f"'{prefix if found[1] in names else ''}{found[1]}'",
+            str(refusal),
         )
-    return side_trees.Rule(
-        port_every=p["side_tree_port_every"],
-        apart=p["side_tree_apart"],
-        forced_other=p["side_tree_apart"],
-        served=p["side_tree_served"],
-        lumen_lo_artery=p["a1"],
-        lumen_hi_artery=widest[0],
-        lumen_lo_vein=p["v1"],
-        lumen_hi_vein=widest[1],
-        lumen_unit=p["side_tree_lumen_length"],
-    )
+        raise ValueError(named.replace("Number", "Parameter", 1)) from None
 
 
-def _share_of_the_sides(step: float, sprout_every: float) -> float:
-    """The share of the nodes of a side tree that are no leaves and send a tip from
-    their side: the step of a tree over ``side_tree_sprout_every``, the mm of tree to
-    one such tip, and 0 where that parameter is 0."""
-    return step / sprout_every if sprout_every > 0.0 else 0.0
+def _tree_rule(p: dict[str, Any]) -> side_trees.Rule:
+    """The rule of the side trees with the numbers of the parameters."""
+    return _of_parameters(side_trees.Rule, _OF_THE_TREES, p)
+
+
+def _line_rule(p: dict[str, Any]) -> lines.Rule:
+    """The rule of the lines of the superficial bed with the numbers of the parameters."""
+    return _of_parameters(lines.Rule, _OF_THE_LINES, p)
+
+
+def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
+    """The parameters of a field with side trees, or an error that names the one with
+    which such a field is none: every row of the node table drawn (``stems`` 0) and a
+    number of the drawn vessels with which their rule says nothing, drawn pieces of more
+    than 0.017 mm (``tree_piece``), a halo below ``side_tree_farthest``, and a number of
+    the trees, of the lines or of the terminal ring with which nothing can be laid. What the
+    meander of the drawn vessels does in one eye is for the plan of that eye to say."""
+    wiring.side_tree_numbers(p)
+    if not p["tree_piece"] <= _LONGEST_PIECE_UNDER_TREES:
+        raise ValueError(
+            "Parameter 'tree_piece' of the capillary beds is at most "
+            f"{_LONGEST_PIECE_UNDER_TREES} mm where a field is built with side trees "
+            f"('side_trees' 1), like {PARAMS['tree_piece']}; got {p['tree_piece']}. A "
+            "side tree reads the walls of the drawn vessels at their nodes, so the drawn "
+            "vessels have to come in short pieces."
+        )
+    farthest = _tree_rule(p).farthest
+    _line_rule(p)
+    if p["halo"] < farthest:
+        raise ValueError(
+            f"Parameter 'halo' of the capillary beds is {p['halo']} mm, and a side tree "
+            f"reaches up to {farthest} mm from its port in a straight line "
+            "('side_tree_farthest'): a field with side trees is built with a halo of at "
+            "least that, so that no part of a tree whose foot lies outside the built box "
+            "comes into what is saved."
+        )
+    for name, holds, what in (
+        ("side_tree_waviness", 0.0 <= p["side_tree_waviness"] <= 1.0, "a share from 0 to 1"),
+        ("side_tree_ring_lumen", p["side_tree_ring_lumen"] > 0.0, "a number above 0"),
+        (
+            "side_tree_ring_farther",
+            0.0 <= p["side_tree_ring_farther"] <= _FARTHEST_OUTSIDE,
+            f"a distance from 0 to {_FARTHEST_OUTSIDE} mm",
+        ),
+        (
+            "side_tree_ring_broken",
+            0.0 <= p["side_tree_ring_broken"] <= 1.0,
+            "a share from 0 to 1",
+        ),
+    ):
+        if not holds:
+            raise ValueError(
+                f"Parameter {name!r} of the capillary beds is {what}, like {PARAMS[name]}; "
+                f"got {p[name]}."
+            )
+    return p
 
 
 def _in_force(params: dict[str, Any] | None) -> dict[str, Any]:
     """The parameters of the beds in force, or an error for those with which a field
-    is none: a margin or a halo below 0, and a longest piece that is no length. A field
-    with side trees (``side_trees`` 1) is none with every row of the node table drawn
-    (``stems`` 0), with drawn pieces of more than 0.017 mm (``tree_piece``), with a
-    parameter of the side trees with which no forest can be grown, and with a
-    ``side_tree_sprout_every`` so small that the share of the tree nodes which send a
-    tip from their side is no finite number."""
+    is none: a margin or a halo below 0, a longest piece that is no length, and of a field
+    with side trees what :func:`_with_side_trees` refuses."""
     p = bed_params.parameters(params)
     for name in ("margin", "halo"):
         if not p[name] >= 0.0:
@@ -674,39 +723,7 @@ def _in_force(params: dict[str, Any] | None) -> dict[str, Any]:
             "Parameter 'piece' of the capillary beds is a length above 0 mm, like "
             f"{PARAMS['piece']}; got {p['piece']}."
         )
-    if not p["side_trees"]:
-        return p
-    if not p["stems"]:
-        raise ValueError(
-            "Parameter 'side_trees' of the capillary beds is 1 and parameter 'stems' is "
-            "0: side trees are built with stems only. With every row of the node table "
-            "drawn, a field with side trees can hold vessels on no way from a drawn "
-            "artery to a drawn vein."
-        )
-    if not p["tree_piece"] <= _LONGEST_PIECE_UNDER_TREES:
-        raise ValueError(
-            "Parameter 'tree_piece' of the capillary beds is at most "
-            f"{_LONGEST_PIECE_UNDER_TREES} mm where a field is built with side trees "
-            f"('side_trees' 1), like {PARAMS['tree_piece']}; got {p['tree_piece']}. A "
-            "side tree keeps its distances from the walls of the drawn vessels at their "
-            "nodes, so the drawn vessels have to come in short pieces."
-        )
-    if not p["side_tree_sprout_every"] >= 0.0:
-        raise ValueError(
-            "Parameter 'side_tree_sprout_every' of the capillary beds is a length from "
-            "0 mm up, 0 for no tip from the side of a tree, like "
-            f"{PARAMS['side_tree_sprout_every']}; got {p['side_tree_sprout_every']}."
-        )
-    step = _side_tree_rule(p).step
-    if not math.isfinite(_share_of_the_sides(step, p["side_tree_sprout_every"])):
-        raise ValueError(
-            "Parameter 'side_tree_sprout_every' of the capillary beds is the mm of side "
-            "tree to one tip from its side, 0 for no such tip, like "
-            f"{PARAMS['side_tree_sprout_every']}; got {p['side_tree_sprout_every']}, "
-            "with which the share of the tree nodes that send such a tip, the step of a "
-            f"tree ({step} mm) over it, is no finite number."
-        )
-    return p
+    return _with_side_trees(p) if p["side_trees"] else p
 
 
 def check_parameters(params: dict[str, Any] | None) -> None:
@@ -721,21 +738,22 @@ def check_parameters(params: dict[str, Any] | None) -> None:
     its default, a list of another length, a switch that is neither 0 nor 1); a margin
     or a halo below 0; a longest piece (``piece``) that is no length above 0; and of a
     field with side trees (``side_trees`` 1) every row of the node table drawn
-    (``stems`` 0), drawn pieces of more than 0.017 mm (``tree_piece``), a parameter of
-    the side trees with which no forest can be grown, and a ``side_tree_sprout_every``
-    with which the share of the tree nodes that send a tip from their side is no
-    finite number.
+    (``stems`` 0), drawn pieces of more than 0.017 mm (``tree_piece``), a halo below
+    ``side_tree_farthest``, and a number of the drawn vessels, of the trees, of the lines or
+    of the terminal ring with which nothing can be laid (``side_tree_*``, ``line_*``).
 
     What only a build finds is not known here, because it takes the eye or the field
     to find it: a field that does not lie on the fine mesh of its eye, which
     :func:`check_field` asks of a growth state; a halo that is too small for a field
-    beside the fovea; a halo below the longest side tree of the eye and a plan that
-    keeps the side trees of another fine mesh, both of which need the forest of the
-    eye; and a wrong value of a rule of a tip, one of the net between side trees among
-    them, which the growth of a bed refuses under the name of the rule. Nor is what the
-    plan of an eye and the fields of a box refuse of the parameters that they read, as
-    a longest piece of a stem that is no length (``stem_piece``): that is refused where
-    the plan or the fields are made.
+    beside the fovea; a meander by which the drawn vessels of this eye could come to cross
+    though not those of every eye (``side_tree_meander_um``); a plan that keeps the side
+    trees of another fine mesh; a box too large for the cells of the lines (``line_cell``)
+    or for the side trees; and a wrong value of a rule of a tip, which the growth of a bed
+    refuses under the name of the rule.
+    Nor is what the plan of an eye and the fields of a box refuse of the parameters that
+    they read, as a longest piece of a stem that is no length (``stem_piece``): that is
+    refused where the plan or the fields are made. Of a field with side trees the numbers
+    of the stems are asked here as well.
     """
     _in_force(params)
 
@@ -778,11 +796,12 @@ def check_field(
     are the parameters of the beds in force or overrides of ``PARAMS``, of which
     ``margin`` and ``fine_inset`` are read. Parameters with which a field is none are
     refused as a field refuses them where it is begun, side trees with every row of
-    the node table drawn among them (``side_trees`` 1 with ``stems`` 0);
+    the node table drawn among them (``side_trees`` 1 with ``stems`` 0) and a halo that
+    is smaller than a side tree reaches (``side_tree_farthest``);
     :func:`check_parameters` refuses the same where there is no eye yet. What a field
-    with side trees refuses only where it is built, when the forest of its eye is
-    there, is not asked here: a halo below the longest side tree of the eye, and a
-    plan that keeps the side trees of another fine mesh.
+    with side trees refuses only where it is built is not asked here: a meander by which the
+    drawn vessels of this eye could come to cross, and a plan that keeps the side trees of
+    another fine mesh.
     """
     cx, cy, side = _centre_and_side(centre, side)
     p = _in_force(params)
@@ -897,7 +916,7 @@ def _begin(
     else:
         in_force = _in_force(params)
         if layers is None:
-            layers = eye_layers(state)
+            layers = eye_layers(state, None, in_force)
         elif not isinstance(layers, Layers):
             raise ValueError(
                 "The layers of a field are the layer model of its eye, a layers.Layers; "
@@ -1056,17 +1075,14 @@ def _fine_axes(state: dict[str, Any]) -> tuple[float, float]:
 
 def _grown_side_trees(build: _Build) -> _SideTreesOfTheEye:
     """The side trees of the eye of a build, grown on its drawn vessels over the whole
-    fine mesh (``side_trees.grow``), with their lumens.
+    fine mesh (``side_trees.grow``).
 
     The drawn vessels are those of the box about the fine mesh, in the pieces of
-    ``fields.drawn``. A tree node and a point of tissue that asks for a tree may stand
-    on the fine mesh less ``fine_inset``, 0.012 mm and more outside the declared
-    outline of the avascular zone and farther than 1.05 disc radii from the centre of
-    the disc. Every drawn node may send a tree but those on the twig of a terminal
-    whose pathway has no part in the superficial bed
-    (``places.superficial_pathways``): a node belongs to the segment of the piece
-    whose end away from the root it is. The lumens are those of the capillary lumen of
-    the eye and of the radius of the drawn vessel at every port.
+    ``fields.drawn``, and the ranks of their nodes are the order in which that function
+    lists them. A tree node may stand on the fine mesh less ``fine_inset``, outside the
+    declared outline of the avascular zone and farther than 1.05 disc radii from the centre
+    of the disc. The line on which the vessels that arrive end lies
+    ``side_tree_ring_farther`` outside that outline, on the lines from the fovea.
     """
     plan, p = _made(build.plan), build.params
     axis_x, axis_y = _fine_axes(build.state)
@@ -1078,25 +1094,19 @@ def _grown_side_trees(build: _Build) -> _SideTreesOfTheEye:
     from_disc = _TREES_FROM_THE_DISC * float(plan.anat["disc_radius"])
 
     def allowed(x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        """Where a tree node and an asking point may stand."""
+        """Where a tree node may stand."""
         ex, ey = x / (axis_x - inset), y / (axis_y - inset)
         fine = ex * ex + ey * ey <= 1.0
-        fine &= of_eye.outside(_SUPERFICIAL, x, y) >= _TREES_FROM_THE_ZONE
+        near = np.hypot(x, y) < _BEYOND_EVERY_ZONE
+        if near.any():
+            fine[near] &= of_eye.outside(_SUPERFICIAL, x[near], y[near]) >= 0.0
         dx, dy = x - disc_x, y - disc_y
-        fine &= dx * dx + dy * dy > from_disc * from_disc
-        return fine
+        return fine & (dx * dx + dy * dy > from_disc * from_disc)
 
-    twig = plan.table["twig"].to_numpy()
-    of_terminal = np.ones(len(twig), dtype=bool)
-    of_terminal[plan.pathways["terminal"].to_numpy()] = places.superficial_pathways(plan)
-    piece_of = np.full(len(drawn.x), -1, dtype=np.int64)
-    piece_of[drawn.a] = np.arange(len(drawn.a))
-    segment = np.where(piece_of >= 0, drawn.segment[np.maximum(piece_of, 0)], -1)
-    on_twig_of = np.where(segment >= 0, twig[np.maximum(segment, 0)], -1)
-    sends = np.ones(len(drawn.x), dtype=bool)
-    sends[on_twig_of >= 0] = of_terminal[on_twig_of[on_twig_of >= 0]]
-
-    rule = _side_tree_rule(p)
+    ends_on, farther = of_eye.outline, p["side_tree_ring_farther"]
+    if farther > 0.0:
+        radius = np.maximum(np.hypot(*ends_on.T), _NO_RADIUS)
+        ends_on = ends_on * (1.0 + farther / radius)[:, None]
     forest = side_trees.grow(
         build.key,
         drawn.x,
@@ -1107,30 +1117,20 @@ def _grown_side_trees(build: _Build) -> _SideTreesOfTheEye:
         drawn.b,
         allowed,
         box,
-        rule,
-        sends=sends,
+        build.lumen,
+        _tree_rule(p),
+        outline=ends_on,
+        rank=np.arange(len(drawn.x)),
     )
-    lumen = side_trees.lumens(forest, build.lumen, drawn.radius[forest.port_node], rule)
     has_parent, above = forest.parent >= 0, np.maximum(forest.parent, 0)
     from_x = np.where(has_parent, forest.x[above], forest.port_x[forest.tree])
     from_y = np.where(has_parent, forest.y[above], forest.port_y[forest.tree])
-    children = np.bincount(forest.parent[has_parent], minlength=len(forest.parent))
-    for entry in dataclasses.fields(forest):
-        held = getattr(forest, entry.name)
-        if isinstance(held, np.ndarray):
-            held.setflags(write=False)
-    for held in (lumen, from_x, from_y, children):
+    ends = np.bincount(forest.parent[has_parent], minlength=len(forest.x)) == 0
+    of_drawn = np.column_stack([drawn.x, drawn.y, drawn.vtype, forest.thinned])
+    thinner = of_drawn[forest.thinned < drawn.radius]
+    for held in (from_x, from_y, ends, thinner):
         held.setflags(write=False)
-    return _SideTreesOfTheEye(
-        forest=forest,
-        lumen=lumen,
-        from_x=from_x,
-        from_y=from_y,
-        children=children,
-        rule=rule,
-        fine_axes=(axis_x, axis_y),
-        longest=float(forest.along.max()) if len(forest.along) else 0.0,
-    )
+    return _SideTreesOfTheEye(forest, from_x, from_y, ends, thinner, (axis_x, axis_y))
 
 
 def _side_trees_of_the_eye(build: _Build) -> _SideTreesOfTheEye:
@@ -1151,40 +1151,64 @@ def _side_trees_of_the_eye(build: _Build) -> _SideTreesOfTheEye:
     return kept
 
 
-def _ports_of_the_box(forest: side_trees.Forest, drawn: Drawn) -> np.ndarray:
-    """For every tree of a forest the node of the drawn vessels of a box that is its
-    port, -1 for a tree whose port is none of them: found by the place of the port as
-    64-bit numbers and its vessel type (``side_trees.cut``, asked over all that the
-    drawn nodes span)."""
-    here = np.full(len(forest.port_x), -1, dtype=np.int64)
-    if len(drawn.x):
-        span = (drawn.x.min(), drawn.x.max(), drawn.y.min(), drawn.y.max())
-        found = side_trees.cut(forest, drawn.x, drawn.y, drawn.vtype, span)
-        first = found["parent"] < 0
-        here[found["tree"][first]] = found["port"][first]
-    return here
+def _no_wider(
+    x: np.ndarray,
+    y: np.ndarray,
+    vtype: np.ndarray,
+    radius: np.ndarray,
+    thinner: np.ndarray,
+) -> np.ndarray:
+    """The radii (mm) of nodes of drawn vessels, none wider than ``thinner`` has it for a
+    node of its vessel type at its place: x, y, vessel type and radius, one row a node. A
+    place is found by the 64-bit numbers of its coordinates, which every box of an eye gives
+    a drawn node alike."""
+    held = radius.copy()
+    for vessel in (ARTERY, VEIN):
+        mine = np.flatnonzero(vtype == vessel)
+        those = thinner[thinner[:, 2] == vessel]
+        if len(mine) and len(those):
+            off, found = cKDTree(those[:, :2]).query(np.column_stack([x[mine], y[mine]]))
+            same = off == 0.0
+            held[mine[same]] = np.minimum(held[mine[same]], those[found[same], 3])
+    return held
+
+
+def _with_thin_ends(build: _Build) -> Drawn:
+    """The drawn vessels of the box, thinner towards the ends from which side trees go on
+    (``side_trees.Forest.thinned``): each node with the radius that it has in the eye, and in
+    the graph no drawn piece wider than the node at its end away from the root. The sleeves
+    of the vessels and what else the fields of the box read of them are those of the vessels
+    before."""
+    drawn, graph = _made(build.drawn), build.graph
+    thinner = _side_trees_of_the_eye(build).thinner
+    radius = _no_wider(drawn.x, drawn.y, drawn.vtype, drawn.radius, thinner)
+    pieces = len(drawn.a)
+    graph.radius[:pieces] = np.minimum(graph.radius[:pieces], radius[drawn.a])
+    return dataclasses.replace(drawn, radius=radius)
 
 
 def _side_trees_of_the_box(build: _Build) -> _Build:
     """The side trees of the eye in the built box, for a field that is built with them
     (``side_trees`` 1); a field without them is returned as it was given.
 
-    The trees are those of the eye (:func:`_side_trees_of_the_eye`), and a field is
-    refused whose halo is smaller than the longest of them along its course. Kept is
-    every tree node in the box on which the beds are grown (``side_trees.cut_by_node``
-    on the padded box), in the order of the forest: the nodes come into the graph
-    after the drawn ones and before anything of a bed, and so do the pieces. A piece
-    runs from the node before, or from the drawn node of the port for the first node
-    of a tree, to the node; it has half the lumen of the forest for its radius, the
-    kind of its tree, the label of the superficial bed, the role of an arteriole or of
-    a venule of a bed, the name of its node and no pathway. A kept node whose parent
+    The trees are those of the eye (:func:`_side_trees_of_the_eye`), and the fields of the
+    box are told the rim that their arrivals make about the avascular zone, before anything
+    of the superficial bed is read (``BedFields.set_rim``). The drawn vessels of the box get
+    the radii that they have where side trees go on from their ends
+    (:func:`_with_thin_ends`). Kept is every tree node in the box on which the beds are
+    grown (``side_trees.cut_by_node`` on the padded box), in the order of the forest: the
+    nodes come into the graph after the drawn ones and before anything of a bed, and so do
+    the pieces. A piece runs from the node before, or from the drawn node of the port for
+    the first node of a tree, to the node; it has half the lumen of the forest for its
+    radius, the kind of its tree, the label of the superficial bed, the role of an arteriole
+    or of a venule of a bed, the name of its node and no pathway. A kept node whose parent
     is not kept begins a part of a tree without its foot and has no piece.
 
     A node nearer to its port along the tree than 0.06 mm lies between the depth of
     its port and that of the superficial sheet by its share of that length; a node at
     or beyond it has the depth of the sheet as the fields give it. Its share of the
-    waviness of the tissue is that share, 1 at the most, times the share that a node
-    of the superficial bed takes at its place.
+    waviness of the tissue is ``side_tree_waviness`` times that share, 1 at the most, times
+    the share that a node of the superficial bed takes at its place.
 
     Then the fields are told the pieces of all the side trees of the eye, whose length
     near a cell is taken off what the superficial bed is asked there
@@ -1192,48 +1216,37 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
     """
     if not build.params["side_trees"]:
         return build
-    drawn, of_box, graph = _made(build.drawn), _made(build.fields), build.graph
+    of_box, graph = _made(build.fields), build.graph
     of_eye = _side_trees_of_the_eye(build)
-    forest, halo = of_eye.forest, build.params["halo"]
-    if halo < of_eye.longest:
-        raise ValueError(
-            f"Parameter 'halo' of the capillary beds is {halo} mm, and the longest side "
-            f"tree of this eye reaches {of_eye.longest:.3f} mm along its course: a field "
-            "with side trees is built with a halo of at least that, so that no part of a "
-            "tree whose foot lies outside the built box reaches what is saved."
-        )
+    forest = of_eye.forest
+    of_box.set_rim(_made(forest.rim))
+    build.drawn = drawn = _with_thin_ends(build)
     found = side_trees.cut_by_node(forest, drawn.x, drawn.y, drawn.vtype, of_box.padded_box)
     of_forest, parent, first = found["of_forest"], found["parent"], found["first"]
     x, y, along = found["x"], found["y"], found["along"]
-    kind = found["vtype"]
-    port = _ports_of_the_box(forest, drawn)[forest.tree[of_forest]]
-    without_port = first & (port < 0)
+    kind, port = found["vtype"], found["port"]
+    blended = along < _TREE_BLEND
+    without_port = (first | blended) & (port < 0)
     if without_port.any():
         raise RuntimeError(
-            f"{int(without_port.sum())} first nodes of side trees lie in the box on which "
-            "the beds are grown and their ports are no drawn nodes of the box: the drawn "
-            "vessels of a box were to hold the port of every such node."
-        )
-    blended = along < _TREE_BLEND
-    if (blended & (port < 0)).any():
-        raise RuntimeError(
-            f"{int((blended & (port < 0)).sum())} nodes of side trees lie nearer to their "
-            f"port along the tree than {_TREE_BLEND} mm and their ports are no drawn nodes "
-            "of the box: the depth of such a node is read from its port."
+            f"{int(without_port.sum())} nodes of side trees that are the first of their tree "
+            f"or lie nearer to its port than {_TREE_BLEND} mm along the tree lie in the box "
+            "on which the beds are grown, and their ports are no drawn nodes of the box: the "
+            "drawn vessels of a box were to hold the port of every such node."
         )
     share = np.minimum(along / _TREE_BLEND, 1.0)
     sheet = of_box.depth(_SUPERFICIAL, x, y)
     at_port = drawn.depth[np.maximum(port, 0)]
     depth = np.where(blended, at_port + share * (sheet - at_port), sheet)
-    node = graph.add_nodes(x, y, depth, share * of_box.warp_share(x, y))
+    warp = build.params["side_tree_waviness"] * share * of_box.warp_share(x, y)
+    node = graph.add_nodes(x, y, depth, warp)
     has_piece = (parent >= 0) | first
     upper = np.where(parent >= 0, node[np.maximum(parent, 0)], np.where(first, port, -1))
-    lumen = of_eye.lumen[of_forest]
     role = np.where(kind == ARTERY, _ARTERIOLE_OF_A_BED, _VENULE_OF_A_BED)
     graph.add_vessels(
         upper[has_piece],
         node[has_piece],
-        0.5 * lumen[has_piece],
+        0.5 * found["lumen"][has_piece],
         kind[has_piece],
         _SUPERFICIAL,
         role[has_piece],
@@ -1241,30 +1254,24 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
     )
     of_box.set_side_trees(forest.x, forest.y, of_eye.from_x, of_eye.from_y, _TAKE_OFF_PASSES)
 
-    step, sprout_every = of_eye.rule.step, build.params["side_tree_sprout_every"]
     without_foot = (parent < 0) & ~first
     in_such_a_part = np.zeros(len(x), dtype=bool)
     for number, above in enumerate(parent.tolist()):
         # a parent stands before its children
         in_such_a_part[number] = without_foot[number] if above < 0 else in_such_a_part[above]
     build.side_trees = _SideTreesOfTheBox(
-        of_forest=of_forest,
         node=node,
         upper=upper,
-        as_places=places.SideTrees(
-            x=x,
-            y=y,
-            from_x=of_eye.from_x[of_forest],
-            from_y=of_eye.from_y[of_forest],
-            vessel=kind,
-            name=found["name"],
-            node=node,
-            leaf=of_eye.children[of_forest] == 0,
-            sprout_share=_share_of_the_sides(step, sprout_every),
-        ),
+        x=x,
+        y=y,
+        from_x=of_eye.from_x[of_forest],
+        from_y=of_eye.from_y[of_forest],
+        ends=of_eye.ends[of_forest],
+        vessel=kind,
+        lumen=found["lumen"],
         record={
             "tree_nodes_kept": int(len(x)),
-            "trees_with_a_node_kept": int(found["trees_with_a_node_kept"]),
+            "trees_with_a_node_kept": int(len(np.unique(found["tree"]))),
             "parts_without_their_foot": int(without_foot.sum()),
             "nodes_in_parts_without_their_foot": int(in_such_a_part.sum()),
             "pieces": int(has_piece.sum()),
@@ -1393,35 +1400,15 @@ def _write_bed(build: _Build, label: int, standing: beds.Places, bed: beds.Bed) 
     build.beds[label] = _GrownBed(standing, bed, node, place_node, vessels)
 
 
-def _rules_between_side_trees(p: dict[str, Any]) -> dict[str, Any]:
-    """The parameters with which the superficial bed is grown between side trees, a
-    dictionary of their own: the first entry of eleven rules of a tip, that of the
-    superficial bed, is the value of the parameter whose name is ``net_`` and the name
-    of the rule; the life of a tip is ``net_life``; and no piece becomes wider by what
-    it gathers (``widest_venous`` and ``widest_arterial`` read as 1), so that the
-    arterioles and venules of that bed are its side trees. The entries of the two
-    deeper beds and every other parameter are those given, and ``p`` is left as it
-    is."""
-    between = dict(p)
-    for name in _RULES_OF_THE_NET:
-        between[name] = (p[f"net_{name}"], *p[name][1:])
-    between["life"] = p["net_life"]
-    between["widest_venous"] = between["widest_arterial"] = 1.0
-    return between
-
-
 def _grow(
     build: _Build,
     label: int,
     standing: beds.Places,
-    rules: dict[str, Any] | None = None,
     **given: Any,
 ) -> None:
     """Grow one bed from the fields of the box and its places, and write it into the
     graph. In a box that holds the fovea and applies its rules the innermost vessels of
-    the bed are marked, about the fovea and at the inner edge of the bed. The bed is
-    grown with the parameters of the build, or with those of ``rules`` in their
-    place."""
+    the bed are marked, about the fovea and at the inner edge of the bed."""
     of_box, layers = _made(build.fields), build.layers
     if of_box.near_fovea:
         given["inner_limit"] = functools.partial(of_box.edge_radius, label)
@@ -1441,7 +1428,7 @@ def _grow(
         functools.partial(of_box.barrier, label),
         functools.partial(of_box.axis, label),
         standing,
-        build.params if rules is None else rules,
+        build.params,
         build.lumen,
         layers.params[_PLATEAU[label]],
         **given,
@@ -1499,46 +1486,181 @@ def _arrivals_first(standing: beds.Places, dives: pd.DataFrame, label: int) -> N
         )
 
 
+def _in_a_gap(build: _Build, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Which pieces of the terminal ring of a field with side trees are left out, by their
+    middles ``x``, ``y`` (mm; bool, one per piece).
+
+    The ring is cut into stretches of equal angle about the fovea, about 0.1 mm long on the
+    rim, and of these the share ``side_tree_ring_broken`` has no capillary: a hash of the
+    number of a stretch says which. A piece within 0.04 mm of a vessel that arrives at the
+    rim stays. Rim, stretches and arrivals are those of the eye, so every field leaves out
+    the same pieces."""
+    forest = _side_trees_of_the_eye(build).forest
+    broken, rim = build.params["side_tree_ring_broken"], _made(forest.rim)
+    if not (broken > 0.0 and len(x)):
+        return np.zeros(len(x), dtype=bool)
+    around = float(np.hypot(*(np.roll(rim, -1, axis=0) - rim).T).sum())
+    count = max(int(round(around / _STRETCH_OF_THE_RING)), 1)
+    share = (np.arctan2(y, x) + np.pi) / (2 * np.pi)
+    stretch = np.floor(share * count).astype(np.int64)
+    gap = (
+        tissue.hash01(build.key, tissue.STREAMS["ring"], stretch, np.int64(_DRAW_GAP))
+        < broken
+    )
+    if len(forest.tips):
+        away, _ = cKDTree(forest.tips[:, :2]).query(np.column_stack([x, y]))
+        gap &= away > _NEAR_AN_ARRIVAL
+    return gap
+
+
+def _banks_of_the_lines(
+    build: _Build, standing: beds.Places
+) -> tuple[lines.Banks, beds.Places]:
+    """The vessels on which the lines of the superficial bed stand, and the same nodes as
+    the places of that bed: the drawn vessels of the box, its side trees and the chain of
+    the terminal ring, which are the links of the places ``standing`` of a grown bed.
+
+    An artery feeds the bed, a vein drains it, and the ring, which says nothing of the
+    direction of a line, is passing. The end of every branch of a side tree is a tip, from
+    which a capillary goes on (``lines.Banks.tip``). The ring has gaps (:func:`_in_a_gap`):
+    a piece there is no capillary, and its nodes stay banks, on which a line can stand. A
+    vessel that arrives at the avascular zone ends on the rim, and the ring lies a little
+    outside it: a capillary joins the two, to the nearest node of the ring within 0.03 mm.
+    The depth of the ring is that of the bed.
+    """
+    drawn, graph, trees = _made(build.drawn), build.graph, _made(build.side_trees)
+    links = standing.links
+    ring = np.unique(links[["a", "b"]].to_numpy()).astype(np.int64)
+    solid = len(drawn.x) + len(trees.x)
+    x = np.concatenate([drawn.x, trees.x, standing.xy[ring, 0]])
+    y = np.concatenate([drawn.y, trees.y, standing.xy[ring, 1]])
+    kind = np.concatenate([drawn.vtype, trees.vessel, np.zeros(len(ring), np.int64)])
+    # towards the tip of a vessel: of a drawn node by the piece that ends there from the side
+    # of the root, and at a root by one that begins there
+    towards = np.zeros((len(x), 2))
+    piece = np.column_stack(
+        [drawn.x[drawn.a] - drawn.x[drawn.b], drawn.y[drawn.a] - drawn.y[drawn.b]]
+    )
+    towards[drawn.b] = piece
+    towards[drawn.a] = piece
+    towards[len(drawn.x) : solid] = np.column_stack(
+        [trees.x - trees.from_x, trees.y - trees.from_y]
+    )
+    size = np.maximum(np.hypot(towards[:, 0], towards[:, 1]), 1e-9)
+    of_the_ring = np.full(len(ring), 0.5 * build.lumen)
+    banks = lines.Banks(
+        x=x,
+        y=y,
+        radius=np.concatenate([drawn.radius, 0.5 * trees.lumen, of_the_ring]),
+        depth=np.concatenate(
+            [drawn.depth, graph.depth[trees.node], np.full(len(ring), np.nan)]
+        ),
+        vtype=kind,
+        along_x=towards[:, 0] / size,
+        along_y=towards[:, 1] / size,
+        tip=np.concatenate(
+            [np.zeros(len(drawn.x), bool), trees.ends, np.zeros(len(ring), bool)]
+        ),
+    )
+    number = np.full(len(standing.xy), -1, dtype=np.int64)
+    number[ring] = solid + np.arange(len(ring))
+    a, b = number[links["a"].to_numpy()], number[links["b"].to_numpy()]
+    gap = _in_a_gap(build, 0.5 * (x[a] + x[b]), 0.5 * (y[a] + y[b]))
+    links = links.assign(a=a, b=b)[~gap].reset_index(drop=True)
+    trees.record["ring_pieces_left_out"] = int(gap.sum())
+    tips, joined = _side_trees_of_the_eye(build).forest.tips, 0
+    if len(ring) and len(tips):
+        off, tip = cKDTree(np.column_stack([x[:solid], y[:solid]])).query(tips[:, :2])
+        here = off < _SAME_PLACE
+        gap, nearest = cKDTree(standing.xy[ring]).query(tips[here, :2])
+        near = gap < _ARRIVAL_TO_THE_RING
+        joined = int(near.sum())
+        arrivals = {
+            "a": tip[here][near],
+            "b": solid + nearest[near],
+            "radius": np.full(joined, 0.5 * build.lumen),
+            "kind": np.full(joined, _CAPILLARY),
+            "role": np.full(joined, _CAPILLARY_OF_A_BED),
+            "pathway": np.full(joined, -1),
+        }
+        if joined:
+            links = pd.concat([links, pd.DataFrame(arrivals)], ignore_index=True)
+    trees.record["arrivals_joined_to_the_ring"] = joined
+    return banks, beds.Places(
+        xy=np.column_stack([x, y]),
+        what=np.where(kind == ARTERY, 2, np.where(kind == VEIN, 1, 0)).astype(np.int8),
+        port=np.ones(len(x), dtype=bool),
+        node=np.concatenate(
+            [np.arange(len(drawn.x)), trees.node, np.full(len(ring), -1, np.int64)]
+        ),
+        links=links,
+    )
+
+
+def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
+    """The superficial bed laid in lines between the side trees of the eye
+    (:mod:`~vivarium_eye_vessels.retina.lines`). ``standing`` are the places of a grown
+    superficial bed, of which the terminal ring is read.
+
+    The bed is asked its length as the fields give it and has the depth of the layer model:
+    it is not lowered under the drawn vessels, whose walls its lines meet. No line stands
+    within 1.03 disc radii of the centre of the disc."""
+    plan, of_box = _made(build.plan), _made(build.fields)
+    banks, at = _banks_of_the_lines(build, standing)
+    disc_x, disc_y = float(plan.anat["disc"][0]), float(plan.anat["disc"][1])
+    from_disc = _LINES_FROM_THE_DISC * float(plan.anat["disc_radius"])
+
+    def stands(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """Where a line may stand."""
+        return np.hypot(x - disc_x, y - disc_y) > from_disc
+
+    outside = functools.partial(of_box.outside, _SUPERFICIAL)
+    bed = lines.lay(
+        build.key,
+        _SUPERFICIAL,
+        of_box.padded_box,
+        functools.partial(of_box.length, _SUPERFICIAL),
+        functools.partial(build.layers.bed_depth, _SUPERFICIAL),
+        stands,
+        banks,
+        at,
+        build.lumen,
+        _line_rule(build.params),
+        outside=outside if of_box.near_fovea else None,
+        can_dive=_stands(build, _INTERMEDIATE),
+        warp=of_box.warp_share,
+    )
+    _write_bed(build, _SUPERFICIAL, at, bed)
+    _made(build.side_trees).record["lines"] = dict(bed.counts)
+    return build
+
+
 def _superficial_bed(build: _Build) -> _Build:
     """The superficial bed: its places on the twigs of the pathways of the box, on
     veins and on the chain of the terminal ring; then its growth. A tip ends at the
     sleeve of an artery and may leave the plane where the intermediate bed stands.
 
-    In a field with side trees the nodes of the trees of the box are places as well,
-    the tips leave the leaves of the trees and not the rows of the twigs, and the bed
-    is grown between the trees with rules of a tip of its own
-    (:func:`_rules_between_side_trees`)."""
-    plan, drawn, of_box = _made(build.plan), _made(build.drawn), _made(build.fields)
-    trees = build.side_trees
-    standing, build.pathways = places.superficial_places(
-        plan, drawn, of_box, build.params, None if trees is None else trees.as_places
+    In a field with side trees the bed is laid in lines (:func:`_bed_in_lines`), and the
+    terminal ring has the lumen ``side_tree_ring_lumen`` in the place of ``ring_lumen``."""
+    plan, drawn, of_box, p = (
+        _made(build.plan),
+        _made(build.drawn),
+        _made(build.fields),
+        build.params,
     )
+    if build.side_trees is not None:
+        p = {**p, "ring_lumen": p["side_tree_ring_lumen"]}
+    standing, build.pathways = places.superficial_places(plan, drawn, of_box, p)
+    if build.side_trees is not None:
+        return _bed_in_lines(build, standing)
     _grow(
         build,
         _SUPERFICIAL,
         standing,
-        None if trees is None else _rules_between_side_trees(build.params),
         can_dive=_stands(build, _INTERMEDIATE),
         stop=of_box.in_sleeve,
         warp=of_box.warp_share,
     )
-    if trees is not None:
-        of_tree = np.zeros(len(build.graph.x), dtype=bool)
-        of_tree[trees.node] = True
-        at = np.asarray(standing.node, dtype=np.int64)
-        tree_place = (at >= 0) & of_tree[np.maximum(at, 0)]
-        leaf = np.zeros(len(build.graph.x), dtype=bool)
-        leaf[trees.node] = trees.as_places.leaf
-        tips_at = at[standing.tips["place"].to_numpy()]
-        tips_of_trees = tree_place[standing.tips["place"].to_numpy()]
-        of_leaves = tips_of_trees & leaf[np.maximum(tips_at, 0)]
-        reached = _made(build.beds[_SUPERFICIAL]).place_node >= 0
-        trees.record.update(
-            tree_nodes_that_are_places=int(tree_place.sum()),
-            tree_places_to_which_a_piece_of_the_bed_came=int((tree_place & reached).sum()),
-            tips_of_leaves=int(of_leaves.sum()),
-            tips_of_sides=int((tips_of_trees & ~of_leaves).sum()),
-        )
     return build
 
 
@@ -1560,9 +1682,9 @@ def _deeper_bed(build: _Build, label: int, standing: beds.Places, **given: Any) 
 
 
 def _intermediate_bed(build: _Build) -> _Build:
-    """The intermediate bed: its places are the ends of the tips that left the
-    superficial bed, the venules and the hubs of the pathways. It is one net on two
-    levels, and its tips may leave the plane where the deep bed stands."""
+    """The intermediate bed: its places are the ends of the tips, or of the lines, that
+    left the superficial bed, the venules and the hubs of the pathways. It is one net on
+    two levels, and its tips may leave the plane where the deep bed stands."""
     plan, drawn, of_box = _made(build.plan), _made(build.drawn), _made(build.fields)
     dives = _made(build.beds[_SUPERFICIAL]).bed.dives
     standing, build.pathways = places.intermediate_places(
@@ -2244,7 +2366,10 @@ def _chain_of_the_ring(build: _Build) -> np.ndarray:
     """The nodes of the chain of the terminal ring, (n, 2), each where the waviness of
     the tissue puts it: the label of the avascular zone. The chain is laid by a rule of
     the eye, one node about every ``step`` of the declared outline and ``ring_offset``
-    outside it, so every field can write all of it."""
+    outside it, so every field can write all of it. In a field with side trees the nodes of
+    the ring are nodes of the bed in lines and take ``line_waviness`` of the share of the
+    waviness that a node of a grown bed takes, and the chain has all of them, also where the
+    ring has a gap."""
     of_box, plan, p = _made(build.fields), _made(build.plan), build.params
     outline = of_box.outline
     around = np.hypot(*(outline - np.roll(outline, 1, axis=0)).T).sum()
@@ -2253,6 +2378,8 @@ def _chain_of_the_ring(build: _Build) -> np.ndarray:
     radius = of_box.edge_radius(_SUPERFICIAL, theta) + p["ring_offset"]
     x, y = radius * np.cos(theta), radius * np.sin(theta)
     share = of_box.warp_share(x, y)
+    if build.side_trees is not None:
+        share = p["line_waviness"] * share
     wave_x, wave_y = plan.warp(x, y)
     amplitude = _UM * p["warp_um"]
     return np.column_stack([x + amplitude * share * wave_x, y + amplitude * share * wave_y])
@@ -2359,41 +2486,27 @@ def _description(build: _Build, saves_the_ring: bool) -> dict[str, Any]:
 
 
 def _side_trees_described(build: _Build) -> dict[str, Any]:
-    """What the description of a network says of its side trees: the numbers of their
-    rule that are no parameters of the beds, how a field takes the trees of its box,
-    the record of the forest of the eye with its longest tree, and the counts of the
-    field, which say what became of the trees: how many of their nodes the box keeps,
-    how many parts stand without their foot, how many nodes are places, the tips of
-    leaves and of sides, and the pieces that the removal took, that it left standing,
-    that the last step of the field took and that are saved."""
+    """What the description of a network says of its side trees: the numbers of a field
+    with side trees that are no parameters, how a field takes the trees of its box, the
+    record of the forest of the eye with the fine mesh on which it stands, the counts of
+    the lines of the superficial bed (``lines.lay``), and those of the field, which say what
+    became of the trees: how many of their nodes the box keeps, how many parts stand
+    without their foot, how many arrivals are joined to the terminal ring, and the pieces
+    that the removal took, that it left standing, that the last step of the field took and
+    that are saved."""
     of_eye, trees = _side_trees_of_the_eye(build), _made(build.side_trees)
-    rule = dataclasses.asdict(of_eye.rule)
-    from_parameters = {
-        "port_every",
-        "apart",
-        "forced_other",
-        "served",
-        "lumen_lo_artery",
-        "lumen_hi_artery",
-        "lumen_lo_vein",
-        "lumen_hi_vein",
-        "lumen_unit",
-    }
-    forest = of_eye.forest
+    of_field = dict(trees.record)
+    of_lines = of_field.pop("lines")
     return _plain(
         {
-            "rule": {name: rule[name] for name in rule if name not in from_parameters},
-            "from_the_zone_mm": _TREES_FROM_THE_ZONE,
             "from_the_disc_radii": _TREES_FROM_THE_DISC,
+            "lines_from_the_disc_radii": _LINES_FROM_THE_DISC,
             "blend_mm": _TREE_BLEND,
             "take_off_passes": _TAKE_OFF_PASSES,
             "trees_of_the_box": _TREES_OF_A_BOX,
-            "forest": {
-                **forest.record,
-                "longest_tree_mm": of_eye.longest,
-                "fine_axes_mm": list(of_eye.fine_axes),
-            },
-            "field": dict(trees.record),
+            "forest": {**of_eye.forest.record, "fine_axes_mm": list(of_eye.fine_axes)},
+            "lines": of_lines,
+            "field": of_field,
         }
     )
 
@@ -2648,8 +2761,9 @@ def _on_the_trees(
     """For each vessel type the pressure (mmHg) of its tree at the nodes of a network:
     one number per node, NaN where no kept segment of that type ends at the node.
 
-    ``tree_pressure`` is the pressure at every row of the node table. A node that
-    stands at a row of that type has the pressure of the row. Any other lies inside
+    ``table`` is the node table as the trees of the network have it (:func:`_as_drawn`)
+    and ``tree_pressure`` the pressure at every row of it. A node that stands at a row of
+    that type has the pressure of the row. Any other lies inside
     the segment of the row that its kept pieces name (``tree_segment``), and the
     pressure goes from the parent of that row to the row by the share of the length
     of the segment at which the node lies.
@@ -2759,9 +2873,9 @@ def _solved(
     ``nodes`` and ``segments`` are the two tables of the network and ``saved`` the
     square that they hold, field and margin, as x0, x1, y0, y1. ``sites`` are the
     tissue sites of the eye, (n, 2) in mm, and ``asked`` what each asks of its vessels
-    in mm^2 of tissue supplied; ``table`` is the node table of the eye, ``blood_flow``
-    its blood flow in mm^3 per second and ``params`` the parameters of the beds in
-    force.
+    in mm^2 of tissue supplied; ``table`` is the node table of the eye as the trees of the
+    network have it, ``blood_flow`` its blood flow in mm^3 per second and ``params`` the
+    parameters of the beds in force.
 
     A kept segment has the flow of its row of the node table, positive on an artery,
     whose blood runs from the side of the parent, and negative on a vein; its nodes
@@ -2888,6 +3002,20 @@ def _solved(
     return _Flow(flow=flow, pressure=out, record=_plain(record))
 
 
+def _as_drawn(build: _Build) -> pd.DataFrame:
+    """The node table of the eye of a build as the trees of its network have it. In a field
+    with side trees the rows have the places and the radii of the plan, and those of the
+    drawn vessels that end in side trees the radii that they have there; without side trees
+    the table is the one that was given."""
+    if build.side_trees is None:
+        return build.table
+    plan = _made(build.plan)
+    vtype = build.table["vtype"].to_numpy()
+    thinner = _side_trees_of_the_eye(build).thinner
+    radius = _no_wider(plan.x, plan.y, vtype, plan.radius, thinner)
+    return build.table.assign(x=plan.x, y=plan.y, radius=radius)
+
+
 def _flow(build: _Build) -> _Build:
     """The blood of the network, where the field asks for it: the flow and the speed
     of every piece, the pressure of every node, and under ``flow`` of the description
@@ -2899,7 +3027,14 @@ def _flow(build: _Build) -> _Build:
     sites, asked = _tissue(build.state)
     blood_flow = build.layers.traits["blood_flow"] / _SECONDS_PER_MINUTE
     build.flow = blood = _solved(
-        sites, asked, build.table, blood_flow, build.params, nodes, segments, build.saved
+        sites,
+        asked,
+        _as_drawn(build),
+        blood_flow,
+        build.params,
+        nodes,
+        segments,
+        build.saved,
     )
     speed = np.abs(blood.flow) / (np.pi * segments["radius"].to_numpy() ** 2)
     build.result = (
@@ -2976,13 +3111,13 @@ def network(
     eye that saves it.
 
     ``params`` are overrides of ``PARAMS``, refused as ``parameters`` refuses them.
-    ``layers`` is the layer model of the eye (:func:`eye_layers` without one) and
-    ``plan`` its plan (``wiring.eye_plan`` of state, node table, parameters and layers
-    without one). A plan that is made once serves every field of its eye; a field
-    that is given one is built on the layers of that plan and, without parameters of
-    its own, with the parameters of that plan. ``nerve_fibre_bed`` is the generator
-    of the bed of the nerve fibre layer, ``nerve_fibre.radial_capillaries`` without
-    one.
+    ``layers`` is the layer model of the eye (without one that of :func:`eye_layers` for
+    these parameters) and ``plan`` its plan (``wiring.eye_plan`` of state, node table,
+    parameters and layers without one). A plan that is made once serves every field of
+    its eye; a field that is given one is built on the layers of that plan and, without
+    parameters of its own, with the parameters of that plan. ``nerve_fibre_bed`` is the
+    generator of the bed of the nerve fibre layer, ``nerve_fibre.radial_capillaries``
+    without one.
 
     ``flow`` asks for the blood of the network to be solved when it stands. Without
     it ``flow``, ``speed`` and ``pressure`` are NaN. With it every piece has its flow
@@ -3008,14 +3143,20 @@ def network(
     and the beds refuse of what they are given.
 
     With ``side_trees`` 1 among the parameters the field is built with the side trees
-    of its eye (the module says how). They are grown when the first such field asks
-    for them, which takes a quarter of a minute for an eye, and are kept with the plan:
-    a plan that is given serves every such field of its eye with one forest, and a
-    field without a plan grows the trees for itself. Such a field is refused with
-    ``stems`` 0, with a ``tree_piece`` above 0.017 mm, with a parameter of the side
-    trees with which no forest can be grown or with which the share of the tree nodes
-    that send a tip from their side is no finite number (``side_tree_sprout_every``),
-    and with a halo below the length of the longest side tree of the eye.
+    of its eye and with its superficial bed in lines between them (the module says how).
+    Where neither ``layers`` nor a plan is given it has the layer model that belongs to
+    them, which is that of ``eye_layers(state, SIDE_TREE_LAYERS)``; a layer model that is
+    given, or that of a plan that is given, is taken as it is. The trees are grown when the
+    first such field asks for them, which takes about half a minute for an eye, and are
+    kept with the plan: a plan that is given serves every such field of its eye with one
+    forest, and a field without a plan grows the trees for itself. Its drawn vessels wind
+    beside the segments of the node table on which those of any other field lie, and
+    ``tree_node`` names the row whose node stands at a place, not a node of the table at
+    that place.
+    Such a field is refused with ``stems`` 0, with a ``tree_piece`` above 0.017 mm, with
+    a halo below ``side_tree_farthest``, with a number of the drawn vessels, of the
+    trees, of the lines or of the terminal ring with which nothing can be laid, and with a
+    meander by which the drawn vessels of its eye could come to cross.
     """
     build = _built(state, nodes, centre, side, params, layers, plan, flow, nerve_fibre_bed)
     return _made(build.result)

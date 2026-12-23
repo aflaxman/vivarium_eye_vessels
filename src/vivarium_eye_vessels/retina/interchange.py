@@ -23,14 +23,17 @@ arterioles and venules of :mod:`~vivarium_eye_vessels.retina.geometry`.
 **Nodes.** The number of a row, from 0, is the id of its node; the table has it as its
 index ``node``, and the file has no column for it. Nodes stand in the order of (x, y,
 depth) rounded to 1 nm, and every node is an end of a piece. A row of the node table is
-one node of the network. ::
+one node of the network. The node stands at the place that the row has in the node table,
+unless the network was built with side trees: the drawn vessels of such a network wind
+beside the segments of the node table, and ``tree_node`` names the row whose node stands
+there, not a node of the table at that place. ::
 
     x, y       float64  mm
     depth      float64  mm, of the centre of the lumen; negative where a wide vessel in
                         a thin retina rises above the ILM of the layer model
     pressure   float64  mmHg; NaN where it is not solved
-    tree_node  int64    the row of the node table at whose place this node stands; -1
-                        for any other, a node of a stem inside a segment among them
+    tree_node  int64    the row of the node table whose node this is; -1 for any other,
+                        a node of a stem inside a segment among them
 
 **Segments.** One row per straight piece, in the order of (a, b). A piece is in the
 files when its middle, rounded to 1 nm, lies in the closed square of field and margin,
@@ -57,7 +60,8 @@ is without length and no two nodes are joined twice. ::
                            negative; -1 where it belongs to none, which a piece of
                            the roles 1 to 6 may and every other piece does
     tree_segment  int64    for a piece of the node table the row whose segment (from
-                           the parent of the row to the row) it lies on; -1 otherwise
+                           the node of the parent of the row to that of the row) it lies
+                           on; -1 otherwise
 
 **Roles.** ``ROLES`` names twelve, and ``ROLE_KINDS`` and ``ROLE_BEDS`` list, role by
 role, the kinds and the bed labels that a piece of it can have: kind and bed follow from
@@ -82,7 +86,9 @@ of the node table as it is. A stem is drawn where a network does not keep a part
 tree: a vessel along the course of the node table, never wider than the segment that it
 lies on, which ends at a tip of its own. That tip can lie inside a segment, so a node
 of a stem need not be a row of the node table. The pieces on the segment of one row
-have one role, one kind and one pathway.
+have one role, one kind and one pathway. A network that is built with side trees draws
+its vessels otherwise: a kept segment has a place and a lumen of its own, which can change
+from piece to piece, and a stem is not wider than the vessel on which it hangs.
 
 An arteriole or a venule of a bed (roles 2 and 3) carries the label of its bed: the
 first steps of a vessel that a pathway sends into the bed, a grown vessel of the bed
@@ -148,7 +154,8 @@ network says by which rule its drawn vessels were taken from the node table:
 ``avascular_zone``
     ``outline_mm``: the closed polygon through the nodes of the terminal ring, which is
     the label of the zone, or None for a network that was built without touching the
-    ring; a network that holds a piece of the ring has the polygon.
+    ring; a network that holds a piece of the ring has the polygon, closed also where the
+    ring itself has a gap, as that of a network with side trees has.
     ``ring_outline_deg_mm`` and ``smooth_outline_deg_mm``: the outline on which
     the ring was laid and the smooth contour of the zone, as 180 pairs of a direction
     (0, 2, ... 358 degrees) and a radius. ``moved_by_vessels``: how much of the outline

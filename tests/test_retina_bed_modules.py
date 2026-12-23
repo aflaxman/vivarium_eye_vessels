@@ -12,10 +12,11 @@ drawn vessels (``nerve_fibre``). The order in which the modules stand on each ot
 read from their syntax trees, the module of the places (``places``) and that of a field
 (``capillaries``) among them, and so is what stands apart from all of them: the modules
 that make the eye of a seed, its node table and a dataset import none. The module of the
-side trees (``side_trees``) stands in that order between the growth of a bed and the
-plan of an eye, and of the package the module of a field alone imports it: a field is
-built with side trees where the parameter of that name asks for them, and no other
-module reads the module or loads it by its name.
+side trees (``side_trees``) and that of a bed in lines (``lines``) stand in that order
+between the growth of a bed and the plan of an eye, and of the package the module of a
+field alone imports the two: a field is built with side trees, and with its superficial
+bed in lines between them, where the parameter ``side_trees`` asks for them, and no
+other module reads either module or loads one by its name.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
@@ -81,6 +82,7 @@ ORDER = (
     "bed_params",
     "beds",
     "side_trees",
+    "lines",
     "wiring",
     "fields",
     "nerve_fibre",
@@ -95,6 +97,7 @@ IMPORTS = {
     "bed_params": set(),
     "beds": {"tissue"},
     "side_trees": {"tissue"},
+    "lines": {"tissue", "beds"},
     "wiring": {"tissue", "layers", "bed_params"},
     "fields": {"tissue", "layers", "bed_params", "wiring"},
     "nerve_fibre": {"tissue", "layers", "bed_params", "wiring", "fields"},
@@ -107,6 +110,7 @@ IMPORTS = {
         "bed_params",
         "beds",
         "side_trees",
+        "lines",
         "wiring",
         "fields",
         "nerve_fibre",
@@ -120,6 +124,8 @@ IMPORTS = {
 # what became of them.
 NAME_THE_SIDE_TREES = {
     "retina/bed_params.py": "the parameter is a switch",
+    "retina/wiring.py": "the plan of an eye reads the parameter to choose the rule of its "
+    "drawn vessels, and names it where it refuses",
     "retina/capillaries.py": "a field reads the parameter, names it where it refuses, "
     "and writes the key of a description",
     "octa/dataset.py": "a data set says by the key of a description which of its "
@@ -208,9 +214,9 @@ def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() 
     Of the package the module of a field alone imports it and holds its name as a name:
     a component, a module of the validation or of the instrument and every other module
     of the beds reach the side trees through a field, or not at all. The places and the
-    fields of a box are told the trees and read neither the module nor the parameter.
+    fields of a box read neither the module nor a parameter of the trees or of the lines.
     The package loads some modules by their names, so the strings of the sources are
-    read as well: beside the module itself three sources hold the name in a string that
+    read as well: beside the module itself four sources hold the name in a string that
     is no docstring, as the name of the parameter of the beds that asks for side trees
     or of the key under which the description of a network says what became of them
     (``NAME_THE_SIDE_TREES``), and no string of a source is the name by which the module
@@ -256,16 +262,41 @@ def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() 
         names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
         assert ("side_trees" in names) == (source == of_a_field), source.name
     assert naming == set(NAME_THE_SIDE_TREES)
-    # the two modules that are told the trees read no parameter of the side trees or of
-    # the net between them
+    # the two modules below a field read no parameter of the side trees or of the lines
+    # between them
     of_the_trees = [
-        name for name in bed_params.PARAMS if name.startswith(("side_tree", "net_"))
+        name for name in bed_params.PARAMS if name.startswith(("side_tree", "line_"))
     ]
-    assert len(of_the_trees) == 19 and "side_trees" in of_the_trees
+    assert len(of_the_trees) == 160 and "side_trees" in of_the_trees
     for module in ("places", "fields"):
         source = Path(retina.__file__).with_name(f"{module}.py")
         for name in of_the_trees:
             assert not strings_with(source, name), (module, name)
+
+
+def test_a_bed_in_lines_knows_of_the_growth_of_a_bed_and_a_field_alone_lays_one() -> None:
+    """The module of a bed in lines stands on the growth of a bed, whose record of a bed
+    it fills and whose strands and ways it reads, and on the tissue: of the package it
+    imports the two and nothing beside them, and it makes no random generator and names
+    none. Of the package the module of a field alone imports it, and no string of a
+    source is the name by which it could be loaded."""
+    assert ORDER.index("beds") < ORDER.index("lines") < ORDER.index("wiring")
+    path = Path(retina.__file__).with_name("lines.py")
+    assert from_the_package(path) == {
+        f"{retina.__name__}.beds",
+        f"{retina.__name__}.tissue",
+        f"{retina.__name__}.tissue.Box",
+    }
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+    names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
+    assert len(names) > 100, "the module of the lines was not read"
+    assert not names & {"random", "default_rng", "RandomState", "Generator", "SeedSequence"}
+    root = Path(vivarium_eye_vessels.__file__).parent
+    for source in sorted(root.rglob("*.py")):
+        full = f"{retina.__name__}.lines"
+        assert (full in from_the_package(source)) == (source == Path(capillaries.__file__))
+        assert not strings_with(source, "retina.lines"), source.name
 
 
 def test_what_makes_an_eye_and_its_dataset_reads_nothing_of_the_beds() -> None:

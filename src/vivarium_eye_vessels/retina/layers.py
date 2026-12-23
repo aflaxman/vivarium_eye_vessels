@@ -56,8 +56,9 @@ that layer is too thin for it. How much of it there is (:meth:`Layers.bed_length
 length of vessel per area that has a value at every place, also where the bed is not, so
 that whatever borders a bed knows how dense the bed beside it is. And how deep it lies
 (:meth:`Layers.bed_depth`). On the slope of the pit the superficial and the intermediate
-bed converge on one sheet in the middle of the inner nuclear layer, and every bed fills
-in from its inner edge outwards.
+bed converge on one sheet in the middle of the inner nuclear layer, or as much nearer to
+the own depth of the superficial bed as ``sheet_level`` says, and every bed fills in
+from its inner edge outwards.
 
 The lengths are what the growth of a bed is asked for. Their plateaus are the lengths
 measured at 2 mm nasal of the fovea, and near its inner edge a bed is asked for a power
@@ -396,6 +397,9 @@ LAYER_PARAMS: dict[str, Any] = dict(
     icp_blend=(2.0, 30.0),
     # um: on the single sheet the intermediate bed lies this much above the superficial
     one_offset=2.0,
+    # relative: where that sheet lies between the middle of the inner nuclear layer (0)
+    # and the own depth of the superficial bed in the ganglion cell layer (1)
+    sheet_level=0.0,
     # um: the deep bed below the border of inner nuclear and outer plexiform layer
     # (negative: above it), and the spread of that from place to place
     dcp_depth=(-1.0, 2.0),
@@ -417,6 +421,19 @@ LAYER_PARAMS: dict[str, Any] = dict(
     # this distance outside the edge of the disc
     large_from_disc=0.3,
 )
+
+# The overrides of LAYER_PARAMS that belong to the numbers of the side trees of drawn vessels
+# and of the lines of the superficial bed between them, which were set with them. The model
+# itself never takes them: ``wiring.eye_layers`` does, for fields that are built with side
+# trees. With them the superficial bed stays in the ganglion cell layer to the edge of the
+# avascular zone, and the two deeper beds begin farther out.
+SIDE_TREE_LAYERS: dict[str, Any] = {
+    "sheet_level": 1.0,
+    "rise_svp": (0.69, 60.0, 0.0),
+    "rise_icp": (0.0, 90.0, 32.0),
+    "icp_blend": (32.0, 30.0),
+    "rise_dcp": (0.0, 90.0, 40.0),
+}
 
 
 def _number(value: Any, name: str, default: Any) -> float:
@@ -443,10 +460,10 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     an error: it would otherwise make the
     retina of the defaults without a word. So is a value of another kind than its
     default (text, true or false, a list for a number, a number that is not finite) and
-    a list of another length than its default has. Two values are held to what they
-    mean: the distances of ``svp_fall`` and ``dcp_fall`` ascend, and ``zone_cap`` is
-    above 0. Every value comes back as a number or as a tuple of numbers, whatever kind
-    of whole number, list or array it was given as.
+    a list of another length than its default has. Three values are held to what they
+    mean: the distances of ``svp_fall`` and ``dcp_fall`` ascend, ``zone_cap`` is above 0
+    and ``sheet_level`` is a share from 0 to 1. Every value comes back as a number or as
+    a tuple of numbers, whatever kind of whole number, list or array it was given as.
     """
     if params is not None and not isinstance(params, Mapping):
         raise ValueError(
@@ -482,6 +499,11 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
             "Parameter 'zone_cap' of the layer model takes a share above 0 of the zone "
             f"that the engine planned, like {LAYER_PARAMS['zone_cap']}; got "
             f"{merged['zone_cap']}."
+        )
+    if not 0.0 <= merged["sheet_level"] <= 1.0:
+        raise ValueError(
+            "Parameter 'sheet_level' of the layer model is a share from 0 to 1, like "
+            f"{LAYER_PARAMS['sheet_level']}; got {merged['sheet_level']}."
         )
     return merged
 
@@ -1077,10 +1099,35 @@ class Layers:
         )
         return np.maximum(_ramp(beyond_um, start, span), self._far_from_fovea(r))
 
-    @staticmethod
-    def _single_sheet(surfaces: dict[str, np.ndarray]) -> np.ndarray:
-        """Depth (mm) of the middle of the inner nuclear layer, from the surfaces."""
-        return 0.5 * (surfaces["z_ipl_inl"] + surfaces["z_inl_opl"])
+    def _own_depth(
+        self,
+        surfaces: dict[str, np.ndarray],
+        layers: dict[str, np.ndarray],
+        wave: np.ndarray,
+    ) -> np.ndarray:
+        """Depth (mm) of the superficial bed where it has left the single sheet: in the
+        ganglion cell layer, from the surfaces and thicknesses and the noise of its depth."""
+        thin, deeper, from_um, over_um, spread, least, most = self.params["svp_level"]
+        level = thin + deeper * _ramp(_PER_MM * layers["gcl"], from_um, over_um)
+        level = np.clip(level + spread * wave, least, most)
+        return surfaces["z_nfl_gcl"] + level * layers["gcl"]
+
+    def _single_sheet(
+        self,
+        surfaces: dict[str, np.ndarray],
+        layers: dict[str, np.ndarray],
+        x: np.ndarray,
+        y: np.ndarray,
+    ) -> np.ndarray:
+        """Depth (mm) of the single sheet at places, from the surfaces and thicknesses
+        there: the middle of the inner nuclear layer, and with ``sheet_level`` above 0
+        that share of the way from there to the own depth of the superficial bed."""
+        middle = 0.5 * (surfaces["z_ipl_inl"] + surfaces["z_inl_opl"])
+        share = self.params["sheet_level"]
+        if share <= 0.0:
+            return middle
+        own = self._own_depth(surfaces, layers, self.depth_noise(1, x, y))
+        return (1.0 - share) * middle + share * own
 
     @whatever_numpy_reports
     def fall(self, bed: int, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
@@ -1116,9 +1163,12 @@ class Layers:
     def single_sheet(self, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
         """Depth (mm below the inner limiting membrane) of the one sheet on which the
         superficial and the intermediate bed meet at the edge of the avascular zone:
-        the middle of the inner nuclear layer, at any place."""
+        the middle of the inner nuclear layer, at any place, or with ``sheet_level``
+        above 0 that share of the way from there to the depth that the superficial bed
+        has away from the fovea, in the ganglion cell layer."""
         x, y = _places(x, y)
-        return self._single_sheet(self._boundaries(x, y, self._thickness(x, y)))
+        layers = self._thickness(x, y)
+        return self._single_sheet(self._boundaries(x, y, layers), layers, x, y)
 
     @whatever_numpy_reports
     def blend(self, bed: int, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
@@ -1242,8 +1292,10 @@ class Layers:
         cell layer, at its top where that layer is thin and near its bottom where it is
         thick; each a little higher or lower from place to place
         (:meth:`depth_noise`). Towards the edge of the avascular zone the superficial
-        and the intermediate bed meet on one sheet in the middle of the inner nuclear
-        layer (:meth:`single_sheet`, :meth:`blend`). A sheet (0, 1 or 2) of the bed of the
+        and the intermediate bed meet on one sheet, by default in the middle of the inner
+        nuclear layer (:meth:`single_sheet`, :meth:`blend`). With ``sheet_level`` 1 that
+        sheet is the depth that the superficial bed has elsewhere, and the bed stays in
+        the ganglion cell layer. A sheet (0, 1 or 2) of the bed of the
         nerve fibre layer (0) lies at a share of that layer, which moves smoothly where
         the layer has room for one sheet more, and keeps its distances from the two
         borders of the layer. The depth is given also where the bed is not present.
@@ -1259,13 +1311,10 @@ class Layers:
         if bed == 3:
             below, spread = p["dcp_depth"]
             return surfaces["z_inl_opl"] + _UM * (below + spread * wave)
-        one_sheet = self._single_sheet(surfaces)
+        one_sheet = self._single_sheet(surfaces, layers, x, y)
         apart = self._blend(bed, surfaces["z_opl_onl"], np.hypot(x, y))
         if bed == 1:
-            thin, deeper, from_um, over_um, spread, least, most = p["svp_level"]
-            level = thin + deeper * _ramp(_PER_MM * layers["gcl"], from_um, over_um)
-            level = np.clip(level + spread * wave, least, most)
-            own = surfaces["z_nfl_gcl"] + level * layers["gcl"]
+            own = self._own_depth(surfaces, layers, wave)
             return (1.0 - apart) * one_sheet + apart * own
         below, spread = p["icp_depth"]
         of_ipl, of_inl = p["icp_limits"]

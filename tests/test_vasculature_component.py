@@ -51,6 +51,7 @@ from vivarium_eye_vessels.retina import (
     layers,
     network,
     plexus,
+    side_trees,
     wiring,
 )
 from vivarium_eye_vessels.vnv import simulation
@@ -700,7 +701,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 77 and len(defaults["capillaries"]) == 184
+    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 326
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -718,6 +719,39 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
     ):
         for name, default in parameters.items():
             assert isinstance(tree[section][name], list) is isinstance(default, tuple)
+
+
+def test_fields_with_side_trees_have_the_layers_that_belong_to_them() -> None:
+    """The numbers of the side trees belong to layers of their own, five parameters of the
+    layer model that are others than its defaults (``layers.SIDE_TREE_LAYERS``). A
+    simulation whose section of the capillary beds asks for side trees has them in force
+    without a word in its section of the layers. That section always holds every name, so an
+    entry that stands at its default counts as not given, whether a specification writes it
+    or not: one of the five that is written at its default is that of the side trees. What
+    the section holds that is no default stands over them, name by name. Without side trees
+    the section is in force as it is written."""
+    of_side_trees = layers.SIDE_TREE_LAYERS
+    assert len(of_side_trees) == 5
+    assert not any(of_side_trees[name] == layers.LAYER_PARAMS[name] for name in of_side_trees)
+    every_default = configuration_defaults_of(layers.LAYER_PARAMS)
+    another = {"sheet_level": 0.4, "rise_dcp": [0, 80, 40]}
+    as_tuples = {"sheet_level": 0.4, "rise_dcp": (0.0, 80.0, 40.0)}
+    for asked, written, expected in (
+        (1, {}, of_side_trees),
+        (1, every_default, of_side_trees),
+        (1, {"sheet_level": 0.0, "cover": 7}, {**of_side_trees, "cover": 7.0}),
+        (1, another, {**of_side_trees, **as_tuples}),
+        (0, every_default, {}),
+        (0, another, as_tuples),
+    ):
+        _, vasculature = build(
+            retinal_vasculature={"layers": written, "capillaries": {"side_trees": asked}}
+        )
+        in_force = vasculature.layer_params
+        assert in_force == {**layers.LAYER_PARAMS, **expected}, (asked, written)
+        assert list(in_force) == list(layers.LAYER_PARAMS)
+        for name, default in layers.LAYER_PARAMS.items():
+            assert same_form(in_force[name], default), name
 
 
 def test_overrides_of_the_layers_and_of_the_beds_are_held_in_their_own_form() -> None:
@@ -1098,13 +1132,13 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
             "'side_trees' of the capillary beds is a switch and takes 0 or 1",
         ),
         (
-            {"retinal_vasculature": {"capillaries": {"net_life": [12.5, 30]}}},
-            "retinal_vasculature.capillaries.net_life must be a whole number like 12, "
-            "got 12.5",
+            {"retinal_vasculature": {"capillaries": {"side_tree_generations": 6.5}}},
+            "retinal_vasculature.capillaries.side_tree_generations must be a whole number "
+            f"like {bed_params.PARAMS['side_tree_generations']}, got 6.5",
         ),
         (
-            {"retinal_vasculature": {"capillaries": {"side_tree_widest": [2.59]}}},
-            "'side_tree_widest' of the capillary beds takes 2 values",
+            {"retinal_vasculature": {"capillaries": {"side_tree_taper_um": [22.0]}}},
+            "'side_tree_taper_um' of the capillary beds takes 2 values",
         ),
         # the fields of the capillary beds
         (
@@ -1166,7 +1200,8 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
             "vessel_network_observer.capillary_fields, field 0: Parameter 'halo' of the "
             f"capillary beds is a distance from 0 mm up, like {HALO}; got -0.5",
         ),
-        # a field with side trees: with stems only, and on short drawn pieces
+        # a field with side trees: with stems only, on short drawn pieces, with a halo
+        # that holds a whole tree and with numbers by which its trees and lines are laid
         (
             {
                 "retinal_vasculature": {"capillaries": {"side_trees": 1, "stems": 0}},
@@ -1184,6 +1219,23 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
             "vessel_network_observer.capillary_fields, field 0: Parameter 'tree_piece' "
             "of the capillary beds is at most 0.017 mm where a field is built with side "
             "trees",
+        ),
+        (
+            {
+                "retinal_vasculature": {"capillaries": {"side_trees": 1, "halo": 0.5}},
+                "observer": {"capillary_fields": [0.0, 0.0, 1.0]},
+            },
+            "vessel_network_observer.capillary_fields, field 0: Parameter 'halo' of the "
+            "capillary beds is 0.5 mm, and a side tree reaches up to "
+            f"{bed_params.PARAMS['side_tree_farthest']} mm from its port",
+        ),
+        (
+            {
+                "retinal_vasculature": {"capillaries": {"side_trees": 1, "line_cell": 0.0}},
+                "observer": {"capillary_fields": [0.0, 0.0, 1.0]},
+            },
+            "vessel_network_observer.capillary_fields, field 0: Parameter 'line_cell' of "
+            "the rule of a bed in lines is above 0; got 0.0",
         ),
         (
             {
@@ -1559,6 +1611,62 @@ def test_the_two_sections_say_how_a_field_is_built(with_fields: SimpleNamespace)
             low, high = layer_grid[axis].min(), layer_grid[axis].max()
             assert centre - reach - step < low <= centre - reach + 1e-9
             assert centre + reach - 1e-9 <= high < centre + reach + step
+
+
+def test_the_side_trees_of_an_eye_serve_all_of_its_fields(tmp_path: Path) -> None:
+    """A simulation writes its fields with side trees where the section of the capillary beds
+    asks for them, on the layers that belong to side trees with what the section of the
+    layers says over them. The side trees of the eye are grown once, for the first field, and
+    serve the others.
+
+    Each field is, to the last bit and to the last entry of its description, the network that
+    ``capillaries.network`` builds of that field with the same parameters and layers, of the
+    growth state and the node table of the eye and with a forest that is grown anew. The eye
+    has a fine mesh with half axes of 1.8 and 1.6 mm about its fovea, so that its side trees
+    are few, and its fields a halo that is just as wide as a side tree reaches."""
+    fields_listed = [0.1, 0.0, 0.4, 0.9, 0.5, 0.3]
+    of_beds = {"side_trees": 1, "margin": 0.1, "halo": 0.6, "side_tree_farthest": 0.6}
+    sim, vasculature = build(
+        plexus_parameters={**COARSE_PLEXUS, "fine_axes": [1.8, 1.6]},
+        observer={"output_directory": str(tmp_path), "capillary_fields": fields_listed},
+        retinal_vasculature={"layers": LAYER_OVERRIDES, "capillaries": of_beds},
+    )
+    assert vasculature.capillary_params == {**bed_params.PARAMS, **of_beds}
+    simulation.run_development(sim)
+    grown_trees = []
+    with pytest.MonkeyPatch.context() as patched:
+        grow = side_trees.grow
+
+        def counted(*args: Any, **kwargs: Any) -> Any:
+            grown_trees.append(grow(*args, **kwargs))
+            return grown_trees[-1]
+
+        patched.setattr(side_trees, "grow", counted)
+        sim.finalize()
+    (forest,) = grown_trees
+    assert sorted(path.name for path in tmp_path.iterdir()) == sorted(
+        eye_files(SEED) + field_files(SEED, 0) + field_files(SEED, 1)
+    )
+
+    state, table = vasculature.state, vasculature.vessel_nodes()
+    of_layers = capillaries.eye_layers(state, LAYER_OVERRIDES, of_beds)
+    plan = wiring.eye_plan(state, table, of_beds, of_layers)
+    for number in range(2):
+        x, y, side = fields_listed[3 * number : 3 * number + 3]
+        written = interchange.load(tmp_path / f"capillaries_seed{SEED}_field{number}")
+        interchange.validate(*written)
+        expected = capillaries.network(state, table, (x, y), side, plan=plan)
+        for table_written, table_expected in zip(written[:2], expected[:2]):
+            pd.testing.assert_frame_equal(table_written, table_expected, check_exact=True)
+        assert written[2] == expected[2]
+        for name, surface in expected[3].items():
+            np.testing.assert_array_equal(written[3][name], surface)
+        said = written[2]["side_trees"]
+        assert said["forest"]["tree_nodes"] == len(forest.x) > 2_000
+        assert said["field"]["pieces_saved"] > 50
+        in_force = written[2]["parameters"]["layers"]["parameters"]
+        assert (in_force["sheet_level"], in_force["length_dcp"]) == (1.0, 15.0)
+        assert written[2]["flow"]["solved"] is False
 
 
 def test_asking_for_fields_changes_nothing_else_that_is_written(

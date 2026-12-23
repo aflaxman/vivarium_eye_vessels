@@ -30,7 +30,10 @@ of each quantity (``capillary_anatomy.TARGETS``). In this order:
 2. **The eyes of the package.** Every eye as a field of 3 mm at the fovea and as one of
    4 mm at (0.5, 0), with every row of its node table drawn, and again with the rule of
    kept segments and stems; with the flow solved. Each quantity is read on the field
-   that its definition names.
+   that its definition names. **No field of a report has side trees**, here and in the
+   steps below, whatever the default of the beds is (``WITHOUT_SIDE_TREES``): the rows
+   were set on beds without them, and several read the drawn vessels or the capillaries
+   by their roles, of which a piece of a side tree is neither.
 3. **Reach and cost.** Every field is built a second time with less tissue about it (a
    halo of 0.6 mm), and the place of the innermost vessel that differs says how far
    the rules of the beds reached into what that smaller build saved. That is a reach
@@ -137,6 +140,8 @@ DEFAULT_DIRECTORY = "vnv_capillary_report"
 # parameter ``stems``.
 EVERY_ROW, STEMS = "every row drawn", "kept segments and stems"
 TABLES = {EVERY_ROW: 0, STEMS: 1}
+# Every field of a run is built with this parameter of the beds, whatever its default is.
+WITHOUT_SIDE_TREES = {"side_trees": 0}
 # mm: the halo with which a field is built a second time, to see how far the rules
 # reach from it; what the largest such reach is to leave of the halo with which a field
 # is built by default; and how much wider than that default the halo is with which the
@@ -2047,7 +2052,7 @@ def _one_field(
     (``wider.differ``) and how deep in what is saved the farthest of them lies, from
     the edge of the box of the default build (``wider.reach_mm``; NaN for none)."""
     centre = named.centre_of(eye[0]["anat"])
-    params = {"stems": TABLES[rule]}
+    params = {**WITHOUT_SIDE_TREES, "stems": TABLES[rule]}
     built = build(eye, centre, named.side, params, layers)
     found = measure(built.net, eye[1])
     cost: dict[str, Any] = {
@@ -2103,10 +2108,10 @@ def evaluate(
     """Measure the capillary beds of several eyes and, with a directory, write the
     report (:func:`write_report`).
 
-    ``seeds`` are the eyes. Each is built as every field of ``fields`` under every
-    rule of ``tables``, and the first ``far_eyes`` of them (all, by default) as the
-    ``far_fields``, under every rule as well; the first eye also, under the first
-    rule, as every far field that shows the cover of the deeper beds (C7), with a
+    ``seeds`` are the eyes. Each is built, without side trees, as every field of
+    ``fields`` under every rule of ``tables``, and the first ``far_eyes`` of them (all, by
+    default) as the ``far_fields``, under every rule as well; the first eye also, under the
+    first rule, as every far field that shows the cover of the deeper beds (C7), with a
     critical thickness two standard deviations above the mean (:func:`thick_layers`).
     ``networks`` is a directory with networks of another maker in the exchange
     format and ``measured`` the report of the measurement that was made on them
@@ -2159,6 +2164,7 @@ def evaluate(
         "fields": [named.name for named in fields],
         "far_fields": [named.name for named in far_fields],
         "tables": rules,
+        **WITHOUT_SIDE_TREES,
         "reach_halo": reach_halo,
         "default_halo": default_halo,
         "wider_halo": wider_halo,
@@ -2196,6 +2202,7 @@ def evaluate(
                 "package_version": network.package_version(),
                 "measured_by": measured_by,
                 "built_by": built_by,
+                **WITHOUT_SIDE_TREES,
                 "stems": TABLES[rule],
                 "reach_halo": None if thick else reach_halo,
                 "wider_halo": wider_halo if number == 0 and not thick else None,
@@ -2594,6 +2601,7 @@ def summary_markdown(evaluation: Evaluation) -> str:
         f"- eyes: seeds {', '.join(str(seed) for seed in settings.get('seeds', []))}",
         f"- fields: {'; '.join([*settings.get('fields', []), *settings.get('far_fields', [])])}",
         f"- what a network draws of the node table: {'; '.join(settings.get('tables', []))}",
+        "- side trees: none, in every field, whatever the default of the beds is",
         _made_with(settings),
         f"- the machine had {settings.get('load_at_the_start')} at the start and "
         f"{settings.get('load_at_the_end')} at the end",
@@ -2822,8 +2830,8 @@ def main(
     resume: bool,
     output_dir: str,
 ) -> None:
-    """Grow eyes, build fields of them with their capillary beds, measure them and write
-    what was found beside the value of every quantity, row by row.
+    """Grow eyes, build fields of them with their capillary beds, without side trees,
+    measure them and write what was found beside the value of every quantity, row by row.
 
     The numbers are diagnostics: there is no sum of them, and none is to be made.
     """

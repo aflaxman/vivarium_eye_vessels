@@ -128,9 +128,12 @@ NAME_THE_SIDE_TREES = {
     "drawn vessels, and names it where it refuses",
     "retina/capillaries.py": "a field reads the parameter, names it where it refuses, "
     "and writes the key of a description",
-    "octa/dataset.py": "a data set says by the key of a description which of its "
-    "networks were built with side trees: in a column of its scans, under the same name "
-    "in the row of a scan, and in its README",
+    "octa/dataset.py": "a data set grows its eyes with side trees unless its params say "
+    "otherwise, and says by the key of a description which of its networks were built "
+    "with them: in a column of its scans, under the same name in the row of a scan, and in "
+    "its README",
+    "vnv/capillary_report.py": "the report asks for every field without side trees by the "
+    "name of the parameter, whatever its default is",
 }
 
 
@@ -216,7 +219,7 @@ def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() 
     of the beds reach the side trees through a field, or not at all. The places and the
     fields of a box read neither the module nor a parameter of the trees or of the lines.
     The package loads some modules by their names, so the strings of the sources are
-    read as well: beside the module itself four sources hold the name in a string that
+    read as well: beside the module itself five sources hold the name in a string that
     is no docstring, as the name of the parameter of the beds that asks for side trees
     or of the key under which the description of a network says what became of them
     (``NAME_THE_SIDE_TREES``), and no string of a source is the name by which the module

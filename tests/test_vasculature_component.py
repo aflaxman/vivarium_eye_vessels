@@ -9,7 +9,8 @@ with their capillary beds. One coarse eye is grown with two small fields, and wh
 written of each is held to the network that the package builds of that field by itself;
 a second, of the longest seed whose field files can be named, is grown with one field.
 The shipped specification asks for no field: its run writes the files that it wrote
-before the package had capillary beds, and no other.
+before the package had capillary beds, and no other. Where one is listed there, its
+network has side trees, which that specification asks for.
 """
 
 import json
@@ -1936,12 +1937,16 @@ def test_helpers_step_the_default_specification() -> None:
 
 
 def test_default_specification_states_the_defaults_of_the_engine() -> None:
-    """The spec repeats a few engine parameters for its readers; they must not drift."""
+    """The spec repeats a few engine parameters for its readers; they must not drift. One
+    value of it is no default: a field that is listed there is built with side trees, which
+    the parameters of the capillary beds leave out."""
     with open(simulation.DEFAULT_SPEC) as f:
         section = yaml.safe_load(f)["configuration"]["retinal_vasculature"]
     assert section["plexus"], "the spec shows the parameters a user is likely to change"
     defaults = RetinalVasculature.CONFIGURATION_DEFAULTS["retinal_vasculature"]
     assert set(section) <= set(defaults)
+    assert section.pop("capillaries") == {"side_trees": 1}
+    assert defaults["capillaries"]["side_trees"] == bed_params.PARAMS["side_trees"] == 0
     for name, value in section.items():
         stated = value if isinstance(value, dict) else {name: value}
         engine = defaults[name] if isinstance(value, dict) else defaults
@@ -2136,8 +2141,8 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
 
     What has grown with the beds is the complete specification that the command writes
     beside a run: its sections of the layers and of the beds hold the names of the two
-    dictionaries, every one and no other, each with its default, and its list of fields
-    is empty."""
+    dictionaries, every one and no other, each with its default but for the side trees that
+    the shipped specification asks for, and its list of fields is empty."""
     observer = shipped.spec["configuration"]["vessel_network_observer"]
     assert observer["capillary_fields"] == []
     results = simulate_run(simulation.DEFAULT_SPEC, tmp_path)
@@ -2151,7 +2156,7 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
     ]
     for section, defaults in (
         ("layers", layers.LAYER_PARAMS),
-        ("capillaries", bed_params.PARAMS),
+        ("capillaries", {**bed_params.PARAMS, "side_trees": 1}),
     ):
         assert sorted(component[section]) == sorted(defaults), section
         assert component[section] == json.loads(json.dumps(defaults)), section
@@ -2170,17 +2175,43 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
     assert list(metadata) == DESCRIPTION_OF_AN_EYE
 
 
-def test_simulate_run_writes_the_network_of_a_field_that_a_specification_asks_for(
+def test_the_side_trees_of_the_shipped_specification_change_no_file_of_its_run(
     tmp_path: Path,
 ) -> None:
-    """A specification that lists one field: the run writes the two files of the eye and
-    the four of the field. They are a network of the exchange format, which reads back
-    and passes its rules, and it is the network that the package builds of that field of
-    the eye of the seed in this process."""
+    """The shipped specification asks for side trees and lists no field that would have
+    them. Its run writes, byte for byte, the files of the same specification without that
+    section, on a coarse plexus here, so that both take seconds."""
     with open(simulation.DEFAULT_SPEC) as f:
         spec = yaml.safe_load(f)
     settings = spec["configuration"]
     settings["retinal_vasculature"]["plexus"].update(COARSE_PLEXUS)
+    written = {}
+    for name in ("as_shipped", "without_the_section"):
+        directory = tmp_path / name
+        directory.mkdir()
+        path = directory / "model.yaml"
+        path.write_text(yaml.safe_dump(spec))
+        written[name] = {
+            file.name: file.read_bytes() for file in simulate_run(path, directory).iterdir()
+        }
+        settings["retinal_vasculature"].pop("capillaries", None)
+    assert sorted(written["as_shipped"]) == eye_files(settings["randomness"]["random_seed"])
+    assert written["as_shipped"] == written["without_the_section"]
+
+
+def test_simulate_run_writes_the_network_of_a_field_that_a_specification_asks_for(
+    tmp_path: Path,
+) -> None:
+    """The shipped specification with one field listed: the run writes the two files of the
+    eye and the four of the field. They are a network of the exchange format, which reads
+    back and passes its rules, and it is the network with side trees that the package builds
+    of that field of the eye of the seed in this process. The eye has a coarse plexus and a
+    small fine mesh, so that its side trees are few."""
+    with open(simulation.DEFAULT_SPEC) as f:
+        spec = yaml.safe_load(f)
+    settings = spec["configuration"]
+    of_the_plexus = {**COARSE_PLEXUS, "fine_axes": [1.8, 1.6]}
+    settings["retinal_vasculature"]["plexus"].update(of_the_plexus)
     centre, side = (0.0, 0.0), 0.5
     settings["vessel_network_observer"]["capillary_fields"] = [*centre, side]
     path = tmp_path / "with_a_field.yaml"
@@ -2197,14 +2228,15 @@ def test_simulate_run_writes_the_network_of_a_field_that_a_specification_asks_fo
     interchange.validate(nodes, segments, meta, layer_grid)
     assert meta["seed"] == seed and meta["format_version"] == interchange.FORMAT_VERSION
     assert meta["field"]["centre"] == list(centre) and meta["field"]["side"] == side
-    assert (segments["kind"] == interchange.CAPILLARY).sum() > 5000
+    assert (segments["kind"] == interchange.CAPILLARY).sum() > 2000
+    assert meta["side_trees"]["field"]["pieces_saved"] > 500
 
-    state = plexus.run(seed, COARSE_PLEXUS)
+    state = plexus.run(seed, of_the_plexus)
     table = network.vessel_network(state, seed)
     pd.testing.assert_frame_equal(
         network.load_network(results / f"vessel_network_seed{seed}.parquet"), table
     )
-    expected = capillaries.network(state, table, centre, side)
+    expected = capillaries.network(state, table, centre, side, {"side_trees": 1})
     pd.testing.assert_frame_equal(nodes, expected[0], check_exact=True)
     pd.testing.assert_frame_equal(segments, expected[1], check_exact=True)
     assert meta == expected[2]

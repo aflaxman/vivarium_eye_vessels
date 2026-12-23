@@ -60,9 +60,11 @@ def test_default_specification_asks_for_no_field_of_the_capillary_beds() -> None
     """The default model writes the arterioles and venules of its eye. It shows the
     option that adds the vessels of a field in depth, with their capillary beds, and
     lists no field, which is the default of the option: what its run writes is what it
-    wrote before the package had capillary beds."""
+    wrote before the package had capillary beds. Whoever lists a field there gets it with
+    side trees."""
     configuration = yaml.safe_load(DEFAULT_SPECIFICATION.read_text())["configuration"]
     assert configuration["vessel_network_observer"]["capillary_fields"] == []
+    assert configuration["retinal_vasculature"]["capillaries"] == {"side_trees": 1}
     defaults = VesselNetworkObserver.CONFIGURATION_DEFAULTS["vessel_network_observer"]
     assert defaults["capillary_fields"] == []
 

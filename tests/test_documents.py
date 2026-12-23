@@ -20,6 +20,12 @@ and file by file, are held against the suite in the same way: a test that is add
 without its count in the documents fails here. And the three commands with which the
 documents run the suite as three processes are collected as they are written: each
 runs the number of tests that is given for it, and together they run every test once.
+
+``CLAUDE.md`` is the guide for whoever works in the repository. It is read whole at the
+start of every session and is short for that: it names what is where and leaves the rest
+to the documents. So it has a bound, its map of the code has a line for every module, and
+the sections, the files and the pins that it names are there. The rules on the use of
+data that have no exception stand in it, in ``README.rst`` and in ``docs/validation.md``.
 """
 
 import functools
@@ -44,6 +50,7 @@ README = REPOSITORY / "README.rst"
 MODEL = REPOSITORY / "docs" / "model.md"
 VALIDATION = REPOSITORY / "docs" / "validation.md"
 NOTES = REPOSITORY / "CLAUDE.md"
+PACKAGE = REPOSITORY / "src" / "vivarium_eye_vessels"
 
 # A block of Python in the page: the directive, an empty line, and the lines that are
 # indented under it.
@@ -486,6 +493,7 @@ COUNTED_IN_THE_MODEL = {
         "fields",
         "beds",
         "side_trees",
+        "lines",
         "places",
         "nerve_fibre",
         "capillaries",
@@ -682,3 +690,123 @@ def test_the_three_processes_that_the_documents_name_run_every_test_once() -> No
     by_two = [test for test, times in run_by.items() if times > 1]
     assert not by_two, by_two[:3]
     assert set(run_by) == set(collected())
+
+
+########################################################
+# The guide for whoever works in the repository        #
+########################################################
+
+# How many bytes the guide may have.
+MOST_BYTES_OF_THE_GUIDE = 35_000
+# The part of the map of the code on one directory of the package, which begins with the
+# name of the directory in bold and ends where the next begins.
+PART_OF_THE_MAP = re.compile(r"^\*\*`(\w+)/`(.*?)(?=^\*\*`|\Z)", re.MULTILINE | re.DOTALL)
+# The sections that the guide names of a document, one after the other after its name, as
+# in "`docs/model.md`, 9, 10 and 12.14", and those that it names without the document:
+# of the two longest parts of the model and of the part of the validation on pictures.
+SECTIONS_NAMED = re.compile(
+    r"`docs/(model|validation)\.md`, (?:section )?((?:\d+(?:\.\d+)?(?:, | and | to )?)+)"
+)
+SECTION_NAMED_ALONE = re.compile(r"(?<![\d.])(1[23]\.\d{1,2}|7\.[89])(?![\d.])")
+# A file that the guide names by its place: in the repository or in the package.
+A_PLACE = re.compile(r"`((?:docs|tests|retina|octa|vnv|components)/[\w./]+\.\w+)`")
+# In the table of what is held as it is: names of pins, and the files that hold them.
+PINS_OF_FILES = re.compile(r"((?:`[A-Z_]+`(?:, )?)+) \(((?:`test_\w+\.py`(?:, )?)+)\)")
+
+
+def test_the_guide_is_short_and_has_a_line_for_every_module() -> None:
+    """The guide has at most the bytes of its bound. Its map of the code names, directory
+    by directory, the modules that are there and no other, and the modules of the beds in
+    the order in which they stand on each other, which their own test holds: a module
+    that is added gets its line."""
+    notes = NOTES.read_text(encoding="utf-8")
+    assert len(notes.encode("utf-8")) <= MOST_BYTES_OF_THE_GUIDE, (
+        "the guide is read whole at the start of every session: what it has beyond its "
+        "bound belongs into the documents"
+    )
+    (where,) = re.findall(r"^## Where things are\n(.*?)^## ", notes, re.M | re.S)
+    parts = dict(PART_OF_THE_MAP.findall(where))
+    directories = {path.parent.name for path in PACKAGE.glob("*/__init__.py")}
+    assert set(parts) == directories == {"retina", "octa", "vnv", "components"}
+    for directory, part in parts.items():
+        modules = {path.name for path in (PACKAGE / directory).glob("*.py")}
+        assert set(re.findall(r"`(\w+\.py)`", part)) == modules - {"__init__.py"}, directory
+
+    of_the_beds = (REPOSITORY / "tests" / "test_retina_bed_modules.py").read_text("utf-8")
+    (order,) = re.findall(r"^ORDER = \((.*?)^\)", of_the_beds, re.M | re.S)
+    names = re.findall(r'"(\w+)"', order)
+    listed = re.findall(r"^- `(\w+)\.py`", parts["retina"], re.M)
+    assert len(names) >= 13 and listed[-len(names) :] == names
+
+
+def test_the_sections_and_the_files_that_the_guide_names_are_there() -> None:
+    """What the guide does not say it leaves to a section of ``docs/model.md`` or of
+    ``docs/validation.md`` that it names by its number, and it names files by their
+    places. Every such section is a heading of its document, and every such file is
+    there: a section that is renumbered, or a file that is moved, takes the guide with
+    it."""
+    notes = " ".join(NOTES.read_text(encoding="utf-8").split())
+    headings = {
+        name: set(re.findall(r"^#{2,3} (\d+(?:\.\d+)?)", path.read_text("utf-8"), re.M))
+        for name, path in (("model", MODEL), ("validation", VALIDATION))
+    }
+    named = {
+        (document, number)
+        for document, numbers in SECTIONS_NAMED.findall(notes)
+        for number in re.findall(r"\d+(?:\.\d+)?", numbers)
+    }
+    alone = set(SECTION_NAMED_ALONE.findall(notes))
+    named |= {("validation" if n.startswith("7.") else "model", n) for n in alone}
+    assert len(named) > 25
+    absent = {(document, n) for document, n in named if n not in headings[document]}
+    assert not absent, sorted(absent)
+
+    places = set(A_PLACE.findall(notes))
+    assert len(places) > 15
+    lost = {
+        place
+        for place in places
+        if not (REPOSITORY / place).is_file() and not (PACKAGE / place).is_file()
+    }
+    assert not lost, sorted(lost)
+
+
+def test_the_pins_that_the_guide_names_are_there() -> None:
+    """The table of what is held as it is names stored numbers and digests, each with the
+    test file that has it. Each stands there under its name, so that whoever moves one
+    finds it by the table."""
+    rows = table_under(NOTES.read_text(encoding="utf-8"), "| Held | Pin, in `tests/` |")
+    found = 0
+    for held, cell in rows:
+        pins = PINS_OF_FILES.findall(cell)
+        assert pins and PINS_OF_FILES.sub("", cell).strip(", ") == "", held
+        for names, files in pins:
+            for file in re.findall(r"`(\w+\.py)`", files):
+                source = (REPOSITORY / "tests" / file).read_text(encoding="utf-8")
+                for name in re.findall(r"`(\w+)`", names):
+                    assert re.search(rf"^{name}(: [^=\n]+)? = ", source, re.M), (file, name)
+                    found += 1
+    assert found >= 20
+
+
+# What the documents say of ROSE without an exception, each in words that all of them use.
+RULES_WITHOUT_EXCEPTION = (
+    r"o ROSE image or label (?:enters|goes into) th",
+    r"umbers measured on ROSE [^.]*?may be published, with a citation of the data ?set",
+    r"etwork weights trained or fine-tuned on ROSE are not distributed",
+    r"ommercial use, by anyone, needs the permission of the ",
+)
+
+
+def test_the_rules_on_the_use_of_data_stand_wherever_they_are_told() -> None:
+    """The rules for data that its authors release on request have no exception, and
+    whoever reads one document alone has to meet them there: the guide, the page and the
+    section on the data each say every one of them. ``.gitignore``, which names the
+    archives, sends to the guide for them, by the heading that they have there."""
+    for document in (NOTES, README, VALIDATION):
+        text = " ".join(document.read_text(encoding="utf-8").split())
+        for rule in RULES_WITHOUT_EXCEPTION:
+            assert re.search(rule, text), (document.name, rule)
+    ignored = (REPOSITORY / ".gitignore").read_text(encoding="utf-8")
+    assert "(CLAUDE.md, Data Use Rules)" in ignored
+    assert "\n## Data Use Rules\n" in NOTES.read_text(encoding="utf-8")

@@ -1,466 +1,157 @@
 **Unreleased**
 
- - Five forms of the OCTA instrument, each off by default, and a
-   seventh preset that has them on, ``plex_3mm_matched``. With every
-   form off no picture, no map and no label changes, not by a bit, and
-   the six presets that there were have the digests that they had. The
-   tests hold that by the stored digests of the presets, of the
-   pictures of one shot of each and of the labels of three shots, and
-   by stored numbers of the maps before the display, to 1e-6
+ - Side trees by one rule for every size, a superficial bed in lines
+   between them, five forms of the OCTA instrument, and a preset,
+   ``plex_3mm_matched``, whose numbers were chosen together with those
+   of the vessels on published pictures. ``octa_dataset`` makes all of
+   it unless it is told otherwise: ``octa_dataset OUT --eyes 0-9`` is a
+   whole command
 
-   - **The forms** (``octa/presets.py``, ``octa/motion.py``,
-     ``octa/acquire.py``, ``octa/scene.py``). ``Motion.drift_um``,
-     ``Motion.drift_even`` and ``Motion.drift_back``: the eye never lies
-     still, and every B-scan of a volume lies a little aside of the one
-     before it. ``motion.plan`` adds a walk to what the events displace:
-     its step from one B-scan to the next in um, root mean square along
-     an axis; the B-scans over which the steps are evened; the share of
-     a displacement that is taken back at every B-scan; and its mean over
-     the volume taken away. The setting ``motion`` of a scan is a factor
-     on it. Its numbers come from a generator of their own, so the
-     events, the raises and the blinks of a seed are what they were.
-     ``Display.background_most`` (V): with it above 0 a background that a
-     display takes away is the mean of the picture held at that level.
-     ``Display.background_wide``, a share and a length in um: beside its
-     local background a picture loses that share of its mean over this
-     wider reach. ``Preset.gaps``, a new record ``Gaps`` of five numbers:
-     a thin vessel shows no flow where no red cell passed in any of its
-     looks (``acquire.share_in_gaps``, ``acquire.with_gaps``), by a
-     random field of every volume from a stream of its own (``gaps``,
-     7010), laid on the cells before anything is projected.
-     ``SlabRule.fade``, a share and two places: a slab shows what lies
-     near its bottom more weakly (``Slab.left_by_fade``). Each number is
-     refused by its name where its record is made: a share outside its
-     range, a length above 256 pixels, a fade whose places do not follow
-     each other; and by the scan a drift whose step is longer than an
-     A-scan may be displaced
-   - **What knows them.** The record of a shot names them (``forms``),
-     and so do ``run.json`` and ``dataset.json`` of a data set, whose
-     README says which preset has which form on; a params file gives the
-     gaps of a preset (``gaps``), and a slab that it adds needs no
-     ``fade``. The format version of a data set stays 1, since none has
-     been passed on. A data set that the code before this change began,
-     and that is not closed, is not closed by this code: its ``run.json``
-     lacks the forms, which the closing step says by their names.
-     ``digest(preset)`` leaves a form out where it is off. The labels
-     expect of a vessel what the fade of its slab leaves, and of the gaps
-     what they leave in the mean of all scans: where the gaps take much,
-     ``visible_<slab>`` is not the most that a scan can show. They follow
-     a drift as every displacement, and no background that a display
-     takes away, as before. ``truth.shown`` does not follow the gaps: they
-     are an event of one scan. What a scan shows before its display in the
-     lines that nothing touched is what it was without motion, but that
-     the gaps carry a displacement one line further; with a drift nearly
-     every line is displaced
-   - **Scans in which every line moved** (``octa/labels.py``,
-     ``octa/raster.py``, ``octa/acquire.py``, ``octa/dataset.py``). The
-     lines, the strokes and the calibres of a label were drawn part after
-     part, a part being the A-scans with one shift, and a drift makes about
-     as many parts as a picture has lines. All parts are drawn at once now,
-     each piece in the window of each part that can show it
-     (``raster.Windows``): the same labels to the byte, in 13 s in the
-     place of 66 s for a scan of 3 mm with 144 parts. A volume of which
-     more than half of the A-scans are displaced
-     (``acquire.mostly_displaced``) reads the whole fine grid once and has
-     its scene keep nothing, and whether a scene of a data set keeps for
-     beams goes by the size of its cells and not by what the first scan
-     had it keep. The README of a data set took a scan that did not move
-     for some of its lines of code, and they ended in an ``IndexError``
-     where there was none: for a data set in which every scan moved it has
-     lines now that read the label of a slab and the hard label of the
-     truth where ``shift_px`` says that the A-scans read, with a sentence
-     on what lies where (``docs/model.md``, 13.8 and 13.11)
-   - **A measure** (``vnv/octa_measures.py``). ``line_wander(img, apart,
-     quarters)``: how far the rows of a picture lie aside of the rows some
-     lines above and below them, along the rows and across them, as far as
-     parts of a row that hold separate tissue have it in common. It is
-     none of the 123 of ``QUANTITIES`` (``docs/validation.md``, 7.1)
-   - **The preset** ``plex_3mm_matched``, the last of ``PRESETS`` (number
-     6), is ``plex_3mm`` with 23 numbers set anew. Twenty of them are of
-     one search over the settings of capillary beds and of a camera
-     together, which held rendered fields against five published pictures
-     of a PLEX Elite 9000 at 3 x 3 mm (Sacconi et al. 2020, Singer et al.
-     2020, Terheyden et al. 2020, Kawai et al. 2021, Zheng et al. 2026,
-     each under CC BY 4.0; numbers of them alone are in the package); two
-     numbers of its drift were read on the rows of the same pictures, and
-     the third is assumed. They stand in one table of
-     ``octa/presets.py``. They are start values and no measurement of the
-     device. The search was made outside the package, with vessels that
-     the package does not build, and its camera dimmed the deeper beds by
-     their bed, where the preset has a fade by depth, which on the beds of
-     the package takes less beside the dark centre (``docs/model.md``,
-     13.3). No picture of the preset was held against the five, and its
-     deep slabs were not looked at. ``NOT_CLAIMED`` says so in four lines
-     more (20 now). ``EVIDENCE`` has 95 entries for it and 583 in all; a
-     form that is off has none. The documents and the README of a data
-     set say of the one measurement of pictures against real ones
-     (``docs/validation.md``, 7.8) that it is of pictures of the package
-   - **Mended beside them**: the labels of a scan whose exported picture
-     has fewer pixels than A-scans, which a params file can ask for,
-     ended in an ``IndexError`` where a displaced B-scan held the centre
-     of no pixel. Nothing is drawn of such a part now. And the closing
-     step of a data set whose ``run.json`` names a preset that the package
-     does not have, as other code can write it under the same version,
-     ended in a ``KeyError``: it refuses the data set by the name of the
-     preset
-   - **Moved**: the bound of the Gaussian filters, 256 pixels, from
-     ``octa/compose.py`` to ``octa/presets.py``, whose records refuse two
-     lengths by it. The names that the modules give to others are 169, of
-     which six are new
-   - **Tests and documents.** 170 tests more (5046, of which 2124 are of
-     the instrument and its measures). ``tests/test_octa_forms.py``
-     holds each form against its rule worked out a second time, the
-     forms through whole scans of one and of two volumes and past
-     displaced lines, the labels and the data set's volume of what a
-     scan could show, the refusals and the digests;
-     ``tests/test_octa_motion.py`` holds the walk of a drift; the tests
-     of the modules know the seventh preset, and those of
-     ``octa_dataset`` hold what the params of a run make of the forms,
-     what the README of a data set says of them and its lines where
-     every scan moved. ``docs/model.md``, sections 13.3 and 13.5, has
-     the forms and the preset
+   - **For whoever used** ``side_trees`` **before**: a field with
+     ``side_trees`` 1 is another network now. The generator of side
+     trees and the net between them that the package had are gone, with
+     their parameters (``side_tree_port_every``, ``side_tree_apart``,
+     ``side_tree_served``, ``side_tree_lumen_length``,
+     ``side_tree_sprout_every`` and the twelve ``net_*``): params that
+     name one are refused. ``side_tree_widest`` is one number where it
+     was two. ``side_trees.lumens``, ``cut`` and ``crossing``,
+     ``places.SideTrees`` and ``places.superficial_pathways`` are gone.
+     Plans and fields of the two states do not go together
+   - **The side trees** (``retina/side_trees.py``, written anew). The
+     drawn vessels branch on down to capillaries by one rule: vessels go
+     on to the avascular zone, the other ends of drawn vessels go on,
+     branches of up to 1.76 mm fill the wide free places and part at
+     their ends, places that are still far from a vessel get a branch,
+     and small branches of 0.06 to 0.26 mm leave at uneven distances.
+     They run on curves, keep from each other and thin from fork to
+     fork, and no vessel thins towards its end in one step
+   - **The bed in lines** (``retina/lines.py``, new). Between arteries
+     and veins the superficial capillaries of such a field are laid as
+     lines: a noise that is filtered to the direction from artery to vein
+     and to the distance that the length asked for gives. They stand on
+     the vessels at both ends, go on from the ends of branches and leave
+     the plane for the intermediate bed
+   - **The drawn vessels of such a field** (``wiring``, a third rule,
+     ``drawn_with_side_trees``) wind up to 0.06 mm beside the segments of
+     the node table, have lumens of their own and thin towards their ends
+     and the avascular zone. ``EyePlan.x``, ``y`` and ``radius`` say
+     where a row stands; ``tree_node`` and ``tree_segment`` of a network
+     name the row that a node or a piece is of, not a place. The layer
+     model has a parameter more, ``sheet_level``, and five of its
+     parameters have values that belong to side trees
+     (``layers.SIDE_TREE_LAYERS``), which a field takes where none is
+     given. The terminal ring lies on the line at which the vessels
+     arrive and has gaps (``ring_lumen`` is new)
+   - **Parameters.** The beds have 326 (432 numbers), 96 of them
+     ``side_tree_*`` and 63 ``line_*``, the layers 78, and a model
+     specification can set 569. ``tissue.STREAMS`` has 52 uses, fifteen
+     of them of side trees and lines (52040 to 52054); 52020 to 52024 are
+     not given out again. A field with side trees refuses ``stems`` 0, a
+     ``tree_piece`` above 0.017 mm, a ``halo`` below
+     ``side_tree_farthest`` (1.4 mm) and numbers with which nothing can
+     be laid, by the name of the parameter and before an eye is read
+   - **Defaults.** ``octa_dataset``, ``octa.dataset.write_dataset`` and
+     ``scene_of`` take ``plex_3mm_matched`` and the field at the fovea
+     where they are not told, and grow an eye with side trees;
+     ``capillaries: {side_trees: 0}`` in the params gives the grown bed.
+     ``run.json`` says which was built; a data set of grown eyes that does
+     not say it was begun by other code and is not closed. The shipped
+     model specification asks for side trees in a field that is added to
+     its list. ``PARAMS["side_trees"]`` stays 0: ``capillaries.network``
+     and a specification without that entry build what they built, and
+     ``vnv_capillary_report`` builds without side trees whatever a default
+     is
+   - **Five forms of a preset**, each off by default
+     (``octa/presets.py``, ``motion.py``, ``acquire.py``, ``scene.py``).
+     ``Motion.drift_um``, ``drift_even`` and ``drift_back``: every B-scan
+     lies a little aside of the one before it. ``Display.background_most``
+     and ``Display.background_wide``: the level at which a background
+     holds the picture, and a second background over a wider reach.
+     ``Preset.gaps`` (a record ``Gaps``): a thin vessel shows no flow
+     where no red cell passed in any of its looks. ``SlabRule.fade``: a
+     slab shows what lies near its bottom more weakly. The record of a
+     shot, ``run.json`` and ``dataset.json`` name them, the labels follow
+     them as far as ``docs/model.md``, 13.7, says, and each number is
+     refused by its name where nothing can be computed with it
+   - **The preset** ``plex_3mm_matched``, the seventh, is ``plex_3mm``
+     with 23 numbers set anew and all five forms on. It was set together
+     with the vessels on five published pictures of a PLEX Elite 9000 at
+     3 x 3 mm (Sacconi et al. 2020, Singer et al. 2020, Terheyden et al.
+     2020, Kawai et al. 2021, Zheng et al. 2026, each under CC BY 4.0;
+     numbers of them alone are in the package). It is no measurement of
+     the device, and nobody has looked at its deeper slabs. ``EVIDENCE``
+     has 95 entries for it and 583 in all, ``NOT_CLAIMED`` 20 lines
+   - **What was read on the pictures**, outside the package
+     (``docs/validation.md``, 7.9): of readers that were AI vision models
+     3 of 6 called a picture made with these numbers real when they saw
+     it alone, and 5 of 6 a published one; side by side all 18 readers of
+     the last tests saw two kinds of picture, and 6 of them took the
+     simulated kind for the real one. What still differs is listed there.
+     No human grader has seen them in a blind test
+   - **A measure** (``vnv/octa_measures.py``): ``line_wander``, how far
+     the rows of a picture lie aside of the rows near them, as far as
+     parts of a row that hold separate tissue have it in common
+   - **Scans in which every line moved**, as a drift makes them: all
+     parts of a label are drawn at once (``raster.Windows``), the same
+     labels to the byte in a fifth of the time; a volume that is mostly
+     displaced reads the whole fine grid once; and the README of a data
+     set in which every scan moved has lines of code that read its labels
+     and its truth through the shifts, where it ended in an
+     ``IndexError``
+   - **Mended beside them**: labels of a scan whose picture has fewer
+     pixels than A-scans, where a displaced B-scan held the centre of no
+     pixel; and the closing step of a data set whose ``run.json`` names a
+     preset that the package does not have, which refuses it by the name
+   - **What did not change.** The eye of a seed, its node table, the data
+     sets of ``vessel_dataset`` and the two files of a run of the shipped
+     specification. A field without side trees, byte for byte, but for its
+     description, which names the parameters. The six presets that there
+     were: their digests, pictures, maps and labels, not by a bit. The
+     format versions
+   - **Tests and documents.** 5373 tests, 2132 of them of the
+     instrument and its measures. ``tests/test_retina_side_trees.py`` is
+     written anew, ``tests/test_retina_lines.py`` and
+     ``tests/test_octa_forms.py`` are new, and the pin of the small field
+     with side trees is measured again. ``docs/model.md``, 12.15, is
+     written anew; ``CLAUDE.md`` is a tenth of what it was and names the
+     sections that have the rest
 
- - ``octa_dataset`` writes data sets with side trees. A run that grows
-   its eyes builds their fields with side trees where the section
-   ``capillaries`` of its params has ``side_trees`` 1, and a run that
-   is given its networks takes one that was built with side trees,
-   which the description of the network says under the key
-   ``side_trees``; both were refused before (the entry below on a
-   field with side trees). The
-   data set says which of its networks have side trees. That a data
-   set can be written is all that stands of it: nothing was measured
-   on a data set with side trees, no picture of one was judged, and no
-   label was read on one. The format version of a data set stays 1,
-   since none has been passed on. A data set that the code before this
-   change wrote, and that is not closed, is not closed by this code:
-   its rows lack the new column, and it is written anew. A data set
-   without side trees is the
-   bytes that it was but for one column of its scans, one count of
-   ``dataset.json`` and two rows of its data dictionary, and its README
-   is the text that it was (held outside the tests, twice with one
-   outcome, against the module as it was before, on one data set of
-   two scans of one eye)
+ - Data sets say which of their networks were built with side trees, and
+   the parameters of a field have a door
 
-   - **A door for the parameters of a field.**
-     ``capillaries.check_parameters(params)`` raises what a field
-     raises for its parameters without an eye, in the same words,
-     returns nothing and builds nothing. The command asks it of the
-     section ``capillaries`` of its params before an eye is grown, and
-     ``scene_of`` does, so that what the door refuses is an error of
-     the arguments (exit code 2) which leaves the directory as it was,
-     with side trees or without: a margin or a halo below 0, a longest
-     piece that is no length above 0, and of a field with side trees
-     every row of the node table drawn (``stems`` 0), a ``tree_piece``
-     above 0.017 mm, a number of the side trees with which no forest
-     can be grown and a ``side_tree_sprout_every`` that gives no finite
-     share. A halo below 0 ended a run in one sentence after
-     ``run.json`` was written, and is refused before anything is
-     written now. What only a build finds ends a run as it did, in one
-     sentence that names the eye or the scene: a rule of a tip whose
-     least lies above its greatest, which the growth of a bed refuses,
-     and a halo below the longest side tree of the eye, which is known
-     when the forest of the eye is grown
-   - **What a data set says.** ``scans.parquet`` has one column more,
+   - **What a data set says.** ``scans.parquet`` has the column
      ``side_trees``, a truth value beside ``flow_solved``, in every data
-     set, also in one of networks of before the exchange format:
-     whether the network of the scene was built with side trees, as its
-     description says. The row of a scan in ``scans/`` has it and,
-     where the description has the key, holds that entry under
-     ``network``, as it holds ``drawn``; the entry holds counts of its
-     field and is left out where the closing step asks whether the
-     scans of an eye are of one eye. ``dataset.json`` counts the scenes
-     with such a network (``networks.scenes_with_side_trees``). A
-     network of another maker that has side trees and no such key is
-     not known as one, and no sentence of a data set claims more than
-     the descriptions say
-   - **The key counts only as what the capillary model writes under
-     it**, a mapping that is not empty. A description whose key
-     ``side_trees`` holds anything else (false, nothing, 0, an empty
-     mapping, text) is refused by the name of its network before
-     anything is written, as an error of the arguments, for networks of
-     the exchange format and of before it; ``scene_of``, which passes
-     no door of a run, refuses it in the same words where it reads the
-     network. A network without side trees has no such key
-   - **One eye is one retina.** The networks of one eye are built with
-     side trees or without them, all of them, since two scenes of one
-     eye show the same vessels. A run that is given an eye of which the
-     description of one network has the key and that of another has
-     not is refused before anything is written, as an error of the
-     arguments, by the eye and the two networks; the door is asked of
-     the scenes that a command is still to make. The closing step
-     refuses the scans of an eye of which some rows say ``side_trees``
-     and others do not, by the eye and the scans, since several
-     commands may fill one directory
-   - **The README of a data set**, only where a scene has side trees:
-     how many of its scenes have such a network (the one scene, all of
-     them, or so many of them), what side trees are, and where the data
-     set says it of a scan and of a network; that the numbers of the
-     side trees and of the net between them are start values, chosen
-     by eye on one field of one eye and fitted to nothing, that nobody
-     has judged a picture of such a bed and that no measurement of the
-     beds and no label was read on a field with side trees, with the
-     section of ``docs/model.md`` that says so (12.15, by a constant
-     that a test holds against the heading and the sentences of that
-     section); whose numbers the run used, since the start values are
-     the model's own: which numbers of the side trees and of the net
-     the params of a run give, by their names and where they give one,
-     with the words that nothing stands behind a value that is not the
-     model's own, and of networks that were given, that it is for
-     their descriptions to say with which numbers they were built and
-     that the README does not hold those against the numbers of the
-     package; that the one measurement of pictures of eyes of the
-     model, and for eyes that were grown what was measured on the
-     beds, was made on networks without side trees; what a piece of a
-     side tree is to a label and to the truth in depth, an arteriole or
-     a venule of the superficial bed with the kind of its tree, which
-     the label of the large vessels takes where a piece is as wide as
-     the least lumen of that policy, as with the model's own numbers
-     the widest pieces of side trees can be (the clause says whose
-     numbers it is of, since the params of a run can make the side
-     trees narrower), with
-     the length of the arteries, the veins and the capillaries from the
-     rows of the scenes with side trees, and beside it the share of the
-     scenes without them only where a data set holds both; and, in the
-     section on the truth in depth, that the superficial bed holds the
-     pieces of the side trees, how the counts of the faults of depth
-     read a side tree, and that no crossing of one is listed. The known
-     misses are the 22 that they were. The README does not say that the
-     side trees are all the arterioles and venules of the superficial
-     bed: a few pieces of those two roles in that bed are no pieces of
-     trees
-   - **The truth in depth** of such a scene is drawn by the rule that
-     it has: nothing of ``octa/truth.py`` and ``octa/tubes.py`` changed
-   - **Tests.** 9 more (4876 with those of the next entry; 1954 of
-     them of the instrument and its measures). One in
-     ``tests/test_retina_capillaries_side_trees.py`` holds the door of
-     the parameters: that it refuses by the words of ``check_field``,
-     takes what a field takes and builds nothing. In
-     ``tests/test_octa_dataset.py`` ten tests stand in the place of
-     the two that held the refusals: a run that grows its eyes with
-     side trees, with a stand-in of the generator, by the command and
-     by the function, with and without numbers of the side trees in
-     its params; a data set of given networks of which two of three
-     were built with side trees, with two scans a scene, so that the
-     scenes are counted and not the scans, one eye in two fields whose
-     two networks were, an eye of both kinds refused by the door and by
-     the closing step, a key that holds no mapping refused, and a
-     network of before the exchange format with the key; that a process
-     which imports the module of the data sets has loaded no module of
-     the capillary beds but the exchange format; one run with the
-     generator of the package, on a coarse plexus
-     and a small pattern, whose truth file is held to the rule applied
-     to the network that the run wrote, with the pieces of the side
-     trees among its arteries and veins, and whose labels of arteries
-     and of veins are above 0 where those pieces lie (with it three
-     tests render an eye of the model, and the documents that counted
-     two count three); a data set
-     without side trees,
-     which names them in its scans, in ``dataset.json`` and in two rows
-     of its data dictionary alone; the section of the document that a
-     README names; and four cases of what the door refuses before a run
-     begins, by the function, by the command and for the scene of an
-     eye. The megabytes and the seconds of the test of the grown scene
-     at the largest pattern of a data set are named for six runs more,
-     five of them made beside other work on the machine (1,767 to
-     1,795 MB, 196 to 234 s) and one behind a restart of the machine,
-     with no other job on it (1,794 MB, 305 s; ``docs/model.md``,
-     13.11)
-
- - Doors of ``retina/side_trees.py`` that ended in an error which named
-   nothing refuse by name, the forced nodes of a tree at the end of a
-   drawn vessel have a bound, and a test holds that a mask is held at
-   every asking. No forest that is grown has changed: the pins of the
-   module are what they were
-
-   - **Refused by name.** A box that lies farther than 1e6 mm from
-     zero, as far as the place of a drawn node may lie, by
-     ``asking_lattice`` and by ``grow``: a box 1e19 mm from zero ended
-     in an ``OverflowError`` where the cells of the lattice are
-     counted, and one 1e17 mm from zero was taken and is refused now.
-     A pitch so small that the cells of a box which is taken have no
-     whole numbers of 64 bits, by the same two. A side of a box that is
-     a whole number beyond every 64-bit number, by those two and by the
-     two cuts. A capillary lumen that is such a number, by ``lumens``.
-     A number of the rule that is no count and is such a number, by
-     ``Rule``, which asks each whatever kind of number it comes as (a
-     ``TypeError`` of numpy before; a finite whole number beyond what
-     numpy takes, as 10**30, is a number of the rule as any other, and
-     of the three counts of the rule ``children``, which has no bound,
-     takes any whole number from 1 up). And the two
-     refusals of ``lumens`` that say how many numbers they expect say
-     their words also where the array that is counted has no axis
-   - **A bound.** ``Rule`` refuses a ``tip_steps`` above 1,000, the
-     most forced nodes that a side port has; 50,000 were taken before
-   - **Held by a test.** A mask that answers its first askings rightly
-     and a later one with nothing is refused at the later asking, the
-     second as the fourth
-   - **Known, and left.** A mapping whose arrays have no axis, all of
-     them or ``port_tip`` alone where the port radii are one number,
-     can end ``lumens`` in an error that names nothing. A length at the
-     very edge of the 64-bit numbers that a door takes (1e-320 mm,
-     1e308 mm) can end the arithmetic behind the door in a
-     ``FloatingPointError`` while numpy raises. And a whole number of
-     more than the 4,300 digits that Python writes out ends in Python's
-     own ``ValueError`` where a refusal would write it. Each was seen
-     once and is held by no test (``docs/model.md``, 12.15)
-   - **Tests.** 19 more, in ``tests/test_retina_side_trees.py`` (187)
-
- - A field of the capillary beds can be built with side trees: with the
-   new parameter ``side_trees`` of the beds at 1, a field takes the
-   small arterioles and venules that ``retina/side_trees.py`` grows
-   once for an eye, and the capillaries of its superficial bed are
-   grown between them. The parameter is 0 by default. With it at 0 the
-   nodes, the segments and the layer file of every field are the bytes
-   that they were; what changes of an output is that the description
-   of every network names 19 more parameters of the beds, with their
-   values, and that the complete ``model_specification.yaml`` which
-   Vivarium writes beside a run of a simulation lists the same 19 in
-   its section ``capillaries``. The numbers of the side trees and of
-   the net between them
-   are start values: they were chosen by eye on one field of one eye,
-   eye 6001, and fitted to nothing. Nobody has judged a picture of such
-   a bed, and no measurement of the beds and no label was read on one
-
-   - **Parameters.** ``bed_params.PARAMS`` has 184, 19 of them new (21
-     numbers): the switch ``side_trees``; five numbers of the trees,
-     ``side_tree_port_every`` (0.14 mm of drawn vessel to one tree),
-     ``side_tree_apart`` (0.06 mm between the two kinds),
-     ``side_tree_served`` (0.055 mm), ``side_tree_widest`` (2.59 and
-     2.72 capillary lumens; the thinnest pieces are ``a1`` and ``v1``)
-     and ``side_tree_lumen_length`` (0.025 mm); ``side_tree_sprout_every``
-     (mm of tree to one tip from its side; 0, none); and twelve rules
-     of a tip of the superficial bed between side trees, each in the
-     place of the entry of that bed in the rule whose name follows
-     ``net_``: ``net_drive`` 0.47, ``net_response`` 0.78, ``net_seed_c``
-     0.30, ``net_seed_dev_deg`` 45, ``net_third`` 0.40, ``net_far`` 1.0,
-     ``net_far_even`` 0.5, ``net_branch_mean`` 7, ``net_align`` 0.15,
-     ``net_wobble_deg`` 18, ``net_wobble_steps`` 4 and ``net_life``
-     (12, 30). None is read while the switch is 0. A model
-     specification can set 426 parameters. ``tests/reference/params.json``
-     has the 19 names, with ``side_trees`` 0
-   - **The build.** ``capillaries.py`` alone reads the parameters, and
-     of the package it alone imports ``side_trees``. A build has one
-     step more, between the fields of the box and the superficial bed,
-     which returns the build as it was given while the switch is 0.
-     With side trees: the forest of the eye is grown once, on the drawn
-     vessels of the whole fine mesh, and kept with the plan of the eye
-     (a new method, ``EyePlan.kept``); the tree nodes that lie in the
-     box on which the beds are grown come into the graph, with a piece
-     each but for the first node of a part of a tree whose foot lies
-     outside the box; a node passes from the depth of its port to
-     the superficial sheet over 0.06 mm of tree; the pieces have the
-     lumens of the forest, the roles of an arteriole and of a venule of
-     a bed and the label of the superficial bed, which the docstring of
-     the exchange format now says of the two roles, with no change of
-     the format; the length of all
-     trees of the eye is taken off what the superficial bed is asked
-     (a new method, ``BedFields.set_side_trees``, which gives every
-     place the same number in every box); the tree nodes are places of
-     that bed and their leaves send its tips (a new last argument of
-     ``places.superficial_places``, a ``places.SideTrees``; without it
-     the places are what they were, to the last bit), under a new
-     stream of ``tissue.STREAMS``, ``side_tree_tip`` (52024; the table
-     has 42); and the bed is grown between them with the ``net_``
-     rules. Every later step is what it was. The description of such a
-     network has one key more, ``side_trees``, with the numbers of the
-     rule that no parameter gives and with what became of the trees
-   - **Refused**, by the name of the parameter, where a field is asked
-     for and where it is checked: ``side_trees`` 1 with ``stems`` 0
-     (with every row of the node table drawn, a field with side trees
-     can hold vessels on no way from a drawn artery to a drawn vein;
-     the refusal stands until a rule keeps capillaries from joining two
-     vessels of one kind), a ``tree_piece`` above 0.017 mm, a number of
-     the side trees with which no forest can be grown, and a
-     ``side_tree_sprout_every`` above 0 that is so small that the share
-     of the tree nodes which send a tip from their side is no finite
-     number. Two things are refused later, where the field is built and
-     the forest of the eye is there, which it is not when a field is
-     checked: a halo below the longest side tree of the eye along its
-     course, by the name of the parameter (in a simulation after the
-     eye is grown and written, with the entry and the number of the
-     field), and a plan that keeps the side trees of another fine mesh
-     than the growth state has, in a sentence that names no parameter
-     of the beds (a simulation cannot meet it: its observer makes the
-     plan of the growth state that it has). A wrong value of a rule of
-     the net is
-     refused when the
-     superficial bed is grown, under the name of the rule that it
-     stands for. The command ``octa_dataset`` refused ``side_trees`` 1
-     for the eyes that it grows, and a network that it was given for a
-     scene and that was built with side trees, which the description
-     of the network says under the key ``side_trees``, each as an error
-     of its arguments before anything was written: data sets with side
-     trees were not written then, and are since (the entry above on
-     data sets with side trees). A
-     network with side trees whose description has no such key is not
+     set: whether the network of the scene was built with side trees, as
+     its description says under the key ``side_trees``. The row of a scan
+     holds that entry under ``network``, ``dataset.json`` counts the
+     scenes (``networks.scenes_with_side_trees``), and the README says
+     what side trees are, what a piece of one is to a label and to the
+     truth in depth, whose numbers the run used and what is known of such
+     networks. A data set without them has none of these sentences. A
+     network of another maker that has side trees and no such key is not
      known as one
-   - **Held against what was built before.** Three networks of eye 6001
-     that were built outside the package while the rules were decided
-     (3 mm at the fovea, 1.5 mm at (0.6137, -0.4051), and 3 mm at the
-     fovea without a net in the plane of the bed) are built by the
-     package piece for piece: nodes, segments and layer file are the
-     same bytes. That was held once, on one machine, outside the tests,
-     and so were nine more fields of that eye, built with
-     ``greatest_gap`` 0: two with tips from the sides of the trees
-     (``side_tree_sprout_every`` 0.2 and 0.3), four away from the
-     fovea, one on the nerve head, one with a halo of 2.0 mm and one
-     without the bed of the nerve fibre layer
-   - **Under side trees the greatest gap of a seed acts in the middle
-     of a field.** Where trees are dense the superficial bed is asked
-     little, and its seed candidates have wide gaps: in the box of the
-     small field of the tests three of 685 have a gap above 0.5 mm, the
-     widest 0.79 mm, and built with ``greatest_gap`` 0 that field is
-     another network (86 pieces that only one of the two has). In the
-     three fields of eye 6001 no candidate has a gap above 0.5 mm. A
-     field with side trees in which a wider box decides a seed
-     otherwise without the bound was looked for once and not found: on
-     the seed candidates of the superficial bed of eleven eyes, each
-     of which has 24 to 51 above the bound, in 851 fields of 1.5 mm of
-     each, and in two fields that were built with halos of 1.5 and of
-     2.0 mm, with the bound and without, which are the same bytes in
-     nodes, segments and layer file in all four builds. That was a
-     search outside the tests, on one
-     machine, and no proof (``docs/model.md``, 12.15)
-   - **Not built.** Readings of the measurements of the beds and of the
-     labels of the instrument on a field with side trees; sleeves about
-     the arterioles of the side trees; a
-     rule against capillaries that join two vessels of one kind (in the
-     one field that was counted, outside the package, a fifth of the
-     capillary length of the superficial bed lay on no way along
-     capillaries of that bed from an arteriole to a venule); side
-     branches as often as in print, and discrete orders of vessels;
-     side trees with every row of the node table drawn; and the blood
-     of a field with side trees beyond what the tests hold on one
-     field. Data sets with side trees stood in this list, and are
-     written since (the entry above on data sets with side trees)
-   - **Tests.** 75 more (4848; 1946 of them of the instrument and its
-     measures): 29 in a new file,
-     ``tests/test_retina_capillaries_side_trees.py``, which builds the
-     small field of the eye of the tests with side trees once in the
-     process of the tests and four fields more in processes of their
-     own, holds the field to the format and to the forest of its eye,
-     piece for piece, holds that a leaf is a leaf of the eye, also
-     where the box cuts a tree, holds the same field with its blood, a
-     second field that overlaps it, the same field from another process
-     and the same field with a halo of 2.0 mm against it, holds the
-     dictionary of rules with which the net is grown, for the defaults
-     and for other values, holds what is refused, and pins the field;
-     the others in the tests of the parameters, of the fields and the
-     places of a box, of the plan, of the component and of
-     ``octa_dataset``. The length that the trees take off what the
-     superficial bed is asked is held to its arithmetic, bit for bit,
-     against a second statement of the rule, the order of its passes
-     with it. The tolerances of the new pin on another machine are
-     twice those of the field without side trees. They were held once,
-     on one machine: in a process whose numpy was told to leave its
-     code beyond AVX2 unused and that grew the eye itself, the eye had
-     another node table with the same number of rows, the field had
-     37,058 nodes against 37,056, its pieces by role moved by 5 at the
-     most, its length by bed by 0.051 mm at the most and the mean lumen
-     of a role by 4.8e-4 of itself at the most, all 24 stored pieces
-     were in it, and the whole test file passed, the 26 tests that it
-     then had. A machine with another kernel of the linear algebra
-     library was not measured
+   - **The key counts only as what the capillary model writes under
+     it**, a mapping that is not empty: a description whose key holds
+     anything else is refused by the name of its network
+   - **One eye is one retina.** The networks of one eye are built with
+     side trees or without them, all of them. A run that is given an eye
+     of both kinds is refused before anything is written, and the closing
+     step refuses the scans of such an eye, since several commands may
+     fill one directory
+   - **A door for the parameters of a field.**
+     ``capillaries.check_parameters(params)`` raises what a field raises
+     for its parameters without an eye, in the same words, and builds
+     nothing. ``octa_dataset`` asks it before an eye is grown, so that
+     what it refuses leaves the directory as it was: a margin or a halo
+     below 0, a longest piece that is no length, and what a field with
+     side trees refuses
+   - **What is made once for an eye** is kept with its plan
+     (``EyePlan.kept``): the side trees of the eye serve all its fields.
+     ``BedFields.set_side_trees`` takes the length of the trees off what
+     the superficial bed is asked, the same number at a place in every
+     box
+   - These parts came with an earlier generator of side trees, which was
+     in no release and which the entry above replaces
 
  - The gap of a seed candidate of a capillary bed has a greatest value,
    a new parameter of the beds, ``greatest_gap`` (0.5 mm): a candidate
@@ -618,133 +309,6 @@
      and the test holds a floor of 100 on each. The eye and the four
      builds are processes of their own (36 s for the five in one run),
      and nothing of them stands in the process of the tests
-
- - A generator of side trees of drawn vessels,
-   ``retina/side_trees.py``: the small arterioles and venules that
-   leave the drawn vessels of an eye at their sides and go on from
-   their ends, grown once for an eye from plain arrays. By itself the
-   module changes nothing that the package makes: a field is built with
-   side trees only where the parameter ``side_trees`` asks for them
-   (the entry above), and without that every eye, field, network,
-   picture and data set is what it was
-
-   - **The module.** ``grow`` makes a forest of the drawn vessels in
-     straight pieces, the key of an eye, a mask and a box. A tree goes
-     on from the end of a drawn vessel, or leaves the side of a vessel
-     of 10 um and more by a hashed chance; a candidate one of whose
-     forced steps crosses a drawn piece is refused; the trees grow in
-     rounds towards the points of a lattice of 25 um that ask for a
-     vessel of their kind; and the two kinds keep 0.06 mm from each
-     other. A step crosses a piece where the two have a point in
-     common, their ends counted (``crossing``). The predicate answers
-     for the 64-bit numbers as they are handed over: pieces of one
-     straight vessel that lie apart have no point in common whatever
-     its direction, so a tree goes on from the end of a straight
-     vessel whatever the lengths of its pieces, and whether pieces
-     that are meant to overlap or touch on a line that is not along an
-     axis are a crossing is decided by their last bits; where it errs
-     against the numbers it calls a crossing. A forest has for every
-     node how far it lies along its tree from the port (``along``) and
-     how much tree lies beyond the piece that ends at it (``beyond``).
-     ``lumens`` gives the lumen of every tree piece by the cube root of
-     the tree beyond it, between the thinnest and the widest piece of
-     its kind and bounded by the drawn vessel at the port; ``cut``
-     gives the trees whose port is a drawn node of a box and
-     ``cut_by_node`` the tree nodes that lie in a box. ``Rule`` is the
-     frozen record of the 28 numbers. Of the package the module imports
-     ``tissue`` alone; it makes no random generator; and no rule reads
-     an order of rows (``docs/model.md``, section 12.15)
-   - **The walls are read at the drawn nodes.** A grown tree node keeps
-     its distances from the nearest drawn nodes, and only a forced step
-     is held against a drawn piece: that no tree piece crosses a drawn
-     piece is a property of short drawn pieces and no rule of the
-     growth. Counted once on a straight artery of 30 um beside a vein:
-     in pieces of 0.01 mm no tree piece had a point in common with a
-     drawn piece, in pieces of 0.1 mm 3 had, and 15 had in pieces of
-     0.5 mm. The drawn vessels of an eye come in pieces of at most
-     12 um; ``grow`` refuses no piece for its length
-   - **What the module cannot use it refuses by name.** ``grow``:
-     drawn vessels that are none (arrays that are no numbers along one
-     axis or of other lengths than they must have, a place that is not
-     finite or lies farther than 1e6 mm from zero, a radius that is not
-     finite or not above 0, a vessel type that is neither 1 nor 2, a
-     piece that names a node which is not there, two drawn nodes of
-     one kind at one place, a node that is the ``a`` of two pieces), a
-     box that is
-     none, a key that is no ``np.uint64``, a mask that is no function
-     or that does not answer with one truth value for every place that
-     it is asked, ``sends`` that is not one truth value per drawn node,
-     a step with which a side port has more than 1,000 forced nodes
-     and a pitch that lays more than 2^24 asking points in the box
-     (the box of an eye holds 630,784; ``tip_steps``, the forced nodes
-     of a tree at an end, has no bound). ``Rule``, when it is made: a
-     number with
-     which no forest can be grown, more than 1,000 rounds and more than
-     the whole lumen of a drawn vessel for a tree at its side among
-     them. ``asking_lattice`` has the doors of its box, its pitch, its
-     jitter and that bound itself. ``lumens`` and the two cuts refuse
-     what is neither a forest nor a mapping of its arrays and a mapping
-     that lacks an entry that they read; ``lumens`` a ``beyond`` that
-     is not one finite number above 0 for every node, and it ends
-     whatever it is given, in as many passes as there are nodes at the
-     most; the cuts drawn arrays that are not of one length. No door
-     ends in a ``FloatingPointError`` of its own arithmetic while numpy
-     raises
-   - **Four uses more in** ``tissue.STREAMS`` for the growth of the
-     trees, ``side_tree_ask``, ``side_tree_port``, ``side_tree_node``
-     and ``side_tree_rank``, 52020 to 52023 (with the use of the entry
-     above the table has 42). No use that the table had has another
-     number, so no hash that was asked before is another hash
-   - **Tests.** 169 more (4765 with them; 1944 of them of the
-     instrument and its measures): 168 in
-     ``tests/test_retina_side_trees.py`` and one of the order of the
-     modules, which holds that the module stands between ``beds`` and
-     ``wiring``, imports ``tissue`` alone and is read by the module of
-     a field alone: no other module imports it, and no string of a
-     source is the name by which the module could be loaded (three
-     sources hold the name of the parameter in a string; a docstring
-     may name the module, and that of ``retina`` does). On
-     vessels that are drawn by hand the tests of the module hold: the
-     same forest from the drawn pieces in another order, from
-     a process of its own, from the plain rule of the private argument
-     and while numpy says nothing where it raises in a simulation;
-     where a tree leaves its vessel and how its rows are ordered and
-     named, counted again from the hashes; that no tree piece has a
-     point in common with another or with a drawn piece, and that a
-     candidate whose forced step crosses a drawn piece is refused; the
-     distances that the two kinds keep; ``along`` and ``beyond`` on a
-     small tree by hand and node by node; the lumens and the two cuts
-     on forests that are written out by hand; every refusal by the name
-     in its message; and, from its syntax tree, the names of numpy that
-     the module uses as an exact set, with no power operator, no matrix
-     product, no hypotenuse, no sine and no cosine. Two forests of
-     made-up vessels are held as they are, by their digests
-     (``THE_FOREST_OF_THE_TESTS``,
-     ``THE_FOREST_OF_TWO_STRAIGHT_VESSELS``), and cases by hand hold
-     rules that their tissue does not come to: the predicate of a
-     crossing on pieces of one line, and a tree at the end of a
-     straight vessel whose last pieces are shorter than its others; the
-     forced nodes of two kinds that keep 0.06 mm from each other; two
-     new nodes of one turn that do not both stay, and the rank by which
-     one goes; a node that does not grow where its pulls nearly cancel
-     or turn it back; a side tree at a vessel of exactly 10 um; the
-     reach of the search for crossings; and a grown node at the wall of
-     the other kind. Known to be held by no test, each a tie to the
-     last bit that no forest of the tests has: that of equally near
-     nodes a point pulls the one of the smaller name, that of two
-     equally near drawn nodes the wall is that of the wider, that of
-     two candidates or of two new nodes of equal rank both go, and that
-     a point pulls no node which lies at its pull exactly. One test
-     grows the forest of the eye that the session keeps (seed 12) over
-     the whole of its finely meshed retina and holds that it stands on
-     the fine mesh, crosses nothing and is the same from a process of
-     its own; it pins nothing. The file took 50 and 52 s alone (two
-     runs at a load below 1), 32 and 34 s of them for that test and 7 s
-     more for the eye that the session grows for it; in both runs the
-     process of the tests held 342 MB at the most, 62 and 63 MB above
-     the most that it had held before that test. The times and the
-     megabytes that the documents give for the three processes of the
-     tests are of the 4596 tests that the suite had before these
 
  - The labels of a scan of an OCTA data set are made with less memory, a
    run reads what a scan could show before the labels of the scan are

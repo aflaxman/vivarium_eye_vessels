@@ -30,7 +30,7 @@ from conftest import CAPILLARY_EYE_SEED, DEFAULT_EYE_SEED, Eye
 from PIL import Image
 from reference import convert, sources
 
-from vivarium_eye_vessels.retina import capillaries, interchange, network
+from vivarium_eye_vessels.retina import bed_params, capillaries, interchange, network
 from vivarium_eye_vessels.retina.interchange import DEEP, NFL_BED, SUPERFICIAL
 from vivarium_eye_vessels.vnv import capillary_anatomy as ca
 from vivarium_eye_vessels.vnv import capillary_report as cr
@@ -192,6 +192,7 @@ def test_a_row_is_read_and_nothing_is_added_up(small_run: Run) -> None:
         "fields",
         "far_fields",
         "tables",
+        "side_trees",
         "reach_halo",
         "default_halo",
         "wider_halo",
@@ -262,6 +263,62 @@ def test_every_field_is_built_under_both_rules_and_with_its_blood(small_run: Run
 
     saved = ca.load(small_run.another / "first_eye")
     assert not (saved.role == ca.STEM).any() and np.isfinite(saved.flow).any()
+
+
+def test_no_field_of_a_report_has_side_trees_whatever_the_default_is(
+    small_run: Run, grown_default_eye: Eye, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The rows of the report were set on beds without side trees. Every build of a run is
+    asked for without them: the build that is measured, those with less and with more
+    tissue about the field, the one in a process of its own and the one with thick layers,
+    under both rules. So a default of the beds that is changed changes no report, which is
+    asked with the default at 1 and a stand-in that builds nothing. The report says so: in
+    what was run, in the record of every network, in its summary and in the help."""
+    monkeypatch.setitem(bed_params.PARAMS, "side_trees", 1)
+    assert bed_params.parameters({})["side_trees"] == 1
+    parts = interchange.load(small_run.another / "first_eye")
+    asked: list[tuple[str, dict[str, Any]]] = []
+
+    def build(state: Any, table: Any, *given: Any, flow: bool) -> Any:
+        centre, side, params, layers = given
+        asked.append(("thick" if layers is not None else "here", params))
+        return parts
+
+    def alone(eye: Eye, centre: Any, side: float, params: dict[str, Any]) -> dict[str, float]:
+        asked.append(("alone", params))
+        return {"seconds": 1.0, "peak_bytes": 1.0}
+
+    monkeypatch.setattr(cr.capillaries, "network", build)
+    monkeypatch.setattr(cr, "cost_in_a_process", alone)
+    field = cr.field_of(SMALL_FIELD)
+    found = cr.evaluate(
+        seeds=(DEFAULT_EYE_SEED,),
+        fields=(field,),
+        far_fields=(dataclasses.replace(field, name="shows C7", shows=("C7",)),),
+        pictures=0,
+        zone_eyes=0,
+        grow=lambda seed: grown_default_eye,
+    )
+    # two fields under two rules with three halos each, one of the rules in a process as
+    # well, and the second field with thick layers
+    where = [name for name, _ in asked]
+    assert (where.count("here"), where.count("alone"), where.count("thick")) == (12, 2, 1)
+    assert {bed_params.parameters(params)["side_trees"] for _, params in asked} == {0}
+    assert {params["stems"] for _, params in asked} == {0, 1}
+    assert found.settings["side_trees"] == 0
+    line = "- side trees: none, in every field, whatever the default of the beds is"
+    assert line in cr.summary_markdown(found).splitlines()
+
+    # and the report that the command wrote, of networks that were built
+    assert line in small_run.summary().splitlines()
+    assert small_run.record("report.json")["side_trees"] == 0
+    records = sorted((small_run.directory / "networks").glob("eye_*.json"))
+    assert len(records) == 4
+    for path in records:
+        record = json.loads(path.read_text(encoding="utf-8"))
+        assert record["made_with"]["side_trees"] == 0, path.name
+    said = " ".join(CliRunner().invoke(cr.main, ["--help"]).output.split())
+    assert "build fields of them with their capillary beds, without side trees," in said
 
 
 # A small field away from the fovea, at the place of the temporal field of the report:

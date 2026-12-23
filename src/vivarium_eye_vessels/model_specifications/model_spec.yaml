@@ -16,7 +16,8 @@
 #
 # The run writes the arterioles and venules of the eye, which lie in one plane. For a square
 # field that vessel_network_observer.capillary_fields lists it also writes the vessels of
-# that field in depth, with the capillary beds between them; this specification lists none.
+# that field in depth, with the capillary beds between them; this specification lists none,
+# and asks for side trees where one is listed (retinal_vasculature.capillaries, below).
 # The parameters of the layers of the retina and of the capillary beds can be set in the
 # sections retinal_vasculature.layers and retinal_vasculature.capillaries; their defaults
 # and meanings are in vivarium_eye_vessels/retina/layers.py (LAYER_PARAMS) and
@@ -48,6 +49,8 @@ configuration:
         geometry:
             twig: [0.485, 23.5]           # the thinnest vessel a fundus photograph shows: flow (mm^2 of tissue), lumen diameter (um)
             couple_spread: 1.0            # distance of an artery and a vein that run side by side, relative to their distance on the plexus
+        capillaries:
+            side_trees: 1                 # a field that is listed below is built with side trees, small arterioles and venules between the drawn vessels, and capillaries in lines between them; 0, the default of the parameter: the older beds. Read for a listed field alone
 
     vessel_network_observer:
         output_directory: null            # default: the results directory of `simulate run`

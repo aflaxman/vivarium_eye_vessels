@@ -8,24 +8,34 @@ takes the vessels of a field as a network with depths
 that retina. The package has no Vivarium dependency.
 
 - :mod:`~vivarium_eye_vessels.octa.presets` holds a device, its scan pattern and its
-  export software as numbers: the frozen record ``Preset``, the six presets of
-  ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm), and for every number of
-  every preset where it comes from (``EVIDENCE``). ``preset(name, **changes)`` gives a
-  preset with fields replaced. None of the presets is fitted yet: their numbers are
-  published values, assumptions and start values. A preset also has forms, rules of
-  the chain between which the evidence has not decided: the law of one look
-  (``LOOK_LAWS``) with the pairs of repeats that a look is the mean of, the rule by
-  which a lumen has its looks (``LOOKS_RULES``), a speckle that is correlated along
-  depth, a tail whose weight rises with the calibre and a static noise that grows with
-  the tissue. Every preset keeps the forms with which its numbers were set, and no
-  form is changed alone. ``looks_gain`` is the expected largest of some looks and
-  ``plateau_gain(preset, speckle)`` the unit V of a picture. ``digest(preset)`` is one
-  text for all fields of a preset, ``rests_on_all_scans(name)`` the numbers of a
-  preset that still rest on test pictures of a label set, and ``NOT_CLAIMED`` what a
-  preset must not be taken to claim. A preset may bring a number of the randomiser of
-  its own (``RANDOMISER``, with ``RANDOMISER_EVIDENCE``). Three presets carry a notice:
-  ``NONCOMMERCIAL`` names them, ``NOTICE`` is the notice, and ``terms(name)`` gives it
-  for a preset that carries it and None for the others.
+  export software as numbers: the frozen record ``Preset``, the seven presets of
+  ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm, and last
+  ``plex_3mm_matched``, the PLEX Elite at 3 mm with some numbers of a search outside the
+  package, which matched them to published pictures together with vessels that the
+  package does not build), and for every number of every preset where it comes from
+  (``EVIDENCE``). ``preset(name, **changes)`` gives a preset with fields replaced. None
+  of the presets is fitted yet: their numbers are published values, assumptions and start
+  values. A preset also has forms, rules of the chain between which the evidence has not
+  decided: the law of one look (``LOOK_LAWS``) with the pairs of repeats that a look is
+  the mean of, the rule by which a lumen has its looks (``LOOKS_RULES``), a speckle that
+  is correlated along depth, a tail whose weight rises with the calibre and a static
+  noise that grows with the tissue. Every preset keeps the forms with which its numbers
+  were set, and no form is changed alone. Five more forms are off unless a preset has
+  them, and only ``plex_3mm_matched`` has: a local background of the picture held at a
+  level (``background_most`` of a ``Display``), a second background over a wider reach
+  (``background_wide``), the gaps of thin vessels in which no red cell passed (a record
+  ``Gaps``), the fade of a slab towards its bottom (``fade`` of a ``SlabRule``) and a
+  drift of the eye, which lays every B-scan a little aside of the one before it
+  (``drift_um``, ``drift_even`` and ``drift_back`` of a ``Motion``). A form of these five
+  that is off leaves every array as it is, and has no evidence. ``looks_gain`` is the
+  expected largest of some looks and ``plateau_gain(preset, speckle)`` the unit V of a
+  picture. ``digest(preset)`` is one text for all fields of a preset,
+  ``rests_on_all_scans(name)`` the numbers of a preset that still rest on test pictures
+  of a label set, and ``NOT_CLAIMED`` what a preset must not be taken to claim. A preset
+  may bring a number of the randomiser of its own (``RANDOMISER``, with
+  ``RANDOMISER_EVIDENCE``). Three presets carry a notice: ``NONCOMMERCIAL`` names them,
+  ``NOTICE`` is the notice, and ``terms(name)`` gives it for a preset that carries it and
+  None for the others.
 - :mod:`~vivarium_eye_vessels.octa.presets_noncommercial` holds those three presets,
   ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm``, number by number with their
   evidence, under the notice, which stands at its head (``NOTICE``) and in the text
@@ -34,7 +44,7 @@ that retina. The package has no Vivarium dependency.
   claim, the shape of the motion with which the scans of the three are drawn, and
   what two more numbers of the randomiser were set against. The module is numbers and
   text; :mod:`~vivarium_eye_vessels.octa.presets` makes the presets of it and answers
-  for all six.
+  for all of them.
 - :mod:`~vivarium_eye_vessels.octa.surfaces` gives the depth of the surfaces between the
   layers at any place, from the layer file of a network (``from_layer_grid``) or as
   constants (``flat``), and the top and the bottom of a slab by the rule of a preset
@@ -45,11 +55,12 @@ that retina. The package has no Vivarium dependency.
   of the depth of ``ZEISS_OPL`` where the inner surface lies at depth 0.
 - :mod:`~vivarium_eye_vessels.octa.raster` draws the straight pieces of a network on a
   grid, with numpy alone: how much of every pixel lies over lumen in every depth cell of
-  5 um, how much of that is moving blood, and the looks that the lumen has there by
-  one of two rules (``occupancy``); the same cover without depth for the pieces of a
-  kind or of a bed (``coverage``); and the lines and strokes that labels are made of
-  (``lines``, ``strokes``, ``values_of``). It knows nothing of a device: it is given
-  places in the pixels of its grid and radii and depths in um.
+  5 um, how much of that is moving blood, and the looks that the lumen has there by one
+  of two rules (``occupancy``); the same cover without depth for the pieces of a kind or
+  of a bed (``coverage``); and the lines and strokes that labels are made of (``lines``,
+  ``strokes``, ``values_of``), a piece of which may be drawn in a window of its own
+  (``Windows``). It knows nothing of a device: it is given places in the pixels of its
+  grid and radii and depths in um.
 - :mod:`~vivarium_eye_vessels.octa.scene` is all of a picture that does not depend on a
   single scan. ``build_scene(nodes, segments, meta, surfaces, preset, centre)`` lays out
   the A-scans of the preset, the fine grid and the depth cells (``Grid``), has the
@@ -89,38 +100,42 @@ that retina. The package has no Vivarium dependency.
 - :mod:`~vivarium_eye_vessels.octa.motion` draws what the movement of the eye leaves in
   the scan of a seed, as arrays and without a picture. ``plan(preset, seed, volume,
   motion, blinks)`` gives the ``Plan`` of one volume: for every B-scan its displacement
-  in um, the strength of its bright line, the gain of its dark line, its small raise
-  and whether a blink took it, with the events and the blinks as they were drawn.
-  ``strips(preset, seed, motion)`` gives the displacement of every row and of every
-  column of the merged picture of a device with two volumes, and ``strips_drawn`` lists
-  the strips. ``shifts(grid, volume, offset_um, strips, reach)`` gives the shift of
-  every A-scan of a volume in whole fine pixels, with the A-scans whose shift the reach
-  cut; ``reach_px(preset, beam_fwhm_um)`` is how far the beam of a scan lets an A-scan
-  be displaced; and ``texture`` and ``rise`` say how far the bright lines raise every
-  A-scan towards free flow. A displacement is (dx, dy) in um in the frame of the eye,
-  and an A-scan with the shift (sx, sy) reads a map of the fine grid sx fine columns to
-  the right of its own place and sy fine rows above it. A seed is the same scan at
-  every ``motion``: the events of less motion are the first events of more. The
-  acquisition draws the plan of every scan that it makes.
+  in um, by its events and, for a preset that has one, by the drift of the eye, the
+  strength of its bright line, the gain of its dark line, its small raise and whether a
+  blink took it, with the events and the blinks as they were drawn. ``strips(preset,
+  seed, motion)`` gives the displacement of every row and of every column of the merged
+  picture of a device with two volumes, and ``strips_drawn`` lists the strips.
+  ``shifts(grid, volume, offset_um, strips, reach)`` gives the shift of every A-scan of a
+  volume in whole fine pixels, with the A-scans whose shift the reach cut;
+  ``reach_px(preset, beam_fwhm_um)`` is how far the beam of a scan lets an A-scan be
+  displaced; and ``texture`` and ``rise`` say how far the bright lines raise every A-scan
+  towards free flow. A displacement is (dx, dy) in um in the frame of the eye, and an
+  A-scan with the shift (sx, sy) reads a map of the fine grid sx fine columns to the
+  right of its own place and sy fine rows above it. A seed is the same scan at every
+  ``motion``: the events of less motion are the first events of more, and its drift is
+  the same walk with smaller steps. The acquisition draws the plan of every scan that it
+  makes.
 - :mod:`~vivarium_eye_vessels.octa.acquire` is one scan of a scene. ``acquire(scene,
   seed, acquisition, slabs)`` draws the motion of the scan, lays the beam of the scan
   over every depth cell (``cell_under_beam``), reads the cells at the A-scans, each at
   the place to which it is displaced (``cells_at_a_scans``, which a scene keeps for the
-  width of a beam and the scan without a displacement), counts from the top the looks of
-  blood that each A-scan sees (``looks_seen``), gives every cell the speckle of the
-  largest of its looks (``speckle_normals``, ``largest_look``), projects every slab
-  (``project``) and, a second time, the cells above a slab for the tail that the vessels
-  above leave in it, dims the B-scans of dark lines and takes those of a blink away,
-  merges the volumes and smooths them (``merged``), composes every slab of its flow, its
-  tail and its static noise, raises the bright lines, and displays and exports the
-  pictures (``processed``, ``white_of_shot``, ``grey_levels``, ``exported``). It returns
-  a ``Shot``: the exported picture of every slab that was asked for, the same before the
-  display curve in units of V, the noise-free signal, for a slab from which the device
-  removes projections the picture before the removal, and a record of what acted where,
-  with the forms of the preset that the pictures were made with (``forms``), the
-  reflectance of the scan, the masks of where a tail acted and what moved: the events
-  and the blinks of every volume, the strips, the shift with which every A-scan read its
-  cells (``shift_px``), and maps of the lines that were raised, dimmed or lost.
+  width of a beam and the scan without a displacement; ``mostly_displaced`` says of which
+  volume it keeps nothing), lays the gaps of thin vessels on them for a preset that has
+  gaps (``share_in_gaps``, ``with_gaps``), counts from the top the looks of blood that
+  each A-scan sees (``looks_seen``), gives every cell the speckle of the largest of its
+  looks (``speckle_normals``, ``largest_look``), projects every slab (``project``) and, a
+  second time, the cells above a slab for the tail that the vessels above leave in it,
+  dims the B-scans of dark lines and takes those of a blink away, merges the volumes and
+  smooths them (``merged``), composes every slab of its flow, its tail and its static
+  noise, raises the bright lines, and displays and exports the pictures (``processed``,
+  ``white_of_shot``, ``grey_levels``, ``exported``). It returns a ``Shot``: the exported
+  picture of every slab that was asked for, the same before the display curve in units of
+  V, the noise-free signal, for a slab from which the device removes projections the
+  picture before the removal, and a record of what acted where, with the forms of the
+  preset that the pictures were made with (``forms``), the reflectance of the scan, the
+  masks of where a tail acted and what moved: the events and the blinks of every volume,
+  the strips, the displacement of every B-scan, the shift with which every A-scan read
+  its cells (``shift_px``), and maps of the lines that were raised, dimmed or lost.
   ``acquire`` takes every scan: ``Acquisition()`` is the nominal scan of the device,
   ``Acquisition(motion=0)`` the nominal scan without motion and
   ``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing
@@ -170,7 +185,9 @@ that retina. The package has no Vivarium dependency.
   scan is the level of its static noise and, in a slab from which the device removes
   projections, what is left of the tail of the vessels above; what a vessel is
   expected to show is its flow less what the reflectance of the scan, a dark line and
-  a blink take of it. The labels ask the composition for all three.
+  a blink take of it. The labels ask the composition for all three. Where a preset has
+  gaps or a slab a fade, what a vessel is expected to show is less what they take of it,
+  the gaps in the mean of all scans: where the gaps of one scan lie is in no label.
 - :mod:`~vivarium_eye_vessels.octa.tubes` holds the rule of the truth in depth and
   nothing else. A piece of vessel is every point within its lumen radius of the
   straight line between its two nodes, and the lumen of a network is the union of its

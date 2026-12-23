@@ -333,28 +333,32 @@ An OCTA instrument: what is there
 ---------------------------------
 
 The package holds a model of an OCT angiography (OCTA) instrument: the device that shows the
-vessels of the retina, capillaries included, as en face pictures of slabs of its depth. **It is
-under construction, and nothing here says how real its pictures look.** The instrument takes
-the vessels of a field with their depths, as the network of the section above, and its
+vessels of the retina, capillaries included, as en face pictures of slabs of its depth. **It
+is under construction, and nothing here says how real its pictures look.** The instrument
+takes the vessels of a field with their depths, as the network of the section above, and its
 command renders eyes of the model: it grows an eye, builds the field of every scene with its
-capillary beds and scans it. No device preset is fitted, no rule of a label is calibrated,
-and no picture of the instrument has been shown to a panel. Pictures of eyes of the model
-have been measured against real pictures once, outside the package: 24 scans of eight eyes
-under one preset as it stands, against the scans of one set of one device and one site, with
-nothing fitted (`docs/validation.md <docs/validation.md>`__, section 7.8, reports it row by
-row). The package has no command and no test that makes that measurement. The instrument
-was built and is tested on networks made by hand and on test networks; three tests render a
-field of an eye of the model: of a small field nothing is measured but that there are
+capillary beds and scans it. No device preset is fitted, no rule of a label is calibrated, and
+no picture of the instrument has been shown to a panel. Pictures that the package made of eyes
+of the model have been measured against real pictures once, by scripts outside it: 24 scans of
+eight eyes under one preset as it stands, against the scans of one set of one device and one
+site, with nothing fitted (`docs/validation.md <docs/validation.md>`__, section 7.8, reports
+it row by row). The package has no command and no test that makes that measurement. The
+instrument was built and is tested on networks made by hand and on test networks; three tests
+render a field of an eye of the model: of a small field nothing is measured but that there are
 pictures, of that field of the eye with side trees nothing of its pictures (the test holds
-where the labels of arteries and of veins lie), and of a field at the largest pattern that
-the command takes nothing but the memory of the run. What is there, in
-``vivarium_eye_vessels.octa`` and
-``vivarium_eye_vessels.vnv``:
+where the labels of arteries and of veins lie), and of a field at the largest pattern that the
+command takes nothing but the memory of the run. What is there, in
+``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
 
-- ``octa.presets``: six devices as numbers (AngioVue, Triton and PLEX Elite, each at 3 and at
-  6 mm), with the source of every number (``EVIDENCE``). **No preset is fitted**: the numbers
-  are published values, assumptions and start values. Three of the six carry a notice of
-  their own (`Licences`_).
+- ``octa.presets``: seven presets, each a device as numbers with the source of every number
+  (``EVIDENCE``): AngioVue, Triton and PLEX Elite, each at 3 and at 6 mm, and
+  ``plex_3mm_matched``, the PLEX Elite at 3 mm with some numbers of a search outside the
+  package, which matched them to five published pictures together with vessels that the
+  package does not build, and with five rules of the chain on that are off in the others, a
+  drift of the eye from one line of a scan to the next among them. No picture of that preset
+  as it stands was held against a real one (`docs/model.md <docs/model.md>`__, section 13.3).
+  **No preset is fitted**: the numbers are published values, assumptions and start values.
+  Three of the seven carry a notice of their own (`Licences`_).
 - ``octa.surfaces`` and ``octa.scene``: the surfaces between the layers of a retina, and the
   scene of a network for a preset: its A-scans, the lumen of every vessel in depth cells of
   5 um, the slabs that the device cuts, and the share of its full signal that each vessel gives
@@ -367,9 +371,9 @@ the command takes nothing but the memory of the run. What is there, in
   signal, speckle, the projection of every slab, the copies that vessels leave in the slabs
   below them and their removal, the reflectance of a scan (signal strength, tilt, vignette,
   shadows), the static noise of the tissue, what the movement of the eye leaves (B-scans that
-  were taken beside their place, bright and dark lines, blinks) and the display of the device.
-  ``acquire(scene, seed)`` gives the nominal scan of a device, and the record of the shot says
-  what acted where.
+  were taken beside their place, one after the other where a preset has a drift, bright and
+  dark lines, blinks) and the display of the device. ``acquire(scene, seed)`` gives the
+  nominal scan of a device, and the record of the shot says what acted where.
 - ``octa.labels``: the labels of a shot. They are drawn from the network, never detected in
   the picture, and lie where the scan acquired what they mark: the lumen, the kind and the bed
   of the vessels, their centre lines, the avascular zone, the most that the scan can show of a
@@ -388,11 +392,12 @@ the command takes nothing but the memory of the run. What is there, in
 - ``octa.dataset`` and the command ``octa_dataset``: scans with their labels as a data set,
   with the network and the truth in depth of every scene, of eyes that the command grows or
   from networks that it is given.
-- ``vnv.octa_measures`` and ``vnv.octa_continuity``: the measurements of such a picture, by one
-  code for the export of a device and for a rendering: 123 numbers a scan (118 of its
+- ``vnv.octa_measures`` and ``vnv.octa_continuity``: the measurements of such a picture, by
+  one code for the export of a device and for a rendering: 123 numbers a scan (118 of its
   superficial picture and 111 of a deeper slab) with the rule by which the two are to be
   compared and a bench of straight vessels with the published numbers that it is held against,
-  and ten numbers on how open and how broken a capillary bed is, read at equal length of line.
+  a measure of how far the rows of a picture lie aside of each other, and ten numbers on how
+  open and how broken a capillary bed is, read at equal length of line.
 
 Not there: fitted presets, calibrated label rules, a report that holds rendered pictures
 against real ones, and a picture in depth (the instrument makes no volume of signal). So every
@@ -543,21 +548,20 @@ had cost about one eye in a hundred a part of its venous tree; none of the eyes 
 was such an eye, and every other eye has the vessels that it had. The evidence, with every
 number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
-The capillary beds have been measured and not judged: no panel has seen a picture of them.
-The OCTA instrument of the package can picture them, with presets that are not fitted. Such
-pictures have been measured against real ones once, by the numbers of the measures and with
-nothing fitted: 24 scans of eight eyes under one preset as it stands, against the scans of
-one set of one device and one site (`docs/validation.md <docs/validation.md>`__, section
-7.8), which is no judgement of how they look. Fields of eight eyes were measured
-row by row, and some rows read
-outside their tolerance: with the default rule a field draws fewer arterioles and venules
-than graders label on angiograms (2.7 mm of labelled vessel per mm^2
+The capillary beds have been measured and not judged: no panel has seen a picture of them. The
+OCTA instrument of the package can picture them, with presets that are not fitted. Its
+pictures of them have been measured against real ones once, by the numbers of the measures and
+with nothing fitted: 24 scans of eight eyes under one preset as it stands, against the scans
+of one set of one device and one site (`docs/validation.md <docs/validation.md>`__, section
+7.8), which is no judgement of how they look. Fields of eight eyes were measured row by row,
+and some rows read outside their tolerance: with the default rule a field draws fewer
+arterioles and venules than graders label on angiograms (2.7 mm of labelled vessel per mm^2
 where the graders of ROSE-O drew 4.4, and 8 crossings of an artery and a vein where 17 are
 marked), the meshes are less closed than measured, lumens run through each other in places,
 the bed of the nerve fibre layer is a first rule of long parallel capillaries, and the blood
-that can be solved for a field is not the blood of an eye.
-`docs/model.md <docs/model.md>`__, section 10, lists these differences with their numbers,
-and `docs/validation.md <docs/validation.md>`__, section 3.9, has every row.
+that can be solved for a field is not the blood of an eye. `docs/model.md <docs/model.md>`__,
+section 10, lists these differences with their numbers, and `docs/validation.md
+<docs/validation.md>`__, section 3.9, has every row.
 
 Data of real eyes and their terms
 ---------------------------------
@@ -584,21 +588,24 @@ Real data from several sources are used with this package, and their terms diffe
   - network weights trained or fine-tuned on ROSE are not distributed;
   - commercial use, by anyone, needs the permission of the dataset's authors.
 
-- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device presets,
-  of the randomiser and of the label rules are published values, assumptions and start values, and
-  some of the start values were fitted on, or read from, the exports of real devices and the
-  labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019; CC BY-NC 4.0), AROMA (CC BY
-  4.0), the control eyes of a study on Edmond (CC0 1.0), UT-FSOCTA (free for non-commercial
-  scientific research), the traced regions of Giarratano et al. 2020 (CC BY 4.0) and OCTA-500 (Li
-  et al. 2024; Creative Commons Attribution, by the page of the set at its host). The package
-  holds numbers of them and no picture, cites each where its number stands (``EVIDENCE`` and
-  ``RANDOMISER_EVIDENCE`` of ``octa.presets``, ``octa.randomise.EVIDENCE``,
-  ``octa.labels.POLICY_EVIDENCE``) and downloads none of them. The presets whose numbers rest on
-  OCTAGON or on UT-FSOCTA carry a notice of their own (`Licences`_). Numbers that were measured on
-  a whole label set, its test part included, are marked as start values that are to be measured
-  again on the training part: those of ``angiovue_3mm`` and of the presets that carry them, which
-  rest on all 39 scans of ROSE-1, nine of which are its test folder, and four numbers of the label
-  rules. Until they are, a method that was trained on renderings of such a preset, or on such a
+- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device
+  presets, of the randomiser and of the label rules are published values, assumptions and
+  start values, and some of the start values were fitted on, or read from, the exports of real
+  devices and the labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019; CC BY-NC
+  4.0), AROMA (CC BY 4.0), the control eyes of a study on Edmond (CC0 1.0), UT-FSOCTA (free
+  for non-commercial scientific research), the traced regions of Giarratano et al. 2020 (CC BY
+  4.0) and OCTA-500 (Li et al. 2024; Creative Commons Attribution, by the page of the set at
+  its host). Those of ``plex_3mm_matched`` were matched to numbers of one published picture in
+  each of five articles under CC BY 4.0 (Sacconi et al. 2020, Singer et al. 2020, Terheyden et
+  al. 2020, Kawai et al. 2021, Zheng et al. 2026). The package holds numbers of them and no
+  picture, cites each where its number stands (``EVIDENCE`` and ``RANDOMISER_EVIDENCE`` of
+  ``octa.presets``, ``octa.randomise.EVIDENCE``, ``octa.labels.POLICY_EVIDENCE``) and
+  downloads none of them. The presets whose numbers rest on OCTAGON or on UT-FSOCTA carry a
+  notice of their own (`Licences`_). Numbers that were measured on a whole label set, its test
+  part included, are marked as start values that are to be measured again on the training
+  part: those of ``angiovue_3mm`` and of the presets that carry them, which rest on all 39
+  scans of ROSE-1, nine of which are its test folder, and four numbers of the label rules.
+  Until they are, a method that was trained on renderings of such a preset, or on such a
   label, has not left that test part unseen, and a result on it is not to be reported as if it
   had; the ``README.md`` of every data set names the numbers of its run of which this holds.
   `docs/validation.md <docs/validation.md>`__, section 1, has the records and their terms.
@@ -611,7 +618,7 @@ instrument, ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm``, carry a notice 
 stands at the head of ``src/vivarium_eye_vessels/octa/presets_noncommercial.py``, the module that
 holds these presets, and in ``presets_noncommercial_notice.txt`` beside it, which is shipped with
 the package. ``vivarium_eye_vessels.octa.presets.terms(name)`` gives the notice of a preset
-(``NOTICE``; None for the three other presets), and a data set in which one of the three rendered
+(``NOTICE``; None for the other presets), and a data set in which one of the three rendered
 a scan holds it in its ``README.md``, in its ``dataset.json`` and in the folders of its harness.
 The help of ``octa_dataset`` marks the three presets, and a run with one of them prints a line
 that says so.
@@ -662,7 +669,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 4876
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5046
 tests are skipped and the others pass. As the three processes named below, one after the
 other, the 4596 tests that the suite then had took 42 minutes with the data of every test, in
 one run at ``nice -n 15`` on four cores that other jobs shared (a load of 1.4 to 1.7 in the

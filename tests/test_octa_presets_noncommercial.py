@@ -1,6 +1,6 @@
 """The presets of the OCTA instrument that carry a notice of their own.
 
-Three of the six presets are held in a module of their own, whose head is a notice, with
+Three of the presets are held in a module of their own, whose head is a notice, with
 what else rests on the pictures behind them; a text file beside the module holds the
 notice a second time. What is held:
 
@@ -61,10 +61,11 @@ from vivarium_eye_vessels.octa import (
 )
 from vivarium_eye_vessels.retina import interchange
 
-# The digest of every preset (``presets.digest``: SHA-256 of all its fields), as it was
-# before three of the presets were moved into a module of their own. A digest changes
-# with any number or form of its preset: whoever means such a change writes the new
-# digest here, and a move of the presets between modules never does.
+# The digest of every preset (``presets.digest``: SHA-256 of its fields): of six as it was
+# before three of them were moved into a module of their own and before a preset could
+# have the five forms that are off in these six, and of the seventh as its numbers were
+# set. A digest changes with any number or form of its preset: whoever means such a change
+# writes the new digest here, and a move of the presets between modules never does.
 DIGESTS = {
     "angiovue_3mm": "d10fd18abf2b673f97dc2575e101fef316dd029aa608c1699d3d8b5f6491d39a",
     "angiovue_6mm_hd": "fb9fab47966d1512b4a266f4a8cf0e28597b735a049ba519402d026ca7056928",
@@ -72,10 +73,11 @@ DIGESTS = {
     "triton_6mm": "42576c6a52e79320ee59b4850ab6bd54fb50424a4ba6baf909244c32469e71b1",
     "plex_3mm": "4a4b47effd8f9f0b6101778901b75846707735133e09100ba422d296f787e254",
     "plex_6mm": "56754f220d410f66f1e7219b9644398e7638b586b910afa39421251ce5fbc5dd",
+    "plex_3mm_matched": "80150f77c74c76a6178cda7421946bc848c56c81419ab366a77ed276dbe941fb",
 }
-# The presets that carry the notice, and the three others.
+# The presets that carry the notice, and the others.
 UNDER_THE_NOTICE = ("angiovue_3mm", "triton_3mm", "triton_6mm")
-THE_OTHERS = ("angiovue_6mm_hd", "plex_3mm", "plex_6mm")
+THE_OTHERS = ("angiovue_6mm_hd", "plex_3mm", "plex_6mm", "plex_3mm_matched")
 # The module under the notice and its text file, by their places in the package, and
 # the two files of the tests of the notice, by their places among the tests.
 MODULE = "octa/presets_noncommercial.py"
@@ -93,6 +95,7 @@ NAMING = {
     "triton_6mm": {SET_OF_THE_TRITONS: 35},
     "plex_3mm": {},
     "plex_6mm": {},
+    "plex_3mm_matched": {},
 }
 # The shape of the motion with which the scans of the presets under the notice are
 # drawn stands in the file beside this one (``SHAPE_OF_THE_PRESETS``); this is the
@@ -203,7 +206,7 @@ def test_every_preset_is_the_preset_that_it_was() -> None:
             f"The preset {name!r} is not the preset that it was: a number or a form of it "
             "has changed."
         )
-    # the three of the module are made of its numbers, in their places among the six
+    # the three of the module are made of its numbers, in their places among the others
     assert list(DIGESTS) == sorted(DIGESTS, key=list(presets.PRESETS).index)
     for name in presets_noncommercial.NAMES:
         values = presets_noncommercial.VALUES[name]
@@ -438,7 +441,7 @@ def test_a_preset_carries_the_notice_exactly_if_its_evidence_names_one_of_the_se
 
 def test_a_real_set_is_cited_in_one_way_by_the_presets_of_both_modules() -> None:
     """The module under the notice imports nothing, so it names the real sets behind
-    its numbers by itself, as the module of the three other presets does. Wherever an
+    its numbers by itself, as the module of the other presets does. Wherever an
     entry of evidence, a line of what a preset does not claim or an entry of the
     randomiser cites a set, the citation is the one of every other place."""
     entries = [
@@ -456,6 +459,8 @@ def test_a_real_set_is_cited_in_one_way_by_the_presets_of_both_modules() -> None
         "UT-FSOCTA",
         "the Edmond controls",
         "a raw OCT volume of one research system",
+        "the pictures of Sacconi et al. 2020, Singer et al. 2020, Terheyden et al. 2020, "
+        "Kawai et al. 2021 and Zheng et al. 2026",
     )
     cited: dict[str, set[str]] = {name: set() for name in sets}
     for entry in entries:
@@ -468,13 +473,13 @@ def test_a_real_set_is_cited_in_one_way_by_the_presets_of_both_modules() -> None
     assert {name: len(citations) for name, citations in cited.items()} == dict.fromkeys(
         sets, 1
     )
-    # the three presets of the module name four of them, the three others four as well
+    # the three presets of the module name five of them, the others five as well
     for names, of_the_sets in (
         (
             UNDER_THE_NOTICE,
             ["ROSE-1", "OCTAGON", "UT-FSOCTA", "the Edmond controls", sets[5]],
         ),
-        (THE_OTHERS, ["ROSE-1", "AROMA", "the Edmond controls", sets[5]]),
+        (THE_OTHERS, ["ROSE-1", "AROMA", "the Edmond controls", *sets[5:]]),
     ):
         text = " ".join(entry for name in names for entry in presets.EVIDENCE[name].values())
         assert [name for name in sets if f"{name} (" in text] == of_the_sets
@@ -494,7 +499,7 @@ NEAR = 200
 # The documents of the repository: what is read by sentences as well as by lines.
 DOCUMENTS = (".md", ".rst")
 # The places of a preset that are its scan pattern, which the papers on the devices and
-# the makers' documents give: a document shows them for all six presets.
+# the makers' documents give: a document shows them for every preset.
 SCAN_PATTERN = (
     "field_mm",
     "a_scans",
@@ -511,9 +516,9 @@ SCAN_PATTERN = (
 class Held:
     """A number that the module under the notice holds on the evidence of one of the
     two sets: the preset, the place in it, the number without its sign, whether it is
-    the number as it stands or a rounding of it, whether one of the three other presets
+    the number as it stands or a rounding of it, whether one of the other presets
     holds the same number at the same place, and whether the rest of the instrument
-    holds it anywhere (the three other presets, the randomiser, the label policies)."""
+    holds it anywhere (the other presets, the randomiser, the label policies)."""
 
     name: str
     place: str
@@ -671,8 +676,8 @@ def copies_in(text: str) -> list[str]:
     two digits or more, and nothing else of the instrument holds it), also where it
     stands with the name of its preset alone. A
     whole number stands in many places as another thing: the words of its field count
-    for it only beside the name of its preset. A number that one of the three other
-    presets holds at the same place is that preset's as well: it is a copy where the
+    for it only beside the name of its preset. A number that one of the other presets
+    holds at the same place is that preset's as well: it is a copy where the
     name of a preset under the notice and the name of the field both stand with it. So
     is a rounding, unless it is still told apart by its digits."""
     of_the_sets = numbers_of_the_sets()
@@ -880,8 +885,8 @@ def test_no_number_of_the_two_sets_stands_outside_the_files_under_the_notice() -
     name of its preset and of its field; a nought and a one; a number in words; a
     number that follows from one of these (a sum, a product, a power, the unit V of a
     preset, what a planted number gives in a plan); a rounding to one digit; a number
-    of one digit, a whole number or a number that one of the three other presets holds
-    at the same place, where it stands beside the name of its preset and its field is
+    of one digit, a whole number or a number that one of the other presets holds at
+    the same place, where it stands beside the name of its preset and its field is
     said in other words than those of its name (so many per cent of the events with a
     bright line, the speckle of a preset); a field whose name is written as the code
     does not write it, without its underscores or shortened; a number whose preset and
@@ -996,8 +1001,8 @@ def test_a_number_that_is_planted_in_a_copy_of_a_file_is_found() -> None:
         assert found, (place, planted)
         lines = {int(entry.split(":")[1]) for entry in found}
         assert lines <= set(range(first, first + len(planted.split("\n")))), (place, found)
-    # what the reading does not take for a copy: a number of one of the three other
-    # presets beside its field, a number of the three beside another field or another
+    # what the reading does not take for a copy: a number of one of the other presets
+    # beside its field, a number of the three beside another field or another
     # preset, a part of a longer number, a number without the name of its preset and
     # of its field, which is beyond it, and a number beside a word that only holds the
     # letters of the name of its field
@@ -1226,7 +1231,7 @@ def networks(tmp_path_factory: pytest.TempPathFactory) -> Path:
 @pytest.fixture(scope="module")
 def data_sets(tmp_path_factory: pytest.TempPathFactory, networks: Path) -> dict[str, Path]:
     """Three data sets: one made with two presets that carry the notice, one with a
-    preset of each kind, and one with the three presets that carry none."""
+    preset of each kind, and one with the four presets that carry none."""
     root = tmp_path_factory.mktemp("data_sets")
     return {
         key: a_data_set(root / key, networks, names, scans)
@@ -1514,7 +1519,7 @@ def test_a_scan_is_drawn_with_the_shape_of_its_preset_or_with_the_randomisers(
 def test_the_scans_of_the_presets_under_the_notice_are_the_scans_that_they_were() -> None:
     """Until a preset brought its shape, every scan was drawn with the shape that the
     three presets now bring. Their scans have the motion that they had, and the scans
-    of the three others have another."""
+    of the others have another."""
     for seed, motion in THE_MOTION_AS_IT_WAS.items():
         for name in UNDER_THE_NOTICE:
             scan = randomise.draw(presets.PRESETS[name], seed, 1.0, "clinic")

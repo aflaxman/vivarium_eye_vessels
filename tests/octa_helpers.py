@@ -26,6 +26,12 @@ made from the lists of its events and its blinks (``planted``), as the labels ne
 or from its arrays alone (``plan_of``), which the acquisition takes and the labels
 refuse.
 
+A preset with the five forms that are off by default all on is made here too, with a scan
+of it (``with_every_form``, ``a_scan_with_every_form``), one with a drift of the eye alone
+(``with_drift``), with the walk of a drift worked out a second time, step by step
+(``walk_of_a_drift``), and what the record of a shot says of these forms where a preset
+has none of them on (``forms_that_are_off``).
+
 And the memory that a call asks for at one time is counted here (``traced_peak``), for
 the tests that hold how many bytes a drawing of the tubes lays on a voxel.
 """
@@ -46,7 +52,7 @@ import pytest
 from vivarium_eye_vessels.octa import compose, motion
 from vivarium_eye_vessels.octa.acquire import Shot, acquire
 from vivarium_eye_vessels.octa.motion import Plan
-from vivarium_eye_vessels.octa.presets import Preset, preset
+from vivarium_eye_vessels.octa.presets import Gaps, Preset, preset
 from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import (
     CELL_FREE_LAYER_UM,
@@ -70,6 +76,8 @@ PIECE = 0.010
 PATTERN = {"field_mm": 1.0, "a_scans": 100, "b_scans": 100, "export_pixels": 100}
 # The scan that the chain takes with its speckle: no static noise, no tails, no motion.
 CORE = Acquisition(background=0.0, tails=0.0, motion=0.0)
+# Gaps that take much of a thin vessel, with an edge that is neither hard nor wide.
+MANY_GAPS = Gaps(looks=1.6, power=1.5, left=0.2, soft=0.4, width_px=0.8)
 Tables = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]
 
 
@@ -570,6 +578,83 @@ def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
         tails=0.9,
     )
     return acquire(build_scene(*tables, FLAT, device), 2**70 + 9, scan)
+
+
+def with_every_form(device: Preset) -> Preset:
+    """A preset with the five forms that are off by default all on, each strong enough
+    to be seen: a fade of the superficial slab, a local background and a wide one of the
+    picture held at a level, the gaps of thin vessels and a drift of the eye."""
+    superficial = dataclasses.replace(device.slabs["superficial"], fade=(0.5, 0.2, 0.6))
+    display = dataclasses.replace(
+        device.display,
+        local_background=(0.5, 40.0),
+        background_most=0.3,
+        background_wide=(0.2, 90.0),
+    )
+    formed = dataclasses.replace(
+        device,
+        slabs={**device.slabs, "superficial": superficial},
+        display=display,
+        gaps=MANY_GAPS,
+    )
+    return with_drift(formed, 2.5, 0.8, 0.05)
+
+
+def with_drift(device: Preset, um: float, even: float = 0.0, back: float = 0.0) -> Preset:
+    """A preset with a drift of the eye: the step from one B-scan to the next, um, root
+    mean square along an axis, the B-scans over which the steps are evened, and the share
+    of its displacement that a B-scan is brought back by."""
+    drifting = dataclasses.replace(
+        device.motion, drift_um=um, drift_even=even, drift_back=back
+    )
+    return dataclasses.replace(device, motion=drifting)
+
+
+def walk_of_a_drift(
+    seed: int, volume: int, lines: int, um: float, even: float = 0.0, back: float = 0.0
+) -> np.ndarray:
+    """How far a drift of the eye lays every B-scan of a volume from its place, um along x
+    and along y, written out: a step along x and one along y for each, standard normal
+    numbers of a generator of their own, that of the stream ``plan`` with the key (volume,
+    3); under a Gaussian of the sigma ``even`` that ends four sigmas from its middle and
+    goes on at the other end of the volume, and then of a root mean square of 1; the walk,
+    B-scan by B-scan from the first; and its mean taken off."""
+    sequence = np.random.SeedSequence([seed, 7001, volume, 3])
+    steps = np.random.default_rng(sequence).standard_normal((lines, 2))
+    if even > 0:
+        reach = int(4 * even + 0.5)
+        evened, total = np.zeros((lines, 2)), 0.0
+        for away in range(-reach, reach + 1):
+            weight = math.exp(-0.5 * (away / even) ** 2)
+            evened += weight * np.roll(steps, away, axis=0)
+            total += weight
+        steps = evened / total / np.sqrt(((evened / total) ** 2).mean(axis=0))
+    walk = np.zeros((lines, 2))
+    for line in range(1, lines):
+        walk[line] = walk[line - 1] - back * walk[line - 1] + um * steps[line]
+    return walk - walk.mean(axis=0)
+
+
+def forms_that_are_off(device: Preset) -> dict[str, Any]:
+    """The five forms as the record of a shot and a data set name them, of a preset that
+    has none of them on: the fade by the names of its slabs, the drift by its three
+    numbers."""
+    return {
+        "background_most": 0.0,
+        "background_wide": (0.0, 0.0),
+        "gaps": None,
+        "fade": dict.fromkeys(device.slabs, (0.0, 0.0, 1.0)),
+        "drift_um": 0.0,
+        "drift_even": 0.0,
+        "drift_back": 0.0,
+    }
+
+
+def a_scan_with_every_form(name: str = "plex_3mm") -> tuple[Scene, Shot]:
+    """The little eye as a preset with every form on finds it, and one scan of it with
+    static noise, tails, a shadow and more motion than the device has."""
+    made = build_scene(*little_eye(), FLAT, with_every_form(preset(name, **PATTERN)))
+    return made, acquire(made, 21, Acquisition(motion=3.0, floaters=1))
 
 
 # ----------------------------------------------------------------------------

@@ -59,8 +59,10 @@ bottom at every A-scan of the field, by the rule of the preset
 it there: cell k belongs to a slab at an A-scan when its centre lies at or below the top
 and above the bottom. A slab whose top is counted from ``ILM`` takes every cell above
 its top as well, so that no lumen lies above every slab. ``Slab.lumen`` is the lumen of
-the slab on the fine pixels of the field: the largest cover over its cells. For the two
-noise zones of the preset a scene has top and bottom (:class:`Zone`).
+the slab on the fine pixels of the field: the largest cover over its cells. Where the
+rule of a slab has a fade, the same bounds say how much of its signal a cell keeps in it
+(``Slab.left_by_fade``). For the two noise zones of the preset a scene has top and
+bottom (:class:`Zone`).
 
 **The pieces and their flow** (:class:`Pieces`). A scene has the pieces of the network
 that can reach its fine grid, with their ends in fine pixels, their depths, radii, kinds
@@ -437,7 +439,7 @@ def border_um(preset: Preset) -> float:
 
     The fine grid reaches ``A_SCANS_BEYOND`` A-scans beyond the field, and a lumen that
     reaches into the grid from just outside it has to be in the tables: three sigmas of
-    the beam of the preset more. That is 86 to 161 um for the six presets.
+    the beam of the preset more. That is 86 to 161 um for the presets of the package.
     """
     pitch_um = 1000.0 * preset.field_mm / preset.a_scans
     sigma_um = preset.beam_fwhm_um / _FWHM_PER_SIGMA
@@ -581,6 +583,26 @@ class Slab:
     def holds(self, k: int) -> np.ndarray:
         """Whether the depth cell ``k`` belongs to the slab, at every A-scan."""
         return (self.first <= k) & (k < self.end)
+
+    def left_by_fade(self, k: int, fade: tuple[float, float, float]) -> np.ndarray:
+        """The share of its signal that the depth cell ``k`` keeps in the slab at every
+        A-scan, by a ``fade`` as the rule of a slab holds it: a share, and two places on
+        the way from the top of the slab to its bottom.
+
+        The place of the cell on that way is that of its middle, by the bounds of the
+        slab at the A-scan. Down to the first place the cell keeps all of its signal,
+        from the second on it has lost the share, and between them it loses it along a
+        straight line. A cell above the top, as a slab from the ILM has it, lies at the
+        beginning of the way, and so does every cell where the slab has no thickness.
+        """
+        share, first, second = fade
+        middle_um = raster.DZ_UM * k + raster.DZ_UM / 2.0
+        thickness_um = self.thickness_um
+        way = np.zeros(thickness_um.shape)
+        np.divide(middle_um - self.top_um, thickness_um, out=way, where=thickness_um > 0)
+        # two places next to each other are a step: beyond it all of the share is lost
+        with np.errstate(over="ignore", under="ignore"):
+            return 1.0 - share * np.clip((way - first) / (second - first), 0.0, 1.0)
 
 
 @dataclass(frozen=True, eq=False)

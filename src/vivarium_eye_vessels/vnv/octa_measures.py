@@ -59,6 +59,10 @@ line event
     A row or column that is brighter or darker than its neighbours by more than 5 robust
     SDs and 0.03 V in more than 65 % of its pixels, or a break in the correlation of
     consecutive lines by more than 6 robust SDs and 0.15 (:func:`line_events`).
+wander of the lines
+    How far a row lies aside of the mean of the rows k above and k below it, as far as
+    parts of the row that hold separate tissue have it in common (:func:`line_wander`).
+    It is read by itself and is none of ``QUANTITIES``.
 
 **Known biases**, the same for real and rendered pictures because both have the same
 grid of pixels: profiles are read with bilinear interpolation, which for lines at random
@@ -68,11 +72,13 @@ lie up to half a pixel beside it, and reads 3 to 5 % under the true peak; a skel
 a grid of pixels is up to 8 % longer than the line it follows; grain over pieces of 24
 pixels is low for slow grain. They cancel in a comparison and not in an absolute number.
 
-**What is refused.** The module has two doors, and each refuses what it cannot read
+**What is refused.** The module has three doors, and each refuses what it cannot read
 with a ``ValueError`` that names the argument: :func:`measure_picture` and
 :func:`measure_scan` (a picture that is no 2-D array of numbers, a size of a pixel that
 is not above 0, a mask of another shape than the picture, a scan without its superficial
-picture or with slabs of several shapes), and the phantoms of the bench
+picture or with slabs of several shapes), :func:`line_wander` (such a picture, distances
+between rows that are no whole numbers above 0 or that the picture has no room for, and
+parts of a row that are fewer than two or too narrow), and the phantoms of the bench
 (:func:`parallel_vessels`, :func:`empty_field`: a lumen or a field that is not above 0,
 no vessel, speeds for another number of vessels). :func:`valid_mask` refuses a name that
 it does not know. The measuring functions behind the doors trust their caller.
@@ -150,7 +156,13 @@ SLAB_ICONS: dict[str, tuple[int, tuple[int, int], tuple[int, int]]] = {
 }
 # The presets whose exports carry no icon. With those of ``SLAB_ICONS`` they are the
 # names that :func:`valid_mask` knows: every name of ``octa.presets.PRESETS``.
-WITHOUT_ICON: tuple[str, ...] = ("triton_3mm", "triton_6mm", "plex_3mm", "plex_6mm")
+WITHOUT_ICON: tuple[str, ...] = (
+    "triton_3mm",
+    "triton_6mm",
+    "plex_3mm",
+    "plex_6mm",
+    "plex_3mm_matched",
+)
 
 
 _Arguments = ParamSpec("_Arguments")
@@ -1330,6 +1342,95 @@ def line_events(
         "neighbour_correlation_median": float(np.nanmedian(c)) if c.size else float("nan"),
         "lines_below_0p4": int(np.sum(c < 0.4)),
     }
+
+
+def _is_whole(value: Any) -> bool:
+    """Whether a value is a whole number, which a truth value is not."""
+    return isinstance(value, (int, np.integer)) and not isinstance(value, bool)
+
+
+@_whatever_numpy_reports
+def line_wander(
+    img: np.ndarray, apart: Sequence[int] = (1, 2, 3, 4, 5), quarters: int = 4
+) -> dict[str, np.ndarray]:
+    """How far the rows of a picture lie aside of each other, as far as all of a row has
+    it in common: what the eye leaves in the picture of a scan with one volume, whose
+    B-scans are the rows, when it moves a little from every B-scan to the next.
+
+    For every distance k of ``apart`` each row is held against the mean of the two rows k
+    above and k below it. The displacement along the rows and across them that explains
+    the difference best is read, by least squares from the slopes of the picture, in each
+    of the ``quarters`` of the row by itself: so many parts of one width, without the two
+    pixels at either end of each. A vessel that bends has such a displacement as well, but
+    the parts hold separate tissue, and only a row that was read elsewhere is displaced in
+    all of them. What comes back is what they have in common: the mean covariance of two
+    parts over the rows, as its root, with the mean of every part taken off and with what
+    lies beyond three robust SDs held there.
+
+    Gives ``along_px``, the displacement along the rows, and ``across_px``, that across
+    them, each with a number for every distance of ``apart``, in its order, in pixels,
+    root mean square. A covariance below 0 gives a number below 0, the root of its size
+    with that sign. A scan without motion gives numbers near 0: within 0.05 pixels for
+    rows one and two apart and within 0.08 for rows up to five apart on pictures of 3 mm
+    of two eyes of the model, of either sign. A walk of the eye by steps of s pixels,
+    root mean square along an axis, gives for rows next to each other about 0.7 s along
+    the rows and up to 1.1 s across them, where the slopes are those of a picture
+    smoothed over 0.7 pixels, less what the beam evens out from row to row. For rows
+    further apart the number stays behind that of the walk, because their vessels are no
+    longer the same but for a displacement: it is to be held against that of another
+    picture and says no step by itself.
+
+    The check is the other axis of the picture: turned (``img.T``), its columns take the
+    place of the rows, and no movement between two B-scans displaces a whole column
+    against its neighbours. They have nothing in common in the picture of such a scan,
+    however far the rows wander. A picture that is merged from two volumes with crossed
+    fast axes has about half of the wander of either volume in its rows and half in its
+    columns.
+
+    ``ValueError`` names what is no 2-D array of numbers, a distance that is no whole
+    number above 0 or for which fewer than two rows have both their neighbours, and a
+    number of parts below two or with parts of fewer than eight pixels.
+    """
+    picture, _ = _checked_picture(img, 1.0, None)
+    rows, columns = picture.shape
+    distances = list(apart) if isinstance(apart, (Sequence, np.ndarray)) else []
+    if not distances or not all(
+        _is_whole(k) and 1 <= k <= (rows - 2) // 2 for k in distances
+    ):
+        raise ValueError(
+            "The rows of a picture are held against those some rows above and below them "
+            f"(apart): one whole number or more, each from 1 to {(rows - 2) // 2} in a "
+            f"picture of {rows} rows; got {apart!r}."
+        )
+    if not _is_whole(quarters) or not 2 <= quarters <= columns // 8:
+        raise ValueError(
+            "The parts of a row whose displacements are compared (quarters) are a whole "
+            f"number from 2 up, of at least eight pixels each; got {quarters!r} for rows of "
+            f"{columns} pixels."
+        )
+    width = columns // quarters
+    down = ndimage.gaussian_filter1d(picture, 0.7, axis=0, order=1)
+    found = np.zeros((2, len(distances)))
+    for number, k in enumerate(distances):
+        mean = 0.5 * (picture[: -2 * k] + picture[2 * k :])
+        rest = picture[k:-k] - mean
+        slopes = np.gradient(mean, axis=1), down[k:-k]
+        aside = np.zeros((2, quarters, rows - 2 * k))
+        for quarter in range(quarters):
+            part = slice(quarter * width + 2, (quarter + 1) * width - 2)
+            x, y = (slope[:, part] for slope in slopes)
+            xx, yy, xy = (x * x).sum(axis=1), (y * y).sum(axis=1), (x * y).sum(axis=1)
+            rx, ry = (rest[:, part] * x).sum(axis=1), (rest[:, part] * y).sum(axis=1)
+            size = xx * yy - xy * xy + 1e-6
+            aside[0, quarter] = -(yy * rx - xy * ry) / size
+            aside[1, quarter] = -(xx * ry - xy * rx) / size
+        for axis, of_parts in enumerate(aside):
+            of_parts = of_parts - of_parts.mean(axis=1, keepdims=True)
+            most = 3.0 * 1.48 * np.median(np.abs(of_parts))
+            shared = np.cov(np.clip(of_parts, -most, most))
+            common = shared[~np.eye(quarters, dtype=bool)].mean()
+            found[axis, number] = np.sign(common) * np.sqrt(np.abs(common))
+    return {"along_px": found[0], "across_px": found[1]}
 
 
 # ----------------------------------------------------------------------------

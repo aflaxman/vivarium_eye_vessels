@@ -20,8 +20,9 @@ them:
 
 - *The motion of the scan* (:mod:`~vivarium_eye_vessels.octa.motion`). What the
   movement of the eye leaves in a scan is drawn before a cell is read: for every volume
-  the plan of its events, its raises and its blinks, and for the merged picture of a
-  device with two volumes its strips. Together they give every A-scan of a volume a
+  the plan of its events, its raises, its blinks and, for a preset with a drift of the
+  eye, how far that drift lays every B-scan from its place, and for the merged picture
+  of a device with two volumes its strips. Together they give every A-scan of a volume a
   shift in whole fine pixels, limited to the reach that the beam of the scan leaves it
   on the fine grid of the scene.
 - *The beam and the overlap law* (:func:`cell_under_beam`). In every depth cell that
@@ -39,9 +40,19 @@ them:
   keeps them for the scan without a displacement and the width of a beam, so the costly
   part of a scan is done once for all scans with the same beam; for the A-scans that
   are displaced the maps are laid under the beam again, in the parts of the fine grid
-  that those A-scans read and nowhere else. What is displaced is the place at which
-  the cells are read: the bounds of the slabs and of the noise zones are those of the
-  A-scan where it stands in the picture.
+  that those A-scans read and nowhere else. A volume that is mostly displaced
+  (:func:`mostly_displaced`), as nearly every volume of a preset with a drift is, reads
+  the maps of the whole grid once, each A-scan at its place, and the scene keeps nothing
+  of it. What is displaced is the place at which the cells are read: the bounds of the
+  slabs and of the noise zones are those of the A-scan where it stands in the picture.
+- *The gaps of thin vessels* (:func:`with_gaps`), for a preset that has ``gaps``. A look
+  shows flow where red cells pass, and a thin vessel shows none at a place where none
+  passed in any of its looks. The share of all places at which that is so falls with
+  the looks of blood that a vessel has about the place (:func:`share_in_gaps`), and one
+  random field over the A-scans of a volume says at which places it is so: there the
+  signal of a cell is multiplied by what the gaps leave. The slab that holds a cell, the
+  tail of that cell in the slabs below and the noise-free map are all made of what is
+  left. The lumen and its looks stay as they are.
 - *The looks that an A-scan sees* (:func:`looks_seen`). A look is one independent
   reading of the fluctuating signal of moving blood. Counted from the top, an A-scan
   sees the first ``looks_max`` looks of blood, each lumen by the share of the beam that
@@ -65,14 +76,17 @@ them:
   or more reads :func:`~vivarium_eye_vessels.octa.presets.plateau_gain` times the
   signal of free flow, which is the unit V of the picture; with a speckle that is
   correlated in depth that unit is lower, because the cells of a lumen then give a
-  projection fewer independent values.
+  projection fewer independent values. A slab whose rule has a ``fade`` shows what lies
+  near its bottom more weakly: it takes of a cell what the fade leaves of its signal,
+  by the depth of the middle of the cell between the bounds of the slab at the A-scan
+  (``Slab.left_by_fade`` of the scene).
 - *Tails.* A vessel leaves a copy of itself in every slab below it. The tail of a slab
   that does not begin at the inner surface is a second projection of the cells above
   its top that are seen (:func:`project` with ``above``), with a speckle of its own
   from the stream ``tail``, times the weight of the tail
   (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`) and the tails setting of
   the scan: the copy of a vessel is that share of a picture value which the vessel
-  could have had, with a grain of its own.
+  could have had, with a grain of its own. The fade of a slab does not act on a tail.
 - *Reflectance.* The flow and the tail of every volume are multiplied by what the
   reflectance of the scan makes of them
   (:func:`~vivarium_eye_vessels.octa.compose.reflectance`,
@@ -105,20 +119,32 @@ them:
 - *Display and export* (:func:`processed`, :func:`white_of_shot`, :func:`grey_levels`,
   :func:`exported`). The picture in units of V, times the display gain of the scan,
   loses the offsets of its rows and a local background where the software of the device
-  takes them away, is mapped from black to white, bent by a gamma, cut to the grey
-  levels of the device, resized to the export grid and, where the device writes JPEG
-  files, taken through one. The white is a level of the preset, or on a device that
-  sets it for every picture the level that puts a percentile of the superficial picture
-  at a grey level. To the software a row that is darker than the rows about it is a
-  row with an offset: where it takes the offsets of rows away, as that of a PLEX Elite
-  does, the band of a blink is 0 before the display and grey in the exported picture.
+  takes them away (with ``background_most`` of the display above 0 the background of the
+  picture held at so many V, and with ``background_wide`` a second one over a wider
+  reach), is mapped from black to white, bent by a gamma, cut to the grey levels of the
+  device, resized to the export grid and, where the device writes JPEG files, taken
+  through one. The white is a level of the preset, or on a device that sets it for every
+  picture the level that puts a percentile of the superficial picture at a grey level.
+  To the software a row that is darker than the rows about it is a row with an offset:
+  where it takes the offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``, the
+  band of a blink is 0 before the display and grey in the exported picture.
+
+**The forms.** Five of the things above are forms of a preset that are off unless it has
+them (:mod:`~vivarium_eye_vessels.octa.presets`): the drift of the eye (``drift_um`` of
+the motion), ``gaps``, the ``fade`` of a slab, and ``background_most`` and
+``background_wide`` of the display. A form that is off leaves every array as it is, to
+the last bit. ``record["forms"]`` says which of them the pictures of a shot were made
+with.
 
 **Which scans.** ``acquire`` takes every scan: the nominal scan of the device,
 ``Acquisition()``, which has the motion of the preset, and every scan that the
-randomiser draws. ``Acquisition(motion=0)`` is the nominal scan without motion,
-``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing
-else, and ``QUIET`` the scan that shows the noise-free signal. What moved is in the
-record of a shot: the events and blinks of every volume, the strips, the shift of every
+randomiser draws. ``Acquisition(motion=0)`` is the nominal scan without motion, and
+without a drift where the preset has one,
+``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing else,
+and ``QUIET`` the scan that shows the noise-free signal. The gaps of thin vessels are
+the preset's and no setting of a scan: every scan of a preset with ``gaps`` has them,
+and so has its noise-free signal. What moved is in the record of a shot: the events and
+blinks of every volume, the strips, the displacement of every B-scan, the shift of every
 A-scan, and maps of where a line was raised, dimmed or lost.
 
 **What a step checks.** ``acquire`` is the door: it refuses what is no scene, no seed
@@ -138,22 +164,29 @@ would take memory without bound: a speckle that is correlated over more than 500
 depth (:func:`speckle_normals`, :func:`project`), and a Gaussian filter with a sigma of
 more than 256 pixels of the grid that it filters, which is refused wherever the chain
 filters: the beam (:func:`cell_under_beam`), the smoothing (:func:`merged`) and the
-local background (:func:`processed`). The plan of the motion has refusals of its own,
-which ``acquire`` hands on: a number of the motion of a preset with which no plan can be
-drawn, and a scan with more events, strips or blinks than it has lines.
+backgrounds of a display (:func:`processed`). The plan of the motion has refusals of its
+own, which ``acquire`` hands on: a number of the motion of a preset with which no plan
+can be drawn, a scan with more events, strips or blinks than it has lines, and a drift
+with steps that no A-scan could follow.
 
 **What a seed fixes.** ``acquire`` is a function of its arguments: the same call gives
 the same arrays. A seed is a whole number from 0 up, of any size
 (:func:`~vivarium_eye_vessels.octa.randomise.checked_seed`). It fixes the plan of the
-motion of every volume and the strips, the speckle of every cell, the noise of every
-zone, the texture of the bright lines and the places of the shadows, each from a
-generator of its own: a setting that switches one of them off leaves the others as
-they were. So what the scan of a seed shows before its display (``linear``) is what the
-same scan shows without motion, in every line that no event, strip, raise or blink
-touches and that the smoothing does not reach from a line that one touches. One slab
-asked for alone is the slab that it is together with the others. On a device with a
-white for every picture the superficial slab is then computed for the white and not
-returned.
+motion of every volume and the strips, the speckle of every cell, the places of the
+gaps, the noise of every zone, the texture of the bright lines and the places of the
+shadows, each from a generator of its own: a setting that switches one of them off
+leaves the others as they were. So what the scan of a seed shows before its display
+(``linear``) is what the same scan shows without motion, in every line that is neither
+displaced nor raised, dimmed or taken by a blink, and that the smoothing does not reach
+from a line that is. The gaps of a preset carry a displacement one line further: those
+of an A-scan follow from the looks of blood of the A-scans beside it in the picture,
+those of a displaced line among them. A scan with a drift has hardly a line that is not
+displaced: what it has in common with the scan without motion are the random numbers of
+its speckle, of its noise and of its gaps.
+
+One slab asked for alone is the slab that it is together with the others. On a device
+with a white for every picture the superficial slab is then computed for the white and
+not returned.
 
 **Another grid for the export.** Where ``export_pixels`` of a preset is not the number
 of its A-scans, the picture of grey levels is resized to it (bicubic), and so are
@@ -187,15 +220,17 @@ from scipy.special import ndtr, ndtri
 
 from vivarium_eye_vessels.octa import compose, motion, raster
 from vivarium_eye_vessels.octa.compose import (
-    _MOST_SIGMA_PX,
+    _correlated,
     _inner_surface,
     _tissue_between,
 )
 from vivarium_eye_vessels.octa.presets import (
+    _MOST_SIGMA_PX,
     _MOST_SPECKLE_DEPTH_UM,
     LOOK_LAWS,
     PRESETS,
     Display,
+    Gaps,
     Preset,
     _weibull_quantile,
     plateau_gain,
@@ -218,6 +253,9 @@ from vivarium_eye_vessels.octa.scene import (
 # counted from the inner limiting membrane of the layer model, plus this. A cell above
 # that membrane has a number below 0, and a key holds no number below 0.
 CELL_KEY = 1000
+# The looks of blood by which a thin vessel has gaps in a depth cell are those of the
+# cell and of so many cells above and below it.
+GAP_REACH_CELLS = 2
 # Along which axis of the eye each volume of a scan has its fast axis: the B-scans of
 # the first are the rows of a picture, those of the second its columns.
 FAST_AXES = ("x", "y")
@@ -235,6 +273,8 @@ _LEAST_LUMEN = 1e-6
 _ABOUT_ONE_LOOK = 1e-6
 # The largest of n looks is the quantile of u^(1 / n): that number is kept inside these.
 _LEAST_QUANTILE, _MOST_QUANTILE = 1e-300, 1.0 - 1e-16
+# No more than this share of all places lies in a gap, however little blood is there.
+_MOST_IN_GAPS = 0.95
 # The trend of the row means of a picture is taken with a Gaussian of this many rows.
 _ROW_TREND_ROWS = 15.0
 # The slab whose picture gives the white of a device that sets it for every picture.
@@ -305,35 +345,37 @@ class Shot:
     every slab from which the device removes projections, the picture of that slab
     before the removal, displayed as the picture is.
 
-    ``record`` says what acted where: the name of the ``preset`` and the fields in
-    which it differs from the preset of that name (``preset_changes``); the ``forms``
-    with which the picture was made, also where they are those of the preset of that
-    name (``look_law``, ``speckle_pairs``, ``looks_rule``, ``speckle_depth_um``,
-    ``looks_max``, ``tail_by_calibre_um`` and, for the two noise zones,
-    ``scale_per_um``); the ``seed``;
-    the settings of the ``acquisition``; the width of the beam (``beam_um``), the
-    ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
-    description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
-    the motion of the scan; maps of what acted where; and ``counts``. The counts are
-    the ``lumen_fraction`` of each slab (the share of the field that lies over lumen
-    in it), ``lumen_outside_slabs`` (the share of the lumen under the beam that lies
-    in none of the slabs asked for), ``lumen_unseen`` (the share of the lumen of each
-    slab that no A-scan sees, because it lies under ``looks_max`` looks of blood),
+    ``record`` says what acted where: the name of the ``preset`` and the fields in which
+    it differs from the preset of that name (``preset_changes``); the ``forms`` with
+    which the picture was made, also where they are those of the preset of that name
+    (``look_law``, ``speckle_pairs``, ``looks_rule``, ``speckle_depth_um``,
+    ``looks_max``, ``tail_by_calibre_um``, ``scale_per_um`` for the two noise zones,
+    ``background_most``, ``background_wide``, ``gaps``, which is None for a preset
+    without them, the ``fade`` of every slab by its name, and ``drift_um``,
+    ``drift_even`` and ``drift_back``); the ``seed``; the settings of the
+    ``acquisition``; the width of the beam (``beam_um``), the ``plateau_gain`` of the
+    scan, which is its unit V, and its ``white``; what the description of the
+    ``network`` gives of the eye (``seed``, ``anat``, ``traits``); the motion of the
+    scan; maps of what acted where; and ``counts``. The counts are the
+    ``lumen_fraction`` of each slab (the share of the field that lies over lumen in it),
+    ``lumen_outside_slabs`` (the share of the lumen under the beam that lies in none of
+    the slabs asked for), ``lumen_unseen`` (the share of the lumen of each slab that no
+    A-scan sees, because it lies under ``looks_max`` looks of blood),
     ``segments_without_speed`` and ``segments_with_speed_0``.
 
     Of the motion the record has, for each of the ``volumes``: its ``fast_axis``; its
     ``events`` and its ``blinks`` as they were drawn
     (:class:`~vivarium_eye_vessels.octa.motion.Plan`); the displacement of each of its
-    B-scans by its events alone, in um and rounded to whole fine pixels (``offset_um``,
-    ``offset_px``: along x, along y); and ``shift_px``, the shift with which every
-    A-scan of the volume read its cells: whole fine pixels along x and along y, of the
-    shape (rows, columns, 2), the offset of its B-scan and the strips of its row and of
-    its column together, rounded and limited to the reach of the scan. An A-scan with
-    the shift (sx, sy) read the fine grid sx fine columns to the right of its own place
-    and sy fine rows above it. ``strips`` lists the strips of the merged picture as
-    they were drawn, and ``limited`` is the number of A-scans, counted in every volume,
-    whose shift the reach cut: 0 where every A-scan read as far from its place as the
-    plan asked.
+    B-scans by its events and by the drift of the eye together, without the strips, in
+    um and rounded to whole fine pixels (``offset_um``, ``offset_px``: along x, along
+    y); and ``shift_px``, the shift with which every A-scan of the volume read its
+    cells: whole fine pixels along x and along y, of the shape (rows, columns, 2), the
+    offset of its B-scan and the strips of its row and of its column together, rounded
+    and limited to the reach of the scan. An A-scan with the shift (sx, sy) read the
+    fine grid sx fine columns to the right of its own place and sy fine rows above it.
+    ``strips`` lists the strips of the merged picture as they were drawn, and
+    ``limited`` is the number of A-scans, counted in every volume, whose shift the reach
+    cut: 0 where every A-scan read as far from its place as the plan asked.
 
     The maps lie on the grid of the A-scans: ``reflectance_log10`` (the logarithm,
     base 10, of the reflectance of the scan relative to the median scan) and under
@@ -539,6 +581,21 @@ def _places_read(grid: Grid, shifts: np.ndarray) -> tuple[np.ndarray, np.ndarray
     return rows, columns, (moved != 0).any(axis=-1)
 
 
+def mostly_displaced(shifts: np.ndarray) -> bool:
+    """Whether more than half of the A-scans of a volume are displaced, by the shifts of
+    the volume (:func:`~vivarium_eye_vessels.octa.motion.shifts`).
+
+    The few B-scans that an event displaces are read in the parts of the fine grid that
+    they need, beside what a scene keeps for the scan without a displacement. Of a
+    volume that is mostly displaced, as nearly every volume of a scan with a drift is,
+    next to nothing would be read of what is kept: its A-scans read the whole grid,
+    once, each at its place. The acquisition and the labels ask this of a volume, and
+    what they give is the same either way.
+    """
+    moved = (np.asarray(shifts) != 0).any(axis=-1)
+    return 2 * int(np.count_nonzero(moved)) > moved.size
+
+
 def _runs(lines: np.ndarray) -> list[np.ndarray]:
     """Lines in rising order as runs of neighbours."""
     if not len(lines):
@@ -647,8 +704,10 @@ def cells_at_a_scans(
     (r, c). The A-scans without a shift have what the scene keeps for the scan without
     a displacement, and the maps are computed again only in the parts of the fine grid
     that the others read: the arrays are those of the maps of the whole grid, read
-    through the shifts. Without ``shifts``, and where no A-scan is displaced, the
-    result is what the scene keeps.
+    through the shifts. Of a volume that is mostly displaced (:func:`mostly_displaced`)
+    every A-scan reads the maps of the whole grid so, and the scene keeps nothing of it.
+    Without ``shifts``, and where no A-scan is displaced, the result is what the scene
+    keeps.
 
     The arrays cannot be written to. ``ValueError`` is raised for a volume that is
     neither 0 nor 1, for shifts of another shape or kind, and for a shift that reads
@@ -661,7 +720,7 @@ def cells_at_a_scans(
         across, along = beam_sigmas_px(scene.preset, beam_fwhm_um)
         return (across, along) if fast == 1 else (along, across)
 
-    def read() -> Sampled:
+    def read(at_a_scans: Callable[[np.ndarray], np.ndarray]) -> Sampled:
         grid, preset = scene.grid, scene.preset
         sigma_px = sigmas()
         cells = grid.k_top + np.flatnonzero(scene.occupied)
@@ -669,20 +728,104 @@ def cells_at_a_scans(
         signal, lumen, looks = (np.zeros(shape, dtype=np.float32) for _ in range(3))
         for number, k in enumerate(cells):
             fine = cell_under_beam(scene.cell(int(k)), sigma_px, preset.overlap_b)
-            signal[number] = grid.at_a_scans(fine[0])
-            lumen[number] = grid.at_a_scans(fine[1])
+            signal[number] = at_a_scans(fine[0])
+            lumen[number] = at_a_scans(fine[1])
             np.divide(
-                grid.at_a_scans(fine[2]),
+                at_a_scans(fine[2]),
                 lumen[number],
                 out=looks[number],
                 where=lumen[number] > _LEAST_LUMEN,
             )
         return Sampled(cells, signal, lumen, looks)
 
-    still = scene.cached(beam_fwhm_um, ("cells at the A-scans", volume), read)
+    if read_at is not None and mostly_displaced(shifts):
+        rows, columns, _ = read_at
+        displaced = read(lambda fine_map: _at_centres(fine_map, rows, columns))
+        for array in displaced[1:]:
+            array.flags.writeable = False
+        return displaced
+    still = scene.cached(
+        beam_fwhm_um,
+        ("cells at the A-scans", volume),
+        lambda: read(scene.grid.at_a_scans),
+    )
     if read_at is None or not read_at[2].any():
         return still
     return _read_displaced(scene, still, sigmas(), *read_at)
+
+
+# ----------------------------------------------------------------------------
+# the gaps of thin vessels
+# ----------------------------------------------------------------------------
+def _most_about(a_map: np.ndarray, step_px: int) -> np.ndarray:
+    """The largest value of a map over the 3 x 3 places about each of its pixels that
+    lie ``step_px`` pixels apart, of those that lie on the map."""
+    for axis in (0, 1):
+        rolled = np.moveaxis(a_map, axis, 0)
+        most = np.array(rolled)
+        np.maximum(most[step_px:], rolled[:-step_px], out=most[step_px:])
+        np.maximum(most[:-step_px], rolled[step_px:], out=most[:-step_px])
+        a_map = np.moveaxis(most, 0, axis)
+    return a_map
+
+
+@_underflow_is_zero
+def share_in_gaps(
+    blood: Sequence[np.ndarray], gaps: Gaps, per_a_scan_px: int = 1
+) -> np.ndarray:
+    """The share of all places of a depth cell at which a vessel shows no flow because
+    no red cell passed in any of its looks, at every pixel of a map.
+
+    ``blood`` are the looks of blood, the lumen share of the beam times the looks of
+    that lumen, of the cell itself and of the cells that lie no more than
+    ``GAP_REACH_CELLS`` = 2 above or below it, each as a map of one shape. With n their
+    sum in the A-scan of the 3 x 3 about the place that has the most, the share is
+    exp(-(n / ``looks``)^``power``) of the
+    :class:`~vivarium_eye_vessels.octa.presets.Gaps`, and 0.95 at the most.
+    ``per_a_scan_px`` is the number of pixels of the map from one A-scan to the next: 1
+    for the A-scans themselves, more on a finer grid.
+    """
+    looks = np.zeros(blood[0].shape)
+    for of_cell in blood:
+        looks += of_cell
+    with np.errstate(over="ignore"):
+        fallen = (_most_about(looks, per_a_scan_px) / gaps.looks) ** gaps.power
+    return np.minimum(np.exp(-fallen), _MOST_IN_GAPS)
+
+
+@_underflow_is_zero
+def with_gaps(sampled: Sampled, gaps: Gaps, seed: int, volume: int) -> Sampled:
+    """The cells of a volume as its A-scans read them, with the signal that the gaps of
+    thin vessels leave.
+
+    ``sampled`` are the cells of the volume (:func:`cells_at_a_scans`). One random field
+    over its A-scans says where its gaps lie, for every cell alike: standard normal
+    numbers of the generator of the seed, the stream ``gaps`` and the key (``volume``,
+    0), under a Gaussian of ``width_px`` that is wrapped at the edges, divided by their
+    standard deviation. In a cell in which the share p of all places has no red cell
+    (:func:`share_in_gaps`) the gap at a place is
+
+        clip((field - quantile of the normal law at 1 - p) / ``soft`` + 0.5, 0, 1)
+
+    and the signal there is multiplied by 1 - (1 - ``left``) x gap. The lumen and its
+    looks stay as they are: a vessel without a red cell is a vessel all the same, and
+    what lies in its shadow stays there. The arrays cannot be written to.
+    """
+    shape = sampled.signal.shape[1:]
+    normals = generator(seed, "gaps", volume, 0).standard_normal(shape)
+    field = _correlated(normals, gaps.width_px)
+    signal = np.empty_like(sampled.signal)
+    for number, k in enumerate(sampled.cells):
+        near = np.flatnonzero(np.abs(sampled.cells - k) <= GAP_REACH_CELLS)
+        blood = [sampled.lumen[m].astype(np.float64) * sampled.looks[m] for m in near]
+        share = share_in_gaps(blood, gaps)
+        # the quantile at 1 - p is that at p with the other sign, and keeps the digits
+        # that 1 - p loses where a wide vessel has next to no gap
+        with np.errstate(over="ignore", divide="ignore"):
+            gap = np.clip((field + ndtri(share)) / gaps.soft + 0.5, 0.0, 1.0)
+        signal[number] = sampled.signal[number] * (1.0 - (1.0 - gaps.left) * gap)
+    signal.flags.writeable = False
+    return sampled._replace(signal=signal)
 
 
 # ----------------------------------------------------------------------------
@@ -886,12 +1029,14 @@ def project(
     multiplied by the largest of them (:func:`largest_look`, on the normal numbers of
     the ``stream`` and by the law of a look of the preset), and each slab keeps the
     largest value over its cells that are seen. A cell belongs to a slab at an A-scan
-    as the scene says (``Slab.holds``).
+    as the scene says (``Slab.holds``). A slab whose rule has a ``fade`` takes of a cell
+    what the fade leaves of its signal there (``Slab.left_by_fade``), with speckle and
+    without.
 
     With ``above`` a slab takes, in the place of its own cells, the cells above its top:
     what the vessels over a slab would show, of which their tail in the slab is made
     (on the stream ``"tail"``, a speckle of its own under the same looks). A slab from
-    the inner surface has no cell above its top and takes nothing.
+    the inner surface has no cell above its top and takes nothing. No fade acts on them.
 
     Where a slab has no cell that is seen, everything is 0. A slab that is named twice
     is one slab, and one that the preset of the scene does not have raises
@@ -942,8 +1087,13 @@ def project(
             unseen[name] += float(hidden[inside].sum())
             picked = seen & inside
             if picked.any():
-                np.maximum(flow[name], np.where(picked, value, 0.0), out=flow[name])
-                np.maximum(clean[name], np.where(picked, signal, 0.0), out=clean[name])
+                shown, noise_free = value, signal
+                fade = preset.slabs[name].fade
+                if fade[0] > 0 and not above:
+                    left = scene.slabs[name].left_by_fade(int(k), fade)
+                    shown, noise_free = value * left, signal * left
+                np.maximum(flow[name], np.where(picked, shown, 0.0), out=flow[name])
+                np.maximum(clean[name], np.where(picked, noise_free, 0.0), out=clean[name])
                 looks[name] += np.where(picked, are_seen, 0.0)
     if math.isfinite(looks_max):
         for name in names:
@@ -1069,22 +1219,37 @@ def processed(
     The offset of a row is the mean of the row less the trend of the row means, which
     is taken with a Gaussian of 15 rows; ``row_offset_removal`` x ``processing`` of it
     is subtracted. The local background is the picture under a Gaussian of the sigma of
-    ``local_background``, um; its amount x ``processing`` of it is subtracted. Nothing
-    falls below 0. ``pitch_um`` is the size of a pixel. A local background over more
-    than 256 pixels raises ``ValueError``.
+    ``local_background``, um; its amount x ``processing`` of it is subtracted. With an
+    amount of ``background_wide`` above 0 that amount x ``processing`` of the same
+    picture under a Gaussian of the sigma of ``background_wide`` is subtracted as well.
+    With ``background_most`` above 0 both are Gaussians of the picture held at so many V,
+    so that a wide vessel that is brighter does not take its own brightness away.
+    Nothing falls below 0, when both are taken. ``pitch_um`` is the size of a pixel. A
+    background over more than 256 pixels raises ``ValueError``.
     """
-    amount, sigma_um = display.local_background
-    if amount * processing > 0:
-        _no_longer_filter(sigma_um / pitch_um, "The local background of a display")
+    backgrounds = [
+        (amount * processing, sigma_um / pitch_um, f"The {what} background of a display")
+        for what, (amount, sigma_um) in (
+            ("local", display.local_background),
+            ("wide", display.background_wide),
+        )
+        if amount * processing > 0
+    ]
+    for _, sigma_px, what in backgrounds:
+        _no_longer_filter(sigma_px, what)
     picture = np.asarray(picture_v, dtype=np.float64)
     of_rows = display.row_offset_removal * processing
     if of_rows > 0:
         rows = picture.mean(axis=1)
         trend = ndimage.gaussian_filter1d(rows, _ROW_TREND_ROWS, mode="nearest")
         picture = np.maximum(picture - of_rows * (rows - trend)[:, None], 0.0)
-    if amount * processing > 0:
-        around = ndimage.gaussian_filter(picture, sigma_um / pitch_um, mode="nearest")
-        picture = np.maximum(picture - amount * processing * around, 0.0)
+    if backgrounds:
+        most_v = display.background_most
+        held = np.minimum(picture, most_v) if most_v > 0 else picture
+        for share, sigma_px, _ in backgrounds:
+            around = ndimage.gaussian_filter(held, sigma_px, mode="nearest")
+            picture = picture - share * around
+        picture = np.maximum(picture, 0.0)
     return picture
 
 
@@ -1171,7 +1336,6 @@ def exported(grey: np.ndarray, export_pixels: int, jpeg_quality: int | None) -> 
 def _check_preset(preset: Preset) -> None:
     """Refuse a preset with a number that the chain cannot compute with."""
     display = preset.display
-    amount, sigma_um = display.local_background
     percentile, quality = display.white_percentile, display.jpeg_quality
     pitch_um = 1000.0 * preset.field_mm / preset.a_scans
     widest = f"0 to {_MOST_SIGMA_PX:g} pixels"
@@ -1224,18 +1388,17 @@ def _check_preset(preset: Preset) -> None:
             "None or a quality from 1 to 100",
         ),
         (
-            "display.local_background",
-            display.local_background,
-            amount >= 0 and 0 <= sigma_um <= _MOST_SIGMA_PX * pitch_um,
-            f"an amount of 0 or more and a sigma of {widest} of the picture",
-        ),
-        (
             "display.row_offset_removal",
             display.row_offset_removal,
             display.row_offset_removal >= 0,
             "0 or more",
         ),
     ]
+    for name in ("local_background", "background_wide"):
+        background = getattr(display, name)
+        fits = background[0] >= 0 and 0 <= background[1] <= _MOST_SIGMA_PX * pitch_um
+        takes = f"an amount of 0 or more and a sigma of {widest} of the picture"
+        fields.append((f"display.{name}", background, fits, takes))
     fields += [
         (f"slabs.{name}.gain", rule.gain, rule.gain >= 0, "0 or more")
         for name, rule in preset.slabs.items()
@@ -1327,7 +1490,9 @@ def _preset_changes(preset: Preset) -> dict[str, Any]:
 
 def _forms(preset: Preset) -> dict[str, Any]:
     """The forms of a preset in plain values: the rules of the chain between which the
-    evidence has not decided, as the pictures of a shot were made with them."""
+    evidence has not decided, as the pictures of a shot were made with them. A form of a
+    slab stands by the name of the slab, one of the noise zones as a pair for the two."""
+    display, moves = preset.display, preset.motion
     return {
         "look_law": preset.look_law,
         "speckle_pairs": preset.speckle_pairs,
@@ -1336,6 +1501,13 @@ def _forms(preset: Preset) -> dict[str, Any]:
         "looks_max": preset.looks_max,
         "tail_by_calibre_um": preset.tail_by_calibre_um,
         "scale_per_um": tuple(zone.scale_per_um for zone in preset.noise),
+        "background_most": display.background_most,
+        "background_wide": display.background_wide,
+        "gaps": None if preset.gaps is None else dataclasses.asdict(preset.gaps),
+        "fade": {name: rule.fade for name, rule in preset.slabs.items()},
+        "drift_um": moves.drift_um,
+        "drift_even": moves.drift_even,
+        "drift_back": moves.drift_back,
     }
 
 
@@ -1452,7 +1624,7 @@ def check_scan(
     cell: the unit V of its pictures, the plan of the motion of every volume and the
     strips. That takes milliseconds and a few megabytes, whatever the pattern of the
     preset: no picture is made, and no shadow of a floater is laid. The milliseconds
-    are those of the six presets. With a speckle that is correlated in depth
+    are those of the presets. With a speckle that is correlated in depth
     (``speckle_depth_um`` above 0, which no preset has) the unit is a mean over 200,000
     A-scans, computed for the speckle setting of the scan, and every scan that the
     randomiser draws has a setting of its own: about 0.6 to 0.7 s and 12 MB a scan,
@@ -1538,6 +1710,8 @@ def acquire(
     projections, outside = [], []
     for volume in range(preset.volumes):
         sampled = cells_at_a_scans(scene, width_um, volume, moved.shifts[volume])
+        if preset.gaps is not None:
+            sampled = with_gaps(sampled, preset.gaps, seed, volume)
         of_volume = project(scene, sampled, seed, volume, speckle_cv, computed)
         projections.append(of_volume)
         outside.append(_lumen_outside(scene, sampled, names))
@@ -1585,7 +1759,7 @@ def acquire(
         before_display[name] = shown / unit * acquisition.display_gain
         if name in names:
             noise_free[name] = merged(
-                [volume.clean[name] for volume in projections], preset.smooth_px
+                [of.clean[name] for of in projections], preset.smooth_px
             )
             if preset.slabs[name].removal:
                 before_removal[name] = unremoved / unit * acquisition.display_gain

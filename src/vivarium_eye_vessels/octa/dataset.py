@@ -111,7 +111,9 @@ moved. It ends with the lines of code that read it, those that need no scan firs
 truth volume, the digest of its file, the voxel of a node and the crossings of the
 scene, then the lumen label of a slab from the cells and what a scan that did not move
 could not have shown; and, where a scan of the data set moved, with the lines that read
-where its A-scans read and that draw the truth as it read it.
+where its A-scans read and that draw the truth as it read it. In a data set in which
+every scan moved, as under a preset with a drift of the eye, the lines read the label and
+the voxels through the shift of every A-scan, and the section says what lies where.
 
 **Seeds.** Every random number of the command comes from
 ``numpy.random.SeedSequence([seed, DATASET_STREAMS[name], eye, ...])``: the seed of a
@@ -316,6 +318,7 @@ from vivarium_eye_vessels.octa.presets import (
     PRESETS,
     RANDOMISER,
     RANDOMISER_EVIDENCE,
+    Gaps,
     Preset,
     SlabRule,
     digest,
@@ -370,7 +373,7 @@ _TEMPORAL_WIDEST_MM = 3.0
 _MOST_SCANS = 1000
 # The pattern of a preset of a data set has at most so many A-scans a side, and its
 # picture so many pixels: a scene and a picture take memory with the square of them. The
-# densest pattern of the six presets has 500 A-scans. The bounds were set on a stand-in,
+# densest pattern of the presets has 500 A-scans. The bounds were set on a stand-in,
 # under the 2 GB that a process may take on the machine of the build: at the next
 # pattern that was measured, 640 A-scans and as many pixels, it took 2.1 GB on a device
 # with one volume, and with pictures of 4,096 pixels the labels of 500 A-scans more than
@@ -401,7 +404,7 @@ _MOST_SCANS = 1000
 _MOST_A_SCANS = 512
 _MOST_PIXELS = 1024
 # What a scene keeps for beams from one scan to the next goes by its size. Where the
-# cells that the acquisition of a scan has the scene keep for its beam, those of every
+# cells that the acquisition of a scan can have the scene keep for its beam, those of every
 # volume at the A-scans, take more than this many megabytes (of 2**20 bytes), a run has
 # the scene keep nothing for beams beyond the step that asked for it; a scene at or
 # below the bound keeps what the scans of one beam share. The number is the largest of
@@ -510,9 +513,27 @@ _REAL_SETS = (
     "the Edmond controls",
     "OCTAGON",
     "AROMA",
+    "the pictures of Sacconi et al. 2020, Singer et al. 2020, Terheyden et al. 2020, "
+    "Kawai et al. 2021 and Zheng et al. 2026",
     "the traced regions of Giarratano et al. 2020",
     "OCTA-500",
 )
+# The forms that are off unless a preset has them, by their names in the record of a shot.
+_OFF_BY_DEFAULT = (
+    "background_most",
+    "background_wide",
+    "gaps",
+    "fade",
+    "drift_um",
+    "drift_even",
+    "drift_back",
+)
+# The words by which an entry of evidence says that a number is one of a search that set
+# the numbers of a preset together with those of the capillary beds.
+_A_SEARCH = "a search over the settings of bed and camera together"
+# The words by which an entry says that a measure of the package read its number on
+# pictures, and in no form of the chain.
+_A_READING = "line_wander of vnv/octa_measures.py"
 _ROSE_TERMS = (
     "ROSE-1 is released by its authors on request, for academic research use only. "
     "Numbers that were measured on it are given here with its citation, as its terms "
@@ -566,11 +587,13 @@ _SIDE_TREES_ARE = (
     "for an eye, with the capillaries of the superficial bed laid in lines between them"
 )
 _REFERENCE_DATA = "`docs/validation.md`, section 1,"
-# Where the documents report the one measurement that has held pictures of eyes of the
-# model against real ones, and what a README says of it: of what it was made and when,
-# the real scans with the citation of their set, and the share of vessel pixels by the
-# fixed rule of the measures that it read, for every slab the median of the rendered
-# pictures and that of the real scans. A test holds each against the document.
+# Where the documents report the one measurement that has held pictures of this package
+# against real ones, and what a README says of it: of what it was made and when, the real
+# scans with the citation of their set, and the share of vessel pixels by the fixed rule
+# of the measures that it read, for every slab the median of the rendered pictures and
+# that of the real scans. A test holds each against the document. (The search that set
+# numbers of plex_3mm_matched held pictures of its own against published ones, with
+# vessels that this package does not build.)
 _FIRST_MEASUREMENT = "`docs/validation.md`, section 7.8,"
 _MEASURED_ONCE = (
     "24 scans of eight eyes under `plex_3mm`, in a field of 3 mm at the fovea, on 6 "
@@ -747,7 +770,7 @@ _SETTINGS = (
         _NUMBER,
         "factor",
         "Setting of the scan: a factor on what the software of the device takes away "
-        "(row offsets, a local background).",
+        "(row offsets, a local background, a wide one).",
     ),
 )
 # What a piece of vessel is that is longer than a label takes a piece to be, and what
@@ -929,7 +952,7 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "and the labels of an eye that is written as a left eye a row of "
                 "A-scans keeps its number, and column c of the A-scans lies at column "
                 "pixels - 1 - c where a picture has one pixel for an A-scan, as the "
-                "pictures of the six presets of the package have; x runs from right "
+                "pictures of the presets of the package have; x runs from right "
                 "to left there, so a step along x is seen the other way round.",
             ),
             Column(
@@ -1922,7 +1945,7 @@ def other_files(
 # sentences stand for findings of the experiments with which the instrument was
 # designed, on networks that stood in for those of a capillary model, and are given as
 # they were found there. The last stands for a finding on eyes that the package grew,
-# of the one measurement that has held pictures of such eyes against real ones
+# of the one measurement that has held pictures of this package against real ones
 # (docs/validation.md, section 7.8). None was measured again for a data set. The README
 # of a data set of grown eyes names the first by its place, where it says of the flow
 # that no vessel is dimmed for slow blood, and the last is the last of the list: a new
@@ -2618,12 +2641,46 @@ def _replaced(record: Any, changes: Any, place: str) -> tuple[Any, list[str]]:
     return dataclasses.replace(record, **changes), [f"{place}.{name}" for name in changes]
 
 
+def _gaps(base: Gaps | None, value: Any) -> tuple[Gaps | None, list[str]]:
+    """The gaps of a preset as a params file gives them, with the places of the numbers
+    that were replaced: some fields of the gaps that the preset has, every field of a
+    Gaps for a preset that has none, or null for a preset without gaps."""
+    fields = [entry.name for entry in dataclasses.fields(Gaps)]
+    if value is None:
+        return None, ["gaps"] if base is None else [f"gaps.{field}" for field in fields]
+    if base is not None:
+        return _replaced(base, value, "gaps")
+    if not isinstance(value, Mapping) or sorted(value) != sorted(fields):
+        raise ValueError(
+            f"'gaps' of a preset that has none takes the fields of a Gaps, {fields}, each "
+            f"with its value, or null; got {value!r}."
+        )
+    return Gaps(**value), [f"gaps.{field}" for field in fields]
+
+
+def _new_slab(name: Any, value: Any) -> tuple[SlabRule, list[str]]:
+    """A slab that a params file adds to those of a preset, with the places of its
+    numbers: every field of a SlabRule that has no default, and one that has a default
+    (its fade) where the file gives it."""
+    fields = dataclasses.fields(SlabRule)
+    needed = [entry.name for entry in fields if entry.default is dataclasses.MISSING]
+    more = [entry.name for entry in fields if entry.name not in needed]
+    given = set(value) if isinstance(value, Mapping) else set()
+    if not set(needed) <= given <= {*needed, *more}:
+        raise ValueError(
+            f"the new slab {name!r} takes the fields of a SlabRule, {needed}, each with "
+            f"its value, and {more} where the slab is not to have the default; got "
+            f"{value!r}."
+        )
+    return SlabRule(**value), [f"slabs.{name}.{field}" for field in value]
+
+
 def _device(name: str, changes: Any) -> tuple[Preset, list[str]]:
     """The preset ``name`` with the overrides of a params file, whose nested entries
     are made into the records of a preset, and the places of the numbers that were
     replaced (``speckle_cv``, ``display.white``, ``noise.0.scale``,
-    ``slabs.deep.gain``), in the order of their names: the order in which a file
-    lists them is nothing that two commands for one data set have to share."""
+    ``slabs.deep.gain``, ``gaps.left``), in the order of their names: the order in which
+    a file lists them is nothing that two commands for one data set have to share."""
     base = PRESETS[name]
     if not isinstance(changes, Mapping):
         raise ValueError(
@@ -2636,6 +2693,8 @@ def _device(name: str, changes: Any) -> tuple[Preset, list[str]]:
             raise ValueError("a preset keeps its name, by which its device is known.")
         if field in ("display", "motion"):
             given[field], replaced = _replaced(getattr(base, field), value, field)
+        elif field == "gaps":
+            given[field], replaced = _gaps(base.gaps, value)
         elif field == "noise":
             if not isinstance(value, Mapping):
                 raise ValueError(
@@ -2663,16 +2722,7 @@ def _device(name: str, changes: Any) -> tuple[Preset, list[str]]:
                 if slab in slabs:
                     slabs[slab], more = _replaced(slabs[slab], of_slab, f"slabs.{slab}")
                 else:
-                    rule_fields = [entry.name for entry in dataclasses.fields(SlabRule)]
-                    if not isinstance(of_slab, Mapping) or sorted(of_slab) != sorted(
-                        rule_fields
-                    ):
-                        raise ValueError(
-                            f"the new slab {slab!r} takes the fields of a SlabRule, "
-                            f"{rule_fields}, each with its value; got {of_slab!r}."
-                        )
-                    slabs[slab] = SlabRule(**of_slab)
-                    more = [f"slabs.{slab}.{entry}" for entry in rule_fields]
+                    slabs[slab], more = _new_slab(slab, of_slab)
                 replaced += more
             given[field] = slabs
         else:
@@ -2773,7 +2823,9 @@ def _stored_as(entry: Mapping[str, str]) -> str:
 
 def _forms(fields: Mapping[str, Any]) -> dict[str, Any]:
     """The forms of a preset, from its fields in plain values: the rules of the chain
-    between which the evidence has not decided, as the record of a shot names them."""
+    between which the evidence has not decided, as the record of a shot names them. The
+    fade stands by the name of its slab, what a noise zone has as a pair for the two."""
+    display, moves = fields["display"], fields["motion"]
     return {
         "look_law": fields["look_law"],
         "speckle_pairs": fields["speckle_pairs"],
@@ -2782,6 +2834,13 @@ def _forms(fields: Mapping[str, Any]) -> dict[str, Any]:
         "looks_max": fields["looks_max"],
         "tail_by_calibre_um": fields["tail_by_calibre_um"],
         "scale_per_um": [zone["scale_per_um"] for zone in fields["noise"]],
+        "background_most": display["background_most"],
+        "background_wide": display["background_wide"],
+        "gaps": fields["gaps"],
+        "fade": {slab: rule["fade"] for slab, rule in fields["slabs"].items()},
+        "drift_um": moves["drift_um"],
+        "drift_even": moves["drift_even"],
+        "drift_back": moves["drift_back"],
     }
 
 
@@ -4251,24 +4310,29 @@ def _keeps_nothing(scene: Scene) -> bool:
     next, and so from one scan to the next: decided once for a scene, when the first of
     its scans is acquired, and kept with the scene from then on.
 
-    All that a scene keeps for beams at that moment is what the acquisition had it
-    keep: the cells of every volume at the A-scans (``acquire.cells_at_a_scans``),
-    whose size is that of the scene and not of the scan. Where they take more than
-    ``_MOST_KEPT_MB`` megabytes (``Scene.cached_nbytes``), the answer is yes: every
-    scan of the scene then has the scene let go of what it keeps for beams once what
-    the scan could show is read, and again once its labels are made
+    An acquisition has a scene keep the cells of every volume at the A-scans
+    (``acquire.cells_at_a_scans``), whose size is that of the scene and not of the scan:
+    three 32-bit numbers for every A-scan, volume and depth cell with lumen, and the
+    number of each such cell. Where they take more than ``_MOST_KEPT_MB`` megabytes, the
+    answer is yes: every scan of the scene then has the scene let go of what it keeps for
+    beams once what the scan could show is read, and again once its labels are made
     (:func:`_write_scan`). A scene at or below the bound keeps what the scans of one
     beam share (:func:`_in_order`), and is as fast as that makes it. No file depends on
-    the answer: what a scene has let go of is made again where it is asked for.
+    the answer: what a scene has let go of is made again where it is asked for. A volume
+    that is mostly displaced, as nearly every volume of a preset with a drift is, has the
+    scene keep nothing (``acquire.mostly_displaced``); the answer is by what the scene
+    would keep for a volume that is not.
 
     The cells are the depth cells in which the scene holds lumen, so the answer goes
     with where the scene lies, down to its fixation offset, which is drawn with the
     seed of the data set and the number of the preset: one field of one eye can keep
     under one seed and keep nothing under another. The seconds of its later scans in
     focus then differ, and no file does."""
+    cells = int(np.count_nonzero(scene.occupied))
+    of_a_cell = 3 * np.dtype(np.float32).itemsize * scene.grid.a_scans**2 + 8
     return scene.kept(
         "data set: nothing is kept for beams",
-        lambda: scene.cached_nbytes > _MOST_KEPT_MB * 2**20,
+        lambda: scene.preset.volumes * cells * of_a_cell > _MOST_KEPT_MB * 2**20,
     )
 
 
@@ -4925,9 +4989,10 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
     what its pictures do not show, which holds for the version that made the
     pictures. A version names the code that ran only where the package runs as it
     was installed, so a data set of other code can record the version of this one: it
-    is refused where its ``run.json`` does not hold of a preset what this code records
-    of one, the number of the randomiser that the preset brings among it, and where it
-    does not say whether the run writes the truth in depth."""
+    is refused where its ``run.json`` names a preset that this package does not have or
+    does not hold of a preset what this code records of one, the number of the randomiser
+    that the preset brings and every form among it, and where it does not say whether the
+    run writes the truth in depth."""
     recorded = _run_of(out)
     settings, digest = recorded["settings"], recorded["digest"]
     if settings.get("format_version") != FORMAT_VERSION:
@@ -4947,8 +5012,19 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
             "the data set with that version."
         )
     for name, of_device in settings["presets"].items():
+        if name not in PRESETS:
+            raise DatasetError(
+                f"{_RUN_FILE} of the data set in {out} names the preset {name!r}, and "
+                f"this package has {_joined(list(PRESETS))}. The data set was begun by other "
+                "code than this, which records the same version of the package. Close "
+                "and check the data set with the code that made its scans."
+            )
         lacking = [entry for entry in _OF_A_PRESET if entry not in of_device]
         unknown = [entry for entry in of_device if entry not in _OF_A_PRESET]
+        if "forms" in of_device:
+            forms = _forms(_plain(dataclasses.asdict(PRESETS[name])))
+            lacking += [f"forms.{form}" for form in forms if form not in of_device["forms"]]
+            unknown += [f"forms.{form}" for form in of_device["forms"] if form not in forms]
         if lacking or unknown:
             other = [f"lacks {_joined(lacking)}"] if lacking else []
             if unknown:
@@ -5530,8 +5606,8 @@ def _of_side_trees(closed: _Closed) -> str:
 def _side_trees_are_not(closed: _Closed) -> list[str]:
     """The paragraph of a README on what is said elsewhere of networks with side trees:
     where the documents of the package say how such a field is built, what its numbers
-    rest on and what is not known of it, and that what was measured of pictures of eyes
-    of the model, and for eyes that were grown what was measured on the beds, was
+    rest on and what is not known of it, and that what was measured of pictures of this
+    package, and for eyes that were grown what was measured on the beds, was
     measured on networks without side trees. The numbers of which the documents speak are
     the model's own, so the paragraph says whose numbers the run used: of a run that grew
     its eyes, which numbers of the side trees and of the lines between them the params of
@@ -5542,9 +5618,9 @@ def _side_trees_are_not(closed: _Closed) -> list[str]:
     if not _scenes_with_side_trees(closed)[0]:
         return []
     measured = (
-        "The one measurement that has held pictures of eyes of the model against real "
-        "ones, of which the last of the points above is, was made on networks without "
-        "side trees"
+        "The one measurement that has held pictures of this package against real ones, "
+        "of which the last of the points above is, was made on networks without side "
+        "trees"
     )
     if closed.settings["networks"]["given"]:
         whose = (
@@ -6270,7 +6346,7 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
             "of the experiments with which the instrument was designed, on networks that "
             "stood in for those of a capillary model, and are given as they were found "
             "there. The last was found on eyes that the package grew, in the one "
-            "measurement that has held pictures of eyes of the model against real ones: "
+            "measurement that has held pictures of this package against real ones: "
             f"{_MEASURED_ONCE}, against {_REAL_SCANS_MEASURED} "
             f"({_IN_THE_REPOSITORY}, {_FIRST_MEASUREMENT} has it row by row). None of the "
             "points was measured again for this data set."
@@ -6295,10 +6371,42 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
     return lines + _side_trees_are_not(closed)
 
 
+def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
+    """The five forms that are off unless a preset has them, as far as the forms of a
+    preset have them on: each with its numbers, in the words of a README."""
+    on = []
+    if forms["background_most"] > 0:
+        on.append(f"`background_most` = {_shown(forms['background_most'])} V")
+    share, sigma_um = forms["background_wide"]
+    if share > 0:
+        on.append(f"`background_wide` = {_shown(share)} over {_shown(sigma_um)} um")
+    if forms["gaps"] is not None:
+        numbers = [f"`{name}` {_shown(value)}" for name, value in forms["gaps"].items()]
+        on.append(f"`gaps` with {_joined(numbers, mark='')}")
+    for slab, (share, first, second) in forms["fade"].items():
+        if share > 0:
+            on.append(
+                f"`fade` = {_shown(share)} in the {slab} slab, from {_shown(first)} to "
+                f"{_shown(second)} of the way from its top to its bottom"
+            )
+    if forms["drift_um"] > 0:
+        on.append(
+            f"`drift_um` = {_shown(forms['drift_um'])} um from one B-scan to the next, "
+            f"with `drift_even` {_shown(forms['drift_even'])} and `drift_back` "
+            f"{_shown(forms['drift_back'])}"
+        )
+    return on
+
+
 def _of_the_forms(closed: _Closed) -> list[str]:
     """The section of a README on the forms of the presets, on where their numbers come
     from and on what a preset does not claim."""
     settings = closed.settings
+    with_more = {
+        name: on
+        for name, of_device in settings["presets"].items()
+        if (on := _forms_that_are_on(of_device["forms"]))
+    }
     lines = [
         "## The forms of the presets",
         "",
@@ -6313,6 +6421,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         "|---|---|---|---|---|---|---|---|",
     ]
     changed = []
+    otherwise = {}
     for name, of_device in settings["presets"].items():
         forms = of_device["forms"]
         lines.append(
@@ -6322,11 +6431,17 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             f"{' and '.join(_shown(scale) for scale in forms['scale_per_um'])} |"
         )
         set_with = _forms(_plain(dataclasses.asdict(PRESETS[name])))
+        # a slab that the params added has no fade with which numbers were set
+        set_with["fade"] = {
+            slab: set_with["fade"].get(slab, list(SlabRule.fade)) for slab in forms["fade"]
+        }
+        differing = [form for form, value in forms.items() if value != set_with[form]]
         changed += [
-            (name, form, set_with[form], value)
-            for form, value in forms.items()
-            if value != set_with[form]
+            (name, form, set_with[form], forms[form])
+            for form in differing
+            if form not in _OFF_BY_DEFAULT
         ]
+        otherwise[name] = [form for form in differing if form in _OFF_BY_DEFAULT]
     lines += [
         "",
         *_wrapped(
@@ -6341,7 +6456,38 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "three says that its rule is off."
         ),
         "",
+        *_wrapped(
+            "Five more forms are rules that are off unless a preset has them. "
+            "`background_most` is the level at which the picture is held where the mean "
+            "of its local background is taken; `background_wide` a share of its mean over "
+            "a wider reach that the picture loses beside its local background; `gaps` says "
+            "where a thin vessel shows no flow because no red cell passed in any of its "
+            "looks; `fade` is the share of the signal of what lies near its bottom that a "
+            "slab does not show; and `drift_um` the step by which the eye lies aside from "
+            "one B-scan to the next, all through a scan, which `drift_even` evens over so "
+            "many B-scans and of whose sum `drift_back` takes a share back at every "
+            "B-scan."
+            + ("" if with_more else " They are off in every preset of this data set.")
+        ),
+        "",
     ]
+    if with_more:
+        for name, on in with_more.items():
+            lines += _wrapped(f"`{name}` has {'; '.join(on)}.", "- ", "  ")
+        lines += [
+            "",
+            *_wrapped(
+                "What a label expects a vessel to show follows the `fade` of its slab, "
+                "and of the gaps what they leave of the vessel in the mean of all scans. "
+                "Where the gaps of one scan lie is in no file of this data set: a label "
+                "goes on where the picture has a gap, and a vessel of which the gaps take "
+                "much can stand out between them in the picture where `visible_<slab>` "
+                "has nothing of it. A label lies where the A-scans of its scan read, so "
+                "it follows a drift as it follows every other displacement. What the "
+                "display takes away, the two backgrounds among it, no label follows."
+            ),
+            "",
+        ]
     for name, form, was, value in changed:
         lines += [
             *_wrapped(
@@ -6352,12 +6498,25 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             ),
             "",
         ]
+    for name, of_forms in otherwise.items():
+        if of_forms:
+            one = len(of_forms) == 1
+            lines += [
+                *_wrapped(
+                    f"**The preset `{name}` of this data set holds "
+                    f"{'another value' if one else 'other values'} of {_joined(of_forms)} "
+                    f"than {'the one' if one else 'those'} with which its numbers were "
+                    "set.** No number of it was fitted so, and nobody has held such a "
+                    "picture against a real one."
+                ),
+                "",
+            ]
     lines += [
         *_wrapped(
             "No number of a preset is fitted for this instrument: every one is "
             "published, derived, assumed or a start value, and `dataset.json` has the "
             "entry of each (`presets.<name>.evidence`), which begins with the letter of "
-            "its kind."
+            "its kind. Where one of the last five forms is off, its numbers have no entry."
         ),
         "",
     ]
@@ -6372,6 +6531,31 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             if kinds.get(letter)
         ]
         text = f"`{name}`: of {sum(kinds.values())} numbers, {', '.join(counted)}."
+        searched = [
+            place
+            for place, entry in PRESET_EVIDENCE[name].items()
+            if place not in of_device["replaced"] and _A_SEARCH in entry
+        ]
+        if searched:
+            text += (
+                f" Of its start values {len(searched)} are of {_A_SEARCH}. It was made "
+                "outside the package and held pictures of its own, of vessels that the "
+                "package does not build, against numbers of published pictures. So the "
+                "numbers belong to the vessels with which they were found, and are no "
+                "measurement of the device."
+            )
+        read = [
+            place
+            for place, entry in PRESET_EVIDENCE[name].items()
+            if place not in of_device["replaced"] and _A_READING in entry
+        ]
+        if read:
+            text += (
+                f" Of the numbers read from real pictures {_joined(read)} "
+                + ("is" if len(read) == 1 else "are")
+                + " of no form of the chain: `line_wander` of `vnv/octa_measures.py` read "
+                "how far the rows of the published pictures lie aside of each other."
+            )
         if of_device["replaced"]:
             text += (
                 f" The params of the run replaced {_joined(of_device['replaced'])}: "
@@ -6411,12 +6595,13 @@ def _of_the_forms(closed: _Closed) -> list[str]:
 
 
 def _subtracting(settings: Mapping[str, Any]) -> list[str]:
-    """The presets of a run whose display takes the offsets of rows or a local
-    background away from a picture, which the labels do not follow."""
+    """The presets of a run whose display takes the offsets of rows, a local background
+    or a wide one away from a picture, which the labels do not follow."""
     found = []
     for name, of_device in settings["presets"].items():
         display = of_device["fields"]["display"]
-        if display["row_offset_removal"] > 0 or display["local_background"][0] > 0:
+        backgrounds = [display["local_background"][0], display["background_wide"][0]]
+        if max(display["row_offset_removal"], *backgrounds) > 0:
             found.append(name)
     return found
 
@@ -6485,9 +6670,10 @@ def _of_the_labels(closed: _Closed) -> list[str]:
             *_wrapped(
                 f"The display of {_joined(subtracting)} takes something away from a "
                 "picture before it shows it: the offsets of its rows, a local "
-                "background, or both (`display.row_offset_removal` and "
-                "`display.local_background` of the preset in `dataset.json`). The "
-                "labels do not follow these two subtractions. In the pictures of "
+                "background, a wide one, or several of the three "
+                "(`display.row_offset_removal`, `display.local_background` and "
+                "`display.background_wide` of the preset in `dataset.json`). The labels "
+                "do not follow these subtractions. In the pictures of "
                 + ("this preset" if one else "these presets")
                 + " `visible_<slab>` is therefore wider than what stands above the "
                 "noise of the exported picture."
@@ -6841,24 +7027,39 @@ _SPLIT_BY_EYE = (
 def _of_the_cells(closed: _Closed) -> str:
     """What a README says of the other rule by which the pictures are drawn: where the
     truth and the cells of the instrument part, in voxels of the run, and what of the
-    cells is the lumen label of a slab."""
+    cells is the lumen label of a slab, for a scan that did not move or, where the data
+    set has none that its lines could take, for one that did."""
     scenes = closed.scenes
     truth_only = _summed(scenes, "voxels_truth_only")
     cells_only = _summed(scenes, "voxels_cells_only")
     one_pixel = sum(int(scene["pixels"]) == int(scene["a_scans"]) for scene in scenes)
+    here = f"({one_pixel:,} of {_counted(len(scenes), 'scene')} here)"
+    full, mean = raster.COVER_FULL, f"the {_FINE_PIXELS} fine pixels of each A-scan"
+    _, still = _scan_of_the_lines(closed)
+    if still:
+        of_a_slab = (
+            "For a scan that did not move, of a scene whose pictures have one pixel an "
+            f"A-scan {here}, the largest `cover` over the cells of a slab, over {full} "
+            f"and averaged over {mean}, is the label `lumen_<slab>`"
+        )
+    else:
+        of_a_slab = (
+            f"For a scene whose pictures have one pixel an A-scan {here}, the largest "
+            "`cover` over the cells of a slab, taken for every A-scan where `shift_px` "
+            f"says that it read, over {full} and averaged over {mean} and over the "
+            "volumes of the scan, is the label `lumen_<slab>`"
+        )
     return (
         "The pictures of the same scene are drawn by another rule. The instrument "
         f"draws every piece as a level tube (`{_CELLS}/`), so a steep vessel is "
         "shorter in depth in what the pictures are made of than in the truth. Here "
         f"{_counted(truth_only, 'voxel')} {'holds' if truth_only == 1 else 'hold'} "
-        f"lumen and no cover, and {cells_only:,} cover and no lumen. For a scan that "
-        "did not move, of a scene whose pictures have one pixel an A-scan "
-        f"({one_pixel:,} of {_counted(len(scenes), 'scene')} here), the largest "
-        f"`cover` over the cells of a slab, over {raster.COVER_FULL} and averaged over "
-        f"the {_FINE_PIXELS} fine pixels of each A-scan, is the label `lumen_<slab>` "
-        "(the line `label` below; in an eye that is written as a left eye the line "
-        f"gives the label within {_LEFT_LABEL_WITHIN}, because it takes the mean of "
-        "the fine pixels of a row in the other order). A projection of `lumen` is not."
+        f"lumen and no cover, and {cells_only:,} cover and no lumen. {of_a_slab} "
+        f"(the {'line' if still else 'lines that make'} `label` below; in an eye that is "
+        f"written as a left eye the {'line gives' if still else 'lines give'} the label "
+        f"within {_LEFT_LABEL_WITHIN}, because {'it takes' if still else 'they take'} the "
+        "mean of the fine pixels of a row in the other order). A projection of `lumen` is "
+        "not."
     )
 
 
@@ -7091,12 +7292,11 @@ def _of_what_was_shown(closed: _Closed) -> str:
             "and no pixel (i, j) of a picture lies over it: the pictures of every "
             f"preset of this run have another number of pixels than A-scans, and {in_mm}."
         )
-    of_a_still_scan = f"voxel (k, i, j) of `shown` is voxel (k, i, j) of the truth, {over}"
     if still:
         counted = (
             f"{still:,} of {_counted(len(rows), 'scan')} did not move: for "
             + ("it" if still == 1 else "them")
-            + f" {of_a_still_scan}"
+            + f" voxel (k, i, j) of `shown` is voxel (k, i, j) of the truth, {over}"
         )
     else:
         every_one = (
@@ -7104,7 +7304,14 @@ def _of_what_was_shown(closed: _Closed) -> str:
             if len(rows) == 1
             else f"Every one of the {_counted(len(rows), 'scan')}"
         )
-        counted = f"{every_one} moved; for a scan that does not, {of_a_still_scan}"
+        fine = FINE_PER_A_SCAN
+        counted = (
+            f"{every_one} moved, so what a picture shows does not lie under it in the "
+            "truth. Voxel (k, i, j) of `shown` is that of the A-scan in row i and column j "
+            f"where it stands in the picture, {over} In a volume of the scan that A-scan "
+            f"read the eye in row i - y / {fine} and column j + x / {fine} of the truth, to "
+            "the nearest A-scan, with x and y the two numbers that `shift_px` holds for it."
+        )
     not_in_a_file = (
         "the truth as such a scan read it is in no file, and `truth.volume` of the "
         "package draws it from the shifts; for an eye that is written as a left eye the "
@@ -7132,35 +7339,40 @@ def _of_what_was_shown(closed: _Closed) -> str:
     )
 
 
-def _lines_on_the_truth(closed: _Closed) -> list[str]:
-    """The lines of code of a README that read the truth in depth with numpy and
-    pandas. First what needs no scan: a truth file with its share, its hard label and
-    its lumen volume, the digest of the file, the place of a voxel and the voxel of
-    every node, the strand of a voxel, and the crossings of the scene with what the
-    volume holds in the A-scan of each. Then what needs a scan that did not move: the
-    first such scan of the table among the scenes whose pictures have one pixel an
-    A-scan, the lumen label of a slab from the cells of its scene, and what that scan
-    could not have shown. The slab is the first slab of the preset of the scan that the
-    lines pick, or of the first preset where the data set has no such scan."""
+def _scan_of_the_lines(closed: _Closed) -> tuple[Mapping[str, Any], bool]:
+    """The scan that the lines of code of a README take, and whether they take it for one
+    that did not move: the first scan of the table that did not move, among those of the
+    scenes whose pictures have one pixel an A-scan; where the data set has none, the
+    first scan of such a scene; and where it has no such scene, its first scan."""
     one_pixel = {
         scene["scene"]
         for scene in closed.scenes
         if int(scene["pixels"]) == int(scene["a_scans"])
     }
-    picked = next(
-        (
-            row["preset"]
-            for row in closed.rows
-            if row["scene"] in one_pixel and int(row["a_scans_displaced"]) == 0
-        ),
-        closed.scenes[0]["preset"],
-    )
-    slab = closed.settings["presets"][picked]["slabs"][0]
+    of_those = [row for row in closed.rows if row["scene"] in one_pixel]
+    still = [row for row in of_those if int(row["a_scans_displaced"]) == 0]
+    if still:
+        return still[0], True
+    return (of_those or closed.rows)[0], False
+
+
+def _lines_on_the_truth(closed: _Closed) -> list[str]:
+    """The lines of code of a README that read the truth in depth with numpy and
+    pandas. First what needs no scan: a truth file with its share, its hard label and
+    its lumen volume, the digest of the file, the place of a voxel and the voxel of
+    every node, the strand of a voxel, and the crossings of the scene with what the
+    volume holds in the A-scan of each. Then the lumen label of a slab of one scan from
+    the cells of its scene, and what that scan could not have shown: of a scan that did
+    not move, where the data set has one of a scene whose pictures have one pixel an
+    A-scan (:func:`_lines_on_a_still_scan`), and else of one whose A-scans are read
+    through their shifts (:func:`_lines_through_the_shifts`). The slab is the first slab
+    of the preset of that scan (:func:`_scan_of_the_lines`)."""
+    picked, still = _scan_of_the_lines(closed)
+    slab = closed.settings["presets"][picked["preset"]]["slabs"][0]
     kinds = ", ".join(f"{kind} {name}" for kind, name in interchange.KIND_NAMES.items())
     bits = ", ".join(
         f"{bit} {name}" for bit, name in truth.VOLUMES[_TRUTHS]["kinds"]["codes"]
     )
-    fine, full = FINE_PER_A_SCAN, raster.COVER_FULL
     k, i, j = _A_VOXEL
     code = [
         "import hashlib",
@@ -7207,6 +7419,21 @@ def _lines_on_the_truth(closed: _Closed) -> list[str]:
         'kinds_there = truth["kinds"][:, here["row"].to_numpy(), here["column"].to_numpy()]',
         "",
         f'scans = pd.read_parquet("{_SCANS}")',
+        *(
+            _lines_on_a_still_scan(slab)
+            if still
+            else _lines_through_the_shifts(closed, picked, slab)
+        ),
+    ]
+    return [f"    {line}" if line else "" for line in code]
+
+
+def _lines_on_a_still_scan(slab: str) -> list[str]:
+    """The lines of code of a README for a scan that did not move: the first of the table
+    among those of the scenes whose pictures have one pixel an A-scan, the lumen label of
+    a slab from the cells of its scene, and what that scan could not have shown."""
+    fine, full = FINE_PER_A_SCAN, raster.COVER_FULL
+    return [
         'one_pixel_an_a_scan = scenes[scenes["pixels"] == scenes["a_scans"]]["scene"]',
         'of_those = scans[scans["scene"].isin(one_pixel_an_a_scan)]',
         'still = of_those[of_those["a_scans_displaced"] == 0]',
@@ -7230,7 +7457,63 @@ def _lines_on_the_truth(closed: _Closed) -> list[str]:
         f'shown = np.load(f"{_SHOWN}/{{scan[\'id\']}}.npz")["shown"] > 0',
         "not_shown = vessel & ~shown  # vessel that this scan could not have shown",
     ]
-    return [f"    {line}" if line else "" for line in code]
+
+
+def _lines_through_the_shifts(
+    closed: _Closed, picked: Mapping[str, Any], slab: str
+) -> list[str]:
+    """The lines of code of a README for a scan that moved, the scan ``picked``: the
+    lumen label of a slab from the cells of its scene, each A-scan read where its shift
+    says in every volume, with the A-scans that read inside the field; the A-scan of the
+    truth over which each of them read in the first volume, with the hard label there;
+    and what of that the scan could not have shown. They hold for a scan that did not
+    move as well, whose shifts are 0."""
+    fine, full = FINE_PER_A_SCAN, raster.COVER_FULL
+    scene = next(one for one in closed.scenes if one["scene"] == picked["scene"])
+    pick = ["scan = scans.iloc[0]  # the first scan"]
+    if int(scene["pixels"]) == int(scene["a_scans"]):
+        pick = [
+            'one_pixel_an_a_scan = scenes[scenes["pixels"] == scenes["a_scans"]]["scene"]',
+            'of_those = scans[scans["scene"].isin(one_pixel_an_a_scan)]',
+            "scan = of_those.iloc[0]  # the first of them; each of them moved",
+        ]
+    return [
+        *pick,
+        'scene = scan["scene"]',
+        f'truth = np.load(f"{_TRUTHS}/{{scene}}.npz")',
+        'vessel = truth["vessel"] > 0',
+        f'cells = np.load(f"{_CELLS}/{{scene}}.npz")',
+        'cover = cells["cover"]',
+        f'slab = "{slab}"',
+        "depth = np.arange(cover.shape[0])[:, None, None]",
+        'in_slab = (depth >= cells[f"slab_first_{slab}"]) & (depth < cells[f"slab_end_{slab}"])',
+        f"in_slab = np.repeat(np.repeat(in_slab, {fine}, axis=1), {fine}, axis=2)",
+        "",
+        f"of_scan = np.load(f\"{_SHOWN}/{{scan['id']}}.npz\")",
+        "# how far every A-scan read from its place: (volume, row, column, 2), x and y",
+        'shift_px = of_scan["shift_px"].astype(int)',
+        "volumes, a = shift_px.shape[:2]",
+        f"own = np.arange({fine} * a)  # the fine rows, and the fine columns, of the field",
+        "label, inside = np.zeros((a, a)), np.ones((a, a), bool)",
+        f"for of_volume in np.repeat(np.repeat(shift_px, {fine}, axis=1), {fine}, axis=2):",
+        "    fine_row = own[:, None] - of_volume[..., 1]",
+        "    fine_column = own[None, :] + of_volume[..., 0]",
+        "    held = (fine_row >= 0) & (fine_row <= own[-1])",
+        "    held &= (fine_column >= 0) & (fine_column <= own[-1])",
+        "    read = cover[:, fine_row.clip(0, own[-1]), fine_column.clip(0, own[-1])]",
+        f"    fine = ((read * in_slab).max(axis=0) * held).reshape(a, {fine}, a, {fine})",
+        f"    label += fine.mean(axis=(1, 3)) / {full}.0 / volumes",
+        f"    inside &= held.reshape(a, {fine}, a, {fine}).all(axis=(1, 3))",
+        "",
+        "# the A-scan of the truth over which every A-scan read in the first volume",
+        f"middle = {fine} * np.arange(a) + {fine // 2}",
+        f"row = (middle[:, None] - shift_px[0, ..., 1]) // {fine}",
+        f"column = (middle[None, :] + shift_px[0, ..., 0]) // {fine}",
+        "in_field = (row >= 0) & (row < a) & (column >= 0) & (column < a)",
+        "vessel_read = vessel[:, row.clip(0, a - 1), column.clip(0, a - 1)] & in_field",
+        'shown = of_scan["shown"] > 0',
+        "not_shown = vessel_read & ~shown  # vessel that this scan could not have shown",
+    ]
 
 
 def _lines_on_a_scan_that_moved() -> list[str]:
@@ -7293,6 +7576,7 @@ def _of_the_largest_array(closed: _Closed) -> str:
     cover of its cells, with its size for the scene of the run that has the most fine
     pixels in depth, from the rows of the scenes, and how many arrays of that size the
     lines that make the label of a slab hold."""
+    _, still = _scan_of_the_lines(closed)
     cells, a_scans = max(
         ((int(scene["cells"]), int(scene["a_scans"])) for scene in closed.scenes),
         key=lambda axes: axes[0] * axes[1] * axes[1],
@@ -7302,8 +7586,43 @@ def _of_the_largest_array(closed: _Closed) -> str:
         "Unpacked, the largest array of a scene is `cover` of its cells file, a byte "
         f"for each of the {_FINE_PIXELS} fine pixels of a voxel: {megabytes:,.1f} MB "
         f"(millions of bytes) at the most here, for {cells} depth cells on "
-        f"{a_scans:,} A-scans a side, and the lines that make `label` hold it with two "
-        "more arrays of that size."
+        f"{a_scans:,} A-scans a side, and the lines that make `label` hold it with "
+        f"{'two' if still else 'three'} more arrays of that size."
+    )
+
+
+def _of_the_scan_of_the_lines(closed: _Closed) -> str:
+    """What a README says of the scan that its lines of code take, and of what they give
+    of it: what lies under a pixel of a scan that did not move, or, where the data set has
+    no such scan for them, where what a pixel shows lies."""
+    picked, still = _scan_of_the_lines(closed)
+    if still:
+        return (
+            "`label` is right for a scene whose pictures have one pixel an A-scan and "
+            "`not_shown` for a scan that did not move: among the scans of such scenes the "
+            f"lines pick the first of `{_SCANS}` that did not move, whichever scene it is of."
+        )
+    scene = next(one for one in closed.scenes if one["scene"] == picked["scene"])
+    if int(scene["pixels"]) == int(scene["a_scans"]):
+        taken = (
+            "Every scan of a scene whose pictures have one pixel an A-scan moved, so the "
+            f"lines take the first of them in `{_SCANS}` and read what lies elsewhere "
+            "through `shift_px`. `label` is its label `lumen_<slab>`"
+        )
+    else:
+        taken = (
+            "No scene of this data set has pictures with one pixel an A-scan, so the lines "
+            f"take the first scan of `{_SCANS}` and work on its A-scans, each read where "
+            "`shift_px` says. `label` is its label `lumen_<slab>` before that was laid on "
+            "the pixels of the picture"
+        )
+    return (
+        f"{taken}, right for the A-scans of `inside`, which read inside the field in every "
+        "volume: no file holds what lies beside it. What the A-scan in row i and column j "
+        "shows of the truth lies in the voxels (k, `row[i, j]`, `column[i, j]`), to the "
+        "nearest A-scan and as the first volume read it: `vessel_read` is the hard label "
+        "there, laid under the picture, and `not_shown` what of it the scan could not have "
+        "shown."
     )
 
 
@@ -7408,12 +7727,7 @@ def _of_the_truth(closed: _Closed) -> list[str]:
             f"every crossing of the scene: `row` and `column` of `{_CROSSINGS}` index "
             "the volumes as they are written, so it holds what the truth has along "
             "depth in the A-scan of the crossing. The lines as far as that one need no "
-            "scan. `label` is right "
-            "for a scene whose pictures have one pixel an A-scan and `not_shown` for a "
-            f"scan that did not move: among the scans of such scenes the lines pick the "
-            f"first of `{_SCANS}` that did not move, whichever scene it is of, and stop "
-            "with an `IndexError` only where the data set has no such scan, when the "
-            f"lines that need no scan have run. {_of_the_largest_array(closed)} A "
+            f"scan. {_of_the_scan_of_the_lines(closed)} {_of_the_largest_array(closed)} A "
             "network that takes (channel, depth, height, "
             "width) gets `share[None]`; a converter to another file format needs the "
             "order of the axes and `abs(step)` as the three spacings."
@@ -7429,12 +7743,15 @@ def _of_one_picture(closed: _Closed) -> list[str]:
     """The sentence of a README on slabs of a scan that have one and the same picture:
     the slabs of a preset that are rendered and whose rules differ in their bottoms
     alone, by the presets that have them, and what a picture shows of the depth between
-    two bottoms. Nothing for a data set without two such slabs."""
+    two bottoms. A slab with a fade is none of them: what it shows of a vessel hangs on
+    where its bottom lies. Nothing for a data set without two such slabs."""
     presets_with: dict[tuple[str, ...], list[str]] = {}
     for name, of_device in closed.settings["presets"].items():
         alike: dict[str, dict[str, str]] = {}
         for slab in of_device["slabs"]:
             but_for_the_bottom = dict(of_device["fields"]["slabs"][slab])
+            if but_for_the_bottom["fade"][0] > 0:
+                continue
             bottom = _text(but_for_the_bottom.pop("bottom"))
             alike.setdefault(_text(but_for_the_bottom), {}).setdefault(bottom, slab)
         for by_bottom in alike.values():
@@ -7534,10 +7851,10 @@ def _of_the_flow(closed: _Closed) -> list[str]:
     fuller than real ones where no vessel is dimmed for slow blood is a finding on
     networks that stood in for those of a capillary model, the first of the known
     misses: of the networks of eyes that the command grew the section says where the
-    finding is from, and what the one measurement on networks of the capillary model
-    read of the share of vessel pixels, which was not made on the networks of the data
-    set. Where a network of the data set was built with side trees it says that the
-    finding and the measurement are of networks without them."""
+    finding is from, and what the one measurement on networks of the capillary model of
+    the package read of the share of vessel pixels, which was not made on the networks
+    of the data set. Where a network of the data set was built with side trees it says
+    that the finding and the measurement are of networks without them."""
     of_scenes, (pieces, without, at_rest) = _over_the_scenes(
         closed, "segments_in_field", "segments_without_speed", "segments_with_speed_0"
     )
@@ -7832,7 +8149,9 @@ def _how_to_read(closed: _Closed) -> list[str]:
         *_wrapped(
             "in the frame of the eye. Row 0 is the superior edge. Column 0 is the edge "
             "of the smallest x, and of the largest x for an eye that is written as a "
-            "left eye."
+            "left eye. An A-scan that the movement of the eye displaced shows what lies "
+            "beside that place, as far from it as `displacement_um` of the label file "
+            "says there."
         ),
         "",
     ]

@@ -65,6 +65,7 @@ from octa_helpers import (
     cached,
     digests,
     fingerprint,
+    forms_that_are_off,
     gate_network,
     little_eye,
     network,
@@ -72,6 +73,7 @@ from octa_helpers import (
     scan_with,
     strip,
     vessel,
+    with_drift,
     with_roles,
 )
 from octa_presets_noncommercial import FORMS
@@ -99,6 +101,7 @@ from vivarium_eye_vessels.octa.acquire import (
     largest_look,
     looks_seen,
     merged,
+    mostly_displaced,
     processed,
     project,
     speckle_normals,
@@ -514,6 +517,7 @@ REFUSED_PRESETS: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
     "display.white_grey": ({}, {"white_grey": 0}),
     "display.jpeg_quality": ({}, {"jpeg_quality": 0}),
     "display.local_background": ({}, {"local_background": (0.3, -60.0)}),
+    "display.background_wide": ({}, {"background_wide": (0.3, 2570.0)}),
     "display.row_offset_removal": ({}, {"row_offset_removal": -0.5}),
 }
 
@@ -583,6 +587,12 @@ def test_a_filter_whose_kernel_would_take_memory_without_bound_is_refused() -> N
             QUIET,
             r"Field 'display\.local_background' of the preset",
         ),
+        (
+            tables,
+            shown(small(), background_wide=(0.3, 1e12)),
+            QUIET,
+            r"Field 'display\.background_wide' of the preset",
+        ),
         (tables, noisy(small(), 0, corr_fast_px=1e9), QUIET, r"'noise\.0\.corr_fast_px' of"),
         (
             tables,
@@ -618,12 +628,18 @@ def test_a_filter_whose_kernel_would_take_memory_without_bound_is_refused() -> N
         wide = Display(0.0, 1.0, None, 255, 1.0, 256, None, (0.3, 1e9), 0.0)
         with pytest.raises(ValueError, match="local background of a display .* got"):
             processed(np.zeros((8, 8)), wide, 1.0, 10.0)
+        wider = dataclasses.replace(
+            wide, local_background=(0.3, 60.0), background_wide=(0.3, 1e9)
+        )
+        with pytest.raises(ValueError, match="wide background of a display .* got"):
+            processed(np.zeros((8, 8)), wider, 1.0, 10.0)
         peak = tracemalloc.get_traced_memory()[1]
     finally:
         tracemalloc.stop()
     assert peak < 50 * MB
-    # where a scan asks for no processing the local background is not computed
-    assert not processed(np.zeros((8, 8)), wide, 0.0, 10.0).any()
+    # where a scan asks for no processing neither of the two backgrounds is computed
+    for display in (wide, wider):
+        assert not processed(np.zeros((8, 8)), display, 0.0, 10.0).any()
     # and the longest filters that are taken are taken: a smoothing over 256 pixels, a
     # noise that is correlated over 256 pixels along the rows of a picture, which are
     # then each of one level, and a beam with a sigma of 256 fine pixels, under which a
@@ -815,7 +831,7 @@ def test_the_check_of_a_scan_takes_what_the_acquisition_takes_and_makes_no_pictu
     few: Tables,
 ) -> None:
     """A call that returns says that the chain takes the scan: the scans of the tests
-    above that are taken, and every scan that the randomiser draws for each of the six
+    above that are taken, and every scan that the randomiser draws for each of the
     presets. The check computes the unit of the pictures and draws the plan of the
     motion, and makes no picture: with a pattern of 2,000 lines, of which one picture
     in the numbers of the chain is 32 MB, it takes the few megabytes that it takes
@@ -2103,13 +2119,15 @@ def test_the_brightness_of_a_capillary_does_not_step_with_its_depth() -> None:
 # ----------------------------------------------------------------------------
 # the forms of a preset
 # ----------------------------------------------------------------------------
-# One shot of every preset on the little eye, in the small pattern, with speckle and
+# One shot of six presets on the little eye, in the small pattern, with speckle and
 # nothing else, under the seed 1. For every slab: the SHA-256 of the grey levels of its
 # picture; and of the picture in units of V and of the noise-free signal the mean, the
 # standard deviation and the values at twenty pixels. They were taken before a preset
 # had its forms (the law of a look and its pairs, the rule of the looks, a tail by
 # calibre, a noise that grows with the tissue, a unit V with a correlation along depth)
-# and are held so that a form which no preset asks for changes no picture.
+# and are held so that a form which no preset asks for changes no picture; and so are
+# the five forms that came later, which are off in these six. The seventh preset, which
+# has some of the five on, is younger than they are, and no picture of it is held here.
 #
 # A digest of a picture is carried from machine to machine here, as the one of the
 # reference scan of the measures is (REFERENCE_SCAN_SHA256 of
@@ -2440,7 +2458,27 @@ SHOTS_BEFORE_THE_FORMS = {
 PIXELS_HELD = [((37 * number + 11) % 100, (53 * number + 29) % 100) for number in range(20)]
 
 
-@pytest.mark.parametrize("name", list(PRESETS))
+def test_every_preset_without_the_five_forms_has_its_picture_held() -> None:
+    """Six presets have the five later forms off, and the shot of each stands in the table
+    above: a preset that is added with these forms off needs its shot there, and one that
+    has a form on is no preset whose picture was the same before there was that form."""
+    of_the_five = {
+        name: {
+            form: value
+            for form, value in chain._forms(device).items()
+            if form in forms_that_are_off(device)
+        }
+        for name, device in PRESETS.items()
+    }
+    assert list(SHOTS_BEFORE_THE_FORMS) == [
+        name
+        for name, device in PRESETS.items()
+        if of_the_five[name] == forms_that_are_off(device)
+    ]
+    assert len(SHOTS_BEFORE_THE_FORMS) == 6
+
+
+@pytest.mark.parametrize("name", list(SHOTS_BEFORE_THE_FORMS))
 def test_the_forms_change_no_picture_of_a_preset(eye: Tables, name: str) -> None:
     """Every preset keeps the forms with which its numbers were set, so its pictures
     are the pictures that it gave before it had a form to choose. They are also the
@@ -3146,6 +3184,46 @@ def test_the_cells_of_a_plan_that_is_drawn_are_those_of_the_whole_grid(
                 for read, expected in zip(found[1:], by_the_rule):
                     assert np.array_equal(read, expected), (seed, volume)
     assert displaced > 8000 and cut_somewhere
+
+
+def test_a_volume_with_a_drift_is_read_whole_and_the_scene_keeps_nothing_of_it(
+    scene_of_eye: Scene,
+) -> None:
+    """A drift displaces nearly every B-scan of a volume. Its A-scans, those that lie at
+    rest among them, read the maps of the whole fine grid at their places, to the last
+    bit, and the scene is not asked to keep the cells of a scan without a displacement,
+    of which next to nothing would be read. The arrays cannot be written to. A volume of
+    which half of the A-scans are displaced or fewer is read as before: the scene keeps
+    its cells."""
+    grid = scene_of_eye.grid
+    width_um = scene_of_eye.preset.beam_fwhm_um
+    device = with_drift(scene_of_eye.preset, 2.0, 0.5, 0.02)
+    at_rest = 0
+    for seed, volume in ((1, 0), (2, 1)):
+        plan = motion.plan(device, seed, volume, 1.0, 0)
+        both = motion.strips(device, seed, 1.0)
+        shift, _ = motion.shifts(grid, volume, plan.offset_um, both, 24)
+        moved = (shift != 0).any(axis=-1)
+        assert moved.mean() > 0.8 and mostly_displaced(shift)
+        at_rest += int((~moved).sum())
+
+        scene_of_eye.forget_beams()
+        found = cells_at_a_scans(scene_of_eye, width_um, volume, shift)
+
+        assert scene_of_eye.cached_nbytes == 0 and scene_of_eye.cached_beams == ()
+        by_the_rule = cells_of_the_whole_grid(scene_of_eye, width_um, volume, shift)
+        for read, expected in zip(found[1:], by_the_rule):
+            assert np.array_equal(read, expected) and read.any()
+            assert read.dtype == np.float32 and not read.flags.writeable
+        kept = cells_at_a_scans(scene_of_eye, width_um, volume)
+        assert np.array_equal(found.cells, kept.cells)
+        half = np.zeros_like(shift)
+        half[:50, :, 0] = 4
+        assert not mostly_displaced(half)
+        scene_of_eye.forget_beams()
+        cells_at_a_scans(scene_of_eye, width_um, volume, half)
+        assert scene_of_eye.cached_nbytes == sum(array.nbytes for array in kept)
+    assert at_rest > 100
 
 
 def test_the_lines_that_differ_are_those_of_the_plan(scene_of_eye: Scene) -> None:
@@ -4060,11 +4138,10 @@ def test_the_quiet_scan_shows_the_noise_free_signal(few: Tables, name: str) -> N
 
 
 def test_the_display_is_monotone_and_has_the_grey_levels_of_the_device() -> None:
-    levels_v = np.linspace(-0.2, 1.6, 2001)
-
     for device in PRESETS.values():
         display = device.display
         white = 1.3 if display.white_percentile is not None else display.white
+        levels_v = display.black + (white - display.black) * np.linspace(-0.2, 1.6, 2001)
         grey = grey_levels(levels_v, display.black, white, display.gamma, display.levels)
 
         assert grey.dtype == np.uint8 and (np.diff(grey.astype(int)) >= 0).all()
@@ -4456,7 +4533,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     assert record["white"] == device.display.white
     # the forms with which the pictures were made, also where they are those of the
     # preset of the name
-    assert record["forms"] == FORMS["angiovue_3mm"]
+    assert record["forms"] == {**FORMS["angiovue_3mm"], **forms_that_are_off(device)}
     assert record["network"] == {
         "seed": 7,
         "anat": eye[2]["anat"],
@@ -4534,7 +4611,12 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     written = json.loads(json.dumps(plain))
     assert written["counts"] == counts and written["seed"] == 2**70 + 3
     assert written["preset_changes"]["slabs"]["deep"]["top"] == ["IPL_INL", -9.0]
-    assert written["forms"] == {**record["forms"], "scale_per_um": [0.0, 0.0]}
+    as_lists = {
+        "scale_per_um": [0.0, 0.0],
+        "background_wide": [0.0, 0.0],
+        "fade": dict.fromkeys(device.slabs, [0.0, 0.0, 1.0]),
+    }
+    assert written["forms"] == {**record["forms"], **as_lists}
     # a preset with other forms says so in both places
     noise = device.noise
     other = dataclasses.replace(
@@ -4557,6 +4639,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         "looks_max": 12.0,
         "tail_by_calibre_um": 30.0,
         "scale_per_um": (0.0, 0.002),
+        **forms_that_are_off(device),
     }
     assert {"look_law", "speckle_pairs", "looks_rule", "tail_by_calibre_um", "noise"} < set(
         of_other["preset_changes"]
@@ -4571,8 +4654,8 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     )
     renamed = dataclasses.replace(small(), name="bench")
     of_renamed = acquire(build_scene(*eye, FLAT, renamed), 1, QUIET, ["deep"]).record
-    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 32
-    assert len(dataclasses.fields(Preset)) == 32
+    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 33
+    assert len(dataclasses.fields(Preset)) == 33
     # one volume, one entry
     assert (
         len(acquire(build_scene(*eye, FLAT, small("triton_3mm")), 1, QUIET).record["volumes"])

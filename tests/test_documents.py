@@ -510,6 +510,7 @@ COUNTED_IN_THE_VALIDATION = {
         "octa_motion",
         "octa_compose",
         "octa_acquire",
+        "octa_forms",
         "octa_labels",
         "octa_tubes",
         "octa_truth",

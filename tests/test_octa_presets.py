@@ -1,17 +1,20 @@
-"""The presets of the OCTA instrument: six devices as numbers, each number with the place
-it comes from.
+"""The presets of the OCTA instrument: devices as numbers, each number with the place it
+comes from.
 
-The numbers of the six presets are written down a second time, one row per number and
-one column per preset, in the order in which the instrument uses them (pattern, lumen
-and flow, beam and law, speckle and looks, tails, slabs, noise, motion, display): those
-of three presets here, as the table ``SPECIFIED``, and those of the three presets that
-carry a notice of their own in a table beside the tests of that notice
-(``octa_presets_noncommercial``), with the same rows. A change of a preset is then a
-change of two places, and a slip in one of them fails a test. Numbers that follow from
-those of a preset and that the description of the instrument quotes (pitches, borders,
-the flow response, the plateau gain) are computed from the presets and held against the
-quoted values. Where a test holds one of the three presets under the notice to a
-number, the number is that of the table beside the tests of the notice.
+The numbers of the seven presets are written down a second time. Those of six stand one
+row per number and one column per preset, in the order in which the instrument uses them
+(pattern, lumen and flow, beam and law, speckle and looks, tails, slabs, noise, motion,
+display): those of three presets here, as the table ``SPECIFIED``, and those of the
+three presets that carry a notice of their own in a table beside the tests of that
+notice (``octa_presets_noncommercial``), with the same rows. The seventh,
+``plex_3mm_matched``, is ``plex_3mm`` with some numbers set anew and with five forms
+that no other preset has on: ``MATCHED`` holds what it has in the place of ``plex_3mm``.
+A change of a preset is then a change of two places, and a slip in one of them fails a
+test. Numbers that follow from those of a preset and that the description of the
+instrument quotes (pitches, borders, the flow response, the plateau gain) are computed
+from the presets and held against the quoted values. Where a test holds one of the three
+presets under the notice to a number, the number is that of the table beside the tests
+of the notice.
 
 No preset is fitted. The tests hold the start values, and that the evidence of every
 number says what kind of number it is, on which pictures or in which experiment it was
@@ -20,7 +23,9 @@ found, and that it is a start value where a fit is to set it.
 A preset also says which of two rules it holds where the evidence has not decided
 between them: its forms. Every preset holds the form with which its numbers were set,
 and the tests hold that, what the other forms compute (the law of a look that is the
-mean of Weibull variates), and what a preset must not be taken to claim.
+mean of Weibull variates), and what a preset must not be taken to claim. What the five
+forms compute that are off in six of the presets is held by a file of their own
+(``tests/test_octa_forms.py``).
 """
 
 import ast
@@ -60,6 +65,7 @@ from vivarium_eye_vessels.octa.presets import (
     NOT_CLAIMED,
     PRESETS,
     Display,
+    Gaps,
     Motion,
     Noise,
     Preset,
@@ -71,6 +77,7 @@ from vivarium_eye_vessels.octa.presets import (
     preset,
     rests_on_all_scans,
 )
+from vivarium_eye_vessels.vnv import octa_measures
 
 NAMES = [
     "angiovue_3mm",
@@ -79,6 +86,7 @@ NAMES = [
     "triton_6mm",
     "plex_3mm",
     "plex_6mm",
+    "plex_3mm_matched",
 ]
 DEVICES = {
     "angiovue_3mm": "optovue_rtvue_xr",
@@ -87,8 +95,9 @@ DEVICES = {
     "triton_6mm": "topcon_triton",
     "plex_3mm": "zeiss_plex_elite",
     "plex_6mm": "zeiss_plex_elite",
+    "plex_3mm_matched": "zeiss_plex_elite",
 }
-RECORDS = (SlabRule, Noise, Motion, Display)
+RECORDS = (SlabRule, Noise, Motion, Display, Gaps)
 SURFACE_NAMES = (
     "ILM",
     "NFL_GCL",
@@ -197,6 +206,44 @@ display.row_offset_removal  0          0.65       0.9
 display_gain_sd             0.034      0.063      0.063
 """
 NOT_GIVEN = object()
+# What plex_3mm_matched has in the place of a number of plex_3mm, and the five forms that
+# it has on: every other number of it is that of plex_3mm.
+MATCHED: Dict[str, Any] = {
+    "beam_fwhm_um": 11.5,
+    "overlap_b": 0.494,
+    "speckle_cv": 0.475,
+    "speckle_corr": 0.857,
+    "smooth_px": 0.604,
+    "slabs.superficial.fade": (0.272, 0.55, 0.7),
+    "noise.0.scale": 0.0176,
+    "noise.0.offset": 0.0536,
+    "noise.0.corr_fast_px": 0.803,
+    "noise.0.corr_slow_px": 0.619,
+    "motion.drift_um": 1.97,
+    "motion.drift_even": 0.28,
+    "motion.drift_back": 0.02,
+    "display.white": 0.284,
+    "display.local_background": (0.78, 10.3),
+    "display.row_offset_removal": 0.0,
+    "display.background_most": 0.718,
+    "display.background_wide": (0.0488, 77.4),
+    "gaps.looks": 0.472,
+    "gaps.power": 1.7,
+    "gaps.left": 0.0835,
+    "gaps.soft": 0.6,
+    "gaps.width_px": 0.965,
+}
+# The numbers of the five forms with which each of them is off, by the last word of their
+# place. A form that is off has no evidence.
+OFF: Dict[str, Any] = {
+    "fade": (0.0, 0.0, 1.0),
+    "drift_um": 0.0,
+    "drift_even": 0.0,
+    "drift_back": 0.0,
+    "background_most": 0.0,
+    "background_wide": (0.0, 0.0),
+    "gaps": None,
+}
 # The overlap constant of three presets is a function of their pitch, which the table
 # has to two decimals.
 TO_TWO_DECIMALS = ("overlap_b",)
@@ -241,7 +288,13 @@ TO_BE_FITTED = [
     "display.row_offset_removal",
 ]
 NOT_FITTED = {
-    "motion.strip_rate": ("triton_3mm", "triton_6mm", "plex_3mm", "plex_6mm"),
+    "motion.strip_rate": (
+        "triton_3mm",
+        "triton_6mm",
+        "plex_3mm",
+        "plex_6mm",
+        "plex_3mm_matched",
+    ),
     "display.white": ("triton_3mm", "triton_6mm"),
     "overlap_b": ("angiovue_3mm", "angiovue_6mm_hd", "triton_6mm", "plex_6mm"),
 }
@@ -277,13 +330,16 @@ def cell(text: str) -> Any:
 
 
 def specified() -> Dict[str, Dict[str, Any]]:
-    """The two tables by preset: every place of a preset with what its table says of
-    it. The two have the same rows in the same order."""
+    """The tables by preset: every place of a preset with what its table says of it. The
+    two tables of six presets have the same rows in the same order, and none for the five
+    forms, which are off in these six. The seventh has the column of ``plex_3mm`` with
+    the numbers of ``MATCHED`` in the place of its own."""
+    of_tables = NAMES[:-1]
     table: Dict[str, Dict[str, Any]] = {
-        name: {"name": name, "device": DEVICES[name]} for name in NAMES
+        name: {"name": name, "device": DEVICES[name]} for name in of_tables
     }
     tables = ((COLUMNS, SPECIFIED), (under_notice.NAMES, under_notice.SPECIFIED))
-    assert sorted(name for columns, _ in tables for name in columns) == sorted(NAMES)
+    assert sorted(name for columns, _ in tables for name in columns) == sorted(of_tables)
     for columns, rows in tables:
         for line in rows.strip().splitlines():
             place, *cells = line.split()
@@ -291,7 +347,19 @@ def specified() -> Dict[str, Dict[str, Any]]:
             for name, text in zip(columns, cells):
                 table[name][place] = cell(text)
     assert len({tuple(of_preset) for of_preset in table.values()}) == 1
-    return table
+    slabs = ("superficial", "deep", "all", "retina")
+    for of_preset in table.values():
+        for slab in slabs:
+            without = of_preset[f"slabs.{slab}.top"] is NOT_GIVEN
+            of_preset[f"slabs.{slab}.fade"] = NOT_GIVEN if without else OFF["fade"]
+        for form in ("drift_um", "drift_even", "drift_back"):
+            of_preset[f"motion.{form}"] = OFF[form]
+        for form in ("background_most", "background_wide"):
+            of_preset[f"display.{form}"] = OFF[form]
+        of_preset["gaps"] = OFF["gaps"]
+    matched = {**table["plex_3mm"], "name": NAMES[-1], **MATCHED}
+    del matched["gaps"]
+    return {**table, NAMES[-1]: matched}
 
 
 def numbers_of(record: Any, prefix: str = "") -> Dict[str, Any]:
@@ -323,8 +391,9 @@ def an_intermediate_slab() -> SlabRule:
 
 def holds_only_plain_values(value: Any) -> bool:
     """Whether a value is text, a whole number, a number, a truth value, None, a pair
-    of such values or of noise zones, one of the four records, a preset, or the dict of
-    the slab rules of a preset, and holds nothing else."""
+    of such values or of noise zones, one of the five records, a preset, or the dict of
+    the slab rules of a preset, and holds nothing else but the three numbers of the fade
+    of a slab rule."""
     if type(value) in (str, int, float, bool, type(None)):
         return True
     if type(value) is tuple:
@@ -338,14 +407,35 @@ def holds_only_plain_values(value: Any) -> bool:
         return all(
             holds_only_plain_values(getattr(value, field.name))
             for field in dataclasses.fields(value)
-        )
+            if field.name != "fade"
+        ) and (type(value) is not SlabRule or [type(n) for n in value.fade] == [float] * 3)
     return False
 
 
+def is_on(place: str, numbers: Dict[str, Any]) -> bool:
+    """Whether a place of a preset with these numbers belongs to one of the five forms,
+    and the form is on: by its record, by its level, by its share, or, for the three
+    numbers of the drift, by its step."""
+    if place.startswith("gaps."):
+        return True
+    if place.startswith("motion.drift_"):
+        return bool(numbers["motion.drift_um"] > 0)
+    if place.split(".")[-1] not in OFF:
+        return False
+    first = numbers[place][0] if isinstance(numbers[place], tuple) else numbers[place]
+    return first is not None and bool(first > 0)
+
+
+def has_evidence(place: str, numbers: Dict[str, Any]) -> bool:
+    """Whether a number of a preset is to have an entry of evidence: every number is,
+    but for one of the five forms where the form is off."""
+    return is_on(place, numbers) or place.split(".")[-1] not in OFF
+
+
 # ----------------------------------------------------------------------------
-# the six presets
+# the seven presets
 # ----------------------------------------------------------------------------
-def test_there_are_six_presets_in_a_fixed_order_under_their_names() -> None:
+def test_there_are_seven_presets_in_a_fixed_order_under_their_names() -> None:
     # the place of a preset in PRESETS is its number wherever presets are counted
     assert list(PRESETS) == NAMES
     for name, record in PRESETS.items():
@@ -371,7 +461,8 @@ def test_a_preset_holds_the_numbers_of_the_table(name: str) -> None:
 
 def test_where_the_table_gives_no_number_a_preset_has_none_or_does_not_read_it() -> None:
     reference = PRESETS["angiovue_3mm"]
-    no_retina = [f"slabs.retina.{part}" for part in ("top", "bottom", "removal", "gain")]
+    parts = ("top", "bottom", "removal", "gain", "fade")
+    no_retina = [f"slabs.retina.{part}" for part in parts]
     left_open = {
         name: sorted(
             place for place, value in specified()[name].items() if value is NOT_GIVEN
@@ -417,15 +508,17 @@ def test_every_pattern_is_square_and_exported_on_its_own_grid() -> None:
             "triton_6mm": 18.75,
             "plex_3mm": 10.0,
             "plex_6mm": 12.0,
+            "plex_3mm_matched": 10.0,
         },
         abs=0.005,
     )
 
 
 def test_pitch_and_beam_give_the_border_that_a_field_needs() -> None:
-    # eight pitches and three sigmas of the beam, in um
+    # eight pitches and three sigmas of the beam, in um, of the six presets of the tables
     borders = {
-        name: 8 * pitch_um(name) + 3 * PRESETS[name].beam_fwhm_um / 2.3548 for name in NAMES
+        name: 8 * pitch_um(name) + 3 * PRESETS[name].beam_fwhm_um / 2.3548
+        for name in NAMES[:-1]
     }
 
     assert {name: round(border) for name, border in borders.items()} == {
@@ -500,6 +593,7 @@ def test_a_preset_and_its_records_are_frozen(name: str) -> None:
     record = PRESETS[name]
     before = copy.deepcopy(record)
     parts = [record, *record.slabs.values(), *record.noise, record.motion, record.display]
+    parts += [] if record.gaps is None else [record.gaps]
 
     for part in parts:
         for field in dataclasses.fields(part):
@@ -819,7 +913,8 @@ def test_every_preset_holds_the_forms_with_which_its_numbers_were_set() -> None:
     number of every preset was set with the log-normal law of a look, with one look
     more than the height of a lumen gives, with speckle that is independent from cell
     to cell, with one weight of the tail and with one scale of the noise: no preset
-    holds another form, and with these every picture is the picture that it was."""
+    holds another form, and with these every picture is the picture that it was. Five
+    more forms are off in every preset but the last, whose numbers were set with them."""
     assert LOOK_LAWS == ("lognormal", "weibull")
     assert LOOKS_RULES == ("plus_one", "at_least_one")
     for name in NAMES:
@@ -829,20 +924,36 @@ def test_every_preset_holds_the_forms_with_which_its_numbers_were_set() -> None:
         assert [zone.scale_per_um for zone in record.noise] == [0.0, 0.0]
         # one pair of two repeats; all six pairs of four repeats, taken as three
         assert record.speckle_pairs == {2: 1, 4: 3}[record.repeats]
-    # a preset has 32 fields, none with a default; of the records the growth of a noise
-    # scale alone need not be given, and is then none
-    assert len(dataclasses.fields(Preset)) == 32
+        held = numbers_of(record)
+        on = [place for place in held if is_on(place, held)]
+        of_the_last = [place for place in MATCHED if is_on(place, MATCHED)]
+        assert len(of_the_last) == 11
+        assert sorted(on) == (sorted(of_the_last) if name == NAMES[-1] else []), name
+    # a preset has 33 fields, and the one that is a form has a default; of the records
+    # the growth of a noise scale and the other forms need not be given, and are then off
+    assert len(dataclasses.fields(Preset)) == 33
     with_default = [
         f"{record_type.__name__}.{field.name}"
         for record_type in (Preset, *RECORDS)
         for field in dataclasses.fields(record_type)
         if field.default is not dataclasses.MISSING
     ]
-    assert with_default == ["Noise.scale_per_um"]
-    assert dataclasses.fields(Noise)[-1].name == "scale_per_um"
-    whole = dataclasses.asdict(PRESETS["triton_3mm"].noise[0])
-    del whole["scale_per_um"]
-    assert Noise(**whole) == PRESETS["triton_3mm"].noise[0]
+    assert with_default == [
+        "Preset.gaps",
+        "SlabRule.fade",
+        "Noise.scale_per_um",
+        "Motion.drift_um",
+        "Motion.drift_even",
+        "Motion.drift_back",
+        "Display.background_most",
+        "Display.background_wide",
+    ]
+    of_triton = PRESETS["triton_3mm"]
+    for one in (of_triton.noise[0], of_triton.motion, of_triton.display):
+        whole = dataclasses.asdict(one)
+        for place in ("scale_per_um", *OFF):
+            whole.pop(place, None)
+        assert type(one)(**whole) == one
 
 
 def test_a_preset_may_be_given_another_form() -> None:
@@ -957,13 +1068,18 @@ def test_a_preset_made_without_preset_is_held_to_the_same() -> None:
 # the evidence
 # ----------------------------------------------------------------------------
 def test_every_number_of_every_preset_has_its_evidence_and_no_other_has() -> None:
+    """Every number of a preset but those of a form that is off in it: a rule that does
+    not act has nothing to give evidence for."""
     assert list(EVIDENCE) == NAMES
     for name in NAMES:
-        assert sorted(EVIDENCE[name]) == sorted(numbers_of(PRESETS[name])), name
+        held = numbers_of(PRESETS[name])
+        with_evidence = [place for place in held if has_evidence(place, held)]
+        assert sorted(EVIDENCE[name]) == sorted(with_evidence), name
         # every field of the preset, by itself or through its records
         for field in dataclasses.fields(Preset):
             places = [place for place in EVIDENCE[name] if place.split(".")[0] == field.name]
-            assert places, (name, field.name)
+            off = getattr(PRESETS[name], field.name) == OFF.get(field.name, NOT_GIVEN)
+            assert bool(places) != off, (name, field.name)
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -986,7 +1102,8 @@ def test_a_fitted_number_and_a_start_value_name_their_data_and_their_statistic(
         assert "Statistic: " in entry, (place, entry)
         if "Data: " in entry:
             data = entry.split("Data: ")[1].split("Statistic: ")[0]
-            assert re.search(f"ROSE-1|Edmond|AROMA|{SET_OF_THE_TRITONS}", data), (place, data)
+            sets = f"ROSE-1|Edmond|AROMA|{SET_OF_THE_TRITONS}|Sacconi et al. 2020"
+            assert re.search(sets, data), (place, data)
         # the statistic is said, not only announced
         assert len(entry.split("Statistic: ")[1]) > 20, (place, entry)
 
@@ -1019,7 +1136,7 @@ def test_the_numbers_that_rest_on_all_scans_of_rose_are_known() -> None:
             place for place, entry in EVIDENCE[name].items() if "all 39 scans" in entry
         ]
         assert rests_on_all_scans(name) == tuple(by_the_words), name
-    assert [len(places) for places in on_all_scans.values()] == [23, 4, 1, 1, 0, 0]
+    assert [len(places) for places in on_all_scans.values()] == [23, 4, 1, 1, 0, 0, 0]
     for no_preset in ("angiovue", "optovue_rtvue_xr", "", None, PRESETS["plex_3mm"]):
         with pytest.raises(ValueError, match="PRESETS has") as refusal:
             rests_on_all_scans(no_preset)  # type: ignore[arg-type]
@@ -1073,10 +1190,20 @@ def test_the_reference_speed_of_the_flow_response_is_assumed_on_every_preset() -
 
 
 def test_the_kinds_of_the_numbers() -> None:
+    """Of the six presets of the tables, a letter for each in their order; and the kind
+    of a number of the seventh is that of ``plex_3mm``, or E where it was set anew by the
+    search, or F for the two numbers of the drift that were read on the rows of the
+    pictures, whose third is assumed."""
     kinds = {
-        place: "".join(EVIDENCE[name][place][0] for name in NAMES)
-        for place in numbers_of(PRESETS["angiovue_3mm"])
+        place: "".join(EVIDENCE[name][place][0] for name in NAMES[:-1])
+        for place in EVIDENCE["angiovue_3mm"]
     }
+    of_plex, of_matched = (
+        {place: entry[0] for place, entry in EVIDENCE[name].items()}
+        for name in ("plex_3mm", "plex_3mm_matched")
+    )
+    of_the_rows = {"motion.drift_um": "F", "motion.drift_even": "F", "motion.drift_back": "A"}
+    assert of_matched == {**of_plex, **dict.fromkeys(MATCHED, "E"), **of_the_rows}
 
     assert kinds["flow_alpha_per_ms"] == "PPPPPP"
     assert kinds["interscan_ms"] == "PPDDDD"
@@ -1186,11 +1313,16 @@ def names_a_fit(entry: str, of_a_number: bool = False) -> bool:
 def test_every_form_of_every_preset_has_its_evidence() -> None:
     """Six places more for every preset, each of the kind that its number is: none of
     them fitted and none read on the raw volume, since every preset holds the form with
-    which its numbers were set."""
+    which its numbers were set. The seventh preset carries them from ``plex_3mm``, and
+    has eleven more for the five forms that it has on."""
+    counts = [len(entries) for entries in EVIDENCE.values()]
+    assert counts == [80, 80, 80, 80, 84, 84, 95] and sum(counts) == 583
     for name in NAMES:
-        entries = EVIDENCE[name]
+        entries = {
+            place: entry.removesuffix(" Carried from plex_3mm.")
+            for place, entry in EVIDENCE[name].items()
+        }
         assert set(THE_FORMS) <= set(entries)
-        assert len(entries) == (84 if name.startswith("plex") else 80)
         # the kind of a number that is read on a raw volume stands before no entry
         assert not [place for place, entry in entries.items() if entry.startswith("R")]
 
@@ -1423,29 +1555,197 @@ def test_the_evidence_of_the_grid_of_plex_3mm_says_what_was_read_and_what_is_pri
             assert entry.replace(f" {read}", "") == without, (place, other)
 
 
-def test_the_kinds_of_the_numbers_of_plex_3mm_are_those_that_the_document_counts() -> None:
+@pytest.mark.parametrize(
+    "name, by_kind",
+    [("plex_3mm", [14, 8, 18, 11, 33]), ("plex_3mm_matched", [14, 8, 13, 27, 33])],
+)
+def test_the_kinds_of_the_numbers_of_plex_3mm_are_those_that_the_document_counts(
+    name: str, by_kind: List[int]
+) -> None:
     """``docs/model.md`` counts the entries of ``plex_3mm`` by their kinds, in the order
-    published, derived, fitted or read, start values of experiments and assumed. The
-    bottom of its slab of the whole retina is among the assumed."""
-    kinds = [entry[0] for entry in EVIDENCE["plex_3mm"].values()]
+    published, derived, fitted or read, start values of experiments and assumed, and
+    those of the preset that is made of it. The bottom of its slab of the whole retina
+    is among the assumed."""
+    kinds = [entry[0] for entry in EVIDENCE[name].values()]
     counted = [kinds.count(letter) for letter in "PDFEA"]
-    assert counted == [14, 8, 18, 11, 33] and sum(counted) == len(kinds) == 84
+    assert counted == by_kind and sum(counted) == len(kinds)
     model = " ".join((REPOSITORY / "docs" / "model.md").read_text(encoding="utf-8").split())
     (stated,) = re.findall(
-        r"of the 84 of `plex_3mm`, (\d+), (\d+), (\d+), (\d+) and (\d+)\.", model
+        rf"of the {len(kinds)} of `{name}`, (\d+), (\d+), (\d+), (\d+) and (\d+)\.", model
     )
     assert [int(count) for count in stated] == counted
 
 
+# The five papers with the published pictures behind plex_3mm_matched, each by the first
+# name of its authors, its year and its DOI.
+PUBLISHED_PICTURES = {
+    "Sacconi et al. 2020": "doi:10.1038/s41598-019-57034-1",
+    "Singer et al. 2020": "doi:10.1371/journal.pone.0233871",
+    "Terheyden et al. 2020": "doi:10.1371/journal.pone.0230260",
+    "Kawai et al. 2021": "doi:10.1167/tvst.10.13.16",
+    "Zheng et al. 2026": "doi:10.1167/iovs.67.10.16",
+}
+
+
+def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_a_search() -> None:
+    """``plex_3mm_matched`` is ``plex_3mm`` but for its name and for the numbers of one
+    table of the module, which are those of the table of this file. Each of these has an
+    entry of its own: a start value of one experiment, with its statistic, with the five
+    papers whose published pictures it was held against, their DOIs and their terms, and
+    with what is no number of the search. Every other entry is that of ``plex_3mm`` and
+    says that the number is carried from it. The drift of the eye is no number of the
+    search, and the test below holds its entries."""
+    matched, plex = PRESETS["plex_3mm_matched"], PRESETS["plex_3mm"]
+    assert presets._SET_ANEW == MATCHED
+    held, before = numbers_of(matched), numbers_of(plex)
+    differing = {place for place, value in held.items() if before.get(place) != value}
+    assert differing <= {"name", *MATCHED} and set(before) - set(held) == {"gaps"}
+    assert held == {
+        **{p: v for p, v in before.items() if p != "gaps"},
+        **MATCHED,
+        "name": matched.name,
+    }
+    assert presets.terms("plex_3mm_matched") is None
+    assert "plex_3mm_matched" not in NONCOMMERCIAL
+    assert presets.RANDOMISER["plex_3mm_matched"] == {}
+
+    entries = EVIDENCE["plex_3mm_matched"]
+    for place, entry in entries.items():
+        if place == "name":
+            assert entry.startswith("A: ") and "plex_3mm" in entry
+        elif place not in MATCHED:
+            assert entry == f"{EVIDENCE['plex_3mm'][place]} Carried from plex_3mm.", place
+    of_the_search = {
+        place: entries[place] for place in MATCHED if not place.startswith("motion.drift_")
+    }
+    for place, entry in of_the_search.items():
+        assert entry.startswith("E: start value. "), place
+        experiment, data = entry.split("Experiment: ")[1].split(". Data: ")
+        assert experiment == "a search over the settings of bed and camera together"
+        data, statistic = data.split(". Statistic: ")
+        assert statistic == (
+            "the greys, the correlation of the greys, the grain of the dark centre, the "
+            "brightness along single capillaries and the lines beside the dark centre of "
+            "five published pictures of PLEX Elite 9000 at 3 x 3 mm."
+        )
+        # one citation in one pair of brackets, after the names of the five papers
+        (cited,) = re.findall(IN_BRACKETS, entry)
+        assert re.findall(r"doi:[^;]+", cited) == list(PUBLISHED_PICTURES.values())
+        names = data.split(" (")[0]
+        assert re.findall(r"\w+ et al\. \d{4}", names) == list(PUBLISHED_PICTURES)
+        assert cited.endswith("each published under CC BY 4.0")
+        assert data.endswith(
+            "numbers of those pictures alone, and no picture of them, are in the package"
+        )
+    # what the search held or did not look for is said beside it
+    plainly = min(of_the_search.values(), key=len)
+    more = {place for place, entry in of_the_search.items() if entry != plainly}
+    offsets = "display.row_offset_removal"
+    assert more == {"gaps.power", "gaps.soft", "slabs.superficial.fade", offsets}
+    for place in ("gaps.power", "gaps.soft"):
+        assert "The search held this number where it is" in of_the_search[place]
+    assert "The camera of the search took no offsets of rows away" in of_the_search[offsets]
+    assert MATCHED[offsets] == 0.0 < before[offsets]
+    # the two places of the fade are of another reading than the search, and the entry
+    # says of which vessels: the first is the deepest place of the superficial bed there,
+    # and the second lies below the first of the deeper beds. It says that the beds which
+    # the package builds are not parted so
+    fade = of_the_search["slabs.superficial.fade"]
+    assert "The two places are none of its numbers: they were read afterwards on" in fade
+    read = re.search(
+        r"on vessels of the search, of which those of the superficial bed lay in this slab "
+        r"at ([\d.]+) to ([\d.]+) of the way from its top to its bottom and those of the "
+        r"deeper beds at ([\d.]+) and more\.",
+        fade,
+    )
+    assert read
+    least, deepest, first_of_the_deeper = (float(number) for number in read.groups())
+    _, first, second = MATCHED["slabs.superficial.fade"]
+    assert least < deepest == first < first_of_the_deeper < second
+    assert "a field that the package builds with its defaults the beds are not parted" in fade
+
+
+def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() -> None:
+    """The step of the drift and the B-scans over which it is evened were read on the five
+    published pictures that the search read, by the measure of the package for the lines
+    of a picture, and their entry has what that measure gave: along the rows for two
+    distances and across them for five, and nothing in common for the columns. The share
+    that is taken back is assumed, and the entry says that those distances hardly tell it
+    from none: over five rows a walk of which a few hundredths are taken back at every row
+    lies as far aside of the mean of its neighbours as one that is left alone, to a
+    hundredth or two."""
+    entries = EVIDENCE["plex_3mm_matched"]
+    step, even, back = (entries[f"motion.drift_{part}"] for part in ("um", "even", "back"))
+    assert step == even and step.startswith("F: start value. Data: the pictures of ")
+    (cited,) = re.findall(IN_BRACKETS, step.split(" Statistic: ")[0])
+    assert re.findall(r"doi:[^;]+", cited) == list(PUBLISHED_PICTURES.values())
+    statistic = step.split(" Statistic: ")[1]
+    measure = re.search(r"\((\w+) of (vnv/\w+\.py)\)", statistic)
+    assert measure and measure.group(2) == "vnv/octa_measures.py"
+    assert callable(getattr(octa_measures, measure.group(1)))
+    assert [float(number) for number in re.findall(r"0\.\d{3}", statistic)] == [
+        *(0.068, 0.085),
+        *(0.080, 0.129, 0.127, 0.110, 0.102),
+    ]
+    assert "along the rows for k = 1 and 2" in statistic
+    assert "across them for k = 1 to 5" in statistic
+    assert statistic.endswith("The columns of the same pictures have nothing in common.")
+    assert back.startswith("A: assumed") and "hardly tell this share from 0" in back
+
+    def aside(share: float, k: int) -> float:
+        """How far a row lies aside of the mean of the rows k above and below it, root
+        mean square, in steps of the walk: of a walk that is left alone sqrt(k / 2), and of
+        one of which a share is taken back from what its rows have in common."""
+        if share == 0:
+            return math.sqrt(k / 2.0)
+        kept = 1.0 - share
+        return math.sqrt((1.5 + 0.5 * kept ** (2 * k) - 2.0 * kept**k) / (1.0 - kept**2))
+
+    for k in range(1, 6):
+        for share in (0.01, 0.02, 0.05):
+            assert aside(share, k) == pytest.approx(aside(0.0, k), rel=0.03)
+
+
+def test_the_document_has_the_numbers_of_the_matched_preset_beside_those_of_plex_3mm() -> (
+    None
+):
+    """``docs/model.md`` has a table of the places at which ``plex_3mm_matched`` differs
+    from ``plex_3mm``, with what either has there. Read from the document, its rows are
+    the places of ``MATCHED``, each once, with the number of the one preset and with that
+    of the other, or with the word that the form of the place is off."""
+    model = (REPOSITORY / "docs" / "model.md").read_text(encoding="utf-8")
+    from_here = model.index("**A preset that was matched to published pictures.**")
+    as_far_as = model.index("**Three presets carry a notice of their own.**")
+    rows = re.findall(
+        r"^\| `([\w.]+)` \| ([^|]+) \| ([^|]+) \|$", model[from_here:as_far_as], re.M
+    )
+
+    def said(text: str) -> Any:
+        numbers = tuple(float(number) for number in text.split(", "))
+        return numbers if len(numbers) > 1 else numbers[0]
+
+    assert {place: said(of_matched) for place, _, of_matched in rows} == MATCHED
+    assert len(rows) == len(MATCHED)
+    of_plex = numbers_of(PRESETS["plex_3mm"])
+    for place, before, _ in rows:
+        if is_on(place, MATCHED):
+            assert before == "off", place
+            assert place.startswith("gaps.") or not is_on(place, of_plex), place
+        else:
+            assert said(before) == of_plex[place], place
+    assert PRESETS["plex_3mm"].gaps is None
+
+
 def test_what_a_preset_must_not_be_taken_to_claim() -> None:
-    """Sixteen lines, each with the presets that it holds for: what the trials of the
-    forms on real pictures allow to be said of a preset, and four things that follow
-    from how the presets were made. Two of what the trials allow stand in two wordings,
-    which between them hold for every preset: with the statistics of the real pictures
-    for the presets that carry a notice, as the module of those presets has them, and
-    without a number for the others. Whatever hands pictures of a preset on prints the
-    lines of that preset."""
-    assert len(NOT_CLAIMED) == 16
+    """Twenty lines, each with the presets that it holds for: what the trials of the
+    forms on real pictures allow to be said of a preset, and eight things that follow
+    from how the presets were made, four of them of the one that was matched to
+    published pictures. Two of what the trials allow stand in two wordings, which between
+    them hold for every preset: with the statistics of the real pictures for the presets
+    that carry a notice, as the module of those presets has them, and without a number
+    for the others. Whatever hands pictures of a preset on prints the lines of that
+    preset."""
+    assert len(NOT_CLAIMED) == 20
     for line, holds_for in NOT_CLAIMED:
         assert isinstance(line, str) and line.startswith(("that ", "any "))
         assert line.endswith(".") and line == line.strip() and "  " not in line
@@ -1460,7 +1760,7 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
         if "raw OCT volume" in line:
             assert RAW_VOLUME_DOI in line
     lines = [line for line, _ in NOT_CLAIMED]
-    assert len(set(lines)) == 16
+    assert len(set(lines)) == 20
 
     def of(words: str) -> tuple[str, ...]:
         (found,) = [holds_for for line, holds_for in NOT_CLAIMED if words in line]
@@ -1496,6 +1796,17 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
     assert of("grain of wide vessels is known to 0.02") == angiovue
     assert of("slabs are the published ones") == triton
     assert of("any number as supported by a fit on real pictures") == plex
+    # the preset that was matched to published pictures: by a search with vessels that
+    # the package does not build and with a camera that dimmed the deeper beds by their
+    # bed, on superficial pictures alone, and with forms that the trials before did not have
+    matched = ("plex_3mm_matched",)
+    assert of("pictures of five eyes together with vessels that this package does") == matched
+    assert of("whoever fits a preset fits it anew") == matched
+    assert of("that its own pictures were held against those five") == matched
+    assert of("where the fade of this preset goes by depth") == matched
+    assert not any("offsets of rows" in line for line in lines)
+    assert of("that its deep slabs were looked at") == matched
+    assert of("was found with the five forms") == matched
     # the test folder of ROSE-1 is not unseen for the presets that hold a number of all
     # its scans, and for no other
     assert of("test folder of ROSE-1") == (*angiovue, *triton)
@@ -1512,6 +1823,7 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
         "triton_6mm": 12,
         "plex_3mm": 11,
         "plex_6mm": 11,
+        "plex_3mm_matched": 15,
     }
     # the line on the law says what the presets hold, and the line on the fits what the
     # evidence says
@@ -1525,9 +1837,16 @@ def test_the_digest_of_a_preset_is_one_text_for_all_its_fields() -> None:
 
     assert all(re.fullmatch(r"[0-9a-f]{64}", text) for text in digests.values())
     assert len(set(digests.values())) == len(NAMES)
-    # the rule a second time: SHA-256 of the fields as JSON with sorted keys
+    # the rule a second time: SHA-256 of the fields as JSON with sorted keys, without
+    # the number of a form where it is what it is when the form is off
     for name in NAMES:
-        fields = json.dumps(dataclasses.asdict(PRESETS[name]), sort_keys=True)
+        of_preset = dataclasses.asdict(PRESETS[name])
+        of_forms = [of_preset, of_preset["display"], of_preset["motion"]]
+        for record in (*of_forms, *of_preset["slabs"].values()):
+            for form, off in OFF.items():
+                if form in record and record[form] == off:
+                    del record[form]
+        fields = json.dumps(of_preset, sort_keys=True)
         assert digests[name] == hashlib.sha256(fields.encode("utf-8")).hexdigest()
     # the same fields give the same text: of a preset that is made again, of a copy, of
     # a number given in another form, and in a fresh process
@@ -1590,7 +1909,7 @@ def test_the_digest_of_a_preset_is_one_text_for_all_its_fields() -> None:
 # what a preset holds, and that it is code
 # ----------------------------------------------------------------------------
 @pytest.mark.parametrize("name", NAMES)
-def test_a_preset_holds_names_numbers_pairs_and_the_four_records_and_nothing_else(
+def test_a_preset_holds_names_numbers_pairs_and_the_five_records_and_nothing_else(
     name: str,
 ) -> None:
     record = PRESETS[name]
@@ -1607,16 +1926,18 @@ def test_a_preset_holds_names_numbers_pairs_and_the_four_records_and_nothing_els
         *record.noise,
         record.motion,
         record.display,
+        *([] if record.gaps is None else [record.gaps]),
     ):
         for field, kind in typing.get_type_hints(type(part)).items():
             value = getattr(part, field)
             if kind in (int, float, str, bool):
                 assert type(value) is kind, (field, value)
-            elif kind in (tuple[float, float], tuple[int, int], tuple[str, float]):
+            elif typing.get_origin(kind) is tuple and field != "noise":
                 kinds = typing.get_args(kind)
                 assert tuple(type(entry) for entry in value) == kinds, (field, value)
     assert type(record.noise) is tuple and all(type(zone) is Noise for zone in record.noise)
     assert type(record.motion) is Motion and type(record.display) is Display
+    assert type(record.gaps) is (Gaps if name == "plex_3mm_matched" else type(None))
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -2012,7 +2333,7 @@ def test_the_plateau_gain_is_the_gain_of_the_looks_that_an_a_scan_sees(name: str
 
 
 def test_the_plateau_gains_of_the_start_values() -> None:
-    gains = {name: plateau_gain(PRESETS[name]) for name in NAMES}
+    gains = {name: plateau_gain(PRESETS[name]) for name in NAMES[:-1]}
 
     assert gains == pytest.approx(
         {

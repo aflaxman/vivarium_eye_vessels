@@ -38,10 +38,11 @@ panel rather than to a score:
   face OCTA picture, by one code for the export of a device and for a rendering of the
   instrument model (:mod:`~vivarium_eye_vessels.octa`): the plateau of wide vessels, the
   vessel mask and the avascular zone, wide vessels and capillary ridges, texture, the
-  relation of two slabs and the lines of eye motion; the rule by which a rendered number
-  is held against the real pictures of a set; the measures of a vessel label; and the
-  bench of straight vessels with its published targets. It takes arrays and opens no
-  file, and its numbers are diagnostics as well
+  relation of two slabs, the lines of eye motion and, read by itself, how far the rows of
+  a picture lie aside of each other; the rule by which a rendered number is held against
+  the real pictures of a set; the measures of a vessel label; and the bench of straight
+  vessels with its published targets. It takes arrays and opens no file, and its numbers
+  are diagnostics as well
 - :mod:`~vivarium_eye_vessels.vnv.octa_continuity`: how open and how broken the
   capillary bed of such a picture is, read at equal length of line, so that the answer
   does not hang on how bright the capillaries of a picture are: the cut that leaves 15

@@ -17,8 +17,9 @@ pictures because both have the same grid of pixels:
 - a skeleton on a grid of pixels is longer than the line it follows by up to 8 %.
 
 After them: numbers of one synthetic scan that are held as they were when real exports
-were measured (``REFERENCE_NUMBERS``); the detector of lines on planted lines; that no
-function is told what kind of picture it reads; that no picture of a real data set is in
+were measured (``REFERENCE_NUMBERS``); the detector of lines on planted lines; the wander
+of the lines on planted walks; that no function is told what kind of picture it reads;
+that no picture of a real data set is in
 the repository; and the parts that go beyond one picture: the scan, the tolerance rule,
 labels, the plateau against the width, the lumen under a rendering, and the bench.
 """
@@ -1230,6 +1231,123 @@ def test_a_line_is_an_event_from_five_robust_sds_where_those_are_more_than_0p03_
 
 
 # ----------------------------------------------------------------------------
+# the wander of the lines of a picture
+# ----------------------------------------------------------------------------
+def net_of_thin_vessels(seed: int, side: int = 240) -> np.ndarray:
+    """A picture of thin vessels that bend and meet: bright lines on a dark ground where a
+    smooth random field over the pixels passes through 0."""
+    numbers = np.random.default_rng(seed).standard_normal((side, side))
+    with np.errstate(under="ignore"):
+        field = ndimage.gaussian_filter(numbers, 4.0, mode="wrap")
+        return 40.0 + 160.0 * np.exp(-((field / field.std() / 0.25) ** 2))
+
+
+def with_a_walk(picture: np.ndarray, seed: int, step_px: float, axis: str) -> np.ndarray:
+    """A picture whose rows were each read a little aside of the row before: by a random
+    walk with steps of so many pixels, root mean square, along the rows or across them."""
+    rows, columns = np.indices(picture.shape, dtype=float)
+    steps = np.random.default_rng(seed).standard_normal(len(picture))
+    walk = np.cumsum(step_px * steps / np.sqrt((steps**2).mean()))
+    aside = (walk - walk.mean())[:, None]
+    places = [rows, columns + aside] if axis == "along_px" else [rows + aside, columns]
+    return ndimage.map_coordinates(picture, places, order=3, mode="nearest")
+
+
+def wander_of(pictures: Sequence[np.ndarray]) -> dict[str, np.ndarray]:
+    """The wander of the lines over some pictures: the root of the mean of its squares,
+    each with the sign of its number."""
+    read = [om.line_wander(picture) for picture in pictures]
+    found = {}
+    for axis in ("along_px", "across_px"):
+        numbers = np.array([one[axis] for one in read])
+        mean = (np.sign(numbers) * numbers**2).mean(axis=0)
+        found[axis] = np.sign(mean) * np.sqrt(np.abs(mean))
+    return found
+
+
+@pytest.mark.parametrize(
+    "axis, other", [("along_px", "across_px"), ("across_px", "along_px")]
+)
+def test_the_wander_of_the_lines_finds_the_walk_that_was_planted(
+    axis: str, other: str
+) -> None:
+    """In four pictures of a net of bending vessels every row is read aside of the row
+    before it by a walk of a known step. For rows next to each other the measure gives
+    the step over sqrt(2) along the axis on which the walk was planted, up to a half more
+    across the rows, and about half of it for a step of half the length. Along the other
+    axis it gives next to nothing at any distance, as it does for the pictures as they were
+    and for the columns of a picture whose rows wander. Across the rows the walk shows for
+    rows further apart as well."""
+    nets = [net_of_thin_vessels(seed) for seed in range(4)]
+    still = wander_of(nets)
+    for values in still.values():
+        assert abs(values[0]) < 0.06 and values.max() < 0.08
+
+    walking = {
+        step: [with_a_walk(net, 60 + seed, step, axis) for seed, net in enumerate(nets)]
+        for step in (0.1, 0.2)
+    }
+    found = {step: wander_of(pictures) for step, pictures in walking.items()}
+    expected = 0.2 / np.sqrt(2.0)
+    if axis == "along_px":
+        assert found[0.2][axis][0] == pytest.approx(expected, rel=0.15)
+    else:
+        assert expected < found[0.2][axis][0] < 1.6 * expected
+        assert (found[0.2][axis] > still[axis] + 0.1).all()
+    assert found[0.1][axis][0] == pytest.approx(0.5 * found[0.2][axis][0], rel=0.2)
+    for step in (0.1, 0.2):
+        of_columns = wander_of([picture.T for picture in walking[step]])
+        for values in (found[step][other], *of_columns.values()):
+            assert abs(values[0]) < 0.06 and values.max() < 0.08
+
+
+def test_the_wander_of_the_lines_is_what_the_parts_of_a_row_have_in_common() -> None:
+    """The rule a second time, row by row: the displacement of a row against the mean of
+    its two neighbours k rows away, by a least-squares fit to the slopes of the picture in
+    each part of the row without two pixels at either end; and of the displacements of all
+    parts, each less its mean and held at three robust SDs, the root of the mean covariance
+    of two parts, with its sign. A picture without anything in it has no wander."""
+    picture = net_of_thin_vessels(9, 60)[:, :50]
+    # a grain, so that every part of a row has slopes
+    picture = picture + 8.0 * np.random.default_rng(10).random(picture.shape)
+    rows, parts, width = 60, 3, 16
+    down = ndimage.gaussian_filter1d(picture, 0.7, axis=0, order=1)
+    for k in (1, 4):
+        aside = np.zeros((parts, 2, rows - 2 * k))
+        for row in range(k, rows - k):
+            mean = 0.5 * (picture[row - k] + picture[row + k])
+            slopes = np.column_stack([np.gradient(mean), down[row]])
+            for part in range(parts):
+                read = slice(part * width + 2, (part + 1) * width - 2)
+                fitted = np.linalg.lstsq(
+                    slopes[read], (mean - picture[row])[read], rcond=None
+                )
+                aside[part, :, row - k] = fitted[0]
+        aside -= aside.mean(axis=2, keepdims=True)
+        found = om.line_wander(picture, (k,), parts)
+        for axis, name in enumerate(("along_px", "across_px")):
+            of_parts = aside[:, axis]
+            most = 4.44 * np.median(np.abs(of_parts))
+            held = np.clip(of_parts, -most, most)
+            pairs = [
+                np.mean((held[a] - held[a].mean()) * (held[b] - held[b].mean()))
+                for a in range(parts)
+                for b in range(a)
+            ]
+            common = np.mean(pairs) * held.shape[1] / (held.shape[1] - 1)
+            assert found[name].shape == (1,)
+            assert found[name][0] == pytest.approx(
+                np.sign(common) * np.sqrt(abs(common)), abs=1e-6
+            )
+    # the distances stand in the order in which they are asked
+    several = om.line_wander(picture, (4, 1), parts)
+    for name, numbers in om.line_wander(picture, (1, 4), parts).items():
+        assert several[name].tolist() == numbers[::-1].tolist()
+    nothing = om.line_wander(np.full((40, 40), 7.0))
+    assert all(not numbers.any() and len(numbers) == 5 for numbers in nothing.values())
+
+
+# ----------------------------------------------------------------------------
 # nothing tells a measure what kind of picture it reads
 # ----------------------------------------------------------------------------
 SAYS_WHAT_A_PICTURE_IS = {
@@ -1329,6 +1447,7 @@ def test_no_function_is_told_whether_a_picture_is_real_or_rendered() -> None:
     assert given(om.slab_relation) == ["sup", "deep", "um", "valid", "wide", "zone"]
     assert given(om.label_measures) == ["mask", "um", "lines", "valid"]
     assert given(om.wide_vessel_pieces) == ["img", "um", "valid"]
+    assert given(om.line_wander) == ["img", "apart", "quarters"]
 
 
 def test_the_module_opens_no_file_and_sees_no_name_of_one() -> None:
@@ -1381,7 +1500,8 @@ def test_the_mask_of_a_device_is_chosen_by_whoever_calls() -> None:
     assert om.valid_mask("angiovue_3mm", (400, 400)).all()
     for name in om.WITHOUT_ICON:
         assert om.valid_mask(name, (300, 300)).all()
-    assert om.WITHOUT_ICON == ("triton_3mm", "triton_6mm", "plex_3mm", "plex_6mm")
+    of_plex = ("plex_3mm", "plex_6mm", "plex_3mm_matched")
+    assert om.WITHOUT_ICON == ("triton_3mm", "triton_6mm", *of_plex)
     # a device that is none of the presets is said to be none, and is valid everywhere
     nobody_knows = om.valid_mask(None, (64, 80))
     assert nobody_knows.shape == (64, 80) and nobody_knows.all()
@@ -1452,6 +1572,38 @@ REFUSED_AT_THE_DOORS: dict[str, tuple[Callable[[], Any], str]] = {
     "a superficial picture in colours": (
         lambda: om.measure_scan({"superficial": np.zeros((32, 32, 3))}, 10.0),
         "The superficial picture is a 2-D array of numbers",
+    ),
+    "lines of no picture": (
+        lambda: om.line_wander(np.zeros((32, 32, 3))),
+        r"A picture is a 2-D array of numbers.*shape \(32, 32, 3\)",
+    ),
+    "lines at no distance": (
+        lambda: om.line_wander(np.zeros((32, 32)), ()),
+        r"\(apart\): one whole number or more, each from 1 to 15 in a picture of 32 rows",
+    ),
+    "lines at the distance 0": (
+        lambda: om.line_wander(np.zeros((32, 32)), (1, 0)),
+        r"\(apart\): one whole number or more.*got \(1, 0\)",
+    ),
+    "lines at a distance that is a fraction": (
+        lambda: om.line_wander(np.zeros((32, 32)), (1.0,)),
+        r"\(apart\): one whole number or more.*got \(1.0,\)",
+    ),
+    "one distance where a list is asked": (
+        lambda: om.line_wander(np.zeros((32, 32)), 2),
+        r"\(apart\): one whole number or more.*got 2",
+    ),
+    "lines further apart than the picture has room for": (
+        lambda: om.line_wander(np.zeros((32, 32)), (16,)),
+        r"\(apart\): one whole number or more, each from 1 to 15",
+    ),
+    "one part of a row": (
+        lambda: om.line_wander(np.zeros((32, 32)), quarters=1),
+        r"\(quarters\) are a whole number from 2 up.*got 1 for rows of 32 pixels",
+    ),
+    "parts of a row of seven pixels": (
+        lambda: om.line_wander(np.zeros((32, 31)), quarters=4),
+        r"\(quarters\) are a whole number from 2 up, of at least eight pixels each; got 4",
     ),
     "a label in three dimensions": (
         lambda: om.label_measures(np.zeros((8, 8, 2), dtype=bool), 10.0),

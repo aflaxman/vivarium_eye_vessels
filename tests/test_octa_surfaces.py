@@ -773,7 +773,7 @@ def test_where_the_inner_surface_lies_at_0_the_cut_of_the_zeiss_rule_is_what_it_
     at every point, and there the surface is, to the last bit, the 0.7 of the depth of
     the outer plexiform surface that it was while the share was counted from depth 0:
     at the points of the grid and between them, and with it the bounds of every slab
-    and of every noise zone of the two PLEX Elite presets."""
+    and of every noise zone of the three PLEX Elite presets."""
     _, grid = grid_of_the_layer_model(seed)
     assert not grid["z_ilm"].any()
     made = from_layer_grid(grid)
@@ -786,7 +786,7 @@ def test_where_the_inner_surface_lies_at_0_the_cut_of_the_zeiss_rule_is_what_it_
         outer = made.boundary("ZEISS_OPL", x, y)
         as_it_was = 0.7 * outer
         assert made.boundary("ZEISS_IPL", x, y).tobytes() == as_it_was.tobytes()
-        for name in ("plex_3mm", "plex_6mm"):
+        for name in ("plex_3mm", "plex_6mm", "plex_3mm_matched"):
             rules = {**PRESETS[name].slabs, **dict(enumerate(PRESETS[name].noise))}
             assert len(rules) == 6
             for rule in rules.values():

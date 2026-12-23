@@ -1,0 +1,202 @@
+====================================================================================================
+calls: RRssssRsRsRssRsRsRRsRRsssRRsRs
+--- what_tells_the_simulated_from_the_real
+All sizes are by eye, from 400 picture pixels to 1 mm. Strongest sign first.
+
+1. THE CAPILLARY BED HAS NO DIRECTION AND TOO MANY KNOTS. In the squares I call simulated the bed is a net of short pieces, about 50 to 80 um between junctions, running every way. Three or more pieces meet in bright blobs of about 20 to 25 um, and a grey haze fills the gaps, so it reads as felt or honeycomb (clearest in 5, 6, 4, 24, 23, 17). In the real ones the bed is made of single strands, 100 to 200 um long and more, lying side by side at an even pitch of about 30 to 35 um, with black between them and few knots. To act on: longer strands, fewer junctions per mm, more even spacing, and neighbours that share a direction over 200 to 300 um and turn together. That direction should run across from one small vessel to the next.
+
+2. THE MIDDLE SIZES ARE MISSING. A simulated vessel keeps one width and full white, then stops bluntly or sends off a thin twig that hangs and ends (6, 15, 20, 8), and the mesh starts at once beside it. In real squares the last 0.3 to 0.5 mm of a small vessel tapers steadily. It gives off twigs to both sides about every 100 to 150 um, each about 150 to 250 um long, which fray into the strands like a fern (14, 27, 11, 2).
+
+3. THE LARGER VESSELS CROSS, MEET AND CLOSE INTO RINGS TOO OFTEN. There are X crossings, and stars where four or five thin vessels meet within about 50 um (3, 23, 24, 30, also 8 and 12). There are closed rings and triangles of about 75 to 300 um (17, 13, 8), and in 28 two wide vessels run in contact with ladder-like loops. In the squares I call real I saw hardly any crossing within 1 mm; forks are plain Ys, and neighbouring vessels keep about 0.25 to 0.4 mm apart.
+
+4. LONG FAINT STRAIGHT LINES THAT BELONG TO NOTHING. They are about 250 to 500 um long and lie over the bed, alone (3, 6, 8) or in bundles that stripe the square (25, 15). In real squares long strands are part of the comb and attach at both ends. These lines should go, or be much weaker.
+
+5. VESSEL AND BED IGNORE EACH OTHER. Simulated larger vessels look laid on top, with ruler-smooth edges, and the mesh beside them is the same as everywhere else. Real wide vessels have a dark margin of about 25 to 50 um, crossed by capillaries that attach at right angles, so the edge looks nibbled (18, 22, 9, 29).
+
+6. WEAKER SIGNS. Bends of the simulated vessels are smooth arcs, hooks or S-shapes of 100 to 200 um at constant width, while small real vessels zigzag finely with ragged edges. The inside of wide vessels is mottled in 28 and 3 but even in 9, 18, 22 and 29; this may be only the display, and 7 (which I call real) is mottled too. Some real squares have small sideways jogs at a scan line (26, 27), and I saw none in the simulated ones.
+
+How far to trust this: signs 1 to 3 rest on squares I am fairly sure of. My calls on 7, 8, 10, 12, 15, 16 and 20 are weak, so what I read from those alone counts for less. I do not know the answers, so all of this describes my own two groups.
+--- what_real_ones_have
+A combed bed: thin separate strands of nearly equal width, wavy, evenly spaced at about 30 to 35 um, black between them. They run crosswise from one larger vessel to its neighbour and fan or swirl like a fingerprint where the vessels turn (1, 11, 14, 19, 22, 27).
+
+A full range of widths: trunk, branch, twig, capillary, each tapering into the next, with fern-like or tufted ends, so that one cannot say where the vessel stops and the bed begins (14, 27, 11, 2).
+
+Capillaries that attach to the larger vessels at right angles, across a narrow dark margin beside the wide ones (18, 22, 9, 29).
+
+Simple larger vessels: Y forks, gentle or finely zigzag courses, hardly any crossing, no rings, neighbours about 0.25 to 0.4 mm apart.
+
+At the avascular zone, thin irregular arcades and single loops against black, not a smooth rim (1, 26). Now and then a small sideways jog or a jagged edge from the scan (26, 27).
+--- the_simulated_ones_that_came_closest
+These are squares I call simulated with little certainty, so any of them may be real.
+
+Tile 12 came closest: it has a believable range of widths from trunk to fine twig, and a crisp fine bed that is partly combed left of the crossing. What tipped me was the X-shaped crossing, the wide S-bend of constant width just after it, and smooth trunks with almost no twigs.
+
+Tile 20: vessels run side by side at a natural distance with gentle kinks and dark gaps beside them. What tipped me was the short, hazy, knotted bed between them and thin twigs that hang and end bluntly.
+
+Tile 8: the bed between the two wide vessels is fine, partly combed and swirling. What tipped me was a thin free line that ends in a dot, and the crossings that close a triangle on the right.
+--- refused_by_a_safeguard
+Nothing was refused. I opened only the three sheets (each at least three times) and read the clock; I judged by eye, ran no script on the pictures and wrote no file.
+====================================================================================================
+calls: RRRssssRRRRsssssRsRsRsssRssssR
+--- what_tells_the_simulated_from_the_real
+Strongest sign first. All sizes are estimates by eye from the 1 mm edge of a square, not measurements.
+
+1. THE CAPILLARY NET IS THE SAME EVERYWHERE. In 15, 16, 20, 22, 26, 27 and 28 it is a honeycomb of round meshes about 40-50 um across, with no direction. In 4, 5, 7, 12 and 18 it is short dashes at an even spacing of about 35 um, like a fingerprint. Spacing and brightness hardly change over the whole millimetre, and the net runs right up to the vessels. Missing: patches of 100-300 um that are denser, thinner, brighter or dimmer than their neighbours, and long loops (roughly 40 um by 100-150 um) stretched from one vessel to the next.
+
+2. SIDE BRANCHES END WRONGLY. They keep their width and stop after about 100-250 um (blunt stubs in 12, 23, 26, 27, 28; a hook in 15), or two vessels run to one point and dissolve in the net (16, 20). Missing is the last step of the tree: a branch that gets thinner over 200-400 um and splits into a fan or brush of several capillaries, which carry on in its direction.
+
+3. CAPILLARIES ARE BROKEN INTO BEADS. Bright dots of 10-20 um and dashes of 20-60 um that do not join up (4, 5, 6, 7, 12, 18). A real strand can be followed for 100-300 um, and its brightness changes slowly along it.
+
+4. WIDE VESSELS (about 40-70 um) LOOK DRAWN. In 4, 5 and 12 they are flat grey ribbons with a sharp bright rim. In 13, 23, 24, 26, 27, 28 and 29 their edges are nicked and their inside is grainy at the scale of about one scan point (10 um). Real ones are white with smooth, soft edges.
+
+5. THE COURSE OF MEDIUM VESSELS (about 20-35 um). Some are long, smooth, even-width curves with almost no twigs, which cross or touch too often (14, 24, 27, 29). Others have stair-steps and sharp kinks (4, 6, 18).
+
+6. LONG STRAIGHT PARALLEL THREADS, 0.3-0.8 mm long, as in 6, should not be there.
+
+7. TRACES OF A REAL SCAN ARE MISSING: fine streaks along one scan direction over the whole square, and small sideways steps at single lines.
+
+HOW FAR TO TRUST THIS.
+- Squares 4, 5, 6, 7, 12 and 18 share one look and I called them as a group. If that look is only the display style of one article, all six calls are wrong together.
+- Calls below about 60 (14, 23, 29) are close to guesses.
+- I was not a fully blind reader. The project's instruction file was loaded in my session, and it describes rules of the simulation (short stems, parallel capillaries of the nerve fibre layer, arteries and veins in pairs). I opened nothing but the three sheets, but that knowledge may have swayed me, most of all in 6, 23, 26, 27, 28 and 29.
+--- what_real_ones_have
+- A tree that runs out gradually: a branch thins, then opens into a fan or brush of capillaries that keep its direction (best seen in 3, 9, 17, 19, 30).
+- Capillaries as long, connected, slightly wavy hairs of several widths and brightnesses, not one repeated line (2, 9, 11, 21).
+- Uneven tissue: dense and thin patches, dim and bright patches, and dark gaps of irregular shape within one square (2, 3, 25).
+- Loops with a direction, long and flame-shaped between neighbouring vessels (10, 21), and not round meshes.
+- A dark margin without capillaries, about 40-50 um wide, beside the widest vessels (8, 10).
+- Wide vessels that are white and smooth with soft edges, and vessels that run side by side at some distance (roughly 150-400 um) and rarely touch (9, 25, 30).
+- Marks of the scan itself: streaks along one direction, small steps of a vessel at a scan line, and a faint grid or grey noise in the avascular zone (1, 30, more weakly 3 and 25).
+My surest real calls are 1, 30, 2, 3 and 25. The calls on 8, 11, 17, 19 and 21 rest on their likeness to those and are less sure.
+--- the_simulated_ones_that_came_closest
+These are squares that I called simulated, so any of them may turn out to be real.
+
+14 came closest (54). Its capillaries are fine, hair-like and connected, they follow the vessels, and they form long loops as in the real squares. What spoke against it: many medium vessels of even width with few twigs, which cross each other, and small nicks on the edge of the widest one.
+
+29 (56). Its capillaries are smoother, wider apart and less beaded than in the other simulated squares, and there is a dark margin along the wide vessels. What spoke against it: three wide vessels side by side that cross again and again and leave tiny loops of about 75-100 um, and nicked edges.
+
+23 (57). Two wide vessels at a natural distance, with dark margins, and a coarser, uneven net with meshes of about 60-75 um, which looks more like tissue than the small honeycomb of 16, 20, 26 and 27. What spoke against it: nicked, grainy vessel edges and two short blunt stubs.
+--- refused_by_a_safeguard
+Nothing was refused. I opened only the three sheets, with the file-reading tool, and read the clock with date -u. I used no script, measured nothing and wrote no file.
+====================================================================================================
+calls: RsRRsRssRsssssRRsRRRRRRRssRssR
+--- what_tells_the_simulated_from_the_real
+All sizes are by eye. Strongest sign first.
+
+1. Order of the fine bed. In the squares I call simulated, the fine vessels form an even net or foam without direction. Its closed cells are about 40 to 60 um across, the same everywhere in the square, and it passes under the wide vessels as if they were not there (clearest in 2, 14, 17, 26). Missing are long single strands of about 100 to 300 um that lie side by side, about 25 to 35 um apart. These should run across from one wide vessel to the next, nearly at right angles to both, and their direction should turn slowly from place to place.
+
+2. Joins between large and fine. Wide vessels lie on the net without feeding it. Missing are fine vessels that visibly leave both flanks of a wide vessel like the teeth of a comb, and the two or three steps of ever thinner branches between a 30 um vessel and a capillary. What should not be there: thick vessels that stop as a blunt stub or fade out within about 50 um (2, 10, 13, 14, 26).
+
+3. Course and number of the larger vessels. They are smooth arcs of nearly constant width, sometimes long runs side by side with hardly a branch (13). Odd figures should not be there:
+- closed triangles, ladder rungs and several crossings within 200 to 300 um (7, 12)
+- a ring (10)
+- a knot where thick ends meet (5)
+- a right-angled corner (26)
+- too many thick vessels in one square millimetre (12, 25, 29)
+
+4. Crispness. The simulated bed is grey and hazy, its lines look thick and blurred, and there is grey between them. It needs beaded, clearly separate lines, nearly as white as the wide vessels, with clean black gaps.
+
+5. Walls and inside of wide vessels. Simulated ones are ragged at the edge and mottled inside, in grains of about 10 to 20 um (7, 12, 25, 28).
+
+6. A weak sign: short streaks in the bed along one side of the square (5, 13, 14).
+
+Two cautions about my calls:
+- They are not independent. I saw two families of look: a soft, grainy one (2, 5, 7, 8, 10 to 14, 17, 25, 26, 28, 29) and a crisp one (the rest, with 21 in between). I took the soft family for the simulation. If that is the wrong way round, nearly all calls flip together.
+- I was not a fully naive reader. The project's own description of its simulation stood in my session, including that drawn vessels end in short stems and that side trees exist. That may have coloured signs 2 and 3.
+--- what_real_ones_have
+- Fine vessels are crisp, beaded strands with clean black gaps. They run in rows across the space between two wide vessels (4, 6, 24), fan off a trunk like hair (18, 19, 27), or curl between the vessels (15, 16, 20, 30).
+- The direction of the strands changes smoothly, and the pattern can differ on the two sides of one vessel (27: flowing rows above, small polygons below).
+- Wide vessels taper gradually and give off side twigs of several sizes. They make a small bend where a branch leaves (1, 6, 21, 30). Now and then a vessel winds strongly (16, 22).
+- Wide vessels are evenly bright inside, with a clean edge and a narrow dark rim of about 20 to 30 um on both sides (9, 20, 24).
+- Near the fovea a vessel breaks up into a few fine twigs at the border of a dark zone that still holds faint noise (3).
+--- the_simulated_ones_that_came_closest
+- Tile 29: its larger vessels bend where branches leave, taper, and alternate as in a real macula, and there are fine hair-like strands between them. Only the number of thick vessels, the ragged edges and the haze spoke against it.
+- Tile 8: a believable tree with side branches of falling size that reach between each other. Only the hazy bed, which takes no notice of the vessels, gave it away.
+- Tile 28: natural spacing and forks of the larger vessels, and a bed with some direction. The mottled, ragged wide vessel and the thick blurred loops of the bed spoke against it.
+
+These three are among my least certain calls (56 to 57), and tile 5 is as uncertain. Tile 21, which I called real at 52, is a coin toss: if it is simulated, it is the best of them.
+--- refused_by_a_safeguard
+Nothing was refused. I opened only the three sheets, four times each, with the file reader, and read the clock. I used no script and no measuring, and wrote no file.
+====================================================================================================
+calls: sRsRssRsRRRRRRRssRsRRRRRRsssRs
+--- what_tells_the_simulated_from_the_real
+All of this rests on my own calls, not on known answers, and all sizes are by eye. Strongest sign first.
+
+1. THE CAPILLARY CARPET HAS NO DIRECTION (tiles 3, 5, 6, 17, 26, 27, 30, part of 28). It is an even honeycomb of small, closed, roundish meshes, about 50 to 75 um across. It looks the same all over the square, runs right up to the larger vessels, and has grey haze in its holes. In the squares I take for real, the fine vessels run across from one larger vessel to the next as strands roughly 100 to 250 um long and 30 to 50 um apart. Their gaps are black and many of their ends are open. To act on: let capillaries run from arteriole to venule, make the meshes long and narrow instead of round, and vary their size from place to place.
+
+2. VESSELS THAT STOP DEAD (5, 6, 26, 27, 30; also 3, 16, 19). Vessels that look 20 to 25 um wide begin or end in the mesh at nearly full width. Some ends face each other across a hazy patch or a gap of 100 to 200 um (6, 26), and some meet in a V (19, 27). This should not be there. A vessel should become thinner over several hundred um while it gives off branches, until it cannot be told from a capillary.
+
+3. THE MIDDLE SIZE IS MISSING. Between the drawn vessels and the capillaries there are hardly any small arterioles and venules of about 10 to 20 um. Drawn vessels run bare for half a millimetre and more (3, 17). In the real ones a small side branch leaves every 100 to 200 um, on both sides in turn, and divides again.
+
+4. STAR-SHAPED HUBS (16, 19, the bottom edge of 1, the fork of 8, small ones in 6 and 30). Five to ten thin, straight lines of about 75 to 150 um leave one bright point, often the blunt end of a vessel. One point should give two or three branches of unequal width.
+
+5. HAZE AND COBWEB (1, 8, 16, 19; grey patches in 6 and 17). Many faint, straight, thin lines lie over one another at all angles, or as dense parallel hair lines. This looks like several layers added up. It gives grey patches of 100 to 150 um where a real square shows separate strands on black.
+
+6. THE LARGER VESSELS ARE TOO CLEAN (mainly 3, 5, 6, 17, 26, 27). They have constant width, smooth S-curves, sharp edges and a plain white inside. The real ones have small kinks where branches leave, uneven edges, grain inside, and often a dark band of 30 to 50 um beside them.
+
+7. THE GRAIN DIFFERS. The real ones have fine grain of about one picture element (10 um), which breaks capillaries into dashes and dots. The simulated mesh is softer and blotchy at 20 to 25 um. This belongs to the instrument more than to the vessels, but it helped me sort the squares.
+--- what_real_ones_have
+Fine vessels with a direction: short, crisp, broken strands that run across between neighbouring larger vessels like a loose ladder or a feather (clearest in 4, 11, 20, also 9 and 15), and that turn where the larger vessels turn. Gaps are black, unequal and mostly long and narrow, and closed round rings are rare. There is a full range of sizes: trunks, side branches that leave every 100 to 200 um and get thinner step by step, then capillaries. Larger vessels have small kinks at their branchings, uneven edges and grain inside the wide ones (4, 10, 11, 18, 23, 25), often with a dark, nearly empty band beside them. There is also untidiness that no rule would make: a hairpin (7), several wavy vessels side by side (14), a bundle of wide vessels crossing and running together (23), jagged right-angle bends (13). Pixel-sized grain lies over everything, so that in places (25, parts of 2 and 10) the capillaries can hardly be followed.
+--- the_simulated_ones_that_came_closest
+Tile 8: its large vessels look alive, with several forks of unequal width, uneven edges and fine lines leaving the walls. Only the hub where about five vessels meet, the straight parallel hair lines and the haze made me doubt it.
+
+Tile 1: wide vessels with a dark band beside them, capillary meshes of unequal size and small vessels of several widths. The cobweb of faint crossing lines and the star at the bottom edge spoke against it.
+
+Tile 28: ragged, angular large vessels and long, narrow loops on the right side look real. The hazy round honeycomb at the upper left gave it away, if it is one.
+
+I hold all three with little certainty (58). If a better version of the simulation has directed strands and small side branches, it may be hidden among the squares that I called real with least certainty: 24 (54), 22 (56), 15 (60) and 29 (60). In 24 a vessel ends in a star, in 15 two vessels end rather bluntly, in 22 the strands are very dense and regular, and in 29 there is some haze.
+--- refused_by_a_safeguard
+Nothing was refused. I opened only the three sheets (each at least three times) and read the clock with date -u. I used no script and no measuring, and wrote no file.
+====================================================================================================
+calls: RRRsRssssssssRssRRsRRsRsRsRRRR
+--- what_tells_the_simulated_from_the_real
+All sizes are by eye, nothing was measured. Strongest sign first.
+
+1. The capillary bed is too even and too well ordered (6, 9, 10, 15, 16, 19). Lines of one width and one brightness lie about 35 to 40 um apart and run parallel for 0.2 to 0.4 mm, like combed hair, upright columns or, in 16, the whorls of a fingerprint. They seldom join. Missing: short pieces (about 50 to 100 um) between junctions, closed polygons of very unequal size (about 40 to over 100 um), dark holes, and strong next to faint threads.
+
+2. Brooms and fishbones (7, 8, 10, partly 6 and 22). Fine twigs fan out from the tip of a vessel, or leave its side at an acute angle one after another, like roots or a feather. They fill the tissue as open trees and not as a net. Real side branches are fewer, leave nearer to a right angle, and soon dissolve into loops.
+
+3. Vessels that stop (4, 6, 11, 13, weaker in 24 and 26). A vessel that looks 20 to 30 um wide ends at full brightness inside the mesh. Missing: the sizes between it and the capillaries (about 10 to 20 um), over the last 0.2 to 0.3 mm.
+
+4. Large areas, about 0.5 by 0.8 mm, with a uniform small-celled mesh and no small artery or vein in them (4, 13).
+
+5. Trees that keep an even distance and hardly cross (22, also 7 to 10). Real squares more often have a thin vessel passing over a trunk, or small loops of thin vessels.
+
+6. Walls that are too smooth, with a constant width over 0.5 mm or more, and capillaries that come up to the wall of every vessel alike.
+
+How far to trust this: 9, 12, 15, 19, 20, 22, 24, 26 and 27 are close to guesses. Squares 3, 18 and 28 look like one source (grey core with white edges in the wide vessels, very crisp dots). I called them real for their vessels, although their capillaries are as regular as in sign 1, so those three calls are probably right or wrong together. The even split of 15 and 15 is how the calls fell and was not aimed at. I was also not a naive reader: the project's instructions were in my view, and they describe how the simulation ends its vessels and grows side trees. That will have coloured signs 2 and 3.
+--- what_real_ones_have
+These are the squares that I took for real; I do not know the key. An irregular cobweb of threads that differ in brightness and width, with polygons of unequal size, dark gaps and blurred or grainy patches (1, 5, 14, 17, 23, 30). A full range of sizes, so that a vessel thins through middle-sized branches into the mesh (1, 5, 23). Vessels that cross each other, and small loops of thin vessels (2, 5, 14, 17, 23, 25, 30). Walls that are mottled, kinked or stepped (2, 5, 14, 18). A dark margin without capillaries, about 50 to 100 um wide, along a wide vessel (29 most clearly, 25 less). Capillaries between two neighbouring vessels can run across like the rungs of a ladder, but the rungs are wavy, unequal and joined to each other (29). Traces of the scan itself: streaks along one direction (17, 21) and two vessels that change at the same line (21). A ragged edge of the avascular zone with a few wide loops (21).
+--- the_simulated_ones_that_came_closest
+Of the squares that I called simulated: 22, 9 and 24. Square 22: vessels of many sizes taper well and interlock as arteries and veins do; only the even distance between the trees and the feathery arcs of capillaries spoke against it. Square 9: the hierarchy of trunk and branches, the widths and the branch angles are convincing; the capillaries in even parallel ranks gave it away. Square 24: long curved vessels thin out gradually and the mesh is less combed than elsewhere; two vessels that fade out blindly close to each other and a mesh of the same density everywhere decided it. Squares 15, 19 and 26 were as close to a guess: 15 for its small curled loop, 19 for the thin vessel that arcs across a trunk, 26 for its bright dots and fading vessels.
+--- refused_by_a_safeguard
+Nothing was refused. I opened only the three sheets, each several times, and ran no command but date -u.
+====================================================================================================
+calls: RRRRRsRRRssRssRssRRssRRRssssRs
+--- what_tells_the_simulated_from_the_real
+How far to trust this: most of my calls are weak (53 to 66). Only 12, 15, 19, 22, 23 and 24 felt clearly real, and no square felt clearly simulated. I also judged partly by families of look: 6, 10, 11, 13, 17 share one look (wide vessels with a flat light-grey middle and white outline), 14, 16, 20, 21 another (long fingerprint lines), 25 to 28 and 30 a third (rice-grain strokes, slightly mottled trunks). If I have a family on the wrong side, all its members are wrong together. The least settled question is whether 4, 7, 8, 18, 19 (smooth white trunks, very fine lined bed) are real; 19 persuaded me by its S-bend. All sizes below are estimates by eye, not measured.
+
+Signs that I read as simulated, strongest first:
+
+1. ORDER IN THE BED THAT SHOULD NOT BE THERE. The capillaries lie parallel to their neighbours like a fingerprint or combed hair, over patches of about 0.25 to 0.4 mm, and the direction turns smoothly from patch to patch. In places they form concentric arcs or whorls (14 lower left, 20 centre), a feather along a vessel (16), or comb teeth standing at right angles on a trunk (6, 10, 28, right edge of 21). To act on it: weaken the rule that makes a new capillary run along its neighbour or along a common axis, and let direction be forgotten within about 50 to 100 um.
+
+2. ONE CONSTANT SPACING. The gap from line to line is nearly the same everywhere, about 40 to 45 um centre to centre, right up to the trunks. Missing are holes of very unequal size: many small ones, and some dark ones of 80 to 120 um beside crowded spots.
+
+3. STROKES INSTEAD OF A NET. The bed reads as separate dashes and dots of one thickness (about 20 um as shown) and 50 to 120 um long, with clean black between them (11, 13, 17, 28, 30). Missing are the joins: Y-shaped forks where three lines meet at open angles and close into polygons that the eye can follow round.
+
+4. NOTHING BETWEEN TRUNK AND BED. The bed looks like a texture laid behind the trunks. Trunks run 0.5 mm and more with hardly a side branch (17), or carry a short beaded twig that stops. Missing are small arterioles and venules (about 10 to 20 um) that leave every 100 to 200 um, thin out over 0.2 to 0.3 mm, fork two or three times and end as capillaries of the net.
+
+5. EVENNESS OF BRIGHTNESS. All capillaries are equally bright and equally sharp. Missing are preferred brighter capillaries, faint blurred ones from just below, grey haze in patches, and areas where signal drops out.
+
+6. WIDE VESSELS TOO CLEAN in one family (6, 10, 11, 13, 17): a flat plateau with a hard edge, which shows as a grey core with a white outline, and a thin black border on both sides all along. A real trunk has a softer edge and a slightly uneven brightness. This may come from clipping in the display and not from the vessels.
+
+7. ODD JOINS: a star where five or six capillaries meet in one point (27, upper right of centre), a knot where three vessels of similar width touch and enclose small islands (25), a lens-shaped bundle of parallel lines that starts and ends together (30, left).
+--- what_real_ones_have
+A net and not a texture: lines fork in Y shapes and close into polygons of very different size, with no common direction (12, 1, 15, 22, 3). Small vessels taper gradually and splay into several capillaries that belong to the net, so one cannot say where the vessel ends (12 top centre, 4 left, 15, 1). Brightness varies from place to place: haze, blurred patches, stronger and weaker capillaries, spots with no signal (15, 22, 29, 3). Traces of the scan: fine streaks along one direction and slightly serrated vessel walls (24 horizontal, 23 vertical). Vessels lie over one another at crossings, with thin parallel companions (22, 15). Trunks have individual courses, such as the tight S-bend in 19 and the long wave in 18, and many calibres in one square. Near the fovea the bed ends in loops around a dark area (24, upper right).
+--- the_simulated_ones_that_came_closest
+Of the squares that I called simulated: 
+26 came closest (I was almost at a guess, 53). Its branches thin out and fade into the bed instead of stopping, there are several calibres, and the trunks have slightly soft, uneven walls. Only the even, dotty bed without closed loops spoke against it. 
+21 (55): the arching vessels taper and vanish softly and the forks look natural; the long parallel lines at lower left and the comb of strokes at the right edge gave it away for me. 
+25 (55): trunks with a mottled, soft look and small wavy side vessels that close a few loops at the left; the knot in the middle and the unconnected bed made me doubt it.
+--- refused_by_a_safeguard
+Nothing was refused. I opened only the three sheets, with the picture-reading tool, and used the shell only to read the clock. I wrote no file and measured nothing.

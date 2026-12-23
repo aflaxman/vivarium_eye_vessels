@@ -1,0 +1,46 @@
+{
+ "seed": 20261269,
+ "greys": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_19/terheyden.png",
+ "show": [
+  [
+   "simulated",
+   "package_6001",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/tiles/port/x2/pack/e6001_print.png"
+  ],
+  [
+   "simulated",
+   "package_12",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/tiles/port/x2/pack/e12_print.png"
+  ],
+  [
+   "simulated",
+   "package_2006",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/tiles/port/x2/pack/e2006_print.png"
+  ],
+  [
+   "simulated",
+   "w5_6001",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/tiles/port/w5/e6001_print.png"
+  ],
+  [
+   "simulated",
+   "w5_2007",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/tiles/port/w5/e2007_print.png"
+  ],
+  [
+   "simulated",
+   "w8_2004",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/tiles/port/w8/e2004_print.png"
+  ],
+  [
+   "simulated",
+   "w8_2008",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/tiles/port/w8/e2008_print.png"
+  ],
+  [
+   "simulated",
+   "w8_11",
+   "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/tiles/port/w8/e11_print.png"
+  ]
+ ]
+}

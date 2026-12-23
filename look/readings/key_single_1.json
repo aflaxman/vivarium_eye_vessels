@@ -1,0 +1,74 @@
+[
+ {
+  "reader": 1,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w8_2006",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w8_2003",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 1,
+  "is": "real",
+  "name": "singer",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w8_6001",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w8_2007",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 6,
+  "picture": 1,
+  "is": "real",
+  "name": "sacconi",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 7,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w8_12",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 8,
+  "picture": 1,
+  "is": "real",
+  "name": "terheyden",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 9,
+  "picture": 1,
+  "is": "real",
+  "name": "zheng",
+  "turn": 1,
+  "mirror": false
+ }
+]

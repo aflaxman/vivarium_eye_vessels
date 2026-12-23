@@ -1,0 +1,767 @@
+diff --git a/src/vivarium_eye_vessels/retina/bed_params.py b/src/vivarium_eye_vessels/retina/bed_params.py
+index f521868..5b51cca 100644
+--- a/src/vivarium_eye_vessels/retina/bed_params.py
++++ b/src/vivarium_eye_vessels/retina/bed_params.py
+@@ -29,6 +29,7 @@ The module imports nothing of the package, so that every module of the beds can
+ 
+ from __future__ import annotations
+ 
++import dataclasses
+ import math
+ from collections.abc import Mapping
+ from numbers import Integral, Real
+@@ -202,6 +203,14 @@ PARAMS: dict[str, Any] = dict(
+     ring_shift=1.0,
+     # mm: the terminal ring is laid this far outside the declared outline
+     ring_offset=0.0015,
++    # lumens of a capillary of the bed: the terminal ring
++    ring_lumen=1.0,
++    # the share of the terminal ring that has no capillary, in a field with fine trees, in
++    # stretches of about 0.1 mm away from the vessels that arrive at the ring
++    ring_broken=0.0,
++    # mm: the line on which the vessels that arrive end lies so far outside the declared
++    # outline, in a field with fine trees
++    ring_farther=0.0,
+     # nodes of the terminal ring that share one lumen
+     ring_arc_nodes=6,
+     # mm outside the declared outline: a node nearer than the first takes ring_warp of
+@@ -442,6 +451,10 @@ PARAMS: dict[str, Any] = dict(
+     # mm of side tree to one tip that leaves the side of a tree; with 0 the sides send
+     # none, and a tree sends tips from its leaves alone
+     side_tree_sprout_every=0.0,
++    # a switch: 1 lets the drawn vessels of the eye branch on by one rule for every size,
++    # down to capillaries (the numbers fine_tree_*), and lays the superficial bed in lines
++    # between them (the numbers line_*); 0 builds a field without them. Not with side_trees
++    fine_trees=0,
+     # the rules of a tip of the superficial bed between side trees: each stands in the
+     # place of the first number of the rule whose name follows net_ (the entry of the
+     # superficial bed); the two deeper beds keep theirs
+@@ -489,8 +502,14 @@ PARAMS: dict[str, Any] = dict(
+     cell_free_layer=0.9,
+ )
+ 
++from vivarium_eye_vessels.retina import fine_trees as _fine_trees  # noqa: E402  (trial)
++from vivarium_eye_vessels.retina import lines as _lines  # noqa: E402
++
++PARAMS.update({f"fine_tree_{one.name}": one.default for one in dataclasses.fields(_fine_trees.Rule)})
++PARAMS.update({f"line_{one.name}": one.default for one in dataclasses.fields(_lines.Rule)})
++
+ # The switches: whole numbers that are 0 or 1 and nothing else.
+-_SWITCHES = ("dive", "stems", "side_trees")
++_SWITCHES = ("dive", "stems", "side_trees", "fine_trees")
+ _OWNER = "the capillary beds"
+ 
+ 
+diff --git a/src/vivarium_eye_vessels/retina/capillaries.py b/src/vivarium_eye_vessels/retina/capillaries.py
+index 71d26a8..abbf0b5 100644
+--- a/src/vivarium_eye_vessels/retina/capillaries.py
++++ b/src/vivarium_eye_vessels/retina/capillaries.py
+@@ -164,8 +164,10 @@ from vivarium_eye_vessels.retina import (
+     bed_params,
+     beds,
+     fields,
++    fine_trees,
+     hemo,
+     interchange,
++    lines,
+     nerve_fibre,
+     places,
+     plexus,
+@@ -285,6 +287,13 @@ _ARTERIOLE_OF_A_BED = interchange.ROLES.index("arteriole of a bed")
+ _VENULE_OF_A_BED = interchange.ROLES.index("venule of a bed")
+ _TREES_OF_A_BOX = "by the node"
+ _KEPT_WITH_THE_PLAN = "the side trees of the eye"
++_FINE_KEPT_WITH_THE_PLAN = "the fine trees of the eye"
++# A capillary of a bed, and the ring of the avascular zone.
++_CAPILLARY_OF_A_BED = interchange.ROLES.index("capillary of a bed")
++# mm: a vessel that arrives at the avascular zone is joined to the ring within this.
++_TIP_TO_THE_RING = 0.03
++# disc radii: no line of the superficial bed lies nearer to the centre of the disc.
++_LINES_FROM_THE_DISC = 1.03
+ # The rules of a tip that the superficial bed between side trees has under names of its
+ # own: each ``net_`` value stands in the place of the first entry of the rule.
+ _RULES_OF_THE_NET = (
+@@ -527,6 +536,12 @@ class _SideTreesOfTheEye:
+     rule: side_trees.Rule
+     fine_axes: tuple[float, float]
+     longest: float
++    # of fine trees: the line about the fovea that their tips make, a closed polygon (mm),
++    # and the places and kinds of those tips
++    rim: np.ndarray | None = None
++    tips: np.ndarray | None = None
++    # x, y, type and radius of the drawn nodes that are thinner because their vessel ends
++    thinner: np.ndarray | None = None
+ 
+ 
+ @dataclass
+@@ -654,6 +669,44 @@ def _share_of_the_sides(step: float, sprout_every: float) -> float:
+     return step / sprout_every if sprout_every > 0.0 else 0.0
+ 
+ 
++def _numbers_of(p: dict[str, Any], prefix: str) -> dict[str, Any]:
++    """The parameters whose names begin with ``prefix``, under what follows it."""
++    return {name[len(prefix) :]: p[name] for name in p if name.startswith(prefix)}
++
++
++def _fine_tree_rule(p: dict[str, Any]) -> fine_trees.Rule:
++    """The rule of the fine trees with the numbers ``fine_tree_*`` of the parameters."""
++    return fine_trees.Rule(**_numbers_of(p, "fine_tree_"))
++
++
++def _line_rule(p: dict[str, Any]) -> lines.Rule:
++    """The rule of the lines of the superficial bed with the numbers ``line_*``."""
++    return lines.Rule(**_numbers_of(p, "line_"))
++
++
++def _with_fine_trees(p: dict[str, Any]) -> dict[str, Any]:
++    """The parameters of a field with fine trees, or an error for those with which such a
++    field is none: with side trees as well, with every row of the node table drawn, or
++    with drawn pieces of more than 0.017 mm."""
++    if p["side_trees"]:
++        raise ValueError(
++            "Parameters 'side_trees' and 'fine_trees' of the capillary beds are both 1: a "
++            "field is built with the one or with the other."
++        )
++    if not p["stems"]:
++        raise ValueError(
++            "Parameter 'fine_trees' of the capillary beds is 1 and parameter 'stems' is "
++            "0: fine trees are built with stems only."
++        )
++    if not p["tree_piece"] <= _LONGEST_PIECE_UNDER_TREES:
++        raise ValueError(
++            "Parameter 'tree_piece' of the capillary beds is at most "
++            f"{_LONGEST_PIECE_UNDER_TREES} mm where a field is built with fine trees "
++            f"('fine_trees' 1), like {PARAMS['tree_piece']}; got {p['tree_piece']}."
++        )
++    return p
++
++
+ def _in_force(params: dict[str, Any] | None) -> dict[str, Any]:
+     """The parameters of the beds in force, or an error for those with which a field
+     is none: a margin or a halo below 0, and a longest piece that is no length. A field
+@@ -674,6 +727,8 @@ def _in_force(params: dict[str, Any] | None) -> dict[str, Any]:
+             "Parameter 'piece' of the capillary beds is a length above 0 mm, like "
+             f"{PARAMS['piece']}; got {p['piece']}."
+         )
++    if p["fine_trees"]:
++        return _with_fine_trees(p)
+     if not p["side_trees"]:
+         return p
+     if not p["stems"]:
+@@ -1133,12 +1188,100 @@ def _grown_side_trees(build: _Build) -> _SideTreesOfTheEye:
+     )
+ 
+ 
++def _box_of_the_trees(build: _Build) -> Box:
++    """The box in which the fine trees of an eye are grown: the one about its fine mesh."""
++    axis_x, axis_y = _fine_axes(build.state)
++    return (-axis_x, axis_x, -axis_y, axis_y)
++
++
++def _grown_fine_trees(build: _Build) -> _SideTreesOfTheEye:
++    """The fine trees of the eye of a build, grown on its drawn vessels over the whole
++    fine mesh (``fine_trees.grow``), with their lumens and with the rim of the avascular
++    zone that their tips make.
++
++    The drawn vessels are those of the box about the fine mesh, in the pieces of
++    ``fields.drawn``. A fine vessel may stand on the fine mesh less ``fine_inset``, outside
++    the declared outline of the avascular zone and farther than 1.05 disc radii from the
++    centre of the disc; what arrives at the zone ends on that outline.
++    """
++    plan, p = _made(build.plan), build.params
++    axis_x, axis_y = _fine_axes(build.state)
++    box = _box_of_the_trees(build)
++    drawn = fields.drawn(plan, box, p)
++    of_eye = BedFields(plan, drawn, box, p)
++    inset = p["fine_inset"]
++    disc_x, disc_y = float(plan.anat["disc"][0]), float(plan.anat["disc"][1])
++    from_disc = _TREES_FROM_THE_DISC * float(plan.anat["disc_radius"])
++
++    def allowed(x: np.ndarray, y: np.ndarray) -> np.ndarray:
++        """Where a fine vessel may stand."""
++        ex, ey = x / (axis_x - inset), y / (axis_y - inset)
++        fine = ex * ex + ey * ey <= 1.0
++        near = np.hypot(x, y) < 2.0
++        if near.any():
++            fine[near] &= of_eye.outside(_SUPERFICIAL, x[near], y[near]) >= 0.0
++        dx, dy = x - disc_x, y - disc_y
++        return fine & (dx * dx + dy * dy > from_disc * from_disc)
++
++    rule = _fine_tree_rule(p)
++    ends_on = of_eye.outline
++    if p["ring_farther"] > 0.0:
++        ends_on = ends_on * (1.0 + p["ring_farther"] / np.hypot(*ends_on.T))[:, None]
++    grown = fine_trees.grow(
++        build.key,
++        drawn.x,
++        drawn.y,
++        drawn.radius,
++        drawn.vtype,
++        drawn.a,
++        drawn.b,
++        allowed,
++        box,
++        build.lumen,
++        rule,
++        outline=ends_on,
++    )
++    forest = side_trees.Forest(
++        **{
++            entry.name: getattr(grown, entry.name)
++            for entry in dataclasses.fields(side_trees.Forest)
++        }
++    )
++    has_parent, above = forest.parent >= 0, np.maximum(forest.parent, 0)
++    from_x = np.where(has_parent, forest.x[above], forest.port_x[forest.tree])
++    from_y = np.where(has_parent, forest.y[above], forest.port_y[forest.tree])
++    children = np.bincount(forest.parent[has_parent], minlength=len(forest.parent))
++    for entry in dataclasses.fields(forest):
++        held = getattr(forest, entry.name)
++        if isinstance(held, np.ndarray):
++            held.setflags(write=False)
++    for held in (grown.lumen, from_x, from_y, children, grown.rim, grown.tips):
++        held.setflags(write=False)
++    return _SideTreesOfTheEye(
++        forest=forest,
++        lumen=grown.lumen,
++        from_x=from_x,
++        from_y=from_y,
++        children=children,
++        rule=rule,
++        fine_axes=(axis_x, axis_y),
++        longest=float(rule.farthest),
++        rim=grown.rim,
++        tips=grown.tips,
++        thinner=np.column_stack([drawn.x, drawn.y, drawn.vtype, grown.thinned])[
++            grown.thinned < drawn.radius
++        ],
++    )
++
++
+ def _side_trees_of_the_eye(build: _Build) -> _SideTreesOfTheEye:
+-    """The side trees of the eye of a build: those that its plan keeps, grown when the
+-    first field with side trees asks for them. A plan that keeps the side trees of
+-    another fine mesh than the growth state of the field has is refused."""
++    """The side trees of the eye of a build, or its fine trees: those that its plan keeps,
++    grown when the first field that is built with them asks for them. A plan that keeps
++    the trees of another fine mesh than the growth state of the field has is refused."""
++    fine = bool(build.params["fine_trees"])
+     kept = _made(build.plan).kept(
+-        _KEPT_WITH_THE_PLAN, functools.partial(_grown_side_trees, build)
++        _FINE_KEPT_WITH_THE_PLAN if fine else _KEPT_WITH_THE_PLAN,
++        functools.partial(_grown_fine_trees if fine else _grown_side_trees, build),
+     )
+     axes = _fine_axes(build.state)
+     if axes != kept.fine_axes:
+@@ -1165,6 +1308,20 @@ def _ports_of_the_box(forest: side_trees.Forest, drawn: Drawn) -> np.ndarray:
+     return here
+ 
+ 
++def _with_thin_ends(build: _Build, drawn: fields.Drawn, thinner: np.ndarray) -> fields.Drawn:
++    """The drawn vessels of the box with the radii that the ends of vessels have in the eye."""
++    radius = drawn.radius.copy()
++    for kind in (ARTERY, VEIN):
++        mine, held = np.flatnonzero(drawn.vtype == kind), thinner[thinner[:, 2] == kind]
++        if len(mine) and len(held):
++            off, near = cKDTree(held[:, :2]).query(np.column_stack([drawn.x, drawn.y])[mine])
++            same = off == 0.0
++            radius[mine[same]] = np.minimum(radius[mine[same]], held[near[same], 3])
++    of_piece = slice(0, len(drawn.a))
++    build.graph.radius[of_piece] = np.minimum(build.graph.radius[of_piece], radius[drawn.a])
++    return dataclasses.replace(drawn, radius=radius)
++
++
+ def _side_trees_of_the_box(build: _Build) -> _Build:
+     """The side trees of the eye in the built box, for a field that is built with them
+     (``side_trees`` 1); a field without them is returned as it was given.
+@@ -1190,10 +1347,14 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
+     near a cell is taken off what the superficial bed is asked there
+     (``BedFields.set_side_trees``).
+     """
+-    if not build.params["side_trees"]:
++    if not (build.params["side_trees"] or build.params["fine_trees"]):
+         return build
+     drawn, of_box, graph = _made(build.drawn), _made(build.fields), build.graph
+     of_eye = _side_trees_of_the_eye(build)
++    if of_eye.rim is not None:
++        of_box.set_rim(of_eye.rim)
++    if of_eye.thinner is not None and len(of_eye.thinner):
++        drawn = build.drawn = _with_thin_ends(build, drawn, of_eye.thinner)
+     forest, halo = of_eye.forest, build.params["halo"]
+     if halo < of_eye.longest:
+         raise ValueError(
+@@ -1225,7 +1386,8 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
+     sheet = of_box.depth(_SUPERFICIAL, x, y)
+     at_port = drawn.depth[np.maximum(port, 0)]
+     depth = np.where(blended, at_port + share * (sheet - at_port), sheet)
+-    node = graph.add_nodes(x, y, depth, share * of_box.warp_share(x, y))
++    wavy = build.params["fine_tree_waviness"] if build.params["fine_trees"] else 1.0
++    node = graph.add_nodes(x, y, depth, wavy * share * of_box.warp_share(x, y))
+     has_piece = (parent >= 0) | first
+     upper = np.where(parent >= 0, node[np.maximum(parent, 0)], np.where(first, port, -1))
+     lumen = of_eye.lumen[of_forest]
+@@ -1241,7 +1403,8 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
+     )
+     of_box.set_side_trees(forest.x, forest.y, of_eye.from_x, of_eye.from_y, _TAKE_OFF_PASSES)
+ 
+-    step, sprout_every = of_eye.rule.step, build.params["side_tree_sprout_every"]
++    step = of_eye.rule.step
++    sprout_every = build.params["side_tree_sprout_every"] if build.params["side_trees"] else 0.0
+     without_foot = (parent < 0) & ~first
+     in_such_a_part = np.zeros(len(x), dtype=bool)
+     for number, above in enumerate(parent.tolist()):
+@@ -1499,6 +1662,137 @@ def _arrivals_first(standing: beds.Places, dives: pd.DataFrame, label: int) -> N
+         )
+ 
+ 
++def _banks_of_the_lines(build: _Build, standing: beds.Places) -> tuple[lines.Banks, beds.Places]:
++    """The vessels on which the lines of the superficial bed stand, and the places of that
++    bed in the same order: the drawn vessels of the box, its fine trees and the chain of
++    the ring about the avascular zone (the links of ``standing``), to whose nearest node
++    every vessel that arrives at the zone is joined by a capillary."""
++    drawn, graph, trees = _made(build.drawn), build.graph, _made(build.side_trees)
++    of_eye = _side_trees_of_the_eye(build)
++    way = np.zeros((len(drawn.x), 2))
++    step = np.column_stack(
++        [drawn.x[drawn.a] - drawn.x[drawn.b], drawn.y[drawn.a] - drawn.y[drawn.b]]
++    )
++    way[drawn.b] = step
++    way[drawn.a] = step
++    of = trees.as_places
++    links = standing.links
++    ring = np.unique(links[["a", "b"]].to_numpy()).astype(np.int64)
++    before = len(drawn.x) + len(of.x)
++    x = np.concatenate([drawn.x, of.x, standing.xy[ring, 0]])
++    y = np.concatenate([drawn.y, of.y, standing.xy[ring, 1]])
++    kind = np.concatenate(
++        [
++            np.asarray(drawn.vtype, np.int64),
++            np.asarray(of.vessel, np.int64),
++            np.zeros(len(ring), np.int64),
++        ]
++    )
++    along = np.concatenate(
++        [way, np.column_stack([of.x - of.from_x, of.y - of.from_y]), np.zeros((len(ring), 2))]
++    )
++    size = np.maximum(np.hypot(along[:, 0], along[:, 1]), 1e-9)
++    banks = lines.Banks(
++        x=x,
++        y=y,
++        radius=np.concatenate(
++            [
++                drawn.radius,
++                0.5 * of_eye.lumen[trees.of_forest],
++                np.full(len(ring), 0.5 * build.lumen),
++            ]
++        ),
++        depth=np.concatenate(
++            [drawn.depth, graph.depth[of.node], np.full(len(ring), np.nan)]
++        ),
++        vtype=kind,
++        along_x=along[:, 0] / size,
++        along_y=along[:, 1] / size,
++        tip=np.concatenate([np.zeros(len(drawn.x), bool), of.leaf, np.zeros(len(ring), bool)]),
++    )
++    of_ring = np.full(len(standing.xy), -1, np.int64)
++    of_ring[ring] = before + np.arange(len(ring))
++    links = links.assign(a=of_ring[links["a"].to_numpy()], b=of_ring[links["b"].to_numpy()])
++    tips = _made(of_eye.tips)
++    if len(links) and build.params["ring_broken"] > 0.0:
++        a, b = links["a"].to_numpy(), links["b"].to_numpy()
++        mid_x, mid_y = 0.5 * (x[a] + x[b]), 0.5 * (y[a] + y[b])
++        line = _made(of_eye.rim)
++        around = float(np.hypot(*(np.roll(line, -1, axis=0) - line).T).sum())
++        arcs = max(int(round(around / 0.10)), 1)
++        arc = np.floor((np.arctan2(mid_y, mid_x) + np.pi) / (2 * np.pi) * arcs).astype(np.int64)
++        gone = (
++            tissue.hash01(build.key, tissue.STREAMS["ring"], arc, np.int64(9))
++            < build.params["ring_broken"]
++        )
++        if len(tips):
++            away, _ = cKDTree(tips[:, :2]).query(np.column_stack([mid_x, mid_y]))
++            gone &= away > 0.04
++        links = links[~gone].reset_index(drop=True)
++    if len(ring) and len(tips):
++        # an arriving vessel ends on the rim, and the ring lies a little outside it
++        solid = cKDTree(np.column_stack([x[:before], y[:before]]))
++        off, tip = solid.query(tips[:, :2])
++        there = off < 1e-6
++        gap, nearest = cKDTree(standing.xy[ring]).query(tips[there, :2])
++        near = gap < _TIP_TO_THE_RING
++        at, to = tip[there][near], before + nearest[near]
++        more = pd.DataFrame(
++            dict(
++                a=at,
++                b=to,
++                radius=0.5 * build.lumen,
++                kind=_CAPILLARY,
++                role=_CAPILLARY_OF_A_BED,
++                pathway=-1,
++            )
++        )
++        links = pd.concat([links, more[list(links.columns)]], ignore_index=True)
++    return banks, beds.Places(
++        xy=np.column_stack([x, y]),
++        what=np.where(kind == ARTERY, 2, np.where(kind == VEIN, 1, 0)).astype(np.int8),
++        port=np.ones(len(x), bool),
++        node=np.concatenate(
++            [np.arange(len(drawn.x)), of.node, np.full(len(ring), -1, np.int64)]
++        ),
++        links=links,
++    )
++
++
++def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
++    """The superficial bed laid in lines (:mod:`~vivarium_eye_vessels.retina.lines`) between
++    the fine trees of the eye."""
++    plan, of_box, p = _made(build.plan), _made(build.fields), build.params
++    banks, at = _banks_of_the_lines(build, standing)
++    disc_x, disc_y = float(plan.anat["disc"][0]), float(plan.anat["disc"][1])
++    from_disc = _LINES_FROM_THE_DISC * float(plan.anat["disc_radius"])
++
++    def stands(x: np.ndarray, y: np.ndarray) -> np.ndarray:
++        """Where a line may stand."""
++        return np.hypot(x - disc_x, y - disc_y) > from_disc
++
++    bed = lines.lay(
++        build.key,
++        _SUPERFICIAL,
++        of_box.padded_box,
++        functools.partial(of_box.length, _SUPERFICIAL),
++        functools.partial(build.layers.bed_depth, _SUPERFICIAL),
++        stands,
++        banks,
++        at,
++        build.lumen,
++        _line_rule(p),
++        outside=(
++            functools.partial(of_box.outside, _SUPERFICIAL) if of_box.near_fovea else None
++        ),
++        can_dive=_stands(build, _INTERMEDIATE),
++        warp=of_box.warp_share,
++    )
++    _write_bed(build, _SUPERFICIAL, at, bed)
++    _made(build.side_trees).record["lines"] = dict(bed.counts)
++    return build
++
++
+ def _superficial_bed(build: _Build) -> _Build:
+     """The superficial bed: its places on the twigs of the pathways of the box, on
+     veins and on the chain of the terminal ring; then its growth. A tip ends at the
+@@ -1510,9 +1804,12 @@ def _superficial_bed(build: _Build) -> _Build:
+     (:func:`_rules_between_side_trees`)."""
+     plan, drawn, of_box = _made(build.plan), _made(build.drawn), _made(build.fields)
+     trees = build.side_trees
++    fine = bool(build.params["fine_trees"])
+     standing, build.pathways = places.superficial_places(
+-        plan, drawn, of_box, build.params, None if trees is None else trees.as_places
++        plan, drawn, of_box, build.params, None if trees is None or fine else trees.as_places
+     )
++    if fine:
++        return _bed_in_lines(build, standing)
+     _grow(
+         build,
+         _SUPERFICIAL,
+@@ -2354,7 +2651,9 @@ def _description(build: _Build, saves_the_ring: bool) -> dict[str, Any]:
+         "drawn": _plain(plan.drawn_record),
+     }
+     if build.side_trees is not None:
+-        described["side_trees"] = _side_trees_described(build)
++        described["fine_trees" if p["fine_trees"] else "side_trees"] = _side_trees_described(
++            build
++        )
+     return described
+ 
+ 
+@@ -2367,6 +2666,21 @@ def _side_trees_described(build: _Build) -> dict[str, Any]:
+     leaves and of sides, and the pieces that the removal took, that it left standing,
+     that the last step of the field took and that are saved."""
+     of_eye, trees = _side_trees_of_the_eye(build), _made(build.side_trees)
++    if build.params["fine_trees"]:
++        return _plain(
++            {
++                "from_the_disc_radii": _TREES_FROM_THE_DISC,
++                "blend_mm": _TREE_BLEND,
++                "take_off_passes": _TAKE_OFF_PASSES,
++                "trees_of_the_box": _TREES_OF_A_BOX,
++                "forest": {
++                    **of_eye.forest.record,
++                    "longest_tree_mm": of_eye.longest,
++                    "fine_axes_mm": list(of_eye.fine_axes),
++                },
++                "field": dict(trees.record),
++            }
++        )
+     rule = dataclasses.asdict(of_eye.rule)
+     from_parameters = {
+         "port_every",
+diff --git a/src/vivarium_eye_vessels/retina/fields.py b/src/vivarium_eye_vessels/retina/fields.py
+index bc2a819..aa46644 100644
+--- a/src/vivarium_eye_vessels/retina/fields.py
++++ b/src/vivarium_eye_vessels/retina/fields.py
+@@ -1485,6 +1485,25 @@ class BedFields:
+         self._side_trees = (*ends, operator.index(passes))
+         self._lattices.pop(("length", _SUPERFICIAL), None)
+ 
++    def set_rim(self, polygon: np.ndarray) -> None:
++        """Say where the superficial bed of the eye ends about the fovea, for a field whose
++        vessels make that line themselves: the points (n, 2) of a closed polygon, mm, in the
++        place of the declared outline of the avascular zone. Every answer about the
++        superficial bed that was read from the outline is read from it afterwards."""
++        polygon = np.asarray(polygon, dtype=float)
++        if polygon.ndim != 2 or polygon.shape[1] != 2 or len(polygon) < 3:
++            raise ValueError(
++                "The rim of the avascular zone is a closed polygon, an array of three "
++                f"points or more with x and y; got the shape {polygon.shape}."
++            )
++        if not np.isfinite(polygon).all():
++            raise ValueError("A point of the rim of the avascular zone is not finite.")
++        self.outline = polygon.copy()
++        self.outline.setflags(write=False)
++        self._lines = {**self._lines, _SUPERFICIAL: _as_line(polygon)}
++        for what in ("length", "axis"):
++            self._lattices.pop((what, _SUPERFICIAL), None)
++
+     # ------------------------------------------------------------------ the waviness
+     @whatever_numpy_reports
+     def warp_share(self, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
+diff --git a/src/vivarium_eye_vessels/retina/layers.py b/src/vivarium_eye_vessels/retina/layers.py
+index 6f1852c..b8e742e 100644
+--- a/src/vivarium_eye_vessels/retina/layers.py
++++ b/src/vivarium_eye_vessels/retina/layers.py
+@@ -396,6 +396,10 @@ LAYER_PARAMS: dict[str, Any] = dict(
+     icp_blend=(2.0, 30.0),
+     # um: on the single sheet the intermediate bed lies this much above the superficial
+     one_offset=2.0,
++    # PROTOTYPE, relative: where the single sheet of the foveal slope lies: 0 in the middle
++    # of the inner nuclear layer, 1 at the own depth of the superficial bed (in the
++    # ganglion cell layer), between at that share of the way up
++    sheet_level=0.0,
+     # um: the deep bed below the border of inner nuclear and outer plexiform layer
+     # (negative: above it), and the spread of that from place to place
+     dcp_depth=(-1.0, 2.0),
+@@ -1082,6 +1086,26 @@ class Layers:
+         """Depth (mm) of the middle of the inner nuclear layer, from the surfaces."""
+         return 0.5 * (surfaces["z_ipl_inl"] + surfaces["z_inl_opl"])
+ 
++    def _one_sheet(
++        self,
++        surfaces: dict[str, np.ndarray],
++        layers: dict[str, np.ndarray],
++        x: np.ndarray,
++        y: np.ndarray,
++    ) -> np.ndarray:
++        """PROTOTYPE. Depth (mm) of the single sheet of the foveal slope: the middle of
++        the inner nuclear layer, or with ``sheet_level`` above 0 that share of the way
++        from there up to the own depth of the superficial bed."""
++        middle = self._single_sheet(surfaces)
++        share = self.params["sheet_level"]
++        if share <= 0.0:
++            return middle
++        thin, deeper, from_um, over_um, spread, least, most = self.params["svp_level"]
++        level = thin + deeper * _ramp(_PER_MM * layers["gcl"], from_um, over_um)
++        level = np.clip(level + spread * self.depth_noise(1, x, y), least, most)
++        own = surfaces["z_nfl_gcl"] + level * layers["gcl"]
++        return (1.0 - share) * middle + share * own
++
+     @whatever_numpy_reports
+     def fall(self, bed: int, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
+         """Share of its plateau that a bed has at places, by where they lie towards
+@@ -1118,7 +1142,8 @@ class Layers:
+         superficial and the intermediate bed meet at the edge of the avascular zone:
+         the middle of the inner nuclear layer, at any place."""
+         x, y = _places(x, y)
+-        return self._single_sheet(self._boundaries(x, y, self._thickness(x, y)))
++        thickness = self._thickness(x, y)
++        return self._one_sheet(self._boundaries(x, y, thickness), thickness, x, y)
+ 
+     @whatever_numpy_reports
+     def blend(self, bed: int, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
+@@ -1259,7 +1284,7 @@ class Layers:
+         if bed == 3:
+             below, spread = p["dcp_depth"]
+             return surfaces["z_inl_opl"] + _UM * (below + spread * wave)
+-        one_sheet = self._single_sheet(surfaces)
++        one_sheet = self._one_sheet(surfaces, layers, x, y)
+         apart = self._blend(bed, surfaces["z_opl_onl"], np.hypot(x, y))
+         if bed == 1:
+             thin, deeper, from_um, over_um, spread, least, most = p["svp_level"]
+diff --git a/src/vivarium_eye_vessels/retina/places.py b/src/vivarium_eye_vessels/retina/places.py
+index 4b13c90..d21be4a 100644
+--- a/src/vivarium_eye_vessels/retina/places.py
++++ b/src/vivarium_eye_vessels/retina/places.py
+@@ -823,7 +823,7 @@ def _lay_the_ring(listed: _PlaceList, fields: BedFields, eye: _Eye) -> None:
+     own = np.exp(
+         p["vessel_lumen_sd"] * tissue.hash_normal(key, stream, number // p["ring_arc_nodes"])
+     )
+-    lumen = 0.5 * eye.lumen * p["lumen_base"] * np.clip(own, *p["lumen_clip"])
++    lumen = 0.5 * eye.lumen * p["ring_lumen"] * p["lumen_base"] * np.clip(own, *p["lumen_clip"])
+     for k in np.flatnonzero(there & np.roll(there, -1)).tolist():
+         after = (k + 1) % count
+         listed.link(place[k], place[after], lumen[k], _CAPILLARY, _TERMINAL_RING, -1)
+diff --git a/src/vivarium_eye_vessels/retina/tissue.py b/src/vivarium_eye_vessels/retina/tissue.py
+index 144877d..cf553b0 100644
+--- a/src/vivarium_eye_vessels/retina/tissue.py
++++ b/src/vivarium_eye_vessels/retina/tissue.py
+@@ -107,6 +107,23 @@ STREAMS: dict[str, int] = {
+     "side_tree_node": 52022,  # the names of the ports and of the nodes of a side tree
+     "side_tree_rank": 52023,  # and the rank of a port and of a node of a side tree
+     "side_tree_tip": 52024,  # the tips that a node of a side tree sends into a bed
++    # the lines of a bed that is laid in lines
++    "line_noise": 52040,  # the noise of whose ridges its lines are made,
++    "line_lean": 52041,  # how much its lines lean along a vessel,
++    "line_edge": 52042,  # the sides of its inner edge along which they lie,
++    "line_wander": 52043,  # how their directions stray,
++    "line_patch": 52044,  # the unevenness of their distance
++    "line_steer": 52045,  # and of how closely they keep to their directions,
++    "line_rank": 52046,  # the rank of a node of a line,
++    "line_join": 52047,  # whether an end goes on to another line,
++    "line_wiggle": 52048,  # how their directions stray within a short way,
++    "line_beyond": 52049,  # the unevenness of the free strip beside a vessel
++    # the branches of drawn vessels by one rule for every size
++    "fine_tree_port": 52050,  # where they leave a drawn vessel,
++    "fine_tree_way": 52051,  # how one is planned and runs,
++    "fine_tree_child": 52052,  # the names of the branches of a branch
++    "fine_tree_node": 52053,  # and of its nodes
++    "line_left_out": 52054,  # and the lines that are left out
+ }
+ 
+ _GOLDEN = np.uint64(0x9E3779B97F4A7C15)
+diff --git a/src/vivarium_eye_vessels/retina/wiring.py b/src/vivarium_eye_vessels/retina/wiring.py
+index 98efc31..5777fb1 100644
+--- a/src/vivarium_eye_vessels/retina/wiring.py
++++ b/src/vivarium_eye_vessels/retina/wiring.py
+@@ -355,6 +355,7 @@ def _stems(
+     factors: dict[int, float],
+     laws: dict[int, Callable[[float], float]],
+     p: dict[str, Any],
++    bare: np.ndarray,
+ ) -> tuple[dict[str, list[Any]], int]:
+     """The rows of the stems of a node table, in the order in which they are laid,
+     and the number of stems.
+@@ -399,7 +400,7 @@ def _stems(
+     )
+     laid: dict[str, list[Any]] = {name: [] for name in names}
+ 
+-    begins = np.flatnonzero(~kept & has_parent & kept[np.maximum(parent, 0)])
++    begins = np.flatnonzero(~kept & ~bare & has_parent & kept[np.maximum(parent, 0)])
+     for begin in begins:
+         blood = float(flow[begin])
+         # a branch that is still to be walked: the row of the node table whose segment
+@@ -453,6 +454,78 @@ def _stems(
+     return laid, len(begins)
+ 
+ 
++TRIAL_TRIM = None
++TRIAL_TAPER = None  # (um at an end, um more for every mm of vessel beyond)
++TRIAL_EASE = 0.0  # um a mm: how fast the main stem at the end of a kept vessel thins
++TRIAL_RIM = None  # (um at the rim of the avascular zone, um more for every mm from it)
++
++
++def _held_at_the_rim(
++    x: np.ndarray, y: np.ndarray, parent: np.ndarray, radius: np.ndarray, factor: np.ndarray, layers: Layers, at: float, slope: float
++) -> np.ndarray:
++    """The radii of vessels, none wider than ``at`` um at the rim of the avascular zone and ``slope``
++    um more for every mm from it (in an eye of average calibre), and none wider than the one before."""
++    beyond = np.maximum(np.hypot(x, y) - layers.zone_radius(np.arctan2(y, x)), 0.0)
++    held = np.where(parent >= 0, np.minimum(radius, 0.5e-3 * (at + slope * beyond) * factor), radius)
++    level = _levels(parent)
++    order = np.argsort(level, kind="stable")
++    ends = np.searchsorted(level[order], np.arange(1, int(level.max()) + 2 if len(level) else 1))
++    start = int(ends[0]) if len(ends) else 0
++    for stop in ends[1:].tolist():
++        some = order[start:stop]
++        above = held[parent[some]]
++        root = parent[parent[some]] < 0
++        held[some] = np.where(root | ~np.isfinite(above), held[some], np.minimum(held[some], above))
++        start = stop
++    return held
++
++
++def _eased(
++    laid: dict[str, list[Any]], kept: np.ndarray, x: np.ndarray, y: np.ndarray, parent: np.ndarray, radius: np.ndarray, slope: float
++) -> None:
++    """The main stem at the end of a kept vessel, which is the widest there, begins with the
++    lumen of that end and thins by ``slope`` um a mm until it has the lumen of its blood."""
++    rows = np.flatnonzero(kept)
++    row_of = np.full(len(parent), -1, np.int64)
++    row_of[rows] = np.arange(len(rows))
++    up = parent[rows]
++    goes_on = np.bincount(up[up >= 0], minlength=len(parent)) > 0
++    below: dict[int, list[int]] = {}
++    for k, at in enumerate(laid["parent"]):
++        below.setdefault(int(at), []).append(k)
++    for end in rows[(up >= 0) & ~goes_on[rows]].tolist():
++        node, from_x, from_y = int(row_of[end]), float(x[end]), float(y[end])
++        begins, before, gone = float(radius[end]), float(radius[end]), 0.0
++        while below.get(node):
++            k = max(below[node], key=lambda j: (laid["radius"][j], laid["x"][j], laid["y"][j]))
++            gone += float(np.hypot(laid["x"][k] - from_x, laid["y"][k] - from_y))
++            bound = begins - 0.5e-3 * slope * gone
++            if bound <= laid["radius"][k]:
++                break
++            before = min(bound, before)
++            laid["radius"][k] = before
++            node, from_x, from_y = len(rows) + k, laid["x"][k], laid["y"][k]
++
++
++def _tapered(
++    x: np.ndarray, y: np.ndarray, parent: np.ndarray, radius: np.ndarray, kept: np.ndarray, base: float, slope: float
++) -> np.ndarray:
++    """The radii of kept vessels, none wider than ``base`` um and ``slope`` um for every mm of
++    its longest way on to an end."""
++    beyond = np.zeros(len(x))
++    level = _levels(parent)
++    inward = np.argsort(-level, kind="stable")
++    rows = inward[kept[inward] & (parent[inward] >= 0)]
++    long = np.hypot(x - x[np.maximum(parent, 0)], y - y[np.maximum(parent, 0)])
++    at = np.searchsorted(-level[rows], -np.arange(int(level.max()) if len(level) else 0, 0, -1), side="right")
++    start = 0
++    for stop in at:
++        some = rows[start:stop]
++        np.maximum.at(beyond, parent[some], beyond[some] + long[some])
++        start = stop
++    return np.minimum(radius, 0.5e-3 * (base + slope * beyond))
++
++
+ def drawn_table(nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]) -> pd.DataFrame:
+     """Kept segments and stems: the wider vessels of the node table as they are, and
+     of every thinner vessel that leaves one of them a short stem that hands its blood
+@@ -558,6 +631,17 @@ def drawn_table(nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]) ->
+         beyond = (np.hypot(x, y) - near) / max(far - near, _LEAST_BETWEEN_RADII)
+         cut = inner + (outer - inner) * np.clip(beyond, 0.0, 1.0)
+         kept = _kept(parent, average >= cut)
++        bare = np.zeros(len(kept), dtype=bool)
++        if TRIAL_TRIM is not None:
++            before = kept
++            kept = TRIAL_TRIM(x, y, parent, radius, vtype, kept)
++            bare = before & ~kept
++        if TRIAL_TAPER is not None:
++            radius = np.where(kept & has_parent, _tapered(x, y, parent, radius, kept, *TRIAL_TAPER), radius)
++            tree = {**tree, "radius": radius}
++        if TRIAL_RIM is not None:
++            radius = np.where(kept & has_parent, _held_at_the_rim(x, y, parent, radius, factor, layers, *TRIAL_RIM), radius)
++            tree = {**tree, "radius": radius}
+         capillary = float(layers.traits["lumen"])
+         laws = {}
+         for kind in (ARTERY, VEIN):
+@@ -566,7 +650,9 @@ def drawn_table(nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]) ->
+                 laws[kind] = _lumen_law(
+                     flow[of_kind], average[of_kind], capillary / factors[kind]
+                 )
+-        laid, stems = _stems(tree, kept, factors, laws, p)
++        laid, stems = _stems(tree, kept, factors, laws, p, bare)
++        if TRIAL_EASE > 0.0:
++            _eased(laid, kept, x, y, parent, radius, TRIAL_EASE)
+ 
+     rows = np.flatnonzero(kept)
+     row_of = np.full(len(parent), -1, np.int64)
+@@ -783,7 +869,7 @@ def _contract(
+             "the radius of a row is a length above 0 mm",
+         )
+         _refuse(
+-            radius > tree["radius"][segment] * (1.0 + _RADIUS_SLACK),
++            (radius > tree["radius"][segment] * (1.0 + _RADIUS_SLACK)) & ((TRIAL_EASE <= 0.0) | (role == _KEPT_SEGMENT)),
+             "no row is wider than the row of the node table on whose segment it lies",
+         )
+         _refuse(

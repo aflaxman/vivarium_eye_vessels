@@ -1,0 +1,158 @@
+
+===== real sacconi (reader 6) called real 76
+  [what_decided] The vessel tree: wide smooth trunks alternate with narrower wavy vessels, one crossing a trunk without joining it, and they taper into capillaries that bridge neighbours in parallel. The foveal rim is ragged at upper right: an open gap, a hooked loop, black pockets. Nothing looks drawn by rule. The even, comma-like outer bed leaves doubt.
+  [most_like_a_real_scan] Positions are (across, down) in the 900-pixel picture; 300 pixels = 1 mm. All positions and sizes are estimates by eye. (1) Upper-right edge of the fovea, about 455-580 across and 290-420 down (0.4 mm): the rim is not a closed ring. The thin rim line coming from the left simply stops near (495,365), where a capillary about 55 pixels (0.2 mm) long comes down to it. For the next 50 pixels or so (0.17 mm) there is no rim, only black reaching up to about (500,310). Then a hooked loop about 15 pixels wide and 45 long (0.05 by 0.15 mm) hangs into the fovea near (555,375). The rest of the rim is one thin, slightly beaded line. (2) The wavy vessel at top right, from the right edge (900,80) by (860,110) and (795,115) to (790,170): one uneven S-bend of about 60 pixels (0.2 mm) with a constant width of about 9 pixels (30 microns). It then crosses the trunk at (742,160) and runs on without joining it. The trunks (left, lower left, upper right; about 14-20 pixels, 50-65 microns wide) are smooth, so waviness differs from vessel to vessel instead of being one wiggle applied to all. (3) Capillaries that follow their surroundings: a fan of nearly parallel threads, up to about 0.5 mm long and 12-15 pixels (40-50 microns) apart, between (300,330) and (500,215); fine threads running along the two near-parallel vessels at the top (330-540 across, 128-160 down); thin diagonals from (240,540) to (345,660) and from (375,535) to (445,660) that bridge two larger vessels. (4) Grain inside the fovea: dim, short upright dashes of about 10 pixels (30 microns), fading to black close to the rim and not visible in the dark gaps beside bright vessels.
+  [least_like_a_real_scan] Same positions and scale, estimates by eye. (1) The capillary bed away from the fovea, clearest at the right edge (800-900 across, 330-480 down), at lower left (0-110, 640-740) and right of the top centre (550-650, 170-300): short separate commas, about 10-25 pixels (30-80 microns) long, nearly all 10-12 pixels (35-40 microns) apart and about equally bright, like a fingerprint or filtered noise. Few can be followed to a neighbour or to the nearest small arteriole. More convincing would be threads that can be followed for 0.15-0.3 mm, that leave small vessels at visible junctions, with spacing varying from about 30 to 80 microns from place to place and brightness varying along each thread. (2) The bed runs right up to the walls of the large vessels, for example on both sides of the left trunk (95-115 across, 290-400 down) and of the upper-right trunk (640-770 across, 40-250 down). I would expect a dark strip of about 30-50 microns (10-15 pixels) beside at least the arterioles. (3) The whole 3 mm field is equally dense and equally bright: no dim patch, no shadow, no line or small sideways jump from an eye movement. (4) The trunks are flat white inside with smooth edges, without speckle or change of brightness along them.
+  [refused_by_a_safeguard] Nothing was refused. The picture opened each of the four times I looked at it; I opened nothing else, ran no script and wrote no file.
+
+===== real singer (reader 3) called real 77
+  [what_decided] Large vessels interdigitate and cross where a territory needs the opposite kind, taper without a gap down to capillaries, and bend irregularly. The foveal border is angular and uneven, with a hairpin, a small square loop and a lone chord. Capillaries change from long strands near the fovea to finer mesh outward.
+  [most_like_a_real_scan] Places are x,y in the 900-pixel picture, counted from the top left; 300 pixels = 1 mm; all sizes are estimates by eye.
+(1) FOVEAL BORDER. The vessel-free area (about 215 x 240 px, 0.7 x 0.8 mm) is angular, not round, and each side is built differently. Left side (300-335, 340-520): two or three thin strands run side by side for about 150 px (0.5 mm), 20-25 px (0.07-0.08 mm) apart, with a hairpin turn near the top. Right side (520-575, 330-500): three or four wavy strands run along the border. Top right: one thin, almost straight capillary runs alone from (415,258) to (505,330), about 110 px (0.37 mm), with dark space on both sides. Bottom right (510-550, 490-525): one small squarish loop, about 35 px (0.12 mm). Top left (345-385, 355): a step with a hook. At (395-430, 240-275) the vessel from the top dissolves into a grey haze about 35 px wide.
+(2) LARGE VESSELS. Side branches of neighbouring trees interlock, for example between the two bottom vessels at (320-540, 700-850). Small vessels cross a larger one to reach the area enclosed behind it, at (60,165) on the left and (805,245) on the right.
+(3) CALIBRE. Widths run without a gap from about 22-25 px (0.08 mm, top left corner) through 14, 8 and 5 px to capillaries. Middle-sized branches fade into the bed instead of stopping, for example (90,500) to (160,630) and (155,185) to (280,170).
+(4) BENDS. The thick vessel at the top right, (900,60) to (550,235), has an irregular S-bend and changes direction at its branch points.
+(5) CAPILLARY TEXTURE. Within about 0.5 mm of the fovea there are long strands of 100-200 px (0.3-0.6 mm); towards the edges the texture is finer, denser and more tangled. The gaps beside bright capillaries look blacker than the grainy middle of the fovea.
+  [least_like_a_real_scan] Same coordinates; sizes by eye.
+(1) OUTER CAPILLARY BED, clearest at the bottom left (120-270, 650-880) and the top right (580-740, 20-140). It reads as many short separate dashes, about 20-50 px long (0.07-0.17 mm) and 6-8 px wide (0.02-0.027 mm). Many have free ends, and width, brightness and spacing (about 15 px, 0.05 mm) are nearly equal. Few of them close into polygons. I would expect more joined strands and closed meshes of 0.05-0.1 mm, and more change of brightness along a strand.
+(2) COMBED STREAKS. Between the two bottom vessels (330-450, 560-700) and under the right-hand vessel (620-700, 540-660), the dashes lie almost parallel over 100 px or more (0.3 mm), like brush strokes, with few cross-links.
+(3) DIRECT LINKS BETWEEN LARGE VESSELS. A thin, nearly straight line seems to run from (485,635) to (640,525), about 190 px (0.6 mm). Another runs from (410,850) to (535,740), about 170 px (0.55 mm). Each appears to join one large vessel to the next instead of thinning out and dissolving in capillaries before it gets there.
+(4) NO CLEAR CAPILLARY-FREE STRIP beside any larger vessel. I would expect a dark margin of roughly 0.03-0.05 mm along the arteries; here the dashes reach almost to the wall, for example along (275,635) to (405,855).
+(5) TOO EVEN A RECORDING. There is no motion seam, no shifted line, no brightness step and no weaker patch anywhere in the 3 mm. All large vessels are the same flat white with hard edges, and the grain inside the fovea is equally fine throughout.
+  [refused_by_a_safeguard] Nothing was refused. I opened only this one picture, looked at it three times, used no script or measurement, and wrote no file.
+
+===== real terheyden (reader 8) called real 72
+  [what_decided] Large vessels behave as in a living eye: alternating trees converge on the fovea, zigzag at branch points and cross each other at three places, one vessel splitting right at its crossing. The foveal rim is uneven, with a hook, a tiny ring and double strands. Capillaries run in longer strands near the fovea and tangle farther out.
+  [most_like_a_real_scan] All places and sizes are estimates by eye, in points of the enlarged picture counted from its upper left corner (about 900 by 900 points, 300 points = 1 mm). (1) Upper right, near x 800, y 90: a vessel of roughly 30 micrometres comes down from the upper right, crosses the thickest vessel (roughly 50 micrometres) and splits right there into one branch to the left and one downward. The left branch then crosses a neighbouring vessel near x 660, y 110. A third crossing lies near x 780, y 765. (2) The thickest vessel bends at each branch point (x 650, y 70 and x 715, y 45), so it zigzags and the branches leave from the tips of the bends. (3) The rim of the fovea is not one clean line: a hook-shaped loop of about 0.1 to 0.15 mm at x 420, y 550; a closed ring of about 0.07 mm at x 335, y 475; two parallel strands about 0.06 mm apart down the right side from y 370 to y 500; a dark notch of about 0.1 mm at x 540, y 540. (4) Within about 0.4 mm of the rim the capillaries are resolved as strands of 0.2 to 0.4 mm that run side by side from one large vessel to the next (x 400-540, y 190-340; x 270-400, y 270-370; x 220-320, y 390-490). Farther out they become short and tangled, as if several layers overlap. (5) The noise inside the fovea forms fine horizontal dashes, a little brighter in the central 0.4 mm and darker towards the rim.
+  [least_like_a_real_scan] Same way of giving places, all by eye. (1) The strongest point against a real scan is the capillary bed away from the fovea. It reads as fur: separate curved strokes of about 0.05 to 0.15 mm, nearly all of one width (about 15 micrometres), equally dense into every corner (x 820-900, y 150-340; x 0-110, y 120-230; x 100-200, y 780-900). Few strokes can be followed into a large vessel or close into a mesh, and there are few larger dark patches or slow changes of brightness across the 3 mm. (2) The gaps between capillaries are as black as the darkest zone at the foveal rim, or blacker, with little haze or noise in them. (3) The large vessels are flat white with smooth borders along their whole length, with hardly any speckle or change of brightness, e.g. the right-hand vertical vessel from x 815, y 480 to x 785, y 900 and the thick one at the top right. (4) Some vessels lose their width abruptly: the one of about 30 micrometres ending at x 690, y 365 becomes two or three capillary-thin branches within about 0.05 mm; a short one from the left edge stops at x 75, y 497. (5) Several thin, nearly straight links appear to join two large vessels directly: x 200-365 at y 240; x 530-630 at y 640; from x 275, y 770 to x 315, y 850. (6) There is no trace of eye movement: no shifted, stretched or bright line anywhere across the field.
+  [refused_by_a_safeguard] Nothing was refused. I opened only this picture, five times, with the file reader; I used no script or measurement and wrote no file.
+
+===== real zheng (reader 9) called real 65
+  [what_decided] Large vessels sweep in from both sides, narrow stepwise at branches and dissolve through uneven twigs into the capillaries; thinner vessels seem to cross thicker ones in line. The foveal rim differs from side to side, and capillaries are single and sparse there, tangled farther out. Against it: very even foveal noise, paired parallel rim lines, spotless sharpness.
+  [most_like_a_real_scan] All places and sizes are estimated by eye, in pixels of the 900 by 900 picture from its top left corner (300 px = 1 mm).
+(1) How the large vessels run and end. The one entering at the right edge (x 900, y 225) runs to an arch at x 575, y 125, turns sharply where branches leave it, and reaches the foveal rim at x 465, y 300. It narrows in steps from about 12 px (0.04 mm) to about 6 px (0.02 mm).
+(2) Places where a thinner vessel seems to pass straight across a thicker one, as arterioles and venules do: x 215, y 45; the arch at x 575, y 125; x 752, y 403.
+(3) Side twigs 40 to 100 px long (0.13 to 0.33 mm), uneven in width, that fade into the capillary bed, for example from x 740, y 60 to x 700, y 130, and around x 245, y 830.
+(4) A foveal rim that is not the same all round. At the lower left (x 280-470, y 460-550) it is a jagged mesh with cells of about 20 to 40 px (0.07 to 0.13 mm). At the upper left (x 330-430, y 320-390) it is nearly empty, with black gaps up to about 25-30 px (0.1 mm). Capillaries are single, sparse lines for about 70 px (0.23 mm) around the fovea and only then become a tangle.
+(5) Capillary direction changes by region. Above the fovea (x 400-560, y 60-220) and below it (x 330-500, y 620-700) the strands run nearly horizontally and link the vessels of the left side with those of the right.
+  [least_like_a_real_scan] Same units, by eye.
+(1) Noise inside the fovea (x 345-545, y 320-535, about 0.67 by 0.72 mm). It is a faint, fine grain of about 3 to 8 px, equally strong everywhere, with no brighter specks and no capillary stub reaching in. It stops sharply at the rim, while the black gaps just outside (x 330-360, y 345-390) look free of it. Patchier noise with a few bright specks, also visible in wide gaps outside the rim, would look more natural.
+(2) Right foveal rim, from x 560, y 395 to x 475, y 525: two smooth parallel lines 15 to 20 px apart (0.05 to 0.07 mm), about 150 px long (0.5 mm), with no cross-links. Similar stacked tangential lines lie at the upper right (x 470-585, y 290-385). I would expect a chain of short arcs of about 15 to 45 px (0.05 to 0.15 mm), joined by capillaries that arrive radially.
+(3) Large vessels are evenly bright along their whole length, smooth-edged, with a flat, slightly greyer core and no mottling, for example x 0-140, y 70-105 and x 640-740, y 140-215.
+(4) Every large vessel has the same narrow dark margin of about 6 to 8 px (0.02 to 0.03 mm). None shows the wider capillary-free strip I would expect along arterioles only, about 10 to 15 px or more on each side (0.03 to 0.05 mm).
+(5) The capillary bed keeps one sharpness, brightness and density out to the corners. It is made of short worm-like pieces of 10 to 40 px (0.03 to 0.13 mm) with many free ends and few closed meshes, for example x 650-870, y 620-700. There is no dim patch and no motion line.
+(6) A medium vessel links two large ones directly, from x 180, y 255 to x 250, y 315 (about 0.3 mm). That is unusual in a healthy retina.
+  [refused_by_a_safeguard] Nothing was refused. I opened only this one picture, four times, always whole and without zoom; no script, no measuring, no other file opened, no file written.
+
+===== simulated w8_12 (reader 7) called real 69
+  [what_decided] Vessels taper towards the fovea, cross twice and give off comb-like side branches; capillaries run from one vessel to the next in changing directions, with patches of finer and coarser mesh. The foveal edge is ragged, with long loops left, wide meshes right, a notch below. Against it: even foveal noise and capillaries broken into short dashes.
+  [most_like_a_real_scan] Places are pixels from the top left of the 900 by 900 picture (300 px = 1 mm); all sizes are estimates by eye.
+
+1. The edge of the fovea (centre about x 450, y 445; about 225 px = 0.75 mm across). It is neither round nor smooth: flat top, straight left side, slanting bottom, and a dark notch about 20 by 30 px (0.07 by 0.1 mm) at x 490, y 575, between the ring and the tip of a vessel.
+- Left (x 300-345, y 360-510): two or three rows of narrow loops lie along the edge, with gaps 10-15 px wide and 40-60 px long (0.03-0.05 by 0.13-0.2 mm).
+- Right (x 545-610, y 370-490): wider, many-sided meshes, about 25 by 55 px (0.08 by 0.18 mm).
+- Lower right (x 530-560, y 480-515): a broken, beaded capillary cuts off a dark pocket.
+The edge is built differently on each side.
+
+2. The capillaries have a local direction that fits the larger vessels. They run like a comb from one vessel to its neighbour: nearly upright at x 730-860, y 160-330, nearly level at x 0-160, y 50-230. The mesh is coarser at x 0-130, y 470-600 and finer at x 160-280, y 340-430.
+
+3. The medium vessels. Two plain X crossings (x 130, y 475 and x 830, y 395). The lower right vessel narrows steadily from about 12 px (0.04 mm) near x 830, y 885 to about 5 px (0.017 mm) at x 490, y 600. It gives off a row of three roughly parallel side branches (x 720-880, y 755-870).
+  [least_like_a_real_scan] Same coordinates; sizes are estimates by eye.
+
+1. The noise inside the fovea (x 350-560, y 345-545, about 0.7 mm). It is one fine, level ripple with a grain of 6-8 px (0.02-0.03 mm) and the same strength everywhere. There are no stray bright specks, no faint capillary ends reaching in, no slow change of brightness and no brighter or darker scan line. It stops abruptly at the white edge, and the gaps between capillaries just outside (for example x 590, y 440) look blacker than the fovea itself. I would expect a few brighter specks, some faint half-visible capillaries at the edge and a slightly uneven floor.
+
+2. The capillaries are broken into short, blunt dashes 15-30 px long (0.05-0.1 mm), nearly all of one width and one brightness. This is clearest at the upper left (x 0-160, y 50-230) and at the right (x 740-900, y 480-560). It looks like brushed texture or a fingerprint rather than a joined mesh whose branches differ in brightness.
+
+3. Sharpness and brightness are even out to every edge of the 3 mm field: no dim, blurred or shaded patch of 0.3-0.5 mm, and no visible break or sideways shift along a scan line.
+
+4. A medium vessel splits and rejoins as a neat ring about 65 by 75 px (0.22 by 0.25 mm) at x 640-705, y 500-575. Several other medium vessels also close into rings, for example at x 780-890, y 330-395. Closed rings at that calibre should be rare.
+  [refused_by_a_safeguard] Nothing was refused. I opened only this one picture, looked at it four times, ran no program and wrote no file.
+
+===== simulated w8_2003 (reader 2) called simulated 59
+  [what_decided] Tips of neighbouring larger vessels join through links as thick as themselves, making U-shaped paths from edge to edge instead of separate arteriole and venule trees. The capillary bed is an even hatch of short, equal strokes right up to the fovea, without dark margins beside larger vessels. No scan-line artefact. The irregular lower foveal rim argued for real.
+  [most_like_a_real_scan] Positions are pixels of the 900 px picture (300 px = 1 mm); all sizes are by eye, not measured.
+
+(1) Lower rim of the fovea, x 400-550, y 505-580 (about 0.5 x 0.25 mm). Three or four finger-shaped end loops point into the vessel-free zone. Each is about 15-20 px wide (50-65 um) and 40-60 px tall (130-200 um), wiggly, of unequal height, with fully black gaps between them.
+
+(2) The rim differs from side to side. At the upper left, a single stray capillary from about (385,400) to (430,350) cuts off a black pocket. The upper right is smooth. The whole zone is an uneven polygon about 190 px (0.63 mm) across, not a circle.
+
+(3) The course of the larger vessels looks natural. They have small irregular bends and a believable range of widths. Side twigs leave the underside of the upper-left vessel between x 215 and 405. A hooked vessel runs near x 245-300, y 555-670.
+
+(4) The faint woven grain inside the fovea, and the thin black edge beside bright lines, look like the sharpening of a ZEISS picture.
+  [least_like_a_real_scan] Positions are pixels of the 900 px picture (300 px = 1 mm); all sizes are by eye. Strongest first.
+
+(1) Larger vessels joined tip to tip by links of their own width (5-6 px, 17-20 um):
+- Top vessel at (405,200) to the tip of the upper-right vessel at (510,208), about 0.35 mm long.
+- Right side, (780,340) to (860,398), about 0.33 mm long.
+- The vessel from the bottom edge at (790,890) ends head-on on the horizontal vessel at (683,580).
+- The vessels from the bottom edge at x 455 and x 575 run into the lower-left vessel at (420,685) and (487,675).
+To fix: make neighbouring trees alternate arteriole and venule, end each in capillaries, keep about 100-200 um of capillary bed between their tips, and let larger vessels meet only as crossings.
+
+(2) The capillary bed is a hatch, not a mesh. Strokes are about 12-25 px long (40-80 um), 4-5 px wide (15 um) and about 12 px apart (40 um), nearly equal in brightness, with free ends. They lie combed parallel over patches of 0.3-0.6 mm. This is plainest at x 240-400, y 50-190 and x 430-560, y 20-190. There is a fingerprint-like whorl above the fovea at x 410-515, y 245-345. To fix: within about 0.3 mm of the fovea, show closed, uneven meshes of 50-100 um, and vary stroke length, brightness and spacing.
+
+(3) There is no clear capillary-free margin (30-50 um would be expected) beside any larger vessel, for example the top vessel at x 410, y 0-200. The hatch starts almost at the wall.
+
+(4) The foveal rim runs as two or three parallel tracks at a steady gap of about 12 px (40 um), on the left (x 340-390, y 380-590) and upper right (x 430-550, y 335-400).
+
+(5) The top vessel narrows smoothly from about 10 to 5 px over 0.8 mm with hardly a visible branch. Real width steps down at branch points.
+
+(6) Sharpness, density and brightness are the same from centre to corners, with no streak, band or small sideways jump of a scan line anywhere.
+  [refused_by_a_safeguard] Nothing was refused. The picture opened at each of five looks. I opened only this picture, ran no program and wrote no file.
+
+===== simulated w8_2006 (reader 1) called real 60
+  [what_decided] The large vessels: thick and thin trunks alternate round the fovea, taper smoothly, interlock and once cross, with no repeated motif; the ring round the avascular zone is uneven, with hairpins and unequal meshes; capillary density differs between sides. Against: an even weave of noise filling the avascular zone up to its ring, and no scan-line fault.
+  [most_like_a_real_scan] Places are in picture pixels (900 x 900, x from the left, y from the top; 300 px = 1 mm), all estimated by eye.
+(1) Interlocking of the large vessels. The two thick trunks (about 16 px, 50 um, at the edge) enter at the bottom (x 170) and at the right (y 850). A thinner vessel (6-7 px) rises between them from (350, 890) to (405, 680). In the same way a thinner vessel from the right edge at y 670 lies between the lower right trunk and the 11 px trunk at y 458. This reads as arteriole and venule in turn. The lower right trunk tapers evenly from 16 px to 4-5 px near (300, 625). Two middle-sized vessels cross near (850, 35).
+(2) The border of the avascular zone (about 200 x 185 px, 0.67 x 0.6 mm). It is irregular: a hairpin points inward at (535, 412), a double line runs along the top (x 400-500, y 320-365), and there are unequal open meshes, for example 25 x 60 px at (345, 460).
+(3) An uneven capillary bed. It is coarser with black gaps on the left (x 40-200, y 250-400) and finer, denser and greyer on the right (x 740-890, y 240-400), with one lone round dark gap of about 25 px at (868, 325).
+  [least_like_a_real_scan] Same units, estimated by eye, most telling first.
+(1) Noise in the avascular zone. The whole 200 x 185 px zone is filled with one even weave of faint horizontal strokes (each about 4 px thick, 15-20 px long, 9 px apart). It looks equally strong from the centre to the ring and has no brighter specks. The meshes just outside the ring are pure black: 25 x 60 px at (345, 460), 90 x 20 px at (450, 338), 70 x 25 px at (485, 548). The zone therefore looks like a cut-out filled with another texture. I would expect the noise to fade gradually near bright vessels, to hold a few bright specks, and to leave a trace in the neighbouring meshes.
+(2) Capillary texture on the right (x 740-890, y 240-400) and below the upper right trunk (x 560-640, y 150-340). It consists of short unlinked strokes of one width (4-5 px), parallel and 10-12 px apart, like a fingerprint or hatching. Few close into linked loops of 15-30 px, and width and brightness hardly vary.
+(3) The upper right trunk is still about 8 px wide at (450, 195) and then stops within 40 px, at (410, 195). Two of its side branches run parallel only 25 px apart, from about (520, 150) and (545, 130) downward for about 100 px.
+(4) The ring has a right-angled corner with straight sides of about 40-55 px at (505, 383).
+(5) No scan-line step, streak or brightness drift anywhere in the field. The capillary strokes come to within about 5-8 px of every thick trunk, so no arteriole shows a clear capillary-free margin (I would expect 10-15 px).
+  [refused_by_a_safeguard] Nothing was refused. I opened only this one picture (five looks with the file-reading tool), ran no program and wrote no file.
+
+===== simulated w8_2007 (reader 5) called real 77
+  [what_decided] Vessel courses look individual: a thick left vessel enters, turns sharply and runs away from the fovea; trunks taper gradually; the upper-right trunk ends at the foveal rim as a brush of hairpin capillaries, while elsewhere strands follow the rim. The capillary bed has irregular holes. A very clean fovea and trunk-to-trunk links are my doubts.
+  [most_like_a_real_scan] Places are x, y in picture pixels from the upper left corner; 300 pixels = 1 mm; all sizes are estimates by eye.
+
+(1) Upper rim of the fovea, about x 455-525, y 290-365. The trunk from the upper right narrows from about 12 px (40 micrometres) to about 5 px. It then breaks up into a brush of five or six thin capillaries, each about 40-60 px (0.13-0.2 mm) long and 12-15 px apart. Some of them seem to turn back as narrow hairpins at the rim.
+
+(2) The rest of the rim behaves differently from the top. On the left (x 330-420, y 340-480) and lower right (x 450-550, y 490-560), three or four near-parallel strands, 100-150 px long and about 12 px apart, run along the rim instead of towards it. The outline is therefore scalloped and lopsided: broad at the top, drawn to a point at the bottom near (445, 555), where a vessel starts.
+
+(3) Large vessels follow no common rule. A vessel 12-14 px wide enters at the left edge near (0, 345), turns almost at a right angle near (30, 335) and runs up and away from the fovea to the top edge. The other trunks lose width gradually over 300 px and more, with small bends where branches leave.
+
+(4) The capillary bed is uneven. Irregular dark holes of about 25-40 px (80-130 micrometres) lie beside dense patches, for example near (240, 750), (150, 575) and (880, 510).
+  [least_like_a_real_scan] Same coordinates and scale; sizes are estimates by eye.
+
+(1) Floor of the fovea, about 160 px wide by 200 px high (0.53 by 0.67 mm), centred near (460, 445). It is filled with a dim, fine, knitted noise of the same strength from rim to rim. No faint capillary tip, haze or gradient crosses the rim, and the step to the bright bed is abrupt. The gaps between capillaries just outside look plain black, without that grey noise. A real scan would more likely show a few half-visible capillary ends inside the rim, and similar noise in both places.
+
+(2) Medium vessels join trunk to trunk without a capillary bed between them. One leaves the upper right trunk near (545, 230) and keeps a nearly even width of 7-8 px (25 micrometres) for about 200 px (0.65 mm), until it meets the tip of the lower right trunk near (640, 400). A second runs from about (745, 130) past (670, 260) to the same point, which closes a large loop. If one trunk is an artery and the other a vein, this is a direct shunt. Such vessels should thin out and dissolve into capillaries before they meet.
+
+(3) The outer capillary bed reads in places as short parallel hatching rather than a closed mesh, at the right (x 700-850, y 300-400) and at the bottom (x 600-700, y 820-900). The strokes are about 15-30 px long and 8-10 px apart.
+
+(4) The whole 3 mm field is equally bright and equally sharp. I see no scan-line jump or streak, no shading towards the edges and no blurred patch.
+  [refused_by_a_safeguard] Nothing was refused. I opened only this one picture, three times, with the file tool; I ran no program, measured nothing and wrote no file.
+
+===== simulated w8_6001 (reader 4) called real 66
+  [what_decided] The vessels as a whole: tapering trunks from the corners, side branches of every intermediate calibre, neighbours that interlock and run in pairs without fusing, and an irregular ring round the fovea with single, double and missing strands and gaps of very unequal size. The very even finest mesh and near-exact centring keep me from more certainty.
+  [most_like_a_real_scan] Places are in picture pixels (x from the left, y from the top; 300 px = 1 mm). All sizes are by eye.
+1) The band round the fovea, about 50-70 px (0.17-0.23 mm) wide, is the most convincing part.
+- Right side (x 545-580, y 385-540): two black gaps between a thin inner strand and a second outer strand. One is about 25 by 40 px, the other narrow, about 20 by 70 px.
+- Top (x 385-520, y 290-370): two or three strands run side by side along the edge.
+- Left (x 320-360, y 340-480): a chain of small loops, each 15-25 px across.
+- Bottom (x 400-480, y 555-620): small loops hang from a vessel that arrives from below.
+Loop size changes from place to place, and the mesh only becomes dense outside this band.
+2) The larger vessels.
+- The trunk from the top left corner (30,0) to (390,325) thins from about 10 px to about 5 px, gives off small side branches on both sides and dissolves into the ring.
+- Upper right (x 670-750, y 50-310): one medium vessel comes from above and one from below. They pass each other about 75 px apart with only fine vessels between them, as an arteriole and a venule do.
+- Left (x 145-190, y 440-660): two thin vessels from different trunks run side by side.
+- There is no jump in calibre between trunks, medium vessels and capillaries.
+  [least_like_a_real_scan] Same coordinates; all by eye, and none of these is conclusive.
+1) The finest mesh, from about 80 px outside the fovea to all four edges. It is made of short strokes about 4-5 px wide and 10-30 px long, with nearly the same width, brightness and spacing (about 10-12 px, 35-40 micrometres) everywhere. Many strokes end blind, and few strands can be followed through several closed loops. In places they lie combed in parallel like a fingerprint: top left (x 60-190, y 0-90) and top (x 540-640, y 60-180). I would expect mesh size and signal strength to vary more over patches of 100-200 px, and longer connected strands.
+2) The floor of the fovea (x 345-545, y 335-570). It is a faint grey mottling of one grain size (about 8 px) and one strength that runs right up to the edge and stops there. The gaps just outside the ring, up to 25 px wide (near x 560, y 400 and x 565, y 490), look flat black. The same floor should show faintly in the middle of those gaps, and should darken gradually towards bright strands inside the fovea.
+3) Little clear margin along the trunks. At the bottom left trunk, (0,830) to (230,610), the mesh seems to touch the vessel on both sides, where an artery usually has a capillary-free strip of about 10-15 px.
+4) The fovea sits almost exactly in the middle of the picture, within about 10 px.
+5) I see no trace of the scanning: no fine straight line, no small sideways step, no dimmer strip or patch.
+  [refused_by_a_safeguard] Nothing was refused. I opened only this one picture (four times), ran no program and wrote no file.

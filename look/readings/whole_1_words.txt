@@ -1,0 +1,300 @@
+
+===== READER 1
+  real      singer     called real       94: Thin vessels run up to the edge of the middle and join a broken, thread-like ring with a small open loop; fans of capillaries spread from vessel ends below.
+  simulated na_a_2005  called simulated  97: Larger vessels come in as close parallel pairs and stop short; a broad ring of even fine mesh, then concentric lines around a smooth oval middle.
+  simulated pa_a_2002  called simulated  97: Larger vessels end as stubs 0.3 to 0.6 mm before the small middle; everything between is one even grain of short pieces, with no direction from the larger vessels.
+  real      terheyden  called real       97: Arterioles and venules alternate and reach the edge of the middle; capillaries bridge them side by side like rungs; one thin angular thread closes the ring, with black gaps.
+  simulated na_a_6001  called simulated  92: Believable outline of the middle, but full-density mesh right up to it; side branches curl and stop after a short way; vessel ends are lost in even mesh.
+  simulated pa_a_2005  called simulated  98: Round middle as if punched out, with three or four stacked parallel bars above it; salt-like mesh of short pieces; larger vessels are spokes that stop short.
+  simulated na_a_2002  called simulated  70: By look alone 70: broad ring of dense mesh without an arteriole, blurred grain in the middle. Its larger vessels are those of picture 3, transposed, which settles it.
+  real      sacconi    called real       97: Winding venule, wide trunks, capillaries strung like rungs at the right of the middle, frayed ring with open ends at upper left, black gaps beside it.
+  simulated kb_e_2005  called simulated  85: By look alone 85: evenly spaced ridges everywhere, like a fingerprint; smooth oval middle without a ring vessel. Its larger vessels are those of pictures 2 and 6, mirrored.
+  real      zheng      called real       96: Small vessels run into the ring; the ring is broken into single threads with black between; capillaries cross from arteriole to venule; widths step down from wide trunks.
+
+  [what_tells_the_simulated_from_the_real]
+  CAUTION ABOUT THIS SET FIRST. The same simulated eye is shown several times. Picture 9 is picture 2 flipped top to bottom, picture 6 is picture 2 turned a quarter clockwise, and picture 7 is picture 3 mirrored at its diagonal: every larger vessel leaves the edge at the same place and bends at the same points, only the fine mesh differs. No real eye does that, so 2, 3, 6, 7 and 9 are as good as certain, whatever they look like. The six simulated pictures are only three eyes. My numbers are meant for the look of each picture by itself. For 2, 3 and 6 I had made up my mind before I noticed the match; for 7 and 9 I set the number afterwards, trying to leave the match aside, so take those two as less clean. A reader should get only one version of an eye.
+
+THE SIGNS, strongest first. All sizes are guesses by eye.
+
+1. MISSING: small arterioles and venules close to the vessel-free middle. In the simulated pictures nearly all larger vessels stop 0.2 to 0.6 mm before its edge, as stubs or fading ends, and leave a broad ring that holds nothing but fine mesh (plainest in 2, 3 and 6, also in 7 and 9; the right side of 5 is better). In the real ones about three to five thin vessels, still brighter and wider than a capillary, run on to the edge and pass into the ring around it.
+
+2. THE EDGE OF THE MIDDLE. There and should not be: a smooth oval or circle that looks punched out of a mesh at full density, with two to four closely packed concentric lines around it (2 and 6; weaker in 7 and 9). Missing: one thread-like capillary in slightly angular pieces of 0.1 to 0.3 mm with corners and small open loops, and black gaps of roughly 50 to 150 um behind it, so that the bed thins out over the last 0.1 to 0.2 mm.
+
+3. THE FINE MESH is too dense and too even. It has one spacing, roughly 35 to 45 um, and one brightness everywhere, and takes no notice of the larger vessels. In 2, 3 and 6 it reads as grain made of short commas of 30 to 100 um; in 9 as a fingerprint of long ridges at one spacing. In real pictures strands can be followed for 0.15 to 0.4 mm from one larger vessel to its neighbour, side by side like rungs of a ladder, more widely spaced (roughly 50 to 70 um), with black between them, and the pattern changes from patch to patch.
+
+4. ENDS AND SIDE BRANCHES. There and should not be: side branches of 0.1 to 0.3 mm that curl and simply stop (5, 6, 9). Missing: the end of a small vessel that splits into a fan of thinner ones, which pass over into capillaries.
+
+5. THE COURSE OF THE LARGER VESSELS. There and should not be: neighbours of like width that run side by side, 0.1 to 0.2 mm apart, for half a millimetre and more, even as a hairpin at the border (top left of 2, top right of 6, bottom left of 9), and everything pointing at the middle like spokes with smooth bends. Missing: arcs that pass around the middle, small kinks at each branching, a strongly winding vessel here and there, tissue of 0.3 to 0.6 mm between an arteriole and the next venule, and the full range of widths. The widest trunks of the real pictures also look wider (about 70 to 95 um against 50 to 65 um), but these are few eyes.
+
+6. NOT A SIGN OF THE VESSELS, but it gives the answer away: the grain inside the vessel-free middle. It is soft blotches of about 40 um in 2, 3, 5, 6 and 7, fine horizontal stripes in 9, and fine dots of about 15 um in all four that I call real. If readers are to judge vessels, make this grain alike or black out the middle.
+
+The middle is also smaller in five of the six simulated pictures (0.4 to 0.5 mm across) than in any that I call real (0.65 to 0.8 mm). With so few eyes that may be chance, and I did not count it.
+
+  [what_real_ones_have]
+  Pictures 1, 4, 8 and 10. Wide trunks that step down through every width to the capillaries. Arterioles and venules that alternate with a clear strip of tissue between them, bend with small kinks where they branch, and partly run in arcs around the middle. Several thin vessels that reach the edge of the vessel-free middle and feed or drain its ring. A ring that is a single thin thread, angular, in places doubled, frayed or open, with black gaps behind it, so that the bed gets sparser towards the middle. Capillaries that have a direction: strands side by side that bridge from one larger vessel to the next, and fans at the ends of small vessels. Unevenness: spacing, direction and brightness of the fine vessels change from one patch to the next. A fine, sharp grain inside the middle.
+
+  [the_simulated_ones_that_came_closest]
+  Picture 7 came closest; at first sight I could not decide. Its fine vessels take a direction from the larger ones: between the two long vessels at the right (upper half) they stand side by side like rungs, as in real pictures. The texture changes from patch to patch, vessels of middle width fill the space between the large ones, there are believable crossings, and the small middle has an irregular, notched outline. What spoke against it: a ring of 0.25 to 0.6 mm around the middle without any arteriole or venule, whorls of tightly packed parallel lines just below the middle, no thread-like ring vessel with gaps behind it, a mesh that is too dense, and the blurred grain inside the middle. Only the match with picture 3 made it certain.
+
+Picture 9 was second. Its capillaries are long continuous strands and not grain, and many side branches of middle width fill the tissue. What gave it away: one spacing of ridges everywhere, like a fingerprint, the smooth oval middle, and larger vessels in parallel pairs with a hairpin at the bottom left. Its larger vessels are those of pictures 2 and 6.
+
+Picture 5 has the most believable outline of the middle and wide vessels that come close to it on the right side; that part is worth keeping.
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the ten pictures, each at least twice, and used no script or program on them.
+
+===== READER 2
+  real      zheng      called real       92: Arterioles and venules run right up to the middle; its edge is ragged, with two or three broken arcs and black gaps; wide vessels kink at branch points.
+  simulated kb_e_2002  called simulated  97: Broad belt of even, combed short streaks round a small middle; every larger vessel stops well before it; no border vessel; same streak length and spacing everywhere.
+  real      singer     called real       95: Irregular outline with thin border lines and a small loop at lower right; long strands fan into a venule below; vessels taper through several orders of branches.
+  simulated pa_a_2005  called simulated  97: Smooth oval hole; a comb of straight parallel lines at its right; belt of even hatching round it; middle-sized vessels unbranched, side by side, ending bluntly in mid-field.
+  simulated pa_a_6001  called simulated  90: Even hatching of equal short streaks fills everything up to the edge; upper and left vessels end bluntly in it. Outline and the vessel at right are good.
+  simulated na_a_2002  called simulated  85: Border line above and small loop at right look real, but below and left an even fine net, and no larger vessel reaches the middle on any side.
+  simulated kb_e_6001  called simulated  94: Middle is a polygon cut out of a full mesh, no border vessel; fine streaks lie parallel in patches like combed hair, equal in length everywhere.
+  real      terheyden  called real       96: Edge is mostly one thin vessel with small closed loops; about seven larger vessels reach it and join; long strands between them; spacing differs from place to place.
+  simulated na_a_2005  called simulated  94: Smooth oval hole with concentric rings; straight parallel lines above it joining nothing; dense even belt round it; most vessels stop short of the middle.
+  real      sacconi    called real       97: Small arterioles wind in tight S-bends; edge has border lines, loops and a black bay at right; long strands gather on a venule below; branches of every width.
+
+  [what_tells_the_simulated_from_the_real]
+  Sizes are estimates by eye (100 pixels of the enlarged picture = 0.33 mm); nothing was measured. Strongest sign first.
+
+1. THE BELT ROUND THE VESSEL-FREE MIDDLE (all six: 2, 4, 5, 6, 7, 9; worst in 2, 4 and 9). There and should not be: on most sides of the middle a belt about 0.2 to 0.6 mm wide, filled with an even grain of short streaks that is as dense as the rest of the picture or denser. The arterioles and venules fade or stop at its outer border. Where one or two do come near (5 and 7, one side of 4 and 9) they pass by the edge and do not join it. In the real pictures small arterioles and venules come to the edge from several sides and end in the vessel that borders the middle, and this belt is the loosest part of the picture, not the densest. To do: carry some four to seven small arterioles and venules on to the edge, let them feed and drain the border vessel, and thin out the fine vessels there.
+
+2. THE EDGE OF THE MIDDLE. Simulated: a hole cut out of a full mesh. It is a polygon with straight sides in 7 and a smooth oval in 4 and 9. A border vessel is seen on part of the outline at most (top of 6, upper right and bottom of 5). Missing: one thin, nearly continuous border vessel, small closed loops of about 0.1 mm hanging on it, and black bays and gaps just outside it.
+
+3. THE FINE VESSELS ARE ALL ALIKE. One length (about 0.1 mm), one width and one spacing from the edge of the middle to the corners. In 2 and 7 neighbouring streaks also lie parallel, in swirls like combed hair or a fingerprint; in 4 and 5 they are a random hatching. Missing: single strands of 0.2 to 0.5 mm that the eye can follow from one larger vessel to the next, above all in the first 0.5 mm round the middle; fans of such strands that gather on a venule; and looser and denser patches at a scale of 0.2 to 0.5 mm.
+
+4. MIDDLE-SIZED VESSELS END BLUNTLY. There and should not be: vessels that run 0.5 to 1 mm with hardly a branch and stop in mid-field at nearly full width (top of 4 and 5 most clearly, also 7 and 9), and several that run side by side like rays (lower right of 4, upper left of 9, upper right of 5). Missing: side branches every 0.2 to 0.4 mm, a thinner vessel after each fork until it is lost in the mesh, and small branches that link two larger vessels.
+
+5. STRAIGHT PARALLEL LINES THAT BELONG TO NOTHING: a few lines about 0.3 mm long, right of the middle in 4 and above it in 9. The real pictures 1 and 10 also have two or three parallel lines at the edge, but those follow the edge and end in a vessel at either side. To do: take them out, or bend them with the edge and tie both ends to vessels.
+
+6. WEAK SIGNS. The simulated middles are smaller (about 0.4 to 0.65 mm across, against about 0.7 mm in the four real ones), which healthy eyes can have too. The small arterioles are too smooth. The faint noise inside the middle looks blurred and blotchy in 4, 5, 6 and 9 and finer in 2, 7 and the real ones; that is at the limit of what I can see.
+
+WHAT DOES NOT GIVE THEM AWAY: the wide vessels. Their course, width and forks look right, and I could not have called a picture by them alone.
+
+TWO THINGS THAT WEAKEN THIS READING.
+(a) Pictures 2 and 6, 4 and 9, and 5 and 7 show the same wide vessels, turned or mirrored, with different fine vessels. Whoever notices this knows that all six are simulated, whatever they look like. I noticed it in the first pass, so my calls on these six are not independent of it. The sureness I give is my best guess at what the looks alone would have given; with the pairs I would say 99 for all six. One version of an eye per reader would avoid this.
+(b) The session loaded the project's own notes, which name known faults of the model (parallel lines that stripe the superficial picture among them), so I am not a naive reader.
+
+THE PAIRS AS A COMPARISON OF VERSIONS. 6 is clearly closer to real than 2 (border line, loop, a net instead of combed streaks). 5 is closer than 7 at the edge of the middle. But 7, like 2, has more small side branches that join each other, which is closer to real than the blunt ends in 5. Between 4 and 9 I see little difference.
+
+  [what_real_ones_have]
+  Pictures 1, 3, 8 and 10.
+(a) Small arterioles and venules that come to the edge of the middle from several sides (roughly four to seven in each picture, counted by eye) and pass into a thin border vessel.
+(b) A border that is a vessel and not a cut: mostly one thin line, doubled in places, with small closed loops on it (3 at lower right, 8 at the top and right, 10 at upper right) and black bays and gaps beside it.
+(c) Near the middle, long single strands of about 0.2 to 0.5 mm with black between them, which run along the edge or fan into a venule (1 to the right of the middle, 3 below it, 10 to the lower right of it).
+(d) Farther out, a mesh whose density and grain change from place to place. Short broken streaks do occur there, but mixed with longer strands.
+(e) Branches of every width between the wide vessels and the mesh, so that hardly any vessel has a visible end, and small branches that link neighbouring larger vessels.
+(f) Irregular courses: kinks at forks (1), tight S-bends of small arterioles (10, top), and neighbours that are not parallel copies of each other.
+(g) No two sides of the middle look alike.
+
+  [the_simulated_ones_that_came_closest]
+  Picture 6 first, picture 5 second.
+
+Picture 6: above the middle there is a scalloped border line, doubled in part, with a small closed loop near its right end and long strands leaving to the left. Beside some vessels there are black gaps, and the fine vessels form a net with small closed meshes, less uniform than in the others. With its lower half covered I might have let it pass. What gives it away: no arteriole or venule comes nearer to the middle than about 0.2 mm, and below it none nearer than about 0.4 mm; the space between is an even net, and the lower left quarter is one uniform grain.
+
+Picture 5: the outline of the middle is irregular, with two or three nested arcs at the upper right and a line below, and a wide vessel comes within about 0.1 mm of the edge at the right and bends round below it, as in a real eye. What gives it away: the same random hatching of equal short streaks over the whole field, and vessels at the top and left that stop bluntly in it.
+
+  [refused_by_a_safeguard]
+  Nothing was refused, and no call failed. I opened only the ten pictures, with the file-reading tool, and used no script or program.
+
+===== READER 3
+  simulated kb_e_6001  called simulated  95: Middle is a hard-edged, notched polygon cut out of full-density mesh, without a rim thread; striped 'fingerprint' fine vessels left of it; several radial vessels at right end blind.
+  simulated pa_a_6001  called simulated  98: Same larger vessels as picture 6 under another fine net, so both are made. Fine vessels are directionless crumbs; larger ones end blind in them; straight-sided middle.
+  real      sacconi    called real       97: Vessels arc round the middle, kink, and taper into capillaries that reach the rim; rim is a thin broken thread with hairpin loops and wide dark meshes, upper right.
+  real      singer     called real       96: Vessels reach the rim from all sides; fine branches fan like a comb towards the neighbouring vessel, lower left; single-thread rim with large empty meshes at right and lower left.
+  simulated pa_a_2002  called simulated  95: Small polygonal middle in an even, directionless crumb texture; no larger vessel comes within 0.3 mm of it; thick vessels stop abruptly left, top and upper right; few side branches.
+  simulated na_a_6001  called simulated  97: Same larger vessels as picture 2 with another fine net. Middle is a straight-sided polygon with dense mesh to its edge; larger vessels fray out blind above and below it.
+  real      zheng      called real       97: Wide trunks with greyer cores and uneven walls; branches from all sides reach the middle and meet in arcades; rim of concentric single threads with wide dark gaps.
+  simulated kb_e_2005  called simulated  94: Small smooth oval punched out of dense mesh; fingerprint stripes all round it, strongest lower right; larger vessels end blind at top and upper right, well short of it.
+  real      terheyden  called real       96: Long arcs sweep round the middle; straight capillaries bridge neighbouring vessels at right angles, right and bottom; rim is one thin thread with small loops and open meshes.
+  simulated kb_e_2002  called simulated  96: Fingerprint of equal parallel strokes fills a wide ring round a small hexagonal middle; no larger vessel enters that ring; side branches curl into whorls at top and right.
+
+  [what_tells_the_simulated_from_the_real]
+  Strongest sign first. Sizes are by eye, from the 3 mm side of a picture; nothing was measured.
+
+1. The ring round the vessel-free middle, about 0.3 to 0.6 mm wide, is wrong in all six (1, 2, 5, 6, 8, 10). Larger vessels stop before it and end blind while still clearly wider than a capillary. At most one or two come near the rim (1, 2, 6, 8), none in 5 and 10. The ring then holds only fine mesh, as dense as anywhere in the picture or denser. In real eyes it is the reverse: about five to seven arterioles and venules come up from all sides, thinning as they go, and the mesh is at its most open there. To change: carry the vessels on to the rim, taper them to capillary width, and thin the mesh out towards the rim.
+
+2. The rim is a clean cut. The middle is a polygon with straight sides and corners (2, 5, 6, 10, and 1 with notches) or a smooth oval (8), as if punched out of a carpet that keeps its full density to the edge. Missing: one thin, broken thread along the rim; small hairpin loops of 0.05 to 0.1 mm that reach into the black; long dark meshes of 0.05 to 0.15 mm behind it.
+
+3. The fine vessels are a texture, not vessels that lead somewhere. In 1, 8 and 10 they are a fingerprint: short parallel strokes, 0.1 to 0.2 mm long, evenly spaced, of one width and one brightness, turning slowly with no regard to the larger vessels. In 2 and 5 they are crumbs under 0.1 mm without direction; 6 lies between the two. Missing: capillaries that can be followed for 0.2 to 0.4 mm from one larger vessel to the next, roughly square to both, with gaps that differ from place to place.
+
+4. The larger vessels run like spokes at the fovea from every side. They fork into narrow tuning forks whose two arms run on side by side, 0.1 to 0.2 mm apart, or into arches with one free end. Missing: vessels that pass by the fovea in arcs, neighbours whose side branches interlock, sudden kinks.
+
+5. Side branches are too alike. Where there are many (1, 8, 10) they are thin from the start and of one width, and they curl into hooks and round whorls 0.2 to 0.3 mm across. Missing: a steady run of widths from trunk to capillary.
+
+6. Weak signs. Wide vessels are evenly white, smooth tubes, where real ones have a greyer core and slightly uneven walls. In 2, 5 and 6 the black middle has soft cloudy blotches, where real ones have a fine grain.
+
+Limits of this reading. Pictures 2 and 6 show the same larger vessels, which gives both away, so they are not two independent calls; without the pair I would have been at about 95 for picture 2 and 92 for picture 6. And this session had loaded the project's own description of the simulation before I began, so I was not a reader who knows nothing about it. The calls rest on what is visible, but I cannot rule out that it sharpened my eye.
+
+  [what_real_ones_have]
+  Pictures 3, 4, 7 and 9. Their arterioles and venules can be followed to an end that makes sense: they pass round the fovea in arcs or come up to its rim, thin by steps, and their last branches are the rim.
+
+Neighbouring vessels alternate, and their branches face each other across strips of about 0.3 to 0.5 mm, which straight capillaries bridge like rungs or the teeth of a comb (right and bottom of 9, lower left of 4, left of 3).
+
+The rim is one thin, irregular thread with breaks, small loops and large dark meshes behind it (upper right of 3, right and lower left of 4, both lower sides of 7, left and right of 9).
+
+Widths run without a gap from trunks of about 0.06 mm down to capillaries.
+
+And there are irregularities: S-bends (upper right of 3), abrupt corners, branches that leave nearly at right angles, crossings, trunks with a greyer core, and a mesh that is open in some places and tight in others.
+
+  [the_simulated_ones_that_came_closest]
+  Picture 1, then picture 6.
+
+Picture 1: the vessel-free middle has a natural size and an uneven outline, two larger vessels come close to it, the lower one thinning along its rim, and the side branches are plausible in number. What gave it away: the striped fine vessels left and upper right of the middle, the hard edge, and the vessels on the right that end blind.
+
+Picture 6: the fine vessels are longer and better joined than in picture 2, and a few threads follow the rim at the left and the top as they do in real eyes. What gave it away: the straight-sided middle, the larger vessels that fray out above and below it, and the same eye in picture 2.
+
+Picture 8 is good in its outer two thirds, where forks and side branches are well graded. What fails is the small smooth oval and the fingerprint round it.
+
+  [refused_by_a_safeguard]
+  Nothing was refused. All ten pictures opened at the first call, and nothing else in the folder was opened.
+
+===== READER 4
+  simulated na_a_2005  called simulated  99: Smooth oval middle, onion-ring lines round it; most bright vessels fade 0.3-0.6 mm short of it into grey felt; long unbranched vessels; same eye as picture 2.
+  simulated pa_a_2005  called simulated  99: Same larger vessels as picture 1, in the same place, with another capillary bed; even finer, denser grey felt; straight parallel bars left of the smooth oval middle.
+  simulated na_a_6001  called simulated  92: Dark middle cut out like a polygon, hardly any loops at its edge; grey felt to its right where no bright vessel arrives; thin capillary pieces lying over each other.
+  real      sacconi    called real       97: Winding, kinked vessels of many widths run up to the dark middle; one thin beaded capillary with gaps borders it; wide open meshes and parallel rungs beside it.
+  real      terheyden  called real       97: Bright vessels from all sides reach the middle's edge and break into small loops there; scalloped border; side branches every 0.1-0.3 mm; capillaries bridge neighbouring vessels.
+  real      zheng      called real       97: Thick, angular vessels joined by thin branches into closed polygons; two bright ones end at the middle's corners; capillaries coarse, distinct, openly spaced, widest meshes next to the middle.
+  simulated pa_a_6001  called simulated  96: Hard-edged polygon with three or four concentric lines below it; most vessels dissolve about 0.5 mm away into even grey felt; capillaries ignore the neighbouring vessels.
+  simulated pa_a_2002  called simulated  97: No bright vessel comes within about 0.4 mm of the small dark middle; even grey felt fills that belt; concentric arcs on its upper edge; few side branches.
+  simulated na_a_2002  called simulated  92: Fingerprint-like swirls of parallel fine lines round a tiny dark middle, tied to no larger vessel; bright vessels stop 0.35-0.6 mm away; dark blotches in the felt.
+  real      singer     called real       98: Fans of thin branches leave larger vessels on both sides, every 0.1 mm or so, and pass into capillaries; irregular middle with an isolated loop at its lower right.
+
+  [what_tells_the_simulated_from_the_real]
+  All sizes are by eye, against the 3 mm side of a picture. Strongest sign first.
+
+1. The belt round the vessel-free middle, from its edge out to 0.3-0.6 mm.
+- There and should not be: an even grey felt of very fine, short lines that lie over each other, as if two or three nets were drawn in one plane. It is the densest place of the picture.
+- Missing: the arterioles and venules. In the simulated pictures most bright vessels fade out 0.3-0.6 mm before the edge, and nothing takes over from them. In the real ones about four to six bright vessels, from several sides, run to the edge or to within 0.1-0.2 mm of it, get thinner, and split into the few capillaries that border it.
+- To act on: let several end branches of both trees run on to the edge, and thin the capillary bed there.
+
+2. The mesh size changes the wrong way. In real pictures the meshes open up towards the middle: about 50-100 um wide in the last 0.1-0.2 mm, a single layer, every line distinct with black between. In the simulated ones they get finer and denser, about 20-30 um.
+
+3. The edge of the middle looks punched out. It is a smooth oval (1, 2) or a straight-sided polygon (3, 7), with the felt starting right at it. Often two to four parallel lines run round it like onion rings, 20-40 um apart, over arcs of 0.2-0.5 mm, attached to nothing. Missing: one thin, beaded, partly broken border capillary with corners, notches and loops of 50-150 um.
+
+4. The step between large and fine vessels is too weak. Missing are small branches about 10-20 um wide and 0.1-0.4 mm long that leave larger vessels on both sides every 0.1-0.2 mm and pass visibly into the capillaries. Instead there are smooth, nearly parallel vessels of 0.5-1 mm with hardly a side branch (lower left of 1, 2 and 7), and thin vessels that begin or end in nothing.
+
+5. The direction of the capillaries has nothing to do with the vessels beside them: swirls like a fingerprint (clearest in 9), or short pieces at all angles. In real pictures the capillaries between two larger vessels often run across from one to the other like rungs.
+
+6. The larger vessels are too tame: gentle even curves, a narrow range of widths (up to about 50 um, against about 70 um in the real ones), open trees that point at the middle like spokes and stop at a similar distance. Missing: kinks, angular bends, and cross-branches that join neighbours into closed polygons.
+
+7. Weaker: dark blotches 0.1-0.2 mm wide in the bed (8, 9), where real beds are evenly filled.
+
+Three things about the test itself:
+- The noise inside the dark middle separates the kinds at first sight and is no vessel sign. It is a fine grain of about 10-15 um in the four pictures I call real, and coarser blotches of about 30 um in the six I call simulated. A test of the vessels alone should make this alike.
+- Pictures 1 and 2 show the same larger vessels in the same place and turn, with two different capillary beds. That alone gives both away, so their two calls are not independent.
+- I was not a naive reader. The project's own notes, which describe this simulation and some of its known faults, were in my session when I judged. I opened nothing but the ten pictures.
+
+  [what_real_ones_have]
+  Pictures 4, 5, 6 and 10 have these in common:
+- Bright vessels from several sides that reach the edge of the vessel-free middle, or nearly, and end there in a few distinct capillaries.
+- A border of one thin, beaded capillary with gaps, corners and small loops (the scallops of 5, the isolated loop at the lower right of 10), with black space between it and the next capillary.
+- Meshes that are widest next to the middle and get smaller outwards.
+- A full range of widths: wide vessels, then many short side branches, then capillaries, each visibly joined to the next (the fans of 10, the ladders between vessels in 5).
+- Larger vessels with character: S-bends and kinks in 4, thick angular ones in 6, neighbours joined into closed polygons in 5 and 6.
+- Capillaries that read as separate worm-like lines with clear black between them, filling the field evenly, and often running across from one larger vessel to the next.
+- A fine-grained noise inside the dark middle.
+
+  [the_simulated_ones_that_came_closest]
+  Picture 3 came closest. One wide vessel with a natural bend runs right along the upper right edge of the dark middle and another comes close below, so the belt is not empty of vessels on those sides. The middle has a believable size and corners, the widest vessels have a believable thickness, and there are some side branches. It fails on the right side, where no bright vessel arrives and grey felt fills the belt, and at the edge, which is cut too cleanly and has hardly any loops.
+
+Picture 9 was second. It has kinked vessels, a crossing of two vessels, fine side twigs, and an irregular middle without neat onion rings all round; its capillaries are longer and more distinct than in 1, 2, 7 and 8. It fails by the fingerprint-like swirls round the middle, by bright vessels that all stop 0.35-0.6 mm away, and by dark blotches in the bed.
+
+  [refused_by_a_safeguard]
+  Nothing was refused.
+
+===== READER 5
+  real      singer     called real       95: Terminal ring of single long capillaries with dark gaps; small loop at upper left edge; arterioles and venules branch down to the ring; combs of capillaries run into them.
+  real      sacconi    called real       96: Winding arterioles with S-bends, very unequal vessel widths; ladder of parallel capillaries between two vessels above the zone; ring with a blind loop at lower left.
+  simulated pa_a_6001  called simulated  95: Vessels fade out in an even felt of short dashes; zone is a cut-out polygon hugged by concentric lines; noise in the dark middle is blotchy, too smooth.
+  simulated pa_a_2002  called simulated  95: Wide belt round a small angular zone without any arteriole or venule, only dense short dashes; vessels stop 0.3 to 0.6 mm away; blotchy noise in the middle.
+  real      terheyden  called real       95: Vessels arch round the zone and end in its ring; ring is one bright beaded capillary with loops; long parallel capillaries span from arteriole to venule; open gaps.
+  simulated na_a_6001  called simulated  95: Radial vessels dissolve in dense short dashes before the zone; angular outline with thin lines copying it; no gaps near the edge; blotchy noise in the middle.
+  simulated kb_e_2002  called simulated  90: Fingerprint of even, worm-like strokes fills a broad belt round a small hexagonal zone; no ring, no gaps; vessels stop far outside; side branches curl into circles.
+  simulated kb_e_2005  called simulated  87: Larger vessels look natural and one nearly reaches the zone, but a dull, even fingerprint of short strokes surrounds it, without gaps or bright ring; others fade out.
+  real      zheng      called real       96: Separate bright capillaries stand in black round the zone; wide wavy vessels with short side branches; mesh opens towards the middle; venule and arteriole join the ring.
+  simulated kb_e_6001  called simulated  90: Zone looks cut out, with stair-step corners and no ring; mesh is an even fingerprint up to the edge; good large vessels, but most fade out before it.
+
+  [what_tells_the_simulated_from_the_real]
+  All sizes are estimates by eye (the side of a picture is 3 mm). Strongest sign first.
+
+1. THE MESH ROUND THE VESSEL-FREE MIDDLE DOES NOT OPEN. There and should not be: in the last 0.2 to 0.6 mm before the zone, a closed carpet of short strokes, about 60 to 130 um long, all of one width and one brightness, about 30 to 45 um apart, just as dense at the edge of the zone as 1 mm away. In 7, 8 and 10 the strokes lie side by side like a fingerprint; in 3, 4 and 6 they are broken dashes, like felt. Missing: the thinning towards the zone. In the real pictures the last 0.2 to 0.3 mm look like one open layer of single capillaries that the eye can follow for 0.3 to 0.5 mm, about 50 to 150 um apart, with truly black gaps between them. To act on: lower the density steadily over the last 0.3 to 0.4 mm, keep one layer there, and join the strokes into long continuous lines. In 7, 8 and 10 this belt is also duller and finer than the rest of the picture, while in the real ones the capillaries next to the zone are among the sharpest and brightest.
+
+2. THE LARGER VESSELS DO NOT ARRIVE. Most arterioles and venules come in along the radius, get thin and fade out in the carpet 0.2 to 0.6 mm before the zone, so that a belt without any vessel of middle size surrounds it (worst in 4 and 7). In the real pictures about four to six of them go on, thinner from fork to fork, until their last branches are the ring of the zone or lie within about 0.1 to 0.15 mm of it.
+
+3. THE EDGE OF THE ZONE IS CUT OUT. An outline of straight sides and corners (3, 4, 6, 7, and stair steps at the upper left of 10) or a smooth oval (8), at which the carpet simply stops; or thin lines that copy the outline at equal distance (3, 6). Missing: one bright beaded capillary as a ring that is scalloped, with loops of about 50 to 150 um that bulge into the dark, a gap here and there, and a strand standing free in the black.
+
+4. THE MESH HAS NO RELATION TO THE VESSELS. The strokes run past arterioles and venules without visibly joining them, and look the same wherever they are. In the real pictures capillaries leave a vessel like the teeth of a comb and cross as a ladder to the next vessel of the other kind. The step between the smallest branches (about 15 to 25 um wide) and the capillaries is also too abrupt in the simulated ones, and several of their side branches are thin smooth arcs that curl into circles or end in nothing (7 at the upper middle and at the right, 4 at the left).
+
+5. THE COURSE OF THE LARGER VESSELS IS TOO SMOOTH AND TOO RADIAL (weaker; 8 and 10 are nearly right). Missing: small kinks and S-bends over 0.1 to 0.3 mm, and vessels that arch round the zone instead of pointing at it.
+
+6. THE GRAIN OF THE DARK MIDDLE, in 3, 4 and 6 only: soft blotches of about 30 to 50 um, where the real pictures have a fine grain of about 10 um. In 7, 8 and 10 this grain is right.
+
+A remark on the set and not on the look: 3, 6 and 10 show the same larger vessels, turned and mirrored, and so do 4 and 7. I noticed this on the second round, after I had made the calls. The calls and the numbers above are of the look of each picture alone, and I did not raise them for it. A reader who notices it knows those five are simulated without looking at a fine vessel, so a set should hold every simulated eye only once.
+
+  [what_real_ones_have]
+  Pictures 1, 2, 5 and 9 share these things. (a) A ring round the vessel-free middle made of single, bright, beaded capillaries, irregular, with small loops into the dark (1 at the upper left, 2 at the lower left, 5 at the right side) and places where it is open. (b) A mesh that opens towards the zone: long separate capillaries with black gaps of about 50 to 150 um, clearest in 9 at the left and right of the zone and in 1 at the right. (c) About four to six arterioles and venules that keep branching until they join the ring or nearly touch it. (d) Capillaries with a direction given by the vessels: ladders between two neighbours (2 above the zone, 5 to the left of and below it), combs that converge on a vessel (1 at the upper left). (e) All sizes between wide vessel and capillary, with many short side branches that split once or twice and then pass into the mesh. (f) Strongly unequal widths next to each other, and wavy courses with S-bends and kinks (2 at the lower left and lower middle, 9 along its wide vessels); some vessels arch round the zone (5 above it). (g) In places a dark strip of about 30 to 50 um along a wide vessel (2 at the top, 9 at the left); of this sign I am less sure. (h) A fine grain in the dark middle, in 2 with faint horizontal stripes.
+
+  [the_simulated_ones_that_came_closest]
+  Picture 8 came closest, then picture 10.
+
+Picture 8: its larger vessels pass. The wide vessel at the upper right steps down in width from fork to fork; the vessel that comes down from the top passes the zone at about 0.15 to 0.2 mm and sends branches to both sides; the zone is an oval without corners; there is a piece of bright ring at its lower edge; and the fine striped grain of the dark middle is like that of the real picture 2. With the middle covered I would have been far less sure. What gave it away: the dull, even fingerprint of short strokes round the zone, most of all at the lower left and at the right, with no black gaps, and the five or six vessels below and to the right of the zone that fade out in it.
+
+Picture 10: a wide vessel curves past the zone at about 0.1 mm and goes on, neighbours differ strongly in width, there are many side branches, and the grain is right. What gave it away: the cut-out outline with stair-step corners at the upper left, no ring, and the fingerprint mesh at full density up to the edge.
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the ten pictures, with the file tool, and judged by eye; no script, no measuring, no file written.
+
+===== READER 6
+  simulated kb_e_2005  called simulated  96: Larger vessels fade out 0.2 to 0.3 mm before the middle; fingerprint of even parallel ridges between them; the middle a smooth oval without one vessel tracing its edge.
+  simulated pa_a_2005  called simulated  95: Below the middle most branches stop 0.4 mm short, leaving a wide belt of even fine grain; smooth oval edge; beside it three straight parallel dashes; no bordering vessel.
+  simulated na_a_2002  called simulated  80: Kinked larger vessels and an uneven mesh look right; but most branches stop 0.3 to 0.5 mm short, and curled, crowded ridges run up to a very small, soft-edged middle.
+  simulated kb_e_2002  called simulated  96: A fingerprint of equal, parallel, swirling ridges fills the field; larger vessels stop 0.2 to 0.6 mm from the small round middle, whose edge is only cut-off ridges.
+  real      sacconi    called real       96: Arterioles and venules reach the edge of the middle and join a distinct bordering capillary with corners, hooks and gaps; long single strands beside it; natural, unequal bends.
+  simulated na_a_2005  called simulated  92: Smooth egg-shaped middle with thin concentric lines, no bordering vessel; branches dissolve into even grain 0.2 to 0.4 mm short of it; mesh densest where it should open up.
+  real      terheyden  called real       97: Several larger vessels run to the edge of the middle; one beaded capillary borders it, with tiny loops and a hairpin; twigs of graded width link neighbouring vessels.
+  real      singer     called real       95: Many-cornered middle bounded by nearly straight single strands, one bridging a corner; vessels reach it; a fan of long capillaries links two larger vessels; branches interlock.
+  simulated kb_e_6001  called simulated  92: Plausible larger vessels, and a middle of natural size; but a fingerprint of parallel ridges everywhere, ending at the middle like a cut-out, no bordering vessel, and dim grey patches.
+  real      zheng      called real       95: Winding wide vessels narrow in steps right up to the middle and feed its bordering capillaries; separate arcs with black gaps round it; black margins along wide vessels.
+
+  [what_tells_the_simulated_from_the_real]
+  All sizes are estimates by eye (300 pixels of the picture taken as 1 mm); nothing was measured. Strongest sign first.
+
+1. The belt round the middle. In all six simulated pictures most of the larger vessels stop or dissolve 0.2 to 0.6 mm before the edge of the vessel-free middle. What is left is a belt in which nothing is brighter or wider than the mesh. In the real ones about five to eight separate small vessels keep their line and their brightness to within about 0.05 mm of the edge. To do: carry the small arterioles and venules on to the edge, narrowing step by step to capillary width, and let them end in the bordering capillary at a T or a Y.
+
+2. The edge itself. Missing: one bordering capillary that can be followed as a line of its own nearly all the way round, made of arcs of 0.1 to 0.3 mm that meet in corners where a small vessel comes in, with a black gap of 0.04 to 0.08 mm behind it before the next strand. There and should not be: a smooth oval (1, 2, 6), a small round hole (3, 4) or a notched cut-out (9) against which the mesh simply ends at full density, with thin, dim, closely packed concentric or radial lines about 0.035 mm apart.
+
+3. The fine mesh is a fingerprint. Short parallel ridges of one width, one brightness and one spacing (about 0.035 to 0.04 mm from centre to centre) run together in swirls over 0.2 to 0.5 mm, with few junctions and few closed loops. This is strongest in 1, 4 and 9 and weaker in 3; in 2 and 6 it is more an even fine grain. Real mesh has closed loops of very unequal size side by side (black holes of about 0.02 to 0.1 mm), strands of unequal brightness, and a direction that changes from loop to loop.
+
+4. The mesh changes the wrong way towards the middle. In the simulated pictures it becomes finer, denser and more even there. In the real ones it opens up over the last 0.2 to 0.3 mm into longer single strands 0.05 to 0.08 mm apart with black between them.
+
+5. The class of vessels between branch and mesh is missing. Real pictures have many connecting vessels 0.2 to 0.5 mm long, a little wider and brighter than the mesh, often several side by side, which leave one larger vessel at a steep angle and can be followed to the next one, so that the field is divided into compartments of 0.3 to 0.6 mm. In the simulated ones side twigs leave and vanish in the texture after 0.1 to 0.3 mm, neighbouring trees are hardly linked, and some branches run side by side for 0.6 to 1 mm without any exchange (1, 2, 6).
+
+6. Dim grey patches of 0.2 to 0.5 mm in which the mesh is evenly grey and without contrast (clear in 1, 4 and 9, weaker in 3). The four real pictures have black gaps everywhere.
+
+7. The larger vessels are too smooth: even arcs that keep one width, without a kink at a branching. Real ones bend at a branching and are narrower after it, and many have a black margin of 0.04 to 0.06 mm at their side (clear in 5, 7 and 10). In the simulated ones the mesh mostly touches the wall; 3 has such margins in places.
+
+  [what_real_ones_have]
+  Seen in 5, 7, 8 and 10, which are only four pictures:
+- Larger vessels that come in from all sides, interlock, and can be followed to the edge of the vessel-free middle, narrowing in steps at each branching.
+- A distinct bordering capillary, slightly beaded, many-cornered rather than round, with small irregularities: a hairpin and tiny loops (7), hooks and a gap (5), a straight strand bridging a corner (8), separate concentric arcs with black gaps between them (10).
+- A mesh that opens towards the middle into long single strands, either along the edge (right of the middle in 5, upper left in 10) or running in towards it.
+- A full range of widths, from wide vessel to branch to connecting twig to capillary, with no jump from branch to mesh.
+- Fans and ladders of long, nearly parallel capillaries between two larger vessels (lower left of the middle in 8, above the middle in 5 and 7), each of which can be followed from one vessel to the other.
+- Loops of unequal size and strands of unequal brightness, black gaps everywhere, and black margins along many of the wide vessels.
+- Bends that differ from vessel to vessel: some nearly straight, some strongly winding.
+- A middle about 0.65 to 0.8 mm across. The simulated ones were about 0.4 mm (3, 4), 0.5 mm (1, 2, 6) and 0.75 mm (9). A small middle occurs in healthy eyes, so I did not count size alone as a sign.
+
+  [the_simulated_ones_that_came_closest]
+  Picture 3 came closest, clearly ahead of the rest. At the first look I held it possible that it was a real eye with a small vessel-free middle. Its mesh is uneven, with some real-looking loops and strands of unequal brightness, its larger vessels have kinks and in places a black margin, and on the right side of the middle one or two separate strands follow the edge as they do in a real eye. What gave it away: most branches stop 0.3 to 0.5 mm short, the ridges curl and crowd round the middle, and on the left and below the edge is only the end of the mesh.
+
+Picture 9 is second, for its larger vessels and for the size and uneven outline of its middle, not for its mesh: the fingerprint gives it away at once. By the mesh alone, 6 would be second to 3.
+
+Two things that whoever scores this should know:
+(a) The set is not fully blind. I saw by eye that 1, 2 and 6 show the same larger vessels, turned and mirrored, with different fine vessels between them, and that 3 and 4 also show one eye, turned by a quarter. My calls on 1, 2, 4 and 6 rest on the signs above and do not need this. For 3 it matters: the 80 is my estimate of what the picture says by itself, and with the match to 4 I would be near certain. I cannot fully unsee the match, so treat the number for 3 with care, and give a reader each eye only once.
+(b) This session showed me the project's general notes, which describe the simulation. They say nothing about these pictures or which is which.
+
+  [refused_by_a_safeguard]
+  Nothing was refused. All ten pictures opened at every look. I looked at each at least twice and at eight of them (all but 1 and 4) a third time, opened nothing else, ran no program and wrote no file.

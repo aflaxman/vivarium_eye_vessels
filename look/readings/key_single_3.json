@@ -1,0 +1,106 @@
+[
+ {
+  "reader": 1,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w10_2003",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 1,
+  "is": "real",
+  "name": "zheng",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w10_2004",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 1,
+  "is": "real",
+  "name": "singer",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 1,
+  "is": "simulated",
+  "name": "new_vessels_old_camera_6001",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 6,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w10_12",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 7,
+  "picture": 1,
+  "is": "simulated",
+  "name": "old_vessels_new_camera_12",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 8,
+  "picture": 1,
+  "is": "simulated",
+  "name": "old_vessels_new_camera_2006",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 9,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w10_6001",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 10,
+  "picture": 1,
+  "is": "simulated",
+  "name": "old_vessels_new_camera_6001",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 11,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w10_2008",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 12,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w10_2006",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 13,
+  "picture": 1,
+  "is": "simulated",
+  "name": "new_vessels_old_camera_2006",
+  "turn": 2,
+  "mirror": false
+ }
+]

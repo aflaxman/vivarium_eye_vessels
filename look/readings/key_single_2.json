@@ -1,0 +1,66 @@
+[
+ {
+  "reader": 1,
+  "picture": 1,
+  "is": "simulated",
+  "name": "package_2006",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w8_11",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 1,
+  "is": "simulated",
+  "name": "package_6001",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w5_6001",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w8_2004",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 6,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w5_2007",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 7,
+  "picture": 1,
+  "is": "simulated",
+  "name": "package_12",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 8,
+  "picture": 1,
+  "is": "simulated",
+  "name": "w8_2008",
+  "turn": 3,
+  "mirror": false
+ }
+]

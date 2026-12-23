@@ -685,9 +685,15 @@ def test_surfaces_that_lack_a_surface_of_the_preset_are_refused_by_the_slab(
 # ----------------------------------------------------------------------------
 # the border: a field has to lie in its network
 # ----------------------------------------------------------------------------
-def test_the_border_of_the_six_presets() -> None:
-    """Eight A-scans and three sigmas of the beam: 86 to 161 um."""
-    in_um = {name: round(border_um(device)) for name, device in PRESETS.items()}
+def test_the_border_of_the_presets() -> None:
+    """Eight A-scans and three sigmas of the beam: 86 to 161 um with the beam of a
+    device, 8.6 um. The preset that was matched to published pictures has a beam of its
+    own, and its border by the same rule."""
+    in_um = {
+        name: round(border_um(device))
+        for name, device in PRESETS.items()
+        if name != "plex_3mm_matched"
+    }
 
     assert in_um == {
         "angiovue_3mm": 90,
@@ -699,7 +705,8 @@ def test_the_border_of_the_six_presets() -> None:
     }
     for device in PRESETS.values():
         pitch_um = 1000.0 * device.field_mm / device.a_scans
-        assert border_um(device) == pytest.approx(8 * pitch_um + 3 * 8.6 / 2.3548)
+        beam_um = 8.6 if device.name in in_um else device.beam_fwhm_um
+        assert border_um(device) == pytest.approx(8 * pitch_um + 3 * beam_um / 2.3548)
         # the fine grid of a scene ends eight A-scans beyond the field, inside the border
         assert 8 * pitch_um < border_um(device) < 1000.0 * 0.4
     wider = preset("angiovue_3mm", beam_fwhm_um=17.2)

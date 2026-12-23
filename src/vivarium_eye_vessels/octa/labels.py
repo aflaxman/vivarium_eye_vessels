@@ -73,10 +73,17 @@ in the B-scan as it was taken.
   line follows the first, and the kind of a pixel is that of the vessel which the
   first volume has there or nearest.
 - A scan in which no A-scan is displaced has one part, which is drawn as the eye lies.
+  In a scan with a drift of the eye the parts are many, and most are one B-scan wide or
+  a few. They are the same labels: every pixel of a line has the piece that the first
+  volume has there, and a vessel across the B-scans is drawn as jagged as the picture
+  shows it. How many parts a picture has costs little time: all of them are drawn
+  at once, each piece in the window of each part that can show it.
 
 For the displaced A-scans the depth cells are laid under the beam again, in the parts
 of the fine grid that they read, as the acquisition does it; the other A-scans have
-what the scene keeps for the beam of the shot.
+what the scene keeps for the beam of the shot. A volume that is mostly displaced
+(:func:`~vivarium_eye_vessels.octa.acquire.mostly_displaced`) reads the whole grid once,
+every A-scan at its place, and the scene keeps nothing of it.
 
 **The labels** (``LABELS`` has the type, the unit and the definition of each; in a name
 ``<slab>`` stands for the name of a slab and ``<n>`` for a bed, 0 to 4):
@@ -132,15 +139,29 @@ over the unit V of the shot, smoothed as the picture is. What a scan leaves of t
 flow is the factor that the composition applies for its reflectance
 (:func:`~vivarium_eye_vessels.octa.compose.flow_factor`, with the reflectance that the
 record holds), the gain of the dark line of the B-scan, and nothing in a B-scan that a
-blink took. The level theta is what hides a vessel at a place: the level that the
-static noise of the slab stays below there in 97.5 of 100 scans, and not below one grey
-level above the black of the shot, before its display gain. The level of the noise is
-that of the composition (:func:`~vivarium_eye_vessels.octa.compose.static_noise`, with
-a number in the place of each of its random fields), for the background setting and
-the reflectance of the scan as the record of the shot has them; a fine pixel has the
-level of its A-scan, and a B-scan that a blink took has no noise. The ridge of a pixel
-is e at the nearest pixel of a centre line of the slab, the lines as the first volume
-read them. With g the flow gain of the slab,
+blink took.
+
+Two forms of a preset act on what a vessel is expected to show. Where the rule of a
+slab has a ``fade``, the signal of a depth cell in c is what the fade leaves of it in
+that slab; what the cells above a slab show for its tail has no fade, as in the
+picture. Where a preset has ``gaps``, the signal of a cell is what they leave of it in
+the mean of all scans, 1 - (1 - ``left``) x the share of all places that lie in a gap
+there (:func:`~vivarium_eye_vessels.octa.acquire.share_in_gaps`, with the looks of blood
+that the 3 x 3 A-scans about a place have in the eye), and never where the gaps of this
+scan lie. So a label goes on where the picture has a gap; and a vessel of which the gaps
+take so much that its mean lies below the level is not in the label, though it can stand
+above the level between its gaps. A third form, the drift of the eye, acts on where the
+A-scans read, as every displacement does.
+
+The level theta is what hides a vessel at a place: the level that the static noise of
+the slab stays below there in 97.5 of 100 scans, and not below one grey level above the
+black of the shot, before its display gain. The level of the noise is that of the
+composition (:func:`~vivarium_eye_vessels.octa.compose.static_noise`, with a number in
+the place of each of its random fields), for the background setting and the reflectance
+of the scan as the record of the shot has them; a fine pixel has the level of its
+A-scan, and a B-scan that a blink took has no noise. The ridge of a pixel is e at the
+nearest pixel of a centre line of the slab, the lines as the first volume read them.
+With g the flow gain of the slab,
 
     seen     g x ridge >= theta, and in a slab from which the device removes
              projections also ridge > what the removal compares it with: the residue
@@ -152,17 +173,18 @@ so a vessel is in the label if its ridge is expected to stand above the level, a
 wide as its expected cross-section is at half height. Under a shadow that takes the
 expected value of a vessel below the level, the vessel is not visible, and no policy
 that asks whether a vessel is seen draws it. The weight of the tail is that of the
-composition (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`): one number, or
-by the calibre of the vessel above, which a volume reads through its shifts; for a scan
+composition (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`): one number, or by
+the calibre of the vessel above, which a volume reads through its shifts; for a scan
 with displaced A-scans it is the mean over the volumes. The label does not follow what
 the software of a device takes away after the composition (row offsets, a local
-background), nor the bright lines of a scan, which lift tissue and vessel towards free
-flow alike and are marked by ``bright_lines``. The level is not taken below a
-thousandth of V. That floor is for the shots in which one grey level above the black is
-no level above 0: where the black of a shot lies a grey level or more below 0, which
-the black shift of a scan can bring about, and where the white of a display lies next
-to its black. Without it a vessel whose blood is at rest would stand at its level
-there, and the ratio of a ridge to its level could not be read.
+background, whether of the picture as it is or held at ``background_most``, and the
+wide background of ``background_wide``), nor the bright lines of a scan, which lift
+tissue and vessel towards free flow alike and are marked by ``bright_lines``.
+The level is not taken below a thousandth of V. That floor is for the shots in which one
+grey level above the black is no level above 0: where the black of a shot lies a grey
+level or more below 0, which the black shift of a scan can bring about, and where the
+white of a display lies next to its black. Without it a vessel whose blood is at rest
+would stand at its level there, and the ratio of a ridge to its level could not be read.
 
 The labels read the record of a shot and none of its noise. Two scans of a scene with
 the same settings have the same labels, but for what the seed of a scan puts into its
@@ -243,7 +265,7 @@ from __future__ import annotations
 import functools
 import math
 import re
-from collections.abc import Callable, Hashable, Mapping, Sequence
+from collections.abc import Callable, Hashable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from numbers import Integral, Real
 from typing import Any, NamedTuple, TypeVar
@@ -258,6 +280,7 @@ from skimage.morphology import skeletonize
 from vivarium_eye_vessels.octa import compose, raster
 from vivarium_eye_vessels.octa.acquire import (
     FAST_AXES,
+    GAP_REACH_CELLS,
     Shot,
     beam_sigmas_px,
     beam_um,
@@ -265,9 +288,15 @@ from vivarium_eye_vessels.octa.acquire import (
     ends_of_filter,
     grey_levels,
     looks_seen,
+    mostly_displaced,
+    share_in_gaps,
 )
-from vivarium_eye_vessels.octa.compose import _MOST_SIGMA_PX
-from vivarium_eye_vessels.octa.presets import Preset, looks_gain, plateau_gain
+from vivarium_eye_vessels.octa.presets import (
+    _MOST_SIGMA_PX,
+    Preset,
+    looks_gain,
+    plateau_gain,
+)
 from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import (
     A_SCANS_BEYOND,
@@ -312,8 +341,12 @@ _SAME_GAIN = 1e-5
 # A line is drawn with the pieces that can reach a part of a picture: those whose box,
 # grown by this many pixels, meets it.
 _BESIDE_A_LINE_PX = 1.0
+# The pairs of a piece and a band of rows of a picture that are asked at a time whether
+# the band can show the piece.
+_PAIRS_AT_A_TIME = 1 << 20
 
 _Made = TypeVar("_Made")
+_Blood = TypeVar("_Blood")
 
 
 # ----------------------------------------------------------------------------
@@ -456,9 +489,11 @@ LABELS: dict[str, dict[str, str]] = {
         "The vessels of the slab whose ridge is expected to stand above the level "
         "that hides a vessel in this scan, each as wide as its expected "
         "cross-section is at half height: the most that the scan can show of the "
-        "slab. It is not what a grader draws of a picture, who marks less: the "
-        "labels that imitate a grader are those of the policies. Computed from the "
-        "network and the record of the scan, not from the picture.",
+        "slab, but for a vessel of which the gaps of a preset take so much that it "
+        "stands above the level between them alone. It is not what a grader draws of "
+        "a picture, who marks less: the labels that imitate a grader are those of the "
+        "policies. Computed from the network and the record of the scan, not from the "
+        "picture.",
     ),
     "visible_kind_<slab>": _entry(
         "uint8",
@@ -998,15 +1033,22 @@ def _chains(scene: Scene, drawn: np.ndarray) -> np.ndarray:
     return chain
 
 
-def _reaches(vessels: _Vessels, slab: Any, row: np.ndarray, column: np.ndarray) -> np.ndarray:
-    """Whether the lumen of every piece reaches a slab of a scene where a scan shows
-    its middle, at the fine pixels of the field (``row``, ``column``): whether a depth
-    cell of the lumen belongs to the slab at the A-scan of that pixel."""
+def _reaches(
+    vessels: _Vessels,
+    slab: Any,
+    row: np.ndarray,
+    column: np.ndarray,
+    pieces: np.ndarray | slice = slice(None),
+) -> np.ndarray:
+    """Whether the lumen of each of some ``pieces``, by default of every piece, reaches a
+    slab of a scene where a scan shows its middle, at the fine pixels of the field
+    (``row``, ``column``): whether a depth cell of the lumen belongs to the slab at the
+    A-scan of that pixel."""
     scan = (row // FINE_PER_A_SCAN, column // FINE_PER_A_SCAN)
     return (
-        vessels.drawable
-        & (vessels.highest < slab.end[scan])
-        & (vessels.lowest >= slab.first[scan])
+        vessels.drawable[pieces]
+        & (vessels.highest[pieces] < slab.end[scan])
+        & (vessels.lowest[pieces] >= slab.first[scan])
     )
 
 
@@ -1090,29 +1132,103 @@ def _on_fine_grid(a_scan_map: np.ndarray) -> np.ndarray:
 
 def _cells_of_parts(
     scene: Scene,
-) -> tuple[dict[Any, Any], dict[Any, tuple[np.ndarray, np.ndarray]]]:
+) -> tuple[dict[Any, Any], dict[Any, tuple[np.ndarray, np.ndarray]], dict[Any, str]]:
     """The runs of depth cells that the labels read: for every slab of the preset its
     own cells, and for a slab that does not begin at the inner surface the cells above
     its top as well, under ``("above", name)``.
 
-    Returns the key of the run of each, and by key the first cell of a run and the
-    first cell below it at every A-scan. Two runs of the same cells have one key: the
-    cells above the deep slab of a device are those of its superficial slab.
+    Returns the key of the run of each, by key the first cell of a run and the first
+    cell below it at every A-scan, and by the keys of the runs that a fade acts on the
+    name of their slab. Two runs of the same cells have one key: the cells above the
+    deep slab of a device are those of its superficial slab. The cells of a slab with a
+    fade are a run of their own, because the slab shows them otherwise than whatever
+    else holds them.
     """
     top = np.full((scene.grid.a_scans, scene.grid.a_scans), scene.grid.k_top, dtype=np.int16)
     key_of: dict[Any, Any] = {}
     runs: dict[Any, tuple[np.ndarray, np.ndarray]] = {}
+    faded: dict[Any, str] = {}
 
-    def enter(part: Any, first: np.ndarray, end: np.ndarray) -> None:
-        key = (first.tobytes(), end.tobytes())
+    def enter(part: Any, first: np.ndarray, end: np.ndarray, *of_its_own: str) -> None:
+        key = (first.tobytes(), end.tobytes(), *of_its_own)
         key_of[part] = key
         runs.setdefault(key, (first, end))
+        for name in of_its_own:
+            faded[key] = name
 
     for name, slab in scene.slabs.items():
-        enter(name, slab.first, slab.end)
+        fades = scene.preset.slabs[name].fade[0] > 0
+        enter(name, slab.first, slab.end, *([name] if fades else []))
         if scene.preset.slabs[name].top[0] != _INNER_SURFACE:
             enter(("above", name), top, slab.first)
-    return key_of, runs
+    return key_of, runs, faded
+
+
+def _left_by_fade(scene: Scene, name: str, k: int) -> np.ndarray:
+    """What the fade of a slab leaves of the signal of a depth cell at every A-scan, as
+    32-bit numbers."""
+    left = scene.slabs[name].left_by_fade(k, scene.preset.slabs[name].fade)
+    return left.astype(np.float32)
+
+
+def _with_the_blood_about(
+    numbers: Sequence[int],
+    read: Callable[[int], _Made],
+    blood_of: Callable[[_Made], _Blood],
+) -> Iterator[tuple[int, _Made, list[_Blood]]]:
+    """Depth cells one after the other from the top down, each by its number, with what
+    ``read`` makes of it and with what ``blood_of`` takes from that of every cell of the
+    list that lies no more than ``GAP_REACH_CELLS`` above or below it, itself among them.
+    Every cell is read once. Of a cell that was handed on nothing is held here but its
+    blood, and that as long as a cell that is still to come lies so near to it."""
+    ahead_of_us: dict[int, _Made] = {}
+    blood: dict[int, _Blood] = {}
+    for place, k in enumerate(numbers):
+        for near in numbers[place : place + GAP_REACH_CELLS + 1]:
+            if near - k <= GAP_REACH_CELLS and near not in blood:
+                ahead_of_us[near] = read(near)
+                blood[near] = blood_of(ahead_of_us[near])
+        yield k, ahead_of_us.pop(k), [
+            blood[near] for near in blood if abs(near - k) <= GAP_REACH_CELLS
+        ]
+        for passed in [near for near in blood if near <= k - GAP_REACH_CELLS]:
+            del blood[passed]
+
+
+def _left_by_gaps(preset: Preset, blood: Sequence[np.ndarray]) -> np.ndarray:
+    """What the gaps of thin vessels leave of the signal of a depth cell in the mean of
+    all scans, at every pixel of a part of the fine grid: 1 - (1 - ``left``) x the share
+    of all places that lie in a gap there (:func:`~vivarium_eye_vessels.octa.acquire.
+    share_in_gaps`), as 32-bit numbers. ``blood`` are the looks of blood in the cells
+    about it. ``preset`` is one with gaps."""
+    assert preset.gaps is not None
+    share = share_in_gaps(blood, preset.gaps, FINE_PER_A_SCAN)
+    return (1.0 - (1.0 - preset.gaps.left) * share).astype(np.float32)
+
+
+def _cells_under_beam(
+    scene: Scene, sigma_px: tuple[float, float]
+) -> Iterator[tuple[int, np.ndarray, np.ndarray, np.ndarray]]:
+    """The depth cells of a scene that hold lumen, from the top down, each under the beam
+    on the whole fine grid: its number and the three maps of
+    :func:`~vivarium_eye_vessels.octa.acquire.cell_under_beam`, the signal for a preset
+    with gaps times what the gaps leave of it in the mean. Of a preset without them no
+    map stands here beside the cell that was handed on."""
+    preset = scene.preset
+    numbers = (scene.grid.k_top + np.flatnonzero(scene.occupied)).tolist()
+
+    def read(k: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        return cell_under_beam(scene.cell(k), sigma_px, preset.overlap_b)
+
+    if preset.gaps is None:
+        for k in numbers:
+            yield (k, *read(k))
+        return
+    for k, maps, blood in _with_the_blood_about(numbers, read, lambda maps: maps[2]):
+        of_cell = maps[0] * _left_by_gaps(preset, blood)
+        yield k, of_cell, *maps[1:]
+        # nothing of this cell stands here while the next is read
+        del of_cell, maps, blood
 
 
 def _sigmas_on_grid(preset: Preset, beam_fwhm_um: float, volume: int) -> tuple[float, float]:
@@ -1123,8 +1239,93 @@ def _sigmas_on_grid(preset: Preset, beam_fwhm_um: float, volume: int) -> tuple[f
     return (across, along) if FAST_AXES[volume] == "x" else (along, across)
 
 
+class _Tiles(NamedTuple):
+    """The picture as one volume of a scan read it, cut into tiles: rectangles of A-scans
+    that read with one shift, each A-scan in one of them.
+
+    ``rows`` and ``columns`` hold the first A-scan of every tile along either axis and
+    the one after its last, and ``shift`` its shift: whole fine pixels along x and along
+    y. An A-scan with the shift (sx, sy) read the eye sx fine columns to the right of its
+    own place and sy fine rows above it: in such a tile a picture shows the eye sx fine
+    columns further left and sy fine rows further down than it lies. The tiles of one
+    shift are one part of the picture, and ``part`` numbers the shifts: the shift (0, 0)
+    first where an A-scan has it, then the others by their two numbers. The tiles stand
+    band by band from the top down and from left to right within a band, a band being a
+    run of rows of which each reads as the one above it: ``band`` holds the first tile of
+    every band and, behind them, the number of the tiles. A volume without a displaced
+    A-scan has one tile.
+    """
+
+    rows: np.ndarray
+    columns: np.ndarray
+    shift: np.ndarray
+    part: np.ndarray
+    band: np.ndarray
+
+    @property
+    def still(self) -> bool:
+        """Whether no A-scan of the volume is displaced."""
+        return not self.shift.any()
+
+    def pixels(self, scans: int, pixels: int) -> tuple[np.ndarray, np.ndarray]:
+        """The first pixel of every tile on a grid over the field of ``scans`` A-scans
+        that has ``pixels`` pixels a side, and the one after its last, each as a column
+        and a row. A pixel is of the A-scan that holds its centre; a picture with fewer
+        pixels than A-scans can have a tile that holds none."""
+        of_centre = ((np.arange(pixels) + 0.5) * scans / pixels).astype(np.intp)
+        edge = np.searchsorted(np.minimum(of_centre, scans - 1), np.arange(scans + 1))
+        first, last = (
+            np.column_stack([edge[self.columns[:, at]], edge[self.rows[:, at]]])
+            for at in (0, 1)
+        )
+        return first, last
+
+
+def _tiles(shift: np.ndarray) -> _Tiles:
+    """The tiles of the picture of a volume whose A-scans have the shifts ``shift``."""
+    scans = len(shift)
+    as_above = (shift[1:] == shift[:-1]).all(axis=(1, 2))
+    top = np.append(0, 1 + np.flatnonzero(~as_above))
+    of_band = shift[top]
+    begins = np.ones(of_band.shape[:2], dtype=bool)
+    begins[:, 1:] = (of_band[:, 1:] != of_band[:, :-1]).any(axis=-1)
+    number, left = np.nonzero(begins)
+    # a tile ends where the next one of its band begins, and the last with the picture
+    right = np.append(left[1:], 0)
+    right[right == 0] = scans
+    of_tile = of_band[number, left]
+    found, part = np.unique(of_tile, axis=0, return_inverse=True)
+    in_order = np.argsort(found.any(axis=1), kind="stable")
+    place = np.empty(len(found), dtype=np.intp)
+    place[in_order] = np.arange(len(found))
+    return _Tiles(
+        rows=np.column_stack([top, np.append(top[1:], scans)])[number],
+        columns=np.column_stack([left, right]),
+        shift=of_tile,
+        part=place[part.reshape(-1)],
+        band=np.append(np.flatnonzero(left == 0), len(left)),
+    )
+
+
+def _read_through(fine_map: np.ndarray, tiles: _Tiles, margin_px: int) -> np.ndarray:
+    """A map of the fine grid of a scene, which reaches ``margin_px`` fine pixels beyond
+    the field on every side, as a volume acquired it: over the field alone, every fine
+    pixel of an A-scan read at the place to which the A-scan is displaced."""
+    side = fine_map.shape[0] - 2 * margin_px
+    acquired = np.empty((side, side), dtype=fine_map.dtype)
+    rows, columns = FINE_PER_A_SCAN * tiles.rows, FINE_PER_A_SCAN * tiles.columns
+    for (top, bottom), (left, right), (sx, sy) in zip(
+        rows.tolist(), columns.tolist(), tiles.shift.tolist()
+    ):
+        down, across = margin_px - sy, margin_px + sx
+        acquired[top:bottom, left:right] = fine_map[
+            top + down : bottom + down, left + across : right + across
+        ]
+    return acquired
+
+
 def _seen(
-    scene: Scene, beam_fwhm_um: float, volume: int
+    scene: Scene, beam_fwhm_um: float, volume: int, tiles: _Tiles | None = None
 ) -> dict[Any, tuple[np.ndarray, np.ndarray]]:
     """What the A-scans of one volume would see of every slab at every fine pixel,
     under a beam of the width ``beam_fwhm_um`` and without a displacement.
@@ -1134,22 +1335,35 @@ def _seen(
     largest noise-free signal over the cells that are seen, and the looks that are
     seen in them, not above ``looks_max``. They are worked out cell by cell from the
     top as the projection of the acquisition works them out at the A-scans, with the
-    cells of a slab at a fine pixel those of its A-scan.
+    cells of a slab at a fine pixel those of its A-scan. The signal of a cell is what
+    the fade of the slab leaves of it, and what the gaps of thin vessels leave of it in
+    the mean of all scans.
+
+    With ``tiles`` it is what the A-scans of a displaced volume saw: the maps are those
+    of the field alone, every fine pixel read at the place to which its A-scan is
+    displaced, with the cells and the fade of a slab those of the A-scan where it stands
+    in the picture, as the acquisition reads them.
     """
     grid, preset = scene.grid, scene.preset
     sigma_px = _sigmas_on_grid(preset, beam_fwhm_um, volume)
-    key_of, runs = _cells_of_parts(scene)
+    side = FINE_PER_A_SCAN * grid.a_scans
+    shape = grid.shape if tiles is None else (side, side)
+    of_a_scans = _on_fine_grid if tiles is None else _per_fine_pixel
+    key_of, runs, faded = _cells_of_parts(scene)
     bounds = {
         key: (int(first.min()), int(first.max()), int(end.min()), int(end.max()))
         for key, (first, end) in runs.items()
     }
-    signal = {key: np.zeros(grid.shape, dtype=np.float32) for key in runs}
-    looks = {key: np.zeros(grid.shape, dtype=np.float32) for key in runs}
-    above = np.zeros(grid.shape)
+    signal = {key: np.zeros(shape, dtype=np.float32) for key in runs}
+    looks = {key: np.zeros(shape, dtype=np.float32) for key in runs}
+    above = np.zeros(shape)
     # Every map of a cell is let go when it was read for the last time, so that nothing
     # of a cell stands in memory beside the next one under the beam.
-    for k in (grid.k_top + np.flatnonzero(scene.occupied)).tolist():
-        of_cell, lumen, weighted = cell_under_beam(scene.cell(k), sigma_px, preset.overlap_b)
+    for k, of_cell, lumen, weighted in _cells_under_beam(scene, sigma_px):
+        if tiles is not None:
+            of_cell = _read_through(of_cell, tiles, grid.margin_px)
+            lumen = _read_through(lumen, tiles, grid.margin_px)
+            weighted = _read_through(weighted, tiles, grid.margin_px)
         of_lumen = np.zeros_like(weighted)
         np.divide(weighted, lumen, out=of_lumen, where=lumen > _LEAST_LUMEN)
         del weighted
@@ -1165,15 +1379,36 @@ def _seen(
                 picked = seen
                 if not (most_first <= k < least_end):
                     # the run holds the cell at some A-scans and not at others
-                    picked = seen & _on_fine_grid((first <= k) & (k < end))
-                np.maximum(signal[key], np.where(picked, of_cell, 0.0), out=signal[key])
+                    picked = seen & of_a_scans((first <= k) & (k < end))
+                shown = of_cell
+                if key in faded:
+                    shown = of_cell * of_a_scans(_left_by_fade(scene, faded[key], k))
+                np.maximum(signal[key], np.where(picked, shown, 0.0), out=signal[key])
                 looks[key] += np.where(picked, are_seen, 0.0)
-                del picked
+                del picked, shown
         del of_cell, are_seen, seen
     if math.isfinite(preset.looks_max):
         for key in runs:
             np.minimum(looks[key], preset.looks_max, out=looks[key])
     return {part: (signal[key], looks[key]) for part, key in key_of.items()}
+
+
+def _lumen_through(scene: Scene, tiles: _Tiles) -> dict[str, np.ndarray]:
+    """The lumen of every slab of a scene on the fine pixels of the field as a displaced
+    volume acquired it, times 255: the largest cover over the cells that the slab has at
+    the A-scan where it stands in the picture, read at the place to which the A-scan is
+    displaced."""
+    grid = scene.grid
+    side = FINE_PER_A_SCAN * grid.a_scans
+    lumen = {name: np.zeros((side, side), dtype=np.uint8) for name in scene.slabs}
+    for k in (grid.k_top + np.flatnonzero(scene.occupied)).tolist():
+        cover = _read_through(scene.cell(k).cover, tiles, grid.margin_px)
+        for name, slab in scene.slabs.items():
+            inside = slab.holds(k)
+            if inside.any():
+                in_slab = np.where(_per_fine_pixel(inside), cover, np.uint8(0))
+                np.maximum(lumen[name], in_slab, out=lumen[name])
+    return lumen
 
 
 def _tabled_up_to(most_seen: float, looks_max: float) -> float:
@@ -1206,43 +1441,11 @@ def _gain_table(
 # ----------------------------------------------------------------------------
 # through the scan: what the displaced A-scans of a volume read
 # ----------------------------------------------------------------------------
-class _Parts(NamedTuple):
-    """The parts of a picture in which the A-scans of one volume read alike.
-
-    ``shifts`` holds the shifts that A-scans of the volume have, each once: whole fine
-    pixels along x and along y, the shift (0, 0) first where an A-scan has it.
-    ``of_scan`` holds for every A-scan of the field the place of its shift in that
-    list. An A-scan with the shift (sx, sy) read the eye sx fine columns to the right
-    of its own place and sy fine rows above it: in its part a picture shows the eye
-    sx fine columns further left and sy fine rows further down than it lies.
-    """
-
-    shifts: np.ndarray
-    of_scan: np.ndarray
-
-    @property
-    def still(self) -> bool:
-        """Whether no A-scan of the volume is displaced."""
-        return len(self.shifts) == 1 and not self.shifts[0].any()
-
-
-def _parts(shift: np.ndarray) -> _Parts:
-    """The parts of a picture in which the A-scans of a volume with the shifts
-    ``shift`` read alike."""
-    found, number = np.unique(shift.reshape(-1, 2), axis=0, return_inverse=True)
-    number = number.reshape(shift.shape[:2])
-    at_rest = np.flatnonzero(~found.any(axis=1))
-    if len(at_rest) and at_rest[0] != 0:
-        order = np.concatenate([at_rest, np.delete(np.arange(len(found)), at_rest)])
-        place = np.empty(len(order), dtype=np.intp)
-        place[order] = np.arange(len(order))
-        found, number = found[order], place[number]
-    return _Parts(found, number)
-
-
 class _Displaced(NamedTuple):
     """What the displaced A-scans of one volume of a scan read of a scene, at each of
-    the sixteen fine pixels of each.
+    the sixteen fine pixels of each. It is made of a volume of which half of the A-scans
+    or fewer are displaced; of one that is mostly displaced every A-scan is read alike
+    (:func:`_seen` and :func:`_lumen_through`, through the tiles of the volume).
 
     ``row`` and ``column`` name those fine pixels of the field and ``at`` the fine
     pixels of the grid of the scene that they read, row and column. By the key of a
@@ -1304,6 +1507,9 @@ def _read_displaced(
     the fine grid that they read with as many fine pixels about them as the filter of
     the beam reaches, so that the maps are there what they are on the whole grid; the
     looks that are seen are counted from the top as for a scan without a displacement.
+    For a preset with gaps a part reaches one A-scan further to every side: what the
+    gaps leave of a vessel at a place follows from the looks of blood in the A-scans
+    about that place, as they lie in the eye.
     """
     moved = (shift != 0).any(axis=-1)
     if not moved.any():
@@ -1311,7 +1517,8 @@ def _read_displaced(
     grid, preset = scene.grid, scene.preset
     f, margin = FINE_PER_A_SCAN, grid.margin_px
     sigma_px = _sigmas_on_grid(preset, beam_fwhm_um, volume)
-    reach = ends_of_filter(sigma_px)
+    about = 0 if preset.gaps is None else FINE_PER_A_SCAN
+    reach = [end + about for end in ends_of_filter(sigma_px)]
 
     i, j = np.nonzero(moved)
     within = np.arange(f)
@@ -1336,7 +1543,7 @@ def _read_displaced(
     )
     of_scan = (np.repeat(i, f * f), np.repeat(j, f * f))
 
-    key_of, runs = _cells_of_parts(scene)
+    key_of, runs, faded = _cells_of_parts(scene)
     cells = {key: (first[of_scan], end[of_scan]) for key, (first, end) in runs.items()}
     of_slabs = {
         name: (slab.first[of_scan], slab.end[of_scan]) for name, slab in scene.slabs.items()
@@ -1345,24 +1552,49 @@ def _read_displaced(
     signal = {key: np.zeros(count, dtype=np.float32) for key in runs}
     looks = {key: np.zeros(count, dtype=np.float32) for key in runs}
     lumen = {name: np.zeros(count, dtype=np.uint8) for name in scene.slabs}
-    above = np.zeros(count)
-    for k in (grid.k_top + np.flatnonzero(scene.occupied)).tolist():
+
+    def in_parts(k: int) -> Iterator[tuple[np.ndarray, tuple[np.ndarray, ...]] | None]:
+        """A depth cell in one part after the other that is laid again: its cover, and
+        its three maps under the beam; None for a part in which it has no lumen."""
         cell = scene.cell(k)
-        cover = np.zeros(count, dtype=np.uint8)
-        of_cell, under_beam, weighted = (np.zeros(count, dtype=np.float32) for _ in range(3))
-        for pixels, part in laid:
+        for _, part in laid:
             covered = cell.cover[part]
             if not covered.any():
+                yield None
                 continue
             moving = covered if cell.moving is cell.cover else cell.moving[part]
-            fine = cell_under_beam(
-                Cell(covered, moving, cell.looks[part]), sigma_px, preset.overlap_b
-            )
+            of_part = Cell(covered, moving, cell.looks[part])
+            yield covered, cell_under_beam(of_part, sigma_px, preset.overlap_b)
+
+    def blood_of(parts: list[Any]) -> list[np.ndarray | None]:
+        """The looks of blood of a cell in every part, of what ``in_parts`` gives."""
+        return [None if made is None else made[1][2] for made in parts]
+
+    numbers = (grid.k_top + np.flatnonzero(scene.occupied)).tolist()
+    in_order: Iterable[tuple[int, Iterable[Any], list[Any]]]
+    if preset.gaps is None:
+        # one part of one cell stands in memory at a time
+        in_order = ((k, in_parts(k), []) for k in numbers)
+    else:
+        in_order = _with_the_blood_about(numbers, lambda k: list(in_parts(k)), blood_of)
+    above = np.zeros(count)
+    for k, laid_again, blood in in_order:
+        cover = np.zeros(count, dtype=np.uint8)
+        of_cell, under_beam, weighted = (np.zeros(count, dtype=np.float32) for _ in range(3))
+        for number, ((pixels, part), made) in enumerate(zip(laid, laid_again)):
+            if made is None:
+                continue
+            covered, fine = made
             place = (at_row[pixels] - part[0].start, at_column[pixels] - part[1].start)
             cover[pixels] = covered[place]
             of_cell[pixels] = fine[0][place]
             under_beam[pixels] = fine[1][place]
             weighted[pixels] = fine[2][place]
+            if blood:
+                of_part = [near[number] for near in blood if near[number] is not None]
+                of_cell[pixels] *= _left_by_gaps(preset, of_part)[place]
+        # nothing of the parts of this cell stands here while the next is read
+        del laid_again, blood
         for name, (first, end) in of_slabs.items():
             inside = (first <= k) & (k < end)
             np.maximum(lumen[name], np.where(inside, cover, np.uint8(0)), out=lumen[name])
@@ -1375,7 +1607,10 @@ def _read_displaced(
             continue
         for key, (first, end) in cells.items():
             picked = seen & (first <= k) & (k < end)
-            np.maximum(signal[key], np.where(picked, of_cell, 0.0), out=signal[key])
+            shown = of_cell
+            if key in faded:
+                shown = of_cell * _left_by_fade(scene, faded[key], k)[of_scan]
+            np.maximum(signal[key], np.where(picked, shown, 0.0), out=signal[key])
             looks[key] += np.where(picked, are_seen, 0.0)
     if math.isfinite(preset.looks_max):
         for key in runs:
@@ -1469,18 +1704,19 @@ class _Scan:
         made: _Made = self.made[name]
         return made
 
-    def parts(self, volume: int = 0) -> _Parts:
-        """The parts of the picture in which the A-scans of a volume read alike. A line
+    def tiles(self, volume: int = 0) -> _Tiles:
+        """The tiles of the picture in which the A-scans of a volume read alike. A line
         and a stroke are drawn as the first volume read."""
-        return self.once(("parts", volume), lambda: _parts(self.shifts[volume]))
+        return self.once(("tiles", volume), lambda: _tiles(self.shifts[volume]))
 
     @property
     def still(self) -> bool:
         """Whether no A-scan of the scan is displaced, in any volume."""
-        return all(self.parts(volume).still for volume in range(len(self.shifts)))
+        return all(self.tiles(volume).still for volume in range(len(self.shifts)))
 
     def displaced(self, volume: int) -> _Displaced | None:
-        """What the displaced A-scans of a volume read; None for a volume without."""
+        """What the displaced A-scans of a volume read that is not mostly displaced; None
+        for a volume without."""
         return self.once(
             ("displaced", volume),
             lambda: _read_displaced(self.scene, self.beam_um, volume, self.shifts[volume]),
@@ -1496,13 +1732,10 @@ class _Scan:
         """A map of the fine grid of the scene as one volume of the scan acquired it,
         over the field alone: every fine pixel of an A-scan read at the place to which
         the A-scan is displaced."""
-        still = self.of_field(fine_map)
-        moved = self.displaced(volume)
-        if moved is None:
-            return still
-        acquired = still.copy()
-        acquired[moved.row, moved.column] = fine_map[moved.at]
-        return acquired
+        tiles = self.tiles(volume)
+        if tiles.still:
+            return self.of_field(fine_map)
+        return _read_through(fine_map, tiles, self.scene.grid.margin_px)
 
     def seen(self, volume: int, part: Any) -> tuple[np.ndarray, np.ndarray]:
         """What the A-scans of a volume see of a slab of the preset, or with ``part``
@@ -1510,6 +1743,11 @@ class _Scan:
         volume acquired them: the largest noise-free signal over the cells that are
         seen, and the looks that are seen in them."""
         beam = self.beam_um
+        if mostly_displaced(self.shifts[volume]):
+            tiles = self.tiles(volume)
+            return self.once(
+                ("seen", volume), lambda: _seen(self.scene, beam, volume, tiles)
+            )[part]
         still = self.scene.cached(
             beam,
             ("labels: what the A-scans see", volume),
@@ -1530,7 +1768,14 @@ class _Scan:
         scan acquired it, times 255: the largest cover over the cells of the slab."""
         still = self.scene.slabs[name].lumen
         of_volumes = []
-        for volume in range(len(self.shifts)):
+        for volume, shift in enumerate(self.shifts):
+            if mostly_displaced(shift):
+                tiles = self.tiles(volume)
+                of_slabs = self.once(
+                    ("lumen", volume), lambda: _lumen_through(self.scene, tiles)
+                )
+                of_volumes.append(of_slabs[name])
+                continue
             moved = self.displaced(volume)
             acquired = still
             if moved is not None:
@@ -1539,32 +1784,14 @@ class _Scan:
             of_volumes.append(acquired)
         return of_volumes
 
-    def part_of_pixels(self, pixels: int) -> np.ndarray:
-        """For every pixel of a grid over the field with ``pixels`` a side, the part of
-        the picture, as the first volume read it, that the A-scan of its centre belongs
-        to."""
-        scans = self.scene.grid.a_scans
-        scan = np.minimum(
-            ((np.arange(pixels) + 0.5) * scans / pixels).astype(np.intp), scans - 1
-        )
-        return self.parts().of_scan[np.ix_(scan, scan)]
-
-    def reaching(self, slab: str, part: int) -> np.ndarray:
-        """The pieces whose lumen reaches a slab where a part of the picture shows
-        them, as their numbers in rising order: by the cells of the slab at the A-scan
-        that holds the middle of a piece as the first volume read it there."""
-
-        def find() -> np.ndarray:
-            vessels = self.vessels
-            sx, sy = (int(number) for number in self.parts().shifts[part])
-            if not (sx or sy):
-                return np.flatnonzero(vessels.reaches[slab])
-            shown = np.clip(vessels.middle + np.array([-sx, sy]), 0, self.side - 1)
-            return np.flatnonzero(
-                _reaches(vessels, self.scene.slabs[slab], shown[:, 1], shown[:, 0])
-            )
-
-        return self.once(("reaching", slab, part), find)
+    def reaching(self, slab: str, pieces: np.ndarray, shift: np.ndarray) -> np.ndarray:
+        """Whether the lumen of each of some pieces reaches a slab where a part of the
+        picture with the ``shift`` given for the piece shows it: by the cells of the slab
+        at the A-scan that holds its middle there."""
+        shown = self.vessels.middle[pieces] + shift * np.array([-1, 1])
+        np.clip(shown, 0, self.side - 1, out=shown)
+        of_slab = self.scene.slabs[slab]
+        return _reaches(self.vessels, of_slab, shown[:, 1], shown[:, 0], pieces)
 
     @property
     def shown(self) -> _Vessels:
@@ -1574,21 +1801,26 @@ class _Scan:
         in a displaced B-scan is taken where it lies."""
 
         def find() -> _Vessels:
-            vessels, parts = self.vessels, self.parts()
-            if parts.still:
+            vessels, tiles = self.vessels, self.tiles()
+            if tiles.still:
                 return vessels
+            # of the parts that show the middle of a piece the first in their order
+            parts = int(tiles.part.max()) + 1
+            first, last = tiles.pixels(self.scene.grid.a_scans, self.side)
+            moved = tiles.shift * np.array([-1, 1])
+            shown_in = np.full(len(vessels.middle), parts, dtype=np.intp)
+            for piece, tile in _pairs(
+                tiles, first, last, moved, vessels.middle, vessels.middle
+            ):
+                there = vessels.middle[piece] + moved[tile]
+                held = ((there >= first[tile]) & (there < last[tile])).all(axis=1)
+                np.minimum.at(shown_in, piece[held], tiles.part[tile[held]])
+            shown = shown_in < parts
+            of_part = np.empty((parts, 2), dtype=np.int64)
+            of_part[tiles.part] = moved
+            there = vessels.middle[shown] + of_part[shown_in[shown]]
             row, column = vessels.row.copy(), vessels.column.copy()
-            shown = np.zeros(len(row), dtype=bool)
-            for number, (sx, sy) in enumerate(parts.shifts.tolist()):
-                middle = vessels.middle + np.array([-sx, sy])
-                inside = ((middle >= 0) & (middle < self.side)).all(axis=1)
-                held = np.clip(middle, 0, self.side - 1)
-                of_part = parts.of_scan[
-                    held[:, 1] // FINE_PER_A_SCAN, held[:, 0] // FINE_PER_A_SCAN
-                ]
-                here = inside & ~shown & (of_part == number)
-                row[here], column[here] = held[here, 1], held[here, 0]
-                shown |= here
+            row[shown], column[shown] = there[:, 1], there[:, 0]
             reaches = {
                 name: _reaches(vessels, slab, row, column)
                 for name, slab in self.scene.slabs.items()
@@ -1675,8 +1907,8 @@ def _expected(scan: _Scan, part: Any) -> np.ndarray:
     For every volume it is the largest noise-free signal over the cells that an A-scan
     sees, read where the A-scan read, times the expected largest of the looks that it
     sees there and times what the reflectance of the scan, the dark line of its B-scan
-    and a blink leave of the flow. The volumes are merged by their mean and smoothed
-    as the picture is."""
+    and a blink leave of the flow. The volumes are merged by their mean and smoothed as
+    the picture is."""
     preset = scan.scene.preset
     cv = preset.speckle_cv * scan.acquisition.speckle
     unit = float(scan.shot.record["plateau_gain"])
@@ -1835,68 +2067,130 @@ def _merged_cover(of_volumes: Sequence[np.ndarray]) -> np.ndarray:
     return total / (full * np.float32(len(of_volumes)))
 
 
+def _pairs(
+    tiles: _Tiles,
+    first: np.ndarray,
+    last: np.ndarray,
+    moved: np.ndarray,
+    low: np.ndarray,
+    high: np.ndarray,
+) -> Iterator[tuple[np.ndarray, np.ndarray]]:
+    """Which tiles of a picture show which things: pairs of the number of a thing and the
+    number of a tile, a batch at a time, the things in rising order.
+
+    ``low`` and ``high`` are the corners of the box of every thing where it lies in the
+    eye, as (column, row) on a grid over the field. ``first`` and ``last`` are the first
+    pixel of every tile on that grid and the one after its last, and ``moved`` is how far
+    the tile shows the eye displaced there. A pair is given where the box of the thing,
+    as the tile shows it, meets the tile or touches it. For a thing the bands of rows are
+    asked that can show it, which are a few beside each other, and of each of them the
+    tiles beside each other: so the time goes with what the picture shows, and not with
+    the number of its tiles.
+    """
+    head = tiles.band[:-1]
+    top, bottom = first[head, 1], last[head, 1]
+    least, most = (
+        extreme.reduceat(moved, head, axis=0) for extreme in (np.minimum, np.maximum)
+    )
+    begin = np.searchsorted(bottom, low[:, 1] + least[:, 1].min(), side="left")
+    behind = np.searchsorted(top, high[:, 1] + most[:, 1].max(), side="right")
+    bands = np.maximum(behind - begin, 0)
+    asked = np.cumsum(bands)
+    # the tiles of all bands in one row: a column of a band as a number of its own
+    width = int(last[:, 0].max()) + 1
+    of_band = np.repeat(np.arange(len(head)), np.diff(tiles.band))
+    left, right = width * of_band + first[:, 0], width * of_band + last[:, 0]
+    at = 0
+    while at < len(low):
+        before = int(asked[at - 1]) if at else 0
+        stop = int(np.searchsorted(asked, before + _PAIRS_AT_A_TIME, side="right"))
+        stop = max(stop, at + 1)
+        thing = np.repeat(np.arange(at, stop), bands[at:stop])
+        band = begin[thing] + np.arange(len(thing)) - (asked[thing] - bands[thing] - before)
+        meets = high[thing, 1] + most[band, 1] >= top[band]
+        meets &= low[thing, 1] + least[band, 1] <= bottom[band]
+        thing, band = thing[meets], band[meets]
+        columns = (low[thing, 0] + least[band, 0], high[thing, 0] + most[band, 0])
+        from_left, to_right = (
+            width * band + np.clip(column, 0, width - 1) for column in columns
+        )
+        tile = np.searchsorted(right, from_left, side="left")
+        count = np.maximum(np.searchsorted(left, to_right, side="right") - tile, 0)
+        thing = np.repeat(thing, count)
+        tile = np.repeat(tile - np.cumsum(count) + count, count) + np.arange(len(thing))
+        meets = (high[thing] + moved[tile] >= first[tile]).all(axis=1)
+        meets &= (low[thing] + moved[tile] <= last[tile]).all(axis=1)
+        meets &= (first[tile] < last[tile]).all(axis=1)
+        if meets.any():
+            yield thing[meets], tile[meets]
+        at = stop
+
+
 def _in_parts(
     scan: _Scan,
     pixels: int,
-    pieces: Callable[[int], np.ndarray],
+    numbers: np.ndarray,
+    slab: str | None,
     beside_px: np.ndarray | float,
-    draw: Callable[[np.ndarray, np.ndarray, tuple[int, int], np.ndarray], np.ndarray],
+    draw: Callable[[np.ndarray, np.ndarray, np.ndarray, raster.Windows | None], np.ndarray],
+    rank: np.ndarray | None = None,
 ) -> np.ndarray:
     """Pieces of a scene drawn on a grid over the field that has ``pixels`` pixels a
     side, as the first volume of the scan acquired them: for every pixel the number of
     the piece that has it, and -1 where none has.
 
     A picture shows the eye displaced in every part in which its A-scans read beside
-    their place. So each part is drawn by itself, with the pieces displaced as the
-    part shows them, and holds what falls on its own pixels: a line breaks where the
-    picture breaks. ``pieces(part)`` gives the numbers of the pieces of a part, in
-    rising order. ``draw(start, end, shape, numbers)`` draws pieces with those ends on
-    a grid of that shape and returns for every pixel the place of its piece in the
-    list given, as the raster does. A piece is given to it where its box, grown by
-    ``beside_px`` pixels (one number, or one for every piece of the scene), meets the
-    pixels of the part. A scan without a displaced A-scan has one part, which is
-    drawn as it lies in the eye.
+    their place. So the pieces are drawn in each part displaced as the part shows them,
+    and the part holds what falls on its own pixels: a line breaks where the picture
+    breaks. ``numbers`` are the pieces that are drawn, in rising order, and with a
+    ``slab`` those of them whose lumen reaches it where the part shows them.
+    ``draw(start, end, pieces, windows)`` draws pieces with those ends, each in its
+    window of the grid, and returns for every pixel the place of its piece in the list
+    given, as the raster does. A piece is given to it for every tile of the picture that
+    its box meets as the tile shows it, the box grown by ``beside_px`` pixels (one
+    number, or one for every piece of the scene). Of two pieces on a pixel the one with
+    the larger ``rank`` has it, a number for every piece of the scene by which ``draw``
+    decides too, and among equals the one with the smaller number. All tiles are drawn at
+    one go, a batch of pieces at a time: a scan whose B-scans each read a place of their
+    own takes little longer than one in which none is displaced. A scan without a
+    displaced A-scan has one part, which is drawn as it lies in the eye.
     """
     per_fine_pixel = pixels / scan.side
     start, end = scan.ends(per_fine_pixel)
-    parts = scan.parts()
-    if parts.still:
-        index = pieces(0)
-        held = draw(start[index], end[index], (pixels, pixels), index)
+    tiles = scan.tiles()
+    if tiles.still:
+        index = numbers
+        if slab is not None:
+            index = numbers[scan.vessels.reaches[slab][numbers]]
+        held = draw(start[index], end[index], index, None)
         return np.append(index, -1)[held].astype(np.int32)
+    first, last = tiles.pixels(scan.scene.grid.a_scans, pixels)
+    # a part shows the eye sx fine columns further left and sy fine rows further down
+    # than it lies; the coordinates of its pieces count from the first pixel of the part
+    moved = tiles.shift * (np.array([-1.0, 1.0]) * per_fine_pixel)
+    holds = (first < last).all(axis=1)
+    corner = np.full((int(tiles.part.max()) + 1, 2), pixels, dtype=np.intp)
+    np.minimum.at(corner, tiles.part[holds], first[holds])
+    origin = corner[tiles.part]
+    beside = beside_px
+    if isinstance(beside_px, np.ndarray):
+        beside = beside_px[numbers][:, None]
+    low = np.minimum(start[numbers], end[numbers]) - beside
+    high = np.maximum(start[numbers], end[numbers]) + beside
+    standing = np.append(np.zeros(len(start)) if rank is None else rank, -math.inf)
     holder = np.full((pixels, pixels), -1, dtype=np.int32)
-    of_pixel = scan.part_of_pixels(pixels)
-    for part, (sx, sy) in enumerate(parts.shifts.tolist()):
-        inside = of_pixel == part
-        rows, columns = (np.flatnonzero(inside.any(axis=axis)) for axis in (1, 0))
-        top, left = int(rows[0]), int(columns[0])
-        shape = (int(rows[-1]) + 1 - top, int(columns[-1]) + 1 - left)
-        index = pieces(part)
-        # the part shows the eye sx fine columns further left and sy fine rows further
-        # down than it lies; the window of the part begins at its first pixel
-        moved = np.array([-sx * per_fine_pixel - left, sy * per_fine_pixel - top])
-        first, last = start[index] + moved, end[index] + moved
-        beside = beside_px[index] if isinstance(beside_px, np.ndarray) else beside_px
-        near = np.ones(len(index), dtype=bool)
-        for axis, size in ((0, shape[1]), (1, shape[0])):
-            near &= np.maximum(first[:, axis], last[:, axis]) + beside >= 0.0
-            near &= np.minimum(first[:, axis], last[:, axis]) - beside <= size
-        index = index[near]
-        held = np.append(index, -1)[draw(first[near], last[near], shape, index)]
-        window = holder[top : top + shape[0], left : left + shape[1]]
-        of_part = inside[top : top + shape[0], left : left + shape[1]]
-        window[of_part] = held[of_part]
+    for thing, tile in _pairs(tiles, first, last, moved, low, high):
+        piece = numbers[thing]
+        if slab is not None:
+            reaches = scan.reaching(slab, piece, tiles.shift[tile])
+            piece, tile = piece[reaches], tile[reaches]
+        to, of_part = moved[tile] - origin[tile], origin[tile]
+        windows = raster.Windows(of_part, first[tile] - of_part, last[tile] - of_part)
+        held = np.append(piece, -1)[draw(start[piece] + to, end[piece] + to, piece, windows)]
+        # the pieces of a later batch have larger numbers: they win by their rank alone
+        better = standing[held] > standing[holder]
+        holder[better] = held[better]
     return holder
-
-
-def _pieces_of(scan: _Scan, slab: str | None) -> Callable[[int], np.ndarray]:
-    """The pieces that are drawn in a part of a picture, for :func:`_in_parts`: those
-    whose lumen reaches a slab where the part shows them, or without a slab every piece
-    that is drawn at all."""
-    if slab is None:
-        every = np.flatnonzero(scan.vessels.drawable)
-        return lambda part: every
-    return lambda part: scan.reaching(slab, part)
 
 
 def _lines_on(scan: _Scan, slab: str | None, pixels: int) -> np.ndarray:
@@ -1904,14 +2198,15 @@ def _lines_on(scan: _Scan, slab: str | None, pixels: int) -> np.ndarray:
     the scan acquired them, on a grid over the field that has ``pixels`` pixels a
     side: for every pixel the number of the piece whose line passes through it, of the
     widest where several do, and -1 where none does. The lines are not thinned."""
-    lumen = scan.vessels.lumen_um
+    lumen, shape = scan.vessels.lumen_um, (pixels, pixels)
+    every = np.flatnonzero(scan.vessels.drawable)
 
     def draw(
-        start: np.ndarray, end: np.ndarray, shape: tuple[int, int], numbers: np.ndarray
+        start: np.ndarray, end: np.ndarray, pieces: np.ndarray, windows: raster.Windows | None
     ) -> np.ndarray:
-        return raster.lines(start, end, shape, rank=lumen[numbers])
+        return raster.lines(start, end, shape, rank=lumen[pieces], windows=windows)
 
-    return _in_parts(scan, pixels, _pieces_of(scan, slab), _BESIDE_A_LINE_PX, draw)
+    return _in_parts(scan, pixels, every, slab, _BESIDE_A_LINE_PX, draw, rank=lumen)
 
 
 def _lumens_on(scan: _Scan, slab: str | None, pixels: int, pixel_um: float) -> np.ndarray:
@@ -1919,16 +2214,18 @@ def _lumens_on(scan: _Scan, slab: str | None, pixels: int, pixel_um: float) -> n
     acquired them, on a grid over the field that has ``pixels`` pixels of ``pixel_um``
     a side: for every pixel the number of the widest piece whose lumen, as it is
     drawn, holds the centre of the pixel, and -1 where none does."""
-    lumen = scan.vessels.lumen_um
+    lumen, shape = scan.vessels.lumen_um, (pixels, pixels)
+    every = np.flatnonzero(scan.vessels.drawable)
     width_px = 2.0 * scan.scene.pieces.drawn_um / pixel_um
 
     def draw(
-        start: np.ndarray, end: np.ndarray, shape: tuple[int, int], numbers: np.ndarray
+        start: np.ndarray, end: np.ndarray, pieces: np.ndarray, windows: raster.Windows | None
     ) -> np.ndarray:
-        return raster.strokes(start, end, width_px[numbers], shape, rank=lumen[numbers])
+        width = width_px[pieces]
+        return raster.strokes(start, end, width, shape, rank=lumen[pieces], windows=windows)
 
     beside = np.maximum(width_px, 0.0) / 2.0 + _BESIDE_A_LINE_PX
-    return _in_parts(scan, pixels, _pieces_of(scan, slab), beside, draw)
+    return _in_parts(scan, pixels, every, slab, beside, draw, rank=lumen)
 
 
 def _drawn_on(scan: _Scan, slab: str, pixels: int) -> _Drawn:
@@ -2157,16 +2454,16 @@ def _strokes_of(scan: _Scan, chosen: np.ndarray, width_px: np.ndarray) -> np.nda
     drawn ``width_px`` pixels wide (a number for each of them), as the scan acquired
     the pieces."""
     numbers = np.flatnonzero(chosen)
-    width = np.zeros(len(chosen))
+    width, shape = np.zeros(len(chosen)), (scan.pixels, scan.pixels)
     width[numbers] = width_px
 
     def draw(
-        start: np.ndarray, end: np.ndarray, shape: tuple[int, int], drawn: np.ndarray
+        start: np.ndarray, end: np.ndarray, pieces: np.ndarray, windows: raster.Windows | None
     ) -> np.ndarray:
-        return raster.strokes(start, end, width[drawn], shape)
+        return raster.strokes(start, end, width[pieces], shape, windows=windows)
 
     beside = width / 2.0 + _BESIDE_A_LINE_PX
-    return _in_parts(scan, scan.pixels, lambda part: numbers, beside, draw) >= 0
+    return _in_parts(scan, scan.pixels, numbers, None, beside, draw) >= 0
 
 
 def _policy_label(

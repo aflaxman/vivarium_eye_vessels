@@ -126,7 +126,7 @@ from scipy import ndimage
 from scipy.special import ndtr, ndtri
 
 from vivarium_eye_vessels.octa import raster
-from vivarium_eye_vessels.octa.presets import Noise, SlabRule
+from vivarium_eye_vessels.octa.presets import _MOST_SIGMA_PX, Noise, SlabRule
 from vivarium_eye_vessels.octa.randomise import Acquisition, generator
 from vivarium_eye_vessels.octa.scene import (
     A_SCANS_BEYOND,
@@ -166,10 +166,6 @@ _MOST_FLOATERS = 1000
 _LEAST_SHARE = 1e-9
 # The largest of K values is the quantile of u^(1 / K): that number is kept inside these.
 _LEAST_QUANTILE, _MOST_QUANTILE = 1e-300, 1.0 - 1e-16
-# No Gaussian filter of the instrument has a sigma of more pixels of its grid than this:
-# the kernel of a filter is as long as its sigma, and a sigma without bound would take
-# memory without bound.
-_MOST_SIGMA_PX = 256.0
 # The calibre at which a weight of the tail that rises with the calibre is the tail
 # weight of the preset, um.
 _CALIBRE_OF_TAIL_WEIGHT_UM = 35.0
@@ -301,6 +297,19 @@ def _slab(scene: Scene, name: str) -> Slab:
     return scene.slabs[name]
 
 
+def _correlated(normals: np.ndarray, sigma_px: float | tuple[float, float]) -> np.ndarray:
+    """Standard normal numbers over the A-scans of a picture under a Gaussian of the
+    sigma ``sigma_px`` (one number, or one across and one along the rows), wrapped at the
+    edges and divided by their standard deviation: numbers of unit variance again, that
+    are correlated over that length."""
+    with np.errstate(under="ignore"):
+        field = ndimage.gaussian_filter(normals, sigma_px, mode="wrap")
+    spread = float(field.std())
+    if spread > 0:
+        field /= spread
+    return field
+
+
 def zone_fields(scene: Scene, seed: int) -> tuple[np.ndarray, np.ndarray]:
     """The random fields of the two noise zones of a scan of a scene: for the inner and
     for the outer zone, at every A-scan, a number between 0 and 1 that is uniform over
@@ -327,13 +336,7 @@ def zone_fields(scene: Scene, seed: int) -> tuple[np.ndarray, np.ndarray]:
     fields = []
     for number, zone in enumerate(scene.preset.noise):
         normals = generator(seed, "noise", 0, number).standard_normal(shape)
-        with np.errstate(under="ignore"):
-            field = ndimage.gaussian_filter(
-                normals, (zone.corr_slow_px, zone.corr_fast_px), mode="wrap"
-            )
-        spread = float(field.std())
-        if spread > 0:
-            field /= spread
+        field = _correlated(normals, (zone.corr_slow_px, zone.corr_fast_px))
         fields.append(np.clip(ndtr(field), _LEAST_SHARE, 1.0 - _LEAST_SHARE))
     return fields[0], fields[1]
 

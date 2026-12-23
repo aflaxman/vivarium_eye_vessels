@@ -15,7 +15,9 @@ What a seed means is held over many seeds: the events of a scan with less motion
 the first events of the same scan with more, on the same B-scans, with steps that are
 smaller by the ratio; the B-scans that are raised with less motion are raised with
 more, by as much; a blink moves no event and the strips of one axis move none of the
-other.
+other. The drift of the eye is held on presets that the tests give one: its walk is
+written out B-scan by B-scan, with a Gaussian of the tests' own, and the events, the
+raises and the blinks of a seed are the same with it and without.
 
 A displacement has one convention, and the tests read a map of the fine grid by it
 themselves (``read_through``): an A-scan that is displaced by (dx, dy), in um in the
@@ -24,10 +26,11 @@ dy above it. The reach of a displacement takes the end of the beam from the step
 lays the beam: the tests ask that step as well, with a lumen of their own, and compute
 no end by a formula.
 
-The rates and the holds of three presets and the reach out of focus of all six stand
-here a second time; the rates and the holds of the three presets that carry a notice of
-their own are those of the table beside the tests of that notice, and what a planted
-number gives on one of them is worked out from the numbers of that preset.
+The rates and the holds of four presets and the reach out of focus of the six with the
+beam of a device stand here a second time; the rates and the holds of the three presets
+that carry a notice of their own are those of the table beside the tests of that notice,
+and what a planted number gives on one of them is worked out from the numbers of that
+preset.
 """
 
 import ast
@@ -48,7 +51,9 @@ from typing import Any
 
 import numpy as np
 import pytest
+from octa_helpers import walk_of_a_drift, with_drift
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
+from scipy.special import gammaincinv
 
 from vivarium_eye_vessels.octa import acquire, motion
 from vivarium_eye_vessels.octa.motion import (
@@ -62,7 +67,7 @@ from vivarium_eye_vessels.octa.motion import (
     texture,
 )
 from vivarium_eye_vessels.octa.presets import PRESETS, Preset
-from vivarium_eye_vessels.octa.randomise import QUIET, STREAMS, checked_seed
+from vivarium_eye_vessels.octa.randomise import QUIET, STREAMS, checked_seed, parameters
 from vivarium_eye_vessels.octa.scene import Cell, Grid
 
 NAMES = list(PRESETS)
@@ -76,18 +81,20 @@ P6 = PRESETS["plex_6mm"]
 # The streams of random numbers that a plan, the strips and the texture are drawn from.
 STREAM_NUMBERS = {"plan": 7001, "strips": 7002, "texture": 7006}
 # The mean number of events in a volume of the nominal scan, and of strips of its merged
-# picture along the rows and along the columns: of three presets here, and of the three
+# picture along the rows and along the columns: of four presets here, and of the three
 # that carry a notice of their own as the table beside the tests of the notice has them.
 EVENT_RATE = {
     "angiovue_6mm_hd": 0.45,
     "plex_3mm": 0.95,
     "plex_6mm": 0.9,
+    "plex_3mm_matched": 0.95,
     **{name: held["motion.event_rate"] for name, held in UNDER_NOTICE.items()},
 }
 STRIP_RATE = {
     "angiovue_6mm_hd": (0.11, 0.20),
     "plex_3mm": (0.0, 0.0),
     "plex_6mm": (0.0, 0.0),
+    "plex_3mm_matched": (0.0, 0.0),
     **{name: held["motion.strip_rate"] for name, held in UNDER_NOTICE.items()},
 }
 # For how many B-scans an event or a strip is held, from the least to the greatest.
@@ -95,10 +102,12 @@ HOLD_LINES = {
     "angiovue_6mm_hd": (2, 11),
     "plex_3mm": (2, 11),
     "plex_6mm": (2, 11),
+    "plex_3mm_matched": (2, 11),
     **{name: held["motion.hold_lines"] for name, held in UNDER_NOTICE.items()},
 }
 # How far an A-scan may be displaced along an axis, in fine pixels: in a scan in focus,
-# and in the scan that is furthest out of focus among those that are drawn, by 20 um.
+# and in the scan that is furthest out of focus among those that are drawn, by 20 um. Of
+# the six presets whose beam is that of a device, 8.6 um wide.
 REACH_IN_FOCUS = 24
 REACH_OUT_OF_FOCUS = {
     "angiovue_3mm": 17,
@@ -165,6 +174,15 @@ THE_STRIPS_OF_THE_SEED = (
     (0, 176, (16.941685534525, -14.367720418192992), 10),
     (1, 150, (11.041876804936619, -28.17990098397341), 4),
     (1, 214, (-15.208395089484545, 0.3581097159386948), 7),
+)
+# How far the drift displaces the first, the second, the third and the last B-scan of the
+# second volume of the seed 70 with angiovue_6mm_hd, um along x and along y, with steps of
+# 2 um that are evened over 0.8 B-scans and a fiftieth taken back.
+THE_DRIFT_OF_THE_SEED = (
+    (10.2845566723879, -4.745703898801401),
+    (8.164075913950084, -5.031014170076934),
+    (5.202046683190101, -5.6076692973208875),
+    (14.712645081160296, 11.448512444576387),
 )
 THE_TEXTURE_OF_THE_SEED = (
     1.4166838911201087,
@@ -233,11 +251,20 @@ def b_scans_of(device: Preset, volume: int) -> int:
     return device.b_scans if volume == 0 else device.a_scans
 
 
+def drift_by_the_rule(device: Preset, seed: int, volume: int, amount: float) -> np.ndarray:
+    """How far the drift displaces every B-scan of a volume: the walk that the helpers
+    write out, with the numbers of the preset and steps that are longer by the motion of
+    the scan."""
+    of, lines = device.motion, b_scans_of(device, volume)
+    step_um = of.drift_um * amount
+    return walk_of_a_drift(seed, volume, lines, step_um, of.drift_even, of.drift_back)
+
+
 def plan_by_the_rule(
     device: Preset, seed: int, volume: int, amount: float, blinks: int
 ) -> dict[str, Any]:
     """The plan of a volume by the rule, written out: the events from one generator, the
-    raises from a second and the blinks from a third."""
+    raises from a second, the blinks from a third and the drift from a fourth."""
     of = device.motion
     lines = b_scans_of(device, volume)
     rng = generator_of(seed, "plan", volume, 0)
@@ -275,7 +302,7 @@ def plan_by_the_rule(
             blink[first : first + count] = True
             bands.append((first, count))
     return {
-        "offset_um": offset,
+        "offset_um": offset + drift_by_the_rule(device, seed, volume, amount),
         "bright": bright,
         "gain": gain,
         "rise": raised,
@@ -315,7 +342,9 @@ def same(left: Any, right: Any) -> bool:
 
 
 def assert_the_plan_of_the_rule(one: Plan, expected: dict[str, Any], note: Any = "") -> None:
-    for name in ("offset_um", "bright", "gain", "rise"):
+    # a walk adds up the last digits of its steps
+    np.testing.assert_allclose(one.offset_um, expected["offset_um"], atol=1e-10, rtol=0)
+    for name in ("bright", "gain", "rise"):
         assert same(getattr(one, name), expected[name]), (name, note)
     assert np.array_equal(one.blink, expected["blink"]), note
     assert len(one.events) == len(expected["events"]), note
@@ -495,7 +524,8 @@ def test_the_strips_are_the_strips_that_the_rule_gives(name: str) -> None:
 def test_the_arrays_of_a_plan_are_what_its_events_and_its_blinks_say() -> None:
     """With much motion events meet on a B-scan. Where they do, their steps add, the
     stronger bright line stands and the gains of the dark lines multiply; and that is
-    all that the arrays of a plan hold."""
+    all that the arrays of a plan hold, but for the raises, of a preset without a
+    drift."""
     met = 0
     for device in (A6, T3, T6):
         for seed in range(30):
@@ -550,6 +580,10 @@ def test_the_plan_of_a_seed_is_the_plan_it_was() -> None:
     assert {strip["axis"] for strip in drawn} == {0, 1}
 
     assert same(texture((2, 3), 7, 1).ravel(), THE_TEXTURE_OF_THE_SEED)
+
+    drifting = plan(with_drift(A6, 2.0, 0.8, 0.02), 70, 1, 1.0, 0)
+    drift = drifting.offset_um - plan(A6, 70, 1, 1.0, 0).offset_um
+    np.testing.assert_allclose(drift[[0, 1, 2, -1]], THE_DRIFT_OF_THE_SEED, atol=1e-10)
 
 
 def test_what_was_drawn_is_listed_in_plain_values() -> None:
@@ -666,6 +700,151 @@ def test_a_pattern_that_is_not_square_has_the_b_scans_of_each_volume() -> None:
 
 
 # ----------------------------------------------------------------------------
+# the drift of the eye between two B-scans
+# ----------------------------------------------------------------------------
+# A step in um, the B-scans over which the steps are evened, and the share taken back.
+DRIFTS = [
+    (2.0, 0.0, 0.0),
+    (2.0, 0.5, 0.02),
+    (0.7, 6.0, 0.3),
+    (5.0, 1e-9, 1.0),
+    (1.5, 256.0, 0.1),
+]
+
+
+@pytest.mark.parametrize("um, even, back", DRIFTS)
+def test_a_drift_is_the_walk_that_the_rule_gives_and_moves_nothing_else(
+    um: float, even: float, back: float
+) -> None:
+    """With a drift every B-scan of a volume lies a step aside of the one before it, less
+    what is taken back. The walk is that of the rule, along x and along y each its own,
+    in both volumes and at every motion of the scan, and its mean over a volume is
+    nothing. The events, the raises and the blinks of a seed stay what they are without
+    a drift, whatever its numbers, and the walk is added to what the events displace."""
+    device = with_drift(T6, um, even, back)
+    for seed in (0, 3, 2**64 + 5):
+        for volume in (0, 1):
+            for amount, blinks in ((1.0, 0), (0.25, 2), (3.0, 1)):
+                one = plan(device, seed, volume, amount, blinks)
+                expected = plan_by_the_rule(device, seed, volume, amount, blinks)
+                assert_the_plan_of_the_rule(one, expected, (seed, volume, amount))
+                without = plan(T6, seed, volume, amount, blinks)
+                assert one.events == without.events and one.blinks == without.blinks
+                for name in ("bright", "gain", "rise", "blink"):
+                    assert np.array_equal(getattr(one, name), getattr(without, name))
+                drift = one.offset_um - without.offset_um
+                assert np.abs(drift.mean(axis=0)).max() < 1e-9
+    # the two axes and the two volumes of a scan drift each on their own; steps that are
+    # evened over nearly all of a volume are one step, and tell nothing but its sign
+    first, second = (
+        plan(with_drift(T6, um, even, back), 1, volume, 1.0, 0).offset_um
+        - plan(T6, 1, volume, 1.0, 0).offset_um
+        for volume in (0, 1)
+    )
+    if even < 100.0:
+        assert np.abs(first - second).max(axis=0).min() > 0.5 * um
+        assert np.abs(first[:, 0] - first[:, 1]).max() > 0.5 * um
+
+
+def test_the_steps_of_a_drift_are_as_long_as_the_preset_says() -> None:
+    """The step from one B-scan to the next has the size of the preset, root mean square
+    over a volume, however far the steps are evened, over nearly the whole volume too;
+    evened steps are like their neighbours, and steps that are not evened are not. What
+    is taken back keeps the walk near its place: with all of it taken back a B-scan lies
+    where its own step leads, and with nothing taken back it wanders off."""
+    seeds = range(40)
+
+    def drifts(even: float, back: float) -> np.ndarray:
+        calm = dataclasses.replace(P3, motion=dataclasses.replace(P3.motion, event_rate=0.0))
+        device = with_drift(calm, 2.0, even, back)
+        return np.stack([plan(device, seed, 0, 1.0, 0).offset_um for seed in seeds])
+
+    for even, alike in ((0.0, 0.0), (0.5, 0.27), (3.0, 0.97), (256.0, 1.0)):
+        steps = np.diff(drifts(even, 0.0), axis=1)
+        assert math.sqrt((steps**2).mean()) == pytest.approx(2.0, rel=0.03)
+        between = (steps[:, 1:] * steps[:, :-1]).mean() / (steps**2).mean()
+        assert between == pytest.approx(alike, abs=0.03), even
+    wandering, held, at_once = (drifts(0.0, back).std() for back in (0.0, 0.1, 1.0))
+    assert at_once == pytest.approx(2.0, rel=0.03)
+    # a walk of which a tenth is taken back ends up 2 / sqrt(1 - 0.9^2) um from its place
+    assert held == pytest.approx(2.0 / math.sqrt(1.0 - 0.81), rel=0.06)
+    assert wandering > 2.0 * held
+
+
+def test_the_drift_at_half_the_motion_is_half_the_drift() -> None:
+    """The motion of a scan is a factor on the drift as it is on the steps of the
+    events: B-scan by B-scan the walk of a scan with less motion is that of the same scan
+    with more, smaller by the ratio; and a scan without motion has none."""
+    device = with_drift(P3, 1.2, 0.5, 0.05)
+    calm = dataclasses.replace(
+        device, motion=dataclasses.replace(device.motion, event_rate=0)
+    )
+    for seed in range(10):
+        half, whole, more = (
+            plan(calm, seed, 0, amount, 0).offset_um for amount in (0.5, 1.0, 3.0)
+        )
+        np.testing.assert_allclose(half, 0.5 * whole, atol=1e-12)
+        np.testing.assert_allclose(whole, more / 3.0, atol=1e-12)
+        assert (np.abs(whole) > 0).all()
+        assert not plan(device, seed, 0, 0.0, 0).offset_um.any()
+
+
+def test_a_drift_that_no_scan_can_have_is_refused_by_its_name() -> None:
+    """The record of a preset takes no step below 0, no share outside 0 to 1 and no
+    evening outside the range of the filters of the instrument, and a plan refuses the
+    same of a record that holds them all the same. Two things hang on the pattern and are
+    refused where a plan is drawn: a preset whose step is longer than its A-scans may be
+    displaced, of which nearly every B-scan would be cut, and a scan with so much motion
+    that its step is longer than the field is wide. A scan without motion has no step, and
+    one with more motion than its A-scans can follow is drawn and cut by the reach. No scan
+    that the randomiser can draw of one of the presets is refused for the step of its drift,
+    also where the preset has the longest that it may have."""
+    for name, value, takes in (
+        ("drift_um", -0.1, "a number of 0 or more"),
+        ("drift_um", math.inf, "a finite number"),
+        ("drift_even", -1.0, "a number from 0 to 256"),
+        ("drift_even", 256.5, "a number from 0 to 256"),
+        ("drift_back", 1.01, "a number from 0 to 1"),
+        ("drift_back", -0.2, "a number from 0 to 1"),
+    ):
+        with pytest.raises(ValueError, match=f"Field '{name}' of a Motion takes {takes}"):
+            dataclasses.replace(A6.motion, **{name: value})
+        if not math.isfinite(value) or value > 200.0:
+            continue
+        device = with_drift(A6, 1.0)
+        object.__setattr__(device.motion, name, value)
+        with pytest.raises(ValueError, match=f"Field 'motion.{name}' of the preset .* is "):
+            plan(device, 1, 0, 1.0, 0)
+
+    # 24 fine pixels are the most that an A-scan is displaced: 90 um on this pattern
+    calm = dataclasses.replace(A6, motion=dataclasses.replace(A6.motion, event_rate=0.0))
+    assert 24 * 1000 * A6.field_mm / A6.a_scans / FINE_PER_A_SCAN == 90.0
+    for amount in (0.0, 1.0):
+        with pytest.raises(ValueError, match="'motion.drift_um' .* is 90.01; .* 0 to 90 um"):
+            plan(with_drift(calm, 90.01), 1, 0, amount, 0)
+    # and the field is 6 mm wide
+    for step_um, amount in ((90.0, 6000.0 / 90.0), (0.5, 12000.0)):
+        device = with_drift(calm, step_um, 0.0, 1.0)
+        assert plan(device, 1, 0, amount, 0).offset_um.any()
+        for more in (1.001 * amount, 1e300, 1e308):
+            with pytest.raises(
+                ValueError, match=r"drift by .* um .*'angiovue_6mm_hd'.*motion.drift_um x"
+            ):
+                plan(device, 1, 0, more, 0)
+        assert not plan(device, 1, 0, 0.0, 0).offset_um.any()
+    # the most motion that a scan can have is what the greatest number below 1 gives
+    for name, device in PRESETS.items():
+        shape = parameters(None, device)["motion_shape"]
+        most = float(gammaincinv(shape, 1.0 - 2.0**-53)) / shape
+        longest = 24 * (1000.0 * device.field_mm / device.a_scans) / FINE_PER_A_SCAN
+        assert plan(with_drift(device, longest), 1, 0, most, 0).offset_um.any(), name
+    # a volume of one B-scan has nowhere to drift
+    calm = dataclasses.replace(P3, motion=dataclasses.replace(P3.motion, event_rate=0.0))
+    one_line = dataclasses.replace(with_drift(calm, 1.0, 1.0), a_scans=1, b_scans=1)
+    assert plan(one_line, 1, 0, 1.0, 0).offset_um.tolist() == [[0.0, 0.0]]
+
+
+# ----------------------------------------------------------------------------
 # the order and the count of the draws
 # ----------------------------------------------------------------------------
 def test_every_part_of_a_plan_has_a_generator_of_its_own(watched: Made) -> None:
@@ -700,6 +879,26 @@ def test_every_part_of_a_plan_has_a_generator_of_its_own(watched: Made) -> None:
     del watched[:]
     plan(device, seed, 0, 1.0, 0)
     assert [key for _, key, _ in watched] == [(0, 0), (0, 1)]
+
+
+def test_a_drift_has_a_generator_of_its_own(watched: Made) -> None:
+    """The drift of a volume takes two normal numbers for every B-scan by one call of a
+    generator that no other part has, whatever the numbers of the drift and the motion of
+    the scan are. A preset without a drift makes none, and neither does a scan without
+    motion."""
+    for volume, amount, numbers in ((0, 1.0, (2.0,)), (1, 0.1, (0.5, 4.0, 0.3))):
+        del watched[:]
+        plan(with_drift(A3, *numbers), 5, volume, amount, 0)
+        assert [(stream, key) for stream, key, _ in watched] == [
+            ("plan", (volume, 0)),
+            ("plan", (volume, 1)),
+            ("plan", (volume, 3)),
+        ]
+        assert watched[2][2].calls == [("normal", (A3.b_scans, 2))]
+    del watched[:]
+    plan(A3, 5, 0, 1.0, 0)
+    plan(with_drift(A3, 2.0), 5, 0, 0.0, 0)
+    assert [key for _, key, _ in watched] == [(0, 0), (0, 1), (0, 0), (0, 1)]
 
 
 def test_the_strips_of_each_axis_and_the_texture_have_generators_of_their_own(
@@ -1785,7 +1984,7 @@ def end_of_the_beam(device: Preset, beam_fwhm_um: float, volume: int = 0) -> int
     return int(found[-1] - 80)
 
 
-@pytest.mark.parametrize("name", NAMES)
+@pytest.mark.parametrize("name", list(REACH_OUT_OF_FOCUS))
 def test_the_reach_of_a_preset_in_focus_and_out_of_focus(name: str) -> None:
     """Twenty-four fine pixels for every scan in focus. A scan that is out of focus has a
     wider beam, which needs more of the fine grid beyond the field: with the strongest
@@ -1808,16 +2007,26 @@ def test_the_reach_takes_the_end_of_the_beam_from_the_step_that_lays_it(name: st
     laid, and 24 at the most. The end of the beam is asked of the beam step here, with a
     lumen of the test's own, and no end is computed by a formula: for the first preset
     out of focus by 20 um a formula gives 15.995 fine pixels before it is cut to a whole
-    number, and two ways of computing it could fall on either side of 16."""
+    number, and two ways of computing it could fall on either side of 16. The preset
+    that was matched to published pictures has a beam of its own, and its reach is the
+    same difference; and of a preset with a wider beam it is at no focus longer."""
     device = PRESETS[name]
+    wider = dataclasses.replace(device, beam_fwhm_um=device.beam_fwhm_um + 5.0)
     for defocus_um in (0.0, 3.0, 6.5, 10.0, 14.0, STRONGEST_DEFOCUS_UM, 26.0):
-        width_um = out_of_focus(device, defocus_um)
-        ends = {end_of_the_beam(device, width_um, volume) for volume in (0, 1)}
-        assert len(ends) == 1
-        (end,) = ends
-        assert reach_px(device, width_um) == min(24, BESIDE_THE_FIELD - end), defocus_um
-    in_focus = end_of_the_beam(device, device.beam_fwhm_um)
-    assert 5 <= in_focus <= 7 and BESIDE_THE_FIELD - in_focus > 24
+        reaches = []
+        for one in (device, wider):
+            width_um = out_of_focus(one, defocus_um)
+            ends = {end_of_the_beam(one, width_um, volume) for volume in (0, 1)}
+            assert len(ends) == 1
+            (end,) = ends
+            reaches.append(reach_px(one, width_um))
+            assert reaches[-1] == max(0, min(24, BESIDE_THE_FIELD - end)), defocus_um
+        assert reaches[1] <= reaches[0], defocus_um
+    if name in REACH_OUT_OF_FOCUS:
+        in_focus = end_of_the_beam(device, device.beam_fwhm_um)
+        assert 5 <= in_focus <= 7 and BESIDE_THE_FIELD - in_focus > 24
+    else:
+        assert name == "plex_3mm_matched"
 
 
 def test_a_beam_that_ends_a_hair_from_a_whole_fine_pixel_has_its_own_reach() -> None:

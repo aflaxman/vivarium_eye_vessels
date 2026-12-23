@@ -8,7 +8,8 @@ piece and one cell at a time (``occupancy_piece_by_piece``): on random pieces, o
 synthetic network of a capillary mesh and three wide vessels, and on a part of a network
 with capillary beds where one is cached. The arrays have to be the same to the last
 value. Lines and strokes are held against their rules written out point by point and
-pixel by pixel.
+pixel by pixel, and pieces that are each drawn in a window of their own against the same
+pieces drawn one by one.
 
 Nothing is downloaded. The one test that reads a network from outside the package looks
 for it in the cache directory and is skipped where it is absent.
@@ -31,7 +32,7 @@ from vivarium_eye_vessels.octa import raster
 from vivarium_eye_vessels.octa.presets import PRESETS
 from vivarium_eye_vessels.vnv import reference_data
 
-# Fine pixel (um) of the six device presets: a quarter of the distance between A-scans.
+# Fine pixel (um) of the device presets: a quarter of the distance between A-scans.
 FINE_UM = {
     name: 1000.0 * preset.field_mm / preset.a_scans / 4 for name, preset in PRESETS.items()
 }
@@ -1302,6 +1303,102 @@ def test_the_widest_lumen_over_a_pixel_centre_is_a_stroke_of_its_own_width() -> 
     assert calibre[3, 23] == 17.5 and calibre[3, 24] == 0.0
     thin_first = raster.strokes(start, end, diameter_px, (21, 40))
     assert thin_first[10, 20] == 0 and (thin_first >= 0).sum() == (holder >= 0).sum()
+
+
+# ---------------------------------------------------------------------------------------
+# Pieces that are each drawn in a window of their own
+# ---------------------------------------------------------------------------------------
+
+
+def test_a_piece_in_a_window_has_the_pixels_that_it_has_without_one() -> None:
+    """With windows every piece is drawn in a part of the grid of its own and nowhere else,
+    and its coordinates count from a pixel of its own. Held against the pieces drawn one by
+    one, each on a grid as large as its window: a grid is cut into nine rectangles at
+    random, some of them empty, and random pieces, long and short, on and off the grid and
+    with ends on whole pixels, are laid each in one of them. The lines and the strokes have
+    the same pixels, and of several pieces in one window a pixel has the one with the
+    largest rank and among equals the first."""
+    numbers = np.random.default_rng(3)
+    marked = 0
+    for trial in range(120):
+        rows, columns, pieces = numbers.integers((5, 5, 1), (40, 40, 60)).tolist()
+        long = (0.0, 0.5, 5.0, 40.0)[trial % 4]
+        start = numbers.uniform(-10.0, 50.0, (pieces, 2))
+        end = start + long * numbers.standard_normal((pieces, 2))
+        if trial % 3 == 0:
+            start, end = np.round(start), np.round(end)
+        rank = numbers.integers(0, 4, pieces).astype(float)
+        width = numbers.uniform(0.0, 6.0, pieces)
+        of_rows = [0, *sorted(numbers.integers(0, rows + 1, 2).tolist()), rows]
+        of_columns = [0, *sorted(numbers.integers(0, columns + 1, 2).tolist()), columns]
+        in_row, in_column = numbers.integers(0, 3, (2, pieces))
+        low = np.column_stack([np.take(of_columns, in_column), np.take(of_rows, in_row)])
+        high = np.column_stack(
+            [np.take(of_columns, in_column + 1), np.take(of_rows, in_row + 1)]
+        )
+        origin = numbers.integers(-3, 8, (pieces, 2))
+        windows = raster.Windows(origin, low - origin, high - origin)
+
+        found = (
+            raster.lines(start, end, (rows, columns), rank, windows),
+            raster.strokes(start, end, width, (rows, columns), rank, windows),
+        )
+
+        expected = tuple(np.full((rows, columns), -1) for _ in range(2))
+        for piece in sorted(range(pieces), key=lambda one: (rank[one], -one)):
+            (left, top), (right, bottom) = low[piece], high[piece]
+            if left == right or top == bottom:
+                continue
+            ends = [one[piece] + origin[piece] - low[piece] for one in (start, end)]
+            size = (int(bottom - top), int(right - left))
+            line = raster.lines(*([one] for one in ends), size)
+            stroke = raster.strokes(*([one] for one in ends), width[piece], size)
+            for held, drawn in zip(expected, (line, stroke)):
+                held[top:bottom, left:right][drawn >= 0] = piece
+        for made, by_hand in zip(found, expected):
+            assert np.array_equal(made, by_hand), trial
+            marked += int((made >= 0).sum())
+    assert marked > 1500
+    # a window of all the grid, from its first pixel, is no window
+    whole = raster.Windows(
+        np.zeros((pieces, 2), int),
+        np.zeros((pieces, 2), int),
+        np.tile([columns, rows], (pieces, 1)),
+    )
+    assert np.array_equal(
+        raster.lines(start, end, (rows, columns), rank, whole),
+        raster.lines(start, end, (rows, columns), rank),
+    )
+
+
+def test_a_window_that_is_none_is_refused() -> None:
+    """A window has a column and a row for every piece in each of its three arrays, whole
+    numbers, and lies on the grid: another one would mark pixels of another row without a
+    word."""
+    start, end = np.array([[1.0, 1.0], [2.0, 2.0]]), np.array([[4.0, 1.0], [2.0, 6.0]])
+    nothing, whole = np.zeros((2, 2), dtype=int), np.array([[9, 7], [9, 7]])
+    fits = raster.Windows(nothing, nothing, whole)
+    draws = (
+        lambda windows: raster.lines(start, end, (7, 9), windows=windows),
+        lambda windows: raster.strokes(start, end, 1.0, (7, 9), windows=windows),
+    )
+    for draw in draws:
+        assert (draw(fits) >= 0).any()
+        for name in raster.Windows._fields:
+            for wrong in (np.zeros((2, 2)), np.zeros((1, 2), dtype=int), 3):
+                with pytest.raises(ValueError, match=f"{name} of the windows must hold"):
+                    draw(fits._replace(**{name: wrong}))
+        for off_the_grid in (
+            {"last": np.array([[9, 7], [10, 7]])},
+            {"last": np.array([[9, 7], [9, 8]])},
+            {"first": np.array([[0, 0], [-1, 0]])},
+            {"origin": np.array([[0, 0], [0, 1]])},
+            {"first": np.array([[0, 0], [5, 0]]), "last": np.array([[9, 7], [4, 7]])},
+        ):
+            with pytest.raises(
+                ValueError, match="window of piece 1 does not lie on the grid"
+            ):
+                draw(fits._replace(**off_the_grid))
 
 
 # ---------------------------------------------------------------------------------------

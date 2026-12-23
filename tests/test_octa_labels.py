@@ -100,12 +100,15 @@ from octa_helpers import (
     scan_with,
     strip,
     vessel,
+    with_drift,
+    with_every_form,
     with_roles,
 )
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
+from vivarium_eye_vessels.octa import acquire as acquisition
 from vivarium_eye_vessels.octa import compose
 from vivarium_eye_vessels.octa import labels as lb
 from vivarium_eye_vessels.octa import motion, raster
@@ -117,6 +120,7 @@ from vivarium_eye_vessels.octa.acquire import (
     cell_under_beam,
     grey_levels,
     looks_seen,
+    mostly_displaced,
     processed,
 )
 from vivarium_eye_vessels.octa.labels import (
@@ -519,6 +523,13 @@ def test_the_dictionary_says_what_each_label_is() -> None:
     )
     assert "the labels that imitate a grader are those of the policies" in (
         LABELS["visible_<slab>"]["definition"]
+    )
+    # what a gap takes is taken in the mean of all scans, so there can be a vessel that a
+    # scan shows between its gaps and that is not in the label
+    # (tests/test_octa_forms.py has one)
+    assert (
+        "but for a vessel of which the gaps of a preset take so much that it stands above "
+        "the level between them alone. " in LABELS["visible_<slab>"]["definition"]
     )
     assert LABELS["visible_kind_<slab>"]["definition"].startswith(
         "The kind of the vessel at every pixel of visible_<slab>"
@@ -2432,6 +2443,17 @@ def test_a_displaced_a_scan_reads_the_whole_grid_at_its_place_within_its_own_sla
             signal, looks, lumen = whole_grid_under_the_beam(made, beam_um, volume, shift)
             for slab in made.slabs:
                 over_lumen[slab] += lumen[slab]
+            # read whole, as the labels read a volume that is mostly displaced, every
+            # A-scan has these numbers, the displaced and the others
+            tiles = lb._tiles(shift)
+            with np.errstate(under="ignore"):
+                whole = lb._seen(made, beam_um, volume, tiles)
+            assert set(whole) == set(signal)
+            for part, (of_signal, of_looks) in whole.items():
+                assert np.array_equal(of_signal, signal[part]), (seed, part)
+                assert np.array_equal(of_looks, looks[part]), (seed, part)
+            for slab, of_slab in lb._lumen_through(made, tiles).items():
+                assert np.array_equal(of_slab, lumen[slab]), (seed, slab)
             read = lb._read_displaced(made, beam_um, volume, shift)
             if read is None:
                 assert not shift.any()
@@ -2637,6 +2659,258 @@ def test_a_displaced_b_scan_is_cut_by_the_slab_of_the_place_where_it_stands() ->
     # the B-scans of the run did read 60 um beside their place, and say so
     assert (found["displacement_um"][22:38] == 60.0).all()
     assert not found["displacement_um"][:22].any() and not found["displacement_um"][38:].any()
+
+
+# ----------------------------------------------------------------------------
+# through a scan in which every B-scan moved
+# ----------------------------------------------------------------------------
+def part_by_part(
+    scan: Any,
+    pixels: int,
+    numbers: np.ndarray,
+    slab: str | None,
+    beside_px: Any,
+    draw: Any,
+    rank: Any = None,
+) -> np.ndarray:
+    """The long way round of drawing the pieces of a scene as a scan acquired them: for
+    every shift that an A-scan has the whole picture is drawn anew, with all the pieces
+    displaced as that shift shows them, and the A-scans that have the shift take their
+    pixels of it. With a slab the pieces are those whose lumen has a cell of the slab at
+    the A-scan that shows its middle there."""
+    vessels, shift = scan.vessels, scan.shifts[0]
+    start, end = scan.ends(pixels / scan.side)
+    of_a_scan = ((np.arange(pixels) + 0.5) * len(shift) / pixels).astype(int)
+    of_pixel = shift[np.ix_(of_a_scan, of_a_scan)]
+    holder = np.full((pixels, pixels), -1)
+    for sx, sy in np.unique(shift.reshape(-1, 2), axis=0).tolist():
+        pieces = numbers
+        if slab is not None:
+            middle = np.clip(vessels.middle + np.array([-sx, sy]), 0, scan.side - 1) // 4
+            first = scan.scene.slabs[slab].first[middle[:, 1], middle[:, 0]]
+            behind = scan.scene.slabs[slab].end[middle[:, 1], middle[:, 0]]
+            pieces = numbers[
+                ((vessels.highest < behind) & (vessels.lowest >= first))[numbers]
+            ]
+        moved = np.array([-sx, sy]) * pixels / scan.side
+        held = np.append(pieces, -1)[
+            draw(start[pieces] + moved, end[pieces] + moved, pieces, None)
+        ]
+        here = (of_pixel == (sx, sy)).all(axis=-1)
+        holder[here] = held[here]
+    return holder
+
+
+def shown_part_by_part(scan: Any) -> Any:
+    """The long way round of asking where a scan shows every piece: the shifts of the
+    A-scans in turn, the shift of none first, and of each the A-scans that have it. A
+    piece is where the first of them shows its middle."""
+    vessels, shift = scan.vessels, scan.shifts[0]
+    row, column = vessels.row.copy(), vessels.column.copy()
+    shown = np.zeros(len(row), dtype=bool)
+    shifts = sorted(map(tuple, np.unique(shift.reshape(-1, 2), axis=0).tolist()))
+    for sx, sy in sorted(shifts, key=lambda one: one != (0, 0)):
+        left = np.flatnonzero(~shown)
+        there = vessels.middle[left] + (-sx, sy)
+        on_the_field = ((there >= 0) & (there < scan.side)).all(axis=1)
+        left, there = left[on_the_field], there[on_the_field]
+        reads_so = (shift[there[:, 1] // 4, there[:, 0] // 4] == (sx, sy)).all(axis=1)
+        left, there = left[reads_so], there[reads_so]
+        column[left], row[left], shown[left] = there[:, 0], there[:, 1], True
+    reaches = {
+        name: vessels.drawable
+        & (vessels.highest < slab.end[row // 4, column // 4])
+        & (vessels.lowest >= slab.first[row // 4, column // 4])
+        for name, slab in scan.scene.slabs.items()
+    }
+    return vessels._replace(row=row, column=column, in_field=shown, reaches=reaches)
+
+
+def drifting(name: str, export_pixels: int = 100) -> Preset:
+    """A preset with a drift of 3 um from B-scan to B-scan and with two events a volume;
+    where a device has two volumes, with a strip along either axis as well."""
+    device = small(name, export_pixels=export_pixels)
+    strips = (1.0, 1.0) if device.volumes == 2 else (0.0, 0.0)
+    more = dataclasses.replace(device.motion, event_rate=2.0, strip_rate=strips)
+    return with_drift(dataclasses.replace(device, motion=more), 3.0, 0.5, 0.02)
+
+
+# A policy that keeps or drops whole vessels of a bed, and asks for their level.
+WHOLE_VESSELS = Policy(slab="superficial", kinds=(2, 3), level=1.2, draw="line")
+
+
+@pytest.mark.parametrize(
+    "name, pixels", [("plex_3mm", 100), ("angiovue_3mm", 230), ("angiovue_3mm", 60)]
+)
+def test_a_scan_in_which_every_b_scan_moved_has_the_labels_of_its_parts(
+    name: str, pixels: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With a drift nearly every B-scan is a part of the picture of its own. All parts are
+    drawn at one go, each piece in a window of the picture for every part that shows it,
+    and the labels are those of the long way round, in which every part is drawn by itself
+    out of a drawing of the whole picture: every array to the byte, the lines, the strokes
+    and the calibre, the kinds, what the scan can show, and the policies, those among them
+    that ask where the scan shows a piece. So it is on the grid of the A-scans, on a finer
+    one and on one with fewer pixels than A-scans, for events and strips on top of the
+    drift, and however few pieces are laid on the picture at a time."""
+    eye = little_eye()
+    made = build_scene(*eye, sinking_layers(eye[2], 60.0), drifting(name, pixels))
+    shot = acquire(made, 4, Acquisition(motion=1.5))
+    shift = shot.record["volumes"][0]["shift_px"]
+    parts = len(np.unique(shift.reshape(-1, 2), axis=0))
+    assert parts > 60 and mostly_displaced(shift)
+    slabs = ["superficial", "all"]
+    of_the_slabs = {one: rule for one, rule in POLICIES.items() if rule.slab in slabs}
+    asked = {**of_the_slabs, "of_whole_vessels": WHOLE_VESSELS}
+    found = labels(made, shot, slabs, policies=asked)
+
+    monkeypatch.setattr(lb, "_PAIRS_AT_A_TIME", 700)
+    in_batches = labels(made, shot, slabs, policies=asked)
+    monkeypatch.setattr(lb, "_in_parts", part_by_part)
+    monkeypatch.setattr(lb._Scan, "shown", property(shown_part_by_part))
+    the_long_way = labels(made, shot, slabs, policies=asked)
+
+    assert list(found) == list(in_batches) == list(the_long_way)
+    for label, array in the_long_way.items():
+        assert np.array_equal(found[label], array), label
+        assert np.array_equal(in_batches[label], array), label
+    marking = [label for label in found if found[label].any()]
+    assert {"calibre", "centreline_kind", "policy_large", "of_whole_vessels"} <= set(marking)
+    assert found["policy_thin"].any() and found["visible_kind_superficial"].any()
+
+
+@pytest.mark.parametrize("name", ["plex_3mm", "angiovue_3mm"])
+def test_a_volume_read_whole_gives_what_it_gives_read_in_parts(
+    eye: Tables, name: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Of a volume of which more than half of the A-scans are displaced every A-scan
+    reads the whole fine grid at its place, in the acquisition and in the labels, and the
+    scene keeps nothing for it; of any other volume the displaced A-scans are read in
+    parts of the grid, beside what the scene keeps for the rest. Which of the two a scan
+    takes changes no picture, no map and no label, to the bit: a scan with a drift, with
+    every form of a preset that acts on what an A-scan reads, is taken both ways."""
+    made = build_scene(*eye, sinking_layers(eye[2], 60.0), with_every_form(drifting(name)))
+    scan = Acquisition(motion=1.5, floaters=1)
+
+    def taken() -> tuple[Shot, dict[str, np.ndarray], int]:
+        made.forget_beams()
+        shot = acquire(made, 4, scan)
+        kept = made.cached_nbytes
+        return shot, labels(made, shot, fine=True), kept
+
+    shot, whole, kept = taken()
+    assert all(mostly_displaced(volume["shift_px"]) for volume in shot.record["volumes"])
+    assert kept == 0 and made.cached_nbytes == 0
+    for module in (acquisition, lb):
+        monkeypatch.setattr(module, "mostly_displaced", lambda shifts: False)
+    in_parts_shot, in_parts, kept = taken()
+    assert kept > 0 and made.cached_nbytes > kept
+    assert digests(shot, record=True) == digests(in_parts_shot, record=True)
+    assert list(whole) == list(in_parts)
+    for label, array in whole.items():
+        assert np.array_equal(array, in_parts[label]), label
+
+
+def test_a_volume_is_mostly_displaced_when_more_than_half_of_its_a_scans_are() -> None:
+    shift = np.zeros((4, 4, 2), dtype=np.int64)
+    assert not mostly_displaced(shift)
+    # half of the A-scans are not more than half, along either axis of a shift
+    shift[:2, :, 0] = 3
+    assert not mostly_displaced(shift)
+    shift[2, 1, 1] = -1
+    assert mostly_displaced(shift)
+
+
+def test_the_tiles_of_a_volume_hold_every_a_scan_once_with_its_shift() -> None:
+    """The picture of a volume is cut into rectangles of A-scans that read alike: every
+    A-scan lies in one tile, which has its shift. The tiles stand band by band from the
+    top down and from left to right, neighbours in a band differ, and a band ends where a
+    row reads otherwise than the one above it. The tiles of one shift have one number, the
+    shift of none the first; and on a grid with any number of pixels a tile has the pixels
+    whose centres lie on its A-scans. Held on volumes of rows and of columns that are
+    displaced at random, with strips across them, and on one that is not displaced."""
+    numbers = np.random.default_rng(12)
+    for trial in range(60):
+        scans = int(numbers.integers(1, 14))
+        shift = np.zeros((scans, scans, 2), dtype=np.int64)
+        if trial:
+            of_rows, of_columns = (
+                numbers.integers(-2, 3, (scans, 2)) * (numbers.random((scans, 1)) < share)
+                for share in ((0.9, 0.2) if trial % 2 else (0.1, 1.0))
+            )
+            shift = of_rows[:, None, :] + of_columns[None, :, :]
+        tiles = lb._tiles(shift)
+        count = len(tiles.part)
+        assert tiles.still == (not shift.any()) and (not tiles.still or count == 1)
+        held = np.zeros((scans, scans), dtype=int)
+        for tile in range(count):
+            (top, bottom), (left, right) = tiles.rows[tile], tiles.columns[tile]
+            held[top:bottom, left:right] += 1
+            assert (shift[top:bottom, left:right] == tiles.shift[tile]).all()
+        assert (held == 1).all()
+
+        bands = [
+            range(first, behind) for first, behind in zip(tiles.band[:-1], tiles.band[1:])
+        ]
+        assert [tile for band in bands for tile in band] == list(range(count))
+        previous = None
+        for band in bands:
+            assert (tiles.rows[list(band)] == tiles.rows[band[0]]).all()
+            assert tiles.columns[band[0], 0] == 0 and tiles.columns[band[-1], 1] == scans
+            for one, other in zip(band[:-1], band[1:]):
+                assert tiles.columns[one, 1] == tiles.columns[other, 0]
+                assert (tiles.shift[one] != tiles.shift[other]).any()
+            row = shift[tiles.rows[band[0], 0]]
+            assert previous is None or (row != previous).any()
+            previous = row
+        by_part = {
+            int(part): tuple(one) for part, one in zip(tiles.part, tiles.shift.tolist())
+        }
+        assert sorted(by_part) == list(range(len(set(by_part.values()))))
+        assert list(by_part.values()).count((0, 0)) <= 1
+        assert (0, 0) not in by_part.values() or by_part[0] == (0, 0)
+
+        for pixels in (scans, 2 * scans + 3, max(1, scans - 2)):
+            first, behind = tiles.pixels(scans, pixels)
+            for tile in range(count):
+                for axis, of_tile in ((1, tiles.rows[tile]), (0, tiles.columns[tile])):
+                    centres = (np.arange(pixels) + 0.5) * scans / pixels
+                    on_it = (centres >= of_tile[0]) & (centres < of_tile[1])
+                    assert np.flatnonzero(on_it).tolist() == list(
+                        range(first[tile, axis], behind[tile, axis])
+                    )
+
+
+def test_the_drawings_of_a_picture_do_not_grow_with_the_number_of_its_parts(
+    eye: Tables, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The labels of a scan ask the raster for as many drawings when a hundred B-scans each
+    read a place of their own as when none is displaced, and give it no more than a few
+    times as many pieces: a piece is drawn for the B-scans that show it, and not for every
+    part of the picture."""
+    asked: list[int] = []
+
+    def counted(draw: Any) -> Any:
+        def drawn(start: np.ndarray, *more: Any, **named: Any) -> np.ndarray:
+            asked.append(len(start))
+            return draw(start, *more, **named)
+
+        return drawn
+
+    for name in ("lines", "strokes"):
+        monkeypatch.setattr(raster, name, counted(getattr(raster, name)))
+    made = build_scene(*eye, FLAT, drifting("plex_3mm"))
+    calls, pieces, parts = [], [], []
+    for amount in (0.0, 1.0):
+        shot = acquire(made, 4, Acquisition(motion=amount, tails=0.0))
+        asked.clear()
+        labels(made, shot)
+        calls.append(len(asked))
+        pieces.append(sum(asked))
+        shift = shot.record["volumes"][0]["shift_px"]
+        parts.append(len(np.unique(shift.reshape(-1, 2), axis=0)))
+    assert parts[0] == 1 and parts[1] > 70
+    assert calls[1] == calls[0] > 10 and pieces[0] < pieces[1] < 6 * pieces[0]
 
 
 # ----------------------------------------------------------------------------
@@ -4897,6 +5171,36 @@ def test_the_labels_of_a_scan_with_motion_have_the_shape_of_its_picture(
     assert (lines & over_lumen).sum() > 0.97 * lines.sum()
     still = labels(made, acquire(made, 3, Acquisition(motion=0.0)))
     assert not np.array_equal(still["centreline_superficial"] > 0, lines)
+
+
+def test_a_displaced_line_that_holds_no_pixel_of_a_small_picture_draws_nothing(
+    eye: Tables,
+) -> None:
+    """A picture with fewer pixels than A-scans has A-scans that hold the centre of no
+    pixel: of 100 rows of A-scans under 60 pixels the row 51. Where such a row alone is
+    displaced, the lines, the lumens and the strokes of the picture are drawn part by
+    part, and the part of that row has no pixel of its own: they are those of the scan
+    that lay still, pixel by pixel. Of a row that holds pixels they are others."""
+    made = build_scene(*eye, FLAT, small("plex_3mm", export_pixels=60))
+    of_a_pixel = {int((pixel + 0.5) * 100 / 60) for pixel in range(60)}
+    assert 51 not in of_a_pixel and 50 in of_a_pixel
+    nominal = Acquisition(motion=0.0)
+    still = labels(made, scan_with(made, 2, nominal, [planted()]))
+    drawn = [
+        name
+        for name in still
+        if name.startswith(("centreline_", "calibre"))
+        or name in ("policy_thin", "policy_large")
+    ]
+    assert len(drawn) > 6
+    for row, alike in ((51, True), (50, False)):
+        lines = planted(events=[event(row, step_um=(40.0, 30.0), hold=1)])
+        shot = scan_with(made, 2, nominal, [lines])
+        assert np.flatnonzero(shot.record["displacement_um"].any(axis=1)).tolist() == [row]
+        found = labels(made, shot)
+        assert all(found[name].shape == (60, 60) for name in found)
+        same = [np.array_equal(found[name], still[name]) for name in drawn]
+        assert all(same) if alike else not any(same[:4]), row
 
 
 # Builds the network of 90,000 segments that the cost of a scan is measured on, with a

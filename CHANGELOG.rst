@@ -1,5 +1,125 @@
 **Unreleased**
 
+ - Five forms of the OCTA instrument, each off by default, and a
+   seventh preset that has them on, ``plex_3mm_matched``. With every
+   form off no picture, no map and no label changes, not by a bit, and
+   the six presets that there were have the digests that they had. The
+   tests hold that by the stored digests of the presets, of the
+   pictures of one shot of each and of the labels of three shots, and
+   by stored numbers of the maps before the display, to 1e-6
+
+   - **The forms** (``octa/presets.py``, ``octa/motion.py``,
+     ``octa/acquire.py``, ``octa/scene.py``). ``Motion.drift_um``,
+     ``Motion.drift_even`` and ``Motion.drift_back``: the eye never lies
+     still, and every B-scan of a volume lies a little aside of the one
+     before it. ``motion.plan`` adds a walk to what the events displace:
+     its step from one B-scan to the next in um, root mean square along
+     an axis; the B-scans over which the steps are evened; the share of
+     a displacement that is taken back at every B-scan; and its mean over
+     the volume taken away. The setting ``motion`` of a scan is a factor
+     on it. Its numbers come from a generator of their own, so the
+     events, the raises and the blinks of a seed are what they were.
+     ``Display.background_most`` (V): with it above 0 a background that a
+     display takes away is the mean of the picture held at that level.
+     ``Display.background_wide``, a share and a length in um: beside its
+     local background a picture loses that share of its mean over this
+     wider reach. ``Preset.gaps``, a new record ``Gaps`` of five numbers:
+     a thin vessel shows no flow where no red cell passed in any of its
+     looks (``acquire.share_in_gaps``, ``acquire.with_gaps``), by a
+     random field of every volume from a stream of its own (``gaps``,
+     7010), laid on the cells before anything is projected.
+     ``SlabRule.fade``, a share and two places: a slab shows what lies
+     near its bottom more weakly (``Slab.left_by_fade``). Each number is
+     refused by its name where its record is made: a share outside its
+     range, a length above 256 pixels, a fade whose places do not follow
+     each other; and by the scan a drift whose step is longer than an
+     A-scan may be displaced
+   - **What knows them.** The record of a shot names them (``forms``),
+     and so do ``run.json`` and ``dataset.json`` of a data set, whose
+     README says which preset has which form on; a params file gives the
+     gaps of a preset (``gaps``), and a slab that it adds needs no
+     ``fade``. The format version of a data set stays 1, since none has
+     been passed on. A data set that the code before this change began,
+     and that is not closed, is not closed by this code: its ``run.json``
+     lacks the forms, which the closing step says by their names.
+     ``digest(preset)`` leaves a form out where it is off. The labels
+     expect of a vessel what the fade of its slab leaves, and of the gaps
+     what they leave in the mean of all scans: where the gaps take much,
+     ``visible_<slab>`` is not the most that a scan can show. They follow
+     a drift as every displacement, and no background that a display
+     takes away, as before. ``truth.shown`` does not follow the gaps: they
+     are an event of one scan. What a scan shows before its display in the
+     lines that nothing touched is what it was without motion, but that
+     the gaps carry a displacement one line further; with a drift nearly
+     every line is displaced
+   - **Scans in which every line moved** (``octa/labels.py``,
+     ``octa/raster.py``, ``octa/acquire.py``, ``octa/dataset.py``). The
+     lines, the strokes and the calibres of a label were drawn part after
+     part, a part being the A-scans with one shift, and a drift makes about
+     as many parts as a picture has lines. All parts are drawn at once now,
+     each piece in the window of each part that can show it
+     (``raster.Windows``): the same labels to the byte, in 13 s in the
+     place of 66 s for a scan of 3 mm with 144 parts. A volume of which
+     more than half of the A-scans are displaced
+     (``acquire.mostly_displaced``) reads the whole fine grid once and has
+     its scene keep nothing, and whether a scene of a data set keeps for
+     beams goes by the size of its cells and not by what the first scan
+     had it keep. The README of a data set took a scan that did not move
+     for some of its lines of code, and they ended in an ``IndexError``
+     where there was none: for a data set in which every scan moved it has
+     lines now that read the label of a slab and the hard label of the
+     truth where ``shift_px`` says that the A-scans read, with a sentence
+     on what lies where (``docs/model.md``, 13.8 and 13.11)
+   - **A measure** (``vnv/octa_measures.py``). ``line_wander(img, apart,
+     quarters)``: how far the rows of a picture lie aside of the rows some
+     lines above and below them, along the rows and across them, as far as
+     parts of a row that hold separate tissue have it in common. It is
+     none of the 123 of ``QUANTITIES`` (``docs/validation.md``, 7.1)
+   - **The preset** ``plex_3mm_matched``, the last of ``PRESETS`` (number
+     6), is ``plex_3mm`` with 23 numbers set anew. Twenty of them are of
+     one search over the settings of capillary beds and of a camera
+     together, which held rendered fields against five published pictures
+     of a PLEX Elite 9000 at 3 x 3 mm (Sacconi et al. 2020, Singer et al.
+     2020, Terheyden et al. 2020, Kawai et al. 2021, Zheng et al. 2026,
+     each under CC BY 4.0; numbers of them alone are in the package); two
+     numbers of its drift were read on the rows of the same pictures, and
+     the third is assumed. They stand in one table of
+     ``octa/presets.py``. They are start values and no measurement of the
+     device. The search was made outside the package, with vessels that
+     the package does not build, and its camera dimmed the deeper beds by
+     their bed, where the preset has a fade by depth, which on the beds of
+     the package takes less beside the dark centre (``docs/model.md``,
+     13.3). No picture of the preset was held against the five, and its
+     deep slabs were not looked at. ``NOT_CLAIMED`` says so in four lines
+     more (20 now). ``EVIDENCE`` has 95 entries for it and 583 in all; a
+     form that is off has none. The documents and the README of a data
+     set say of the one measurement of pictures against real ones
+     (``docs/validation.md``, 7.8) that it is of pictures of the package
+   - **Mended beside them**: the labels of a scan whose exported picture
+     has fewer pixels than A-scans, which a params file can ask for,
+     ended in an ``IndexError`` where a displaced B-scan held the centre
+     of no pixel. Nothing is drawn of such a part now. And the closing
+     step of a data set whose ``run.json`` names a preset that the package
+     does not have, as other code can write it under the same version,
+     ended in a ``KeyError``: it refuses the data set by the name of the
+     preset
+   - **Moved**: the bound of the Gaussian filters, 256 pixels, from
+     ``octa/compose.py`` to ``octa/presets.py``, whose records refuse two
+     lengths by it. The names that the modules give to others are 169, of
+     which six are new
+   - **Tests and documents.** 170 tests more (5046, of which 2124 are of
+     the instrument and its measures). ``tests/test_octa_forms.py``
+     holds each form against its rule worked out a second time, the
+     forms through whole scans of one and of two volumes and past
+     displaced lines, the labels and the data set's volume of what a
+     scan could show, the refusals and the digests;
+     ``tests/test_octa_motion.py`` holds the walk of a drift; the tests
+     of the modules know the seventh preset, and those of
+     ``octa_dataset`` hold what the params of a run make of the forms,
+     what the README of a data set says of them and its lines where
+     every scan moved. ``docs/model.md``, sections 13.3 and 13.5, has
+     the forms and the preset
+
  - ``octa_dataset`` writes data sets with side trees. A run that grows
    its eyes builds their fields with side trees where the section
    ``capillaries`` of its params has ``side_trees`` 1, and a run that

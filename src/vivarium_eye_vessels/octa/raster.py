@@ -96,7 +96,10 @@ on which rows and columns grow together, the default method of scikit-image's
 pen of that width would. Both return, for every pixel, the number of the piece that has
 it and -1 where there is none; where several pieces claim a pixel the one with the
 largest ``rank`` has it, and among equals the one that stands first. :func:`values_of`
-turns such a map into the values that the pieces carry.
+turns such a map into the values that the pieces carry. A picture whose parts show the
+vessels at different places is drawn at one go with :class:`Windows`: every piece then
+has a part of the grid of its own, in which alone it is drawn, and a place on the grid
+from which its coordinates count.
 
 Everything is computed for all pieces of a size at once, in batches of bounded memory,
 and no result depends on how the pieces fall into batches. The arithmetic is additions,
@@ -156,6 +159,31 @@ class Occupancy(NamedTuple):
     counts: dict[str, int]
 
 
+class Windows(NamedTuple):
+    """For pieces that are each drawn in a part of a grid and nowhere else, that part:
+    three arrays of whole numbers with a column and a row for every piece.
+
+    The coordinates of a piece count from a pixel of the grid of its own, ``origin``:
+    pixel (row, column) of the piece is pixel (row + ``origin`` row, column + ``origin``
+    column) of the grid. It is drawn from the pixel ``first`` on up to, not including,
+    the column and the row of ``last``, both counted as its coordinates are. A window
+    lies on the grid; one that ends where it begins holds nothing.
+    """
+
+    origin: np.ndarray
+    first: np.ndarray
+    last: np.ndarray
+
+
+class _Edges(NamedTuple):
+    """The windows of some pieces along the columns (``across``) and along the rows
+    (``down``) of a grid: for either axis the origin, the first pixel and the one after
+    the last, each an array over the pieces, or one number for all of them."""
+
+    across: tuple[np.ndarray | int, np.ndarray | int, np.ndarray | int]
+    down: tuple[np.ndarray | int, np.ndarray | int, np.ndarray | int]
+
+
 def _whole(value: Any, name: str, least: int | None = None) -> int:
     """``value`` as an int, if it is a whole number and not below ``least``."""
     try:
@@ -206,6 +234,38 @@ def _ends(start: Any, end: Any) -> tuple[np.ndarray, np.ndarray]:
     return _numbers(start, "start", (pieces, 2)), _numbers(end, "end", (pieces, 2))
 
 
+def _edges(windows: Windows | None, pieces: int, shape: tuple[int, int]) -> _Edges:
+    """The windows of the pieces by the axes of a grid. Without windows the coordinates
+    of every piece are those of the grid, and all of the grid is its window."""
+    rows, cols = shape
+    if windows is None:
+        return _Edges((0, 0, cols), (0, 0, rows))
+    held = []
+    for name, value in zip(Windows._fields, windows):
+        array = np.asarray(value)
+        if array.shape != (pieces, 2) or array.dtype.kind not in "iu":
+            raise ValueError(
+                f"{name} of the windows must hold a column and a row for every piece, whole "
+                f"numbers of the shape {(pieces, 2)}, not {array.shape} of {array.dtype}"
+            )
+        held.append(array.astype(np.intp))
+    origin, first, last = held
+    outside = (
+        (first + origin < 0) | (last + origin > np.asarray([cols, rows])) | (last < first)
+    )
+    if outside.any():
+        piece = int(np.argwhere(outside)[0][0])
+        raise ValueError(f"the window of piece {piece} does not lie on the grid")
+    across, down = ((origin[:, at], first[:, at], last[:, at]) for at in (0, 1))
+    return _Edges(across, down)
+
+
+def _of(edge: np.ndarray | int, piece: np.ndarray) -> np.ndarray | int:
+    """The edge of the window of every one of some pieces: one number for all of them
+    where they have one window."""
+    return edge if isinstance(edge, int) else edge[piece]
+
+
 def _positive(value: Any, name: str) -> float:
     """``value`` as a float, if it is a finite number above 0."""
     try:
@@ -218,23 +278,28 @@ def _positive(value: Any, name: str) -> float:
 
 
 def _boxes(
-    start: np.ndarray, end: np.ndarray, reach: np.ndarray, shape: tuple[int, int]
+    start: np.ndarray,
+    end: np.ndarray,
+    reach: np.ndarray,
+    shape: tuple[int, int],
+    windows: Windows | None = None,
 ) -> Iterator[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]:
     """For every piece, the pixels whose centres can lie within ``reach`` of it.
 
     The pixels of a piece are those of the box round it, grown by its reach and cut to
-    the grid. Pieces with boxes of one size are worked on together, a batch at a time.
+    its window. Pieces with boxes of one size are worked on together, a batch at a time.
     Yields, for each batch, the numbers of its pieces and three arrays with a row for
     each piece and a column for each pixel of its box: the place of the pixel in the
     flattened grid, the place t along the piece of the point nearest to the centre of
     the pixel, and the distance from the centre to that point in pixels.
     """
-    rows, cols = shape
+    cols = shape[1]
+    (right, left, beyond), (down_by, top, below) = _edges(windows, len(start), shape)
     ax, ay, bx, by = start[:, 0], start[:, 1], end[:, 0], end[:, 1]
-    col0 = np.clip(np.floor(np.minimum(ax, bx) - reach), 0, cols).astype(np.intp)
-    col1 = np.clip(np.ceil(np.maximum(ax, bx) + reach), 0, cols).astype(np.intp)
-    row0 = np.clip(np.floor(np.minimum(ay, by) - reach), 0, rows).astype(np.intp)
-    row1 = np.clip(np.ceil(np.maximum(ay, by) + reach), 0, rows).astype(np.intp)
+    col0 = np.clip(np.floor(np.minimum(ax, bx) - reach), left, beyond).astype(np.intp)
+    col1 = np.clip(np.ceil(np.maximum(ax, bx) + reach), left, beyond).astype(np.intp)
+    row0 = np.clip(np.floor(np.minimum(ay, by) - reach), top, below).astype(np.intp)
+    row1 = np.clip(np.ceil(np.maximum(ay, by) + reach), top, below).astype(np.intp)
     width, height = col1 - col0, row1 - row0
     on_grid = np.flatnonzero((width > 0) & (height > 0))
     if not len(on_grid):
@@ -250,7 +315,7 @@ def _boxes(
     point = squared <= _NO_LENGTH
     dx, dy = np.where(point, 0.0, dx), np.where(point, 0.0, dy)
     squared = np.where(point, 1.0, squared)
-    corner = row0 * cols + col0
+    corner = (row0 + down_by) * cols + (col0 + right)
     for first, last in zip(firsts, lasts):
         box_rows, box_cols = int(height[on_grid[first]]), int(width[on_grid[first]])
         batch = max(1, _BOX_BUDGET // (box_rows * box_cols))
@@ -509,7 +574,11 @@ def _holders(best: np.ndarray, by_standing: np.ndarray, shape: tuple[int, int]) 
 
 
 def lines(
-    start: np.ndarray, end: np.ndarray, shape: tuple[int, int], rank: np.ndarray | None = None
+    start: np.ndarray,
+    end: np.ndarray,
+    shape: tuple[int, int],
+    rank: np.ndarray | None = None,
+    windows: Windows | None = None,
 ) -> np.ndarray:
     """The pixels that the axes of the pieces pass through, each with its piece.
 
@@ -521,28 +590,31 @@ def lines(
     pixel on the lines of several pieces goes to the one with the largest ``rank`` (a
     number for every piece), and among equals, or without ranks, to the one that stands
     first. The lines are not thinned: where an axis cuts the corner of a pixel, that
-    pixel is marked as well as its neighbours.
+    pixel is marked as well as its neighbours. With ``windows`` every piece is drawn in
+    its own part of the grid alone, from a place of its own (:class:`Windows`): the
+    pixels that it has there are those that it has without a window.
     """
     rows, cols = _grid(shape)
     start, end = _ends(start, end)
     pieces = len(start)
     standing, by_standing = _standing(pieces, rank)
     best = np.full(rows * cols, -1, dtype=np.intp)
+    across, down = _edges(windows, pieces, (rows, cols))
 
     ax, ay, bx, by = start[:, 0], start[:, 1], end[:, 0], end[:, 1]
     dx, dy = bx - ax, by - ay
     steps = np.ceil(np.sqrt(dx * dx + dy * dy) / LINE_STEP_PX).astype(np.intp)
-    # Of a piece only the steps that can fall on the grid are taken, with one to spare
-    # at either side; which of them do fall on it is decided point by point below.
+    # Of a piece only the steps that can fall in its window are taken, with one to spare
+    # at either side; which of them do fall in it is decided point by point below.
     enter, leave = np.zeros(pieces), np.ones(pieces)
-    for at_start, change, size in ((ax, dx, cols), (ay, dy, rows)):
+    for at_start, change, (_, first, last) in ((ax, dx, across), (ay, dy, down)):
         still = (change == 0.0) | (steps == 0)
         slope = np.where(still, 1.0, change)
-        at_0, at_size = (0.0 - at_start) / slope, (size - at_start) / slope
-        off = still & ((at_start < 0.0) | (at_start >= size))
-        entered = np.where(still, np.where(off, 2.0, 0.0), np.minimum(at_0, at_size))
+        at_first, at_last = (first - at_start) / slope, (last - at_start) / slope
+        off = still & ((at_start < first) | (at_start >= last))
+        entered = np.where(still, np.where(off, 2.0, 0.0), np.minimum(at_first, at_last))
         enter = np.maximum(enter, entered)
-        leave = np.minimum(leave, np.where(still, 1.0, np.maximum(at_0, at_size)))
+        leave = np.minimum(leave, np.where(still, 1.0, np.maximum(at_first, at_last)))
     from_step = np.clip(np.floor(enter * steps) - 1, 0, steps).astype(np.intp)
     to_step = np.clip(np.ceil(leave * steps) + 1, 0, steps).astype(np.intp)
     points = np.where(enter <= leave, to_step - from_step + 1, 0)
@@ -561,8 +633,12 @@ def lines(
         x = np.where(last, bx[piece], ax[piece] + share * dx[piece])
         y = np.where(last, by[piece], ay[piece] + share * dy[piece])
         col, row = np.floor(x).astype(np.intp), np.floor(y).astype(np.intp)
-        on_grid = (col >= 0) & (col < cols) & (row >= 0) & (row < rows)
-        np.maximum.at(best, (row * cols + col)[on_grid], standing[piece[on_grid]])
+        held = np.ones(len(piece), dtype=bool)
+        for place, (_, first, last) in ((col, across), (row, down)):
+            held &= (place >= _of(first, piece)) & (place < _of(last, piece))
+        piece = piece[held]
+        col, row = col[held] + _of(across[0], piece), row[held] + _of(down[0], piece)
+        np.maximum.at(best, row * cols + col, standing[piece])
         begin = stop
     return _holders(best, by_standing, (rows, cols))
 
@@ -573,6 +649,7 @@ def strokes(
     width_px: np.ndarray | float,
     shape: tuple[int, int],
     rank: np.ndarray | None = None,
+    windows: Windows | None = None,
 ) -> np.ndarray:
     """The pixels that a pen of a given width covers when it follows the pieces, each
     with its piece.
@@ -584,7 +661,8 @@ def strokes(
     Where several do, the one with the largest ``rank`` has the pixel, and among equals,
     or without ranks, the one that stands first. With the lumen diameter in pixels as
     the width and as the rank, a pixel gets the widest piece whose lumen holds its
-    centre.
+    centre. With ``windows`` every piece is drawn in its own part of the grid alone, as
+    :func:`lines` draws it.
     """
     rows, cols = _grid(shape)
     start, end = _ends(start, end)
@@ -597,7 +675,7 @@ def strokes(
         raise ValueError("width_px must be finite and not below 0")
     standing, by_standing = _standing(pieces, rank)
     best = np.full(rows * cols, -1, dtype=np.intp)
-    for p, pixel, _, distance in _boxes(start, end, half, (rows, cols)):
+    for p, pixel, _, distance in _boxes(start, end, half, (rows, cols), windows):
         pairs = np.flatnonzero(distance <= half[p, None])
         np.maximum.at(best, pixel.ravel()[pairs], standing[p[pairs // distance.shape[1]]])
     return _holders(best, by_standing, (rows, cols))

@@ -3,9 +3,10 @@ picture, as a plan and its arrays.
 
 A device follows the eye while it scans, and scans a line again that a movement has
 spoilt. Something is left all the same: a few B-scans that were taken a little beside
-their place, a line that is too bright or too dark, a band that a blink took. This
-module draws what is left in the scan of a seed, as plain arrays over the B-scans of a
-volume and over the A-scans of a picture. It makes no picture and reads no scene.
+their place, a line that is too bright or too dark, a band that a blink took; and, for a
+preset that has it, a drift that lays every B-scan a little aside of the one before.
+This module draws what is left in the scan of a seed, as plain arrays over the B-scans
+of a volume and over the A-scans of a picture. It makes no picture and reads no scene.
 
     one = plan(device, seed, volume=0, motion=1.0, blinks=0)   # the first volume
     rows, columns = strips(device, seed, motion=1.0)           # of the merged picture
@@ -31,6 +32,17 @@ nominal scan, 0 for a scan without motion.
 - *Raises.* Every B-scan is raised a little with the probability ``raise_share`` x
   ``motion``, which is 1 at the most, by an exponential number of the mean
   ``raise_mean``: a bright line that is too faint to be seen as one.
+- *The drift.* The eye never lies still. With ``drift_um`` above 0 it makes a step from
+  every B-scan to the next, along x and along y each a standard normal number times
+  ``drift_um`` x ``motion``. With ``drift_even`` above 0 the numbers of a volume are
+  evened first: they are laid under a Gaussian of that sigma along the B-scans, wrapped
+  at the ends of the volume, and divided by their root mean square, so that steps that
+  follow each other are alike and as long as the preset says. A B-scan has the
+  displacement of the one before it, less the share ``drift_back`` of that displacement,
+  and its step. Of this walk, which begins at the first B-scan, the mean over the volume
+  is taken away: a drift moves no volume as a whole. It is added to what the events
+  displace. In a scan with a drift nearly every B-scan is displaced, and none has a line
+  for it.
 - *Blinks.* The first volume of a scan has ``blinks`` bands of B-scans without signal,
   each a whole number of B-scans from ``blink_lines`` long, from a B-scan that has four
   or more B-scans after it. The second volume has none.
@@ -57,15 +69,16 @@ top of the picture, which is a smaller row. ``shifts`` gives the shift of every 
 of a volume as one array of whole numbers, and whatever reads a map through a
 displacement takes that array and nothing else of a plan.
 
-**The reach** (:func:`reach_px`). The fine grid of a scene ends eight A-scans beyond
-the field, and beyond it a beam finds nothing. A displaced A-scan must still have all
-of its beam on the grid, so the shift along an axis is limited to the fine pixels
-beside the field less the fine pixels over which the beam of the scan is laid, and to
-24 at the most. In focus that is 24 for every preset; a scan that is out of focus has a
-wider beam and a shorter reach. How far the beam is laid is asked of the step that lays
-it (``acquire.cell_under_beam``) and not computed a second time here: a width that
-falls a hair beside a whole number of fine pixels would otherwise be one reach here
-and another there.
+**The reach** (:func:`reach_px`). The fine grid of a scene ends eight A-scans beyond the
+field, and beyond it a beam finds nothing. A displaced A-scan must still have all of its
+beam on the grid, so the shift along an axis is limited to the fine pixels beside the
+field less the fine pixels over which the beam of the scan is laid, and to 24 at the
+most. In focus that is 24 for the six presets with a beam of 8.6 um;
+``plex_3mm_matched`` has a beam of its own, and its reach follows from it by the same
+rule. A scan that is out of focus has a wider beam and a shorter reach. How far the beam
+is laid is asked of the step that lays it (``acquire.cell_under_beam``) and not computed
+a second time here: a width that falls a hair beside a whole number of fine pixels would
+otherwise be one reach here and another there.
 
 **Bright lines** (:func:`texture`, :func:`rise`). Movement between the repeats of a
 B-scan makes static tissue look like flow: along such a line every value below that of
@@ -78,30 +91,36 @@ strength.
 **What a seed fixes.** Every part has a generator of its own
 (:func:`~vivarium_eye_vessels.octa.randomise.generator`), by the stream and the key of
 the part: the events of a volume ``plan`` (volume, 0), its raises ``plan`` (volume, 1),
-the blinks ``plan`` (0, 2), the strips of an axis ``strips`` (0, axis) and the texture
-of a volume ``texture`` (volume, 0). Each takes uniform or standard normal numbers by
-calls of a fixed size. The events take one number for their count and then eight for
-each event, in this order: the B-scan, the kind of line, the strength, the gain,
-whether the line is two B-scans wide, the step along x, the step along y, and the
-hold. Each is drawn whether it is used or not. The raises take two numbers for every
-B-scan (whether it is raised, and by how much), a blink two (its start and its length),
-the strips of an axis one for their count and four for each strip. A count is read
-from its uniform number by the upper tail of the Poisson law: it is above k where the
-number is below the probability of more than k. So the scan of a seed is one scan at
-every ``motion``: the events of a smaller setting are the first events of a larger
-one, on the same B-scans, with steps that are smaller by the ratio of the two; the
-B-scans that are raised at a smaller setting are raised at a larger one, by the same
-amount; and neither the blinks nor the strips of the other axis move anything.
+the blinks ``plan`` (0, 2), its drift ``plan`` (volume, 3), the strips of an axis
+``strips`` (0, axis) and the texture of a volume ``texture`` (volume, 0). Each takes
+uniform or standard normal numbers by calls of a fixed size, and a part that a preset
+does not have takes none. The events take one number for their count and then eight for
+each event, in this order: the B-scan, the kind of line, the strength, the gain, whether
+the line is two B-scans wide, the step along x, the step along y, and the hold. Each is
+drawn whether it is used or not. The raises take two numbers for every B-scan (whether
+it is raised, and by how much), the drift two for every B-scan (its step along x and
+along y), a blink two (its start and its length), the strips of an axis one for their
+count and four for each strip. A count is read from its uniform number by the upper tail
+of the Poisson law: it is above k where the number is below the probability of more than
+k. So the scan of a seed is one scan at every ``motion``: the events of a smaller
+setting are the first events of a larger one, on the same B-scans, with steps that are
+smaller by the ratio of the two; the drift of a smaller setting is that of a larger one,
+smaller by the same ratio; the B-scans that are raised at a smaller setting are raised
+at a larger one, by the same amount; and neither the blinks nor the strips of the other
+axis move anything. The events, the raises and the blinks of a seed are the same with a
+drift and without.
 
 **What is refused.** These functions are steps behind the door of an acquisition and
-trust what they are given, but for what would give a wrong plan without a word or
-take memory without bound, each with a ``ValueError`` that names it: a ``motion`` that
-is no finite number of 0 or more; a number of the record ``Motion`` with which no plan
-can be drawn (a rate, an offset or a mean below 0, a share outside 0 to 1, a pair
+trust what they are given, but for what would give a wrong plan without a word or take
+memory without bound, each with a ``ValueError`` that names it: a ``motion`` that is no
+finite number of 0 or more; a number of the record ``Motion`` with which no plan can be
+drawn (a rate, an offset, a mean or a drift below 0, a share outside 0 to 1, a pair
 whose greater value comes first); a setting with which a scan would have, on average,
 more events or strips than lines, or more blinks than B-scans, since what is drawn for
-it would have no bound; a volume that is neither 0 nor 1; arrays of another shape than
-the grid has; and a displacement that is not finite.
+it would have no bound; a drift that no reach could hold, with a step that is longer
+than an A-scan of the preset may be displaced, or in one scan longer than the field is
+wide; a volume that is neither 0 nor 1; arrays of another shape than the grid has; and a
+displacement that is not finite.
 
 Lengths are um unless a name ends in ``_px``, which here are fine pixels.
 """
@@ -115,6 +134,8 @@ from numbers import Integral, Real
 from typing import Any
 
 import numpy as np
+from scipy import ndimage
+from scipy.signal import lfilter
 from scipy.special import pdtrc
 
 from vivarium_eye_vessels.octa import raster
@@ -140,8 +161,8 @@ _FEWEST_LINES = 5
 _TWO_LINES = 1.0 / 6.0
 # The texture of a bright line from A-scan to A-scan: its coefficient of variation.
 _TEXTURE_CV = 0.35
-# The index in the key of each of the three generators of a plan.
-_EVENTS, _RAISES, _BLINKS = 0, 1, 2
+# The index in the key of each of the four generators of a plan.
+_EVENTS, _RAISES, _BLINKS, _DRIFT = 0, 1, 2, 3
 # The uniform numbers of one event, of one strip and of one blink.
 _OF_AN_EVENT, _OF_A_STRIP, _OF_A_BLINK = 8, 4, 2
 # The fields of a plan that hold a number for every B-scan, with what each holds.
@@ -156,7 +177,8 @@ class Plan:
     """What the movement of the eye leaves in one volume of a scan, B-scan by B-scan.
 
     ``offset_um`` is the displacement of every B-scan, along x and along y, in the frame
-    of the eye: an array of the shape (B-scans, 2). ``bright`` is the strength of the
+    of the eye, by its events and by the drift of the eye together: an array of the shape
+    (B-scans, 2). ``bright`` is the strength of the
     bright line of each B-scan, 0 where it has none; ``gain`` the gain of its dark
     line, 1 where it has none; ``rise`` its small raise; and ``blink`` says whether a
     blink took it. ``events`` is what was drawn, event by event, for the record of a
@@ -166,8 +188,9 @@ class Plan:
     2, and 0 without a line), the step of the eye (``step_um``: along x, along y) and
     the B-scans for which it is held (``hold``). ``blinks`` lists the blinks alike:
     the first B-scan of each (``line``) and how many it was drawn to cover
-    (``lines``). The arrays are what the events and the blinks say, B-scan by B-scan;
-    a band that is drawn beyond the last B-scan ends there.
+    (``lines``). The arrays are what the events and the blinks say, B-scan by B-scan,
+    with the raises and the drift, which no list names; a band that is drawn beyond the
+    last B-scan ends there.
 
     A plan cannot be changed: its arrays are copies that cannot be written to.
     ``ValueError`` is raised for an array of another shape or kind than the field
@@ -231,13 +254,15 @@ def reach_px(preset: Preset, beam_fwhm_um: float) -> int:
     width at half maximum) may be displaced along an axis, in fine pixels.
 
     The fine grid of a scene reaches ``A_SCANS_BEYOND`` A-scans beyond the field, and
-    the beam of a displaced A-scan has to lie on it: the reach is the fine pixels
-    beside the field less those over which the beam is laid to either side of its
-    centre, 24 at the most and 0 at the least. The six presets have 24 in focus and
-    17, 21, 16, 23, 17 and 19 with a defocus of 20 um. How far the beam is laid is
-    asked of the step that lays it, with the sigmas that it is given
-    (``acquire.beam_sigmas_px``, ``acquire.cell_under_beam``). A beam so wide that it
-    ends beyond the grid wherever it stands has the reach 0.
+    the beam of a displaced A-scan has to lie on it: the reach is the fine pixels beside
+    the field less those over which the beam is laid to either side of its centre, 24 at
+    the most and 0 at the least. The six presets with a beam of 8.6 um have 24 in focus
+    and 17, 21, 16, 23, 17 and 19 with a defocus of 20 um. ``plex_3mm_matched`` has a
+    beam of its own, and its reach follows from that beam: of two beams on one scan
+    pattern the wider has no longer reach. How far the beam is laid is asked of the step
+    that lays it, with the sigmas that it is given (``acquire.beam_sigmas_px``,
+    ``acquire.cell_under_beam``). A beam so wide that it ends beyond the grid wherever
+    it stands has the reach 0.
     """
     beside_the_beam = _BESIDE_THE_FIELD_PX - _end_of_the_beam_px(preset, beam_fwhm_um)
     return max(0, min(_MOST_SHIFT_PX, beside_the_beam))
@@ -266,21 +291,23 @@ def _end_of_the_beam_px(preset: Preset, beam_fwhm_um: float) -> int:
 
 
 def plan(preset: Preset, seed: int, volume: int, motion: float, blinks: int) -> Plan:
-    """The plan of one volume of the scan of a seed: its events, its raises and, in
-    the first volume, its blinks, by the numbers of ``preset.motion``.
+    """The plan of one volume of the scan of a seed: its events, its raises, the drift of
+    the eye and, in the first volume, its blinks, by the numbers of ``preset.motion``.
 
     ``volume`` is 0 for the volume whose B-scans are the rows of a picture and 1 for
     the one whose B-scans are its columns. ``motion`` is the setting of the scan, a
-    factor on the rate of the events, on their steps and on the share of B-scans that
-    are raised; ``blinks`` is the number of blinks of the scan, which lie in volume 0.
+    factor on the rate of the events, on their steps, on the share of B-scans that are
+    raised and on the steps of the drift; ``blinks`` is the number of blinks of the
+    scan, which lie in volume 0.
     The same call gives the same plan, and the plan of a smaller ``motion`` is the
     first part of the plan of a larger one, as the head of the module says.
 
     ``ValueError`` is raised for what is no seed, for a volume that is neither 0 nor
     1, for a ``motion`` that is no finite number of 0 or more, for ``blinks`` that are
     no whole number of 0 or more, for a number of ``preset.motion`` with which no plan
-    can be drawn, and for a setting with which the volume would have more events or
-    blinks than B-scans.
+    can be drawn, for a setting with which the volume would have more events or blinks
+    than B-scans, and for one with which the eye would drift further from one B-scan to
+    the next than the field is wide.
     """
     _check_volume(volume)
     amount = _amount(motion)
@@ -289,6 +316,7 @@ def plan(preset: Preset, seed: int, volume: int, motion: float, blinks: int) -> 
     lines = _lines(preset, volume)
     mean = _mean_count(of.event_rate * amount, lines, preset, "event_rate", "events")
     bands = _whole_count(blinks, lines, preset)
+    drift_um = _step_of_drift(preset, amount)
 
     rng = generator(seed, "plan", volume, _EVENTS)
     offset, bright, gain = np.zeros((lines, 2)), np.zeros(lines), np.ones(lines)
@@ -340,7 +368,26 @@ def plan(preset: Preset, seed: int, volume: int, motion: float, blinks: int) -> 
             count = _whole(length, least, most - least + 1)
             blink[line : line + count] = True
             taken.append({"line": line, "lines": count})
+    if drift_um > 0:
+        offset += _drifted(seed, volume, lines, drift_um, of.drift_even, of.drift_back)
     return Plan(offset, bright, gain, raised, blink, tuple(events), tuple(taken))
+
+
+def _drifted(
+    seed: int, volume: int, lines: int, step_um: float, even: float, back: float
+) -> np.ndarray:
+    """How far the drift of the eye displaces every B-scan of a volume, um along x and
+    along y: the walk of the head of the module, with steps of ``step_um``, root mean
+    square, that are evened over ``even`` B-scans and with the share ``back`` of the
+    displacement taken away from one B-scan to the next, less its mean over the volume."""
+    steps = generator(seed, "plan", volume, _DRIFT).standard_normal((lines, 2))
+    if even > 0:
+        with np.errstate(under="ignore"):
+            steps = ndimage.gaussian_filter(steps, (even, 0.0), mode="wrap")
+        steps /= np.sqrt((steps * steps).mean(axis=0))
+    steps[0] = 0.0
+    walk = lfilter([step_um], [1.0, back - 1.0], steps, axis=0)
+    return walk - walk.mean(axis=0)
 
 
 # ----------------------------------------------------------------------------
@@ -567,6 +614,9 @@ def _check_numbers(preset: Preset) -> None:
     of = preset.motion
     share, least = "a share from 0 to 1", "0 or more"
     pair = "a least and a greatest value of 0 or more, the least first"
+    pitch_um = 1000.0 * preset.field_mm / max(preset.a_scans, 1)
+    most_um = _MOST_SHIFT_PX * pitch_um / FINE_PER_A_SCAN
+    step = f"a step of 0 to {most_um:g} um, as far as its A-scans may be displaced"
     fields = [
         ("event_rate", of.event_rate >= 0, least),
         ("strip_rate", min(of.strip_rate) >= 0, "two rates of 0 or more"),
@@ -575,6 +625,9 @@ def _check_numbers(preset: Preset) -> None:
         ("offset_um", of.offset_um >= 0, least),
         ("raise_share", 0 <= of.raise_share <= 1, share),
         ("raise_mean", of.raise_mean >= 0, least),
+        ("drift_um", 0 <= of.drift_um <= most_um, step),
+        ("drift_even", of.drift_even >= 0, least),
+        ("drift_back", 0 <= of.drift_back <= 1, share),
     ]
     for name in ("bright_strength", "dark_gain", "hold_lines", "blink_lines"):
         low, high = getattr(of, name)
@@ -600,6 +653,21 @@ def _mean_count(mean: float, lines: int, preset: Preset, rate: str, things: str)
     if mean > 0 and lines < _FEWEST_LINES:
         raise ValueError(_too_few_lines(preset, lines))
     return mean
+
+
+def _step_of_drift(preset: Preset, amount: float) -> float:
+    """The step of the drift of a scan from one B-scan to the next, um, root mean square
+    along an axis: 0 without a drift. A step that is longer than the field is wide is
+    refused: that is no scan of the field. No scan that the randomiser can draw of one of
+    the presets of the package comes to that, whatever step the preset is given."""
+    step_um = preset.motion.drift_um * amount
+    if step_um > 1000.0 * preset.field_mm:
+        raise ValueError(
+            f"With this motion the eye would drift by {step_um:g} um from one B-scan of the "
+            f"preset {preset.name!r} to the next (motion.drift_um x motion), further than its "
+            f"field of {preset.field_mm:g} mm is wide."
+        )
+    return step_um
 
 
 def _whole_count(blinks: Any, lines: int, preset: Preset) -> int:

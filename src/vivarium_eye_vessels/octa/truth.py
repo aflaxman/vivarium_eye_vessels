@@ -62,6 +62,14 @@ and a scan. :func:`displaced` counts the A-scans of a scan that read another pla
 and :func:`shown_beyond` the voxels in which a scan could have shown flow in depth
 cells of the instrument that the axis of the truth does not hold.
 
+**A scan that moved.** The truth of a scene is that of the field at rest, and of no
+scan. An A-scan that was displaced read the eye beside its own place: with the shift
+(sx, sy) that ``shift_px`` holds for it, sx fine columns to the right of it and sy fine
+rows above it, four of them to an A-scan. Under a preset with a drift of the eye nearly
+every A-scan of nearly every scan did. What the picture of such a scan shows is the truth
+that :func:`volume` draws with the shifts of the scan; in the truth at rest the vessel of
+a pixel lies in the voxels of the place that its A-scan read.
+
 **A left eye.** :func:`volume` gives arrays in the frame of the eye and takes the
 shifts of a scan in that frame. A data set writes the volumes of an eye that is
 written as a left eye turned along their columns, as its pictures are
@@ -1581,9 +1589,11 @@ def shown(scene: Scene, shot: Shot, first_cell: int, cells: int) -> dict[str, np
     the scene does not hold; a cell that the scene holds and the axis does not is not
     in the array, and :func:`shown_beyond` counts what the scan showed there. A dark
     line and a shadow that only dim a vessel change nothing, and neither do the noise,
-    the speckle, the tails, the removal, the display or the slabs. ``shift_px`` holds
-    the shift of every A-scan in every volume, whole fine pixels along x and along y,
-    as the record of the shot has it.
+    the speckle, the tails, the removal, the display or the slabs. Nor do the gaps of a
+    preset that has them: a gap is what the looks of one scan found, as the speckle is,
+    and a scan with another seed has its gaps elsewhere. ``shift_px`` holds the shift of
+    every A-scan in every volume, whole fine pixels along x and along y, as the record of
+    the shot has it: of its events, its strips and the drift of the eye together.
 
     It is the instrument's and follows a preset: computed from the cells of the scene
     (level tubes), not from the true tubes, and 1 beside a vessel as far as the beam

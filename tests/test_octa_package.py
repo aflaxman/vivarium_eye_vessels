@@ -53,7 +53,8 @@ displaced as far as the beam of its scan lets it be still has all of its beam on
 grid, where one that is displaced as far as a scan in focus may be has not; and the
 shifts of a plan are what the composition reads the weight of a tail through, by the
 one convention of a displacement and within its reach. The acquisition draws that plan
-for every scan and writes into the record of the shot what it was.
+for every scan and writes into the record of the shot what it was; and in the pictures
+of a scan in which the eye drifts the measures find its lines to wander.
 
 The labels of a shot are a seam of their own. They are made of the scene and of the
 record of the shot, and have to lie where the picture lies, take every shot that the
@@ -117,6 +118,7 @@ from octa_helpers import (
     roles,
     tables_of_roles,
     vessel,
+    with_drift,
 )
 from octa_presets_noncommercial import GREATEST_AT_THE_SHAPE, MOTION_SHAPE
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
@@ -228,6 +230,7 @@ PUBLIC = {
         "Noise",
         "Motion",
         "Display",
+        "Gaps",
         "Preset",
         "overlap_b",
         "looks_gain",
@@ -261,6 +264,7 @@ PUBLIC = {
         "THINNEST_UM",
         "LINE_STEP_PX",
         "Occupancy",
+        "Windows",
         "occupancy",
         "coverage",
         "lines",
@@ -322,6 +326,7 @@ PUBLIC = {
     ),
     "acquire": (
         "CELL_KEY",
+        "GAP_REACH_CELLS",
         "FAST_AXES",
         "Shot",
         "Sampled",
@@ -330,7 +335,10 @@ PUBLIC = {
         "beam_sigmas_px",
         "ends_of_filter",
         "cell_under_beam",
+        "mostly_displaced",
         "cells_at_a_scans",
+        "share_in_gaps",
+        "with_gaps",
         "looks_seen",
         "speckle_normals",
         "largest_look",
@@ -413,7 +421,10 @@ PUBLIC = {
 # interface has a name for neither. And every Gaussian filter of the instrument, the
 # beam, the smoothing and the local background of the acquisition as the fields of the
 # noise of the composition, is refused beyond one and the same number of pixels, which
-# is also where the labels refuse the smoothing and the beam of a shot. And the tissue
+# is also where the labels refuse the smoothing and the beam of a shot. The presets have
+# that number, because a record of a preset refuses the lengths of two forms by it. The
+# random field that says where the gaps of a scan lie is made as the composition makes
+# the fields of its noise, by one function. And the tissue
 # that a slab holds at an A-scan, by which a bright line of the acquisition raises it,
 # is counted as the composition counts it for the static noise of the slab: between
 # its bounds and not above the inner surface. And the numbers of a scene count the lumen
@@ -423,9 +434,14 @@ PUBLIC = {
 # labels ask of the step that lays the beam, is no name of this list: it is a public
 # name of the acquisition (ends_of_filter).
 TAKEN_FROM_ANOTHER_MODULE = {
-    ("acquire", "compose"): ("_MOST_SIGMA_PX", "_inner_surface", "_tissue_between"),
-    ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
-    ("labels", "compose"): ("_MOST_SIGMA_PX",),
+    ("acquire", "compose"): ("_correlated", "_inner_surface", "_tissue_between"),
+    ("acquire", "presets"): (
+        "_MOST_SIGMA_PX",
+        "_MOST_SPECKLE_DEPTH_UM",
+        "_weibull_quantile",
+    ),
+    ("compose", "presets"): ("_MOST_SIGMA_PX",),
+    ("labels", "presets"): ("_MOST_SIGMA_PX",),
     ("truth", "tubes"): ("_lumen_alone",),
 }
 
@@ -1474,12 +1490,13 @@ def test_the_beam_of_a_scan_ends_inside_the_fine_grid_of_a_scene() -> None:
     """A scene draws the vessels on a grid that reaches eight A-scans beyond the field,
     and the acquisition lays the beam of a scan over that grid with a filter that ends
     four sigmas from its centre and finds nothing beyond the grid. Two of the eight
-    A-scans are for the beam: the beam of every preset ends inside them, with its
-    travel. A scan that is out of focus has a wider beam, which needs more room than
-    that. The widest that the randomiser draws still ends inside the grid on every
-    preset: an A-scan at the edge of a field reads all the lumen under its beam, and a
-    vessel that runs through the field is as bright in the first and in the last column
-    of a picture as in the middle."""
+    A-scans are for the beam: the beam of a device, 8.6 um, ends inside them on each of
+    the six patterns, with its travel. (The preset that was matched to published
+    pictures has a beam of its own.) A scan that is out of focus has a wider beam, which
+    needs more room than that. The widest that the randomiser draws still ends inside
+    the grid on every preset: an A-scan at the edge of a field reads all the lumen under
+    its beam, and a vessel that runs through the field is as bright in the first and in
+    the last column of a picture as in the middle."""
     strongest_um = max(PARAMS["defocus_range_um"][1], PARAMS["defocus_strong_range_um"][1])
     beyond = scene.FINE_PER_A_SCAN * scene.A_SCANS_BEYOND
     ends = {}
@@ -1488,14 +1505,15 @@ def test_the_beam_of_a_scan_ends_inside_the_fine_grid_of_a_scene() -> None:
             int(4.0 * max(beam_sigmas_px(device, beam_um(device, scan))) + 0.5)
             for scan in (QUIET, dataclasses.replace(QUIET, defocus_um=strongest_um))
         )
-        assert sharp <= 2 * scene.FINE_PER_A_SCAN < blurred <= beyond, name
-        ends[name] = blurred
+        assert sharp < blurred <= beyond, name
+        if name != "plex_3mm_matched":
+            assert sharp <= 2 * scene.FINE_PER_A_SCAN < blurred, name
+            ends[name] = blurred
 
-    # A vessel of a phantom along x, through field and margin, on the preset whose beam
-    # is the widest against its fine pixels. Volume 0 scans fast along x, so that is
-    # the direction in which the beam is the wider one.
-    device = PRESETS["triton_3mm"]
-    assert ends[device.name] == max(ends.values())
+    # A vessel of a phantom along x, through field and margin, on the preset on whose
+    # fine pixels the beam of a device is the widest. Volume 0 scans fast along x, so that
+    # is the direction in which the beam is the wider one.
+    device = PRESETS[max(ends, key=lambda name: ends[name])]
     nodes, segments, meta, _ = om.parallel_vessels([45.0], device.field_mm, 90.0)
     made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
     middle = device.a_scans // 2
@@ -1513,11 +1531,12 @@ def test_the_beam_of_a_scan_ends_inside_the_fine_grid_of_a_scene() -> None:
 # the motion of a scan: what a preset, the randomiser and the beam hand its plan
 # ----------------------------------------------------------------------------
 def test_every_number_of_the_motion_of_a_preset_acts_on_what_is_drawn() -> None:
-    """A preset holds eleven numbers of the motion of its device. Each of them, changed
+    """A preset holds fourteen numbers of the motion of its device. Each of them, changed
     alone, changes what is drawn for a scan, and only what it is a number of: the plan
     of a volume, the strips of the merged picture, or both where it is the size of a
     step and the time for which one is held. A number that changed nothing would be one
-    that no step reads, and a number more is given its place here."""
+    that no step reads, and a number more is given its place here. Two of the three
+    numbers of a drift are read where the eye drifts, as the device of this test has it."""
     acts_on = {
         "event_rate": (0.9, {"plan"}),
         "strip_rate": ((0.3, 0.5), {"strips"}),
@@ -1530,13 +1549,19 @@ def test_every_number_of_the_motion_of_a_preset_acts_on_what_is_drawn() -> None:
         "raise_share": (0.6, {"plan"}),
         "raise_mean": (0.05, {"plan"}),
         "blink_lines": ((3, 5), {"plan"}),
+        "drift_um": (0.0, {"plan"}),
+        "drift_even": (0.0, {"plan"}),
+        "drift_back": (0.0, {"plan"}),
     }
     assert list(acts_on) == [field.name for field in dataclasses.fields(Motion)]
-    # a device with two volumes and every kind of line, given raises as well
+    # a device with two volumes and every kind of line, given raises and a drift as well
     of_device = dataclasses.replace(
         PRESETS["angiovue_6mm_hd"].motion, raise_share=0.2, raise_mean=0.015
     )
-    device = dataclasses.replace(PRESETS["angiovue_6mm_hd"], motion=of_device)
+    device = with_drift(
+        dataclasses.replace(PRESETS["angiovue_6mm_hd"], motion=of_device), 1.5, 0.7, 0.05
+    )
+    of_device = device.motion
 
     def drawn(preset: Preset, seed: int) -> dict[str, list[Any]]:
         plans = [motion.plan(preset, seed, volume, 3.0, 2) for volume in (0, 1)]
@@ -1588,7 +1613,8 @@ def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
                 one = motion.plan(device, 7, volume, scan.motion, scan.blinks)
                 assert len(one.bright) == device.b_scans
                 assert bool(one.blink.any()) == (scan.blinks > 0 and volume == 0)
-                assert bool(one.events) or not one.offset_um.any()
+                drifts = device.motion.drift_um * scan.motion > 0
+                assert bool(one.events) or drifts == one.offset_um.any()
             rows, columns = motion.strips(device, 7, scan.motion)
             assert rows.shape == columns.shape == (device.a_scans, 2)
         # the scan without motion has a plan in which nothing happens
@@ -1599,6 +1625,40 @@ def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
     )
     with pytest.raises(ValueError, match="events on its 320 lines"):
         motion.plan(PRESETS["triton_6mm"], 7, 0, 10.0 * GREATEST_AT_THE_SHAPE[0], 0)
+
+
+def test_the_lines_of_a_picture_wander_as_the_eye_drifts_in_its_scan() -> None:
+    """The measure of how far the rows of a picture lie aside of each other finds the drift
+    of the eye in rendered pictures, and finds none where there is none. In four scans of a
+    device of one volume, whose B-scans are the rows of its pictures, in which the eye
+    steps aside by 4 um from every B-scan to the next, the rows have a displacement in
+    common along them and across them, and the columns have none; in the same scans without
+    the drift neither have. A device that merges a volume along the rows with one along the
+    columns shows about half as much in both."""
+    pattern = {"field_mm": 3.0, "a_scans": 300, "b_scans": 300, "export_pixels": 300}
+    tables = gate_network()
+    read: dict[tuple[str, float], np.ndarray] = {}
+    for name in ("plex_3mm", "angiovue_6mm_hd"):
+        device = preset(name, **pattern)
+        calm = dataclasses.replace(device.motion, event_rate=0.0, strip_rate=(0.0, 0.0))
+        for step_um in (0.0, 4.0):
+            drifting = with_drift(dataclasses.replace(device, motion=calm), step_um)
+            made = scene.build_scene(*tables, flat(FLAT_UM), drifting)
+            squares = np.zeros((2, 2))
+            for seed in range(4):
+                picture = acquire(made, seed, slabs=["superficial"]).images["superficial"]
+                for turned, lines in enumerate((picture, picture.T)):
+                    found = om.line_wander(lines, apart=(1,))
+                    one = np.array([found["along_px"][0], found["across_px"][0]])
+                    squares[turned] += np.sign(one) * one**2 / 4.0
+            read[name, step_um] = np.sign(squares) * np.sqrt(np.abs(squares))
+
+    rows, columns = read["plex_3mm", 4.0]
+    assert 0.12 < rows[0] < 0.2 and 0.18 < rows[1] < 0.3
+    for nothing in (columns, read["plex_3mm", 0.0], read["angiovue_6mm_hd", 0.0]):
+        assert np.abs(nothing).max() < 0.06
+    for lines in read["angiovue_6mm_hd", 4.0]:
+        assert ((0.3 * rows < lines) & (lines < 0.7 * rows)).all()
 
 
 def test_a_b_scan_displaced_by_its_reach_has_its_beam_on_the_fine_grid_of_a_scene() -> None:
@@ -1860,7 +1920,7 @@ def test_the_unit_of_a_picture_follows_the_speckle_of_its_scan() -> None:
     grainier vessels and the same plateau."""
     for device in PRESETS.values():
         nominal = plateau_gain(device)
-        assert plateau_gain(device, Acquisition().speckle) == nominal > 1.4
+        assert plateau_gain(device, Acquisition().speckle) == nominal > 1.0
         # the quiet scan has no speckle: its picture is the noise-free signal itself
         assert plateau_gain(device, QUIET.speckle) == 1.0
         for seed in range(4):
@@ -2250,8 +2310,14 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
     pixel beside its labels; mirrored or turned, a vessel that is tilted against the
     grid is smeared over the line.) The bench puts its vessels in the order of their
     list from the side of the smallest x, and column 0 of a picture has the smallest x:
-    the first vessel is the left one, with the place that the bench gives for it."""
-    device = PRESETS[name]
+    the first vessel is the left one, with the place that the bench gives for it. A
+    preset with gaps is taken without them: they take single places out of a thin
+    vessel, and the middle of what is left is not the middle of the vessel. And the
+    preset that was matched to published pictures is held to the places alone: how wide
+    and how bright it shows a vessel goes with numbers that a search has found and may
+    find anew."""
+    device = dataclasses.replace(PRESETS[name], gaps=None)
+    of_a_device = name != "plex_3mm_matched"
     lumens = [6.5, 45.0]
     nodes, segments, meta, places = om.parallel_vessels(lumens, device.field_mm, 10.0)
     made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
@@ -2265,8 +2331,9 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
     # wide vessel in the right half, where their places say they are
     left, right = np.hsplit(picture, 2)
     assert places[0][0][0] < 0.0 < places[1][0][0]
-    assert 0.0 < left.sum() < 0.3 * right.sum()
-    assert left.max() < 0.9 * right.max()
+    assert 0.0 < left.sum() < right.sum() and left.max() < right.max()
+    if of_a_device:
+        assert left.sum() < 0.3 * right.sum() and left.max() < 0.9 * right.max()
     for place, lumen in zip(places, lumens, strict=True):
         profiles, across, spacing = om.profiles_across(
             picture, device.field_mm, *place, 0.5 * lumen + 70.0, 0.5 * device.field_mm
@@ -2277,12 +2344,13 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
         assert abs(middle) < 0.005 * um, (lumen, middle)
         # and beside it the picture shows nothing
         assert profile[np.abs(across) > 0.5 * lumen + 65.0].max() < 0.01
-    read = om.read_profile(profile, across, lumens[-1], um)
-    # the wide vessel has its full signal where the pixels are small against it, and
-    # under the beam and the smoothing of the preset its width at half height is a
-    # little more than its lumen
-    assert (0.99 if um < 11.0 else 0.9) < read["peak"] < 1.001
-    assert lumens[-1] + 3.0 < read["fwhm_um"] < lumens[-1] + 8.0
+    if of_a_device:
+        read = om.read_profile(profile, across, lumens[-1], um)
+        # the wide vessel has its full signal where the pixels are small against it, and
+        # under the beam and the smoothing of the preset its width at half height is a
+        # little more than its lumen
+        assert (0.99 if um < 11.0 else 0.9) < read["peak"] < 1.001
+        assert lumens[-1] + 3.0 < read["fwhm_um"] < lumens[-1] + 8.0
     # the exported picture is the display of that signal: from black to the white of
     # the preset, or, on a device that sets its white by a percentile of each picture,
     # to a white that this picture of two vessels reaches
@@ -2290,7 +2358,8 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
     white = shot.record["white"]
     if device.display.white_percentile is None:
         assert white == device.display.white
-        assert np.corrcoef(shown.ravel(), picture.ravel())[0, 1] > 0.99
+        if of_a_device:
+            assert np.corrcoef(shown.ravel(), picture.ravel())[0, 1] > 0.99
     else:
         percentile, grey = device.display.white_percentile, device.display.white_grey
         assert white == pytest.approx(

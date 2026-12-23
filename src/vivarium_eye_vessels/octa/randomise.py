@@ -97,6 +97,7 @@ STREAMS: dict[str, int] = {
     "floaters": 7007,
     "randomise": 7008,
     "plateau": 7009,
+    "gaps": 7010,
 }
 
 
@@ -165,8 +166,8 @@ _OF_ANY_SIGN = ("signal", "black_shift", "tilt_angle")
 class Acquisition:
     """The settings of one scan: how it differs from the median scan of its device.
 
-    ``Acquisition()`` is the nominal scan: the median signal strength, the motion
-    rates of the preset, no blink, no defocus, no shadow.
+    ``Acquisition()`` is the nominal scan: the median signal strength, the motion of the
+    preset, no blink, no defocus, no shadow.
 
     ``signal`` is the logarithm (base 10) of the reflectance of the scan relative to
     the median scan. ``display_gain`` is a factor on the picture before the display
@@ -178,10 +179,10 @@ class Acquisition:
     as logarithms (base 10); ``tilt_angle`` is the direction across the field in which
     the tilt falls, in radians. ``floaters`` is the number of shadows that opacities
     cast and ``blinks`` the number of bands of B-scans without signal. ``motion`` is a
-    factor on the rates of the events and strips of the preset and on their offsets,
-    ``tails`` one on the weight of the copies that vessels leave in deeper slabs, and
-    ``processing`` one on what the software of the device takes away: row offsets and
-    a local background.
+    factor on the rates of the events and strips of the preset, on their offsets and on
+    the steps of its drift, ``tails`` one on the weight of the copies that vessels leave
+    in deeper slabs, and ``processing`` one on what the software of the device takes
+    away: row offsets, a local background and a wide one.
 
     The record cannot be changed; ``dataclasses.replace`` gives another. A setting
     that does not exist is a ``TypeError``. A value of another kind than the setting

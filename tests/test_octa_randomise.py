@@ -121,12 +121,13 @@ NUMBERS = {
     "tails_sd": 0.11,
     "wide_field_mm": 4.0,
 }
-# The spread of the display gain is a number of the device: of three presets here, and
+# The spread of the display gain is a number of the device: of four presets here, and
 # of the three that carry a notice of their own as the table beside its tests has them.
 DISPLAY_GAIN_SD = {
     "angiovue_6mm_hd": 0.034,
     "plex_3mm": 0.063,
     "plex_6mm": 0.063,
+    "plex_3mm_matched": 0.063,
     **{name: held["display_gain_sd"] for name, held in under_notice.NUMBERS.items()},
 }
 # The shape of the motion with which the scans of a preset are drawn: the number that
@@ -136,6 +137,7 @@ MOTION_SHAPE = {
     "angiovue_6mm_hd": 1.0,
     "plex_3mm": 1.0,
     "plex_6mm": 1.0,
+    "plex_3mm_matched": 1.0,
     **dict.fromkeys(under_notice.NAMES, under_notice.MOTION_SHAPE),
 }
 # What is drawn for a scan, in this order: the setting, the law, how many numbers.
@@ -541,6 +543,7 @@ def test_every_stream_of_the_instrument_has_a_number_of_its_own() -> None:
         "floaters": 7007,
         "randomise": 7008,
         "plateau": 7009,
+        "gaps": 7010,
     }
     assert len(set(STREAMS.values())) == len(STREAMS)
     assert all(type(number) is int for number in STREAMS.values())

@@ -1148,7 +1148,7 @@ def test_sample_lines_are_at_most_2_5_um_apart() -> None:
     """The lines of a preset: the smallest multiple of 4 that leaves them at most 2.5 um
     apart, 4 on the patterns of 3 mm and 8 on those of 6 mm. With either a voxel of
     5 um has 20,480 units."""
-    assert len(PRESETS) == 6
+    assert len(PRESETS) == 7
     for name, device in PRESETS.items():
         pitch = 1000.0 * device.field_mm / device.a_scans
         lines = tubes.lines_per_a_scan(pitch)

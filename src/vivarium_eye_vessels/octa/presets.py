@@ -93,14 +93,15 @@ forms and numbers, by which what was made for its pictures knows them again.
 
 **A preset that was matched to published pictures.** ``plex_3mm_matched`` is
 ``plex_3mm`` with some of its numbers set anew and with the five forms above. The
-numbers were looked for outside this package, by a search over the settings of capillary
+numbers were looked for outside this package, by searches over the settings of capillary
 beds and of a camera together, on five published pictures of the device; the entries of
-evidence name the pictures. So they belong to the vessels with which they were found as
-much as to the device, and are no measurement of it. Nor are the pictures of the preset
-those of the search: this package cannot build the beds of the search, and the camera of
-the search dimmed the deeper beds by their bed, where the ``fade`` of the preset goes by
-depth. ``NOT_CLAIMED`` says so of the preset. The drift of the eye was read on the same
-pictures, on their rows against each other. The numbers of the preset stand in one table
+evidence name the pictures. The beds are those that this package builds with side trees.
+So the numbers belong to these vessels as much as to the device, and are no measurement
+of it, which ``NOT_CLAIMED`` says of the preset. The camera of the search dimmed the
+deeper beds by their bed, where the ``fade`` of the preset goes by depth. The drift of
+the eye was read on the same pictures, on their rows against each other. What pictures of
+the preset measure beside the published ones, and what readers made of them, is in
+``docs/validation.md``, section 7.9. The numbers of the preset stand in one table
 (``_SET_ANEW``), and every other number of it is that of ``plex_3mm`` and says so.
 
 **What a preset brings to the randomiser.** The scans of a preset are drawn by
@@ -1864,9 +1865,9 @@ _BESIDE_THE_SEARCH = {
         "bottom and those of the deeper beds at 0.59 and more. On those vessels a fall "
         "between the two places leaves the former as they are and takes the whole share "
         "of the latter from the second place on, without knowing a bed. In a field that "
-        "the package builds with its defaults the beds are not parted so: a part of the "
-        "deeper beds lies above the first place, the most of it beside the dark centre, "
-        "and keeps all of its signal there. "
+        "the package builds, with side trees or without, the beds are not parted so: a "
+        "part of the deeper beds lies above the first place, the most of it beside the "
+        "dark centre, and keeps all of its signal there. "
     ),
 }
 # The drift of the eye was read on the same pictures, on their rows against each other,
@@ -2046,14 +2047,15 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("any number as supported by a fit on real pictures.", _PLEX),
     (
         "that its numbers are a measurement of its device: they were matched to printed "
-        "pictures of five eyes together with vessels that this package does not build, "
-        "and whoever fits a preset fits it anew.",
+        "pictures of five eyes together with the vessels that this package builds with "
+        "side trees, and whoever fits a preset fits it anew.",
         (_MATCHED,),
     ),
     (
-        "that its own pictures were held against those five: the pictures of the search "
-        "had other vessels and another camera, which dimmed the deeper beds by their bed, "
-        "where the fade of this preset goes by depth.",
+        "that its likeness to those five says anything of other pictures: its numbers "
+        "were chosen for it, on nominal scans of eyes with side trees, and side by side "
+        "readers told such pictures from the published ones (docs/validation.md, section "
+        "7.9).",
         (_MATCHED,),
     ),
     (

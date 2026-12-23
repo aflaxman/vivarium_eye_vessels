@@ -27,7 +27,7 @@ that go with them.
 the way to a number inside one of its records: ``display.white``,
 ``motion.event_rate``, ``noise.0.scale``, ``slabs.deep.gain``.
 :mod:`~vivarium_eye_vessels.octa.presets` makes the three presets of them and holds
-them among its ``PRESETS``, in their places among the six, and gives the notice for
+them among its ``PRESETS``, in their places among the seven, and gives the notice for
 them (``presets.NOTICE``, ``presets.terms``). That module says what a preset is, what
 the kinds of evidence are and what a form is.
 

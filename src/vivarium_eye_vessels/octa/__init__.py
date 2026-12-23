@@ -11,8 +11,8 @@ that retina. The package has no Vivarium dependency.
   export software as numbers: the frozen record ``Preset``, the seven presets of
   ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm, and last
   ``plex_3mm_matched``, the PLEX Elite at 3 mm with some numbers of a search outside the
-  package, which matched them to published pictures together with vessels that the
-  package does not build), and for every number of every preset where it comes from
+  package, which matched them to published pictures together with the vessels that the
+  package builds with side trees), and for every number of every preset where it comes from
   (``EVIDENCE``). ``preset(name, **changes)`` gives a preset with fields replaced. None
   of the presets is fitted yet: their numbers are published values, assumptions and start
   values. A preset also has forms, rules of the chain between which the evidence has not
@@ -263,18 +263,20 @@ that retina. The package has no Vivarium dependency.
   data set that they do not describe. ``KNOWN_MISSES`` lists what the pictures are known
   not to show as real ones do, ``DATASET_STREAMS`` numbers the streams of random numbers
   of the command, ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene,
-  and ``FORMAT_VERSION`` the version of the layout of a data set. The command reads the
-  networks that it is given. For a run that is given none it grows its eyes: the eye of
-  a number is the eye of that seed, grown by the growth engine, and the network of every
-  scene is made by the capillary model of the package
-  (:mod:`~vivarium_eye_vessels.retina.capillaries`), without a solved flow, and with
-  side trees where the params of the run ask for them (``side_trees`` 1 in the section
-  ``capillaries``). A network that is given and was built with side trees is taken as
+  and ``FORMAT_VERSION`` the version of the layout of a data set. The eyes are all that a
+  run has to be told: it scans the field about the fovea under ``plex_3mm_matched`` where
+  it is told no other. The command reads the networks that it is given. For a run that is
+  given none it grows its eyes: the eye of a number is the eye of that seed, grown by the
+  growth engine, and the network of every scene is made by the capillary model of the
+  package (:mod:`~vivarium_eye_vessels.retina.capillaries`), without a solved flow, and
+  with side trees unless the params of the run say ``side_trees`` 0 in the section
+  ``capillaries``. A network that is given and was built with side trees is taken as
   any other. A data set says which of its scenes have such a network, as far as the
   descriptions of the networks say by their key ``side_trees``: in the column
   ``side_trees`` of its scans, in ``dataset.json`` and in its README, which says what
-  such networks are and what they are not. Every scan
-  of a data set is rendered as the randomiser draws it, with its motion and its blinks.
+  side trees are and, under ``plex_3mm_matched``, what readers made of such pictures.
+  Every scan of a data set is rendered as the randomiser draws it, with its motion and
+  its blinks.
   A run that cannot be made is refused before anything is written: one whose networks
   do not hold its scenes, as far as their descriptions say, one that is to grow its eyes
   with a solved flow, with a parameter that a model of the eye does not take or with a

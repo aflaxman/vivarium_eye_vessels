@@ -1662,7 +1662,7 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_a_search() -> None:
     least, deepest, first_of_the_deeper = (float(number) for number in read.groups())
     _, first, second = MATCHED["slabs.superficial.fade"]
     assert least < deepest == first < first_of_the_deeper < second
-    assert "a field that the package builds with its defaults the beds are not parted" in fade
+    assert "builds, with side trees or without, the beds are not parted so" in fade
 
 
 def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() -> None:
@@ -1796,14 +1796,15 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
     assert of("grain of wide vessels is known to 0.02") == angiovue
     assert of("slabs are the published ones") == triton
     assert of("any number as supported by a fit on real pictures") == plex
-    # the preset that was matched to published pictures: by a search with vessels that
-    # the package does not build and with a camera that dimmed the deeper beds by their
-    # bed, on superficial pictures alone, and with forms that the trials before did not have
+    # the preset that was matched to published pictures: together with the vessels that
+    # the package builds with side trees, on superficial pictures alone, and with forms
+    # that the trials before did not have. The document that has its pictures beside the
+    # published ones is named
     matched = ("plex_3mm_matched",)
-    assert of("pictures of five eyes together with vessels that this package does") == matched
+    assert of("together with the vessels that this package builds with side trees") == matched
     assert of("whoever fits a preset fits it anew") == matched
-    assert of("that its own pictures were held against those five") == matched
-    assert of("where the fade of this preset goes by depth") == matched
+    assert of("that its likeness to those five says anything of other pictures") == matched
+    assert of("docs/validation.md, section 7.9") == matched
     assert not any("offsets of rows" in line for line in lines)
     assert of("that its deep slabs were looked at") == matched
     assert of("was found with the five forms") == matched

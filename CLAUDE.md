@@ -203,7 +203,7 @@ What is validated how (`docs/validation.md`, 3, 3.9, 4, 7.3, 7.5, 7.8 and 7.9): 
 ## Packaging and style
 
 - Python 3.11, 3.12 and 3.13 (`python_versions.json` drives `python_requires`, the build matrix and the line of `README.rst`). Versions come from git tags; `network.runs_as_installed()` says whether the recorded version is that of the code that runs. The sim uses no artifacts.
-- `tests/test_packaging.py` holds that every import is a declared requirement, that every data file is packaged and that every command of `CONSOLE_SCRIPTS` starts and is named here and in `README.rst`. The build (`.github/workflows/build.yml`) runs lint and all tests as one process on every supported Python, within 75 minutes, and the shipped specification from a wheel.
+- `tests/test_packaging.py` holds that every import is a declared requirement, that every data file is packaged and that every command of `CONSOLE_SCRIPTS` starts and is named here and in `README.rst`. The build (`.github/workflows/build.yml`) runs lint and all tests as one process on every supported Python, within 120 minutes, and the shipped specification from a wheel.
 - Type hints on every function. Black, 94 characters. Names that say what a thing is, and comments only where the code cannot say it.
 - A test is named by the rule that it holds, states the rule a second time in code or numbers of its own, and fails when the rule is taken out.
 - Documents, docstrings and changelog: plain short sentences; what is so and what is not; a number only with what it is of, how often it was measured and on what. Nothing on how the work was organised or with what tools (held by review).

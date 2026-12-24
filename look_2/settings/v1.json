@@ -1,0 +1,50 @@
+{
+ "as-it-is": {},
+ "feet-1": {
+  "mend": {
+   "lines.MEND_FEET": 1
+  }
+ },
+ "feet-2": {
+  "mend": {
+   "lines.MEND_FEET": 2
+  }
+ },
+ "walls": {
+  "mend": {
+   "lines.MEND_WALLS": 1,
+   "side_trees.MEND_WALLS": 1
+  }
+ },
+ "others": {
+  "mend": {
+   "side_trees.MEND_OTHERS": 1,
+   "side_trees.MEND_MATES": 1,
+   "side_trees.MEND_ASIDE": 1
+  }
+ },
+ "turn": {
+  "mend": {
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0
+  }
+ },
+ "step": {
+  "mend": {
+   "wiring.STEP_UM_PER_MM": 12.0
+  }
+ },
+ "all": {
+  "mend": {
+   "lines.MEND_FEET": 1,
+   "lines.MEND_WALLS": 1,
+   "side_trees.MEND_WALLS": 1,
+   "side_trees.MEND_OTHERS": 1,
+   "side_trees.MEND_MATES": 1,
+   "side_trees.MEND_ASIDE": 1,
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0,
+   "wiring.STEP_UM_PER_MM": 12.0
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "r1": {
+  "p:side_tree_away": 0.0,
+  "p:line_edge_level": 1.0,
+  "p:line_edge_between": 0.055,
+  "p:line_edge_between_mm": 0.25
+ },
+ "r3": {
+  "p:side_tree_away": 0.0,
+  "p:line_edge_level": 1.0,
+  "p:line_edge_between": 0.055,
+  "p:line_edge_between_mm": 0.25,
+  "p:side_tree_ring_broken": 0.6,
+  "p:side_tree_ring_lumen": 0.8
+ },
+ "r4": {
+  "p:side_tree_away": 0.0,
+  "p:line_edge_level": 1.0,
+  "p:line_edge_between": 0.055,
+  "p:line_edge_between_mm": 0.25,
+  "p:side_tree_ring_broken": 0.6,
+  "p:side_tree_ring_lumen": 0.8,
+  "p:side_tree_rim_gap": 0.95,
+  "p:side_tree_rim_apart": 0.55
+ },
+ "r5": {
+  "p:side_tree_away": 0.0,
+  "p:line_edge_level": 1.0,
+  "p:line_edge_between": 0.1,
+  "p:line_edge_between_mm": 0.35,
+  "p:side_tree_ring_broken": 0.6,
+  "p:side_tree_ring_lumen": 0.8,
+  "p:side_tree_rim_gap": 0.95,
+  "p:side_tree_rim_apart": 0.55,
+  "p:line_edge_mm": 0.25
+ },
+ "r6": {
+  "p:side_tree_away": 0.0,
+  "p:line_edge_level": 1.0,
+  "p:line_edge_between": 0.1,
+  "p:line_edge_between_mm": 0.35,
+  "p:side_tree_ring_broken": 0.6,
+  "p:side_tree_ring_lumen": 0.8,
+  "p:side_tree_rim_gap": 0.95,
+  "p:side_tree_rim_apart": 0.55,
+  "p:line_edge_mm": 0.25,
+  "p:line_around": 1.0,
+  "p:line_steer_edge": 10.0,
+  "p:line_join_share": 0.2
+ }
+}

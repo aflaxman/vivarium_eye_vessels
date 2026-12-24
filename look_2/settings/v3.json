@@ -1,0 +1,48 @@
+{
+ "free36": {
+  "mend": {
+   "lines.MEND_FEET": 2,
+   "lines.MEND_WALLS": 1,
+   "side_trees.MEND_OTHERS": 1,
+   "side_trees.MEND_MATES": 1,
+   "side_trees.MEND_ASIDE": 1,
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0,
+   "wiring.STEP_UM_PER_MM": 12.0,
+   "lines.FREE_ARTERY": 0.036,
+   "lines.TIED_ARTERY": 0.0
+  }
+ },
+ "free36-v18": {
+  "mend": {
+   "lines.MEND_FEET": 2,
+   "lines.MEND_WALLS": 1,
+   "side_trees.MEND_OTHERS": 1,
+   "side_trees.MEND_MATES": 1,
+   "side_trees.MEND_ASIDE": 1,
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0,
+   "wiring.STEP_UM_PER_MM": 12.0,
+   "lines.FREE_ARTERY": 0.036,
+   "lines.TIED_ARTERY": 0.0,
+   "lines.FREE_VEIN": 0.018,
+   "lines.TIED_VEIN": 0.5
+  }
+ },
+ "free30-v24-none": {
+  "mend": {
+   "lines.MEND_FEET": 2,
+   "lines.MEND_WALLS": 1,
+   "side_trees.MEND_OTHERS": 1,
+   "side_trees.MEND_MATES": 1,
+   "side_trees.MEND_ASIDE": 1,
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0,
+   "wiring.STEP_UM_PER_MM": 12.0,
+   "lines.FREE_ARTERY": 0.03,
+   "lines.TIED_ARTERY": 0.0,
+   "lines.FREE_VEIN": 0.024,
+   "lines.TIED_VEIN": 0.0
+  }
+ }
+}

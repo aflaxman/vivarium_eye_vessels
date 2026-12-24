@@ -1,0 +1,45 @@
+{
+ "v1": {
+  "p:side_tree_away": 0.0,
+  "c:border": 4.0,
+  "p:line_amount": 0.95
+ },
+ "v2": {
+  "p:side_tree_away": 0.0,
+  "c:border": 4.0,
+  "p:line_amount": 0.95,
+  "p:line_edge_level": 0.8,
+  "p:line_edge_between": 0.07,
+  "p:line_edge_between_mm": 0.25,
+  "p:side_tree_ring_broken": 0.5
+ },
+ "v3": {
+  "p:side_tree_away": 0.0,
+  "c:border": 4.0,
+  "p:line_amount": 0.95,
+  "p:line_edge_level": 0.8,
+  "p:line_edge_between": 0.07,
+  "p:line_edge_between_mm": 0.25,
+  "p:side_tree_ring_broken": 0.5,
+  "p:side_tree_every": 0.42,
+  "p:side_tree_fill_every": 0.7,
+  "p:side_tree_taper_um.1": 60.0,
+  "p:side_tree_zone_rise_um": 70.0
+ },
+ "v4": {
+  "p:side_tree_away": 0.0,
+  "c:border": 4.0,
+  "p:line_amount": 0.95,
+  "p:line_edge_level": 0.8,
+  "p:line_edge_between": 0.07,
+  "p:line_edge_between_mm": 0.25,
+  "p:side_tree_ring_broken": 0.5,
+  "p:side_tree_every": 0.42,
+  "p:side_tree_fill_every": 0.7,
+  "p:side_tree_taper_um.1": 60.0,
+  "p:side_tree_zone_rise_um": 70.0,
+  "p:line_steer": 6.5,
+  "p:line_wander_deg": 8.0,
+  "p:line_way_lumen": 3.0
+ }
+}

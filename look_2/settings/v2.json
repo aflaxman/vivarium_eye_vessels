@@ -1,0 +1,63 @@
+{
+ "step": {
+  "mend": {
+   "wiring.STEP_UM_PER_MM": 12.0
+  }
+ },
+ "turn-step": {
+  "mend": {
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0,
+   "wiring.STEP_UM_PER_MM": 12.0
+  }
+ },
+ "all": {
+  "mend": {
+   "lines.MEND_FEET": 2,
+   "lines.MEND_WALLS": 1,
+   "side_trees.MEND_WALLS": 1,
+   "side_trees.MEND_OTHERS": 1,
+   "side_trees.MEND_MATES": 1,
+   "side_trees.MEND_ASIDE": 1,
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0,
+   "wiring.STEP_UM_PER_MM": 12.0
+  }
+ },
+ "all-turn65": {
+  "mend": {
+   "lines.MEND_FEET": 2,
+   "lines.MEND_WALLS": 1,
+   "side_trees.MEND_WALLS": 1,
+   "side_trees.MEND_OTHERS": 1,
+   "side_trees.MEND_MATES": 1,
+   "side_trees.MEND_ASIDE": 1,
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0,
+   "wiring.STEP_UM_PER_MM": 12.0
+  },
+  "params": {
+   "side_tree_end_turn_deg": 65.0
+  }
+ },
+ "all-flat": {
+  "mend": {
+   "lines.MEND_FEET": 2,
+   "lines.MEND_WALLS": 1,
+   "side_trees.MEND_WALLS": 1,
+   "side_trees.MEND_OTHERS": 1,
+   "side_trees.MEND_MATES": 1,
+   "side_trees.MEND_ASIDE": 1,
+   "wiring.MEND_TURN": 1,
+   "wiring.LEAVES_MOST_DEG": 125.0,
+   "wiring.STEP_UM_PER_MM": 12.0
+  },
+  "params": {
+   "side_tree_taper_um": [
+    24.0,
+    20.0
+   ],
+   "side_tree_stem_taper_um": 40.0
+  }
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "eyes": [
+  "6001",
+  "12",
+  "2003",
+  "2006",
+  "2008",
+  "11",
+  "2001",
+  "2004"
+ ],
+ "params": {
+  "halo": 1.4,
+  "margin": 0.15,
+  "side_tree_away": 0.1,
+  "line_lumen_held": [
+   0.6,
+   1.7
+  ],
+  "line_amount": 0.93,
+  "line_uneven": 0.41,
+  "line_distance_sd": 0.35,
+  "line_level": 0.24,
+  "line_direction_sd_deg": 20.0,
+  "line_steer": 3.4,
+  "line_steer_uneven": 0.7,
+  "line_steer_wall": 2.0,
+  "line_lean": 1.2,
+  "line_smooth": 0.1,
+  "line_wander_deg": 13.0,
+  "line_wiggle_deg": 24.0,
+  "line_way_lumen": 2.4,
+  "line_left_out": 0.035,
+  "line_join_share": 0.5,
+  "line_join_mm": 0.054,
+  "line_beyond_artery": 0.0176,
+  "line_beyond_vein": 0.0125,
+  "line_lumen": 1.06,
+  "line_lumen_sd": 0.13,
+  "line_edge_between": 0.112,
+  "line_edge_between_mm": 0.2,
+  "line_edge_level": 0.4,
+  "line_edge_lumen": 0.1,
+  "line_around": 0.7,
+  "side_tree_every": 0.33,
+  "side_tree_fill_every": 0.62,
+  "side_tree_fill_farthest": 0.2,
+  "side_tree_rim_gap": 0.65,
+  "side_tree_ring_broken": 0.4,
+  "side_tree_ring_lumen": 0.9,
+  "side_tree_zone_rise_um": 50.0,
+  "side_tree_keep_um": 19.6,
+  "side_tree_power": 1.79,
+  "line_steer_edge": 5.6,
+  "line_edge_mm": 0.105,
+  "side_tree_taper_um": [
+   21.0,
+   42.0
+  ],
+  "line_wiggle_lengths": [
+   0.1,
+   0.22
+  ]
+ },
+ "cameras": 9,
+ "vary": {
+  "c:border": [
+   "lin",
+   18.0,
+   2.0,
+   13.0,
+   24.0
+  ],
+  "c:overlap_b": [
+   "lin",
+   0.49,
+   0.04,
+   0.35,
+   0.7
+  ],
+  "c:speckle_cv": [
+   "lin",
+   0.475,
+   0.06,
+   0.25,
+   0.8
+  ],
+  "c:display.local_background.0": [
+   "lin",
+   0.79,
+   0.05,
+   0.6,
+   0.98
+  ],
+  "c:display.local_background.1": [
+   "lin",
+   10.5,
+   1.5,
+   6.0,
+   18.0
+  ],
+  "c:display.white": [
+   "lin",
+   0.285,
+   0.025,
+   0.2,
+   0.4
+  ],
+  "c:display.background_most": [
+   "lin",
+   0.72,
+   0.08,
+   0.45,
+   1.0
+  ],
+  "c:display.background_wide.0": [
+   "lin",
+   0.06,
+   0.03,
+   0.0,
+   0.2
+  ],
+  "c:gaps.looks": [
+   "lin",
+   0.45,
+   0.1,
+   0.1,
+   0.8
+  ],
+  "c:gaps.left": [
+   "lin",
+   0.085,
+   0.03,
+   0.0,
+   0.25
+  ],
+  "c:beam_fwhm_um": [
+   "lin",
+   11.6,
+   0.8,
+   8.5,
+   15.0
+  ],
+  "c:smooth_px": [
+   "lin",
+   0.6,
+   0.05,
+   0.4,
+   0.8
+  ],
+  "c:noise.0.scale": [
+   "log",
+   0.0178,
+   0.15,
+   0.011,
+   0.03
+  ],
+  "c:noise.0.offset": [
+   "lin",
+   0.046,
+   0.007,
+   0.02,
+   0.075
+  ]
+ }
+}

@@ -15,7 +15,12 @@ the development branch (the instrument on 5 December 2026, the capillary beds on
 The files under `package_side_branches/` are those of the second snapshot and stay as they are.
 
 A fourth snapshot, 23 December 2026, 17:38 UTC, adds the folder `look/`: the working material of 21 to 23 December on the look of
-the fine vessels, with the unfinished pieces of package work that came of it as patches (`look/README.md`). Nothing else has
+the fine vessels, with the unfinished pieces of package work that came of it as patches (`look/README.md`).
+
+A fifth snapshot, 24 December 2026, 10:25 UTC, adds the folder `look_2/`: the working material of 23 and 24 December on the
+same question, with the package work in progress as patches against commit 87426e1 (`look_2/README.md`).
+
+Nothing else has
 changed since the third snapshot, of which the rest of this page speaks.
 
 Snapshot: 6 December 2026, 16:39 UTC, the time at which `octa/` was read; `three_d/` was read from 16:26 to

@@ -1,0 +1,3 @@
+{"stars": {"length": 28, "stars": true, "uneven": 0.25, "wander_deg": 11, "wiggle_deg": 22, "steer": 5.0, "steer_wall": 1.5, "steer_wall_mm": 0.15, "sight": 0.9, "around": 0.3},
+ "stars_dim": {"length": 30, "stars": true, "uneven": 0.25, "wander_deg": 11, "wiggle_deg": 22, "steer": 6.0, "steer_wall": 2.0, "steer_wall_mm": 0.2, "sight": 0.9, "around": 0.3, "lumen": 0.92, "lumen_sd": 0.25, "lumen_held": [0.55, 1.5]},
+ "stars_few": {"length": 30, "stars": true, "share": 0.5, "uneven": 0.25, "wander_deg": 14, "wiggle_deg": 22, "steer": 6.0, "steer_wall": 2.0, "steer_wall_mm": 0.25, "sight": 1.0, "around": 0.3, "lumen": 0.92, "lumen_sd": 0.25, "lumen_held": [0.55, 1.5], "left_out": 0.05}}

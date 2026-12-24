@@ -1,0 +1,4 @@
+{"grown": null,
+ "arms": {"length": 26, "arms": true, "uneven": 0.25, "wander_deg": 11, "wiggle_deg": 24, "steer": 4.5, "sight": 0.62},
+ "bare": {"length": 26, "arms": false, "uneven": 0.25, "wander_deg": 11, "wiggle_deg": 24, "steer": 4.5, "sight": 0.62},
+ "bare_far": {"length": 28, "arms": false, "uneven": 0.25, "wander_deg": 14, "wiggle_deg": 26, "steer": 6.0, "sight": 0.9, "left_out": 0.06}}

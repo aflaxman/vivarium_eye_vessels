@@ -1,0 +1,356 @@
+{
+ "eyes": [
+  "12",
+  "2001",
+  "2003",
+  "2005",
+  "2007",
+  "6001"
+ ],
+ "runs_an_eye": 7,
+ "vary": {
+  "p:crown_arms": [
+   "lin",
+   8.43845,
+   1.5,
+   4.0,
+   13.0
+  ],
+  "p:crown_long": [
+   "log",
+   0.23864,
+   0.18,
+   0.15,
+   0.48
+  ],
+  "p:crown_trunks": [
+   "lin",
+   0.45,
+   0.22,
+   0.0,
+   1.0
+  ],
+  "s:crown_trunk": [
+   "log",
+   1.05139,
+   0.3,
+   0.45,
+   2.0
+  ],
+  "p:crown_clear": [
+   "log",
+   0.02605,
+   0.15,
+   0.018,
+   0.045
+  ],
+  "p:crown_wander_deg": [
+   "lin",
+   10.60707,
+   2.5,
+   2.0,
+   18.0
+  ],
+  "p:crown_second": [
+   "lin",
+   0.77921,
+   0.2,
+   0.0,
+   1.0
+  ],
+  "p:crown_lumen": [
+   "lin",
+   0.98709,
+   0.08,
+   0.7,
+   1.4
+  ],
+  "p:crown_more": [
+   "lin",
+   0.64116,
+   0.15,
+   0.0,
+   1.2
+  ],
+  "p:crown_trunk_lumen": [
+   "lin",
+   1.78707,
+   0.2,
+   1.1,
+   2.6
+  ],
+  "p:crown_unequal": [
+   "lin",
+   0.33748,
+   0.12,
+   0.0,
+   0.9
+  ],
+  "p:crown_fans": [
+   "lin",
+   0.26383,
+   0.15,
+   0.0,
+   1.0
+  ],
+  "p:crown_bend_deg": [
+   "lin",
+   31.21054,
+   12.0,
+   0.0,
+   80.0
+  ],
+  "p:crown_venule": [
+   "lin",
+   1.79377,
+   0.3,
+   0.8,
+   3.0
+  ],
+  "p:deep_line_amount": [
+   "log",
+   1.42,
+   0.13,
+   0.8,
+   2.2
+  ],
+  "p:deep_line_uneven": [
+   "lin",
+   0.242,
+   0.07,
+   0.0,
+   0.5
+  ],
+  "p:deep_line_distance_sd": [
+   "log",
+   0.37285,
+   0.15,
+   0.25,
+   0.7
+  ],
+  "p:deep_line_level": [
+   "lin",
+   0.31853,
+   0.15,
+   -0.5,
+   0.8
+  ],
+  "p:deep_line_steer": [
+   "log",
+   2.39448,
+   0.3,
+   1.0,
+   8.0
+  ],
+  "p:deep_line_steer_wall": [
+   "lin",
+   1.6422,
+   0.8,
+   0.0,
+   5.0
+  ],
+  "p:deep_line_smooth": [
+   "log",
+   0.1207,
+   0.3,
+   0.03,
+   0.2
+  ],
+  "p:deep_line_wander_deg": [
+   "lin",
+   24.83905,
+   6.0,
+   5.0,
+   50.0
+  ],
+  "s:deep_line_wander_lengths": [
+   "log",
+   1.03623,
+   0.25,
+   0.5,
+   2.0
+  ],
+  "p:deep_line_wiggle_deg": [
+   "lin",
+   24.85421,
+   5.0,
+   8.0,
+   45.0
+  ],
+  "p:deep_line_around": [
+   "lin",
+   0.3692,
+   0.15,
+   0.0,
+   1.0
+  ],
+  "p:deep_line_left_out": [
+   "lin",
+   0.00818,
+   0.012,
+   0.0,
+   0.12
+  ],
+  "p:deep_line_join_share": [
+   "lin",
+   0.62,
+   0.12,
+   0.2,
+   1.0
+  ],
+  "p:deep_line_join_mm": [
+   "log",
+   0.051,
+   0.2,
+   0.03,
+   0.12
+  ],
+  "p:deep_line_tip_mm": [
+   "log",
+   0.0903,
+   0.3,
+   0.03,
+   0.2
+  ],
+  "p:deep_edge_farther": [
+   "lin",
+   0.04111,
+   0.04,
+   -0.05,
+   0.2
+  ],
+  "p:deep_edge_rough": [
+   "lin",
+   0.0362,
+   0.012,
+   0.0,
+   0.08
+  ],
+  "p:deep_line_edge_level": [
+   "lin",
+   0.22521,
+   0.14,
+   0.0,
+   0.9
+  ],
+  "p:deep_line_edge_between": [
+   "log",
+   0.08058,
+   0.2,
+   0.035,
+   0.12
+  ],
+  "p:deep_line_edge_between_mm": [
+   "log",
+   0.08789,
+   0.3,
+   0.05,
+   0.3
+  ],
+  "p:deep_line_lumen": [
+   "lin",
+   0.87121,
+   0.08,
+   0.7,
+   1.3
+  ],
+  "p:deep_line_lumen_sd": [
+   "lin",
+   0.31526,
+   0.08,
+   0.0,
+   0.6
+  ],
+  "p:deep_line_lean": [
+   "log",
+   1.26545,
+   0.35,
+   0.3,
+   3.0
+  ],
+  "p:deep_line_edge_lumen": [
+   "lin",
+   0.21823,
+   0.1,
+   0.0,
+   0.8
+  ],
+  "p:deep_line_edge_lumen_mm": [
+   "log",
+   0.20663,
+   0.25,
+   0.08,
+   0.6
+  ],
+  "p:deep_patch_sd": [
+   "lin",
+   0.17914,
+   0.07,
+   0.0,
+   0.45
+  ],
+  "s:deep_patch_lengths": [
+   "log",
+   1.23877,
+   0.35,
+   0.45,
+   2.5
+  ],
+  "c:noise.1.offset": [
+   "lin",
+   0.01203,
+   0.015,
+   -0.03,
+   0.07
+  ],
+  "c:noise.1.scale": [
+   "lin",
+   0.00924,
+   0.0025,
+   0.002,
+   0.03
+  ],
+  "c:noise.1.scale_per_um": [
+   "lin",
+   0.0616,
+   0.03,
+   0.0,
+   0.25
+  ],
+  "c:noise.1.corr_fast_px": [
+   "lin",
+   0.75551,
+   0.07,
+   0.4,
+   1.1
+  ],
+  "c:noise.1.corr_slow_px": [
+   "lin",
+   0.58462,
+   0.07,
+   0.3,
+   1.0
+  ],
+  "c:slabs.deep.gain": [
+   "lin",
+   0.9827,
+   0.08,
+   0.7,
+   1.3
+  ],
+  "c:slabs.deep.top": [
+   "lin",
+   15.03692,
+   2.5,
+   8.0,
+   26.0
+  ],
+  "c:removal_residue": [
+   "lin",
+   0.045,
+   0.03,
+   0.0,
+   0.3
+  ]
+ }
+}

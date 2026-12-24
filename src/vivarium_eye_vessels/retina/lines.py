@@ -12,7 +12,8 @@ The module knows nothing of the retina. It is told the vessels on which the line
 (:class:`Banks`: drawn vessels, side trees, the chain of a terminal ring); by functions of
 the place how much vessel is asked for, how deep the bed lies, where a line may stand, how
 far outside its inner edge a place lies and where a bed below stands; and the numbers of
-the pattern (:class:`Rule`). Of the package it imports ``tissue`` and ``beds`` alone.
+the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds`` and ``doors``
+alone.
 
 A bed is made in this order:
 
@@ -27,8 +28,9 @@ A bed is made in this order:
    middle of a ridge is a line. Where the ways spread, lines split; where they run together,
    lines end. The filter knows nothing of the vessels: the lines run into them and are cut
    a little outside their walls.
-3. *Feet.* A line that was cut at a wall stands on that vessel, at the node of its axis that
-   lies ahead of the line.
+3. *Feet.* A line that was cut at a wall stands on that vessel, at the node of its axis at
+   whose wall it was cut. A wide artery can keep a zone beside it free of lines
+   (``Banks.free``): a line that comes to that zone ends there, in the open.
 4. *Ends of lines.* An end in the open goes on to a line that is near and ahead of it, or
    else leaves the plane for the bed below. Where no bed lies below, every end goes on to
    what is near.
@@ -39,6 +41,8 @@ A bed is made in this order:
    on veins alone, leave the plane for the bed below at some of their nodes; where no bed
    lies below they are tied once to a vessel of the other kind, to the ring or to lines that
    stand on both kinds, by a tie that runs along the lines rather than square to them.
+   The way on of an end, a capillary from the end of a branch and a tie are straight, and
+   none of them crosses a piece that stands: the next of its ways is taken, or none.
 7. *Lumens.* A line is widest where it stands on a vessel and thinner from point to point as
    it goes away from it.
 
@@ -77,6 +81,7 @@ from scipy.spatial import cKDTree
 from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels.retina import beds, tissue
+from vivarium_eye_vessels.retina.doors import Door, as_float
 from vivarium_eye_vessels.retina.tissue import Box
 
 ARTERY, VEIN = 1, 2
@@ -119,8 +124,12 @@ _RATE = 0.2
 _WAY_REACH = 0.6
 # mm: a node that lies as far from every wall as this lies as far as any.
 _FAR_FROM_WALLS = 0.2
-# Places for which the nearest walls are asked at one time.
-_AT_ONCE = 1 << 18
+# mm: places are asked for their nearest walls together that lie in one square of this side;
+# and for so many squares at one time the banks about them are looked up.
+_SQUARE, _SQUARES_AT_ONCE = 0.08, 1024
+# mm: a standing piece is looked up by parts that are no longer than this, and a place that
+# lies as near to a line as this lies on it.
+_PART, _ON_IT = 0.02, 1e-9
 
 _MOST_CELLS = 1 << 24  # of the fine lattice of a box
 _MOST_DIFFUSION = 10_000  # steps of the diffusion of the directions
@@ -146,7 +155,7 @@ class Rule:
     length that is not above 0 where it has to be; a share above 1; a pair that is none or
     falls; a distance between lines of less than two cells or more than 48; one at the inner
     edge outside the two distances of ``between``; a spread of the distance above 1, or one
-    of the closeness, of the slant or of the strip before a vessel above 5; a filter so
+    of the closeness or of the strip before a vessel above 5; a filter so
     narrow that it lets next to nothing through, or wider than anything it can tell apart
     (``distance_sd`` from 0.01 to 5, ``direction_sd_deg`` from 0.1 to 180); directions that
     are not from 1 to 64; a line that keeps so closely to its direction that none of the
@@ -180,9 +189,6 @@ class Rule:
     way_lumen: float = 2.22  # capillary lumens: neither does a thinner one
     lean: float = 1.58  # at a wall, the part along the vessel over the part away from it
     lean_mm: float = 0.0788  # beyond the wall, over which that slant fades
-    lean_uneven: float = 0.0  # spread of the logarithm of the slant from place to place
-    lean_lengths: tuple[float, float] = (0.35, 0.80)  # the wavelengths of that
-    lean_vein: float = 1.0  # the slant beside a vein, relative to that beside an artery
     smooth: float = 0.0991  # width of the smoothing of the directions between the vessels
     wander_deg: float = 11.3  # spread by which the directions stray over a long way
     wander_lengths: tuple[float, float] = (0.50, 1.10)  # the wavelengths of that
@@ -197,9 +203,9 @@ class Rule:
     # --- where a line is cut before a vessel
     beyond_artery: float = 0.0176  # beyond the wall of an artery
     beyond_vein: float = 0.0117  # beyond that of a vein, or of a vessel that is neither
-    beyond_lumens: float = 1.0  # but no farther than so many lumens of that vessel
     beyond_uneven: float = 0.588  # spread of the logarithm of that strip
     beyond_lengths: tuple[float, float] = (0.40, 0.90)  # the wavelengths of that
+    beyond_lumens: float = 1.0  # but no farther than so many lumens of that vessel
     # --- which lines stay, and where their ends go
     left_out: float = 0.0224  # share of the lines between two junctions that are left out
     left_out_most: float = 0.12  # but none that is longer than this; 0: whatever its length
@@ -230,26 +236,7 @@ class Rule:
         _check_rule(self)
 
 
-_WHOLE = {"directions": (1, 64), "ease_rounds": (0, _MOST_ROUNDS)}
-_ABOVE_0 = (
-    "cell",
-    "amount",
-    "edge_between",
-    "edge_between_mm",
-    "distance_sd",
-    "direction_sd_deg",
-    "steer_wall_mm",
-    "sight",
-    "lean_mm",
-    "edge_mm",
-    "around_mm",
-    "dive_every",
-    "piece",
-    "lumen",
-    "foot_mm",
-    "edge_lumen_mm",
-    "sink",
-)
+_REACHES = ("join_mm", "rung_mm", "tip_mm")
 _SHARES = (
     "edge_level",
     "edge_sides",
@@ -260,85 +247,61 @@ _SHARES = (
     "uneven",
 )
 _WIDTHS = {"distance_sd": (0.01, 5.0), "direction_sd_deg": (0.1, 180.0)}
-_ANY_SIGN = ("level",)
-_REACHES = ("join_mm", "rung_mm", "tip_mm")
-
-
-def _as_float(value: object) -> float:
-    """One number of Python or of numpy as a 64-bit number of Python, and infinity for
-    what is none: text, a truth value, a whole number beyond every 64-bit number."""
-    is_number = isinstance(value, (int, float, np.integer, np.floating))
-    if not is_number or isinstance(value, bool):
-        return math.inf
-    try:
-        return float(value)
-    except OverflowError:
-        return math.inf
-
-
-def _refused(name: str, what: str, value: object) -> ValueError:
-    """The refusal of a number of the pattern: its name, what it is to be and what it is."""
-    return ValueError(
-        f"Number {name!r} of the rule of a bed in lines is {what}; got {value!r}."
-    )
-
-
-def _check_one(name: str, value: object, default: object) -> None:
-    """Refuse one number of the pattern by itself, by its name."""
-    if name in _WHOLE:
-        least, most = _WHOLE[name]
-        whole = isinstance(value, (int, np.integer)) and not isinstance(value, bool)
-        if not whole or not least <= value <= most:
-            raise _refused(name, f"a whole number from {least} to {most}", value)
-        return
-    if isinstance(default, tuple):
-        listed = isinstance(value, (tuple, list, np.ndarray)) and len(value) == 2
-        low, high = (_as_float(one) for one in value) if listed else (math.inf, math.inf)
-        if not 0.0 < low <= high < math.inf:
-            raise _refused(
-                name,
-                "two finite numbers above 0, the first not above the second, like "
-                f"{default!r}",
-                value,
-            )
-        return
-    number = _as_float(value)
-    if not -math.inf < number < math.inf:
-        raise _refused(name, "one finite number", value)
-    if name in _ABOVE_0 and not number > 0.0:
-        raise _refused(name, "above 0", value)
-    if name not in _ANY_SIGN and number < 0.0:
-        raise _refused(name, "0 or more", value)
-    if name in _SHARES and number > 1.0:
-        raise _refused(name, "from 0 to 1", value)
-    if name in _REACHES and number > _MOST_REACH:
-        raise _refused(name, f"at most {_MOST_REACH} mm", value)
-    if name in _WIDTHS and not _WIDTHS[name][0] <= number <= _WIDTHS[name][1]:
-        least, most = _WIDTHS[name]
-        raise _refused(name, f"from {least} to {most} as the width of a filter", value)
+# What every number of the pattern may be by itself.
+_DOOR = Door(
+    of="a bed in lines",
+    whole={"directions": (1, 64), "ease_rounds": (0, _MOST_ROUNDS)},
+    above_0=(
+        "cell",
+        "amount",
+        "edge_between",
+        "edge_between_mm",
+        "distance_sd",
+        "direction_sd_deg",
+        "steer_wall_mm",
+        "sight",
+        "lean_mm",
+        "edge_mm",
+        "around_mm",
+        "dive_every",
+        "piece",
+        "lumen",
+        "foot_mm",
+        "edge_lumen_mm",
+        "sink",
+    ),
+    any_sign=("level",),
+    within={
+        **{name: (0.0, 1.0, "from 0 to 1") for name in _SHARES},
+        **{name: (0.0, _MOST_REACH, f"at most {_MOST_REACH} mm") for name in _REACHES},
+        **{
+            name: (least, most, f"from {least} to {most} as the width of a filter")
+            for name, (least, most) in _WIDTHS.items()
+        },
+    },
+)
 
 
 def _check_rule(rule: Rule) -> None:
     """Refuse, by its name, a number with which no bed can be laid or with which one would
     take memory or time without bound."""
-    for entry in dataclasses.fields(rule):
-        _check_one(entry.name, getattr(rule, entry.name), entry.default)
-    cell, (least, most) = _as_float(rule.cell), (_as_float(one) for one in rule.between)
+    _DOOR.check(rule)
+    cell, (least, most) = as_float(rule.cell), (as_float(one) for one in rule.between)
     if least < 2.0 * cell or most > _PAD * cell:
-        raise _refused(
+        raise _DOOR.refused(
             "between",
             f"two distances of at least 2 and at most {_PAD} cells ('cell', "
             f"{rule.cell!r} mm)",
             rule.between,
         )
-    if not least <= _as_float(rule.edge_between) <= most:
-        raise _refused(
+    if not least <= as_float(rule.edge_between) <= most:
+        raise _DOOR.refused(
             "edge_between",
             f"not outside the distances of the bed ('between', {rule.between!r}), mm",
             rule.edge_between,
         )
-    if _as_float(rule.smooth) / (2.0 * cell) > math.sqrt(2.0 * _RATE * _MOST_DIFFUSION):
-        raise _refused(
+    if as_float(rule.smooth) / (2.0 * cell) > math.sqrt(2.0 * _RATE * _MOST_DIFFUSION):
+        raise _DOOR.refused(
             "smooth",
             f"smoothed in at most {_MOST_DIFFUSION} steps of diffusion over the cells of the "
             f"directions, twice as wide as 'cell' ({rule.cell!r} mm)",
@@ -347,17 +310,17 @@ def _check_rule(rule: Rule) -> None:
     # the filter whose direction is nearest answers a cell by exp(-steer x off), with off
     # this at the most
     off = 1.0 - math.cos(math.pi / rule.directions)
-    closest = _as_float(rule.steer) * (1.0 + _as_float(rule.steer_wall))
-    for name in ("steer_uneven", "lean_uneven", "beyond_uneven"):
-        if _as_float(getattr(rule, name)) > 5.0:
-            raise _refused(name, "at most 5", getattr(rule, name))
-    if _as_float(rule.dive_every) < cell:
-        raise _refused(
+    closest = as_float(rule.steer) * (1.0 + as_float(rule.steer_wall))
+    for name in ("steer_uneven", "beyond_uneven"):
+        if as_float(getattr(rule, name)) > 5.0:
+            raise _DOOR.refused(name, "at most 5", getattr(rule, name))
+    if as_float(rule.dive_every) < cell:
+        raise _DOOR.refused(
             "dive_every", f"at least one cell ('cell', {rule.cell!r} mm)", rule.dive_every
         )
-    closest = max(closest * math.exp(2.0 * rule.steer_uneven), _as_float(rule.steer_edge))
+    closest = max(closest * math.exp(2.0 * rule.steer_uneven), as_float(rule.steer_edge))
     if closest * off > 600.0:
-        raise _refused(
+        raise _DOOR.refused(
             "steer",
             "with 'steer_uneven', 'steer_wall' and 'steer_edge' no closer than a filter of "
             f"the {rule.directions} 'directions' still answers",
@@ -383,6 +346,15 @@ class Banks:
     ``tip``
         Whether a branch ends at the node, from which a capillary goes on to what lies ahead
         of it (truth values). Without it no branch does.
+    ``parent``
+        The bank at the other end of the piece of its vessel that ends at the node, on the
+        side of the root, and -1 where the node has none: the pieces of the vessels, which no
+        straight way of the bed crosses. Without it none of them is known.
+    ``free``
+        How far beyond its wall the node keeps the bed free of lines, mm; 0 where it keeps
+        them no farther away than the strip in which a line is cut before a vessel. Where it
+        is more than that strip a line ends at the border of the free zone, in the open, and
+        nothing of the bed stands on the node. Without it no node has such a zone.
     """
 
     x: np.ndarray
@@ -393,10 +365,14 @@ class Banks:
     along_x: np.ndarray
     along_y: np.ndarray
     tip: np.ndarray | None = None
+    parent: np.ndarray | None = None
+    free: np.ndarray | None = None
 
     def __post_init__(self) -> None:
-        if self.tip is None:
-            object.__setattr__(self, "tip", np.zeros(np.shape(self.x), dtype=bool))
+        without = {"tip": False, "parent": _NONE, "free": 0.0}
+        for name, value in without.items():
+            if getattr(self, name) is None:
+                object.__setattr__(self, name, np.full(np.shape(self.x), value))
         columns = {
             e.name: np.asarray(getattr(self, e.name)) for e in dataclasses.fields(self)
         }
@@ -423,7 +399,16 @@ class Banks:
                 f"A bank of a bed in lines is an artery ({ARTERY}), a vein ({VEIN}) or "
                 f"neither (0); got the types {np.unique(columns['vtype']).tolist()}."
             )
-        kinds = {"vtype": np.int64, "tip": np.bool_}
+        parent = columns["parent"]
+        if not (
+            np.isin(parent, np.arange(_NONE, len(parent)))
+            & (parent != np.arange(len(parent)))
+        ).all():
+            raise ValueError(
+                "Entry 'parent' of the banks of a bed in lines names another bank for every "
+                f"node, 0 to {len(parent) - 1}, or none (-1); some of those given do not."
+            )
+        kinds = {"vtype": np.int64, "tip": np.bool_, "parent": np.int64}
         for name, values in columns.items():
             if name not in ("vtype", "depth") and not np.isfinite(values).all():
                 raise ValueError(
@@ -437,12 +422,20 @@ class Banks:
                 "Entry 'radius' of the banks of a bed in lines is a length above 0 mm for "
                 f"every node; the least that was given is {self.radius.min()}."
             )
+        if not (self.free >= 0.0).all():
+            raise ValueError(
+                "Entry 'free' of the banks of a bed in lines is a length of 0 mm or more for "
+                f"every node; the least that was given is {self.free.min()}."
+            )
 
     def taken(self, which: np.ndarray) -> "Banks":
-        """The banks that are marked."""
-        return Banks(
-            **{e.name: getattr(self, e.name)[which] for e in dataclasses.fields(self)}
-        )
+        """Some of the banks, those that are marked or those of a list of numbers in its
+        order; one whose parent is not among them has none."""
+        held = {e.name: getattr(self, e.name)[which] for e in dataclasses.fields(self)}
+        number = np.full(len(self.x), _NONE, dtype=np.int64)
+        number[which] = np.arange(len(held["parent"]))
+        held["parent"] = np.where(held["parent"] >= 0, number[held["parent"]], _NONE)
+        return Banks(**held)
 
 
 # ----------------------------------------------------------------------------------
@@ -471,7 +464,7 @@ def _lattices(box: Box, cell: float) -> tuple[_Lattice, _Lattice]:
     lie at fixed places. A box that is none is refused, and so is a cell so small that the
     lines would have a lattice of more than 2^24 cells."""
     try:
-        numbers = tuple(_as_float(value) for value in box)
+        numbers = tuple(as_float(value) for value in box)
     except TypeError:
         numbers = ()
     if len(numbers) != 4 or not all(map(math.isfinite, numbers)):
@@ -491,7 +484,7 @@ def _lattices(box: Box, cell: float) -> tuple[_Lattice, _Lattice]:
         shape = (max(high[0] - low[0], whole), max(high[1] - low[1], whole))
         cells = 4 * shape[0] * shape[1]
     if cells > _MOST_CELLS:
-        raise _refused(
+        raise _DOOR.refused(
             "cell",
             "so large that the lattice of a box has at most 2^24 cells, in whole tiles of "
             f"{_TILE} cells a side, and that of the box {box!r} has more",
@@ -529,14 +522,22 @@ def _noise_over(
 
 
 class _Walls:
-    """The walls of the marked ones of a set of banks: how far places lie beyond them."""
+    """The walls of the marked ones of a set of banks: how far places lie beyond them.
+
+    The nearest wall of a place is the one that is left when its radius is taken off the
+    distance of every axis and the least of these is taken, which need not be the wall of the
+    nearest axis: a wide vessel comes before a finer one that runs beside it. Of two walls
+    that lie equally near that of the bank with the smaller x counts, then y, then radius, so
+    that the order of the banks says nothing.
+    """
 
     def __init__(self, banks: Banks, which: np.ndarray) -> None:
-        self.ids = np.flatnonzero(which)
+        ids = np.flatnonzero(which)
+        self.ids = ids[np.lexsort((banks.radius[ids], banks.y[ids], banks.x[ids]))]
+        self.x, self.y = banks.x[self.ids], banks.y[self.ids]
         self.radius = banks.radius[self.ids]
-        places = np.column_stack([banks.x[self.ids], banks.y[self.ids]])
-        self.tree = cKDTree(places) if len(places) else None
-        self.widest = float(self.radius.max()) if len(places) else 0.0
+        self.tree = cKDTree(np.column_stack([self.x, self.y])) if len(ids) else None
+        self.widest = float(self.radius.max()) if len(ids) else 0.0
 
     def nearest(
         self, x: np.ndarray, y: np.ndarray, within: float
@@ -544,37 +545,49 @@ class _Walls:
         """How far places lie beyond the nearest wall (0 inside a lumen, ``within`` where
         no wall lies nearer than that) and the bank that has it (-1 for none).
 
-        The three banks whose axes lie nearest to a place are asked. A place beside a wide
-        vessel that has three nodes of finer ones nearer to it than the axis of that vessel
-        is so told of the finer ones alone.
+        The places are asked square by square of 0.08 mm. The wall of the axis that is the
+        nearest to the middle of a square bounds how far any place in it can lie from its
+        nearest wall, and so which banks can have that wall; of these every place takes the
+        least.
         """
-        shape = np.shape(x)
-        beyond = np.full(shape, within, dtype=np.float64).ravel()
-        bank = np.full(shape, _NONE, dtype=np.int64).ravel()
-        if self.tree is not None:
-            at_x, at_y = np.ravel(x), np.ravel(y)
-            for start in range(0, len(beyond), _AT_ONCE):
-                some = slice(start, start + _AT_ONCE)
-                beyond[some], bank[some] = self._of_places(
-                    np.stack([at_x[some], at_y[some]], axis=-1), within
-                )
-        return beyond.reshape(shape), bank.reshape(shape)
+        shape, x, y = np.shape(x), np.ravel(x), np.ravel(y)
+        beyond = np.full(len(x), float(within))
+        bank = np.full(len(x), _NONE, dtype=np.int64)
+        if self.tree is None or not len(x):
+            return beyond.reshape(shape), bank.reshape(shape)
+        i, j = (np.floor(v / _SQUARE).astype(np.int64) for v in (x, y))
+        order = np.lexsort((j, i))
+        new = (np.diff(i[order]) != 0) | (np.diff(j[order]) != 0)
+        begins = np.r_[0, np.flatnonzero(new) + 1, len(order)]
+        first = order[begins[:-1]]
+        middle = _SQUARE * (np.column_stack([i[first], j[first]]) + 0.5)
+        half = 0.7072 * _SQUARE  # from the middle of a square to its corner, and a little
+        away, near = self.tree.query(middle, distance_upper_bound=within + self.widest + half)
+        has = np.flatnonzero(np.isfinite(away))
+        most = np.minimum(away[has] - self.radius[near[has]] + half, within) + half
+        for k in range(0, len(has), _SQUARES_AT_ONCE):
+            squares, farthest = has[k : k + _SQUARES_AT_ONCE], most[k : k + _SQUARES_AT_ONCE]
+            about = self.tree.query_ball_point(
+                middle[squares], farthest + self.widest, return_sorted=True
+            )
+            for square, far, banks in zip(squares.tolist(), farthest.tolist(), about):
+                found = np.array(banks, dtype=np.int64)
+                found = found[self._beyond(*middle[square][:, None], found)[0] <= far]
+                if len(found):
+                    places = order[begins[square] : begins[square + 1]]
+                    off = self._beyond(x[places], y[places], found)
+                    least = off.argmin(axis=1)
+                    beyond[places] = off[np.arange(len(places)), least]
+                    bank[places] = self.ids[found[least]]
+        none = beyond >= within
+        beyond[none], bank[none] = within, _NONE
+        return np.maximum(beyond, 0.0).reshape(shape), bank.reshape(shape)
 
-    def _of_places(self, at: np.ndarray, within: float) -> tuple[np.ndarray, np.ndarray]:
-        """:meth:`nearest` for places (n, 2)."""
-        distance, near = self.tree.query(
-            at, k=3, distance_upper_bound=within + self.widest, workers=1
-        )
-        there = np.isfinite(distance)
-        beyond = np.where(there, distance, np.inf) - np.where(
-            there, self.radius[np.minimum(near, len(self.radius) - 1)], 0.0
-        )
-        first = np.argmin(beyond, axis=1)
-        row = np.arange(len(at))
-        least = beyond[row, first]
-        found = least < within
-        bank = self.ids[np.minimum(near[row, first], len(self.ids) - 1)]
-        return np.where(found, np.maximum(least, 0.0), within), np.where(found, bank, _NONE)
+    def _beyond(self, x: np.ndarray, y: np.ndarray, banks: np.ndarray) -> np.ndarray:
+        """How far every one of some places lies beyond the wall of every one of some banks,
+        below 0 inside its lumen: a table of the places by the banks."""
+        to_x, to_y = x[:, None] - self.x[banks], y[:, None] - self.y[banks]
+        return np.sqrt(to_x * to_x + to_y * to_y) - self.radius[banks]
 
 
 # ----------------------------------------------------------------------------------
@@ -602,12 +615,11 @@ def _diffused(way: np.ndarray, wall: np.ndarray, steps: int) -> np.ndarray:
 
 
 def _from_artery_to_vein(
-    guides: Banks, x: np.ndarray, y: np.ndarray, sight: float
+    to_artery: np.ndarray, to_vein: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
-    """The unit vector from the arteries towards the veins at the cells of a lattice: along
-    the gradient of dV / (dA + dV), 0 and 0 where that has none."""
-    to_artery, _ = _Walls(guides, guides.vtype == ARTERY).nearest(x, y, sight)
-    to_vein, _ = _Walls(guides, guides.vtype == VEIN).nearest(x, y, sight)
+    """The unit vector from the arteries towards the veins at the cells of a lattice, of how
+    far these lie beyond the nearest wall of each kind: along the gradient of
+    dV / (dA + dV), 0 and 0 where that has none."""
     level = (to_vein + 1e-6) / (to_artery + to_vein + 2e-6)
     grad_x, grad_y = np.gradient(ndimage.gaussian_filter(level, 0.75, truncate=4.0))
     size = np.hypot(grad_x, grad_y)
@@ -617,7 +629,7 @@ def _from_artery_to_vein(
 
 
 def _between_the_vessels(
-    key: np.uint64, guides: Banks, x: np.ndarray, y: np.ndarray, rule: Rule
+    guides: Banks, x: np.ndarray, y: np.ndarray, rule: Rule
 ) -> tuple[np.ndarray, np.ndarray]:
     """The direction of the lines between the vessels, as exp(2 i angle) in the cells of a
     lattice and 0 where there is none, and which of the cells lie in a vessel.
@@ -628,8 +640,11 @@ def _between_the_vessels(
     """
     if not len(guides.x):
         return np.zeros(x.shape, dtype=np.complex128), np.zeros(x.shape, dtype=bool)
-    grad_x, grad_y = _from_artery_to_vein(guides, x, y, rule.sight)
-    beyond, bank = _Walls(guides, guides.vtype > 0).nearest(x, y, rule.sight)
+    to_artery, artery = _Walls(guides, guides.vtype == ARTERY).nearest(x, y, rule.sight)
+    to_vein, vein = _Walls(guides, guides.vtype == VEIN).nearest(x, y, rule.sight)
+    grad_x, grad_y = _from_artery_to_vein(to_artery, to_vein)
+    beyond = np.minimum(to_artery, to_vein)
+    bank = np.where(to_artery <= to_vein, artery, vein)
     near = bank >= 0
     at = np.maximum(bank, 0)
     out_x = np.where(near, x - guides.x[at], 0.0)
@@ -649,10 +664,6 @@ def _between_the_vessels(
     way_y = (1.0 - farther) * away_y + farther * sense * grad_y
     size = np.maximum(np.hypot(way_x, way_y), 1e-9)
     lean = np.where(near, rule.lean * np.exp(-beyond / rule.lean_mm), 0.0)
-    lean = np.where(guides.vtype[at] == VEIN, rule.lean_vein * lean, lean)
-    if rule.lean_uneven > 0.0:
-        wave = _noise(key, "line_lean", rule.lean_lengths, x, y)
-        lean = lean * np.exp(rule.lean_uneven * wave)
     way_x, way_y = way_x / size + lean * tip_x, way_y / size + lean * tip_y
     has = np.hypot(way_x, way_y) > 1e-9
     way = np.where(has, np.exp(2j * np.arctan2(way_y, way_x)), 0.0)
@@ -698,7 +709,7 @@ def _directions(
     smoothed between the vessels, 0 where there is none. ``guides`` are the banks that say
     something of a direction."""
     x, y = grid.centres()
-    way, wall = _between_the_vessels(key, guides, x, y, rule)
+    way, wall = _between_the_vessels(guides, x, y, rule)
     if outside is not None:
         beyond_edge = outside(x, y)
         way = _drawn_round_the_edge(key, way, beyond_edge, x, y, rule)
@@ -879,31 +890,56 @@ def _heights(
     )
 
 
-def _widest_strip(rule: Rule) -> float:
-    """How far beyond a wall a line is cut before a vessel at the most, mm."""
-    return max(rule.beyond_artery, rule.beyond_vein) * math.exp(2.0 * rule.beyond_uneven)
-
-
-def _open(
+def _strip(
     key: np.uint64,
-    grid: _Lattice,
+    x: np.ndarray,
+    y: np.ndarray,
     banks: Banks,
-    beyond: np.ndarray,
     bank: np.ndarray,
     rule: Rule,
 ) -> np.ndarray:
-    """The cells of a lattice in which a line may run on: those that lie farther beyond the
-    nearest wall than the strip in which lines are cut before a vessel. ``beyond`` and
-    ``bank`` are the answer of :meth:`_Walls.nearest` for the cells."""
-    if not len(banks.x):
-        return np.ones(grid.shape, dtype=bool)
-    at = np.maximum(bank, 0)
-    strip = np.where(banks.vtype[at] == ARTERY, rule.beyond_artery, rule.beyond_vein)
-    strip = np.minimum(strip, 2.0 * rule.beyond_lumens * banks.radius[at])
+    """How far beyond the wall of a ``bank`` lines are cut at places (mm): farther before an
+    artery than before a vein or a vessel that is neither, uneven from place to place, and no
+    farther than ``beyond_lumens`` lumens of that vessel."""
+    strip = np.where(banks.vtype[bank] == ARTERY, rule.beyond_artery, rule.beyond_vein)
     if rule.beyond_uneven > 0.0:
-        wave = _noise_over(key, "line_beyond", rule.beyond_lengths, grid)
-        strip = np.where(bank >= 0, strip * np.exp(rule.beyond_uneven * wave), strip)
-    return (bank < 0) | (beyond > strip)
+        wave = _noise(key, "line_beyond", rule.beyond_lengths, x, y)
+        strip = strip * np.exp(rule.beyond_uneven * wave)
+    return np.minimum(strip, 2.0 * rule.beyond_lumens * banks.radius[bank])
+
+
+def _cut_before_the_vessels(
+    key: np.uint64,
+    line: np.ndarray,
+    grid: _Lattice,
+    banks: Banks,
+    walls: _Walls,
+    rule: Rule,
+) -> tuple[np.ndarray, np.ndarray]:
+    """The cells of a lattice in which a line may run on, of those that a ``line`` runs
+    through, and for the others of them the bank on which a line stands that is cut there (-1
+    for none, and in every other cell).
+
+    A cell is closed within the strip before its nearest wall (:func:`_strip`); a line that
+    is cut there stands on that bank. It is closed as well where it lies in the free zone of
+    any bank (``Banks.free``), whichever wall is the nearest. A line that comes to the free
+    zone of a bank before it comes to a strip stands on nothing, and neither does one in the
+    strip of a bank whose free zone is the wider."""
+    open_, stands_on = line.copy(), np.full(line.shape, _NONE, dtype=np.int64)
+    i, j = np.nonzero(line)
+    if not len(i) or not len(banks.x):
+        return open_, stands_on
+    x, y = grid.side * (i + grid.i0 + 0.5), grid.side * (j + grid.j0 + 0.5)
+    widest = max(rule.beyond_artery, rule.beyond_vein) * math.exp(2.0 * rule.beyond_uneven)
+    beyond, bank = walls.nearest(x, y, widest)
+    at = np.maximum(bank, 0)
+    strip = _strip(key, x, y, banks, at, rule)
+    in_the_strip = (bank >= 0) & (beyond <= strip)
+    zones = dataclasses.replace(banks, radius=banks.radius + banks.free)
+    _, in_a_zone = _Walls(zones, banks.free > 0.0).nearest(x, y, 0.0)
+    open_[i, j] = ~in_the_strip & (in_a_zone < 0)
+    stands_on[i, j] = np.where(in_the_strip & (banks.free[at] <= strip), bank, _NONE)
+    return open_, stands_on
 
 
 # ----------------------------------------------------------------------------------
@@ -960,18 +996,25 @@ def _joined_parts(lines: _Lines) -> tuple[int, np.ndarray]:
     return int(parts), part
 
 
-def _traced(line: np.ndarray, open_: np.ndarray, bank: np.ndarray, grid: _Lattice) -> _Lines:
+def _traced(
+    line: np.ndarray,
+    open_: np.ndarray,
+    stands_on: np.ndarray,
+    banks: Banks,
+    grid: _Lattice,
+) -> _Lines:
     """The lines as a graph of the cells that they run through, cut at what is not open.
 
-    A cell from which a line runs on into a cell that is closed stands on the bank of that
-    cell; of two such cells the bank that is the later one in the order of the banks
-    counts. Two cells that touch at a corner are joined where no third joins them.
+    A cell from which a line runs on into a cell that is closed stands on the bank that
+    ``stands_on`` has there, if it has one; of two such cells the bank whose wall is the
+    nearer one counts. Two cells that touch at a corner are joined where no third joins them.
     """
     inside = line & open_
     number = np.full(line.shape, _NONE, dtype=np.int64)
     number[inside] = np.arange(int(inside.sum()))
-    foot = np.full(int(inside.sum()), _NONE, dtype=np.int64)
-    first, second = [], []
+    i, j = np.nonzero(inside)
+    x, y = grid.side * (i + grid.i0 + 0.5), grid.side * (j + grid.j0 + 0.5)
+    first, second, cut, on = [], [], [], []
     n, m = line.shape
     for di, dj in ((1, 0), (0, 1), (1, 1), (1, -1)):
         one = (slice(0, n - di), slice(max(-dj, 0), m - max(dj, 0)))
@@ -983,17 +1026,17 @@ def _traced(line: np.ndarray, open_: np.ndarray, bank: np.ndarray, grid: _Lattic
         both = (a >= 0) & (b >= 0)
         first.append(a[both])
         second.append(b[both])
-        for mine, other, its_bank in ((a, b, bank[two][touch]), (b, a, bank[one][touch])):
-            cut = (mine >= 0) & (other < 0) & (its_bank >= 0)
-            np.maximum.at(foot, mine[cut], its_bank[cut])
-    i, j = np.nonzero(inside)
-    return _Lines(
-        x=grid.side * (i + grid.i0 + 0.5),
-        y=grid.side * (j + grid.j0 + 0.5),
-        a=np.concatenate(first),
-        b=np.concatenate(second),
-        foot=foot,
-    )
+        for mine, bank in ((a, stands_on[two][touch]), (b, stands_on[one][touch])):
+            here = (mine >= 0) & (bank >= 0)
+            cut.append(mine[here])
+            on.append(bank[here])
+    foot = np.full(len(x), _NONE, dtype=np.int64)
+    node, bank = np.concatenate(cut), np.concatenate(on)
+    off = np.hypot(x[node] - banks.x[bank], y[node] - banks.y[bank]) - banks.radius[bank]
+    # the nearest is written last
+    by = np.lexsort((-banks.y[bank], -banks.x[bank], -off, node))
+    foot[node[by]] = bank[by]
+    return _Lines(x=x, y=y, a=np.concatenate(first), b=np.concatenate(second), foot=foot)
 
 
 def _without_the_short(lines: _Lines, shortest: float) -> None:
@@ -1083,6 +1126,143 @@ def _thinned(lines: _Lines, key: np.uint64, piece: float) -> None:
         lines.keep(stays)
 
 
+def _sides(begin: np.ndarray, end: np.ndarray, at: np.ndarray) -> np.ndarray:
+    """On which side of the line through ``begin`` and ``end`` places lie, 1 or -1, and 0 for
+    one that lies on it; the last axis is x and y."""
+    way_x, way_y = end[..., 0] - begin[..., 0], end[..., 1] - begin[..., 1]
+    off = way_x * (at[..., 1] - begin[..., 1]) - way_y * (at[..., 0] - begin[..., 0])
+    return np.where(np.abs(off) <= _ON_IT * np.hypot(way_x, way_y), 0.0, np.sign(off))
+
+
+def _cross(
+    begin: np.ndarray, end: np.ndarray, first: np.ndarray, last: np.ndarray
+) -> np.ndarray:
+    """Whether straight ways from ``begin`` to ``end`` cross pieces from ``first`` to
+    ``last``, or touch them: whether the two have a place in common. A way that begins or ends
+    at an end of a piece does not cross it. The places of ends that nothing has drawn aside
+    are those of cells, and one of them can lie on the way between two others."""
+    low = np.maximum(np.minimum(begin, end), np.minimum(first, last))
+    high = np.minimum(np.maximum(begin, end), np.maximum(first, last))
+    meet = (low <= high + _ON_IT).all(axis=-1)
+    meet &= _sides(begin, end, first) * _sides(begin, end, last) <= 0.0
+    meet &= _sides(first, last, begin) * _sides(first, last, end) <= 0.0
+    for one in (begin, end):
+        for other in (first, last):
+            meet &= (one != other).any(axis=-1)
+    return meet
+
+
+# What one end, one branch or one part of the lines asks for: the places (n, 2) at which its
+# ways begin and end, and what each of them costs, infinite where it is none.
+_Ways = tuple[np.ndarray, np.ndarray, np.ndarray]
+
+
+class _Standing:
+    """The straight pieces that stand in the plane of a bed, across which no way is laid.
+
+    Depth says nothing here: no way passes over or under a vessel. ``kept_from_crossing``
+    counts those who asked for a way and did not get the one that costs them least, because
+    it crosses a piece.
+    """
+
+    def __init__(self, begin: np.ndarray, end: np.ndarray) -> None:
+        """``begin`` and ``end`` are the places (n, 2) of the two ends of every piece."""
+        self._begin, self._end = np.zeros((0, 2)), np.zeros((0, 2))
+        self.kept_from_crossing = 0
+        self._add(begin, end)
+
+    @classmethod
+    def of(cls, lines: _Lines, banks: Banks, links: pd.DataFrame) -> "_Standing":
+        """The pieces of the vessels, the vessels that were laid between places, the pieces
+        of the lines and those from their feet to the vessels."""
+        bank, node = np.column_stack([banks.x, banks.y]), np.column_stack([lines.x, lines.y])
+        vessel, foot = np.flatnonzero(banks.parent >= 0), np.flatnonzero(lines.foot >= 0)
+        a, b = (links[column].to_numpy(np.int64) for column in ("a", "b"))
+        return cls(
+            np.vstack([bank[vessel], bank[a], node[lines.a], node[foot]]),
+            np.vstack(
+                [bank[banks.parent[vessel]], bank[b], node[lines.b], bank[lines.foot[foot]]]
+            ),
+        )
+
+    def _add(self, begin: np.ndarray, end: np.ndarray) -> None:
+        """Let more pieces stand."""
+        self._begin = np.vstack([self._begin, begin])
+        self._end = np.vstack([self._end, end])
+        # a piece is found by the middles of its parts, which are short
+        long = np.hypot(*(self._end - self._begin).T)
+        parts = np.maximum(np.ceil(long / _PART), 1.0).astype(np.int64)
+        self._piece = np.repeat(np.arange(len(parts)), parts)
+        number = np.arange(len(self._piece)) - (np.cumsum(parts) - parts)[self._piece]
+        share = ((number + 0.5) / parts[self._piece])[:, None]
+        self._tree = cKDTree(
+            (1.0 - share) * self._begin[self._piece] + share * self._end[self._piece]
+        )
+
+    def _crossed(self, begin: np.ndarray, end: np.ndarray) -> np.ndarray:
+        """Which of the ways from ``begin`` to ``end`` (n, 2) cross a piece."""
+        reach = 0.5 * (np.hypot(*(end - begin).T) + _PART) + 2.0 * _ON_IT
+        found = self._tree.query_ball_point(0.5 * (begin + end), reach)
+        way = np.repeat(np.arange(len(begin)), [len(one) for one in found])
+        piece = self._piece[
+            np.fromiter((k for one in found for k in one), np.int64, len(way))
+        ]
+        crosses = np.zeros(len(begin), dtype=bool)
+        hit = _cross(begin[way], end[way], self._begin[piece], self._end[piece])
+        crosses[way[hit]] = True
+        return crosses
+
+    def _first_free(self, ways: list[_Ways], order: list[np.ndarray]) -> list[int]:
+        """For everyone who asks, the place in the ``order`` of its ways of the first that
+        crosses no piece, which is their number where every one crosses one."""
+        at, many = [0] * len(ways), 1
+        asks = [k for k, those in enumerate(order) if len(those)]
+        while asks:
+            those = [order[k][at[k] : at[k] + many] for k in asks]
+            begin, end = (
+                np.vstack([ways[k][which][some] for k, some in zip(asks, those)])
+                for which in (0, 1)
+            )
+            crossed = np.split(
+                self._crossed(begin, end), np.cumsum([len(some) for some in those])[:-1]
+            )
+            goes_on = []
+            for k, hit in zip(asks, crossed):
+                at[k] += int(np.argmin(hit)) if not hit.all() else len(hit)
+                if hit.all() and at[k] < len(order[k]):
+                    goes_on.append(k)
+            asks, many = goes_on, 4 * many
+        return at
+
+    def lay(self, ways: list[_Ways]) -> list[int]:
+        """Lay for everyone who asks, one after the other, the way of the least cost that
+        crosses no piece, those among them that were laid before it: the number of the way
+        among its own, -1 where every one crosses a piece. Of two ways that cost the same
+        the first counts."""
+        order = [
+            np.argsort(cost, kind="stable")[: int(np.isfinite(cost).sum())]
+            for _, _, cost in ways
+        ]
+        first = self._first_free(ways, order)
+        new_begin, new_end = np.zeros((len(ways), 2)), np.zeros((len(ways), 2))
+        laid, count = [], 0
+        for (begin, end, _), those, at in zip(ways, order, first):
+            way = _NONE
+            for place in range(at, len(those)):
+                one, other = begin[those[place]], end[those[place]]
+                if _cross(one, other, new_begin[:count], new_end[:count]).any():
+                    continue
+                if place == at or not self._crossed(one[None], other[None])[0]:
+                    way = int(those[place])
+                    new_begin[count], new_end[count] = one, other
+                    count += 1
+                    break
+            self.kept_from_crossing += len(those) > 0 and way != those[0]
+            laid.append(way)
+        self._add(new_begin[:count], new_end[:count])
+        return laid
+
+
 def _headings(lines: _Lines, nodes: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """The unit vector in which a line runs on at every end among ``nodes``, 0 and 0 for a
     node without a piece."""
@@ -1094,15 +1274,18 @@ def _headings(lines: _Lines, nodes: np.ndarray) -> tuple[np.ndarray, np.ndarray]
     return head_x / size, head_y / size
 
 
-def _ends_go_on(lines: _Lines, key: np.uint64, below: np.ndarray, rule: Rule) -> int:
+def _ends_go_on(
+    lines: _Lines, standing: _Standing, key: np.uint64, below: np.ndarray, rule: Rule
+) -> int:
     """Let ends in the open go on to a line that is near and ahead of them; how many did.
 
     ``below`` says of every node whether a bed lies below it. An end above such a bed goes
     on with the chance ``join_share`` to a line within ``join_mm``. Where no bed lies below
     every end goes on, to a line within ``rung_mm`` where that is farther, and also to one
     that lies a little behind it (not where ``rung_mm`` is 0). Of the nodes of other lines
-    the nearest is taken, where a way aside counts as longer: one square to the direction of
-    the end by 0.6 of its length, or by ``rung_aside`` where no bed lies below.
+    the nearest is taken to which the way crosses nothing that stands, where a way aside
+    counts as longer: one square to the direction of the end by 0.6 of its length, or by
+    ``rung_aside`` where no bed lies below. The ends are asked in the order of their cells.
     """
     ends = np.flatnonzero((lines.pieces_at() == 1) & (lines.foot < 0))
     if rule.join_mm <= 0.0 or not len(ends):
@@ -1122,7 +1305,7 @@ def _ends_go_on(lines: _Lines, key: np.uint64, below: np.ndarray, rule: Rule) ->
         tissue.STREAMS["line_join"],
         *tissue.cell_names(lines.x[ends], lines.y[ends]),
     )
-    from_end, to_node = [], []
+    asks, ways = [], []
     for k, (end, found) in enumerate(zip(ends.tolist(), near)):
         if chance[k] >= rule.join_share and not must[k]:
             continue
@@ -1136,17 +1319,18 @@ def _ends_go_on(lines: _Lines, key: np.uint64, below: np.ndarray, rule: Rule) ->
         least = _HARDLY_BEHIND if must[k] else _AHEAD
         aside = rule.rung_aside if must[k] else _ASIDE
         cost = np.where(ahead >= least, far * (1.0 + aside * (1.0 - ahead)), np.inf)
-        best = int(np.argmin(cost))
-        if np.isfinite(cost[best]):
-            from_end.append(end)
-            to_node.append(int(found[best]))
-    lines.add(np.array(from_end, dtype=np.int64), np.array(to_node, dtype=np.int64))
+        asks.append((end, found))
+        ways.append((np.broadcast_to(places[end], (len(found), 2)), places[found], cost))
+    went = [
+        (end, found[way]) for (end, found), way in zip(asks, standing.lay(ways)) if way >= 0
+    ]
+    lines.add(*np.array(went, dtype=np.int64).reshape(-1, 2).T)
     # two ends that went on to each other are one piece
     low, high = np.minimum(lines.a, lines.b), np.maximum(lines.a, lines.b)
     _, once = np.unique(low * len(lines.x) + high, return_index=True)
     once = np.sort(once)
     lines.a, lines.b = lines.a[once], lines.b[once]
-    return len(from_end)
+    return len(went)
 
 
 def _found_lines(
@@ -1166,42 +1350,25 @@ def _found_lines(
     angle = _angles(key, guides, coarse, fine, outside, rule)
     edge = _edge_of(outside, fine, rule)
     between = _distances(key, fine, length, edge, rule)
-    near = 4 * rule.steer_wall_mm
-    beyond, bank = walls.nearest(*fine.centres(), max(near, _widest_strip(rule)))
-    steer = _steering(key, fine, np.minimum(beyond, near), edge, rule)
+    beyond, _ = walls.nearest(*fine.centres(), 4 * rule.steer_wall_mm)
+    steer = _steering(key, fine, beyond, edge, rule)
     height = _heights(key, fine, angle, between, steer, rule)
     allowed = stands(*fine.centres())
     if edge is not None:
         allowed = allowed & (edge.outside > 0.0)
     line = skeletonize((height > rule.level) & allowed)
-    open_ = _open(key, fine, banks, beyond, bank, rule)
-    return _traced(line, open_, np.where(open_, _NONE, bank), fine)
+    open_, stands_on = _cut_before_the_vessels(key, line, fine, banks, walls, rule)
+    return _traced(line, open_, stands_on, banks, fine)
 
 
 # ----------------------------------------------------------------------------------
 # where the lines stand, and how the blood gets through them
 # ----------------------------------------------------------------------------------
-def _feet(lines: _Lines, banks: Banks) -> tuple[np.ndarray, np.ndarray]:
-    """The nodes that stand on a vessel, and for each the bank on whose axis the line goes
-    on in its own direction: of the banks of that kind of vessel that lie about as near as
-    the nearest, the one that lies least aside of the line and ahead of it."""
-    feet = np.flatnonzero(lines.foot >= 0)
-    chosen = lines.foot[feet].copy()
-    kinds = banks.vtype[chosen]
-    head_x, head_y = _headings(lines, feet)
-    for vtype in np.unique(kinds).tolist():
-        mine, ids = np.flatnonzero(kinds == vtype), np.flatnonzero(banks.vtype == vtype)
-        tree = cKDTree(np.column_stack([banks.x[ids], banks.y[ids]]))
-        at = np.column_stack([lines.x[feet[mine]], lines.y[feet[mine]]])
-        nearest, _ = tree.query(at)
-        for k, found in zip(mine.tolist(), tree.query_ball_point(at, 2.5 * nearest + 0.004)):
-            found = ids[np.array(sorted(found), dtype=np.int64)]
-            to_x = banks.x[found] - lines.x[feet[k]]
-            to_y = banks.y[found] - lines.y[feet[k]]
-            on = to_x * head_x[k] + to_y * head_y[k]
-            aside = np.abs(to_x * head_y[k] - to_y * head_x[k])
-            chosen[k] = found[int(np.argmin(aside + np.where(on > 0.0, 0.0, 1.0)))]
-    return feet, chosen
+def _bear_lines(key: np.uint64, banks: Banks, rule: Rule) -> np.ndarray:
+    """Which of the banks a line can stand on: those whose free zone (``Banks.free``) is no
+    wider than the strip in which lines are cut before a vessel at the place of the bank."""
+    some = np.arange(len(banks.x))
+    return banks.free <= _strip(key, banks.x, banks.y, banks, some, rule)
 
 
 @dataclass(frozen=True, eq=False)
@@ -1218,7 +1385,9 @@ class _FromTips:
 
 def _from_the_tips(
     lines: _Lines,
+    standing: _Standing,
     banks: Banks,
+    bears: np.ndarray,
     feet: np.ndarray,
     on_bank: np.ndarray,
     links: pd.DataFrame,
@@ -1227,14 +1396,15 @@ def _from_the_tips(
     """Capillaries that go on from the ends of branches to what lies ahead of them.
 
     From every bank at which a branch ends (``Banks.tip``) one goes to a node of a line, or
-    to a bank of another kind of vessel, that lies within ``tip_mm`` and no more than 60
-    degrees aside of the branch: to the nearest, where a way square to the branch counts as
-    longer by ``tip_aside`` of its length; of a line and a vessel that count alike to the
-    line. An end has none that is joined to something already: one at which a vessel of
-    ``links`` ends, and one on which a line stands ahead of it. ``feet`` are the nodes of
-    lines that stand on the banks ``on_bank``."""
+    to a bank of another kind of vessel on which a line can stand (``bears``), that lies
+    within ``tip_mm`` and no more than 60 degrees aside of the branch: to the nearest to which
+    the way crosses nothing that stands, where a way square to the branch counts as longer by
+    ``tip_aside`` of its length; of a line and a vessel that count alike to the line. An end
+    has none that is joined to something already: one at which a vessel of ``links`` ends, and
+    one on which a line stands ahead of it. ``feet`` are the nodes of lines that stand on the
+    banks ``on_bank``. The ends are asked in the order of the banks' places."""
     ends = np.flatnonzero(banks.tip)
-    found: list[tuple[int, int, bool]] = []
+    asks, ways = [], []
     if rule.tip_mm > 0.0 and len(ends):
         places = (
             np.column_stack([lines.x, lines.y]),
@@ -1247,28 +1417,29 @@ def _from_the_tips(
         joined[on_bank[ahead >= _MET_AHEAD]] = True
         joined[links[["a", "b"]].to_numpy(np.int64).ravel()] = True
         ends = ends[~joined[ends]]
+        ends = ends[np.lexsort((banks.y[ends], banks.x[ends]))]
         near = [cKDTree(at).query_ball_point(places[1][ends], rule.tip_mm) for at in places]
-        for number, end in enumerate(ends.tolist()):
-            least, to_place, is_bank = np.inf, _NONE, False
-            for at, those, of_banks in zip(places, near, (False, True)):
-                some = np.array(sorted(those[number]), dtype=np.int64)
-                if of_banks:
-                    some = some[banks.vtype[some] != banks.vtype[end]]
-                if not len(some):
-                    continue
-                to = at[some] - places[1][end]
-                far = np.maximum(np.hypot(to[:, 0], to[:, 1]), 1e-9)
-                ahead = (to[:, 0] * banks.along_x[end] + to[:, 1] * banks.along_y[end]) / far
-                cost = far * (1.0 + rule.tip_aside * (1.0 - ahead))
-                cost = np.where(ahead >= _AHEAD_OF_A_TIP, cost, np.inf)
-                best = int(np.argmin(cost))
-                if cost[best] < least:
-                    least, to_place, is_bank = cost[best], int(some[best]), of_banks
-            if to_place >= 0:
-                found.append((end, to_place, is_bank))
-    end, place = (np.array([one[k] for one in found], dtype=np.int64) for k in (0, 1))
-    is_bank = np.array([one[2] for one in found], dtype=bool)
-    return _FromTips(place[~is_bank], end[~is_bank], place[is_bank], end[is_bank])
+        for end, of_lines, of_banks in zip(ends.tolist(), *near):
+            nodes = np.array(sorted(of_lines), dtype=np.int64)
+            some = np.array(sorted(of_banks), dtype=np.int64)
+            some = some[bears[some] & (banks.vtype[some] != banks.vtype[end])]
+            at = np.vstack([places[0][nodes], places[1][some]])
+            to = at - places[1][end]
+            far = np.maximum(np.hypot(to[:, 0], to[:, 1]), 1e-9)
+            ahead = (to[:, 0] * banks.along_x[end] + to[:, 1] * banks.along_y[end]) / far
+            cost = far * (1.0 + rule.tip_aside * (1.0 - ahead))
+            cost = np.where(ahead >= _AHEAD_OF_A_TIP, cost, np.inf)
+            asks.append((end, nodes, some))
+            ways.append((np.broadcast_to(places[1][end], at.shape), at, cost))
+    to_nodes, to_banks = [], []
+    for (end, nodes, some), way in zip(asks, standing.lay(ways)):
+        if 0 <= way < len(nodes):
+            to_nodes.append((nodes[way], end))
+        elif way >= 0:
+            to_banks.append((some[way - len(nodes)], end))
+    node, to_node_from = np.array(to_nodes, dtype=np.int64).reshape(-1, 2).T
+    bank, to_bank_from = np.array(to_banks, dtype=np.int64).reshape(-1, 2).T
+    return _FromTips(node, to_node_from, bank, to_bank_from)
 
 
 def _ways_of_the_nodes(lines: _Lines) -> tuple[np.ndarray, np.ndarray]:
@@ -1285,9 +1456,11 @@ def _ways_of_the_nodes(lines: _Lines) -> tuple[np.ndarray, np.ndarray]:
 
 def _rungs(
     lines: _Lines,
+    standing: _Standing,
     stands_on: np.ndarray,
     below: np.ndarray,
     banks: Banks,
+    bears: np.ndarray,
     within: float,
     aside: float,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -1296,12 +1469,14 @@ def _rungs(
 
     Such lines get one tie, from a node of theirs to a vessel of the other kind, to a vessel
     that is neither or to a line of others that are not in that state, no longer than
-    ``within``. Of all such ways the shortest is taken, where one that is square to the line
-    on which it begins counts as longer by ``aside`` of its length, and by as much again
-    where it comes to a line square to that one: so a tie runs along the lines rather than
-    from one to the next. ``stands_on`` is the bank on which every node stands (-1 for none),
-    ``below`` whether a bed lies below it. Returned are the nodes that are tied, the bank at
-    the other end (-1 where that is a line) and the node of the line there.
+    ``within``; of the vessels those count on which a line can stand (``bears``). Of all such
+    ways that cross nothing that stands the shortest is taken, where one that is square to
+    the line on which it begins counts as longer by ``aside`` of its length, and by as much
+    again where it comes to a line square to that one: so a tie runs along the lines rather
+    than from one to the next. The lines are asked in the order of their first cells.
+    ``stands_on`` is the bank on which every node stands (-1 for none), ``below`` whether a
+    bed lies below it. Returned are the nodes that are tied, the bank at the other end (-1
+    where that is a line) and the node of the line there (-1 where it is a bank).
     """
     none = np.zeros(0, dtype=np.int64)
     if within <= 0.0 or not len(lines.x) or not len(banks.x):
@@ -1313,45 +1488,50 @@ def _rungs(
     )
     whole = np.bincount(part[below], minlength=parts) > 0
     whole |= on_ring | (on_artery & on_vein)
-    mine = np.flatnonzero((~whole & (on_artery | on_vein))[part])
-    if not len(mine):
-        return none, none, none
-    at = np.column_stack([lines.x, lines.y])
-    walls = np.column_stack([banks.x, banks.y])
-    way_x, way_y = _ways_of_the_nodes(lines)
-    best = np.full(len(at), np.inf)
-    to_bank, to_line = (np.full(len(at), _NONE, dtype=np.int64) for _ in range(2))
-    for one, on_one in ((ARTERY, on_artery), (VEIN, on_vein)):
-        some = mine[on_one[part[mine]]]
-        ends = (
-            (walls, np.flatnonzero(banks.vtype != one), True),
-            (at, np.flatnonzero(whole[part]), False),
-        )
-        for places, ids, are_banks in ends:
-            if not len(some) or not len(ids):
-                continue
-            near = cKDTree(places[ids]).query_ball_point(at[some], within)
-            for node, found in zip(some.tolist(), near):
-                if not len(found):
-                    continue
-                found = ids[np.array(sorted(found), dtype=np.int64)]
-                to = places[found] - at[node]
-                far = np.maximum(np.hypot(to[:, 0], to[:, 1]), 1e-9)
-                to_x, to_y = to[:, 0] / far, to[:, 1] / far
-                off = 1.0 - np.abs(to_x * way_x[node] + to_y * way_y[node])
-                if not are_banks:
-                    off = off + 1.0 - np.abs(to_x * way_x[found] + to_y * way_y[found])
-                cost = far * (1.0 + aside * off)
-                least = int(np.argmin(cost))
-                if cost[least] < best[node]:
-                    best[node] = cost[least]
-                    to_bank[node] = found[least] if are_banks else _NONE
-                    to_line[node] = _NONE if are_banks else found[least]
-    order = mine[np.lexsort((best[mine], part[mine]))]
-    first = np.r_[True, part[order][1:] != part[order][:-1]]
-    tied = order[first]
-    tied = tied[np.isfinite(best[tied])]
-    return tied, to_bank[tied], to_line[tied]
+    due = np.flatnonzero(~whole & (on_artery | on_vein))
+    at, walls = np.column_stack([lines.x, lines.y]), np.column_stack([banks.x, banks.y])
+    along = np.column_stack(_ways_of_the_nodes(lines))
+
+    def ends(places: np.ndarray, marked: np.ndarray) -> tuple[np.ndarray, cKDTree]:
+        """The marked ones of some places, and a tree to search them."""
+        ids = np.flatnonzero(marked)
+        return ids, cKDTree(places[ids].reshape(-1, 2))
+
+    # what a line on an artery and one on a vein can be tied to
+    of_others = ends(at, whole[part])
+    of_banks = {
+        one: ends(walls, bears & (banks.vtype != one)) for one in (ARTERY, VEIN) if len(due)
+    }
+    members = np.split(np.argsort(part, kind="stable"), np.cumsum(np.bincount(part))[:-1])
+    asks, ways = [], []
+    for number in due.tolist():
+        nodes, found_ways = members[number], []
+        vessels = of_banks[ARTERY if on_artery[number] else VEIN]
+        for places, (ids, tree), are_lines in (
+            (walls, vessels, False),
+            (at, of_others, True),
+        ):
+            found = tree.query_ball_point(at[nodes], within, return_sorted=True)
+            node = np.repeat(nodes, [len(some) for some in found])
+            end = ids[np.fromiter((k for some in found for k in some), np.int64, len(node))]
+            step = places[end] - at[node]
+            far = np.maximum(np.hypot(step[:, 0], step[:, 1]), 1e-9)
+            step = step / far[:, None]
+            off = 1.0 - np.abs((step * along[node]).sum(axis=1))
+            if are_lines:
+                off = off + 1.0 - np.abs((step * along[end]).sum(axis=1))
+            found_ways.append((node, end, places[end], far * (1.0 + aside * off)))
+        node, end, place, cost = (np.concatenate(column) for column in zip(*found_ways))
+        asks.append((node, end, len(found_ways[0][0])))
+        ways.append((at[node], place, cost))
+    ties = []
+    for (node, end, to_vessels), way in zip(asks, standing.lay(ways)):
+        if way >= to_vessels:
+            ties.append((node[way], _NONE, end[way]))
+        elif way >= 0:
+            ties.append((node[way], end[way], _NONE))
+    tied, to_bank, to_line = np.array(ties, dtype=np.int64).reshape(-1, 3).T
+    return tied, to_bank, to_line
 
 
 def _far_apart(
@@ -1533,18 +1713,18 @@ def _depths(
     whole: _Whole,
     new: np.ndarray,
     banks: Banks,
-    walls: _Walls,
+    bears: np.ndarray,
     depth: Field,
     warp: Field | None,
     rule: Rule,
 ) -> tuple[np.ndarray, np.ndarray]:
     """The depth of the marked nodes and their share of the waviness of the tissue, NaN for
-    the others. Within ``sink`` beyond a wall a line comes from the depth of the axis of
-    that vessel to that of the bed."""
+    the others. Within ``sink`` beyond the wall of a vessel on which a line can stand
+    (``bears``) a line comes from the depth of the axis of that vessel to that of the bed."""
     deep, wavy = (np.full(len(whole.x), np.nan) for _ in range(2))
     x, y = whole.x[new], whole.y[new]
     of_bed = depth(x, y)
-    beyond, bank = walls.nearest(x, y, rule.sink)
+    beyond, bank = _Walls(banks, bears).nearest(x, y, rule.sink)
     at_axis = np.zeros(len(x))
     has = bank >= 0
     at_axis[has] = banks.depth[bank[has]]
@@ -1608,25 +1788,6 @@ def _leaving(
         ends_in_the_open=len(ends),
         inside_lines=len(inside),
     )
-
-
-def _checked_rule(rule: Rule | None) -> Rule:
-    """The numbers of the pattern as numbers of Python: one of numpy that has fewer digits
-    would leave its few digits in what is computed with it."""
-    if rule is None:
-        return Rule()
-    if not isinstance(rule, Rule):
-        raise ValueError(
-            f"The numbers of a bed in lines are a lines.Rule; got {type(rule).__name__}."
-        )
-    held: dict[str, Any] = {}
-    for entry in dataclasses.fields(rule):
-        value = getattr(rule, entry.name)
-        if isinstance(entry.default, tuple):
-            held[entry.name] = tuple(float(one) for one in value)
-        else:
-            held[entry.name] = (int if entry.name in _WHOLE else float)(value)
-    return Rule(**held)
 
 
 def _checked_function(function: Any, name: str, truth: bool, may_lack: bool) -> Any:
@@ -1718,23 +1879,26 @@ def lay(
     of a branch to a line among them), ``left_out``, ``joined_ahead``,
     ``ends_in_the_open``, ``left_the_plane`` with ``left_from_one_sided_lines`` among
     them, ``tied_to_others``, ``from_ends_to_lines`` and ``from_ends_to_vessels`` (the
-    capillaries that go on from the end of a branch) and ``pieces_kept``. Two pieces can
-    join one node of a line to one bank: the foot with which the line stands on the end
-    of a branch, not ahead of it, and the capillary that goes on from that end; a field
-    lets the first of the two stand. The piece with which an end goes on, a tie and a
-    capillary from the end of a branch are straight and laid without regard to what lies
-    between: they can cross another vessel of the bed and cut a corner of the inner edge.
+    capillaries that go on from the end of a branch), ``kept_from_crossing`` (how many
+    ends of lines, ends of branches and lines to be tied did not get the way that costs
+    least, because it crosses a piece that stands) and ``pieces_kept``. Two pieces can join
+    one node of a line to one bank: the foot with
+    which the line stands on the end of a branch, not ahead of it, and the capillary that
+    goes on from that end; a field lets the first of the two stand. The piece with which an
+    end goes on, a tie and a capillary from the end of a branch are straight. None is laid
+    across a piece that stands, those of the vessels among them (``Banks.parent`` and the
+    ``links``), but they can cut a corner of the inner edge.
 
     What cannot be used is refused with a ``ValueError`` that names it, and a key that is no
     key with a ``TypeError``; so is a ``cell`` so small that the lattice of the box has more
     than 2^24 cells.
     """
-    rule = _checked_rule(rule)
+    rule = _DOOR.taken(rule, Rule)
     if not isinstance(banks, Banks):
         raise ValueError(
             f"The banks of a bed in lines are a lines.Banks; got {type(banks).__name__}."
         )
-    if not 0.0 < _as_float(lumen) < math.inf:
+    if not 0.0 < as_float(lumen) < math.inf:
         raise ValueError(
             "The capillary lumen of an eye is one finite number above 0 mm; got "
             f"{lumen!r}."
@@ -1763,15 +1927,20 @@ def lay(
         below = np.ones(len(lines.x), dtype=bool)
         if can_dive is not None:
             below = can_dive(lines.x, lines.y)
-        joined = _ends_go_on(lines, bed_key, below, rule)
+        standing = _Standing.of(lines, banks, places.links)
+        joined = _ends_go_on(lines, standing, bed_key, below, rule)
 
-        feet, on_bank = _feet(lines, banks)
-        tips = _from_the_tips(lines, banks, feet, on_bank, places.links, rule)
+        bears = _bear_lines(bed_key, banks, rule)
+        feet = np.flatnonzero(lines.foot >= 0)
+        on_bank = lines.foot[feet]
+        tips = _from_the_tips(
+            lines, standing, banks, bears, feet, on_bank, places.links, rule
+        )
         feet, on_bank = np.r_[feet, tips.node], np.r_[on_bank, tips.to_node_from]
         stands_on = np.full(len(lines.x), _NONE, dtype=np.int64)
         stands_on[feet] = on_bank
         tied, to_bank, to_line = _rungs(
-            lines, stands_on, below, banks, rule.rung_mm, rule.rung_aside
+            lines, standing, stands_on, below, banks, bears, rule.rung_mm, rule.rung_aside
         )
         by_line = to_line >= 0
         lines.add(tied[by_line], to_line[by_line])
@@ -1788,7 +1957,7 @@ def lay(
         pieces = _pieces(bed_key, whole, walls, lumen, outside, rule)
         new = used.copy()
         new[:count] &= np.asarray(places.node) < 0
-        deep, wavy = _depths(whole, new, banks, walls, depth, warp, rule)
+        deep, wavy = _depths(whole, new, banks, bears, depth, warp, rule)
 
     number = np.cumsum(used) - 1
     return beds.Bed(
@@ -1834,6 +2003,7 @@ def lay(
             tied_to_others=len(tied),
             from_ends_to_lines=len(tips.node),
             from_ends_to_vessels=len(tips.bank),
+            kept_from_crossing=int(standing.kept_from_crossing),
             pieces_kept=len(whole.a),
         ),
     )

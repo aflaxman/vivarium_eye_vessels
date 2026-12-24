@@ -41,6 +41,7 @@ import json
 import math
 import os
 import random
+import re
 import subprocess
 import sys
 import time
@@ -771,10 +772,75 @@ def test_the_steps_of_a_drift_are_as_long_as_the_preset_says() -> None:
     assert wandering > 2.0 * held
 
 
+def test_the_steps_that_the_a_scans_read_are_longer_than_those_of_the_plan() -> None:
+    """An A-scan is displaced by whole fine pixels, so the step from one B-scan to the
+    next that the A-scans read is not that of the plan. The rounding of two neighbours
+    adds a sixth of the square of a fine pixel to the mean of its square, as two uniform
+    numbers over a pixel do: sqrt(step^2 + pixel^2 / 6), within 2 % for steps of 0.4 to 2
+    fine pixels on three patterns. Of a shorter step the A-scans read less than that,
+    because most rows then lie where their neighbour does. So a scan with half the motion
+    does not read half the steps, and the head of the module has what is read of the drift
+    of ``plex_3mm_matched`` at three settings."""
+
+    def planned_and_read(device: Preset, amount: float) -> tuple[float, float]:
+        """The step along either axis over 40 seeds, um, root mean square, in the plan of
+        a scan and as its A-scans read it."""
+        grid = Grid((0.0, 0.0), device.field_mm, device.a_scans, 0, 1)
+        still = np.zeros((device.a_scans, 2))
+        planned, read = [], []
+        for seed in range(40):
+            walk = plan(device, seed, 0, amount, 0).offset_um
+            shift, cut = motion.shifts(grid, 0, walk, (still, still), 24)
+            assert not cut.any() and (shift == shift[:, :1]).all()
+            planned.append(np.diff(walk, axis=0))
+            read.append(np.diff(shift[:, 0], axis=0) * grid.fine_um)
+        of_plan, as_read = (math.sqrt(np.square(steps).mean()) for steps in (planned, read))
+        return of_plan, as_read
+
+    def calm(name: str) -> Preset:
+        """A preset without events, the drift of which it keeps."""
+        device = PRESETS[name]
+        return dataclasses.replace(
+            device, motion=dataclasses.replace(device.motion, event_rate=0.0)
+        )
+
+    for name in ("plex_3mm", "plex_6mm", "angiovue_6mm_hd"):
+        device = calm(name)
+        fine_um = 1000.0 * device.field_mm / device.a_scans / FINE_PER_A_SCAN
+        for step in (0.4, 0.7, 1.0, 2.0):
+            # a tenth of the way back at every B-scan, so that the reach cuts nothing
+            drifting = with_drift(device, step * fine_um, 0.0, 0.1)
+            planned, read = planned_and_read(drifting, 1.0)
+            by_the_formula = math.sqrt(planned**2 + fine_um**2 / 6.0)
+            assert planned == pytest.approx(step * fine_um, rel=0.04)
+            assert read == pytest.approx(by_the_formula, rel=0.02), (name, step)
+            assert read > planned
+        planned, read = planned_and_read(with_drift(device, 0.1 * fine_um), 1.0)
+        assert planned < read < 0.75 * math.sqrt(planned**2 + fine_um**2 / 6.0)
+
+    matched = calm("plex_3mm_matched")
+    at = {amount: planned_and_read(matched, amount) for amount in (1.0, 0.5, 0.25)}
+    assert at[0.5][1] > 0.6 * at[1.0][1] and at[0.25][1] > 0.4 * at[1.0][1]
+    head = " ".join((motion.__doc__ or "").split())
+    told = re.search(
+        r"The nominal scan of ``plex_3mm_matched``, whose fine pixel is 2\.5 um, reads steps "
+        r"of ([\d.]+) um where the plan has ([\d.]+) um, ([\d.]+) um where half the "
+        r"``motion`` plans ([\d.]+) um, and ([\d.]+) um at a quarter, where the plan has "
+        r"([\d.]+) um\.",
+        head,
+    )
+    assert told
+    numbers = iter(float(number) for number in told.groups())
+    for amount, (planned, read) in at.items():
+        assert next(numbers) == pytest.approx(read, abs=0.02), amount
+        assert next(numbers) == pytest.approx(planned, abs=0.01), amount
+
+
 def test_the_drift_at_half_the_motion_is_half_the_drift() -> None:
     """The motion of a scan is a factor on the drift as it is on the steps of the
     events: B-scan by B-scan the walk of a scan with less motion is that of the same scan
-    with more, smaller by the ratio; and a scan without motion has none."""
+    with more, smaller by the ratio; and a scan without motion has none. That is so of the
+    plan; what the A-scans read of it is held above."""
     device = with_drift(P3, 1.2, 0.5, 0.05)
     calm = dataclasses.replace(
         device, motion=dataclasses.replace(device.motion, event_rate=0)

@@ -206,9 +206,10 @@ from __future__ import annotations
 import copy
 import dataclasses
 import functools
+import hashlib
 import io
 import math
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, NamedTuple, ParamSpec, TypeVar
 
@@ -233,6 +234,7 @@ from vivarium_eye_vessels.octa.presets import (
     Gaps,
     Preset,
     _weibull_quantile,
+    forms_of,
     plateau_gain,
 )
 from vivarium_eye_vessels.octa.randomise import (
@@ -256,6 +258,19 @@ CELL_KEY = 1000
 # The looks of blood by which a thin vessel has gaps in a depth cell are those of the
 # cell and of so many cells above and below it.
 GAP_REACH_CELLS = 2
+# The arrays of a scene by which its vessels are known again: their places and depths,
+# their lumens and flow weights, and what the network calls them.
+_OF_A_PIECE = (
+    "start",
+    "end",
+    "depth_um",
+    "radius_um",
+    "weight",
+    "kind",
+    "bed",
+    "role",
+    "strand",
+)
 # Along which axis of the eye each volume of a scan has its fast axis: the B-scans of
 # the first are the rows of a picture, those of the second its columns.
 FAST_AXES = ("x", "y")
@@ -355,13 +370,16 @@ class Shot:
     ``drift_even`` and ``drift_back``); the ``seed``; the settings of the
     ``acquisition``; the width of the beam (``beam_um``), the ``plateau_gain`` of the
     scan, which is its unit V, and its ``white``; what the description of the
-    ``network`` gives of the eye (``seed``, ``anat``, ``traits``); the motion of the
-    scan; maps of what acted where; and ``counts``. The counts are the
-    ``lumen_fraction`` of each slab (the share of the field that lies over lumen in it),
-    ``lumen_outside_slabs`` (the share of the lumen under the beam that lies in none of
-    the slabs asked for), ``lumen_unseen`` (the share of the lumen of each slab that no
-    A-scan sees, because it lies under ``looks_max`` looks of blood),
-    ``segments_without_speed`` and ``segments_with_speed_0``.
+    ``network`` gives of the eye (``seed``, ``anat``, ``traits``); the ``field`` that
+    was scanned (``centre_mm``: x and y, ``field_mm``, ``a_scans``) and
+    ``scene_sha256``, one text for the vessels that can reach it and for the depths of
+    its slabs and noise zones, by which and by the preset :func:`check_shot` knows the
+    scene again; the motion of the scan; maps of what acted where; and ``counts``. The
+    counts are the ``lumen_fraction`` of each slab (the share of the field that lies
+    over lumen in it), ``lumen_outside_slabs`` (the share of the lumen under the beam
+    that lies in none of the slabs asked for), ``lumen_unseen`` (the share of the lumen
+    of each slab that no A-scan sees, because it lies under ``looks_max`` looks of
+    blood), ``segments_without_speed`` and ``segments_with_speed_0``.
 
     Of the motion the record has, for each of the ``volumes``: its ``fast_axis``; its
     ``events`` and its ``blinks`` as they were drawn
@@ -551,11 +569,10 @@ def cell_under_beam(
 # ----------------------------------------------------------------------------
 # sampling
 # ----------------------------------------------------------------------------
-def _places_read(grid: Grid, shifts: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _places_read(grid: Grid, shifts: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Where the A-scans of a volume read the fine grid of a scene through their shifts:
     for every A-scan the first of the two fine rows and the first of the two fine
-    columns that meet at the place to which it is displaced, and whether it is
-    displaced at all.
+    columns that meet at the place to which it is displaced.
 
     An A-scan with the shift (sx, sy) reads sx fine columns to the right of its own
     place and sy fine rows above it. ``ValueError`` is raised for shifts that are not
@@ -578,7 +595,7 @@ def _places_read(grid: Grid, shifts: np.ndarray) -> tuple[np.ndarray, np.ndarray
             "A shift of a volume reads the cells beyond the fine grid of the scene, "
             f"which reaches {grid.margin_px} fine pixels beyond the field on every side."
         )
-    return rows, columns, (moved != 0).any(axis=-1)
+    return rows, columns
 
 
 def mostly_displaced(shifts: np.ndarray) -> bool:
@@ -596,6 +613,20 @@ def mostly_displaced(shifts: np.ndarray) -> bool:
     return 2 * int(np.count_nonzero(moved)) > moved.size
 
 
+class PartOfGrid(NamedTuple):
+    """Some displaced A-scans of a volume, with the part of the fine grid of a scene that
+    has to lie under the beam for what they read.
+
+    ``row`` and ``column`` name the A-scans in the picture, and ``rows`` and ``columns``
+    are the fine rows and the fine columns of the part.
+    """
+
+    row: np.ndarray
+    column: np.ndarray
+    rows: slice
+    columns: slice
+
+
 def _runs(lines: np.ndarray) -> list[np.ndarray]:
     """Lines in rising order as runs of neighbours."""
     if not len(lines):
@@ -603,36 +634,65 @@ def _runs(lines: np.ndarray) -> list[np.ndarray]:
     return np.split(lines, np.flatnonzero(np.diff(lines) > 1) + 1)
 
 
-def _parts_to_lay_again(
-    rows: np.ndarray, columns: np.ndarray, moved: np.ndarray, reach: tuple[int, int]
-) -> list[tuple[np.ndarray, np.ndarray, slice, slice]]:
+def parts_to_lay_again(
+    grid: Grid, shifts: np.ndarray, read_px: tuple[int, int], reach_px: tuple[int, int]
+) -> list[PartOfGrid]:
     """The displaced A-scans of a volume in groups, each with the part of the fine grid
-    that has to lie under the beam for it: the fine pixels that its A-scans read
-    (``rows``, ``columns``) and as many more to every side as the filter of the beam
-    reaches along that axis, so that the maps are there what they are on the whole
-    grid. A group is given by the rows and the columns of its A-scans in a picture.
+    that has to lie under the beam for it; none for a volume without a displaced A-scan.
+
+    ``shifts`` is the shift of every A-scan of the volume. ``read_px`` says at which of
+    its four fine pixels along either axis an A-scan is read, by the first and the one
+    after the last: the acquisition reads the two that meet at its centre, (1, 3), and
+    the labels read all four, (0, 4). A part has ``reach_px`` fine pixels more on every
+    side, from row to row and from column to column: with as many as the filter of the
+    beam reaches (:func:`ends_of_filter`) the maps are there what they are on the whole
+    grid.
 
     Displaced B-scans and strips are runs of rows or of columns: the rows of which more
     than half is displaced are grouped by runs of neighbours, and what else is
-    displaced by runs of neighbouring columns."""
+    displaced by runs of neighbouring columns.
+    """
+    moved = (shifts != 0).any(axis=-1)
     whole_rows = 2 * moved.sum(axis=1) > moved.shape[1]
     groups = []
     for run in _runs(np.flatnonzero(whole_rows)):
-        of_run, j = np.nonzero(moved[run])
-        groups.append((run[of_run], j))
+        of_run, column = np.nonzero(moved[run])
+        groups.append((run[of_run], column))
     rest = moved & ~whole_rows[:, None]
     for run in _runs(np.flatnonzero(rest.any(axis=0))):
-        i, of_run = np.nonzero(rest[:, run])
-        groups.append((i, run[of_run]))
+        row, of_run = np.nonzero(rest[:, run])
+        groups.append((row, run[of_run]))
     parts = []
-    for i, j in groups:
-        # an A-scan reads a fine pixel and the next one, along either axis
-        part = [
-            slice(max(int(first.min()) - more, 0), int(first.max()) + 2 + more)
-            for first, more in ((rows[i, j], reach[0]), (columns[i, j], reach[1]))
-        ]
-        parts.append((i, j, part[0], part[1]))
+    for row, column in groups:
+        first_row = grid.margin_px + FINE_PER_A_SCAN * row - shifts[row, column, 1]
+        first_column = grid.margin_px + FINE_PER_A_SCAN * column + shifts[row, column, 0]
+        rows, columns = (
+            slice(
+                max(int(first.min()) + read_px[0] - reach, 0),
+                int(first.max()) + read_px[1] + reach,
+            )
+            for first, reach in zip((first_row, first_column), reach_px)
+        )
+        parts.append(PartOfGrid(row, column, rows, columns))
     return parts
+
+
+def cell_in_parts(
+    scene: Scene, k: int, parts: Sequence[PartOfGrid], sigma_px: tuple[float, float]
+) -> Iterator[tuple[np.ndarray, tuple[np.ndarray, np.ndarray, np.ndarray]] | None]:
+    """The depth cell ``k`` of a scene in some parts of the fine grid, one after the other
+    as they are asked for: its cover there, and its three maps under the beam
+    (:func:`cell_under_beam`); None for a part in which the cell has no lumen."""
+    cell = scene.cell(k)
+    for part in parts:
+        at = part.rows, part.columns
+        cover = cell.cover[at]
+        if not cover.any():
+            yield None
+            continue
+        moving = cover if cell.moving is cell.cover else cell.moving[at]
+        of_part = Cell(cover, moving, cell.looks[at])
+        yield cover, cell_under_beam(of_part, sigma_px, scene.preset.overlap_b)
 
 
 def _at_centres(fine_map: np.ndarray, rows: np.ndarray, columns: np.ndarray) -> np.ndarray:
@@ -651,29 +711,34 @@ def _read_displaced(
     scene: Scene,
     still: Sampled,
     sigma_px: tuple[float, float],
+    shifts: np.ndarray,
     rows: np.ndarray,
     columns: np.ndarray,
-    moved: np.ndarray,
 ) -> Sampled:
     """The cells of a volume with its displaced A-scans read at their places: those of
     the scan without a displacement (``still``), and for the A-scans that are displaced
     the maps of every cell under the beam, laid again in the parts of the fine grid
     that those A-scans read."""
-    overlap_b = scene.preset.overlap_b
-    parts = _parts_to_lay_again(rows, columns, moved, ends_of_filter(sigma_px))
+    centre = FINE_PER_A_SCAN // 2
+    parts = parts_to_lay_again(
+        scene.grid, shifts, (centre - 1, centre + 1), ends_of_filter(sigma_px)
+    )
     signal, lumen, looks = (np.array(kept) for kept in still[1:])
     for number, k in enumerate(still.cells):
-        cell = scene.cell(int(k))
-        for i, j, of_rows, of_columns in parts:
-            part = (of_rows, of_columns)
-            cover = cell.cover[part]
-            moving = cover if cell.moving is cell.cover else cell.moving[part]
-            fine = cell_under_beam(Cell(cover, moving, cell.looks[part]), sigma_px, overlap_b)
-            at = (rows[i, j] - of_rows.start, columns[i, j] - of_columns.start)
+        for part, laid in zip(parts, cell_in_parts(scene, int(k), parts, sigma_px)):
+            here = number, part.row, part.column
+            if laid is None:
+                signal[here] = lumen[here] = looks[here] = 0.0
+                continue
+            _, fine = laid
+            at = (
+                rows[part.row, part.column] - part.rows.start,
+                columns[part.row, part.column] - part.columns.start,
+            )
             under_beam = _at_centres(fine[1], *at)
-            signal[number, i, j] = _at_centres(fine[0], *at)
-            lumen[number, i, j] = under_beam
-            looks[number, i, j] = np.divide(
+            signal[here] = _at_centres(fine[0], *at)
+            lumen[here] = under_beam
+            looks[here] = np.divide(
                 _at_centres(fine[2], *at),
                 under_beam,
                 out=np.zeros_like(under_beam),
@@ -739,8 +804,7 @@ def cells_at_a_scans(
         return Sampled(cells, signal, lumen, looks)
 
     if read_at is not None and mostly_displaced(shifts):
-        rows, columns, _ = read_at
-        displaced = read(lambda fine_map: _at_centres(fine_map, rows, columns))
+        displaced = read(lambda fine_map: _at_centres(fine_map, *read_at))
         for array in displaced[1:]:
             array.flags.writeable = False
         return displaced
@@ -749,9 +813,9 @@ def cells_at_a_scans(
         ("cells at the A-scans", volume),
         lambda: read(scene.grid.at_a_scans),
     )
-    if read_at is None or not read_at[2].any():
+    if read_at is None or not np.any(shifts):
         return still
-    return _read_displaced(scene, still, sigmas(), *read_at)
+    return _read_displaced(scene, still, sigmas(), np.asarray(shifts), *read_at)
 
 
 # ----------------------------------------------------------------------------
@@ -1223,7 +1287,7 @@ def processed(
     amount of ``background_wide`` above 0 that amount x ``processing`` of the same
     picture under a Gaussian of the sigma of ``background_wide`` is subtracted as well.
     With ``background_most`` above 0 both are Gaussians of the picture held at so many V,
-    so that a wide vessel that is brighter does not take its own brightness away.
+    so that a wide vessel that is brighter takes less of its own brightness away.
     Nothing falls below 0, when both are taken. ``pitch_um`` is the size of a pixel. A
     background over more than 256 pixels raises ``ValueError``.
     """
@@ -1488,27 +1552,45 @@ def _preset_changes(preset: Preset) -> dict[str, Any]:
     return {name: value for name, value in fields.items() if value != known[name]}
 
 
-def _forms(preset: Preset) -> dict[str, Any]:
-    """The forms of a preset in plain values: the rules of the chain between which the
-    evidence has not decided, as the pictures of a shot were made with them. A form of a
-    slab stands by the name of the slab, one of the noise zones as a pair for the two."""
-    display, moves = preset.display, preset.motion
-    return {
-        "look_law": preset.look_law,
-        "speckle_pairs": preset.speckle_pairs,
-        "looks_rule": preset.looks_rule,
-        "speckle_depth_um": preset.speckle_depth_um,
-        "looks_max": preset.looks_max,
-        "tail_by_calibre_um": preset.tail_by_calibre_um,
-        "scale_per_um": tuple(zone.scale_per_um for zone in preset.noise),
-        "background_most": display.background_most,
-        "background_wide": display.background_wide,
-        "gaps": None if preset.gaps is None else dataclasses.asdict(preset.gaps),
-        "fade": {name: rule.fade for name, rule in preset.slabs.items()},
-        "drift_um": moves.drift_um,
-        "drift_even": moves.drift_even,
-        "drift_back": moves.drift_back,
-    }
+def _digest_of_scene(scene: Scene) -> str:
+    """One text for the vessels of a scene and for the depths of its layers as far as its
+    pictures follow them: SHA-256 of the arrays of its pieces and of the bounds of its
+    slabs and of its noise zones. The scene keeps it."""
+
+    def made() -> str:
+        text = hashlib.sha256()
+        arrays = [getattr(scene.pieces, name) for name in _OF_A_PIECE]
+        for part in (*scene.slabs.values(), *scene.zones):
+            arrays += [part.top_um, part.bottom_um]
+        for array in arrays:
+            text.update(np.ascontiguousarray(array).tobytes())
+        return text.hexdigest()
+
+    return scene.kept("the digest of the vessels and of the layers", made)
+
+
+def _places_apart(one: Any, other: Any, place: str = "") -> list[str]:
+    """Where two presets, or two parts of them, in plain values differ: the places as
+    ``presets.EVIDENCE`` names them, each with the two values if they are short."""
+    if isinstance(one, Mapping) and isinstance(other, Mapping):
+        names = list({**one, **other})
+        parts = [(name, one.get(name), other.get(name)) for name in names]
+    elif all(isinstance(value, (list, tuple)) for value in (one, other)):
+        if list(one) == list(other):
+            return []
+        if len(one) != len(other) or not any(isinstance(part, Mapping) for part in one):
+            return [f"{place} ({tuple(one)!r} and {tuple(other)!r})"]
+        parts = [(number, *both) for number, both in enumerate(zip(one, other))]
+    else:
+        short = not isinstance(one, Mapping) and not isinstance(other, Mapping)
+        return (
+            [] if one == other else [f"{place} ({one!r} and {other!r})" if short else place]
+        )
+    return [
+        found
+        for name, mine, theirs in parts
+        for found in _places_apart(mine, theirs, f"{place}.{name}" if place else str(name))
+    ]
 
 
 def _share(part: float, whole: float) -> float:
@@ -1647,6 +1729,64 @@ def check_scan(
     # the step that lays the shadows of the floaters refuses too many of them before it
     # lays one: it is asked for a picture of one A-scan
     compose.reflectance((1, 1), acquisition, seed)
+
+
+def check_shot(scene: Scene, shot: Shot) -> None:
+    """Refuse a shot that is no scan of a scene: a ``ValueError`` names everything in
+    which the scene that was scanned is another than the one that is given.
+
+    The record of a shot says of what it is a scan: the preset, by its name and by the
+    fields in which it differs from the preset of that name; the centre of the field; the
+    eye, by the seed of its network; and by ``scene_sha256`` the vessels that can reach
+    the field and the depths of the slabs and of the noise zones. Whatever reads a scene
+    by the record of a shot asks this first, as the labels do and what a scan could show in
+    depth: read by the record of another scan it would give arrays that say nothing, and
+    not a word of it. A scene that is built again from the same tables, surfaces, preset
+    and centre is the same scene.
+    """
+    record, preset = shot.record, scene.preset
+    try:
+        name, changes = record["preset"], dict(record["preset_changes"])
+        centre_mm = tuple(float(part) for part in record["field"]["centre_mm"])
+        seed, digest = record["network"]["seed"], record["scene_sha256"]
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(
+            "The record of the shot does not say of which scene it is a scan: an "
+            "acquisition writes its 'preset', its 'preset_changes', the 'centre_mm' of its "
+            "'field', the 'seed' of its 'network' and its 'scene_sha256' "
+            f"({type(error).__name__}: {error})."
+        ) from error
+    apart = []
+    if name != preset.name:
+        apart.append(
+            f"it was made with the preset {name!r}, and the scene has {preset.name!r}"
+        )
+    else:
+        known = dataclasses.asdict(PRESETS[name]) if name in PRESETS else {}
+        places = _places_apart({**known, **changes}, dataclasses.asdict(preset))
+        if places:
+            more = [f"{len(places) - 6} more"] if len(places) > 6 else []
+            apart.append(
+                f"it was made with a preset {name!r} that is another than that of the "
+                f"scene: {', '.join(places[:6] + more)}"
+            )
+    of_scene = tuple(float(part) for part in scene.grid.centre_mm)
+    if centre_mm != of_scene:
+        apart.append(
+            f"its field lies about {centre_mm} mm, and that of the scene about {of_scene}"
+        )
+    if seed != scene.meta.get("seed"):
+        apart.append(
+            f"its network is of the eye of the seed {seed!r}, and that of the scene of the "
+            f"seed {scene.meta.get('seed')!r}"
+        )
+    if not apart and digest != _digest_of_scene(scene):
+        apart.append(
+            "its network has other vessels in the field than that of the scene, or its "
+            "layers lie at other depths"
+        )
+    if apart:
+        raise ValueError(f"The shot is not a scan of this scene: {'; '.join(apart)}.")
 
 
 def acquire(
@@ -1801,7 +1941,7 @@ def acquire(
     record: dict[str, Any] = {
         "preset": preset.name,
         "preset_changes": _preset_changes(preset),
-        "forms": _forms(preset),
+        "forms": forms_of(preset),
         "seed": seed,
         "acquisition": dataclasses.asdict(acquisition),
         "beam_um": width_um,
@@ -1810,6 +1950,12 @@ def acquire(
         "network": {
             key: copy.deepcopy(scene.meta.get(key)) for key in ("seed", "anat", "traits")
         },
+        "field": {
+            "centre_mm": tuple(float(part) for part in grid.centre_mm),
+            "field_mm": float(grid.field_mm),
+            "a_scans": int(grid.a_scans),
+        },
+        "scene_sha256": _digest_of_scene(scene),
         "volumes": of_motion.pop("volumes"),
         "strips": of_motion.pop("strips"),
         "reflectance_log10": _in_32_bits(log_reflectance),

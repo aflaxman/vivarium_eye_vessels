@@ -1370,15 +1370,17 @@ def line_wander(
     Gives ``along_px``, the displacement along the rows, and ``across_px``, that across
     them, each with a number for every distance of ``apart``, in its order, in pixels,
     root mean square. A covariance below 0 gives a number below 0, the root of its size
-    with that sign. A scan without motion gives numbers near 0: within 0.05 pixels for
-    rows one and two apart and within 0.08 for rows up to five apart on pictures of 3 mm
-    of two eyes of the model, of either sign. A walk of the eye by steps of s pixels,
-    root mean square along an axis, gives for rows next to each other about 0.7 s along
-    the rows and up to 1.1 s across them, where the slopes are those of a picture
-    smoothed over 0.7 pixels, less what the beam evens out from row to row. For rows
-    further apart the number stays behind that of the walk, because their vessels are no
-    longer the same but for a displacement: it is to be held against that of another
-    picture and says no step by itself.
+    with that sign. A scan without motion gives numbers near 0, of either sign. On
+    pictures of 3 mm of eyes of the model, as they are exported, a single such scan lay
+    within 0.1 pixels of it, and the mean over four scans of a field within 0.06 for rows
+    one and two apart and within 0.08 for rows up to five apart: the number of one picture
+    says nothing below 0.1. A walk of the eye by steps of s pixels, root mean square along
+    an axis, gives for rows next to each other about 0.7 s along the rows and up to 1.1 s
+    across them, where the slopes are those of a picture smoothed over 0.7 pixels, less
+    what the beam evens out from row to row. For rows further apart the number stays
+    behind that of the walk, because their vessels are no longer the same but for a
+    displacement: it is to be held against that of another picture and says no step by
+    itself.
 
     The check is the other axis of the picture: turned (``img.T``), its columns take the
     place of the rows, and no movement between two B-scans displaces a whole column

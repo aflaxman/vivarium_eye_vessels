@@ -67,7 +67,13 @@ shift, an A-scan whose own place on the fine grid is row r and column c reads ev
 map of the fine grid at column c + sx and row r - sy: a positive dy reads towards the
 top of the picture, which is a smaller row. ``shifts`` gives the shift of every A-scan
 of a volume as one array of whole numbers, and whatever reads a map through a
-displacement takes that array and nothing else of a plan.
+displacement takes that array and nothing else of a plan. So the steps of a drift that
+the A-scans read are not those of the plan: rounded to whole fine pixels, the step from
+one B-scan to the next has the root mean square sqrt(step^2 + pixel^2 / 6) for a step of
+0.4 fine pixels or more, and less than that formula for a shorter one, down to nothing.
+The nominal scan of ``plex_3mm_matched``, whose fine pixel is 2.5 um, reads steps of 2.23
+um where the plan has 1.97 um, 1.41 um where half the ``motion`` plans 0.99 um, and 1.00
+um at a quarter, where the plan has 0.49 um.
 
 **The reach** (:func:`reach_px`). The fine grid of a scene ends eight A-scans beyond the
 field, and beyond it a beam finds nothing. A displaced A-scan must still have all of its
@@ -105,7 +111,8 @@ of the Poisson law: it is above k where the number is below the probability of m
 k. So the scan of a seed is one scan at every ``motion``: the events of a smaller
 setting are the first events of a larger one, on the same B-scans, with steps that are
 smaller by the ratio of the two; the drift of a smaller setting is that of a larger one,
-smaller by the same ratio; the B-scans that are raised at a smaller setting are raised
+smaller by the same ratio in the plan, and by less in what the A-scans read, which are
+displaced by whole fine pixels; the B-scans that are raised at a smaller setting are raised
 at a larger one, by the same amount; and neither the blinks nor the strips of the other
 axis move anything. The events, the raises and the blinks of a seed are the same with a
 drift and without.
@@ -140,7 +147,7 @@ from scipy.special import pdtrc
 
 from vivarium_eye_vessels.octa import raster
 from vivarium_eye_vessels.octa.presets import Preset
-from vivarium_eye_vessels.octa.randomise import generator
+from vivarium_eye_vessels.octa.randomise import _within, generator
 from vivarium_eye_vessels.octa.scene import A_SCANS_BEYOND, FINE_PER_A_SCAN, Cell, Grid
 
 # No A-scan is displaced by more fine pixels than this along an axis, however narrow
@@ -705,11 +712,6 @@ def _whole(uniform: float, least: int, count: int) -> int:
     """The whole number at a uniform number of 0 to 1 among ``count`` numbers from
     ``least`` up, each as likely as any other."""
     return least + min(int(uniform * count), count - 1)
-
-
-def _within(limits: tuple[float, float], uniform: float) -> float:
-    """The place of a uniform number of 0 to 1 between two limits."""
-    return limits[0] + (limits[1] - limits[0]) * uniform
 
 
 def _step_um(along_x: float, along_y: float, most_um: float) -> tuple[float, float]:

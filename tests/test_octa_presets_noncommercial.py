@@ -73,7 +73,7 @@ DIGESTS = {
     "triton_6mm": "42576c6a52e79320ee59b4850ab6bd54fb50424a4ba6baf909244c32469e71b1",
     "plex_3mm": "4a4b47effd8f9f0b6101778901b75846707735133e09100ba422d296f787e254",
     "plex_6mm": "56754f220d410f66f1e7219b9644398e7638b586b910afa39421251ce5fbc5dd",
-    "plex_3mm_matched": "80150f77c74c76a6178cda7421946bc848c56c81419ab366a77ed276dbe941fb",
+    "plex_3mm_matched": "1adf804bd8318910686a021388fe25b88c2a51b199cd246dcdccb50acfe1a2b7",
 }
 # The presets that carry the notice, and the others.
 UNDER_THE_NOTICE = ("angiovue_3mm", "triton_3mm", "triton_6mm")
@@ -101,6 +101,9 @@ NAMING = {
 # drawn stands in the file beside this one (``SHAPE_OF_THE_PRESETS``); this is the
 # randomiser's, with which those of the others are.
 SHAPE_OF_THE_RANDOMISER = 1.0
+# What one of the others brings to the randomiser: the spread of its black, V, which
+# follows from its white and rests on no set.
+BROUGHT_BY_AN_OTHER = {"plex_3mm_matched": {"black_shift_sd": 0.00263}}
 # The motion of the scans of four seeds at the rates of the clinic as it was before a
 # preset brought its shape, when every scan was drawn with the shape that the three
 # presets now bring: their scans are the scans that they were.
@@ -428,7 +431,8 @@ def test_a_preset_carries_the_notice_exactly_if_its_evidence_names_one_of_the_se
             assert list(entries) == ["motion_shape", "background_sd", "black_shift_sd"]
             assert all(named(entry) for entry in entries.values())
         else:
-            assert entries == {}
+            assert list(entries) == list(BROUGHT_BY_AN_OTHER.get(name, {})), name
+            assert not any(named(entry) for entry in entries.values())
     # and the randomiser keeps the words of the two entries without the statistic,
     # which stands in the entries that the presets bring
     for place in ("background_sd", "black_shift_sd"):
@@ -1363,7 +1367,8 @@ def test_a_data_set_says_which_number_of_the_randomiser_its_presets_bring(
 ) -> None:
     """``run.json`` and ``dataset.json`` hold for every preset the number of the
     randomiser that it brings, and the evidence of a data set is that of the numbers
-    with which its scans were drawn."""
+    with which its scans were drawn. The one preset without the notice that brings a
+    number has an entry for it that names no set."""
     for key, (names, _) in DATA_SETS.items():
         out = data_sets[key]
         settings = read_json(out / "run.json")["settings"]
@@ -1381,7 +1386,9 @@ def test_a_data_set_says_which_number_of_the_randomiser_its_presets_bring(
         for name in names:
             brought = settings["presets"][name]["randomise"]
             under = name in UNDER_THE_NOTICE
-            assert brought == ({"motion_shape": SHAPE_OF_THE_PRESETS} if under else {})
+            of_an_other = BROUGHT_BY_AN_OTHER.get(name, {})
+            shape = {"motion_shape": SHAPE_OF_THE_PRESETS}
+            assert brought == (shape if under else of_an_other)
             assert told["presets"][name]["randomise"] == {
                 "parameters": brought,
                 "evidence": presets.RANDOMISER_EVIDENCE[name],
@@ -1492,7 +1499,9 @@ def test_a_scan_is_drawn_with_the_shape_of_its_preset_or_with_the_randomisers(
     under = name in UNDER_THE_NOTICE
     assert presets_noncommercial.RANDOMISER == {"motion_shape": SHAPE_OF_THE_PRESETS}
     assert randomise.PARAMS["motion_shape"] == SHAPE_OF_THE_RANDOMISER != SHAPE_OF_THE_PRESETS
-    assert presets.RANDOMISER[name] == (presets_noncommercial.RANDOMISER if under else {})
+    assert presets.RANDOMISER[name] == (
+        presets_noncommercial.RANDOMISER if under else BROUGHT_BY_AN_OTHER.get(name, {})
+    )
     own = SHAPE_OF_THE_PRESETS if under else SHAPE_OF_THE_RANDOMISER
     other = SHAPE_OF_THE_RANDOMISER if under else SHAPE_OF_THE_PRESETS
     assert randomise.parameters(None, device)["motion_shape"] == own

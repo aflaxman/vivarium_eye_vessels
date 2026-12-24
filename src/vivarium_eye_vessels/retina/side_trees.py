@@ -18,7 +18,7 @@ straight pieces: the places of their nodes, the radius and the vessel type of ev
 the two nodes of every piece), the key of an eye, the capillary lumen, a function of places
 that says where a tree may stand, a box that holds every such place, the numbers of the
 rule (``Rule``) and, where the tissue has a centre without vessels, the outline of that
-centre as a closed line. Of the package it imports ``tissue`` alone.
+centre as a closed line. Of the package it imports ``tissue`` and ``doors`` alone.
 
     forest = grow(key, x, y, radius, vtype, a, b, allowed, box, lumen, rule, outline)
     kept = cut_by_node(forest, drawn_x, drawn_y, drawn_vtype, box)
@@ -43,16 +43,15 @@ afterwards: ``cut_by_node`` gives the tree nodes that lie in a box. It grows in 
    run in classes of planned length, the longest first, and send branches of their own.
 
 **What stands already** is looked up in two rasters over the box. One has cells of 10 um and
-holds the distance to the nearest wall of a drawn vessel, which is read linear between the
-middles of its cells; the axis of a vessel is one place in every cell that it runs through.
-The other has cells of 5 um and holds in each the tree node that was laid there last. So a
-distance that a branch keeps is kept to the size of such a cell, and not to the last digit.
+holds how far the middle of each lies beyond the nearest wall of the drawn vessels, whose axes
+are places 6 um apart or less; it is read linear between the middles. The nearest wall is not
+that of the nearest axis: a wide vessel comes before a finer one that runs beside it. The other
+has cells of 5 um and holds in each the tree node that was laid there last. So a distance that
+a branch keeps is kept to the size of such a cell, and not to the last digit.
 
 **No rule reads an order of rows.** The drawn nodes are put into the order of their places
 before anything grows, branches stand in the order of their names, and of two that clash the
-one of the smaller name goes on. Of the places of equally wide vessels in one cell of the
-raster of the walls that of the node of the higher rank counts, where the ranks are those
-of the places or numbers that are given with the nodes (``rank``).
+one of the smaller name goes on.
 
 **The last digit.** The growth computes with sines, cosines, arc tangents, exponentials,
 logarithms and powers. Their last digit can differ from one numerical library or processor
@@ -76,6 +75,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 from vivarium_eye_vessels.retina import tissue
+from vivarium_eye_vessels.retina.doors import Door, as_float
 
 ARTERY, VEIN = 1, 2
 Box = tuple[float, float, float, float]
@@ -93,6 +93,7 @@ _CELL = 0.005  # mm: a cell of the raster that holds the tree nodes
 _COARSE = 0.010  # mm: a cell of the raster that holds distances
 _ROOM = 1 << 18  # entries of an array of nodes or branches when growth begins
 _ASKED_AT_ONCE = 1 << 20  # cells in which branches look for others at one time
+_CELLS_AT_ONCE = 1 << 19  # cells about axes that are held against their walls at one time
 
 # Numbers that stand in the rule itself: a change of one is a change of the rule.
 # A class of planned lengths ends at this share of the longest of its lengths. A branch is
@@ -101,17 +102,22 @@ _ASKED_AT_ONCE = 1 << 20  # cells in which branches look for others at one time
 _CLASS_RATIO = 0.70
 # A vessel goes on in a child that is at least this share as wide.
 _AS_WIDE = 0.55
-# mm: the places on the axes of the drawn vessels from which the filling measures; the
-# radius that it gives a tree; what a branch takes off its distance from another node.
+# mm: the places on the axes of the drawn vessels lie no farther apart than this; the radius
+# that the filling gives a tree; what a branch takes off its distance from another node.
 _ALONG_VESSELS = 0.006
+# mm beyond a wall as far as which the raster of the walls has the distance of the middle of
+# a cell from the nearest wall; farther out it is right to the size of a cell.
+_EXACT_WITHIN = 0.05
 _RADIUS_OF_A_TREE = 0.005
 _HALF_A_BRANCH = 0.004
-# mm: a branch of a branch does not see what stands this near to its beginning, and a branch
-# at the side of a drawn vessel begins this far outside the wall.
+# mm: a branch of a branch does not see what stands of its own kind this near to its
+# beginning, and a branch at the side of a drawn vessel begins this far outside the wall.
 _ABOUT_ITS_BEGINNING = 0.034
 _OUTSIDE_THE_WALL = 0.001
-# mm: a branch of the power law may come so much nearer to the outline than ``rim_keep``.
+# mm: a branch of the power law may come so much nearer to the outline than ``rim_keep``, and
+# no place is covered that lies nearer to it than that and so much more.
 _NEARER_TO_THE_OUTLINE = 0.03
+_COVERS_FROM = 0.05
 # mm along a branch from which it turns away from what is near, and how far it sees then.
 _LEFT_ITS_VESSEL = 0.028
 _SEES = 0.07
@@ -284,39 +290,6 @@ class Rule:
         _check_rule(self)
 
 
-# What a number of the rule may be. Whole numbers, from the first to the second:
-_WHOLE = {
-    "even": (0, 1000),
-    "even_long": (0, 1000),
-    "generations": (0, 10),
-    "fill_rounds": (0, 100),
-}
-# numbers above 0, shares from 0 to 1 and angles from 0 to 180 degrees; every other number
-# is 0 or more.
-_ABOVE_0 = (
-    "step",
-    "every",
-    "every_branch",
-    "shortest",
-    "longest",
-    "power",
-    "per_lumen",
-    "farthest",
-    "fill_ratio",
-    "fill_apart",
-    "fill_same",
-    "fill_every",
-    "fill_per_lumen",
-    "run_high",
-    "end_lumen",
-    "beyond",
-    "law",
-    "widest",
-    "of_wall",
-    "rim_lumen",
-    "rim_lumen_out",
-    "rim_over",
-)
 _SHARES = (
     "of_host",
     "fill_reach",
@@ -348,6 +321,44 @@ _DEGREES = (
     "aim_deg",
     "rim_turn",
 )
+# What every number of the rule may be by itself.
+_DOOR = Door(
+    of="the side trees",
+    whole={
+        "even": (0, 1000),
+        "even_long": (0, 1000),
+        "generations": (0, 10),
+        "fill_rounds": (0, 100),
+    },
+    above_0=(
+        "step",
+        "every",
+        "every_branch",
+        "shortest",
+        "longest",
+        "power",
+        "per_lumen",
+        "farthest",
+        "fill_ratio",
+        "fill_apart",
+        "fill_same",
+        "fill_every",
+        "fill_per_lumen",
+        "run_high",
+        "end_lumen",
+        "beyond",
+        "law",
+        "widest",
+        "of_wall",
+        "rim_lumen",
+        "rim_lumen_out",
+        "rim_over",
+    ),
+    within={
+        **{name: (0.0, 1.0, "a share from 0 to 1") for name in _SHARES},
+        **{name: (0.0, 180.0, "an angle from 0 to 180 degrees") for name in _DEGREES},
+    },
+)
 # Two numbers of which the first is not above the second.
 _ASCENDING = (
     ("fork_low", "fork_high"),
@@ -378,68 +389,29 @@ _FARTHEST = 1e6  # mm from zero, the place of a drawn node and the sides of a bo
 _WIDEST_CAPILLARY = 1.0  # mm
 
 
-def _as_float(value: object) -> float:
-    """One number of Python or of numpy as a 64-bit number of Python, and infinity for
-    what is none: text, a truth value, a whole number beyond every 64-bit number."""
-    is_number = isinstance(value, (int, float, np.integer, np.floating))
-    if not is_number or isinstance(value, bool):
-        return float(np.inf)
-    try:
-        return float(value)
-    except OverflowError:
-        return float(np.inf)
-
-
-def _refused(name: str, what: str, value: object) -> ValueError:
-    """The refusal of a number of the rule: its name, what it is to be and what it is."""
-    return ValueError(
-        f"Number {name!r} of the rule of the side trees is {what}; got {value!r}."
-    )
-
-
-def _check_one(name: str, value: object) -> None:
-    """Refuse one number of the rule by itself, by its name."""
-    if name in _WHOLE:
-        least, most = _WHOLE[name]
-        whole = isinstance(value, (int, np.integer)) and not isinstance(value, bool)
-        if not whole or not least <= value <= most:
-            raise _refused(name, f"a whole number from {least} to {most}", value)
-        return
-    number = _as_float(value)
-    if not -np.inf < number < np.inf:
-        raise _refused(name, "one finite number", value)
-    if name in _ABOVE_0 and not number > 0.0:
-        raise _refused(name, "above 0", value)
-    if number < 0.0:
-        raise _refused(name, "0 or more", value)
-    if name in _SHARES and number > 1.0:
-        raise _refused(name, "a share from 0 to 1", value)
-    if name in _DEGREES and number > 180.0:
-        raise _refused(name, "an angle from 0 to 180 degrees", value)
-
-
 def _check_rule(rule: Rule) -> None:
     """Refuse, by its name, a number with which no forest can be grown or with which one
     would take memory or time without bound."""
-    for entry in fields(rule):
-        _check_one(entry.name, getattr(rule, entry.name))
-    step = _as_float(rule.step)
-    if not _as_float(rule.shortest) < _as_float(rule.longest):
-        raise _refused("longest", f"above 'shortest' ({rule.shortest!r}), mm", rule.longest)
-    if rule.fill_long and not _as_float(rule.fill_short) <= _as_float(rule.fill_long):
-        raise _refused(
+    _DOOR.check(rule)
+    step = as_float(rule.step)
+    if not as_float(rule.shortest) < as_float(rule.longest):
+        raise _DOOR.refused(
+            "longest", f"above 'shortest' ({rule.shortest!r}), mm", rule.longest
+        )
+    if rule.fill_long and not as_float(rule.fill_short) <= as_float(rule.fill_long):
+        raise _DOOR.refused(
             "fill_long",
             f"0 or not below 'fill_short' ({rule.fill_short!r}), mm",
             rule.fill_long,
         )
     for low, high in _ASCENDING:
-        if not _as_float(getattr(rule, low)) <= _as_float(getattr(rule, high)):
-            raise _refused(
+        if not as_float(getattr(rule, low)) <= as_float(getattr(rule, high)):
+            raise _DOOR.refused(
                 high, f"not below {low!r} ({getattr(rule, low)!r})", getattr(rule, high)
             )
     for name in _LENGTHS_OF_BRANCHES:
-        if _as_float(getattr(rule, name)) > _MOST_STEPS * step:
-            raise _refused(
+        if as_float(getattr(rule, name)) > _MOST_STEPS * step:
+            raise _DOOR.refused(
                 name,
                 f"at most {_MOST_STEPS} steps of a branch ('step', {rule.step!r} mm)",
                 getattr(rule, name),
@@ -449,21 +421,21 @@ def _check_rule(rule: Rule) -> None:
         ("curve_long", "curve_short"),
         ("fill_fan", "shortest"),
     ):
-        if 0.0 < _as_float(getattr(rule, name)) < _as_float(getattr(rule, least)):
-            raise _refused(
+        if 0.0 < as_float(getattr(rule, name)) < as_float(getattr(rule, least)):
+            raise _DOOR.refused(
                 name,
                 f"0 or not below {least!r} ({getattr(rule, least)!r}), mm",
                 getattr(rule, name),
             )
     for name in ("every", "every_branch"):
-        if _as_float(getattr(rule, name)) < step:
-            raise _refused(
+        if as_float(getattr(rule, name)) < step:
+            raise _DOOR.refused(
                 name,
                 f"not below a step of a branch ('step', {rule.step!r} mm)",
                 getattr(rule, name),
             )
-    if rule.fill_long and _as_float(rule.fill_every) * _as_float(rule.fill_short) < step:
-        raise _refused(
+    if rule.fill_long and as_float(rule.fill_every) * as_float(rule.fill_short) < step:
+        raise _DOOR.refused(
             "fill_every",
             "a share of 'fill_short' that is not below a step of a branch ('step', "
             f"{rule.step!r} mm; 'fill_short', {rule.fill_short!r} mm)",
@@ -477,8 +449,8 @@ def _check_rule(rule: Rule) -> None:
         ("power", _MOST_POWER, "as a power"),
         ("of_host", _CLASS_RATIO, "of what the host has left"),
     ):
-        if _as_float(getattr(rule, name)) > most:
-            raise _refused(name, f"at most {most} {what}", getattr(rule, name))
+        if as_float(getattr(rule, name)) > most:
+            raise _DOOR.refused(name, f"at most {most} {what}", getattr(rule, name))
 
 
 @dataclass(frozen=True, eq=False)
@@ -553,24 +525,6 @@ class Forest:
 # ----------------------------------------------------------------------------------
 # what is handed over, and what is refused
 # ----------------------------------------------------------------------------------
-def _checked_rule(rule: Rule | None) -> Rule:
-    """The numbers of the rule as numbers of Python: a number of numpy raises in the
-    arithmetic of a door where numpy is set to raise, and a number of Python does not."""
-    if rule is None:
-        return Rule()
-    if not isinstance(rule, Rule):
-        raise ValueError(
-            "The numbers of the side trees are a side_trees.Rule, or None for the "
-            f"defaults; got {type(rule).__name__}."
-        )
-    return Rule(
-        **{
-            entry.name: (int if entry.name in _WHOLE else float)(getattr(rule, entry.name))
-            for entry in fields(rule)
-        }
-    )
-
-
 def _checked_box(box: Box) -> Box:
     """A box as four 64-bit numbers, or an error that says what a box is: also for a
     side that is a whole number beyond every 64-bit number, which is no finite one."""
@@ -752,29 +706,6 @@ def _checked_vessels(
     return x, y, radius, vtype, a, b
 
 
-def _checked_rank(rank: np.ndarray | None, order: np.ndarray) -> np.ndarray:
-    """The rank of every drawn node, in the order order of the nodes, or an error that
-    names ``rank``. Without ranks a node has that of its place in this order."""
-    if rank is None:
-        return np.arange(len(order))
-    held = np.asarray(rank)
-    if held.shape != order.shape or held.dtype.kind not in "iu":
-        raise ValueError(
-            f"'rank' of the side trees is one whole number per drawn node ({len(order)}); "
-            f"got an array of the type {held.dtype} and the shape {held.shape}."
-        )
-    held = held.astype(np.int64)
-    by = np.argsort(held, kind="stable")
-    twice = np.flatnonzero(held[by][1:] == held[by][:-1])
-    if len(twice):
-        first, second = sorted((int(by[twice[0]]), int(by[twice[0] + 1])))
-        raise ValueError(
-            "No two drawn nodes have one 'rank'; the nodes "
-            f"{first} and {second} have {int(held[first])}."
-        )
-    return held[order]
-
-
 def _checked_outline(outline: np.ndarray | None, box: Box) -> np.ndarray | None:
     """The outline of the centre as points (n, 2), None where none was given, or an error
     that names ``outline``: a closed polygon of three points or more inside the box, and no
@@ -828,14 +759,15 @@ def _signed(size: float, least: float, most: float) -> float:
     return math.copysign(held, size if size else 1.0)
 
 
-def _points_of_a_line(line: np.ndarray) -> np.ndarray:
-    """A closed polygon as points on its way round, at most ``_OUTLINE_STEP`` apart, in
-    order."""
-    parts = []
-    for one, two in zip(line, np.roll(line, -1, axis=0)):
-        count = max(1, math.ceil(float(np.hypot(*(two - one))) / _OUTLINE_STEP))
-        parts.append(one + (np.arange(count) / count)[:, None] * (two - one))
-    return np.concatenate(parts)
+def _round(line: np.ndarray) -> tuple[np.ndarray, float]:
+    """A closed polygon as points on its way round, in equal steps of at most
+    ``_OUTLINE_STEP``, from its first point on; and how long that way is."""
+    closed = np.vstack([line, line[:1]])
+    way = np.append(0.0, np.cumsum(np.hypot(*np.diff(closed, axis=0).T)))
+    around = float(way[-1])
+    count = max(1, math.ceil(around / _OUTLINE_STEP))
+    at = around * np.arange(count) / count
+    return np.column_stack([np.interp(at, way, closed[:, k]) for k in (0, 1)]), around
 
 
 class _Vessels:
@@ -945,13 +877,14 @@ class _Paths:
 
 
 class _Raster:
-    """What stands already, on two rasters over a box: by cells of 10 um the distance to
-    the wall of the nearest drawn vessel (``wall``) and what a branch turns away from
-    (``near``: that distance, the one to the nearest tree node of the classes before and
-    the one to the outline, whichever is the least), and by cells of 5 um the tree node
-    that was laid last (``last``, -1 for none)."""
+    """What stands already, on two rasters over a box: by cells of 10 um how far the middle
+    of each lies beyond the nearest wall of the drawn vessels of a kind (``of_kind``) and of
+    either (``wall``), below 0 in a lumen, and what a branch turns away from (``near``: that
+    distance, the one to the nearest tree node of the classes before and the one to the
+    outline, whichever is the least), and by cells of 5 um the tree node that was laid last
+    (``last``, -1 for none)."""
 
-    def __init__(self, vessels: _Vessels, rank: np.ndarray, box: Box) -> None:
+    def __init__(self, vessels: _Vessels, box: Box) -> None:
         x0, x1, y0, y1 = box
         self._corner = (x0, y0)
         self.fine_shape = (
@@ -963,7 +896,13 @@ class _Raster:
             int(math.ceil((y1 - y0) / _COARSE)) + 1,
         )
         self.last = np.full(self.fine_shape, _NONE, dtype=np.int32)
-        self.wall = self._walls(vessels, rank)
+        at, node = vessels.along(_ALONG_VESSELS)
+        self.of_kind = {
+            kind: self._beyond_the_walls(at[of], vessels.radius[node[of]])
+            for kind in (ARTERY, VEIN)
+            for of in [vessels.vtype[node] == kind]
+        }
+        self.wall = np.minimum(self.of_kind[ARTERY], self.of_kind[VEIN])
         self._outline = np.full(self.shape, _FAR, dtype=np.float32)
         self.near = self.wall.copy()
 
@@ -992,34 +931,45 @@ class _Raster:
             y0 + (np.arange(self.shape[1]) + 0.5) * _COARSE,
         )
 
-    def _walls(self, vessels: _Vessels, rank: np.ndarray) -> np.ndarray:
-        """By cell the distance from its middle to the wall of the nearest drawn vessel. Of
-        the places of axes in one cell, no farther apart than half a cell, one stands for
-        the cell: that of the widest vessel, of equally wide ones that whose node has the
-        highest rank, and on one piece the one nearest to the root."""
-        at, node = vessels.along(0.5 * _COARSE)
-        i, j, inside = self._cells(at, _COARSE, self.shape)
-        if len(inside) == 0:
-            return np.full(self.shape, _FAR, dtype=np.float32)
-        at, node = at[inside], node[inside]
-        cell = i * self.shape[1] + j
-        by = np.lexsort((np.arange(len(at)), rank[node], vessels.radius[node], cell))
-        last = by[np.append(cell[by][1:] != cell[by][:-1], True)]
-        holder = np.full(self.shape, _NONE, dtype=np.int32)
-        holder[i[last], j[last]] = last
-        index = ndimage.distance_transform_edt(
-            holder < 0, return_distances=False, return_indices=True
-        )
-        nearest = holder[index[0], index[1]]
+    def _beyond_the_walls(self, at: np.ndarray, radius: np.ndarray) -> np.ndarray:
+        """By cell how far its middle lies beyond the nearest wall of vessels that are given
+        by places on their axes and the radius at each, below 0 in a lumen; 9 where there is
+        no vessel.
+
+        Every place writes the distance less its radius into the cells about it, as far as
+        ``_EXACT_WITHIN`` beyond its wall, and the least that is written counts. A cell
+        farther out has what the nearest one of those has and the way to that."""
+        columns, rows = self.shape
+        beyond = np.full(columns * rows, np.inf)
         x, y = self.middles()
-        away = np.hypot(x[:, None] - at[nearest, 0], y[None, :] - at[nearest, 1])
-        return (away - vessels.radius[node][nearest]).astype(np.float32)
+        i, j = self.cells_of(at, _COARSE)
+        span = np.ceil((radius + _EXACT_WITHIN) / _COARSE).astype(np.int64) + 1
+        for reach in np.unique(span).tolist():
+            about = np.arange(-reach, reach + 1)
+            di, dj = (v.ravel() for v in np.meshgrid(about, about, indexing="ij"))
+            wide = np.flatnonzero(span == reach)
+            for some in np.array_split(wide, len(wide) * len(di) // _CELLS_AT_ONCE + 1):
+                to_i, to_j = i[some, None] + di, j[some, None] + dj
+                place, cell = np.nonzero(
+                    (to_i >= 0) & (to_i < columns) & (to_j >= 0) & (to_j < rows)
+                )
+                to_i, to_j, one = to_i[place, cell], to_j[place, cell], some[place]
+                away = np.hypot(x[to_i] - at[one, 0], y[to_j] - at[one, 1])
+                np.minimum.at(beyond, to_i * rows + to_j, away - radius[one])
+        beyond = beyond.reshape(self.shape)
+        outside = beyond > _EXACT_WITHIN
+        if outside.all():
+            return np.full(self.shape, _FAR, dtype=np.float32)
+        away, (near_i, near_j) = ndimage.distance_transform_edt(outside, return_indices=True)
+        return (away * _COARSE + beyond[near_i, near_j]).astype(np.float32)
 
     def keep_from(self, rim: "_Rim", less: float) -> None:
-        """Let branches turn away from the outline of the centre as from a wall, where it
-        is nearer than ``less`` and what else they turn from."""
+        """Let branches turn away from the outline of the centre as from a wall that lies
+        ``less`` mm outside it."""
+        reach = less + 0.3
         low = self.cells_of(
-            np.array([rim.points.min(axis=0) - 0.3, rim.points.max(axis=0) + 0.3]), _COARSE
+            np.array([rim.points.min(axis=0) - reach, rim.points.max(axis=0) + reach]),
+            _COARSE,
         )
         i = np.arange(max(int(low[0][0]), 0), min(int(low[0][1]) + 1, self.shape[0]))
         j = np.arange(max(int(low[1][0]), 0), min(int(low[1][1]) + 1, self.shape[1]))
@@ -1058,48 +1008,41 @@ class _Raster:
         own = self.last[i, j] == nodes[inside]
         self.last[i[own], j[own]] = _NONE
 
-    def distance_from(self, at: np.ndarray, radius: np.ndarray) -> np.ndarray:
-        """By cell the distance to the nearest of places, from cell to cell, less the radius
-        there; of several places in one cell the widest counts."""
+    def distance_from(self, at: np.ndarray) -> np.ndarray:
+        """By cell the distance to the nearest of places, from cell to cell; 9 where there is
+        no place."""
         i, j, inside = self._cells(at, _COARSE, self.shape)
         if len(inside) == 0:
             return np.full(self.shape, _FAR, dtype=np.float32)
-        widest = np.full(self.shape, -1.0)
-        np.maximum.at(widest, (i, j), radius[inside])
-        away, index = ndimage.distance_transform_edt(widest < 0.0, return_indices=True)
-        return (away * _COARSE - widest[index[0], index[1]]).astype(np.float32)
+        free = np.ones(self.shape, dtype=bool)
+        free[i, j] = False
+        return ndimage.distance_transform_edt(free).astype(np.float32) * _COARSE
 
     def renew(self, at: np.ndarray) -> None:
         """Let branches turn away from the tree nodes at the places ``at`` as well."""
-        i, j, inside = self._cells(at, _COARSE, self.shape)
-        if len(inside) == 0:
-            return
-        free = np.ones(self.shape, dtype=bool)
-        free[i, j] = False
-        away = ndimage.distance_transform_edt(free).astype(np.float32) * _COARSE
-        self.near = np.minimum(np.minimum(self.wall, away), self._outline)
+        self.near = np.minimum(np.minimum(self.wall, self.distance_from(at)), self._outline)
 
 
 class _Rim:
-    """The outline of the centre as points on its way round, with their nearest-neighbour
-    tree, their middle, their number and the length between the first two of them, by which
-    a way round is measured."""
+    """The outline of the centre as points in equal steps on its way round, with their
+    nearest-neighbour tree, their middle and their number, and how long the way round is.
+    ``reach`` is the greatest distance from it that anything asks for (mm)."""
 
-    def __init__(self, outline: np.ndarray) -> None:
+    def __init__(self, outline: np.ndarray, reach: float) -> None:
         self.outline = outline
-        self.points = _points_of_a_line(outline)
+        self.points, self.around = _round(outline)
         self.tree = cKDTree(self.points)
         self.middle = self.points.mean(axis=0)
         self.count = len(self.points)
-        self.around = self.count * float(np.hypot(*(self.points[1] - self.points[0])))
+        self._reach = reach
 
     def distance(self, at: np.ndarray) -> np.ndarray:
-        """The distance of places from the outline (mm); 9 for one that lies more than 0.2
-        mm outside the box about it."""
+        """The distance of places from the outline (mm); 9 for one that lies farther than
+        ``reach`` outside the box about it."""
         away = np.full(len(at), _FAR)
-        x0, y0 = self.points.min(axis=0) - 0.2
-        x1, y1 = self.points.max(axis=0) + 0.2
-        near = (at[:, 0] > x0) & (at[:, 0] < x1) & (at[:, 1] > y0) & (at[:, 1] < y1)
+        x0, y0 = self.points.min(axis=0) - self._reach
+        x1, y1 = self.points.max(axis=0) + self._reach
+        near = (at[:, 0] >= x0) & (at[:, 0] <= x1) & (at[:, 1] >= y0) & (at[:, 1] <= y1)
         if near.any():
             away[near] = self.tree.query(at[near])[0]
         return away
@@ -1302,16 +1245,28 @@ class _Mates:
             self._whose = np.concatenate(self._of)
             self._tree = cKDTree(np.concatenate(self._at))
 
-    def nearest(self, at: np.ndarray, own: np.ndarray, within: float) -> np.ndarray:
+    def nearest(
+        self, at: np.ndarray, own: np.ndarray, within: float, step: float
+    ) -> np.ndarray:
         """The distance of the places of branches from the nearest place of another one,
-        9 where there is none within ``within`` mm. Of the places about one the eight
-        nearest are asked."""
+        9 where there is none within ``within`` mm.
+
+        About a place lie the places of its own branch, a ``step`` apart: so many are asked
+        that those within ``within`` are not all of them, and where all that are found are
+        its own, four times as many."""
+        away = np.full(len(at), _FAR)
         if self._tree is None or len(self._whose) == 0:
-            return np.full(len(at), _FAR)
-        away, found = self._tree.query(at, k=8, distance_upper_bound=within)
-        there = np.isfinite(away)
-        whose = self._whose[np.minimum(found, len(self._whose) - 1)]
-        return np.where(there & (whose != own[:, None]), away, _FAR).min(axis=1)
+            return away
+        asks, many = np.arange(len(at)), int(min(within / step, len(self._whose))) + 8
+        while len(asks):
+            far, found = self._tree.query(at[asks], k=many, distance_upper_bound=within)
+            there = np.isfinite(far)
+            whose = self._whose[np.minimum(found, len(self._whose) - 1)]
+            other = there & (whose != own[asks, None])
+            away[asks] = np.where(other, far, _FAR).min(axis=1)
+            asks = asks[there.all(axis=1) & ~other.any(axis=1)]
+            many *= 4
+        return away
 
 
 def _measured(
@@ -1399,7 +1354,6 @@ class _Growth:
         self,
         key: np.uint64,
         vessels: _Vessels,
-        rank: np.ndarray,
         allowed: Mask,
         box: Box,
         capillary: float,
@@ -1408,14 +1362,19 @@ class _Growth:
     ) -> None:
         self.key, self.vessels, self.rule, self.capillary = key, vessels, rule, capillary
         self._allowed, self._box = allowed, box
-        self.raster = _Raster(vessels, rank, box)
-        self.rim = None if outline is None else _Rim(outline)
+        self.raster = _Raster(vessels, box)
         # a branch of the power law may come nearer to the outline than the others
         self._from_outline = max(rule.rim_keep - _NEARER_TO_THE_OUTLINE, 0.0)
-        if self.rim is not None:
+        self.rim = None
+        if outline is not None:
+            asked = (
+                rule.rim_bare,
+                rule.rim_keep + _COVERS_FROM,
+                self._from_outline + max(rule.clear_short, rule.clear_long),
+            )
+            self.rim = _Rim(outline, max(asked))
             self.raster.keep_from(self.rim, self._from_outline)
         self._drawn_nodes = cKDTree(vessels.xy)
-        self._on_vessels = vessels.along(_ALONG_VESSELS)
         self.nodes = _Columns(
             xy=(float, (2,)),
             before=(np.int64, ()),
@@ -1462,15 +1421,22 @@ class _Growth:
         return np.full(len(at), _FAR) if self.rim is None else self.rim.distance(at)
 
     def _from_others(
-        self, at: np.ndarray, own: np.ndarray, began: np.ndarray, hangs: np.ndarray
+        self,
+        at: np.ndarray,
+        own: np.ndarray,
+        kind: np.ndarray,
+        began: np.ndarray,
+        hangs: np.ndarray,
     ) -> np.ndarray:
         """The distance of the places of branches from the nearest tree node of another
-        branch, less 4 um, 9 where none is within the cells that are asked. Of a branch
-        that hangs on another one what stands within 34 um of its beginning does not
-        count."""
+        branch, less 4 um, 9 where none is within the cells that are asked. For a branch
+        that hangs on another one what stands of its own ``kind`` within 34 um of its
+        beginning does not count, as its host and the others that leave it there; a vessel of
+        the other kind counts from the beginning on."""
         i, j = self.raster.cells_of(at, _CELL)
         columns, rows = self.raster.fine_shape
         xy, branch = self.nodes["xy"], self.nodes["branch"]
+        kind_of = self.vessels.vtype[self.branches["foot"]]
         away = np.full(len(at), _FAR)
         batch = max(1, _ASKED_AT_ONCE // len(self._cells_about))
         for begin in range(0, len(at), batch):
@@ -1480,9 +1446,8 @@ class _Growth:
             held = self.raster.last[ii, jj]
             row, col = np.nonzero(held >= 0)
             node, row = held[row, col], row + begin
-            of_its_beginning = hangs[row] & (
-                np.hypot(*(xy[node] - began[row]).T) < _ABOUT_ITS_BEGINNING
-            )
+            of_its_beginning = hangs[row] & (kind_of[branch[node]] == kind[row])
+            of_its_beginning &= np.hypot(*(xy[node] - began[row]).T) < _ABOUT_ITS_BEGINNING
             counts = (branch[node] != own[row]) & ~of_its_beginning
             node, row = node[counts], row[counts]
             np.minimum.at(away, row, np.hypot(*(xy[node] - at[row]).T) - _HALF_A_BRANCH)
@@ -1636,22 +1601,18 @@ class _Growth:
             high, number = low, number + 1
 
     def _from_the_kinds(self) -> dict[int, np.ndarray]:
-        """By cell of the coarse raster the distance to the nearest vessel of each kind,
-        drawn or a tree."""
-        d, (at, node) = self.vessels, self._on_vessels
+        """By cell of the coarse raster the distance to the nearest wall of each kind, of a
+        drawn vessel or of a tree, whose nodes have one radius here."""
         stands = self.nodes["branch"] >= 0
         xy, branch = self.nodes["xy"][stands], self.nodes["branch"][stands]
-        kind = d.vtype[self.branches["foot"][branch]]
-        away = {}
-        for vtype in (ARTERY, VEIN):
-            drawn, trees = d.vtype[node] == vtype, kind == vtype
-            away[vtype] = self.raster.distance_from(
-                np.concatenate([at[drawn], xy[trees]]),
-                np.concatenate(
-                    [d.radius[node][drawn], np.full(int(trees.sum()), _RADIUS_OF_A_TREE)]
-                ),
+        kind = self.vessels.vtype[self.branches["foot"][branch]]
+        return {
+            one: np.minimum(
+                self.raster.of_kind[one],
+                self.raster.distance_from(xy[kind == one]) - _RADIUS_OF_A_TREE,
             )
-        return away
+            for one in (ARTERY, VEIN)
+        }
 
     @staticmethod
     def _one_in_every(
@@ -1861,7 +1822,7 @@ class _Growth:
             free &= self.may(to) & self._within_reach(to, begun.foot[live])
             apart = np.minimum(keeps, 0.5 * gone)
             widest = float(keeps.max())
-            free &= (others.nearest(to, live, widest) >= apart) | (gone < 0.03)
+            free &= (others.nearest(to, live, widest, r.step) >= apart) | (gone < 0.03)
             goes_on, ends = _pairs_within(to, np.flatnonzero(free), begun.name[live], widest)
             too_near = np.hypot(*(to[goes_on] - to[ends]).T) < apart[ends]
             free[ends[too_near]] = False
@@ -1920,7 +1881,7 @@ class _Growth:
         i, j = 3 * i, 3 * j
         x, y = self.raster.middles()
         at = np.column_stack([x[i], y[j]])
-        there = self.may(at) & (self._from_the_outline(at) > r.rim_keep + 0.05)
+        there = self.may(at) & (self._from_the_outline(at) > r.rim_keep + _COVERS_FROM)
         at, i, j = at[there], i[there], j[there]
         if not len(at):
             return at, i, j
@@ -2173,7 +2134,11 @@ class _Growth:
             room = np.minimum(
                 self.raster.read(self.raster.wall, at),
                 self._from_others(
-                    at, running.branch[which], running.began[which], running.hangs[which]
+                    at,
+                    running.branch[which],
+                    self.vessels.vtype[running.foot[which]],
+                    running.began[which],
+                    running.hangs[which],
                 ),
             )
             room = np.minimum(room, self._from_the_outline(at) - self._from_outline)
@@ -2188,7 +2153,7 @@ class _Growth:
             off = np.abs(_wrapped(heading + aside - running.first))
             shut = np.flatnonzero(~may & (off <= most + 0.35))
             if not len(shut):
-                break
+                continue
             way = heading[shut] + aside[shut]
             at = running.at[shut] + r.step * np.column_stack([np.cos(way), np.sin(way)])
             fits = free(at, shut)
@@ -2466,21 +2431,20 @@ class _Growth:
         first_off = math.atan2(goal[1] - at[1], goal[0] - at[0]) - heading
         first_off = abs(float(_wrapped(np.array(first_off))))
         about_the_foot = 0.03 + d.radius[foot] + 0.02
+        widest = float(d.radius.max())
 
         def room(place: np.ndarray) -> float:
-            """How far a place lies from others: from the walls of the drawn vessels at the
-            six nodes nearest to it, those about the foot left out, and from tree nodes."""
-            away = _FAR
-            for one, node in zip(
-                *(found.tolist() for found in self._drawn_nodes.query(place, k=6))
-            ):
-                if math.isfinite(one) and (
-                    math.hypot(*(d.xy[node] - d.xy[foot])) >= about_the_foot
-                ):
-                    away = min(away, one - d.radius[node])
-            hangs = np.array([hangs_on >= 0])
-            others = self._from_others(place[None], number, began[None], hangs)
-            return min(away, float(others[0]))
+            """How far a place lies from others, as far as ``rim_clear``: from the walls of
+            the drawn vessels at their nodes, those about the foot left out, and from tree
+            nodes."""
+            near = np.array(self._drawn_nodes.query_ball_point(place, r.rim_clear + widest))
+            near = near.astype(np.int64)
+            near = near[np.hypot(*(d.xy[near] - d.xy[foot]).T) >= about_the_foot]
+            walls = np.hypot(*(d.xy[near] - place).T) - d.radius[near]
+            others = self._from_others(
+                place[None], number, d.vtype[[foot]], began[None], np.array([hangs_on >= 0])
+            )
+            return float(min(walls.min(initial=_FAR), others[0]))
 
         laid: list[np.ndarray] = []
         headings: list[float] = []
@@ -2602,14 +2566,13 @@ class _Growth:
     # ------------------------------------------------------------------ the classes
     def branches_of_the_power_law(self) -> None:
         """Let the branches that wait run, class after class of planned length, the longest
-        first. A branch turns away from those of the classes before its own."""
+        first; the last class takes all that still wait. A branch turns away from those of
+        the classes before its own."""
         r = self.rule
         low = r.longest
         while low > 0.999 * r.shortest:
             low = low * _CLASS_RATIO
-            if low < r.shortest:
-                low = max(low, 0.5 * r.shortest)
-            waiting = self._those_longer_than(low)
+            waiting = self._those_longer_than(low if low >= r.shortest else 0.0)
             if waiting is not None:
                 self.raster.renew(self.nodes["xy"][self.nodes["branch"] >= 0])
                 self.grow(waiting)
@@ -2731,8 +2694,7 @@ class _Growth:
         r, capillary = self.rule, self.capillary
         thinnest = capillary * r.end_lumen
         more = np.maximum(beyond / r.beyond, 1.0)
-        # the cube root is a function of its own
-        lumen = thinnest * (np.cbrt(more) if r.law == 3.0 else more ** (1.0 / r.law))
+        lumen = thinnest * more ** (1.0 / r.law)
         lumen = np.minimum(lumen, capillary * r.widest)
         most = np.full(len(lumen), np.inf)
         if self.rim is not None and r.rim_slope > 0.0:
@@ -2805,7 +2767,7 @@ class _Growth:
                 last = place
         if len(ends) < 3:
             return outline.copy()
-        middle = outline.mean(axis=0)
+        middle = self.rim.middle
         turn = np.arange(0.0, 2 * math.pi, math.pi / 120)
 
         def radius_of(line: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -2867,7 +2829,6 @@ def grow(
     capillary_lumen: float,
     rule: Rule | None = None,
     outline: np.ndarray | None = None,
-    rank: np.ndarray | None = None,
 ) -> Forest:
     """The side trees of drawn vessels.
 
@@ -2882,12 +2843,7 @@ def grow(
     (n, 2) of a polygon in the box; without it there is no centre. A centre is looked at
     within 2 mm of its middle.
 
-    ``rank`` is one whole number per drawn node, no two alike. It decides which of the
-    places of equally wide vessels in one cell of the raster of the walls stands for the
-    cell: that of the node of the higher rank. Without it the nodes have the ranks of their
-    places, in the order of x, of y and of the vessel type. So the same vessels that are
-    handed over in another order, each node with its rank, give the same forest. A field
-    gives the nodes the ranks of the order in which its drawn vessels list them.
+    The same vessels that are handed over in another order give the same forest.
 
     What holds of a forest: every tree node lies in the box where ``allowed`` says that it
     may stand, no farther than ``farthest`` of the rule from the drawn node that its tree
@@ -2907,8 +2863,8 @@ def grow(
     The drawn vessels have to be whole wherever a tree may stand: a vessel that is cut off
     there reads as the end of a vessel. And they have to come in short pieces, as those of
     an eye do (at most 12 um): a branch leaves a vessel at one of its nodes, and a vessel
-    on its way to the centre reads the walls at the six nodes nearest to it. No piece is
-    refused for its length; whoever calls holds it.
+    on its way to the centre reads the walls at the nodes. No piece is refused for its
+    length; whoever calls holds it.
 
     Refused with a ``ValueError`` that names the entry and, for an array, the first row
     that has it: a key that is no ``np.uint64``; a mask that is no function, and one that
@@ -2923,11 +2879,10 @@ def grow(
     mm from zero or that is larger than the rasters may be (2^25 cells of 5 um); a
     capillary lumen that is no finite number above 0 or above 1 mm; numbers of the rule
     that are no ``Rule`` (a ``Rule`` refuses by itself, when it is made, a number with which
-    no forest can be grown); an outline that is no polygon in the box; and ranks that are
-    not one whole number for every node, all different. While the trees grow, numbers of
-    the rule are refused that lay more than 2^22 tree nodes in the box.
+    no forest can be grown); and an outline that is no polygon in the box. While the trees
+    grow, numbers of the rule are refused that lay more than 2^22 tree nodes in the box.
     """
-    r = _checked_rule(rule)
+    r = _DOOR.taken(rule, Rule)
     if not isinstance(key, np.uint64):
         raise ValueError(
             "'key' of the side trees is the key of an eye, one numpy.uint64 as "
@@ -2940,7 +2895,7 @@ def grow(
         )
     x, y, radius, vtype, a, b = _checked_vessels(x, y, radius, vtype, a, b)
     box = _box_of_the_tissue(box)
-    capillary = _as_float(capillary_lumen)
+    capillary = as_float(capillary_lumen)
     if not 0.0 < capillary <= _WIDEST_CAPILLARY:
         raise ValueError(
             "'capillary_lumen' of the side trees is one finite number above 0 and at most "
@@ -2949,14 +2904,13 @@ def grow(
     line = _checked_outline(outline, box)
     # the nodes in the order of their places, so that no rule can read the order of rows
     order = np.lexsort((vtype, y, x))
-    ranks = _checked_rank(rank, order)
     place = np.empty(len(order), dtype=np.int64)
     place[order] = np.arange(len(order))
     with np.errstate(all="ignore"):
         vessels = _Vessels(
             x[order], y[order], radius[order], vtype[order], place[a], place[b]
         )
-        growth = _Growth(key, vessels, ranks, allowed, box, capillary, r, line)
+        growth = _Growth(key, vessels, allowed, box, capillary, r, line)
         went = growth.to_the_centre()
         growth.ends_go_on(went)
         growth.fill()

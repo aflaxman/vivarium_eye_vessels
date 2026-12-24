@@ -109,7 +109,9 @@ the preset measure beside the published ones, and what readers made of them, is 
 may bring a number of its own in the place of one of them: ``RANDOMISER[name]`` holds
 what the preset ``name`` brings, and ``RANDOMISER_EVIDENCE[name]`` the entries of
 evidence that hold for its scans in the place of those of the randomiser. A preset
-that brings nothing has an empty entry in both.
+that brings nothing has an empty entry in both. ``plex_3mm_matched`` brings the spread of
+the black between its scans: its white lies about a quarter as high as that of
+``plex_3mm``, and a shift of the black that is a few grey levels there would be nine here.
 
 A new device is ``preset(name, **changes)`` of the nearest one, or a new entry of
 ``PRESETS`` with its entries in ``EVIDENCE``.
@@ -123,11 +125,11 @@ import hashlib
 import json
 import math
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from numbers import Integral, Real
 from types import NoneType, UnionType
-from typing import Any, get_args, get_origin, get_type_hints
+from typing import Any, NamedTuple, get_args, get_origin, get_type_hints
 
 import numpy as np
 from scipy.optimize import brentq
@@ -277,7 +279,10 @@ class Motion:
     ``drift_um`` is a form of the motion: the eye never lies still, and with this number
     above 0 every B-scan of a volume lies a little aside of the one before it, in every
     scan and not in events alone. It is the step from one B-scan to the next, root mean
-    square, along each of the two axes, in the nominal scan. ``drift_even`` is the number
+    square, along each of the two axes, in the plan of the nominal scan. The step that the
+    A-scans read is longer: an A-scan is displaced by whole fine pixels, a quarter of the
+    distance between two A-scans each, and from steps of 0.4 of such a pixel on the step as
+    read is sqrt(step^2 + pixel^2 / 6). ``drift_even`` is the number
     of B-scans over which these steps are evened (the sigma of a Gaussian; 0: each step
     is a number of its own) and ``drift_back`` the share of its displacement by which a
     B-scan is nearer to its place than the one before it, as a device brings its beam
@@ -321,7 +326,7 @@ class Display:
 
     Two forms of the display stand last, each off unless it is given. With
     ``background_most`` above 0 the mean of the local background is taken of the picture
-    held at so many V, so that a wide bright vessel does not take its own brightness
+    held at so many V, so that a wide bright vessel takes less of its own brightness
     away; 0, the default, takes it of the picture as it is. ``background_wide`` is a
     second amount and a second sigma in um: beside the local background that share of
     the mean over this wider reach is subtracted, of the same held picture; with an
@@ -478,6 +483,116 @@ class _Slabs(dict[str, SlabRule]):
 
     def __reduce__(self) -> tuple[type, tuple[dict[str, SlabRule]]]:
         return type(self), (dict(self),)
+
+
+# ----------------------------------------------------------------------------
+# the forms
+# ----------------------------------------------------------------------------
+class Form(NamedTuple):
+    """One form of a preset: a rule of the chain, or a number of one, about which the
+    evidence has not decided.
+
+    ``place`` is where a preset holds it: a field of a preset, or the way to a field of
+    a record inside it as ``EVIDENCE`` names its places, with ``*`` for every slab and
+    for both zones of the noise. ``words`` say what the form is, after its name.
+    ``default`` is the value with which it is off, for a form that a preset holds only
+    where it has it on, and ``dataclasses.MISSING`` for one that every preset holds.
+    """
+
+    place: str
+    words: str
+    default: Any = dataclasses.MISSING
+
+
+# Every form of a preset by the name under which the record of a shot and a data set have
+# it. What else goes by the forms is made of this table: the forms of a shot, those that a
+# digest leaves out, and what the README of a data set says of each.
+FORMS: dict[str, Form] = {
+    "look_law": Form(
+        "look_law", "is the law of one look, a reading of the signal of moving blood"
+    ),
+    "speckle_pairs": Form(
+        "speckle_pairs",
+        "is the number of pairs of repeats whose mean a look of the Weibull law is",
+    ),
+    "looks_rule": Form("looks_rule", "is the rule by which a lumen is given its looks"),
+    "speckle_depth_um": Form(
+        "speckle_depth_um",
+        "is the depth over which the looks are correlated (0: they are not)",
+    ),
+    "looks_max": Form("looks_max", "is the most looks of blood that an A-scan sees"),
+    "tail_by_calibre_um": Form(
+        "tail_by_calibre_um",
+        "gives the tail of a vessel a weight that rises with its calibre (0: it has one "
+        "weight)",
+    ),
+    "scale_per_um": Form(
+        "noise.*.scale_per_um",
+        "lets the scale of the static noise grow with the tissue, in the inner and in the "
+        "outer zone (0: it does not)",
+    ),
+    "background_most": Form(
+        "display.background_most",
+        "is the level in V at which the picture is held where the mean of its local "
+        "background is taken, so that a wide bright vessel takes less of its own "
+        "brightness away",
+        0.0,
+    ),
+    "background_wide": Form(
+        "display.background_wide",
+        "is a share of its mean over a wider reach that the picture loses beside its local "
+        "background",
+        (0.0, 0.0),
+    ),
+    "gaps": Form(
+        "gaps",
+        "says where a thin vessel shows no flow because no red cell passed in any of its "
+        "looks",
+        None,
+    ),
+    "fade": Form(
+        "slabs.*.fade",
+        "is the share of the signal of what lies near its bottom that a slab does not show",
+        (0.0, 0.0, 1.0),
+    ),
+    "drift_um": Form(
+        "motion.drift_um",
+        "is the step by which the eye lies aside from one B-scan to the next, all through "
+        "a scan",
+        0.0,
+    ),
+    "drift_even": Form(
+        "motion.drift_even", "is the number of B-scans over which those steps are evened", 0.0
+    ),
+    "drift_back": Form(
+        "motion.drift_back",
+        "is the share of the way back to its place that the eye takes at every B-scan",
+        0.0,
+    ),
+}
+# The forms that are off unless a preset has them.
+OFF_BY_DEFAULT: tuple[str, ...] = tuple(
+    name for name, form in FORMS.items() if form.default is not dataclasses.MISSING
+)
+
+
+def forms_of(preset: Preset) -> dict[str, Any]:
+    """The forms of a preset in plain values, by the names of ``FORMS`` and in their
+    order. What every slab has for itself stands by the name of the slab, and what every
+    zone of the noise has as a pair for the two."""
+    return {name: _held_at(preset, form.place.split(".")) for name, form in FORMS.items()}
+
+
+def _held_at(part: Any, place: Sequence[str]) -> Any:
+    """What a part of a preset holds at a place, in plain values."""
+    if not place:
+        return dataclasses.asdict(part) if dataclasses.is_dataclass(part) else part
+    first, rest = place[0], place[1:]
+    if first != "*":
+        return _held_at(getattr(part, first), rest)
+    if isinstance(part, Mapping):
+        return {name: _held_at(one, rest) for name, one in part.items()}
+    return tuple(_held_at(one, rest) for one in part)
 
 
 # ----------------------------------------------------------------------------
@@ -968,41 +1083,28 @@ def preset(name: str | None = None, /, **changes: Any) -> Preset:
     return dataclasses.replace(PRESETS[name], **changes)
 
 
-# The forms that a preset can leave out of its digest, by the record that has them: each
-# is left out where it has its default. A preset that leaves a form off so has the digest
-# that it had before there was such a form, and one that holds it has another.
-_LEFT_OUT_OF_A_DIGEST: dict[type, tuple[str, ...]] = {
-    SlabRule: ("fade",),
-    Motion: ("drift_um", "drift_even", "drift_back"),
-    Display: ("background_most", "background_wide"),
-    Preset: ("gaps",),
-}
-
-
 def _digested(value: Any) -> Any:
     """A preset, or a part of one, in the plain values of which its digest is made: the
-    fields of a record by their names, without a form of ``_LEFT_OUT_OF_A_DIGEST`` that
-    has its default."""
+    fields of a record by their names, without a form of ``OFF_BY_DEFAULT`` that has its
+    default. So a preset that leaves a form off has the digest that it had before there
+    was such a form, and one that holds it has another."""
     if isinstance(value, Mapping):
         return {name: _digested(part) for name, part in value.items()}
     if isinstance(value, tuple):
         return [_digested(part) for part in value]
     if not dataclasses.is_dataclass(value):
         return value
-    may_be_left_out = _LEFT_OUT_OF_A_DIGEST.get(type(value), ())
     return {
         field.name: _digested(getattr(value, field.name))
         for field in dataclasses.fields(value)
-        if field.name not in may_be_left_out or getattr(value, field.name) != field.default
+        if field.name not in OFF_BY_DEFAULT or getattr(value, field.name) != field.default
     }
 
 
 def digest(preset: Preset) -> str:
     """One text for the state of a preset: SHA-256 of all its fields, forms and numbers,
-    written as JSON with sorted keys. A form that is a field with a default (``gaps``,
-    the ``fade`` of a slab, the ``drift_um``, ``drift_even`` and ``drift_back`` of the
-    motion, and ``background_most`` and ``background_wide`` of the display) is written
-    where it has another value than its default, and left out where it has not.
+    written as JSON with sorted keys. A form that is off by default (``OFF_BY_DEFAULT``) is
+    written where it has another value than its default, and left out where it has not.
 
     Two presets have the same digest exactly when every field of the one is that of the
     other, in this process and in any other. What is made for the pictures of a preset,
@@ -1804,8 +1906,8 @@ _row(
 # What plex_3mm_matched has in the place of a number of plex_3mm, and the forms that it
 # holds and plex_3mm does not, by their places. This is the one table of its numbers:
 # every other number of it is that of plex_3mm. They are numbers of the search that the
-# entries below name, to three digits, but for those that it did not look for: two of the
-# gaps, the offsets of rows, the two places of the fade and the drift of the eye.
+# entries below name, to three digits, but for those that it did not look for (two of the
+# gaps, the offsets of rows and the two places of the fade) and for the drift of the eye.
 _SET_ANEW: dict[str, Any] = {
     "beam_fwhm_um": 11.5,
     "overlap_b": 0.494,
@@ -1826,7 +1928,7 @@ _SET_ANEW: dict[str, Any] = {
     "gaps.width_px": 0.965,
     "slabs.superficial.fade": (0.272, 0.55, 0.7),
     "motion.drift_um": 1.97,
-    "motion.drift_even": 0.28,
+    "motion.drift_even": 0.0,
     "motion.drift_back": 0.02,
     "display.background_most": 0.718,
     "display.background_wide": (0.0488, 77.4),
@@ -1852,8 +1954,8 @@ _BY_THE_SEARCH = (
 _HELD_IN_THE_SEARCH = "The search held this number where it is and did not look for another. "
 _BESIDE_THE_SEARCH = {
     "display.row_offset_removal": (
-        "The camera of the search took no offsets of rows away, and no share of them was "
-        "tried. "
+        "The search held this number at 0 and did not look for another: its camera took no "
+        "offsets of rows away. "
     ),
     "gaps.power": _HELD_IN_THE_SEARCH,
     "gaps.soft": _HELD_IN_THE_SEARCH,
@@ -1870,24 +1972,54 @@ _BESIDE_THE_SEARCH = {
         "dark centre, and keeps all of its signal there. "
     ),
 }
-# The drift of the eye was read on the same pictures, on their rows against each other,
-# and not looked for by the search.
-_BY_THE_ROWS = (
-    f"F: start value. Data: {_PUBLISHED}. Statistic: how far a row lies aside of the mean of "
-    "the two rows k rows above and below it, as far as the four quarters of the row have it "
-    "in common (line_wander of vnv/octa_measures.py), root mean square over four of the five "
-    "pictures, in pixels of 10 um: 0.068 and 0.085 along the rows for k = 1 and 2, and "
-    "0.080, 0.129, 0.127, 0.110 and 0.102 across them for k = 1 to 5. The columns of the "
-    "same pictures have nothing in common."
-)
+# The step of the drift was read on the same pictures, on their rows against each other;
+# its two other numbers are assumed.
 _OF_THE_DRIFT = {
-    "motion.drift_um": _BY_THE_ROWS,
-    "motion.drift_even": _BY_THE_ROWS,
+    "motion.drift_um": (
+        f"F: start value. Data: {_PUBLISHED}. Statistic: how far a row lies aside of the "
+        "mean of the two rows k rows above and below it, as far as the four quarters of the "
+        "row have it in common (line_wander of vnv/octa_measures.py), root mean square over "
+        "four of the five pictures, those of 2020 and 2026, in pixels of 10 um: 0.068 and "
+        "0.085 along the rows for k = 1 and 2, and 0.080, 0.129, 0.127, 0.110 and 0.102 "
+        "across them for k = 1 to 5. The columns of the same pictures have nothing in "
+        "common. This reading alone gave a step of 2.0 um, and the last search over all "
+        "settings of the camera 1.97. The pictures were read as they stand, at 300 x 300 "
+        "pixels, the size of a printed figure. Pictures of this preset come near those "
+        "numbers only when they are sent through that size, resized to 1,024, then to 333 "
+        "and then to 300 pixels: 0.066 and 0.082, and 0.096, 0.138, 0.128, 0.122 and 0.120. "
+        "As they are exported they give 0.096 and 0.073, and 0.140, 0.166, 0.152, 0.147 and "
+        "0.146 (16 nominal scans without an event, of four eyes with side trees; without "
+        "the drift such scans give 0.03 to 0.06). The fifth picture, that of Kawai et al. "
+        "2021, stands in its article at 234 x 234 pixels of 12.8 um, and its rows lie about "
+        "three times as far aside in um: 0.16 and 0.18 of its pixels along them, and 0.24, "
+        "0.30, 0.27, 0.25 and 0.23 across them. So scans differ in their drift, and the "
+        "numbers of the four are no average of scans."
+    ),
+    "motion.drift_even": (
+        "A: assumed, 0: every step is a number of its own. The last search over all settings "
+        "of the camera returned an evening over 0.28 B-scans, which evens nothing: the "
+        "weights of that Gaussian are 0.9966 for a step and 0.0017 for the one before it and "
+        "for the one after it, and by the measure of drift_um pictures with either number "
+        "are alike to 0.002 pixels."
+    ),
     "motion.drift_back": (
         "A: assumed, so that a drift does not lead ever further away over the lines of a "
-        "volume. The rows up to five apart, on which the two other numbers of the drift were "
-        "read, hardly tell this share from 0."
+        "volume. The rows up to five apart, on which the step of the drift was read, hardly "
+        "tell this share from 0."
     ),
+}
+
+
+# What the drift does to a number that the preset carries.
+_UNDER_THE_DRIFT = {
+    "motion.event_rate": (
+        " Under the drift of this preset the line detector finds next to none of these "
+        "events: on fields of 3 mm at the fovea with side trees (the eyes 11, 12, 2001 and "
+        "6001, 12 nominal scans of each with 48 events in all) 0.08 breaks per picture along "
+        "rows, where the same events without the drift give 0.31 and the drift without them "
+        "none. So the breaks for which the rate was set are not in the pictures of this "
+        "preset."
+    )
 }
 
 
@@ -1901,7 +2033,8 @@ def _matched_evidence(place: str) -> str:
         return f"E: start value. {_BESIDE_THE_SEARCH.get(place, '')}{_BY_THE_SEARCH}"
     if place == "name":
         return "A: the name of the preset in this package: plex_3mm, matched to pictures."
-    return f"{_SOURCES[_MATCHED_FROM][place]} Carried from {_MATCHED_FROM}."
+    carried = f"{_SOURCES[_MATCHED_FROM][place]} Carried from {_MATCHED_FROM}."
+    return carried + _UNDER_THE_DRIFT.get(place, "")
 
 
 _VALUES[_MATCHED] = {**_VALUES[_MATCHED_FROM], "name": _MATCHED, **_SET_ANEW}
@@ -1944,6 +2077,17 @@ RANDOMISER_EVIDENCE: dict[str, dict[str, str]] = {
     name: dict(presets_noncommercial.RANDOMISER_EVIDENCE) if name in NONCOMMERCIAL else {}
     for name in _NAMES
 }
+# A display.white of the matched preset that is set anew sets this number anew with it.
+RANDOMISER[_MATCHED]["black_shift_sd"] = 0.00263
+RANDOMISER_EVIDENCE[_MATCHED]["black_shift_sd"] = (
+    "D: derived from the spread of the randomiser, 0.01 V, which is assumed for every "
+    "device and is 2.4 grey levels under the white of plex_3mm, 1.08 V: as many under the "
+    "white of this preset, 0.284 V, are 0.01 x 0.284 / 1.08 = 0.00263 V. The 0.01 V "
+    "would be 9.0 grey levels here, and a scan whose black it lays below 0 by one of its "
+    "standard deviations would show at grey 9 what the display takes off to black, a "
+    "third of a nominal picture. How far the black of two scans of the device lies apart "
+    "has not been measured."
+)
 
 # ----------------------------------------------------------------------------
 # what a preset must not be taken to claim
@@ -2062,6 +2206,12 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
         "that its deep slabs were looked at: the search read superficial pictures alone, "
         "and what this preset holds for a deeper slab or for the outer noise zone alone "
         "is what plex_3mm holds.",
+        (_MATCHED,),
+    ),
+    (
+        "that the breaks of its events of motion can be told in its pictures, or are as many "
+        "as in real ones: under its drift the line detector finds next to none of its "
+        "events, whose rate was set for plex_3mm (docs/model.md, section 13.10).",
         (_MATCHED,),
     ),
     (

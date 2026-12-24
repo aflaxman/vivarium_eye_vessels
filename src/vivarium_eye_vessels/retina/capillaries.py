@@ -72,13 +72,18 @@ beside them (:mod:`~vivarium_eye_vessels.retina.lines`). What is other in such a
   is taken off what the superficial bed is asked, which has no dip round the zone
   (``foveal_dip``).
 - *Step 3.* The lines are laid on the drawn vessels, on the trees and on the terminal
-  ring. Of the places of the bed the ring alone is read. It has gaps, stretches of about 0.1
-  mm that have no capillary (the share ``side_tree_ring_broken``), but none where a vessel
-  arrives at the zone; such a vessel is joined to the ring by a capillary. From the end of
-  a branch a capillary goes on to a line or to a vessel of the other kind, where one lies
-  near and ahead of it. An end of a line, and some nodes of lines that stand on vessels of
-  one kind alone, leave the plane where the intermediate bed stands, as the tips of a grown
-  bed do.
+  ring. Beside an artery a zone stays free of them as far as its lumen has it, whether it is
+  drawn or of a side tree and however deep it lies (``fields.free_beside_an_artery``), and
+  nothing of the bed stands on such an artery where that zone is wider than the strip in
+  which a line is cut before a vessel. Of the places of the bed the ring alone is read. It
+  has gaps, stretches of about 0.1 mm that have no capillary (the share
+  ``side_tree_ring_broken``), but none where a vessel arrives at the zone; such a vessel is
+  joined to the ring by a capillary. From the end of a branch a capillary goes on to a line
+  or to a vessel of the other kind, where one lies near and ahead of it. An end of a line,
+  and some nodes of lines that stand on vessels of one kind alone, leave the plane where the
+  intermediate bed stands, as the tips of a grown bed do.
+- *Step 10.* The label of the avascular zone is not the chain of the ring, which has gaps,
+  but the innermost closed way of the vessels that stay.
 
 Every later step is the step that it is without side trees. The end of a branch beyond the
 last line that stands on it is a dead branch and goes in step 8, so a network does not hold
@@ -207,7 +212,7 @@ from vivarium_eye_vessels.retina.layers import SIDE_TREE_LAYERS, Layers
 from vivarium_eye_vessels.retina.nerve_fibre import NerveFibreBed, NerveFibreRequest
 from vivarium_eye_vessels.retina.places import PathwayPlaces
 from vivarium_eye_vessels.retina.tissue import Box
-from vivarium_eye_vessels.retina.wiring import EyePlan, eye_layers
+from vivarium_eye_vessels.retina.wiring import BEYOND_EVERY_ZONE, EyePlan, eye_layers
 
 _UM = 1e-3  # mm in one um
 
@@ -296,8 +301,6 @@ _NO_FLOW_NOTE = "The flow of this network was not solved: flow, speed and pressu
 # disc radii of the centre of the disc, nor a line of the superficial bed within so many.
 _TREES_FROM_THE_DISC = 1.05
 _LINES_FROM_THE_DISC = 1.03
-# mm: farther from the fovea than this no place lies inside an avascular zone.
-_BEYOND_EVERY_ZONE = 2.0
 # mm along a side tree from its port: over this much the depth of the port gives way to
 # that of the superficial sheet, and the waviness of the tissue comes in.
 _TREE_BLEND = 0.06
@@ -321,6 +324,10 @@ _STRETCH_OF_THE_RING = 0.10
 _NEAR_AN_ARRIVAL = 0.04
 _DRAW_GAP = 9
 _FARTHEST_OUTSIDE = 0.5
+# The closed way about the zone that is its label is looked for as far as this outside the
+# ring (mm), and a piece is cut at so many crossings with others at the most.
+_BEYOND_THE_RING = 0.5
+_CUTS_OF_A_PIECE = 8
 # The roles of the pieces of an arterial and of a venous side tree and of a line, how a
 # field takes the side trees of its box, and the name under which a plan keeps those of its
 # eye.
@@ -1078,8 +1085,7 @@ def _grown_side_trees(build: _Build) -> _SideTreesOfTheEye:
     fine mesh (``side_trees.grow``).
 
     The drawn vessels are those of the box about the fine mesh, in the pieces of
-    ``fields.drawn``, and the ranks of their nodes are the order in which that function
-    lists them. A tree node may stand on the fine mesh less ``fine_inset``, outside the
+    ``fields.drawn``. A tree node may stand on the fine mesh less ``fine_inset``, outside the
     declared outline of the avascular zone and farther than 1.05 disc radii from the centre
     of the disc. The line on which the vessels that arrive end lies
     ``side_tree_ring_farther`` outside that outline, on the lines from the fovea.
@@ -1097,7 +1103,7 @@ def _grown_side_trees(build: _Build) -> _SideTreesOfTheEye:
         """Where a tree node may stand."""
         ex, ey = x / (axis_x - inset), y / (axis_y - inset)
         fine = ex * ex + ey * ey <= 1.0
-        near = np.hypot(x, y) < _BEYOND_EVERY_ZONE
+        near = np.hypot(x, y) < BEYOND_EVERY_ZONE
         if near.any():
             fine[near] &= of_eye.outside(_SUPERFICIAL, x[near], y[near]) >= 0.0
         dx, dy = x - disc_x, y - disc_y
@@ -1120,7 +1126,6 @@ def _grown_side_trees(build: _Build) -> _SideTreesOfTheEye:
         build.lumen,
         _tree_rule(p),
         outline=ends_on,
-        rank=np.arange(len(drawn.x)),
     )
     has_parent, above = forest.parent >= 0, np.maximum(forest.parent, 0)
     from_x = np.where(has_parent, forest.x[above], forest.port_x[forest.tree])
@@ -1255,10 +1260,9 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
     of_box.set_side_trees(forest.x, forest.y, of_eye.from_x, of_eye.from_y, _TAKE_OFF_PASSES)
 
     without_foot = (parent < 0) & ~first
-    in_such_a_part = np.zeros(len(x), dtype=bool)
-    for number, above in enumerate(parent.tolist()):
-        # a parent stands before its children
-        in_such_a_part[number] = without_foot[number] if above < 0 else in_such_a_part[above]
+    top = np.where(parent >= 0, parent, np.arange(len(x)))
+    while not np.array_equal(top, top[top]):
+        top = top[top]
     build.side_trees = _SideTreesOfTheBox(
         node=node,
         upper=upper,
@@ -1273,7 +1277,7 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
             "tree_nodes_kept": int(len(x)),
             "trees_with_a_node_kept": int(len(np.unique(found["tree"]))),
             "parts_without_their_foot": int(without_foot.sum()),
-            "nodes_in_parts_without_their_foot": int(in_such_a_part.sum()),
+            "nodes_in_parts_without_their_foot": int(without_foot[top].sum()),
             "pieces": int(has_piece.sum()),
         },
     )
@@ -1526,7 +1530,9 @@ def _banks_of_the_lines(
     a piece there is no capillary, and its nodes stay banks, on which a line can stand. A
     vessel that arrives at the avascular zone ends on the rim, and the ring lies a little
     outside it: a capillary joins the two, to the nearest node of the ring within 0.03 mm.
-    The depth of the ring is that of the bed.
+    The depth of the ring is that of the bed. An artery keeps the bed free of lines beside it
+    as far as its lumen has it (``fields.BedFields.free_beside_an_artery``), a drawn one as one
+    of a side tree.
     """
     drawn, graph, trees = _made(build.drawn), build.graph, _made(build.side_trees)
     links = standing.links
@@ -1548,10 +1554,24 @@ def _banks_of_the_lines(
     )
     size = np.maximum(np.hypot(towards[:, 0], towards[:, 1]), 1e-9)
     of_the_ring = np.full(len(ring), 0.5 * build.lumen)
+    radius = np.concatenate([drawn.radius, 0.5 * trees.lumen, of_the_ring])
+    # the piece that ends at a node, from the side of the root: the drawn nodes are the first
+    # of the graph
+    bank_of_node = np.arange(len(graph.x))
+    bank_of_node[trees.node] = len(drawn.x) + np.arange(len(trees.x))
+    parent = np.full(len(x), -1, dtype=np.int64)
+    parent[drawn.a] = drawn.b
+    parent[len(drawn.x) : solid] = np.where(
+        trees.upper >= 0, bank_of_node[np.maximum(trees.upper, 0)], -1
+    )
+    free, arteries = np.zeros(len(x)), np.flatnonzero(kind == ARTERY)
+    free[arteries] = _made(build.fields).free_beside_an_artery(
+        x[arteries], y[arteries], radius[arteries]
+    )
     banks = lines.Banks(
         x=x,
         y=y,
-        radius=np.concatenate([drawn.radius, 0.5 * trees.lumen, of_the_ring]),
+        radius=radius,
         depth=np.concatenate(
             [drawn.depth, graph.depth[trees.node], np.full(len(ring), np.nan)]
         ),
@@ -1561,6 +1581,8 @@ def _banks_of_the_lines(
         tip=np.concatenate(
             [np.zeros(len(drawn.x), bool), trees.ends, np.zeros(len(ring), bool)]
         ),
+        parent=parent,
+        free=free,
     )
     number = np.full(len(standing.xy), -1, dtype=np.int64)
     number[ring] = solid + np.arange(len(ring))
@@ -2364,12 +2386,11 @@ def _plain(value: Any) -> Any:
 
 def _chain_of_the_ring(build: _Build) -> np.ndarray:
     """The nodes of the chain of the terminal ring, (n, 2), each where the waviness of
-    the tissue puts it: the label of the avascular zone. The chain is laid by a rule of
-    the eye, one node about every ``step`` of the declared outline and ``ring_offset``
-    outside it, so every field can write all of it. In a field with side trees the nodes of
-    the ring are nodes of the bed in lines and take ``line_waviness`` of the share of the
-    waviness that a node of a grown bed takes, and the chain has all of them, also where the
-    ring has a gap."""
+    the tissue puts it. The chain is laid by a rule of the eye, one node about every
+    ``step`` of the declared outline and ``ring_offset`` outside it, so every field can
+    write all of it. In a field with side trees the nodes of the ring are nodes of the bed
+    in lines and take ``line_waviness`` of the share of the waviness that a node of a grown
+    bed takes, and the chain has all of them, also where the ring has a gap."""
     of_box, plan, p = _made(build.fields), _made(build.plan), build.params
     outline = of_box.outline
     around = np.hypot(*(outline - np.roll(outline, 1, axis=0)).T).sum()
@@ -2383,6 +2404,34 @@ def _chain_of_the_ring(build: _Build) -> np.ndarray:
     wave_x, wave_y = plan.warp(x, y)
     amplitude = _UM * p["warp_um"]
     return np.column_stack([x + amplitude * share * wave_x, y + amplitude * share * wave_y])
+
+
+def _outline_of_the_zone(build: _Build, stay: np.ndarray) -> np.ndarray:
+    """The label of the avascular zone, the points (n, 2) of a closed polygon.
+
+    Without side trees it is the chain of the terminal ring. In a field with side trees the
+    ring has gaps, through which the zone goes on as far as the lines behind them. There
+    the label is the innermost closed way about the fovea of all vessels that ``stay`` in
+    the built box, drawn or not and of whatever bed, as they lie in the plane: where two of
+    them cross, the way turns from the one to the other. Inside it lies only what hangs into
+    the zone from one place of that way, as the end of a vessel that arrives, which passes
+    the ring, and the capillary that ties it back to the ring: some micrometres of vessel.
+    Where the built box holds no closed way it is the chain as well."""
+    chain = _chain_of_the_ring(build)
+    if build.side_trees is None:
+        return chain
+    course, pieces = _made(build.courses), np.flatnonzero(stay)
+    a, b = course.a[pieces], course.b[pieces]
+    # a closed way is the innermost whatever lies farther out than it
+    reach = float(np.hypot(*chain.T).max()) + _BEYOND_THE_RING
+    near = np.hypot(course.x, course.y) < reach
+    a, b = a[near[a] & near[b]], b[near[a] & near[b]]
+    longest = np.hypot(course.x[a] - course.x[b], course.y[a] - course.y[b]).max(initial=0.0)
+    x, y, a, b, _, _ = beds.resolve_crossings(
+        course.x, course.y, a, b, float(longest), _CUTS_OF_A_PIECE
+    )
+    way, _ = beds.way_about_the_origin(x, y, a, b)
+    return np.column_stack([x[way], y[way]]) if len(way) else chain
 
 
 def _layer_grid(build: _Build) -> dict[str, np.ndarray]:
@@ -2401,9 +2450,10 @@ def _layer_grid(build: _Build) -> dict[str, np.ndarray]:
     return grid
 
 
-def _description(build: _Build, saves_the_ring: bool) -> dict[str, Any]:
+def _description(build: _Build, outline: np.ndarray | None) -> dict[str, Any]:
     """The description of the network of a field: the keys of the format, and under
-    ``drawn`` the rule by which its drawn vessels were taken from the node table."""
+    ``drawn`` the rule by which its drawn vessels were taken from the node table.
+    ``outline`` is the label of the avascular zone, None for a network without one."""
     plan, drawn, of_box = _made(build.plan), _made(build.drawn), _made(build.fields)
     layers, p = build.layers, build.params
     degrees = np.arange(0, 360, interchange.OUTLINE_STEP_DEGREES)
@@ -2436,7 +2486,7 @@ def _description(build: _Build, saves_the_ring: bool) -> dict[str, Any]:
         "traits": _plain(dict(layers.traits)),
         "roles": list(interchange.ROLES),
         "avascular_zone": {
-            "outline_mm": _chain_of_the_ring(build).tolist() if saves_the_ring else None,
+            "outline_mm": None if outline is None else outline.tolist(),
             "ring_outline_deg_mm": [[int(d), float(r)] for d, r in zip(degrees, declared)],
             "smooth_outline_deg_mm": [[int(d), float(r)] for d, r in zip(degrees, smooth)],
             "moved_by_vessels": None,
@@ -2664,12 +2714,8 @@ def _network(build: _Build) -> _Build:
     segments = segments.astype(interchange.SEGMENT_COLUMNS)
 
     saves_the_ring = bool((segments["role"].to_numpy() == interchange.RING_ROLE).any())
-    build.result = (
-        nodes,
-        segments,
-        _description(build, saves_the_ring),
-        _layer_grid(build),
-    )
+    outline = _outline_of_the_zone(build, stay) if saves_the_ring else None
+    build.result = (nodes, segments, _description(build, outline), _layer_grid(build))
     return build
 
 

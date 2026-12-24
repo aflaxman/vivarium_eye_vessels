@@ -144,7 +144,6 @@ import math
 import operator
 from collections.abc import Callable, Hashable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from numbers import Real
 from types import MappingProxyType
 from typing import Any, NamedTuple, TypeVar
 
@@ -152,7 +151,7 @@ import numpy as np
 import pandas as pd
 
 from vivarium_eye_vessels.octa import raster
-from vivarium_eye_vessels.octa.presets import Preset
+from vivarium_eye_vessels.octa.presets import Preset, _is_number
 from vivarium_eye_vessels.octa.surfaces import (
     Surfaces,
     flat,
@@ -1130,11 +1129,6 @@ def _first(wrong: np.ndarray, things: str) -> tuple[int, str]:
     """The first row that is wrong and, if there are more, how many there are, in words."""
     rows = np.flatnonzero(wrong)
     return int(rows[0]), (f" ({len(rows)} such {things})" if len(rows) > 1 else "")
-
-
-def _is_number(value: Any) -> bool:
-    """Whether a value is a number, which a truth value is not."""
-    return isinstance(value, Real) and not isinstance(value, (bool, np.bool_))
 
 
 def _is_place(value: Any) -> bool:

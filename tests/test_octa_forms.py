@@ -91,7 +91,6 @@ from vivarium_eye_vessels.octa.presets import (
 from vivarium_eye_vessels.octa.randomise import QUIET, Acquisition
 from vivarium_eye_vessels.octa.scene import Scene, build_scene
 from vivarium_eye_vessels.octa.surfaces import from_layer_grid
-from vivarium_eye_vessels.vnv import octa_measures as om
 
 # A smaller pattern than that of the helpers: 40 A-scans a side, 10 um apart.
 TINY = {"field_mm": 0.4, "a_scans": 40, "b_scans": 40, "export_pixels": 40}
@@ -1305,19 +1304,62 @@ def test_the_unit_of_a_picture_follows_no_form() -> None:
         assert presets.plateau_gain(with_every_form(device)) == presets.plateau_gain(device)
 
 
-def test_the_records_of_the_forms_are_those_that_the_module_lists() -> None:
-    """What a digest leaves out is every field of a record with a default, but for the
-    scale of a noise zone that grows with the tissue, which is a form of before: a new
-    field with a default is a decision that is made in the list."""
-    left_out = {
-        (record.__name__, field.name)
-        for record in (Preset, SlabRule, Noise, presets.Display, presets.Motion, Gaps)
+def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off() -> None:
+    """``FORMS`` lists the forms of a preset once. Every place of the table is one of a
+    preset, with the name of the form at its end; and a form that is off by default has
+    in the table the default of its field. A field of a record with a default is such a
+    form, but for the scale of a noise zone that grows with the tissue, which every
+    preset holds: a new field with a default is a decision that is made in the table.
+    ``forms_of`` reads a preset by the places, one value for every slab and for both
+    zones of the noise, and a digest leaves out what stands at its default."""
+    records = {
+        "": Preset,
+        "noise.*.": Noise,
+        "slabs.*.": SlabRule,
+        "motion.": presets.Motion,
+        "display.": presets.Display,
+    }
+    fields = {
+        before + field.name: field.default
+        for before, record in records.items()
         for field in dataclasses.fields(record)
-        if field.default is not dataclasses.MISSING
     }
-    listed = {
-        (record.__name__, name)
-        for record, names in presets._LEFT_OUT_OF_A_DIGEST.items()
-        for name in names
+    table = {form.place: form.default for form in presets.FORMS.values()}
+    assert len(table) == len(presets.FORMS) == 14 and set(table) <= set(fields)
+    assert [place.split(".")[-1] for place in table] == list(presets.FORMS)
+    of_before = {place for place in table if table[place] is dataclasses.MISSING}
+    assert {place: table[place] for place in table if place not in of_before} == {
+        place: default
+        for place, default in fields.items()
+        if default is not dataclasses.MISSING and place != "noise.*.scale_per_um"
     }
-    assert left_out - listed == {("Noise", "scale_per_um")} and not listed - left_out
+    assert presets.OFF_BY_DEFAULT == tuple(
+        name for name, form in presets.FORMS.items() if form.place not in of_before
+    )
+    assert set(presets.OFF_BY_DEFAULT) == set(forms_that_are_off(PRESETS["plex_3mm"]))
+    assert all(field.default is dataclasses.MISSING for field in dataclasses.fields(Gaps))
+
+    device = with_every_form(small("plex_3mm"))
+    zones = tuple(
+        dataclasses.replace(zone, scale_per_um=scale)
+        for zone, scale in zip(device.noise, (0.01, 0.02))
+    )
+    device = dataclasses.replace(device, noise=zones)
+    read = presets.forms_of(device)
+    assert list(read) == list(presets.FORMS)
+    assert read["scale_per_um"] == (0.01, 0.02) and read["gaps"] == dataclasses.asdict(
+        device.gaps
+    )
+    assert read["fade"] == {name: rule.fade for name, rule in device.slabs.items()}
+    for name in ("drift_um", "drift_even", "drift_back"):
+        assert read[name] == getattr(device.motion, name)
+    for name in ("background_most", "background_wide"):
+        assert read[name] == getattr(device.display, name)
+    for name in ("look_law", "speckle_pairs", "looks_rule", "speckle_depth_um", "looks_max"):
+        assert read[name] == getattr(device, name)
+    assert read["tail_by_calibre_um"] == device.tail_by_calibre_um
+    assert presets.forms_of(PRESETS["plex_3mm"])["gaps"] is None
+    # the words of a form go on after its name, in every document that lists the forms
+    for name, form in presets.FORMS.items():
+        assert re.match(r"(is|says|gives|lets) ", form.words), name
+        assert not form.words.endswith("."), name

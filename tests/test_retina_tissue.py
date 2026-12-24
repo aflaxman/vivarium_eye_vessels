@@ -30,7 +30,7 @@ GOLDEN = 0x9E3779B97F4A7C15
 
 # The uses of the hashes, each with its number: the five of the layer model, then those
 # of the pattern of the capillary beds under the numbers with which it was built and
-# measured, then the 15 of a field with side trees, of its bed in lines and of the trees.
+# measured, then the 14 of a field with side trees, of its bed in lines and of the trees.
 THE_STREAMS = dict(
     traits=0,
     ring_noise=1,
@@ -70,7 +70,6 @@ THE_STREAMS = dict(
     nfl_capillary=52011,
     nfl_wave=52012,
     line_noise=52040,
-    line_lean=52041,
     line_edge=52042,
     line_wander=52043,
     line_patch=52044,
@@ -90,7 +89,6 @@ THE_STREAMS = dict(
 # and the others of the bed that is laid in lines between them.
 OF_THE_SIDE_TREES = (
     "line_noise",
-    "line_lean",
     "line_edge",
     "line_wander",
     "line_patch",
@@ -105,8 +103,9 @@ OF_THE_SIDE_TREES = (
     "side_tree_node",
     "line_left_out",
 )
-# The numbers of an earlier generator of side trees, which are not given out again.
-GIVEN_UP = (52020, 52021, 52022, 52023, 52024)
+# The numbers of an earlier generator of side trees, and that of a use which the lines had,
+# which are not given out again.
+GIVEN_UP = (52020, 52021, 52022, 52023, 52024, 52041)
 # The table as the module has it, read before any test lists a use of its own.
 THE_TABLE_OF_THE_MODULE = dict(tissue.STREAMS)
 # The uses of an earlier design of the beds, when a stream had the number of its place in
@@ -1649,18 +1648,19 @@ def test_nothing_advances_a_generator() -> None:
 
 def test_the_streams_are_the_listed_uses_with_their_numbers() -> None:
     """Name for name and number for number, in the order of the numbers, and no number
-    twice: two uses under one number would share every random number. The 15 uses of a
+    twice: two uses under one number would share every random number. The 14 uses of a
     field with side trees stand last, under numbers above every other: the 37 uses that
-    the table had before them are the uses that they were. The five numbers of an earlier
-    generator of side trees are those of no use."""
+    the table had before them are the uses that they were. The six numbers that were given
+    up are those of no use."""
     assert THE_TABLE_OF_THE_MODULE == THE_STREAMS
     assert list(THE_TABLE_OF_THE_MODULE) == list(THE_STREAMS)
     numbers = list(THE_TABLE_OF_THE_MODULE.values())
-    assert len(numbers) == len(set(numbers)) == 52
+    assert len(numbers) == len(set(numbers)) == 51
     assert numbers == sorted(numbers)
     assert all(type(number) is int for number in numbers)
     assert tuple(THE_TABLE_OF_THE_MODULE)[37:] == OF_THE_SIDE_TREES
-    assert numbers[37:] == list(range(52040, 52055)) and numbers[36] == 52012
+    of_side_trees = [n for n in range(52040, 52055) if n not in GIVEN_UP]
+    assert numbers[37:] == of_side_trees and numbers[36] == 52012
     assert not set(GIVEN_UP) & set(numbers)
     # what a test lists for itself is gone with the test: the table is the module's
     assert set(tissue.STREAMS) - set(THE_USES_OF_THE_TESTS) == set(THE_STREAMS)

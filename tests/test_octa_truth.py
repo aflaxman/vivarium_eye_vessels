@@ -53,7 +53,6 @@ from octa_helpers import (
     planted,
     roles,
     scan_with,
-    sloped_layer_grid,
     strip,
     traced_peak,
     vessel,
@@ -2293,16 +2292,45 @@ def test_shown_is_0_where_a_volume_left_no_flow() -> None:
             truth.shown(
                 one, Shot(shot.images, shot.linear, shot.clean, shot.raw, record), -4, 64
             )
-    with pytest.raises(ValueError, match="does not say how its scan read"):
+    with pytest.raises(ValueError, match="does not say how its scan read.*NoneType"):
         truth.shown(one, None, -4, 64)  # type: ignore[arg-type]
-    with pytest.raises(ValueError, match="are not the 2 of the preset"):
-        truth.shown(two, shot, -4, 64)
+    record = {**shot.record, "volumes": shot.record["volumes"] * 2}
+    with pytest.raises(ValueError, match="are not the 1 of the preset"):
+        truth.shown(one, Shot(shot.images, shot.linear, shot.clean, shot.raw, record), -4, 64)
     # nor is a shift that the bytes of a file of a scan do not hold
     far = [dict(volume) for volume in shot.record["volumes"]]
     far[0]["shift_px"] = np.full((A_SCANS, A_SCANS, 2), 128)
     record = {**shot.record, "volumes": far}
     with pytest.raises(ValueError, match="a shift of more than 127 fine pixels"):
         truth.shown(one, Shot(shot.images, shot.linear, shot.clean, shot.raw, record), -4, 64)
+
+
+def test_a_shot_of_another_scene_says_nothing_of_what_was_shown() -> None:
+    """What a scan could show is read from the cells of a scene by the record of a shot of
+    it. The shot of another scene is refused by what it differs in, whether it has another
+    preset, another field, other vessels or another eye."""
+    nodes, segments, meta, grid = the_eye()
+    surfaces, device = from_layer_grid(grid), preset("plex_3mm", **PATTERN)
+    shot = a_shot("plex_3mm", True)
+    x_mm, y_mm = CENTRE
+    others = {
+        "made with the preset 'plex_3mm', and the scene has 'angiovue_6mm_hd'": the_scene(
+            "angiovue_6mm_hd"
+        ),
+        "its field lies about": build_scene(
+            nodes, segments, meta, surfaces, device, (x_mm + 0.01, y_mm)
+        ),
+        "its network has other vessels in the field": build_scene(
+            nodes, segments.assign(radius=1.1 * segments["radius"]), meta, surfaces, device
+        ),
+        f"of the seed {meta['seed']}, and that of the scene of the seed 99": build_scene(
+            nodes, segments, {**meta, "seed": 99}, surfaces, device
+        ),
+    }
+    for said, other in others.items():
+        for asked in (truth.shown, truth.shown_beyond):
+            with pytest.raises(ValueError, match=f"not a scan of this scene: .*{said}"):
+                asked(other, shot, -4, 64)
 
 
 def test_an_a_scan_that_read_beside_the_field_is_counted() -> None:

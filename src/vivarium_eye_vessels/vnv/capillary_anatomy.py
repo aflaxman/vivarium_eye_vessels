@@ -101,6 +101,7 @@ from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
     bed_params,
+    beds,
     interchange,
     whatever_numpy_reports,
 )
@@ -1960,68 +1961,11 @@ def declared_zone(net: Network) -> dict[str, Any]:
 
 def _way_about_the_fovea(net: Network, pieces: np.ndarray) -> np.ndarray:
     """Of the chosen pieces, those on a closed way that winds once about the foveal
-    centre: the innermost such way, found by walking along the pieces that border the
-    region about the centre. All False where the pieces hold no such way."""
-    on_the_way = np.zeros(net.piece_count, dtype=bool)
-    index = np.flatnonzero(pieces)
-    if len(index) == 0:
-        return on_the_way
-    xa, ya, xb, yb = (
-        net.x[net.a[index]],
-        net.y[net.a[index]],
-        net.x[net.b[index]],
-        net.y[net.b[index]],
-    )
-    # the pieces that cross the half line from the centre towards +x, the nearest first
-    crosses = (ya <= 0) != (yb <= 0)
-    at = xa - ya * (xb - xa) / np.where(crosses, yb - ya, 1.0)
-    first = np.flatnonzero(crosses & (at > 0))
-    first = first[np.argsort(at[first], kind="stable")]
-    around: dict[int, list[tuple[float, int, int]]] = {}
-    for piece, a, b in zip(index.tolist(), net.a[index].tolist(), net.b[index].tolist()):
-        for node, other in ((a, b), (b, a)):
-            towards = float(
-                np.arctan2(net.y[other] - net.y[node], net.x[other] - net.x[node])
-            )
-            around.setdefault(node, []).append((towards, other, piece))
-    for branches in around.values():
-        branches.sort()
-    tried: set[int] = set()
-    for k in first.tolist():
-        piece = int(index[k])
-        if piece in tried:
-            continue
-        # upward across the half line, the centre on the left; at every node the way
-        # goes on along the next piece clockwise, so that it keeps to one region
-        node, onward = (
-            (int(net.a[piece]), int(net.b[piece]))
-            if yb[k] > ya[k]
-            else (int(net.b[piece]), int(net.a[piece]))
-        )
-        begun = (node, onward, piece)
-        walked: list[int] = []
-        turned = 0.0
-        here = begun
-        for _ in range(2 * len(index) + 2):
-            node, onward, piece = here
-            walked.append(piece)
-            turned += float(
-                np.arctan2(
-                    net.x[node] * net.y[onward] - net.y[node] * net.x[onward],
-                    net.x[node] * net.x[onward] + net.y[node] * net.y[onward],
-                )
-            )
-            branches = around[onward]
-            came = next(n for n, branch in enumerate(branches) if branch[2] == piece)
-            _, further, along = branches[came - 1]
-            here = (onward, further, along)
-            if here == begun:
-                break
-        tried.update(walked)
-        if round(turned / (2.0 * np.pi)) == 1:
-            times = np.bincount(walked, minlength=net.piece_count)
-            on_the_way[times == 1] = True
-            break
+    centre: the innermost such way (``beds.way_about_the_origin``). All False where the
+    pieces hold no such way."""
+    index, on_the_way = np.flatnonzero(pieces), np.zeros(net.piece_count, dtype=bool)
+    _, way = beds.way_about_the_origin(net.x, net.y, net.a[index], net.b[index])
+    on_the_way[index[way]] = True
     return on_the_way
 
 

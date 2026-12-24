@@ -11,7 +11,9 @@ vessels and the fields of the box (``fields``), the three beds grown from those 
 drawn vessels (``nerve_fibre``). The order in which the modules stand on each other is
 read from their syntax trees, the module of the places (``places``) and that of a field
 (``capillaries``) among them, and so is what stands apart from all of them: the modules
-that make the eye of a seed, its node table and a dataset import none. The module of the
+that make the eye of a seed, its node table and a dataset import none. The first of them
+(``doors``) knows of nothing: it says what the numbers of a rule may be, for the two rules
+of a field with side trees. The module of the
 side trees (``side_trees``) and that of a bed in lines (``lines``) stand in that order
 between the growth of a bed and the plan of an eye, and of the package the module of a
 field alone imports the two: a field is built with side trees, and with its superficial
@@ -75,6 +77,7 @@ FEEDING, DRAINING = 2, 1
 # The modules of the beds in the order in which they stand on each other, and what each
 # imports of the others: no module imports one below it.
 ORDER = (
+    "doors",
     "tissue",
     "layers",
     "hemo",
@@ -90,14 +93,15 @@ ORDER = (
     "capillaries",
 )
 IMPORTS = {
+    "doors": set(),
     "tissue": set(),
     "layers": {"tissue"},
     "hemo": set(),
     "interchange": set(),
     "bed_params": set(),
     "beds": {"tissue"},
-    "side_trees": {"tissue"},
-    "lines": {"tissue", "beds"},
+    "side_trees": {"doors", "tissue"},
+    "lines": {"doors", "tissue", "beds"},
     "wiring": {"tissue", "layers", "bed_params"},
     "fields": {"tissue", "layers", "bed_params", "wiring"},
     "nerve_fibre": {"tissue", "layers", "bed_params", "wiring", "fields"},
@@ -211,8 +215,8 @@ def strings_with(path: Path, word: str) -> list[str]:
 def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() -> None:
     """The module of the side trees stands between the growth of a bed and the plan of
     an eye. Like the growth of a bed it knows nothing of the retina: of the package it
-    imports ``tissue`` alone, in full and nothing beside it, and it makes no random
-    generator and names none.
+    imports ``tissue`` and the door of its rule, in full and nothing beside them, and it
+    makes no random generator and names none.
 
     Of the package the module of a field alone imports it and holds its name as a name:
     a component, a module of the validation or of the instrument and every other module
@@ -227,7 +231,11 @@ def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() 
     docstring of ``retina`` does."""
     assert ORDER.index("beds") < ORDER.index("side_trees") < ORDER.index("wiring")
     path = Path(retina.__file__).with_name("side_trees.py")
-    assert from_the_package(path) == {f"{retina.__name__}.tissue"}
+    assert from_the_package(path) == {
+        f"{retina.__name__}.doors.Door",
+        f"{retina.__name__}.doors.as_float",
+        f"{retina.__name__}.tissue",
+    }
     tree = ast.parse(path.read_text(encoding="utf-8"))
     names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
     names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
@@ -270,7 +278,7 @@ def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() 
     of_the_trees = [
         name for name in bed_params.PARAMS if name.startswith(("side_tree", "line_"))
     ]
-    assert len(of_the_trees) == 160 and "side_trees" in of_the_trees
+    assert len(of_the_trees) == 159 and "side_trees" in of_the_trees
     for module in ("places", "fields"):
         source = Path(retina.__file__).with_name(f"{module}.py")
         for name in of_the_trees:
@@ -280,13 +288,15 @@ def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() 
 def test_a_bed_in_lines_knows_of_the_growth_of_a_bed_and_a_field_alone_lays_one() -> None:
     """The module of a bed in lines stands on the growth of a bed, whose record of a bed
     it fills and whose strands and ways it reads, and on the tissue: of the package it
-    imports the two and nothing beside them, and it makes no random generator and names
-    none. Of the package the module of a field alone imports it, and no string of a
-    source is the name by which it could be loaded."""
+    imports the two and the door of its rule and nothing beside them, and it makes no
+    random generator and names none. Of the package the module of a field alone imports
+    it, and no string of a source is the name by which it could be loaded."""
     assert ORDER.index("beds") < ORDER.index("lines") < ORDER.index("wiring")
     path = Path(retina.__file__).with_name("lines.py")
     assert from_the_package(path) == {
         f"{retina.__name__}.beds",
+        f"{retina.__name__}.doors.Door",
+        f"{retina.__name__}.doors.as_float",
         f"{retina.__name__}.tissue",
         f"{retina.__name__}.tissue.Box",
     }

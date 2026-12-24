@@ -1476,7 +1476,7 @@ def _left_of_volumes(
     the scan makes of the flow there, is above 0."""
     grid, preset = scene.grid, scene.preset
     shape = (grid.a_scans, grid.a_scans)
-    of_volumes = record.get("volumes") if isinstance(record, Mapping) else None
+    of_volumes = record.get("volumes")
     if not isinstance(of_volumes, (list, tuple)) or len(of_volumes) != preset.volumes:
         raise ValueError(
             _not_said(
@@ -1532,6 +1532,16 @@ def _left_of_volumes(
         left = of_b_scans[:, None] if number == 0 else of_b_scans[None, :]
         made.append((shift, of_reflectance * left > 0.0))
     return made
+
+
+def _record_of(scene: Scene, shot: Shot) -> Mapping[str, Any]:
+    """The record of a shot of a scene; ``ValueError`` for what has none and for a shot
+    that is no scan of the scene (``acquire.check_shot``)."""
+    record = getattr(shot, "record", None)
+    if not isinstance(record, Mapping):
+        raise ValueError(_not_said(f"what is given for it is a {type(record).__name__}"))
+    acquire.check_shot(scene, shot)
+    return record
 
 
 def _beam_of(record: Mapping[str, Any]) -> float:
@@ -1597,12 +1607,13 @@ def shown(scene: Scene, shot: Shot, first_cell: int, cells: int) -> dict[str, np
 
     It is the instrument's and follows a preset: computed from the cells of the scene
     (level tubes), not from the true tubes, and 1 beside a vessel as far as the beam
-    reaches. The scene of a network of before the exchange format is refused, and so
-    is a record that does not say how its scan read.
+    reaches. The scene of a network of before the exchange format is refused, and so is
+    a shot of another scene, by what it differs in, and a record that does not say how
+    its scan read.
     """
     _refuse_legacy(scene, "The cells that a scan could show")
     first_cell, cells = _axis_numbers(first_cell, cells)
-    record = getattr(shot, "record", None)
+    record = _record_of(scene, shot)
     of_volumes = _left_of_volumes(scene, record)
     beam_um = _beam_of(record)
     could = np.zeros((cells, scene.grid.a_scans, scene.grid.a_scans), dtype=bool)
@@ -1628,12 +1639,11 @@ def shown_beyond(scene: Scene, shot: Shot, first_cell: int, cells: int) -> int:
     it. Counted are the voxels, a depth cell at an A-scan, for which that holds in at
     least one volume of the scan, by the rule of :func:`shown`. It is 0 for a scene
     whose cells with lumen all lie on the axis, as nearly every scene has them, and
-    then no cell is read. The scene of a network of before the exchange format is
-    refused, and so is a record that does not say how its scan read.
+    then no cell is read. Refused is what :func:`shown` refuses.
     """
     _refuse_legacy(scene, "The cells that a scan could show")
     first_cell, cells = _axis_numbers(first_cell, cells)
-    record = getattr(shot, "record", None)
+    record = _record_of(scene, shot)
     of_volumes = _left_of_volumes(scene, record)
     beam_um = _beam_of(record)
     of_scene = scene.grid.k_top + np.flatnonzero(scene.occupied)

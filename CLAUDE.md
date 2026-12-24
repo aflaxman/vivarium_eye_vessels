@@ -20,11 +20,11 @@ The model that the package held before is in the git history (last complete at c
 ### Tests
 ```bash
 pip install -e ".[dev]"               # the package in place, with pytest, black and isort
-pytest                                # all tests (5373): about an hour on four cores that other jobs share
+pytest                                # all tests (5431): about an hour on four cores that other jobs share
 pytest tests/test_retina_engine.py    # one file
-pytest tests/test_octa_*.py tests/test_vnv_octa_*.py   # the OCTA instrument and its measures (2132): half an hour
+pytest tests/test_octa_*.py tests/test_vnv_octa_*.py   # the OCTA instrument and its measures (2142): half an hour
 ```
-- As one process the suite holds up to 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (448 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (2793 tests). `tests/test_documents.py` collects the three as they stand here.
+- As one process the suite holds up to 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (448 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (2841 tests). `tests/test_documents.py` collects the three as they stand here.
 - After a change run the file of the module (`tests/test_<package>_<module>.py`), the seams (`tests/test_retina_bed_modules.py`, `tests/test_octa_package.py`) and `tests/test_documents.py`; before it is handed on, all.
 - No test downloads anything, opens a window or writes into the data directory (`~/.cache/vivarium_eye_vessels`, or `VEV_DATA_DIR`). About 140 tests need data that is not distributed (the HRF masks, the networks of `octa_gate/` and `capillary_networks/`, the reference of the beds in `capillary_reference/`) and are skipped without it, each with its reason; those that run the prototype also need `networkx`, which the package does not require. The suite passes with an empty data directory, as the build runs it.
 - Vivarium sets numpy to raise for the whole process when it is imported, underflow included, and pytest imports every test file before it runs one. Code that means 0 or NaN where numpy would raise wraps that arithmetic in `np.errstate`. The test files of the instrument, of the side trees and of the lines set numpy to raise for themselves (`numpy_raises`); another file that passes alone can fail in a run of all.
@@ -61,8 +61,9 @@ Paths are under `src/vivarium_eye_vessels/`. The docstrings of `retina/__init__.
 - `network.py`: works on the node table: `generate(seed)`, files, voxel volume, provenance.
 - `dataset.py`: `vessel_dataset`: tables and masks of finished eyes.
 
-Thirteen build the beds of a field. They stand on each other in this order, and none imports one below it (`tests/test_retina_bed_modules.py` reads the imports):
+Fourteen build the beds of a field. They stand on each other in this order, and none imports one below it (`tests/test_retina_bed_modules.py` reads the imports):
 
+- `doors.py`: what the numbers of a rule may be; it knows nothing of vessels.
 - `tissue.py`: random numbers that are fixed in the tissue of an eye: hashes, jittered lattices, smooth noise, and `STREAMS`, a number for every use.
 - `layers.py`: the layers of the retina of one eye, its avascular zone, where each bed lies and how much of it is asked for, the depth of a drawn vessel.
 - `hemo.py`: viscosity, Poiseuille's law, the pressures of a network.
@@ -138,12 +139,12 @@ Thirteen build the beds of a field. They stand on each other in this order, and 
 
 **The instrument** (`docs/model.md`, 13).
 
-- *Every number has its evidence* (13.3): `presets.EVIDENCE`, `presets.RANDOMISER_EVIDENCE`, `randomise.EVIDENCE`, `labels.POLICY_EVIDENCE`. An entry begins with its kind (P published, D derived, F read or fitted on real pictures, E a start value from an experiment, A assumed) and names the set, the part and the statistic. No number of a preset changes without a fit that returned it together with the numbers that it depends on, and no form is switched alone. The numbers of `plex_3mm_matched` belong to the vessels with side trees with which they were found. A preset is code: it reads no file, and importing `octa` opens none.
+- *Every number has its evidence* (13.3): `presets.EVIDENCE`, `presets.RANDOMISER_EVIDENCE`, `randomise.EVIDENCE`, `labels.POLICY_EVIDENCE`. An entry begins with its kind (P published, D derived, F read or fitted on real pictures, E a start value from an experiment, A assumed) and names the set, the part and the statistic. No number of a preset changes without a fit that returned it together with the numbers that it depends on, and no form is switched alone. The forms stand in one table, `presets.FORMS`. The numbers of `plex_3mm_matched` belong to the vessels with side trees with which they were found. A preset is code: it reads no file, and importing `octa` opens none.
 - *A seed is one scan* (13.6). Streams are numbered once, in `randomise.STREAMS` and `dataset.DATASET_STREAMS`. `randomise.draw` makes every draw first, in a fixed order; a new draw goes to its end. A seed is the same scan, only weaker, at every `amount` and `motion`. No global generator is read.
-- *One convention for a displacement* (13.5). `motion.shifts` is the one place where a shift is computed: an A-scan with the shift (sx, sy) reads sx fine columns to the right of its place and sy fine rows above it, and the picture, the labels and what a scan could show take that array.
+- *One convention for a displacement* (13.5). `motion.shifts` is the one place where a shift is computed: an A-scan with the shift (sx, sy) reads sx fine columns to the right of its place and sy fine rows above it, and the picture, the labels and what a scan could show take that array. A shot of another scene is refused (`acquire.check_shot`).
 - *A scene is never changed*, and no result depends on what it keeps for later scans or when it lets go of it (13.4).
 - *Nothing takes memory or time without bound.* A value with which the instrument would is refused by its name before an array is made. A data set takes at most 512 A-scans a side and pictures of 1,024 pixels, the bounds at which two tests hold a whole scene under 2 GB (13.11).
-- *Labels* (13.7) are drawn from the network and the record of the shot. `visible_<slab>` is the most that a scan can show and is never called what a grader draws; the labels that imitate graders are the policies, records that no function names.
+- *Labels* (13.7) are drawn from the network and the record of the shot. `visible_<slab>` is the most that a scan can show and is never called what a grader draws, and is of the picture before its display; the labels that imitate graders are the policies, records that no function names.
 - *The truth in depth* (13.12) is the rule of the tubes applied to the network, whatever the preset; what the depth cells hold (`cells/`) and what a scan could show (`shown/`) are the instrument's and never called truth. Faults of depth are counted, not mended.
 - What pictures, labels and truth are known not to show is listed with its size in 13.7 and 13.10 and in `dataset.KNOWN_MISSES`; a limit that is found is added there. Whatever hands pictures of a preset on says that, and what `presets.NOT_CLAIMED` has for the preset.
 

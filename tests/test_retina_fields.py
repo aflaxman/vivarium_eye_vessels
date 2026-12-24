@@ -1273,6 +1273,51 @@ def test_the_sleeves_of_a_grown_eye_are_those_of_the_rule(
     assert ((factors["b"] > 0) & (factors["b"] < 1)).any()
 
 
+def test_the_zone_that_a_bed_in_lines_keeps_free_beside_an_artery(
+    eye: wiring.EyePlan,
+    fovea: tuple[fields.Drawn, fields.BedFields],
+    nerve_head: tuple[fields.Drawn, fields.BedFields],
+) -> None:
+    """In a field with side trees the lines keep away from an artery by the sleeve that its
+    lumen has, told as a width beyond the wall: (radius + clearance) x a x f less the radius,
+    and nothing where that is not more than 2 um. How deep the vessel lies does not matter,
+    nor whether it is a twig: at the nodes of the drawn vessels it is the sleeve less the
+    radius wherever these two take nothing from the sleeve, and an artery of 20 um that rides
+    high above the sheet, which has no sleeve, has a whole zone. It is asked for any lumen at
+    any place, as an artery of a side tree is: nothing up to 12 um and all of the clearance
+    from 20 um on, away from the avascular zone."""
+    free_zone = UM * eye.layers.traits["free_zone"]
+    for (drawn, bed_fields), near_fovea in ((fovea, True), (nerve_head, False)):
+        found = bed_fields.free_beside_an_artery(drawn.x, drawn.y, drawn.radius)
+        _, factors = sleeves_by_the_rule(eye, drawn, near_fovea)
+        by_lumen = np.clip((2000.0 * drawn.radius - 12.0) / 8.0, 0.0, 1.0)
+        reach = (drawn.radius + factors["clearance"]) * by_lumen * factors["f"]
+        beyond = reach - drawn.radius
+        due = np.where(beyond > 0.002, beyond, 0.0)
+        np.testing.assert_allclose(found, due, rtol=1e-11, atol=1e-15)
+        alike = drawn.has_sleeve & (factors["b"] == 1.0) & ~drawn.on_twig
+        assert alike.sum() > 500
+        sleeve = drawn.sleeve[alike] - drawn.radius[alike]
+        np.testing.assert_allclose(found[alike], sleeve, rtol=1e-11)
+    drawn, bed_fields = nerve_head
+    riding = (drawn.vtype == ARTERY) & (2000.0 * drawn.radius >= 20.0) & ~drawn.has_sleeve
+    zone = bed_fields.free_beside_an_artery(
+        drawn.x[riding], drawn.y[riding], drawn.radius[riding]
+    )
+    assert riding.sum() > 20 and zone.min() >= 0.4 * free_zone - 1e-15
+    assert zone.max() <= 1.6 * free_zone + 1e-15
+
+    x, y = places_in((3.0, 5.0, -1.0, 1.0), 200)
+    for lumen, most in ((8.0, 0.0), (12.0, 0.0), (20.0, 1.0), (60.0, 1.0)):
+        zone = bed_fields.free_beside_an_artery(x, y, 0.5 * UM * lumen)
+        assert zone.shape == x.shape
+        assert np.ptp(zone) > 0.5 * free_zone if most else not zone.any()
+    grid = np.meshgrid(x[:7], y[:5])
+    assert bed_fields.free_beside_an_artery(*grid, 0.010).shape == (5, 7)
+    no_sleeves = fields.BedFields(eye, drawn, NERVE_HEAD, {"sleeve_scale": 0.0})
+    assert not no_sleeves.free_beside_an_artery(x, y, 0.020).any()
+
+
 def test_a_place_lies_in_a_sleeve_when_it_is_nearer_than_the_sleeve_of_the_nearest_node(
     eye: wiring.EyePlan, fovea: tuple[fields.Drawn, fields.BedFields]
 ) -> None:
@@ -3240,6 +3285,7 @@ def test_the_module_reads_the_plan_the_layers_and_the_tissue_and_makes_no_genera
         "barrier",
         "rim",
         "in_sleeve",
+        "free_beside_an_artery",
         "axis",
         "set_collecting",
         "set_rim",

@@ -111,7 +111,7 @@ from scipy.spatial import cKDTree
 from vivarium_eye_vessels.octa import acquire as acquisition
 from vivarium_eye_vessels.octa import compose
 from vivarium_eye_vessels.octa import labels as lb
-from vivarium_eye_vessels.octa import motion, raster
+from vivarium_eye_vessels.octa import raster
 from vivarium_eye_vessels.octa.acquire import (
     FAST_AXES,
     Shot,
@@ -689,6 +689,29 @@ def test_a_shot_of_another_scene_is_refused(
     # the display of a scan is no part of the scene
     brighter = acquire(scene_of_eye, 1, dataclasses.replace(CORE, display_gain=1.2))
     assert labels(scene_of_eye, brighter, policies=False)["visible_deep"].any()
+    # with the same beam, the same unit and pictures of the same size a scene can still be
+    # another: in its network, in the place of its field or in its preset
+    nodes, segments, meta = eye
+    display = dataclasses.replace(small().display, white=0.7)
+    for said, other in {
+        "of the eye of the seed 7, and that of the scene of the seed 99": build_scene(
+            nodes, segments, {**meta, "seed": 99}, FLAT, small()
+        ),
+        "its network has other vessels in the field": build_scene(
+            nodes, segments.assign(kind=ARTERY, role=0), meta, FLAT, small()
+        ),
+        "its field lies about .0.0, 0.0. mm, and that of the scene about .0.05, 0.0": (
+            build_scene(*eye, FLAT, small(), (0.05, 0.0))
+        ),
+        "another than that of the scene: display.white .* and 0.7": build_scene(
+            *eye, FLAT, small(display=display)
+        ),
+    }.items():
+        with pytest.raises(ValueError, match=f"not a scan of this scene: .*{said}"):
+            labels(other, shot_of_eye)
+    # and a scene that was built again is the same
+    again = labels(build_scene(*eye, FLAT, small()), shot_of_eye, ["deep"], policies=False)
+    assert again["visible_deep"].any()
 
 
 def test_a_slab_that_the_preset_does_not_have_is_refused(
@@ -724,7 +747,8 @@ def test_a_record_that_does_not_say_what_happened_in_its_scan_is_refused(
     assert shift.shape == (100, 100, 2) and shift.dtype == np.int64 and not shift.any()
     too_far = shift.copy()
     too_far[40, 7] = (0, -33)
-    a_dark_line = {"line": 30, "kind": "dark", "gain": 0.5, "width": 1}
+    a_dark_line = event(30, kind="dark", gain=0.5, width=1)
+    without_a_hold = {key: value for key, value in a_dark_line.items() if key != "hold"}
     in_a_band = record["blink"].copy()
     in_a_band[60:64] = True
     without_a_map = {key: value for key, value in record.items() if key != "doubling_um"}
@@ -753,6 +777,12 @@ def test_a_record_that_does_not_say_what_happened_in_its_scan_is_refused(
             "line_gain": record["line_gain"][:50]
         },
         "its 'reflectance_log10' is no map of the A-scans": {"reflectance_log10": 0.0},
+        "events of its first volume, do not say between which B-scans.*KeyError: 'hold'": {
+            "volumes": [{**first, "events": [without_a_hold]}, second],
+            "line_gain": 1.0 - 0.25 * (np.arange(100)[:, None] == 30) * np.ones((100, 100)),
+        },
+        "its 'strips', or the events.*TypeError": {"strips": None},
+        "its 'strips', or the events.*KeyError: 'line'": {"strips": [{"axis": 0, "hold": 3}]},
         "it has no masks 'replica' by slab": {"replica": None},
         "'removed_flow' of the slab 'deep' is no mask of the A-scans": {
             "removed_flow": {**record["removed_flow"], "deep": record["rise"]}
@@ -899,7 +929,8 @@ def test_a_network_without_a_version_has_no_policy_labels(eye: Tables) -> None:
     without = labels(made, shot, policies=False)
     assert list(without) == list(labels(made, shot, policies={})) and len(without) == 45
     # the network is the little eye: but for the labels of the policies it has its labels
-    of_eye = labels(build_scene(*eye, FLAT, small()), shot, policies=False)
+    of_the_format = build_scene(*eye, FLAT, small())
+    of_eye = labels(of_the_format, acquire(of_the_format, 1, CORE), policies=False)
     assert list(without) == list(of_eye)
     for name, array in without.items():
         assert np.array_equal(array, of_eye[name]), name
@@ -2664,7 +2695,68 @@ def test_a_displaced_b_scan_is_cut_by_the_slab_of_the_place_where_it_stands() ->
 # ----------------------------------------------------------------------------
 # through a scan in which every B-scan moved
 # ----------------------------------------------------------------------------
-def part_by_part(
+def steps_of_a_drift(record: dict[str, Any], rows: list[int], least: float) -> np.ndarray:
+    """How many fine columns further right and fine rows further down every one of some
+    ``rows`` of a scan shows the eye than the one before it, where the drift alone sets
+    the two apart and by fewer than ``least`` along either axis: by the shifts of the
+    first volume and by the lists of its events and of the strips of rows, for every
+    A-scan of every row, and 0 for the first row and behind the last."""
+    shift = record["volumes"][0]["shift_px"]
+    runs = [*record["volumes"][0]["events"]]
+    runs += [one for one in record["strips"] if one["axis"] == 0]
+    breaks = {edge for one in runs for edge in (one["line"], one["line"] + one["hold"])}
+    steps = np.zeros((len(rows) + 1, len(shift), 2), dtype=int)
+    for number, (above, row) in enumerate(zip(rows[:-1], rows[1:]), start=1):
+        if breaks & set(range(above + 1, row + 1)):
+            continue
+        for column in range(len(shift)):
+            (above_x, above_y), (x, y) = shift[above, column], shift[row, column]
+            right, down = above_x - x, y - above_y
+            if max(abs(right), abs(down)) < least:
+                steps[number, column] = right, down
+    return steps
+
+
+def laid_on_a_row(
+    start: np.ndarray,
+    end: np.ndarray,
+    edge: float,
+    step: np.ndarray,
+    below: bool,
+    joins: bool,
+) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    """What a row shows of one straight piece at an edge of its own beside what it reads:
+    the nearer half of what lies between it and the row beyond the edge, laid flat on the
+    row; and where a picture ``joins`` its rows, a line from where the row shows the
+    middle between the two to where the other row shows it. ``step`` is how much further
+    right and down the row beyond the edge shows the eye, all in pixels, and ``below``
+    says that the edge is the lower one of the row."""
+    (ax, ay), (bx, by) = start.tolist(), end.tolist()
+    right, down = step.tolist()
+    half = (-down if below else down) / 2.0
+    middle = edge - down / 2.0
+    found = []
+    if half > 0:
+        low, high = sorted((edge, middle))
+        on_row = np.nextafter(edge, -np.inf) if below else edge
+        if ay == by:
+            if low <= ay <= high:
+                found.append(((ax, on_row), (bx, on_row)))
+        else:
+            first, last = sorted(((low - ay) / (by - ay), (high - ay) / (by - ay)))
+            first, last = max(first, 0.0), min(last, 1.0)
+            if first <= last:
+                ends = (ax + share * (bx - ax) for share in (first, last))
+                found.append(tuple((x, on_row) for x in ends))
+    if joins and (right or down) and ay != by and 0.0 <= (middle - ay) / (by - ay) <= 1.0:
+        column = ax + (middle - ay) / (by - ay) * (bx - ax)
+        of_row, of_other = (min, max) if below else (max, min)
+        there = column + right, of_other(edge, edge + down / 2.0)
+        found.append(((column, of_row(edge, middle)), there))
+    return found
+
+
+def row_by_row(
     scan: Any,
     pixels: int,
     numbers: np.ndarray,
@@ -2674,42 +2766,69 @@ def part_by_part(
     rank: Any = None,
 ) -> np.ndarray:
     """The long way round of drawing the pieces of a scene as a scan acquired them: for
-    every shift that an A-scan has the whole picture is drawn anew, with all the pieces
-    displaced as that shift shows them, and the A-scans that have the shift take their
-    pixels of it. With a slab the pieces are those whose lumen has a cell of the slab at
-    the A-scan that shows its middle there."""
-    vessels, shift = scan.vessels, scan.shifts[0]
-    start, end = scan.ends(pixels / scan.side)
-    of_a_scan = ((np.arange(pixels) + 0.5) * len(shift) / pixels).astype(int)
-    of_pixel = shift[np.ix_(of_a_scan, of_a_scan)]
+    every row of A-scans, and in it for every shift that its A-scans have, the whole
+    picture is drawn anew with all the pieces displaced as that shift shows them, and
+    those A-scans take their pixels of it. With a slab the pieces are those whose lumen
+    has a cell of the slab at the A-scan that shows its middle there. With them is drawn,
+    piece by piece, what the row shows of the eye at its two edges beside what it reads
+    (:func:`laid_on_a_row`), in a picture with more pixels than A-scans joined to what the
+    next row shows."""
+    vessels, shift, scans = scan.vessels, scan.shifts[0], len(scan.shifts[0])
+    per_fine_pixel = pixels / scan.side
+    joins = pixels == scan.pixels and pixels > scans
+    start, end = scan.ends(per_fine_pixel)
+    # a picture with fewer pixels than A-scans has no pixel for some of its rows
+    of_a_scan = ((np.arange(pixels) + 0.5) * scans / pixels).astype(int)
+    rows = sorted(set(of_a_scan.tolist()))
+    steps = steps_of_a_drift(scan.shot.record, rows, 4 * max(1.0, scans / pixels))
     holder = np.full((pixels, pixels), -1)
-    for sx, sy in np.unique(shift.reshape(-1, 2), axis=0).tolist():
-        pieces = numbers
-        if slab is not None:
-            middle = np.clip(vessels.middle + np.array([-sx, sy]), 0, scan.side - 1) // 4
-            first = scan.scene.slabs[slab].first[middle[:, 1], middle[:, 0]]
-            behind = scan.scene.slabs[slab].end[middle[:, 1], middle[:, 0]]
-            pieces = numbers[
-                ((vessels.highest < behind) & (vessels.lowest >= first))[numbers]
-            ]
-        moved = np.array([-sx, sy]) * pixels / scan.side
-        held = np.append(pieces, -1)[
-            draw(start[pieces] + moved, end[pieces] + moved, pieces, None)
-        ]
-        here = (of_pixel == (sx, sy)).all(axis=-1)
-        holder[here] = held[here]
+    for number, row in enumerate(rows):
+        lines = np.flatnonzero(of_a_scan == row)
+        as_read = np.concatenate([shift[row], -steps[number], steps[number + 1]], axis=1)
+        for sx, sy, *beside in np.unique(as_read, axis=0).tolist():
+            pieces = numbers
+            if slab is not None:
+                middle = np.clip(vessels.middle + np.array([-sx, sy]), 0, scan.side - 1) // 4
+                first = scan.scene.slabs[slab].first[middle[:, 1], middle[:, 0]]
+                behind = scan.scene.slabs[slab].end[middle[:, 1], middle[:, 0]]
+                pieces = numbers[
+                    ((vessels.highest < behind) & (vessels.lowest >= first))[numbers]
+                ]
+            moved = np.array([-sx, sy]) * pixels / scan.side
+            a, b = start[pieces] + moved, end[pieces] + moved
+            drawn = [(number, tuple(a[at]), tuple(b[at])) for at, number in enumerate(pieces)]
+            for below, edge in ((False, float(lines[0])), (True, float(lines[-1] + 1))):
+                step = np.array(beside[2:] if below else beside[:2]) * per_fine_pixel
+                if not step.any():
+                    continue
+                near = (np.minimum(a[:, 1], b[:, 1]) <= edge + 4) & (
+                    np.maximum(a[:, 1], b[:, 1]) >= edge - 4
+                )
+                for at in np.flatnonzero(near).tolist():
+                    laid = laid_on_a_row(a[at], b[at], edge, step, below, joins)
+                    drawn += [(pieces[at], *ends) for ends in laid]
+            drawn.sort(key=lambda one: one[0])
+            of_pieces = np.array([one[0] for one in drawn], dtype=int)
+            ends = [np.array([one[at] for one in drawn]).reshape(-1, 2) for at in (1, 2)]
+            held = np.append(of_pieces, -1)[draw(*ends, of_pieces, None)]
+            columns = np.flatnonzero((as_read[of_a_scan] == (sx, sy, *beside)).all(axis=1))
+            here = np.ix_(lines, columns)
+            holder[here] = held[here]
     return holder
 
 
 def shown_part_by_part(scan: Any) -> Any:
     """The long way round of asking where a scan shows every piece: the shifts of the
     A-scans in turn, the shift of none first, and of each the A-scans that have it. A
-    piece is where the first of them shows its middle."""
+    piece is where the first of them shows its middle. One that none of them shows, since
+    the drift set two rows apart there, is on the nearer of the two and on the upper where
+    both are as near: the same shifts in turn, and of each its rows from the top."""
     vessels, shift = scan.vessels, scan.shifts[0]
     row, column = vessels.row.copy(), vessels.column.copy()
     shown = np.zeros(len(row), dtype=bool)
     shifts = sorted(map(tuple, np.unique(shift.reshape(-1, 2), axis=0).tolist()))
-    for sx, sy in sorted(shifts, key=lambda one: one != (0, 0)):
+    shifts = sorted(shifts, key=lambda one: one != (0, 0))
+    for sx, sy in shifts:
         left = np.flatnonzero(~shown)
         there = vessels.middle[left] + (-sx, sy)
         on_the_field = ((there >= 0) & (there < scan.side)).all(axis=1)
@@ -2717,6 +2836,21 @@ def shown_part_by_part(scan: Any) -> Any:
         reads_so = (shift[there[:, 1] // 4, there[:, 0] // 4] == (sx, sy)).all(axis=1)
         left, there = left[reads_so], there[reads_so]
         column[left], row[left], shown[left] = there[:, 0], there[:, 1], True
+    steps = steps_of_a_drift(scan.shot.record, list(range(len(shift))), 4)
+    for sx, sy in shifts:
+        for piece in np.flatnonzero(~shown).tolist():
+            x, y = (vessels.middle[piece] + (-sx, sy)).tolist()
+            if not 0 <= x < scan.side:
+                continue
+            for near in range(max(y // 4 - 1, 0), min(y // 4 + 2, len(shift))):
+                if tuple(shift[near, x // 4]) != (sx, sy):
+                    continue
+                # the fine rows between this row and the one above it, and the one below
+                above, below = -steps[near, x // 4, 1], -steps[near + 1, x // 4, 1]
+                if 0 < 4 * near - y <= above // 2 or 0 < y - 4 * near - 3 <= (below + 1) // 2:
+                    row[piece], column[piece] = min(max(y, 4 * near), 4 * near + 3), x
+                    shown[piece] = True
+                    break
     reaches = {
         name: vessels.drawable
         & (vessels.highest < slab.end[row // 4, column // 4])
@@ -2747,18 +2881,25 @@ def test_a_scan_in_which_every_b_scan_moved_has_the_labels_of_its_parts(
 ) -> None:
     """With a drift nearly every B-scan is a part of the picture of its own. All parts are
     drawn at one go, each piece in a window of the picture for every part that shows it,
-    and the labels are those of the long way round, in which every part is drawn by itself
+    and the labels are those of the long way round, in which every row is drawn by itself
     out of a drawing of the whole picture: every array to the byte, the lines, the strokes
     and the calibre, the kinds, what the scan can show, and the policies, those among them
-    that ask where the scan shows a piece. So it is on the grid of the A-scans, on a finer
-    one and on one with fewer pixels than A-scans, for events and strips on top of the
-    drift, and however few pieces are laid on the picture at a time."""
+    that ask where the scan shows a piece. What lies between two rows that the drift set
+    apart is on the nearer of the two, and is not where an event or a strip begins or
+    ends. So it is on the grid of the A-scans, on a finer one, where the rows are joined,
+    and on one with fewer pixels than A-scans, for events and strips on top of the drift,
+    and however few pieces are laid on the picture at a time."""
     eye = little_eye()
     made = build_scene(*eye, sinking_layers(eye[2], 60.0), drifting(name, pixels))
     shot = acquire(made, 4, Acquisition(motion=1.5))
     shift = shot.record["volumes"][0]["shift_px"]
     parts = len(np.unique(shift.reshape(-1, 2), axis=0))
     assert parts > 60 and mostly_displaced(shift)
+    # at many borders of rows the drift leaves fine rows of the eye out, and at some an
+    # event or a strip sets two rows apart
+    steps = steps_of_a_drift(shot.record, list(range(100)), 4)
+    assert (steps[..., 1] < 0).any(axis=1).sum() > 20
+    assert (shift[1:] != shift[:-1]).any(axis=(1, 2)).sum() > steps.any(axis=(1, 2)).sum()
     slabs = ["superficial", "all"]
     of_the_slabs = {one: rule for one, rule in POLICIES.items() if rule.slab in slabs}
     asked = {**of_the_slabs, "of_whole_vessels": WHOLE_VESSELS}
@@ -2766,7 +2907,7 @@ def test_a_scan_in_which_every_b_scan_moved_has_the_labels_of_its_parts(
 
     monkeypatch.setattr(lb, "_PAIRS_AT_A_TIME", 700)
     in_batches = labels(made, shot, slabs, policies=asked)
-    monkeypatch.setattr(lb, "_in_parts", part_by_part)
+    monkeypatch.setattr(lb, "_in_parts", row_by_row)
     monkeypatch.setattr(lb._Scan, "shown", property(shown_part_by_part))
     the_long_way = labels(made, shot, slabs, policies=asked)
 
@@ -2777,6 +2918,127 @@ def test_a_scan_in_which_every_b_scan_moved_has_the_labels_of_its_parts(
     marking = [label for label in found if found[label].any()]
     assert {"calibre", "centreline_kind", "policy_large", "of_whole_vessels"} <= set(marking)
     assert found["policy_thin"].any() and found["visible_kind_superficial"].any()
+
+
+@pytest.fixture(scope="module")
+def drifting_device() -> Preset:
+    """A device of one volume with a drift of the tests' own, on their pattern and without
+    events: a break in one of its pictures would be one that the drift made. Its step is
+    about that of the preset that has a drift, 0.9 fine pixels."""
+    device = small("plex_3mm")
+    assert device.volumes == 1
+    calm = dataclasses.replace(device.motion, event_rate=0.0)
+    return with_drift(dataclasses.replace(device, motion=calm), 2.2, 0.0, 0.02)
+
+
+def test_a_vessel_along_the_b_scans_keeps_its_line_wherever_the_drift_lays_them(
+    drifting_device: Preset,
+) -> None:
+    """Between two B-scans that the drift set apart lie fine rows of the eye that no A-scan
+    has, though the beam of both rows covers them. A level capillary along the B-scans, at
+    twelve places and in four scans of each, lies between two rows in some of them: it has
+    its line in every column all the same, on the nearer of the two rows, the scan is said
+    to show it, and a policy that asks piece by piece for half the level of its ridge
+    draws it. Without that rule its line would be gone from the whole picture, where the
+    picture has the vessel, and its pieces would be asked beside it, at their place in the
+    eye."""
+    between, brightness, beside_it = 0, [], []
+    for number in range(12):
+        y_mm = -0.2 + 0.0329 * number
+        made = build_scene(
+            *network([vessel((0.0, y_mm), 0.0, 6.5, 50.0)]), FLAT, drifting_device
+        )
+        # half the level of the ridge in a scan at rest, over what hides a vessel in a scan
+        # without noise, which is one grey level
+        ridge = acquire(made, 1, QUIET, ["superficial"]).clean["superficial"].max()
+        half = 0.5 * float(ridge) / (drifting_device.display.white / 255.0)
+        by_piece = Policy(
+            slab="superficial", kinds=(3,), whole=False, draw="stroke", level=half
+        )
+        # the row of the axis on the fine pixels of the field
+        axis = (0.5 - y_mm) * 400
+        for seed in (1, 2, 3, 4):
+            shot = acquire(made, seed, dataclasses.replace(QUIET, motion=1.0))
+            found = labels(made, shot, ["superficial"], policies={"by_piece": by_piece})
+            read_from = 4 * np.arange(100) - shot.record["volumes"][0]["shift_px"][:, 0, 1]
+            away = np.abs(read_from + 2.0 - axis)
+            on_line = found["centreline_superficial"] > 0
+            assert on_line.any(axis=0).all(), (number, seed)
+            rows = np.flatnonzero(on_line.any(axis=1))
+            assert away[rows].min() == away.min(), (number, seed)
+            assert found["visible_superficial"].any(axis=0).all(), (number, seed)
+            assert found["by_piece"].any(axis=0).all(), (number, seed)
+            if not ((read_from <= axis) & (axis < read_from + 4)).any():
+                assert (away[rows] == away.min()).all()
+                between += 1
+                # the picture has the vessel there, on the row that has the line
+                clean = shot.clean["superficial"]
+                brightness.append(clean[rows[0]].mean() / clean.max(axis=0).mean())
+                beside_it.append(clean[int(axis) // 4].mean() / clean.max(axis=0).mean())
+    assert between >= 4 and min(brightness) > 0.95 and min(beside_it) < 0.4
+
+
+def test_a_break_that_an_event_makes_stays_a_break() -> None:
+    """What an event leaves out of the eye is on no row: where it begins two fine rows
+    further down than the row above it ends, a level vessel between the two has no line,
+    no stroke and no piece that the scan shows. The same displacement of the same rows
+    without an event in the list of the volume is the drift's: the vessel then lies on the
+    last row above."""
+    device = small("plex_3mm", smooth_px=0.0)
+    # the A-scans of the rows from 40 on read two fine rows below their place: the eye
+    # has nothing of its fine rows 160 and 161 in the picture
+    level = vessel((0.0, 0.5 - 160.9 / 400), 0.0, 6.5, 50.0)
+    made = build_scene(*network([level, vessel((0.0, 0.3), 0.0, 6.5, 50.0)]), FLAT, device)
+    step = event(40, (0.0, -5.0), 60)
+    by_an_event = planted(100, [step])
+    by_the_drift = dataclasses.replace(by_an_event, events=())
+    strokes = Policy(slab="superficial", kinds=(3,), whole=False, draw="stroke")
+    found = {}
+    for what, plan in (("event", by_an_event), ("drift", by_the_drift)):
+        shot = scan_with(made, 1, QUIET, [plan])
+        shift = shot.record["volumes"][0]["shift_px"]
+        assert (shift[40:] == (0, -2)).all() and not shift[:40].any()
+        found[what] = labels(made, shot, ["superficial"], policies={"strokes": strokes})
+    for name in ("centreline_superficial", "strokes"):
+        assert not found["event"][name][30:50].any(), name
+        assert found["drift"][name][39].all() and not found["drift"][name][41:50].any(), name
+        # the other vessel has its line either way
+        assert found["event"][name][18:22].any(axis=0).all(), name
+    # and so has a strip of rows, on a device whose merged picture has them
+    two = small("angiovue_3mm", smooth_px=0.0)
+    made = build_scene(*network([level]), FLAT, two)
+    still = planted(100)
+    moved = scan_with(made, 1, QUIET, [still, still], [strip(0, 40, (0.0, -5.0), 60)])
+    assert not labels(made, moved, ["superficial"], policies=False)[
+        "centreline_superficial"
+    ].any()
+
+
+@pytest.mark.parametrize("degrees", [90.0, 45.0, 10.0])
+def test_a_line_does_not_break_with_the_drift_in_a_picture_of_more_pixels(
+    drifting_device: Preset, degrees: float
+) -> None:
+    """A picture with more pixels than A-scans is resized from them, and has no gap where
+    the drift lays two rows apart: the line of one capillary is one part there as in the
+    picture with a pixel for an A-scan, however it runs. Where an event sets two rows
+    apart, it is two."""
+    eight = np.ones((3, 3), dtype=int)
+    line = network([vessel((0.003, 0.0), degrees, 6.5, 50.0)])
+    steps = []
+    for pixels in (100, 341):
+        device = dataclasses.replace(drifting_device, export_pixels=pixels)
+        made = build_scene(*line, FLAT, device)
+        for seed in range(1, 7):
+            shot = acquire(made, seed, dataclasses.replace(QUIET, motion=1.0))
+            found = labels(made, shot, ["superficial"], policies=False)
+            assert ndimage.label(found["centreline_superficial"] > 0, eight)[1] == 1
+            shift = shot.record["volumes"][0]["shift_px"][:, 0]
+            steps.append(np.abs(np.diff(shift, axis=0)).max(axis=0))
+        by_an_event = scan_with(made, 1, QUIET, [planted(100, [event(50, (30.0, 0.0), 50)])])
+        found = labels(made, by_an_event, ["superficial"], policies=False)
+        assert ndimage.label(found["centreline_superficial"] > 0, eight)[1] == 2
+    # the walk of these scans has steps of two and three fine pixels along either axis
+    assert np.max(steps, axis=0).min() >= 2 and np.max(steps) == 3
 
 
 @pytest.mark.parametrize("name", ["plex_3mm", "angiovue_3mm"])
@@ -2826,10 +3088,13 @@ def test_the_tiles_of_a_volume_hold_every_a_scan_once_with_its_shift() -> None:
     A-scan lies in one tile, which has its shift. The tiles stand band by band from the
     top down and from left to right, neighbours in a band differ, and a band ends where a
     row reads otherwise than the one above it. The tiles of one shift have one number, the
-    shift of none the first; and on a grid with any number of pixels a tile has the pixels
-    whose centres lie on its A-scans. Held on volumes of rows and of columns that are
+    shift of none the first. A picture with any number of pixels is cut alike into tiles
+    of its pixels, each of which is of the A-scan that holds its centre; and where the
+    drift alone set two of its rows apart, by less than an A-scan or than a row, the tiles
+    at either side know by how much. Held on volumes of rows and of columns that are
     displaced at random, with strips across them, and on one that is not displaced."""
     numbers = np.random.default_rng(12)
+    joined = 0
     for trial in range(60):
         scans = int(numbers.integers(1, 14))
         shift = np.zeros((scans, scans, 2), dtype=np.int64)
@@ -2870,15 +3135,50 @@ def test_the_tiles_of_a_volume_hold_every_a_scan_once_with_its_shift() -> None:
         assert list(by_part.values()).count((0, 0)) <= 1
         assert (0, 0) not in by_part.values() or by_part[0] == (0, 0)
 
+        assert not tiles.step.any() and not tiles.between.any()
+        by_the_drift = numbers.random(scans - 1) < 0.7
         for pixels in (scans, 2 * scans + 3, max(1, scans - 2)):
-            first, behind = tiles.pixels(scans, pixels)
-            for tile in range(count):
-                for axis, of_tile in ((1, tiles.rows[tile]), (0, tiles.columns[tile])):
-                    centres = (np.arange(pixels) + 0.5) * scans / pixels
-                    on_it = (centres >= of_tile[0]) & (centres < of_tile[1])
-                    assert np.flatnonzero(on_it).tolist() == list(
-                        range(first[tile, axis], behind[tile, axis])
-                    )
+            of_picture = lb._tiles_of_picture(shift, by_the_drift, pixels)
+            of_a_scan = [int((pixel + 0.5) * scans / pixels) for pixel in range(pixels)]
+            least = 4 * max(1.0, scans / pixels)
+            held = np.zeros((pixels, pixels), dtype=int)
+            for tile in range(len(of_picture.part)):
+                (top, bottom), (left, right) = of_picture.rows[tile], of_picture.columns[tile]
+                assert of_picture.first[tile].tolist() == [left, top]
+                assert of_picture.last[tile].tolist() == [right, bottom]
+                held[top:bottom, left:right] += 1
+                read = shift[np.ix_(of_a_scan[top:bottom], of_a_scan[left:right])]
+                sx, sy = of_picture.shift[tile].tolist()
+                assert (read == (sx, sy)).all()
+                assert of_picture.moved[tile].tolist() == [-sx, sy]
+                # the step to the rows beyond the upper and beyond the lower border
+                for border, (own, beyond) in enumerate(
+                    ((top, top - 1), (bottom - 1, bottom))
+                ):
+                    step = of_picture.step[tile, border].tolist()
+                    between = of_picture.between[tile, border]
+                    if not 0 <= beyond < pixels:
+                        assert step == [0, 0] and between == 0
+                        continue
+                    one, other = sorted((of_a_scan[own], of_a_scan[beyond]))
+                    for column in range(left, right):
+                        there = shift[of_a_scan[beyond], of_a_scan[column]]
+                        apart = [sx - int(there[0]), int(there[1]) - sy]
+                        if not by_the_drift[one:other].all() or max(map(abs, apart)) >= least:
+                            apart = [0, 0]
+                        assert step == apart
+                    # the upper row reads less far down than the lower begins
+                    left_out = step[1] if border == 0 else -step[1]
+                    assert between == max(left_out, 0)
+                    joined += between > 0
+            assert (held == 1).all()
+            # a row at a step is a band of its own, with as many rows as its A-scan has
+            if of_picture.step.any():
+                heads = of_picture.band[:-1]
+                assert [of_a_scan[row] for row in of_picture.rows[heads, 0]] == sorted(
+                    set(of_a_scan)
+                )
+    assert joined > 100
 
 
 def test_the_drawings_of_a_picture_do_not_grow_with_the_number_of_its_parts(

@@ -1931,6 +1931,7 @@ def test_the_module_reads_the_tissue_the_layers_and_the_parameters_and_makes_no_
         "steepened",
         "Meander",
         "shortened",
+        "without_steps",
         "tapered",
         "narrowed",
         "side_tree_numbers",
@@ -1945,7 +1946,7 @@ def test_the_module_reads_the_tissue_the_layers_and_the_parameters_and_makes_no_
         for target in node.targets
         if isinstance(target, ast.Name) and not target.id.startswith("_")
     }
-    assert assigned == {"DrawnRule"}
+    assert assigned == {"DrawnRule", "BEYOND_EVERY_ZONE"}
     # the streams that the plan reads are uses of the tissue
     for stream in (
         "pathway_kind",

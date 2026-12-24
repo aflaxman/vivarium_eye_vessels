@@ -2699,6 +2699,122 @@ def test_the_faces_of_a_grid_of_three_by_three_squares() -> None:
     assert [len(part) for part in nothing] == [0, 0, 0]
 
 
+def test_the_innermost_closed_way_about_the_origin_by_hand() -> None:
+    """A square about the origin, with a blind end and a triangle on a stalk that hang into
+    it and a loop that touches it at one corner from within, and a wider square about it that
+    is not joined to it: the way is the inner square, counter-clockwise, each of its nodes
+    with the piece to the next. Without one of its sides it goes on over the wider square
+    where the two are joined, and is that square alone where they are not. There is none
+    where a gap leads out, for a ring that does not hold the origin, for a graph without a
+    piece, and where two pieces only cross: a crossing is no node."""
+    places = {
+        **dict(zip("abcd", ((-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)))),
+        **dict(zip("ABCD", ((-2.0, -2.0), (2.0, -2.0), (2.0, 2.0), (-2.0, 2.0)))),
+        **dict(zip("eml", ((-0.4, 0.8), (0.0, -1.0), (-1.5, 0.9)))),
+        **dict(zip("stu", ((0.0, -0.8), (-0.1, -0.6), (0.1, -0.6)))),
+        **dict(zip("vw", ((0.7, 0.8), (0.8, 0.7)))),
+    }
+    names = "".join(places)
+    x, y = np.array(list(places.values())).T
+
+    def way(*pieces: str) -> str:
+        """The names of the nodes of the way through some pieces, each given by the names of
+        its two nodes, from the least name on; every piece of it joins its two nodes."""
+        ends = [[names.index(piece[end]) for piece in pieces] for end in (0, 1)]
+        a, b = np.array(ends, dtype=np.int64).reshape(2, -1)
+        nodes, on = beds.way_about_the_origin(x, y, a, b)
+        for node, following, piece in zip(nodes, np.roll(nodes, -1), on):
+            assert {node, following} == {a[piece], b[piece]}
+        found = "".join(names[node] for node in nodes)
+        first = found.find(min(found, default=""))
+        return found[first:] + found[:first]
+
+    inner = ("ma", "mb", "bc", "cd", "da")
+    hangs = ("de", "ms", "st", "tu", "us", "cv", "vw", "wc")
+    outer = ("BA", "BC", "CD", "AD")
+    assert way(*inner, *hangs, *outer) == "ambcd"
+    without_a_side = (*inner[:3], *inner[4:])
+    assert way(*without_a_side, *hangs, *outer) == "ABCD"
+    assert way(*without_a_side, *hangs, *outer, "cC", "dD") == "CDdambc"
+    for none in (
+        (*without_a_side, *hangs),
+        ("st", "tu", "us"),
+        (),
+        ("ma", "mb", "bc", "cl", "da"),
+    ):
+        assert way(*none) == ""
+
+
+def test_the_innermost_closed_way_about_the_origin_of_many_graphs() -> None:
+    """Pieces of a grid of nine by nine meshes, whose nodes are set a little aside, are left
+    out at random; the origin lies in the middle one. What lies about it without a piece
+    between is found mesh by mesh. Where that reaches the outside there is no way. Else the
+    way holds these meshes and all that cannot be reached from the outside from mesh to mesh
+    without crossing them, and nothing else: a part that they shut in, or that hangs into
+    them from one node. No node is on it twice."""
+    draw = np.random.default_rng(6)
+    count = 9
+    column, row = (grid.ravel() for grid in np.meshgrid(*[np.arange(count + 1)] * 2))
+    node = np.arange((count + 1) ** 2).reshape(count + 1, count + 1)
+    a = np.r_[node[:, :-1].ravel(), node[:-1, :].ravel()]
+    b = np.r_[node[:, 1:].ravel(), node[1:, :].ravel()]
+    centre = np.arange(count) - 0.5 * (count - 1)
+    along, up = (grid.ravel() for grid in np.meshgrid(centre, centre))
+    ways, shut_in = 0, 0
+    for _ in range(120):
+        x, y = (of - 0.5 * count + draw.uniform(-0.2, 0.2, len(of)) for of in (column, row))
+        stands = draw.random(len(a)) < 0.62
+        # by mesh (row, column) whether its lower and its left side stands
+        lower = stands[: (count + 1) * count].reshape(count + 1, count)
+        left = stands[(count + 1) * count :].reshape(count, count + 1)
+
+        def reached(first: list[tuple[int, int]], through: Any) -> set[tuple[int, int]]:
+            """The meshes that are reached from some, from one to the next beside it, a rim of
+            one mesh about the grid among them."""
+            found, asks = set(first), list(first)
+            while asks:
+                i, j = asks.pop()
+                for on, side in (
+                    ((i - 1, j), 0),
+                    ((i + 1, j), 0),
+                    ((i, j - 1), 1),
+                    ((i, j + 1), 1),
+                ):
+                    if on in found or not all(-1 <= k <= count for k in on):
+                        continue
+                    if through((i, j), on, side):
+                        found.add(on)
+                        asks.append(on)
+            return found
+
+        def open_between(one: tuple[int, int], other: tuple[int, int], side: int) -> bool:
+            i, j = max(one[0], other[0]), max(one[1], other[1])
+            if side == 0:
+                return not (0 <= j < count and 0 <= i <= count and lower[i, j])
+            return not (0 <= i < count and 0 <= j <= count and left[i, j])
+
+        about = reached([(count // 2, count // 2)], open_between)
+        nodes, _ = beds.way_about_the_origin(x, y, a[stands], b[stands])
+        if (-1, -1) in about:
+            assert len(nodes) == 0
+            continue
+        ways += 1
+        assert len(nodes) == len(set(nodes.tolist())) >= 4
+        beyond = reached([(-1, -1)], lambda one, other, side: other not in about)
+        within = {(i, j) for i in range(count) for j in range(count) if (i, j) not in beyond}
+        shut_in += len(within) > len(about)
+        px, py = x[nodes], y[nodes]
+        qx, qy = np.roll(px, -1), np.roll(py, -1)
+        assert (px * qy - qx * py).sum() > 0.0
+        crosses = (py > up[:, None]) != (qy > up[:, None])
+        with np.errstate(all="ignore"):
+            at = px + (up[:, None] - py) * (qx - px) / (qy - py)
+        inside = (crosses & (along[:, None] < at)).sum(axis=1) % 2 == 1
+        found = {(k // count, k % count) for k in np.flatnonzero(inside).tolist()}
+        assert found == within
+    assert ways > 50 and shut_in > 3
+
+
 def test_the_functions_of_the_graph_refuse_a_piece_without_its_nodes() -> None:
     x, y = np.zeros(3), np.zeros(3)
     for a, b in ((np.array([0]), np.array([3])), (np.array([-1]), np.array([1]))):
@@ -2707,6 +2823,7 @@ def test_the_functions_of_the_graph_refuse_a_piece_without_its_nodes() -> None:
             lambda: beds.split_junctions(x, y, a, b),
             lambda: beds.chains(3, a, b),
             lambda: beds.faces(x, y, a, b),
+            lambda: beds.way_about_the_origin(x, y, a, b),
             lambda: beds.regress(
                 x, y, a, b, np.zeros(3, bool), np.zeros(1, bool), np.zeros(1)
             ),

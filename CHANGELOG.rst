@@ -42,11 +42,12 @@
      (``layers.SIDE_TREE_LAYERS``), which a field takes where none is
      given. The terminal ring lies on the line at which the vessels
      arrive and has gaps (``ring_lumen`` is new)
-   - **Parameters.** The beds have 326 (432 numbers), 96 of them
-     ``side_tree_*`` and 63 ``line_*``, the layers 78, and a model
-     specification can set 569. ``tissue.STREAMS`` has 52 uses, fifteen
-     of them of side trees and lines (52040 to 52054); 52020 to 52024 are
-     not given out again. A field with side trees refuses ``stems`` 0, a
+   - **Parameters.** The beds have 325 (430 numbers), 98 of them
+     ``side_tree_*`` and 60 ``line_*``, the layers 78, and a model
+     specification can set 568. ``tissue.STREAMS`` has 51 uses, fourteen
+     of them of side trees and lines (52040 to 52054); 52020 to 52024 and
+     52041 are not given out again. What the numbers of a rule may be
+     one by one stands in a table (``retina/doors.py``). A field with side trees refuses ``stems`` 0, a
      ``tree_piece`` above 0.017 mm, a ``halo`` below
      ``side_tree_farthest`` (1.4 mm) and numbers with which nothing can
      be laid, by the name of the parameter and before an eye is read
@@ -80,7 +81,7 @@
      2020, Kawai et al. 2021, Zheng et al. 2026, each under CC BY 4.0;
      numbers of them alone are in the package). It is no measurement of
      the device, and nobody has looked at its deeper slabs. ``EVIDENCE``
-     has 95 entries for it and 583 in all, ``NOT_CLAIMED`` 20 lines
+     has 95 entries for it and 583 in all, ``NOT_CLAIMED`` 21 lines
    - **What was read on the pictures**, outside the package
      (``docs/validation.md``, 7.9): of readers that were AI vision models
      3 of 6 called a picture made with these numbers real when they saw
@@ -88,6 +89,57 @@
      the last tests saw two kinds of picture, and 6 of them took the
      simulated kind for the real one. What still differs is listed there.
      No human grader has seen them in a blind test
+   - **The vessels were mended after those readings**, so none of them is
+     of what the package builds now. A line stands on the wall at which
+     it was cut, and what goes on from an end or ties a line is laid
+     only where it crosses no piece that stands, where lines ran through
+     vessels. The zone beside an artery that a grown bed keeps free is
+     free in a bed in lines as well (``BedFields.free_beside_an_artery``,
+     ``Banks.free``). The nearest wall of a vessel is the nearest, where
+     it was that of the nearest axis. A branch keeps from the vessels of
+     the other kind from its first step on. An end of a drawn vessel that
+     turns against its own course goes, one that leaves its vessel
+     backwards goes whole (``side_tree_end_leave_deg``), and a vessel
+     keeps its lumen where such a branch went
+     (``side_tree_lost_taper_um``). ``outline_mm`` of a field with side
+     trees is the innermost closed way of its vessels.
+     ``RetinalVasculature`` says in its log which layers the side trees
+     put in force. ``line_lean_uneven``, ``line_lean_lengths`` and
+     ``line_lean_vein`` are gone
+   - **Labels under a drift.** Where the drift of the eye alone set two
+     rows apart, what lies between them in the eye is drawn on the
+     nearer row, for lines, strokes, calibres and the pieces that a
+     policy asks one by one: a level capillary along the B-scans had no
+     line at all in one scan of twelve. In a picture of more pixels than
+     A-scans a line goes on from row to row. A break that an event makes
+     stays one, and a scan without a drift has the labels that it had,
+     to the byte
+   - **Black in what is called visible.** ``visible_<slab>`` is of the
+     picture before its display, and its entry says so. ``scans.parquet``
+     has ``visible_black_<slab>``, the share of its pixels that are black
+     in the exported picture (a fifth in the superficial slab of
+     ``plex_3mm_matched``), and the README of a data set has the medians
+     of its run and what makes a vessel black
+   - **A shot knows its scene.** The record of a shot has ``field`` (the
+     centre, the side and the A-scans) and ``scene_sha256``.
+     ``labels.labels``, ``truth.shown`` and ``truth.shown_beyond`` refuse a
+     shot of another preset, field, eye or set of vessels by what differs
+     (``acquire.check_shot``), where they gave arrays that said nothing
+   - **The drift of** ``plex_3mm_matched``. Its steps are not evened
+     (``drift_even`` 0; the 0.28 of the search evened nothing). Its
+     evidence says on which four of the five published pictures the step
+     was read, at which size, and what the fifth gives. It hides the
+     breaks of the events that the preset carries, which ``EVIDENCE``,
+     ``NOT_CLAIMED`` and ``docs/model.md``, 13.10, say. The steps that the
+     A-scans read are longer than those of the plan, 2.23 um for 1.97
+     (13.5)
+   - **The black of its scans** moves by 0.00263 V in the place of 0.01 V
+     (``presets.RANDOMISER``): as many grey levels under its white as
+     under that of ``plex_3mm``
+   - **One table of the forms** (``presets.FORMS``, with
+     ``OFF_BY_DEFAULT`` and ``forms_of``), and one reading of displaced
+     A-scans for the acquisition and the labels
+     (``acquire.parts_to_lay_again``, ``cell_in_parts``)
    - **A measure** (``vnv/octa_measures.py``): ``line_wander``, how far
      the rows of a picture lie aside of the rows near them, as far as
      parts of a row that hold separate tissue have it in common
@@ -106,9 +158,9 @@
      sets of ``vessel_dataset`` and the two files of a run of the shipped
      specification. A field without side trees, byte for byte, but for its
      description, which names the parameters. The six presets that there
-     were: their digests, pictures, maps and labels, not by a bit. The
-     format versions
-   - **Tests and documents.** 5373 tests, 2132 of them of the
+     were: their digests, pictures, maps and labels, not by a bit (the
+     record of a shot has two entries more). The format versions
+   - **Tests and documents.** 5431 tests, 2142 of them of the
      instrument and its measures. ``tests/test_retina_side_trees.py`` is
      written anew, ``tests/test_retina_lines.py`` and
      ``tests/test_octa_forms.py`` are new, and the pin of the small field

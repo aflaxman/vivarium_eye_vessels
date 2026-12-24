@@ -57,12 +57,13 @@ Box = tuple[float, float, float, float]
 # The first five are read by the layer model, and the layers of every eye follow from
 # their numbers. The next 32 are the uses of the pattern of the capillary beds, under
 # the numbers with which that pattern was built and measured, so that the tissue of an
-# eye is the tissue that was measured. The last 15 are the uses of a field with side
-# trees: 11 of the bed that is laid in lines (``lines``) and four of the side trees
+# eye is the tissue that was measured. The last 14 are the uses of a field with side
+# trees: ten of the bed that is laid in lines (``lines``) and four of the side trees
 # themselves (``side_trees``). Another number for a use is another tissue in every eye.
 #
-# The numbers 52020 to 52024 were those of an earlier generator of side trees. Nothing
-# reads them any more, and they are not given out again.
+# The numbers 52020 to 52024 were those of an earlier generator of side trees, and 52041
+# that of an unevenness which the lines no longer have. Nothing reads them any more, and
+# they are not given out again.
 STREAMS: dict[str, int] = {
     # the layer model
     "traits": 0,
@@ -105,7 +106,6 @@ STREAMS: dict[str, int] = {
     "nfl_wave": 52012,  # and its sideways wave
     # a bed that is laid in lines
     "line_noise": 52040,  # the noise of whose ridges the lines are made,
-    "line_lean": 52041,  # how much they lean along a vessel beside it,
     "line_edge": 52042,  # the sides of the inner edge along which they lie,
     "line_wander": 52043,  # how their directions stray over a long way,
     "line_patch": 52044,  # the unevenness of their distance

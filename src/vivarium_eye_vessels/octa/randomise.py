@@ -48,7 +48,9 @@ again on the 30 scans of the training folder.
 (``presets.RANDOMISER``, by the name of the preset): its scans are then drawn with that
 number in the place of the randomiser's, and ``parameters(params, preset)`` gives the
 numbers of a scan of a preset. Three presets bring the shape of the motion,
-``motion_shape``; ``presets.RANDOMISER_EVIDENCE`` says where their number comes from.
+``motion_shape``, and ``plex_3mm_matched`` the spread of the black, ``black_shift_sd``: as
+many grey levels under its low white as the spread of the randomiser is under that of
+``plex_3mm``. ``presets.RANDOMISER_EVIDENCE`` says where these numbers come from.
 
 **Streams.** ``STREAMS`` numbers the streams of random numbers of the whole instrument,
 and ``generator(seed, stream, *key)`` gives the generator of one. The randomiser has a
@@ -71,13 +73,13 @@ import math
 import operator
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from numbers import Integral, Real
+from numbers import Integral
 from typing import Any
 
 import numpy as np
 from scipy.special import gammaincinv, pdtrc
 
-from vivarium_eye_vessels.octa.presets import RANDOMISER, Preset
+from vivarium_eye_vessels.octa.presets import RANDOMISER, Preset, _is_number
 
 # ----------------------------------------------------------------------------
 # the streams of random numbers of the instrument
@@ -211,11 +213,6 @@ class Acquisition:
         for field in dataclasses.fields(self):
             value = _as_setting(field.name, getattr(self, field.name))
             object.__setattr__(self, field.name, value)
-
-
-def _is_number(value: Any) -> bool:
-    """Whether a value is a number, which a truth value is not."""
-    return isinstance(value, Real) and not isinstance(value, (bool, np.bool_))
 
 
 def _as_setting(name: str, value: Any) -> float | int:

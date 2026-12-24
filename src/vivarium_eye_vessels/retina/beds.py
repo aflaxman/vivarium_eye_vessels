@@ -28,8 +28,9 @@ Its steps are functions of their own, for whoever grows otherwise:
 What growth leaves is a graph of nodes and straight pieces. A part of the module works
 on such a graph: it gives a crossing a node (``resolve_crossings``), makes junctions of
 three of a junction of four (``split_junctions``), finds the strands between junctions
-(``chains``) and the meshes of the plane (``faces``), and takes out what a bed loses,
-its blind ends and the longest side of a mesh that is too small (``regress``).
+(``chains``), the meshes of the plane (``faces``) and the innermost closed way about the
+origin (``way_about_the_origin``), and takes out what a bed loses, its blind ends and the
+longest side of a mesh that is too small (``regress``).
 
 The module knows nothing of the retina. What a bed is to be like where, it is told by
 functions of the place: how much of it is asked for, the axis that tips lean to, what
@@ -1679,18 +1680,15 @@ def chains(
     return strand, int(count), pieces_at, end_a, end_b
 
 
-def faces(
+def _faces(
     x: np.ndarray, y: np.ndarray, a: np.ndarray, b: np.ndarray
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """The faces of a plane graph, a graph in which no two pieces cross. Returns for
-    every piece the face on its left as it runs from a to b and the face on its left
-    from b to a, and the signed area of every face in mm^2: positive for an enclosed
-    mesh, negative for the outside of a connected part. A piece with the same face on
-    both sides is a bridge.
-    """
-    x, y, a, b = _graph(x, y, a, b)
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, int, np.ndarray]:
+    """The borders of the faces of a plane graph. A piece is two half-edges, one each way:
+    first every piece from a to b, and behind these every piece from b to a. Returned are
+    the node from which each half-edge runs and the one to which it runs, the half-edge that
+    follows it on the border of the face on its left, how many faces there are and the face
+    of every half-edge."""
     pieces = len(a)
-    # a piece is two half-edges, one each way; half-edge h and (h + pieces) are twins
     tail, head = np.r_[a, b], np.r_[b, a]
     angle = np.arctan2(y[head] - y[tail], x[head] - x[tail])
     around = np.lexsort((angle, tail))
@@ -1706,15 +1704,72 @@ def faces(
     twin = (np.arange(2 * pieces) + pieces) % (2 * pieces)
     at = node[place[twin]]
     before = start[at] + (place[twin] - start[at] - 1) % leaving[at]
-    following = coo_matrix(
-        (np.ones(2 * pieces), (np.arange(2 * pieces), around[before])),
+    following = around[before]
+    on_a_border = coo_matrix(
+        (np.ones(2 * pieces), (np.arange(2 * pieces), following)),
         shape=(2 * pieces, 2 * pieces),
     )
-    count, face = connected_components(following, directed=True, connection="weak")
-    face = face.astype(np.int64)
+    count, face = connected_components(on_a_border, directed=True, connection="weak")
+    return tail, head, following, int(count), face.astype(np.int64)
+
+
+def faces(
+    x: np.ndarray, y: np.ndarray, a: np.ndarray, b: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The faces of a plane graph, a graph in which no two pieces cross. Returns for
+    every piece the face on its left as it runs from a to b and the face on its left
+    from b to a, and the signed area of every face in mm^2: positive for an enclosed
+    mesh, negative for the outside of a connected part. A piece with the same face on
+    both sides is a bridge.
+    """
+    x, y, a, b = _graph(x, y, a, b)
+    tail, head, _, count, face = _faces(x, y, a, b)
     swept = 0.5 * (x[tail] * y[head] - x[head] * y[tail])
     area = np.bincount(face, swept, minlength=count)
-    return face[:pieces], face[pieces:], area
+    return face[: len(a)], face[len(a) :], area
+
+
+def way_about_the_origin(
+    x: np.ndarray, y: np.ndarray, a: np.ndarray, b: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """The innermost closed way of a graph about the origin of its coordinates: its nodes
+    one after the other, counter-clockwise, and the piece from every one of them to the
+    next; both empty where the graph has no closed way about the origin.
+
+    It is the border of the face that holds the origin. What hangs into that face from its
+    border, a blind end or a loop on a stalk, is no part of the way. The graph is taken as it
+    is: where two pieces cross without a node (``resolve_crossings`` makes one) no way turns
+    from the one to the other.
+    """
+    x, y, a, b = _graph(x, y, a, b)
+    none = np.zeros(0, dtype=np.int64)
+    if not len(a):
+        return none, none
+    tail, head, following, count, face = _faces(x, y, a, b)
+    across = x[tail] * y[head] - x[head] * y[tail]
+    turned = np.arctan2(across, x[tail] * x[head] + y[tail] * y[head]) / (2.0 * math.pi)
+    about = np.flatnonzero(np.rint(np.bincount(face, turned, minlength=count)) == 1.0)
+    if not len(about):
+        return none, none
+    # parts of the graph that are not joined can lie round each other
+    area = np.bincount(face, across, minlength=count)
+    half_edge = int(np.flatnonzero(face == about[np.argmin(area[about])])[0])
+    way: list[int] = []
+    place: dict[int, int] = {}
+    for _ in range(int((face == face[half_edge]).sum()) + 1):
+        node = int(tail[half_edge])
+        if node in place:
+            # the border comes back to a node: what lies between is closed by itself
+            closed = way[place[node] :]
+            if np.rint(turned[closed].sum()) == 1.0:
+                return tail[closed], np.array(closed, dtype=np.int64) % len(a)
+            for one in closed:
+                del place[int(tail[one])]
+            del way[len(way) - len(closed) :]
+        place[node] = len(way)
+        way.append(half_edge)
+        half_edge = int(following[half_edge])
+    return none, none
 
 
 def regress(

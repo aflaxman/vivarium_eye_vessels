@@ -375,7 +375,11 @@ class RetinalVasculature(Component):
     fields has the parameters that belong to the side trees (``layers.SIDE_TREE_LAYERS``,
     five of them), and an entry of the section that is not at its default stands over the
     one of its name there; :attr:`layer_params` is what comes of the two. So one of these
-    five cannot be set to the default of the layer model for fields with side trees.
+    five cannot be set to the default of the layer model for fields with side trees. The
+    configuration does not say it either: the section keeps its defaults, and so does the
+    specification that Vivarium writes beside a run (``model_specification.yaml``). The
+    component therefore writes the numbers that the side trees put in force into the log
+    when it is set up, and the description of every field has all numbers of its layers.
 
     ``geometry_interval`` is the number of steps between two computations of the vessel
     geometry while the eye develops, a whole number; with 0 it is not computed on the
@@ -480,6 +484,19 @@ class RetinalVasculature(Component):
         self.layer_params = layers.parameters(
             wiring.layer_overrides(given, self.capillary_params)
         )
+        of_the_side_trees = {
+            name: value
+            for name, value in self.layer_params.items()
+            if value != of_layers[name]
+        }
+        if of_the_side_trees:
+            said = ", ".join(f"{name} {value}" for name, value in of_the_side_trees.items())
+            self.logger.info(
+                f"Fields are built with side trees ({self.name}.capillaries), and their "
+                f"layers have {said}: the section {self.name}.layers of the configuration, "
+                "and of the specification that is written beside the run, has the defaults "
+                "of the layer model for these."
+            )
 
         self.state = plexus.init_state(self.seed, self.plexus_params)
         self.n_sites = len(self.state["pts"])
@@ -775,9 +792,12 @@ class VesselNetworkObserver(Component):
     ``LONGEST_FILE_NAME`` characters, which file systems do not hold, is refused. A
     seed can have 228 digits, 219 where the growing network is written too, and 215
     where up to ten fields are. What is found only where a field is built is refused
-    there, when the eye has been grown and its network written: a field beside the
-    fovea for which ``retinal_vasculature.capillaries.halo`` is too small, and
-    parameters of the beds with which a rule of the beds says nothing.
+    there, when the eye has been grown and its network written, with the entry
+    ``capillary_fields`` in the message: a field beside the fovea for which
+    ``retinal_vasculature.capillaries.halo`` is too small, parameters of the beds with
+    which a rule of the beds says nothing, and, for fields with side trees, an eye whose
+    drawn vessels could come to cross by
+    ``retinal_vasculature.capillaries.side_tree_meander_um``.
     """
 
     CONFIGURATION_DEFAULTS = {
@@ -938,12 +958,17 @@ class VesselNetworkObserver(Component):
         every field."""
         vasculature = self.vasculature
         state = vasculature.state
-        plan = wiring.eye_plan(
-            state,
-            nodes,
-            vasculature.capillary_params,
-            capillaries.eye_layers(state, vasculature.layer_params),
-        )
+        try:
+            plan = wiring.eye_plan(
+                state,
+                nodes,
+                vasculature.capillary_params,
+                capillaries.eye_layers(state, vasculature.layer_params),
+            )
+        except ValueError as error:
+            # what is found only where an eye is there, such as drawn vessels that could
+            # come to cross where they wind
+            raise ValueError(f"{self.name}.capillary_fields: {error}") from error
         for number, (x, y, side) in enumerate(self.capillary_fields):
             prefix = self.output_directory / self._field_stem(number)
             try:

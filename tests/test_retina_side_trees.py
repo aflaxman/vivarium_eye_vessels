@@ -287,9 +287,7 @@ def radius_of_the_centre(turn: np.ndarray) -> np.ndarray:
 
 def the_outline() -> np.ndarray:
     """The outline of the centre of the made-up tissue: a closed polygon of 480 points, whose
-    coordinates are rounded so that they are the same on every machine. No two neighbours
-    lie more than 4 um apart, which is how near to each other the module lays points on an
-    outline: how far a place lies from the outline is how far it lies from one of these."""
+    coordinates are rounded so that they are the same on every machine."""
     turn = np.arange(480) * (2 * math.pi / 480)
     radius = radius_of_the_centre(turn)
     return np.round(
@@ -298,6 +296,17 @@ def the_outline() -> np.ndarray:
         ),
         6,
     )
+
+
+def round_the_line(line: np.ndarray) -> np.ndarray:
+    """The points of an outline from which the module measures: from its first point on its
+    way round in equal steps, as few as lie no more than 4 um apart. How far a place lies
+    from the outline is how far it lies from the nearest of these."""
+    closed = np.vstack([line, line[:1]])
+    way = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(closed, axis=0).T))])
+    count = math.ceil(way[-1] / 0.004)
+    at = way[-1] * np.arange(count) / count
+    return np.column_stack([np.interp(at, way, closed[:, axis]) for axis in (0, 1)])
 
 
 def outside_the_centre(px: np.ndarray, py: np.ndarray) -> np.ndarray:
@@ -930,6 +939,32 @@ def test_a_branch_that_may_not_step_on_tries_a_turn_aside(
     )
 
 
+def test_a_turn_aside_that_is_too_far_is_passed_over() -> None:
+    """The same line, which falls by 30 degrees, and a vessel whose first direction points 40
+    degrees to the right of the way that it runs, towards a centre, as far as it may turn. At
+    the line it may not step on, nor turn by 0.35 radians to either side. By 0.75 to the left
+    it would point farther from its first direction than it may: that turn is not tried, but
+    the one to the right is, and there it goes on."""
+    drawn = drawn_by_hand(((ARTERY, 0.006, ((0.0, 0.0), (-1.0, 0.0))),), piece=0.01)
+    rule = numbers(
+        **dict(ENDS_ALONE, rim_ends=0.0, rim_gap=9.0, aim_low=0.0, aim_high=0.0),
+        **dict(run_low=0.4, run_high=0.4, wind=0.0, room=0.0, back=0.0, even=0, even_long=0),
+        **dict(clear_short=0.0, clear_long=0.0, turn_run=40.0, curve_long=0.0),
+    )
+    centre = 0.2 * the_circle() + (0.5, -0.9)
+    slope = math.tan(math.radians(-30.0))
+
+    def below_the_line(px: np.ndarray, py: np.ndarray) -> np.ndarray:
+        return (px < 0.097) | (py < slope * (px - 0.096))
+
+    forest = grown(drawn, rule=rule, allowed=below_the_line, outline=centre)
+    steps = np.arange(1, 36)
+    aside = np.maximum(steps - 12, 0)
+    x = 0.008 * (np.minimum(steps, 12) + math.cos(0.75) * aside)
+    np.testing.assert_allclose(forest.x, x, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(forest.y, -0.008 * math.sin(0.75) * aside, rtol=0, atol=1e-12)
+
+
 def test_of_two_branches_that_meet_the_one_of_the_smaller_name_goes_on() -> None:
     """An artery and a vein whose ends go on towards each other along one line, as fast and
     as far as each other. After 29 steps each may step once more by what stands already, but
@@ -1018,6 +1053,51 @@ def from_the_axes(px: np.ndarray, py: np.ndarray, drawn: Drawn) -> np.ndarray:
     return (away - drawn["radius"][a]).min(axis=1)
 
 
+def test_the_raster_of_the_walls_has_the_nearest_wall() -> None:
+    """A wide vein, a thin artery that runs beside its wall, a thin vein within its lumen and
+    a thin artery by itself, along no axis of the raster. In every cell of 10 um stands how
+    far its middle lies beyond the nearest wall, counted against every piece, of the arteries,
+    of the veins and of either: that of the wide vein also where the axis of a thin vessel is
+    nearer. The middles of parts of the axes of no more than 6 um stand for the vessels, so
+    within 46 um of a wall it is right to what that leaves, 3 um on an axis and before an end;
+    farther out it is told no nearer than it is and no more than the way across a cell
+    farther. Where there is no vessel of a kind it is 9."""
+    vessels: tuple[Vessel, ...] = (
+        (VEIN, 0.075, ((0.13, 0.31), (1.21, 0.52))),
+        (ARTERY, 0.004, ((0.17, 0.22), (1.23, 0.43))),
+        (VEIN, 0.005, ((0.21, 0.35), (1.07, 0.49))),
+        (ARTERY, 0.004, ((0.33, 0.93), (0.61, 0.71))),
+    )
+    box = (0.0, 1.4, 0.0, 1.0)
+    kinds = {what: (what,) for what in (ARTERY, VEIN)} | {"either": (ARTERY, VEIN)}
+
+    def raster_of(some: tuple[Vessel, ...]) -> side_trees._Raster:
+        with np.errstate(all="ignore"):
+            return side_trees._Raster(side_trees._Vessels(**drawn_by_hand(some)), box)
+
+    raster = raster_of(vessels)
+    x, y = (0.01 * (np.arange(count) + 0.5) for count in raster.wall.shape)
+    x, y = np.meshgrid(x, y, indexing="ij")
+    beside_the_nearest_axis = 0
+    for what, of_these in kinds.items():
+        some = drawn_by_hand(tuple(vessel for vessel in vessels if vessel[0] in of_these))
+        due = from_the_axes(x.ravel(), y.ravel(), some).reshape(x.shape)
+        told = raster.wall if what == "either" else raster.of_kind[what]
+        off = told - due
+        near = due < 0.046
+        assert off[near].min() > -1e-6 and off[near].max() < 0.003 + 1e-6
+        assert off[~near].min() > -1e-6 and off[~near].max() < 0.0142
+        axis, node = cKDTree(np.column_stack([some["x"], some["y"]])).query(
+            np.column_stack([x.ravel(), y.ravel()])
+        )
+        of_the_nearest_axis = axis - some["radius"][node]
+        beside_the_nearest_axis += (of_the_nearest_axis > due.ravel() + 0.02).sum()
+    assert beside_the_nearest_axis > 300
+    veins = raster_of(vessels[:1])
+    assert (veins.of_kind[ARTERY] == 9.0).all()
+    assert np.array_equal(veins.wall, veins.of_kind[VEIN])
+
+
 def test_what_a_branch_keeps_from_walls_and_from_other_branches() -> None:
     """The branches of an artery and of a vein that lie 0.17 mm apart, crowded and each
     known by its name, as they were laid. Every node after the first of a branch keeps the
@@ -1069,6 +1149,49 @@ def test_what_a_branch_keeps_from_walls_and_from_other_branches() -> None:
             assert away - need[node] > -0.005
             at_a_node += away - need[node] < 0.003
     assert at_a_wall > 50 and at_a_node > 50 and 10 < gone < 0.5 * asked
+
+
+def test_a_branch_of_a_branch_sees_the_other_kind_from_its_beginning_on() -> None:
+    """A branch that hangs on another one begins within what it is to keep from its host and
+    from whatever leaves that beside it: of its own kind nothing that stands within 34 um of
+    its beginning counts. A tree of the other kind counts from its beginning on. In crowded
+    trees, as they are laid, every node after the first of such a branch keeps from every node
+    of the other kind that had been laid before it 0.35 of its way so far less 3 um, up to
+    its clearance, and 4 um more; of their own kind nearly all lie nearer to one."""
+    artery = (ARTERY, 0.012, ((0.0, 0.1), (2.4, 0.3)))
+    told = dict(fill_long=0.0, fill_farthest=0.0, even=0, even_long=0, generations=3)
+    told.update(clear_short=0.020, clear_long=0.020)
+    crowded = [
+        (key, apart, dict(told, every=every, every_branch=every_branch))
+        for apart, every, every_branch in ((0.20, 0.06, 0.04), (0.24, 0.05, 0.03))
+        for key in KEYS
+    ]
+    about = {"own": 0, "the other": 0}
+    for key, apart, changed in crowded:
+        vein = (VEIN, 0.014, ((0.0, 0.1 + apart), (2.4, 0.3 + apart)))
+        pair, rule = drawn_by_hand((artery, vein)), numbers(**changed)
+        laid = grown(pair, key=key, box=(-0.5, 2.9, -0.5, 1.2), rule=rule)
+        at, above = np.column_stack([laid.x, laid.y]), laid.parent.tolist()
+        # a branch that hangs on another one is of the generation after that of its host
+        way, began = np.zeros(len(at)), np.full(at.shape, np.nan)
+        for node, over in enumerate(above):
+            if over >= 0 and laid.generation[node] == laid.generation[over]:
+                way[node], began[node] = way[over] + rule.step, began[over]
+            elif over >= 0:
+                began[node] = at[over]
+        need = np.minimum(0.020, 0.35 * way - 0.003)
+        for node in np.flatnonzero((need > 0.0) & ~np.isnan(began[:, 0])).tolist():
+            before = at[:node]
+            near = np.hypot(*(before - began[node]).T) < 0.034
+            away = np.hypot(*(before - at[node]).T) - 0.004
+            for whose, some in (
+                ("the other", laid.vtype[:node] != laid.vtype[node]),
+                ("own", laid.vtype[:node] == laid.vtype[node]),
+            ):
+                room = away[near & some].min(initial=9.0) - need[node]
+                about[whose] += room < 0.01
+                assert room > -0.003 or whose == "own"
+    assert about["the other"] > 10 and about["own"] > 1000
 
 
 @pytest.mark.parametrize("share, goes_on", ((0.54, True), (0.56, False)))
@@ -1624,6 +1747,26 @@ def test_a_branch_of_the_filling_parts_into_two_at_its_end() -> None:
         assert set(forest.generation.tolist()) == {1}
 
 
+def test_no_arm_of_the_filling_waits_for_ever() -> None:
+    """The branches of the power law run class after class of planned length, each down to 0.7
+    of the one before, and the last class takes all that still wait: here it would else end at
+    96 um. Arms of the filling that are planned 60 to 140 um long all stand, those that are
+    shorter than that among them."""
+    changed = dict(A_FEW_BRANCHES, generations=2, every_branch=1e3)
+    changed.update(shortest=0.10, longest=0.40, fill_fan=0.10)
+    rule, drawn, planned = numbers(**changed), alone(0.012), []
+    for key in KEYS:
+        forest = grown(drawn, key=key, box=ABOUT_THE_ONE, rule=rule)
+        for port in ports_of_the_filling(drawn, rule, key):
+            if not len(nodes_of(forest, port.name)):
+                continue
+            for sign in (1, -1):
+                arm = tissue.hash_u64(port.name, CHILD, PARTS, sign + 2)[()]
+                assert len(nodes_of(forest, arm)) > 0
+                planned.append(0.06 + 0.08 * one(tissue.hash01(arm, WAY, ARM_LENGTH)))
+    assert len(planned) > 40 and sum(long < 0.096 for long in planned) > 10
+
+
 def test_the_filling_runs_into_the_free_places_between_the_vessels() -> None:
     """The filling between two vessels, as it is laid, each branch known by its name. All
     that stands left one of the ports at its angle, is no longer than it was planned and
@@ -1638,7 +1781,12 @@ def test_the_filling_runs_into_the_free_places_between_the_vessels() -> None:
     a cell of the raster, and near its beginning no more than 0.38 of its way so far. Many
     nodes lie as near as they may. The share ``fill_reach`` of the branches keeps nothing
     from the other kind but 10 um from the walls, and may become 1.6 times as long as it was
-    planned."""
+    planned.
+
+    From every place to which another branch of its own class had come, of whatever kind, it
+    keeps ``fill_apart`` of its planned length as well, near its beginning no more than half
+    of its way so far; from 30 um on, and to the last digit. What was laid since the last
+    fourth step is not looked at."""
     rule = numbers(**FILLING_ALONE, even=0, even_long=0, fill_turn=50.0)
     both = drawn_by_hand(BESIDE_EACH_OTHER)
     single = [drawn_by_hand((vessel,)) for vessel in BESIDE_EACH_OTHER]
@@ -1646,7 +1794,8 @@ def test_the_filling_runs_into_the_free_places_between_the_vessels() -> None:
     most, of_a_step = math.radians(rule.fill_turn), rule.step / rule.curve_long
     classes = set()
     said = dict.fromkeys(("same", "other", "nearer", "longer", "turned", "in the curve"), 0)
-    for key in KEYS[:3]:
+    said["beside"] = 0
+    for key in KEYS:
         forest = grown(both, key=key, box=ABOUT_THE_TWO, rule=rule)
         n = len(forest.x)
         of_class, keeps, way = np.full(n, -1), np.empty(n), np.empty(n)
@@ -1679,6 +1828,14 @@ def test_the_filling_runs_into_the_free_places_between_the_vessels() -> None:
         need = np.minimum(keeps, 0.38 * way) - 0.003
         for node in np.flatnonzero(way > 0.0).tolist():
             at = (forest.x[node : node + 1], forest.y[node : node + 1])
+            # those that run with it: no branch of the filling has one of its own class
+            seen = 4 * (round(way[node] / rule.step) // 4) * rule.step
+            beside = (of_class == of_class[node]) & (way < seen - 1e-9)
+            beside &= forest.tree != forest.tree[node]
+            away = np.hypot(forest.x[beside] - at[0], forest.y[beside] - at[1])
+            room = away.min(initial=9.0) - min(keeps[node], 0.5 * way[node])
+            assert room > -1e-9 or way[node] < 0.03 - 1e-9
+            said["beside"] += room < 0.02
             stood = of_class < of_class[node]
             for what, vtype in (
                 ("same", forest.vtype[node]),
@@ -1697,8 +1854,8 @@ def test_the_filling_runs_into_the_free_places_between_the_vessels() -> None:
                     continue
                 assert room > times * need[node] - 0.010, what
                 said[what] += room < times * need[node] + 0.010
-    assert classes == {0, 1, 2, 3, 4} and said["same"] > 100 and said["other"] > 20
-    assert said["nearer"] > 100 and said["longer"] > 5
+    assert classes == {0, 1, 2, 3, 4} and said["same"] > 100 and said["other"] > 5
+    assert said["nearer"] > 100 and said["longer"] > 5 and said["beside"] > 50
     assert said["turned"] > 100 and said["in the curve"] > 1000
 
 
@@ -1707,14 +1864,15 @@ def test_a_place_that_is_far_from_every_vessel_is_covered(farthest: float) -> No
     """Between an artery and a vein that lie 1.1 mm apart the covering alone, in as many
     rounds as it may have, leaves no place farther from every vessel than ``fill_farthest``,
     but for the 21 um by which a place can lie beside the nearest one that is asked: of a
-    raster of 10 um that is every third cell of a row and of a column. One round is not
+    raster of 10 um that is every third cell of a row and of a column. A place at the border
+    of the box can stay as it is, since no branch steps out of the box. One round is not
     enough, and no round and a distance of 0 cover nothing."""
     drawn = drawn_by_hand(
         ((ARTERY, 0.012, ((-0.3, 0.1), (2.3, 0.2))), (VEIN, 0.014, ((-0.3, 1.2), (2.3, 1.3))))
     )
     box = (0.0, 2.0, 0.0, 1.4)
     changed = dict(ENDS_ALONE, farthest=2.0, fill_farthest=farthest)
-    x, y = np.meshgrid(np.arange(0.005, 2.0, 0.01), np.arange(0.005, 1.4, 0.01))
+    x, y = np.meshgrid(np.arange(0.105, 1.9, 0.01), np.arange(0.105, 1.3, 0.01))
     x, y = x.ravel(), y.ravel()
     rows = np.array_split(np.arange(len(x)), 40)
     wall = np.concatenate([from_the_axes(x[some], y[some], drawn) for some in rows])
@@ -1824,7 +1982,7 @@ def about_the_circle(drawn: Drawn, **given: Any) -> side_trees.Forest:
 
 def from_the_outline(px: np.ndarray, py: np.ndarray) -> np.ndarray:
     """How far places lie from the outline of the made-up tissue, mm."""
-    return cKDTree(the_outline()).query(np.column_stack([px, py]))[0]
+    return cKDTree(round_the_line(the_outline())).query(np.column_stack([px, py]))[0]
 
 
 def test_the_vessels_near_the_centre_go_on_to_its_outline(
@@ -1871,7 +2029,7 @@ def test_the_vessels_near_the_centre_go_on_to_its_outline(
             forest.vtype[last],
         )
 
-    line = the_outline()
+    line = round_the_line(the_outline())
     around = float(np.hypot(*(line - np.roll(line, -1, axis=0)).T).sum())
     _, places = cKDTree(line).query(tips[:, :2])
     places = np.sort(places)
@@ -1936,7 +2094,7 @@ def way_to_the_centre(
     the goal than ``rim_turn``, or than the vessel did when it began less 2 radians for every
     mm, turns aside: to the left or to the right by 0.3, 0.6 or 0.95 radians, or as much less
     as the curve asks for."""
-    line = the_circle()
+    line = round_the_line(the_circle())
     tree = cKDTree(line)
     ahead = 0.6 * one(tree.query(end)[0])
     ahead_of_it = (end[0] + ahead * math.cos(heading), end[1] + ahead * math.sin(heading))
@@ -2020,7 +2178,8 @@ def test_a_vessel_is_as_wide_as_what_leaves_it_for_the_centre() -> None:
     assert forest.record["arrivals"] == forest.record["trees"] == 1
     assert forest.port_vtype.tolist() == [ARTERY] and not forest.port_tip.any()
     (port,) = forest.port_node.tolist()
-    beyond = one(cKDTree(the_circle()).query((forest.x[0], forest.y[0]))[0])
+    circle = cKDTree(round_the_line(the_circle()))
+    beyond = one(circle.query((forest.x[0], forest.y[0]))[0])
     begins = rule.rim_lumen * LUMEN + rule.rim_slope * beyond
     from_its_end = rule.end_lumen * LUMEN - rule.thin * drawn["y"][port]
     assert from_its_end + 0.001 < begins < 2.0 * 0.012
@@ -2062,7 +2221,7 @@ def test_an_end_that_is_near_the_centre_turns_towards_it(beside: float) -> None:
             long, first = 0.12 + 0.08 * u, heading
             if abs(beside) < 100.0 and not farther:
                 first += math.copysign(math.radians(min(abs(beside), 40.0)), beside)
-                way = one(cKDTree(the_circle()).query(end)[0]) - 0.10
+                way = one(cKDTree(round_the_line(the_circle())).query(end)[0]) - 0.10
                 long = max(long, min((0.2 + 0.75 * u) * way, 0.45))
                 lengths.append(long)
             places = way_in_the_open(
@@ -2117,6 +2276,59 @@ def test_what_the_vessels_to_the_centre_and_the_others_keep_from_it(drawn: Drawn
     assert left > 5 and near > 30 and min(kept) < 0.02
 
 
+def test_a_vessel_on_its_way_to_the_centre_keeps_from_the_nearest_wall() -> None:
+    """The end of an artery goes on straight to the circle, beside a wide vein whose wall comes
+    as near as 10 um to that way, and over a thin vein that runs in the lumen of the wide one.
+    All the nodes of the thin vein that are near lie nearer to it than any of the wide one,
+    and none of its walls as near as ``rim_clear``. It keeps that from the wall of the wide
+    vein all the same, and turns aside for it."""
+    veins = (
+        (VEIN, 0.065, ((0.55, -0.9), (0.55, -0.075), (1.45, -0.075))),
+        (VEIN, 0.003, ((0.50, -0.9), (0.50, -0.030), (1.45, -0.030))),
+    )
+    drawn = drawn_by_hand(((ARTERY, 0.004, ((0.75, 0.0), (1.4, 0.0))), *veins), piece=0.01)
+    rule = numbers(**dict(ENDS_ALONE, rim_ends=0.51, rim_gap=9.0, farthest=2.0, wind=0.0))
+    forest = about_the_circle(drawn, rule=rule)
+    assert forest.record["arrivals"] == forest.arriving[forest.parent < 0].sum() == 1
+    arrives = np.flatnonzero(forest.arriving)
+    x, y = forest.x[arrives], forest.y[arrives]
+    way = rule.step * np.arange(len(x))
+    wide, thin = (drawn["radius"] == radius for radius in (0.065, 0.003))
+    counts = np.hypot(drawn["x"] - 0.75, drawn["y"]) >= 0.05 + 0.004
+    need = np.minimum(rule.rim_clear, 0.35 * way + 0.004)
+    beside = 0
+    for at_x, at_y, keeps in zip(x.tolist(), y.tolist(), need.tolist()):
+        away = np.hypot(drawn["x"] - at_x, drawn["y"] - at_y)
+        # laid, it was evened a little afterwards
+        assert (away - drawn["radius"])[counts].min() > keeps - 0.002
+        beside += np.sort(away[wide])[0] > np.sort(away[thin])[5]
+    assert beside > 15 and 0.010 < y.max() < 0.040
+
+
+@pytest.mark.parametrize("keep, bare", ((0.10, 0.16), (0.40, 0.55)))
+def test_the_strips_about_the_outline_are_as_wide_as_they_are_told(
+    keep: float, bare: float
+) -> None:
+    """A vessel passes 0.5 mm beside the circle, below it. Its branches keep ``rim_keep`` less
+    30 um from the outline and some come nearer to it than ``rim_keep``, and no branch of its
+    filling begins nearer to it than ``rim_bare``: also where these are more than 0.2 mm."""
+    drawn = drawn_by_hand(((ARTERY, 0.020, ((-1.4, -0.75), (1.45, -0.75))),))
+    none = dict(rim_ends=0.0, rim_gap=9.0, rim_keep=keep, rim_bare=bare, even=0, even_long=0)
+    branches = dict(ONE_BRANCH_A_TREE, every=0.06, shortest=0.3, longest=0.6, fill_fan=0.0)
+    filling = dict(FILLING_ALONE, fill_long=0.5, fill_short=0.4, fill_every=0.2)
+    nearest, first = [], []
+    for key in KEYS[:3]:
+        told = dict(key=key, allowed=everywhere)
+        laid = about_the_circle(drawn, rule=numbers(**{**branches, **none}), **told)
+        nearest.append(np.hypot(laid.x, laid.y).min() - CIRCLE)
+        laid = about_the_circle(drawn, rule=numbers(**{**filling, **none}), **told)
+        begins = laid.parent < 0
+        first.append(np.hypot(laid.x[begins], laid.y[begins]).min() - CIRCLE)
+    assert keep - 0.034 < min(nearest) < keep
+    # a first node lies a step from the place at which its branch begins
+    assert max(bare, 0.48) - 0.009 < min(first) < max(bare, 0.48) + 0.05
+
+
 def test_the_filling_keeps_a_strip_about_the_outline_free() -> None:
     """The filling of a vessel that passes 0.45 mm beside the circle runs to it and ends
     ``rim_keep`` before its outline, although a tree might stand inside it. And of a vessel
@@ -2140,7 +2352,7 @@ def test_the_filling_keeps_a_strip_about_the_outline_free() -> None:
             forest = about_the_circle(beside, key=key, rule=rule, allowed=everywhere)
             first = forest.parent < 0
             nearest.append(np.hypot(forest.x[first], forest.y[first]).min() - CIRCLE)
-    assert min(nearest[:2]) > 0.25 > 0.20 > max(nearest[2:])
+    assert min(nearest[:2]) > 0.25 > 0.22 > max(nearest[2:])
 
 
 def follows(laid: side_trees.Forest) -> np.ndarray:
@@ -2153,10 +2365,11 @@ def follows(laid: side_trees.Forest) -> np.ndarray:
 def test_the_rim_runs_from_arrival_to_arrival(forest: side_trees.Forest) -> None:
     """The rim of the forest of the made-up tissue is a closed line about the centre, of 240
     points in equal steps of direction about the middle of the outline, which goes through
-    every arrival; between them it strays by a few hundredths of a millimetre, and lies no
-    farther inside the outline than ``rim_deepest`` and its waves. Without an outline there
-    is none, and it is the outline itself where fewer than three vessels arrive."""
-    middle = the_outline().mean(axis=0)
+    every arrival, to the corner that it has there between two of its points; between them it
+    strays by a few hundredths of a millimetre, and lies no farther inside the outline than
+    ``rim_deepest`` and its waves. Without an outline there is none, and it is the outline
+    itself where fewer than three vessels arrive."""
+    middle = round_the_line(the_outline()).mean(axis=0)
     to = forest.rim - middle
     turn = np.arange(240) * (math.pi / 120)
     assert forest.rim.shape == (240, 2)
@@ -2167,7 +2380,7 @@ def test_the_rim_runs_from_arrival_to_arrival(forest: side_trees.Forest) -> None
     there = np.interp(
         np.arctan2(of_tips[:, 1], of_tips[:, 0]), turn, radius, period=2.0 * math.pi
     )
-    np.testing.assert_allclose(there, np.hypot(*of_tips.T), rtol=0, atol=0.0025)
+    np.testing.assert_allclose(there, np.hypot(*of_tips.T), rtol=0, atol=0.005)
     outline = the_outline() - middle
     way = np.arctan2(outline[:, 1], outline[:, 0])
     whole = np.interp(turn, way, np.hypot(*outline.T), period=2.0 * math.pi)
@@ -2198,6 +2411,10 @@ def test_the_rim_between_drawn_vessels_that_touch_the_outline() -> None:
             )
         )
     )
+    # a vessel touches the point of the outline that is nearest to it
+    line, ends = round_the_line(the_circle()), np.column_stack([drawn["x"], drawn["y"]])
+    ends = line[cKDTree(line).query(ends[np.hypot(*ends.T) < 0.26])[1]]
+    directions = np.arctan2(ends[:, 1], ends[:, 0])
     turn = np.arange(240) * (math.pi / 120)
     shares = set()
     for key in KEYS:
@@ -2221,8 +2438,9 @@ def test_the_rim_between_drawn_vessels_that_touch_the_outline() -> None:
         )
         stray = np.hypot(waves.rim[:, 0], waves.rim[:, 1]) - radius
         assert 0.004 < np.abs(stray).max() < 0.05
+        # less than half a step of direction from each
         at_a_vessel = np.round(directions / (math.pi / 120)).astype(int)
-        assert np.abs(stray[at_a_vessel]).max() < 1e-6 and not stray[turn > 2.7].any()
+        assert np.abs(stray[at_a_vessel]).max() < 5e-4 and not stray[turn > 2.7].any()
     assert len(shares) > 5 and max(shares) > 0.4
 
 
@@ -2279,23 +2497,23 @@ def how_numbers_are_computed_here() -> str:
 # which a fifth of all last digits was moved at random (``OtherLastDigits``), and in 144 more
 # on the same tissue under the keys of twelve eyes, no branch was another one.
 THE_FOREST_OF_THE_TESTS: dict[str, Any] = dict(
-    sha256="5e4ceb74baab3e12f80e1dbe290e709c9c4533ffa3b50288f66d8eb90bced022",
+    sha256="1a3336406148e3412ce42f5af2255c86fcdefec71db2c37727a307dfc3b4c75c",
     computed="ceb235236018c1912653794e3271b8a022fc859c396dc1599714da64d533197d",
-    nodes={ARTERY: 2924, VEIN: 4126},
-    trees={ARTERY: 57, VEIN: 70},
-    generations=[173, 4364, 2513],
-    lumens_mm=71.31802400239559,
-    thinned_mm=10.842711023953115,
+    nodes={ARTERY: 2804, VEIN: 4334},
+    trees={ARTERY: 56, VEIN: 71},
+    generations=[173, 4493, 2472],
+    lumens_mm=72.44586373658589,
+    thinned_mm=10.84423778924009,
     record=dict(
-        arms_of_the_filling=118,
-        arrivals=10,
-        branches=361,
+        arms_of_the_filling=124,
+        arrivals=11,
+        branches=363,
         branches_of_drawn_vessels=66,
-        branches_of_the_covering=3,
-        branches_of_the_filling=56,
-        drawn_nodes_thinner=88,
+        branches_of_the_covering=4,
+        branches_of_the_filling=58,
+        drawn_nodes_thinner=85,
         ends_that_go_on=5,
-        tree_nodes=7050,
+        tree_nodes=7138,
         trees=127,
     ),
 )
@@ -2377,7 +2595,7 @@ def test_other_last_digits_move_no_branch(
     monkeypatch.setattr(side_trees, "np", of_numpy)
     monkeypatch.setattr(side_trees, "math", of_python)
     other = forest_of_the_tests()
-    assert of_numpy.moved > 50_000 and of_python.moved > 500
+    assert of_numpy.moved > 50_000 and of_python.moved > 300
     close_to_the_pin(other)
     _, ours, theirs = np.intersect1d(forest.name, other.name, return_indices=True)
     assert len(ours) > len(forest.x) - 60
@@ -2403,23 +2621,37 @@ def test_the_drawn_vessels_in_another_order_give_the_same_forest(
 ) -> None:
     """The nodes and the pieces of the drawn vessels handed over in another order are the
     same vessels: the forest is the same bit for bit, a port is the node that it was, under
-    its new number, and every drawn node becomes as thin as before. Where ranks are given
-    they go with their nodes. Without them a node has the rank of its place; another ranking
-    of the same nodes can give another forest, because it decides which place of a vessel
-    stands for a cell of the raster."""
-    of_the_place = np.empty(len(drawn["x"]), dtype=np.int64)
-    by_place = np.lexsort((drawn["vtype"], drawn["y"], drawn["x"]))
-    of_the_place[by_place] = np.arange(len(by_place))
-    about = dict(allowed=outside_the_centre, outline=the_outline())
-    assert digest(grown(drawn, rank=of_the_place, **about)) == digest(forest)
-    turned = grown(drawn, rank=-of_the_place, **about)
-    assert digest(turned) != digest(forest)
+    its new number, and every drawn node becomes as thin as before."""
     other, order, number = in_another_order(drawn, 7)
-    again = grown(other, **about)
+    again = grown(other, allowed=outside_the_centre, outline=the_outline())
     assert digest(again) == digest(forest)
     assert np.array_equal(again.port_node, number[forest.port_node])
     assert np.array_equal(again.thinned, forest.thinned[order])
-    assert digest(grown(other, rank=-of_the_place[order], **about)) == digest(turned)
+
+
+def test_an_outline_is_measured_by_its_length(forest: side_trees.Forest) -> None:
+    """The way round an outline is as long as its sides are together, however many points it
+    is given by and wherever it begins, and the module has points on it in equal steps of no
+    more than 4 um: of a square whose first two corners lie 0.5 um from each other, begun at
+    each of its corners, and of one that names its first corner twice. The outline of the
+    made-up tissue with its first point named twice is the same line: the forest is the same
+    bit for bit."""
+    square = np.array(
+        [[0.3, 0.0005], [0.3, 0.3], [-0.3, 0.3], [-0.3, -0.3], [0.3, -0.3], [0.3, 0.0]]
+    )
+    lines = [np.roll(square, begins, axis=0) for begins in range(6)]
+    for line in (*lines, np.vstack([square[:1], square])):
+        rim = side_trees._Rim(line, 0.2)
+        steps = np.hypot(*(np.roll(rim.points, -1, axis=0) - rim.points).T)
+        assert rim.around == pytest.approx(2.4, abs=1e-12)
+        assert rim.count == len(rim.points) in (600, 601)
+        # a step round a corner is shorter as the crow flies
+        assert steps.max() == pytest.approx(2.4 / rim.count, abs=1e-12)
+        assert steps.max() < 0.004 + 1e-9
+        assert np.sort(steps)[4:].min() == pytest.approx(2.4 / rim.count, abs=1e-12)
+        np.testing.assert_allclose(rim.points, round_the_line(line), rtol=0, atol=1e-12)
+    twice = np.vstack([the_outline()[:1], the_outline()])
+    assert digest(forest_of_the_tests(outline=twice)) == digest(forest)
 
 
 def test_a_larger_box_gives_the_same_forest(drawn: Drawn) -> None:
@@ -2822,7 +3054,6 @@ NO_POLYGON = "'outline' of the side trees is a closed polygon, an array \\(n, 2\
 NO_LUMEN = (
     "'capillary_lumen' of the side trees is one finite number above 0 and at most 1, mm"
 )
-NO_RANK = r"'rank' of the side trees is one whole number per drawn node \(12\)"
 SQUARE = np.array([[0.0, 0.0], [0.2, 0.0], [0.2, 0.2], [0.0, 0.2]])
 GROW_REFUSED: dict[str, tuple[dict[str, Any], str]] = {
     "a box of three numbers": ({"box": (0.0, 1.0, 0.0)}, BOX_REFUSED),
@@ -2870,12 +3101,6 @@ GROW_REFUSED: dict[str, tuple[dict[str, Any], str]] = {
         {"outline": np.zeros((5, 2))},
         "'outline' of the side trees is a closed line about a centre, longer than 0.004 mm",
     ),
-    "ranks of another length": ({"rank": np.arange(11)}, NO_RANK),
-    "ranks in fractions": ({"rank": np.arange(12.0)}, NO_RANK),
-    "a rank that two nodes have": (
-        {"rank": np.array([0, 1, 2, 3, 4, 5, 6, 7, 2, 9, 10, 11])},
-        "No two drawn nodes have one 'rank'; the nodes 2 and 8 have 2",
-    ),
     "a mask that answers nothing": (
         {"allowed": answering(lambda count: None)},
         NO_ANSWER + r"got NoneType, as an array of the type object and the shape \(\)",
@@ -2914,8 +3139,7 @@ def test_what_grow_cannot_use_is_refused_by_name(what: str) -> None:
     has more cells than the raster of the tree nodes may have; a key that is no
     ``numpy.uint64``; a mask that is no function or that does not answer with one truth
     value for every place; numbers of the rule that are no ``Rule``; a capillary lumen that
-    is none; an outline that is no polygon in the box; and ranks that are not one whole
-    number for every node, all different."""
+    is none; and an outline that is no polygon in the box."""
     given, message = GROW_REFUSED[what]
     with pytest.raises(ValueError, match=message):
         grown(little(), **given)

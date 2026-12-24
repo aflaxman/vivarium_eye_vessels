@@ -95,6 +95,7 @@ from vivarium_eye_vessels.octa.acquire import (
     cell_under_beam,
     cells_at_a_scans,
     check_scan,
+    check_shot,
     ends_of_filter,
     exported,
     grey_levels,
@@ -112,6 +113,7 @@ from vivarium_eye_vessels.octa.presets import (
     Display,
     Preset,
     SlabRule,
+    forms_of,
     looks_gain,
     overlap_b,
     plateau_gain,
@@ -2465,7 +2467,7 @@ def test_every_preset_without_the_five_forms_has_its_picture_held() -> None:
     of_the_five = {
         name: {
             form: value
-            for form, value in chain._forms(device).items()
+            for form, value in forms_of(device).items()
             if form in forms_that_are_off(device)
         }
         for name, device in PRESETS.items()
@@ -4509,6 +4511,87 @@ def test_a_device_writes_its_picture_on_its_grid_and_through_its_file() -> None:
 # ----------------------------------------------------------------------------
 # the record of a shot
 # ----------------------------------------------------------------------------
+def test_a_shot_is_a_scan_of_its_own_scene_and_of_no_other(eye: Tables) -> None:
+    """The record of a shot says of what it is a scan, and ``check_shot`` holds that
+    against a scene: the preset with all of its numbers, the centre of the field, the
+    eye, its vessels and the depths of its layers. Whatever differs is named, each thing
+    beside the others, and a scene that is built again from the same tables is the same
+    scene, whatever it keeps."""
+    nodes, segments, meta = eye
+    device = small("plex_3mm_matched")
+    made = build_scene(*eye, FLAT, device)
+    shot = acquire(made, 1, CORE, ["superficial"])
+    for same in (
+        made,
+        made.without_cache(),
+        build_scene(*eye, FLAT, dataclasses.replace(device)),
+    ):
+        check_shot(same, shot)
+        assert acquire(same, 1, CORE, ["deep"]).record["scene_sha256"] == (
+            shot.record["scene_sha256"]
+        )
+
+    white, outer = device.display.white, device.noise[1]
+    another_camera = dataclasses.replace(
+        device,
+        gaps=None,
+        display=dataclasses.replace(device.display, white=0.9),
+        noise=(device.noise[0], dataclasses.replace(outer, offset=0.31)),
+    )
+    by_name = small("plex_3mm")
+    under_its_name = dataclasses.replace(by_name, name="plex_3mm_matched")
+    # a vessel that no beam of the field can reach is none of the scene
+    beside, wider = segments.copy(), segments.copy()
+    in_reach = np.isin(np.arange(len(segments)), made.pieces.row)
+    assert 0 < in_reach.sum() < len(segments)
+    beside.loc[~in_reach, "radius"] *= 1.01
+    check_shot(build_scene(nodes, beside, meta, FLAT, device), shot)
+    wider.loc[segments.index[made.pieces.row[0]], "radius"] *= 1.01
+    deeper = flat({**FLAT_DEPTHS_UM, "RPE": FLAT_DEPTHS_UM["RPE"] + 10.0})
+    of_another_eye = {**meta, "seed": 99}
+    others = {
+        r"made with a preset 'plex_3mm_matched' that is another than that of the scene: "
+        rf"noise\.1\.offset \({outer.offset} and 0\.31\), display\.white \({white} and "
+        r"0\.9\), gaps\.$": build_scene(*eye, FLAT, another_camera),
+        "made with the preset 'plex_3mm_matched', and the scene has 'plex_3mm'": build_scene(
+            *eye, FLAT, by_name
+        ),
+        r"another than that of the scene: export_pixels \(100 and 80\)\.$": build_scene(
+            *eye, FLAT, small("plex_3mm_matched", export_pixels=80)
+        ),
+        r"another than that of the scene: beam_fwhm_um \(.*, 1\d more\.$": build_scene(
+            *eye, FLAT, under_its_name
+        ),
+        r"field lies about \(0\.0, 0\.0\) mm, and that of the scene about \(0\.05, 0\.0\)": (
+            build_scene(*eye, FLAT, device, (0.05, 0.0))
+        ),
+        "of the eye of the seed 7, and that of the scene of the seed 99": build_scene(
+            nodes, segments, of_another_eye, FLAT, device
+        ),
+        "network has other vessels in the field.*, or its layers lie at other depths": (
+            build_scene(nodes, wider, meta, FLAT, device)
+        ),
+        "or its layers lie at other depths": build_scene(*eye, deeper, device),
+        "'plex_3mm'; its field lies about .*; its network is of the eye of the seed 7,": (
+            build_scene(nodes, segments, of_another_eye, FLAT, by_name, (0.05, 0.0))
+        ),
+    }
+    for said, other in others.items():
+        with pytest.raises(
+            ValueError, match=f"The shot is not a scan of this scene: .*{said}"
+        ):
+            check_shot(other, shot)
+
+    # a record that does not say it is refused by what it lacks
+    for lacking in ("preset", "preset_changes", "field", "network", "scene_sha256"):
+        record = {key: value for key, value in shot.record.items() if key != lacking}
+        with pytest.raises(
+            ValueError,
+            match=f"does not say of which scene it is a scan.*KeyError: '{lacking}'",
+        ):
+            check_shot(made, dataclasses.replace(shot, record=record))
+
+
 def test_the_record_of_a_shot(eye: Tables) -> None:
     rules = PRESETS["angiovue_3mm"].slabs
     device = small(
@@ -4539,6 +4622,9 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         "anat": eye[2]["anat"],
         "traits": {"pit_width": 0.3},
     }
+    # the field that was scanned, and one text for what was found in it
+    assert record["field"] == {"centre_mm": (0.0, 0.0), "field_mm": 1.0, "a_scans": 100}
+    assert len(record["scene_sha256"]) == 64 and int(record["scene_sha256"], 16) > 0
     # one entry for each volume, with its fast axis; nothing moved and nothing was lost:
     # every A-scan read at its own place
     assert [volume["fast_axis"] for volume in record["volumes"]] == ["x", "y"]
@@ -4605,6 +4691,8 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         "plateau_gain",
         "white",
         "network",
+        "field",
+        "scene_sha256",
         "limited",
         "counts",
     ]

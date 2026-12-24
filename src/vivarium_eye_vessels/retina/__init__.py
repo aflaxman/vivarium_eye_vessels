@@ -76,9 +76,13 @@ the module states, with a flow that is conserved and uneven.
   lumen, kind, role and name and the direction in which blood is meant to run
   (``Bed``). Its steps are functions of their own: ``seeds``, ``lattice_places`` and
   ``grow``, and on the graph that growth leaves ``resolve_crossings``,
-  ``split_junctions``, ``chains``, ``faces``, ``regress`` and ``ways``. The module knows
-  nothing of the retina: what a bed is to be like where, it is told by functions of the
-  place, and ``rules(params, bed)`` gives it the rules of a tip in one bed.
+  ``split_junctions``, ``chains``, ``faces``, ``way_about_the_origin``, ``regress`` and
+  ``ways``. The module knows nothing of the retina: what a bed is to be like where, it is
+  told by functions of the place, and ``rules(params, bed)`` gives it the rules of a tip in
+  one bed.
+- :mod:`~vivarium_eye_vessels.retina.doors` is the door of a rule, by which the side trees
+  are grown and a bed is laid in lines: a ``Door`` says what every number of such a record
+  may be and refuses a number that is not that, by its name.
 - :mod:`~vivarium_eye_vessels.retina.side_trees` is a generator of side trees of drawn
   vessels, the branches by which arterioles and venules go on down to capillaries, grown
   once for an eye. ``grow`` makes a forest (``Forest``) of plain arrays: the drawn
@@ -92,10 +96,11 @@ the module states, with a flow that is conserved and uneven.
   tree.
 - :mod:`~vivarium_eye_vessels.retina.lines` is a capillary bed in lines: fine vessels
   that run from the arteries to the veins beside them, at an even distance from each
-  other. ``lay`` makes one bed of the vessels on which its lines stand (``Banks``) and of
-  functions of the place, and returns it as a ``beds.Bed``, as the growth of a bed does;
-  ``Rule`` holds the numbers of the pattern. It knows nothing of the retina. In a field
-  with side trees the superficial bed is laid so, and nowhere else is a bed.
+  other. ``lay`` makes one bed of the vessels on which its lines stand (``Banks``), some of
+  which can keep a zone beside them free of lines, and of functions of the place, and
+  returns it as a ``beds.Bed``, as the growth of a bed does; ``Rule`` holds the numbers of
+  the pattern. It knows nothing of the retina. In a field with side trees the superficial
+  bed is laid so, and nowhere else is a bed.
 - :mod:`~vivarium_eye_vessels.retina.wiring` is the plan of an eye, made once of a growth
   state and its node table and before any field: ``eye_plan(state, nodes)`` has the
   drawn table (what a network draws of the node table, by a rule), the terminals with
@@ -106,9 +111,10 @@ the module states, with a flow that is conserved and uneven.
   stem, ``every_row`` (``stems`` 0) draws every row, and ``drawn_with_side_trees``
   (``side_trees`` 1) lays kept segments and stems that thin sooner towards their ends,
   where side trees go on, and that wind beside the segments of the node table; its parts
-  are ``steepened``, ``Meander``, ``shortened``, ``tapered`` and ``narrowed``. ``x``,
-  ``y`` and ``radius`` of a plan are those of the rows of the node table as a network draws
-  them. ``eye_layers`` is the layer model that a plan has without one of its own, and
+  are ``steepened``, ``Meander``, ``shortened``, ``without_steps``, ``tapered`` and
+  ``narrowed``. ``x``, ``y`` and ``radius`` of a plan are those of the rows of the node
+  table as a network draws them. ``eye_layers`` is the layer model that a plan has without
+  one of its own, and
   ``EyePlan.kept`` keeps with the plan what a module that stands on it makes once for
   the eye.
 - :mod:`~vivarium_eye_vessels.retina.fields` is what the beds read of an eye in one box,
@@ -120,7 +126,8 @@ the module states, with a flow that is conserved and uneven.
   takes. Told the side trees of the eye (``BedFields.set_side_trees``), it takes their
   length off what the superficial bed is asked, and told the line about the fovea that
   its vessels make (``BedFields.set_rim``) it reads that in the place of the outline of
-  the avascular zone.
+  the avascular zone. ``BedFields.free_beside_an_artery`` is the zone beside an artery that
+  a bed in lines keeps free.
 - :mod:`~vivarium_eye_vessels.retina.nerve_fibre` is the capillary bed of the nerve fibre
   layer behind the interface through which it is exchanged: a generator is given what
   stands in a field (``NerveFibreRequest``) and returns the nodes, pieces and joins

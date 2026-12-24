@@ -220,7 +220,7 @@ MATCHED: Dict[str, Any] = {
     "noise.0.corr_fast_px": 0.803,
     "noise.0.corr_slow_px": 0.619,
     "motion.drift_um": 1.97,
-    "motion.drift_even": 0.28,
+    "motion.drift_even": 0.0,
     "motion.drift_back": 0.02,
     "display.white": 0.284,
     "display.local_background": (0.78, 10.3),
@@ -1192,8 +1192,8 @@ def test_the_reference_speed_of_the_flow_response_is_assumed_on_every_preset() -
 def test_the_kinds_of_the_numbers() -> None:
     """Of the six presets of the tables, a letter for each in their order; and the kind
     of a number of the seventh is that of ``plex_3mm``, or E where it was set anew by the
-    search, or F for the two numbers of the drift that were read on the rows of the
-    pictures, whose third is assumed."""
+    search, or F for the step of the drift, which was read on the rows of the pictures,
+    whose two other numbers are assumed."""
     kinds = {
         place: "".join(EVIDENCE[name][place][0] for name in NAMES[:-1])
         for place in EVIDENCE["angiovue_3mm"]
@@ -1202,7 +1202,7 @@ def test_the_kinds_of_the_numbers() -> None:
         {place: entry[0] for place, entry in EVIDENCE[name].items()}
         for name in ("plex_3mm", "plex_3mm_matched")
     )
-    of_the_rows = {"motion.drift_um": "F", "motion.drift_even": "F", "motion.drift_back": "A"}
+    of_the_rows = {"motion.drift_um": "F", "motion.drift_even": "A", "motion.drift_back": "A"}
     assert of_matched == {**of_plex, **dict.fromkeys(MATCHED, "E"), **of_the_rows}
 
     assert kinds["flow_alpha_per_ms"] == "PPPPPP"
@@ -1557,7 +1557,7 @@ def test_the_evidence_of_the_grid_of_plex_3mm_says_what_was_read_and_what_is_pri
 
 @pytest.mark.parametrize(
     "name, by_kind",
-    [("plex_3mm", [14, 8, 18, 11, 33]), ("plex_3mm_matched", [14, 8, 13, 27, 33])],
+    [("plex_3mm", [14, 8, 18, 11, 33]), ("plex_3mm_matched", [14, 8, 12, 27, 34])],
 )
 def test_the_kinds_of_the_numbers_of_plex_3mm_are_those_that_the_document_counts(
     name: str, by_kind: List[int]
@@ -1593,8 +1593,10 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_a_search() -> None:
     entry of its own: a start value of one experiment, with its statistic, with the five
     papers whose published pictures it was held against, their DOIs and their terms, and
     with what is no number of the search. Every other entry is that of ``plex_3mm`` and
-    says that the number is carried from it. The drift of the eye is no number of the
-    search, and the test below holds its entries."""
+    says that the number is carried from it, and that of the rate of the events what the
+    drift makes of them. The drift of the eye is no number of the search, and the test
+    below holds its entries. To the randomiser the preset brings the spread of its black,
+    which follows from its white (``tests/test_octa_randomise.py``)."""
     matched, plex = PRESETS["plex_3mm_matched"], PRESETS["plex_3mm"]
     assert presets._SET_ANEW == MATCHED
     held, before = numbers_of(matched), numbers_of(plex)
@@ -1607,14 +1609,33 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_a_search() -> None:
     }
     assert presets.terms("plex_3mm_matched") is None
     assert "plex_3mm_matched" not in NONCOMMERCIAL
-    assert presets.RANDOMISER["plex_3mm_matched"] == {}
+    assert list(presets.RANDOMISER["plex_3mm_matched"]) == ["black_shift_sd"]
+    assert presets.RANDOMISER["plex_3mm"] == presets.RANDOMISER["plex_6mm"] == {}
 
     entries = EVIDENCE["plex_3mm_matched"]
+    more_is_said = []
     for place, entry in entries.items():
         if place == "name":
             assert entry.startswith("A: ") and "plex_3mm" in entry
         elif place not in MATCHED:
-            assert entry == f"{EVIDENCE['plex_3mm'][place]} Carried from plex_3mm.", place
+            carried = f"{EVIDENCE['plex_3mm'][place]} Carried from plex_3mm."
+            assert entry.startswith(carried), place
+            more_is_said += [place] * (entry != carried)
+    # the drift hides the events for whose breaks the rate was set, and the entry has what
+    # the line detector finds with it and without it
+    assert more_is_said == ["motion.event_rate"]
+    of_the_events = entries["motion.event_rate"]
+    assert "breaks per picture along rows: 0.365 found against 0.58" in of_the_events
+    found = re.search(
+        r"Under the drift of this preset the line detector finds next to none of these "
+        r"events: .* side trees .* with 48 events in all\) ([\d.]+) breaks per picture along "
+        r"rows, where the same events without the drift give ([\d.]+) and the drift without "
+        r"them none\.",
+        of_the_events,
+    )
+    assert found
+    under_the_drift, without_it = (float(number) for number in found.groups())
+    assert under_the_drift < 0.3 * without_it < without_it < 0.58
     of_the_search = {
         place: entries[place] for place in MATCHED if not place.startswith("motion.drift_")
     }
@@ -1644,7 +1665,7 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_a_search() -> None:
     assert more == {"gaps.power", "gaps.soft", "slabs.superficial.fade", offsets}
     for place in ("gaps.power", "gaps.soft"):
         assert "The search held this number where it is" in of_the_search[place]
-    assert "The camera of the search took no offsets of rows away" in of_the_search[offsets]
+    assert "The search held this number at 0 and did not look for" in of_the_search[offsets]
     assert MATCHED[offsets] == 0.0 < before[offsets]
     # the two places of the fade are of another reading than the search, and the entry
     # says of which vessels: the first is the deepest place of the superficial bed there,
@@ -1666,30 +1687,96 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_a_search() -> None:
 
 
 def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() -> None:
-    """The step of the drift and the B-scans over which it is evened were read on the five
-    published pictures that the search read, by the measure of the package for the lines
-    of a picture, and their entry has what that measure gave: along the rows for two
-    distances and across them for five, and nothing in common for the columns. The share
-    that is taken back is assumed, and the entry says that those distances hardly tell it
-    from none: over five rows a walk of which a few hundredths are taken back at every row
-    lies as far aside of the mean of its neighbours as one that is left alone, to a
-    hundredth or two."""
+    """The step of the drift was read on the published pictures that the search read, by
+    the measure of the package for the lines of a picture, and its entry has what that
+    measure gave: along the rows for two distances and across them for five, and nothing in
+    common for the columns. It says of which four pictures the numbers are and what the
+    fifth gives, at which size the pictures were read, and what pictures of the preset give
+    at that size and as they are exported: nearer to the published numbers at that size at
+    every distance. The two other numbers are assumed. The B-scans over which the steps are
+    evened are 0, where the search had returned a number that evens nothing. Of the share
+    that is taken back the entry says that those distances hardly tell it from none: over
+    five rows a walk of which a few hundredths are taken back at every row lies as far aside
+    of the mean of its neighbours as one that is left alone, to a hundredth or two."""
     entries = EVIDENCE["plex_3mm_matched"]
     step, even, back = (entries[f"motion.drift_{part}"] for part in ("um", "even", "back"))
-    assert step == even and step.startswith("F: start value. Data: the pictures of ")
+    assert step.startswith("F: start value. Data: the pictures of ")
     (cited,) = re.findall(IN_BRACKETS, step.split(" Statistic: ")[0])
     assert re.findall(r"doi:[^;]+", cited) == list(PUBLISHED_PICTURES.values())
     statistic = step.split(" Statistic: ")[1]
     measure = re.search(r"\((\w+) of (vnv/\w+\.py)\)", statistic)
     assert measure and measure.group(2) == "vnv/octa_measures.py"
     assert callable(getattr(octa_measures, measure.group(1)))
-    assert [float(number) for number in re.findall(r"0\.\d{3}", statistic)] == [
-        *(0.068, 0.085),
-        *(0.080, 0.129, 0.127, 0.110, 0.102),
+    numbers = [float(number) for number in re.findall(r"0\.\d{3}", statistic)]
+    published, at_that_size, as_exported = numbers[:7], numbers[7:14], numbers[14:]
+    assert published == [0.068, 0.085, 0.080, 0.129, 0.127, 0.110, 0.102]
+    assert len(as_exported) == len(published) == len(at_that_size)
+    for real, printed, exported in zip(published, at_that_size, as_exported):
+        assert abs(printed - real) < 0.02 and abs(printed - real) < abs(exported - real)
+    # and docs/validation.md has a table of them, each row under its name
+    validation = (REPOSITORY / "docs" / "validation.md").read_text(encoding="utf-8")
+    table = re.findall(
+        r"^\| (four published pictures|the preset[^|]*) \| ([\d. |]+) \|$", validation, re.M
+    )
+    of_the_table = {
+        name: [float(cell) for cell in cells.split(" | ")] for name, cells in table
+    }
+    of_the_figure, exports, at_rest = list(of_the_table)[1:]
+    assert of_the_table["four published pictures"] == published
+    assert "sent through the size of a printed figure (1,024, then 333, then" in of_the_figure
+    assert of_the_table[of_the_figure] == at_that_size
+    assert exports == "the preset, as it is exported"
+    assert of_the_table[exports] == as_exported
+    assert "at rest" in at_rest and "without the drift such scans give 0.03 to 0.06" in step
+    assert 0.03 <= min(of_the_table[at_rest]) < max(of_the_table[at_rest]) <= 0.06
+    assert "0.068 and 0.085 along the rows for k = 1 and 2, and 0.080," in statistic
+    assert "across them for k = 1 to 5. The columns of the same pictures have" in statistic
+    assert "resized to 1,024, then to 333 and then to 300 pixels: 0.066 and" in statistic
+    # the four pictures, and the fifth: its pixels are those of its size
+    assert "over four of the five pictures, those of 2020 and 2026, in pixels of" in statistic
+    of_the_four = [name for name in PUBLISHED_PICTURES if not name.endswith("2021")]
+    assert len(of_the_four) == 4 and all(
+        name[-4:] in ("2020", "2026") for name in of_the_four
+    )
+    fifth = re.search(
+        r"The fifth picture, that of (Kawai et al\. 2021), stands in its article at (\d+) x "
+        r"\2 pixels of ([\d.]+) um, and its rows lie about three times as far aside in um: "
+        r"(.*) across them\. So scans differ in their drift, and the numbers of the four "
+        r"are no average of scans\.$",
+        statistic,
+    )
+    assert fifth and fifth.group(1) in PUBLISHED_PICTURES
+    pixel_um = float(fifth.group(3))
+    assert pixel_um == pytest.approx(3000.0 / int(fifth.group(2)), abs=0.05)
+    of_the_fifth = [float(number) for number in re.findall(r"0\.\d{2}\b", fifth.group(4))]
+    farther = [
+        pixel_um * aside / (10.0 * of_four) for aside, of_four in zip(of_the_fifth, published)
     ]
-    assert "along the rows for k = 1 and 2" in statistic
-    assert "across them for k = 1 to 5" in statistic
-    assert statistic.endswith("The columns of the same pictures have nothing in common.")
+    assert len(farther) == 7 and 2.5 < min(farther) < max(farther) < 4.0
+    # the step by the reading alone, and by the search, whose number the preset has
+    held = PRESETS["plex_3mm_matched"].motion
+    assert (
+        "This reading alone gave a step of 2.0 um, and the last search over all settings of "
+        f"the camera {held.drift_um}. The pictures were read as they stand" in statistic
+    )
+
+    # an evening over 0.28 B-scans is none: a Gaussian of that sigma, cut and scaled as the
+    # drift evens its steps
+    assert held.drift_even == 0.0 and even.startswith("A: assumed, 0: ")
+    told = re.search(
+        r"evening over ([\d.]+) B-scans, which evens nothing: the weights of that Gaussian "
+        r"are ([\d.]+) for a step and ([\d.]+) for the one before it and for the one after",
+        even,
+    )
+    assert told
+    sigma, centre, beside = (float(number) for number in told.groups())
+    weights = np.exp(-0.5 * (np.arange(-4, 5) / sigma) ** 2)
+    weights /= weights.sum()
+    assert [round(float(weight), 4) for weight in weights[4:6]] == [centre, beside]
+    # the README of a data set finds by these words the numbers that a measure of the
+    # package read on pictures: the step alone
+    words = "line_wander of vnv/octa_measures.py"
+    assert words in step and words not in even + back
     assert back.startswith("A: assumed") and "hardly tell this share from 0" in back
 
     def aside(share: float, k: int) -> float:
@@ -1737,15 +1824,15 @@ def test_the_document_has_the_numbers_of_the_matched_preset_beside_those_of_plex
 
 
 def test_what_a_preset_must_not_be_taken_to_claim() -> None:
-    """Twenty lines, each with the presets that it holds for: what the trials of the
-    forms on real pictures allow to be said of a preset, and eight things that follow
-    from how the presets were made, four of them of the one that was matched to
+    """Twenty-one lines, each with the presets that it holds for: what the trials of the
+    forms on real pictures allow to be said of a preset, and nine things that follow
+    from how the presets were made, five of them of the one that was matched to
     published pictures. Two of what the trials allow stand in two wordings, which between
     them hold for every preset: with the statistics of the real pictures for the presets
     that carry a notice, as the module of those presets has them, and without a number
     for the others. Whatever hands pictures of a preset on prints the lines of that
     preset."""
-    assert len(NOT_CLAIMED) == 20
+    assert len(NOT_CLAIMED) == 21
     for line, holds_for in NOT_CLAIMED:
         assert isinstance(line, str) and line.startswith(("that ", "any "))
         assert line.endswith(".") and line == line.strip() and "  " not in line
@@ -1760,7 +1847,7 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
         if "raw OCT volume" in line:
             assert RAW_VOLUME_DOI in line
     lines = [line for line, _ in NOT_CLAIMED]
-    assert len(set(lines)) == 20
+    assert len(set(lines)) == 21
 
     def of(words: str) -> tuple[str, ...]:
         (found,) = [holds_for for line, holds_for in NOT_CLAIMED if words in line]
@@ -1797,9 +1884,10 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
     assert of("slabs are the published ones") == triton
     assert of("any number as supported by a fit on real pictures") == plex
     # the preset that was matched to published pictures: together with the vessels that
-    # the package builds with side trees, on superficial pictures alone, and with forms
-    # that the trials before did not have. The document that has its pictures beside the
-    # published ones is named
+    # the package builds with side trees, on superficial pictures alone, with a drift that
+    # hides its events, and with forms that the trials before did not have. The document
+    # that has its pictures beside the published ones is named, and the one that has what
+    # the drift does to the events
     matched = ("plex_3mm_matched",)
     assert of("together with the vessels that this package builds with side trees") == matched
     assert of("whoever fits a preset fits it anew") == matched
@@ -1807,6 +1895,8 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
     assert of("docs/validation.md, section 7.9") == matched
     assert not any("offsets of rows" in line for line in lines)
     assert of("that its deep slabs were looked at") == matched
+    assert of("that the breaks of its events of motion can be told in its pict") == matched
+    assert of("docs/model.md, section 13.10") == matched
     assert of("was found with the five forms") == matched
     # the test folder of ROSE-1 is not unseen for the presets that hold a number of all
     # its scans, and for no other
@@ -1824,7 +1914,7 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
         "triton_6mm": 12,
         "plex_3mm": 11,
         "plex_6mm": 11,
-        "plex_3mm_matched": 15,
+        "plex_3mm_matched": 16,
     }
     # the line on the law says what the presets hold, and the line on the fits what the
     # evidence says

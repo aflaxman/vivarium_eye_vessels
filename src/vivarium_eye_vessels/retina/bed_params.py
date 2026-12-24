@@ -423,8 +423,8 @@ PARAMS: dict[str, Any] = dict(
     # mm: a collecting venule begins within this distance of the terminal of its pathway
     collecting_from_terminal=0.26,
     # --- side trees: the drawn vessels under them -----------------------------------------
-    # side_tree_*, line_* and ring_lumen: the numbers of a field with side trees. None of
-    # them but ring_lumen is read while the switch is 0.
+    # side_tree_* and line_*: the numbers of a field with side trees, none of which is read
+    # while the switch is 0.
     # a switch: 1 builds a field with the side trees of its eye, branches of the drawn
     # vessels down to capillaries that are grown once for the eye, and lays the capillaries
     # of the superficial bed in lines between them; 0 builds it without them. Side trees are
@@ -454,12 +454,19 @@ PARAMS: dict[str, Any] = dict(
     # mm from axis to axis: an end of a kept vessel goes where it runs into a wider vessel
     # of the other type that is nearer than this; 0: none does
     side_tree_end_apart=0.12,
-    # degrees: it goes where it turns round by more than this within about 0.3 mm; 0: none
-    # does
+    # degrees: it goes where its own course turns round by more than this within about 0.3
+    # mm; 0: none does
     side_tree_end_turn_deg=48.0,
+    # degrees: and it goes whole where it leaves its vessel backwards, by more than this from
+    # the way on of that vessel; 0: none does
+    side_tree_end_leave_deg=125.0,
     # mm from axis to axis: it goes where it runs beside another vessel of its own type that
     # is nearer than this; 0: none does
     side_tree_end_twin=0.13,
+    # um of lumen per mm: where a branch went by one of these three rules a kept vessel goes
+    # on with the lumen that it had and thins by this until it has that of its row; 0: it has
+    # that lumen at once
+    side_tree_lost_taper_um=12.0,
     # um of lumen, and um of lumen per mm: a kept vessel has at most the first at its end and
     # the second more for every mm of its longest way on to an end
     side_tree_taper_um=(21.0, 30.3),
@@ -633,7 +640,7 @@ PARAMS: dict[str, Any] = dict(
     side_tree_rim_taut=0.2,
     # mm: and strays by this
     side_tree_rim_wavy=0.00903,
-    # capillary lumens: the terminal ring, in the place of ring_lumen
+    # capillary lumens, times lumen_base: the terminal ring, in the place of ring_lumen
     side_tree_ring_lumen=0.916,
     # mm: the line at which the vessels arrive lies so far outside the declared outline
     side_tree_ring_farther=0.015,
@@ -687,12 +694,6 @@ PARAMS: dict[str, Any] = dict(
     # vessel over the part away from it, and mm beyond the wall over which the slant fades
     line_lean=1.58,
     line_lean_mm=0.0788,
-    # standard deviation of the logarithm of the slant from place to place, and mm: the
-    # wavelengths of that
-    line_lean_uneven=0.0,
-    line_lean_lengths=(0.35, 0.80),
-    # relative: the slant beside a vein to that beside an artery
-    line_lean_vein=1.0,
     # mm over which the directions are smoothed between the vessels
     line_smooth=0.0991,
     # degrees: standard deviation by which the directions stray over a long way and over a
@@ -715,12 +716,12 @@ PARAMS: dict[str, Any] = dict(
     # vessel,
     line_beyond_artery=0.0176,
     line_beyond_vein=0.0117,
-    # lumens of that vessel: but no farther than this from its wall
-    line_beyond_lumens=1.0,
     # standard deviation of the logarithm of that strip from place to place, and mm: the
     # wavelengths of that
     line_beyond_uneven=0.588,
     line_beyond_lengths=(0.40, 0.90),
+    # lumens of that vessel: but no farther than this from its wall
+    line_beyond_lumens=1.0,
     # share of the lines between two junctions that are left out, and mm: none that is longer
     # than this; 0: whatever their length
     line_left_out=0.0224,

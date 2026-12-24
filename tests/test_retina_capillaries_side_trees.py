@@ -24,8 +24,8 @@ its trees are those of the forest of the eye, node for node and piece for piece,
 graph and in the files; its drawn vessels stand where the plan of the eye has them, beside
 the segments of the node table, and thin towards the ends from which side trees go on; its
 terminal ring lies on the line from arrival to arrival, the arrivals are joined to it, and
-it has gaps; nothing of the field that is not drawn ends blind or lies on no way in the
-field proper. In processes of their own the same field with its blood, a second field that
+it has gaps; the label of its avascular zone is the innermost closed way of its vessels;
+nothing of the field that is not drawn ends blind or lies on no way in the field proper. In processes of their own the same field with its blood, a second field that
 overlaps it and the same field with a wider halo are built and held against it. And the
 field is pinned, as the field without side trees is in ``test_retina_capillaries.py``.
 
@@ -50,6 +50,7 @@ import pandas as pd
 import pytest
 from conftest import PEAK_OF_A_PROCESS, SMALL_FIELD, Eye, field_in_a_process
 from reference import sources
+from scipy import ndimage
 from scipy.spatial import cKDTree
 from test_retina_capillaries import (
     A_BED_MAY_MOVE_MM,
@@ -406,7 +407,7 @@ def test_without_the_parameter_nothing_of_side_trees_is_asked(
     description differs in the values of these parameters alone. It has no key for side
     trees."""
     assert bed_params.PARAMS["side_trees"] == 0
-    assert len(OF_THE_TREES) + len(OF_THE_LINES) == 159
+    assert len(OF_THE_TREES) + len(OF_THE_LINES) == 158
     at_minus_one = {
         name: (
             tuple(type(entry)(-1) for entry in default)
@@ -581,7 +582,7 @@ def test_a_field_with_side_trees_is_a_network_of_the_format(
     forest = forest_of(field)
     axes = [float(axis) for axis in field.state["params"]["fine_axes"]]
     assert said["forest"] == {**forest.record, "fine_axes_mm": axes}
-    assert len(forest.x) == said["forest"]["tree_nodes"] > 200_000
+    assert len(forest.x) == said["forest"]["tree_nodes"] > 150_000
     assert said["lines"] == field.beds[SUPERFICIAL].bed.counts
     assert said["lines"]["pieces_kept"] > 30_000
     assert said["lines"]["from_ends_to_lines"] > 300
@@ -654,7 +655,7 @@ def test_the_side_trees_of_a_field_are_those_of_the_forest_of_its_eye(field: Any
     )
     assert (np.abs(graph.depth[node][near] - sheet[near]) > 1e-6).sum() > 1_000
     # the sheet is the one that is lowered under drawn vessels
-    assert (sheet[~near] != field.layers.bed_depth(SUPERFICIAL, x, y)[~near]).sum() > 20
+    assert (sheet[~near] != field.layers.bed_depth(SUPERFICIAL, x, y)[~near]).sum() > 5
     waviness = bed_params.PARAMS["side_tree_waviness"]
     assert waviness == 0.32
     assert graph.warp[node] == pytest.approx(
@@ -801,24 +802,34 @@ def ring_as_laid(build: Any) -> beds.Places:
     return standing
 
 
+def in_the_waves(build: Any, places_of_lines: np.ndarray) -> np.ndarray:
+    """Where the waviness of the tissue puts nodes of a bed in lines that is laid at the given
+    places, (n, 2)."""
+    share = bed_params.PARAMS["line_waviness"] * build.fields.warp_share(*places_of_lines.T)
+    waves = np.column_stack(build.plan.warp(*places_of_lines.T))
+    return places_of_lines + 1e-3 * bed_params.PARAMS["warp_um"] * share[:, None] * waves
+
+
 def test_the_terminal_ring_lies_on_the_line_from_arrival_to_arrival(field: Any) -> None:
     """The vessels that arrive at the avascular zone end 0.015 mm outside its declared
     outline (``side_tree_ring_farther``), to a step, and make its rim. In a field with side
     trees that line, which the forest carries, stands in the place of the declared outline:
     the chain of the terminal ring is laid 1.5 um outside it, one node after the other all
-    round. The label of the avascular zone in the description is that chain, closed and node
-    for node, each where the waviness of the tissue puts it, and so is the outline of the
-    ring that it gives in 72 directions.
+    round, each where the waviness of the tissue puts it. The description has the line in 72
+    directions (``ring_outline_deg_mm``).
 
     Every arrival is joined to the node of the ring nearest to it, which lies within 0.03
-    mm, by a capillary of the bed with the lumen of a capillary of the eye. The capillaries
+    mm, by a capillary of the bed with the lumen of a capillary of the eye. They stay joined
+    but where the removal takes both: no line may stand on the piece of the ring between two
+    gaps to which a vessel arrives, and then that piece and the end of the vessel are a dead
+    branch, as one of seven was in this field when it was pinned. The capillaries
     of the ring have ``side_tree_ring_lumen`` (0.916) in the place of ``ring_lumen`` (1) in
     their lumens.
 
-    No node of a bed and none of a side tree lies in the zone. What is not drawn enters it
+    No node of a bed and none of a side tree lies in the zone. What is not drawn can enter it
     in one way: a line that has no way on is tied to another up to 0.2 mm away, by a straight
-    capillary, and that can cut across a bay of the rim. In this field one did when it was
-    pinned, and lay up to 0.03 mm inside the rim. Nothing else may."""
+    capillary, and that can cut across a bay of the rim. In this field none did when it was
+    pinned. Nothing else may."""
     of_box, graph, forest = field.fields, field.graph, forest_of(field)
     assert np.array_equal(of_box.outline, forest.rim) and len(forest.rim) > 100
     declared = fields.BedFields(field.plan, field.drawn, field.box, field.params)
@@ -838,20 +849,14 @@ def test_the_terminal_ring_lies_on_the_line_from_arrival_to_arrival(field: Any) 
         offset, abs=1e-12
     )
 
-    zone = field.result[2]["avascular_zone"]
-    label = np.array(zone["outline_mm"])
-    share = bed_params.PARAMS["line_waviness"] * of_box.warp_share(*laid.T)
-    waves = np.column_stack(field.plan.warp(*laid.T))
-    wavy = laid + 1e-3 * bed_params.PARAMS["warp_um"] * share[:, None] * waves
-    far, nearest = cKDTree(wavy).query(label)
-    assert len(label) == count and far.max() <= 1e-12 and len(np.unique(nearest)) == count
+    wavy = in_the_waves(field, laid)
     course, node = field.courses, grown.place_node[of_the_ring]
     held = node >= 0
     assert np.column_stack([course.x[node], course.y[node]])[held] == pytest.approx(
         wavy[held], abs=1e-12
     )
     assert held.sum() > 0.8 * count
-    degrees, radius = np.array(zone["ring_outline_deg_mm"]).T
+    degrees, radius = np.array(field.result[2]["avascular_zone"]["ring_outline_deg_mm"]).T
     theta = np.deg2rad(np.where(degrees > 180, degrees - 360, degrees))
     assert radius == pytest.approx(of_box.edge_radius(SUPERFICIAL, theta), abs=1e-12)
 
@@ -868,8 +873,10 @@ def test_the_terminal_ring_lies_on_the_line_from_arrival_to_arrival(field: Any) 
     assert (arrivals["radius"] == 0.5 * field.lumen).all()
     assert (arrivals["kind"] == CAPILLARY).all() and (arrivals["pathway"] == -1).all()
     first, last = (grown.place_node[arrivals[end].to_numpy()] for end in ("a", "b"))
-    joined = {(int(a), int(b)) for a, b in zip(graph.a, graph.b)}
-    assert all((a, b) in joined or (b, a) in joined for a, b in zip(first, last))
+    pieces = {frozenset(ends) for ends in zip(graph.a.tolist(), graph.b.tolist())}
+    joined = np.array([frozenset(ends) in pieces for ends in zip(first, last)])
+    of_a_vessel = np.isin(np.r_[first, last], np.r_[graph.a, graph.b]).reshape(2, -1)
+    assert np.array_equal(joined, of_a_vessel[0]) and joined.sum() >= 5
     kind = forest.tips[:, 2].astype(int)
     of_the_tips = {ARTERY: FEEDING, VEIN: DRAINING}
     assert grown.places.what[arrivals["a"]].tolist() == [of_the_tips[k] for k in kind]
@@ -893,6 +900,73 @@ def test_the_terminal_ring_lies_on_the_line_from_arrival_to_arrival(field: Any) 
     assert len(vessels) <= field.result[2]["side_trees"]["lines"]["tied_to_others"] <= 3
     assert (graph.role[vessels] == CAPILLARY_OF_A_BED).all()
     assert (long < 0.2).all() and bed_params.PARAMS["line_rung_mm"] == 0.2
+
+
+def area_of(polygon: np.ndarray) -> float:
+    """The area of a closed polygon, (n, 2), above 0 where it runs counter-clockwise."""
+    (x, y), (next_x, next_y) = polygon.T, np.roll(polygon, -1, axis=0).T
+    return 0.5 * float(np.sum(x * next_y - y * next_x))
+
+
+def test_the_label_of_the_zone_is_the_innermost_closed_way_of_the_vessels(field: Any) -> None:
+    """The label of the avascular zone in the description of a field with side trees,
+    ``outline_mm``, is a closed way about the fovea on the vessels of the finished network, of
+    whatever bed, as they lie in the plane. Every point of it is a node of the network or lies
+    where two of its pieces cross, and to the next point runs a piece.
+
+    It is the innermost such way: on a picture of the vessels with 1 um a pixel the free place
+    that holds the fovea fills it. Only vessels lie inside besides, and they hang into the zone
+    from the way itself, by less than 0.012 mm: the ends of vessels that arrive, and what ties
+    them back to the ring.
+
+    The ring has gaps, and in a gap the way goes round by the lines behind it: the label is not
+    the chain of the ring and holds more than that chain does. The chain it is where there is
+    no closed way, as without any vessel."""
+    nodes, segments, meta, _ = field.result
+    label = np.array(meta["avascular_zone"]["outline_mm"])
+    at_nodes, size = nodes[["x", "y"]].to_numpy(), 1 + int(np.abs(label).max() / 1e-3 + 20)
+    begin, end = (at_nodes[segments[name].to_numpy()] for name in ("a", "b"))
+    near = (np.maximum(np.abs(begin), np.abs(end)) < size * 1e-3).all(axis=1)
+    # a capillary between two beds can run straight down
+    near &= (begin != end).any(axis=1)
+    begin, way = begin[near], (end - begin)[near]
+    assert len(begin) > 1_000
+
+    from_begin = label[:, None] - begin
+    share = np.clip((from_begin * way).sum(axis=2) / (way**2).sum(axis=1), 0.0, 1.0)
+    on = np.hypot(*np.moveaxis(from_begin - share[..., None] * way, 2, 0)) < 1e-9
+    assert len(label) > 100 and (on.sum(axis=1) >= 2).all()
+    assert (on & np.roll(on, -1, axis=0)).any(axis=1).all()
+    turn = np.angle(np.roll(label, -1, axis=0) @ [1, 1j] / (label @ [1, 1j]))
+    assert turn.sum() == pytest.approx(2 * np.pi, abs=1e-9)
+
+    def picture(first: np.ndarray, along: np.ndarray) -> np.ndarray:
+        """The pixels through which straight pieces of less than 0.02 mm run."""
+        steps = first[:, None] + np.linspace(0.0, 1.0, 81)[:, None] * along[:, None]
+        assert np.hypot(*along.T).max() < 0.02
+        column, row = (np.floor(steps / 1e-3).astype(int) + size).reshape(-1, 2).T
+        seen = np.zeros((2 * size, 2 * size), dtype=bool)
+        seen[row, column] = True
+        return seen
+
+    vessels = picture(begin, way)
+    line = picture(label, np.roll(label, -1, axis=0) - label)
+    parts, _ = ndimage.label(~vessels)
+    free, inside = parts == parts[size, size], ndimage.binary_fill_holes(line)
+    assert parts[size, size] > 0 and not (free & ~inside).any()
+    besides = inside & ~free
+    assert (besides & ~vessels).sum() < 1e-3 * inside.sum()
+    assert ndimage.distance_transform_edt(~line)[besides].max() < 12.0
+    assert area_of(label) == pytest.approx(1e-6 * (inside & ~line).sum(), rel=1e-2)
+
+    chain = in_the_waves(field, ring_as_laid(field).xy)
+    chain = chain[np.unique(ring_as_laid(field).links[["a", "b"]].to_numpy())]
+    chain = chain[np.argsort(np.arctan2(*chain.T[::-1]))]
+    assert area_of(label) > 1.01 * area_of(chain)
+    assert (cKDTree(chain).query(label)[0] > 0.02).sum() > 10
+    no_vessel = np.zeros(len(field.courses.a), dtype=bool)
+    without = capillaries._outline_of_the_zone(field, no_vessel)
+    assert without == pytest.approx(chain, abs=1e-12)
 
 
 def test_a_share_of_the_terminal_ring_has_no_capillary(field: Any) -> None:
@@ -982,8 +1056,8 @@ def test_the_side_trees_are_grown_on_the_drawn_vessels_over_the_whole_fine_mesh(
 ) -> None:
     """The forest of an eye is grown for the eye and not for a box: the generator of the side
     trees is given the drawn vessels of the box about the whole fine mesh, as the fields of
-    that box would list them, each node with its place in that order for its rank; the key
-    and the capillary lumen of the eye; the rule that the parameters make; and for the
+    that box would list them; the key and the capillary lumen of the eye; the rule that the
+    parameters make; and for the
     outline to which vessels arrive the declared one of the avascular zone, moved outward by
     0.015 mm on the lines from the fovea.
 
@@ -999,7 +1073,6 @@ def test_the_side_trees_are_grown_on_the_drawn_vessels_over_the_whole_fine_mesh(
     assert given["box"] == box and given["key"] == tissue.seed_key(little.state["seed"])
     for name in ("x", "y", "radius", "vtype", "a", "b"):
         assert np.array_equal(given[name], getattr(whole, name)), name
-    assert np.array_equal(given["rank"], np.arange(len(whole.x)))
     assert given["capillary_lumen"] == build.lumen
     assert given["rule"] == dataclasses.replace(side_trees.Rule(), farthest=0.5)
     outline, way = given["outline"], declared.outline
@@ -1122,9 +1195,15 @@ def test_the_superficial_bed_is_laid_in_lines_on_the_vessels_of_the_box(
     node says which way the tip of its vessel lies: along the piece that ends there from the
     side of the root, and at a root along one that begins there. The end of every branch of a
     side tree, a node on which no other hangs in the forest of the eye, is told as a tip,
-    from which a capillary goes on, and nothing else is. The same nodes are the places of the
-    bed; the ones that are nodes of the graph keep their numbers, and the links between them
-    are those of the ring but for its gaps and one for every arrival.
+    from which a capillary goes on, and nothing else is. Every node names the one at the
+    other end of its piece on the side of the root, a tree node its parent or the drawn node of
+    its port, and a root, a tree node whose parent the box does not hold and a node of the
+    ring none: across these pieces no way of the bed is laid. An artery, drawn or of a side
+    tree, says how far beyond its wall it keeps the lines away, which is what its lumen and
+    its place give (``BedFields.free_beside_an_artery``); a vein and the ring keep nothing
+    free. The same nodes are the places of the bed; the ones that are nodes of the graph keep
+    their numbers, and the links between them are those of the ring but for its gaps and one
+    for every arrival.
 
     The bed is told by functions of the place how much is asked of it, that length with the
     side trees taken off; its depth, which is that of the layer model and is not lowered under
@@ -1167,6 +1246,25 @@ def test_the_superficial_bed_is_laid_in_lines_on_the_vessels_of_the_box(
     assert banks.tip.dtype == bool and 50 < of_a_branch.sum() < 0.5 * of_trees
     assert np.array_equal(banks.tip[of_drawn:solid], of_a_branch)
     assert not banks.tip[:of_drawn].any() and not banks.tip[solid:].any()
+
+    # the piece of its vessel that ends at a node
+    parent = np.full(len(banks.x), -1)
+    parent[drawn.a] = drawn.b
+    hangs, port = forest.parent[kept], ports_of(build)
+    number = np.full(len(forest.x), -1)
+    number[kept] = of_drawn + np.arange(of_trees)
+    parent[of_drawn:solid] = np.where(hangs >= 0, number[np.maximum(hangs, 0)], port)
+    assert np.array_equal(banks.parent, parent)
+    assert (parent[of_drawn:solid] >= 0).sum() > 1_000 and (parent[solid:] == -1).all()
+
+    # the zone beside an artery that stays free
+    artery = banks.vtype == ARTERY
+    beside = of_box.free_beside_an_artery(
+        banks.x[artery], banks.y[artery], banks.radius[artery]
+    )
+    assert np.array_equal(banks.free[artery], beside) and not banks.free[~artery].any()
+    for some in (slice(0, of_drawn), slice(of_drawn, solid)):
+        assert (banks.free[some] > 0.0).sum() > 10
 
     # which way the tip of the vessel lies
     along = np.column_stack([banks.along_x, banks.along_y])
@@ -1705,52 +1803,52 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
 # ``test_retina_capillaries.py``. To be measured again, and said to be, when a rule or a
 # number of a field with side trees or of the beds is meant to change.
 THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
-    "whole": "ec917e00fcbd1769565db0ae71331719ee24d9ebfa55f04216b5c3e60b10315e",
-    "nodes": 38191,
-    "pieces_by_role": [867, 256, 2605, 2407, 440, 131, 48, 28911, 222, 308, 1065, 2534],
-    "length_by_bed_mm": [12.8367638, 141.491017, 108.051535, 96.658576, 35.147778],
+    "whole": "a820337b64b12955c3f683a1ce5d8943079b44a95e2fc63439d7525443ead29e",
+    "nodes": 37306,
+    "pieces_by_role": [1075, 360, 2935, 1958, 546, 152, 62, 27483, 170, 289, 1046, 2836],
+    "length_by_bed_mm": [12.3980903, 126.636758, 110.631099, 97.0237628, 40.2292159],
     "radius_by_role_um": [
-        14.6326343,
-        6.32572861,
-        4.76083966,
-        5.64764685,
-        5.88316894,
-        6.48972597,
-        8.41289935,
-        3.27933788,
-        2.78666777,
-        3.07260174,
-        3.24052033,
-        3.2285701,
+        14.5523139,
+        6.61941563,
+        4.59904503,
+        4.84195994,
+        5.86516744,
+        6.71386352,
+        8.46674536,
+        3.26073578,
+        2.80336008,
+        3.06697914,
+        3.23906602,
+        3.24344121,
     ],
 }
 # ``sampled`` of that field: two pieces of every role, the places of their nodes to a
 # tenth of a nanometre and their lumens to a tenth of a femtometre.
 PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES = """
-+1.0379026263 -0.0316455853 +0.0179608606 +1.0307035607 -0.0269842132 +0.0175710624 0.0115710624366 0 1 1
-+1.3973343128 -1.4058686133 +0.0248719845 +1.3862513513 -1.4031693666 +0.0247894507 0.0111697857868 0 1 1
-+0.1945689592 -1.3952533947 +0.0190419089 +0.2033900706 -1.3960881813 +0.0190712984 0.0049843964913 1 1 1
-+1.0379026263 -0.0316455853 +0.0179608606 +1.0434434576 -0.0223457634 +0.0154060261 0.0045000000000 1 1 1
-+0.3879412639 -1.2238726696 +0.0740372955 +0.3957928141 -1.2258093249 +0.0740395641 0.0041967703557 2 1 1
-+0.9981002176 -0.6147858744 +0.0679324420 +1.0023819763 -0.6088089270 +0.0671109492 0.0034811997330 2 1 1
-+0.4587011174 +0.6653856868 +0.0625907346 +0.4654051700 +0.6650628445 +0.0635352465 0.0057551997330 3 1 2
-+0.9232199113 +0.0961360740 +0.0604557119 +0.9261264893 +0.1022884035 +0.0619464471 0.0061654072283 3 1 2
-+0.3753915458 +0.4970666401 +0.0350910665 +0.3771013735 +0.4948654305 +0.0248524579 0.0070913327894 4 4 1
-+1.1166256531 -1.3503772006 +0.0462396875 +1.1179064562 -1.3552897925 +0.0346070950 0.0070913327894 4 4 1
-+0.5684859328 -0.2698405138 +0.1038932797 +0.5687002270 -0.2701055855 +0.0919557586 0.0093476659497 5 4 2
-+0.7718126263 -0.1549109578 +0.0741783082 +0.7727846344 -0.1522765868 +0.0634654465 0.0056408329007 5 4 2
-+0.6986164861 +0.6438946518 +0.1500137612 +0.7036931856 +0.6404217541 +0.1496319419 0.0090077508243 6 3 2
-+0.9389505382 +0.6601266176 +0.1580354505 +0.9472550875 +0.6515180831 +0.1571376207 0.0089737593117 6 3 2
-+0.4876688919 +0.2070132409 +0.0266240358 +0.4901724351 +0.1973247760 +0.0280798759 0.0036632983770 7 1 3
-+1.1462187738 -0.3053167092 +0.1565035156 +1.1544418404 -0.3030613999 +0.1569706997 0.0037294486871 7 3 3
--0.2692940572 -0.1619143740 +0.0042847013 -0.2652733638 -0.1682783720 +0.0042609620 0.0026325213679 8 1 3
-+0.0931968729 -0.3062301317 +0.0071034543 +0.1019473368 -0.3082979043 +0.0074307893 0.0030894144527 8 1 3
--0.2188505522 +0.5287813805 +0.0714029496 -0.2131829241 +0.5374512849 +0.0733395870 0.0034175197023 9 2 3
-+0.3078662397 +0.4875217712 +0.0949719336 +0.3105049544 +0.4780923792 +0.0932146671 0.0028446119440 9 3 3
-+1.2845643506 +0.4404307166 +0.0136622791 +1.2961423871 +0.4444146543 +0.0137833651 0.0036600026918 10 0 3
-+1.5402417926 +0.3958103181 +0.0205916246 +1.5539093666 +0.3958156857 +0.0207260036 0.0029975354982 10 0 3
-+0.4261284289 -1.1304792661 +0.1399923067 +0.4261284289 -1.1304792661 +0.1483951633 0.0037316138655 11 4 3
-+1.0969371492 -0.5189095587 +0.0753581637 +1.0982699811 -0.5193329622 +0.0859659749 0.0027975398521 11 4 3
++0.9367634418 +0.7051367796 +0.0302494912 +0.9264457081 +0.7019786778 +0.0307267659 0.0110346616425 0 1 2
++1.3217829754 -1.5161017769 +0.0310416326 +1.3100503553 -1.5165799757 +0.0310114883 0.0200798665624 0 1 2
++0.5334397603 -0.7242487802 +0.0157350828 +0.5257148996 -0.7265954225 +0.0154904580 0.0089132936755 1 1 1
++0.9716340781 +0.5664999908 +0.0296271956 +0.9636513913 +0.5641137668 +0.0294564837 0.0096306165421 1 1 2
++0.3191530380 -0.6931710086 +0.0412285295 +0.3238753441 -0.6995612896 +0.0384745157 0.0049200622916 2 1 1
++0.9484493598 -0.8881987093 +0.1063368101 +0.9553666730 -0.8880798467 +0.1076349936 0.0039324663650 2 2 1
++0.5199957245 -0.2293841046 +0.0338374421 +0.5268275829 -0.2342178584 +0.0350848903 0.0044096508865 3 1 2
++0.9273252151 +0.3347498091 +0.0649038170 +0.9326521981 +0.3296411432 +0.0683315726 0.0064329999471 3 1 2
++0.3144659243 +0.4999876933 +0.0212596777 +0.3158608602 +0.5012168217 +0.0326287464 0.0070913327894 4 4 1
++1.0260718317 -0.7156039320 +0.1232043990 +1.0313876646 -0.7089073791 +0.1279108320 0.0050928662760 4 4 1
++0.5589708949 -0.3002999153 +0.0507156324 +0.5613360556 -0.3001446485 +0.0396474564 0.0056408329007 5 4 2
++0.7740778652 -0.1477579337 +0.0420397231 +0.7763077498 -0.1460373110 +0.0313268613 0.0056408329007 5 4 2
++0.6877110286 +0.6536945195 +0.1506401908 +0.6955914158 +0.6528762583 +0.1503525545 0.0087244882197 6 3 2
++0.9582065743 +0.6534838765 +0.1562560246 +0.9663342200 +0.6502363478 +0.1563169376 0.0083090363997 6 3 2
++0.4628065542 +0.2364488790 +0.0247213340 +0.4678899248 +0.2316906197 +0.0236226748 0.0038324435282 7 1 3
++1.1427411100 -0.1672813164 +0.1266185177 +1.1487534712 -0.1681994176 +0.1307027802 0.0029493185256 7 2 3
+-0.2803494948 -0.2133407707 +0.0057493647 -0.2752249410 -0.2042924203 +0.0051742068 0.0025290234539 8 1 3
++0.0593217526 -0.3186840909 +0.0056818552 +0.0673755482 -0.3183594489 +0.0061059953 0.0024473524073 8 1 3
+-0.2159073739 -0.5034955852 +0.0227173991 -0.2153682237 -0.5085228547 +0.0270540550 0.0027047393496 9 2 3
++0.3256074120 -0.3905001291 +0.0465207834 +0.3348618696 -0.3877937201 +0.0497190034 0.0033793609850 9 2 3
++1.2823356722 -0.8675643001 +0.0220308716 +1.2938214700 -0.8647389797 +0.0221356081 0.0034361611891 10 0 3
++1.5430747004 +0.2464223174 +0.0244196725 +1.5542624915 +0.2487340469 +0.0245958645 0.0034668032005 10 0 3
++0.3796355545 -0.6813496184 +0.1041686876 +0.3964356500 -0.6782814499 +0.1102210184 0.0035560823807 11 4 3
++1.0457921877 +0.4866389181 +0.0978097296 +1.0463697068 +0.4868975660 +0.0867508139 0.0032898871402 11 4 3
 """
 
 

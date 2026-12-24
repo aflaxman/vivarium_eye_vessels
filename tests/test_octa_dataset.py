@@ -483,6 +483,20 @@ OF_THE_LABELS_AND_THE_FORMS = (
 )
 
 
+def the_steps_as_read(name: str, step_um: float, fine_um: float) -> str:
+    """What the README of a data set with one preset that has a drift says of the steps
+    that its A-scans read, which are displaced by whole fine pixels."""
+    read_um = math.hypot(step_um, fine_um / math.sqrt(6.0))
+    return (
+        "An A-scan is displaced by whole fine pixels, a quarter of the distance between two "
+        "A-scans each, so the steps of a drift that the A-scans of a scan read are longer "
+        f"than those of its plan: under `{name}`, whose fine pixel is {fine_um:g} um, "
+        f"{read_um:.2f} um in the root mean square of a nominal scan. With a smaller "
+        "`motion` the steps of the plan shrink in its ratio, and those that the A-scans read "
+        "shrink by less."
+    )
+
+
 def a_copy(of: Path, tmp_path: Path) -> Path:
     """A copy of a data set that a test may change."""
     return Path(shutil.copytree(of, tmp_path / "copy"))
@@ -560,7 +574,9 @@ def test_the_tables_are_the_rows_of_the_scans_and_hold_no_time(two_eyes: Path) -
     assert list(scans["scene"]) == [name.rsplit("_s", 1)[0] for name in scans["id"]]
     for row, (_, of_table) in zip(rows, scans.iterrows()):
         assert list(row) == [*scans.columns, "network"]
-        assert all(of_table[column] == row[column] for column in scans.columns), row["id"]
+        for column in scans.columns:
+            in_row, value = row[column], of_table[column]
+            assert in_row == value or (in_row is None and math.isnan(value)), column
     # the seconds of a scan are in a file of their own: no column is a time, a date or a
     # path, and the same scans give the same rows
     for table in dataset.TABLES:
@@ -1252,6 +1268,7 @@ def test_a_data_set_is_made_without_a_real_picture_and_without_vivarium(
 # the package of the retina, and the modules that make the eye of a seed, its node table
 # and a dataset of eyes.
 MODULES_OF_THE_BEDS = (
+    "doors",
     "tissue",
     "layers",
     "hemo",
@@ -1270,17 +1287,17 @@ MODULES_OF_THE_EYE = ("plexus", "geometry", "network", "dataset")
 
 def test_importing_the_module_of_the_data_sets_loads_no_module_of_the_beds() -> None:
     """A process that imports the module of the data sets, and does nothing else, has
-    loaded none of the twelve modules of the capillary beds other than the exchange
+    loaded none of the thirteen modules of the capillary beds other than the exchange
     format: a run loads the modules that build a field by their names, where it grows an
     eye or asks the door of the parameters of a field, and a run that is given its
-    networks never does. The twelve names are written out here, and with the exchange
+    networks never does. The thirteen names are written out here, and with the exchange
     format they are the modules that the package of the retina has beside the four that
     make an eye and a dataset of eyes: a module of the beds that is added is to be named
     here, and is then held as the others are."""
     package, format_alone = interchange.__name__.rsplit(".", 1)
     assert package == "vivarium_eye_vessels.retina" and format_alone == "interchange"
     of_the_retina = {path.stem for path in Path(interchange.__file__).parent.glob("*.py")}
-    assert len(set(MODULES_OF_THE_BEDS)) == len(MODULES_OF_THE_BEDS) == 12
+    assert len(set(MODULES_OF_THE_BEDS)) == len(MODULES_OF_THE_BEDS) == 13
     assert of_the_retina - {"__init__"} == {
         *MODULES_OF_THE_BEDS,
         format_alone,
@@ -1921,7 +1938,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         scales = " and ".join(f"{zone.scale_per_um:g}" for zone in record.noise)
         row = (
             f"| `{name}` | {record.look_law} | {record.speckle_pairs} | "
-            f"{record.looks_rule} | {record.looks_max:g} | {record.speckle_depth_um:g} | "
+            f"{record.looks_rule} | {record.speckle_depth_um:g} | {record.looks_max:g} | "
             f"{record.tail_by_calibre_um:g} | {scales} |"
         )
         assert row in forms, name
@@ -1949,12 +1966,31 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         f"in the place of the randomiser's own: `motion_shape` = {MOTION_SHAPE} "
         "(`presets.triton_3mm.randomise` in `dataset.json`)." in sentences(forms)
     )
-    assert sentences(forms).count("With the preset goes a number of the randomiser") == 3
+    of_the_black = presets.RANDOMISER["plex_3mm_matched"]["black_shift_sd"]
+    assert (
+        "With the preset goes a number of the randomiser, with which its scans were drawn "
+        f"in the place of the randomiser's own: `black_shift_sd` = {of_the_black:g} "
+        "(`presets.plex_3mm_matched.randomise` in `dataset.json`)." in sentences(forms)
+    )
+    assert sentences(forms).count("With the preset goes a number of the randomiser") == 4
+    # what every form is, in the words of the one table of the forms, in its order
+    for of_device in settings["presets"].values():
+        assert sorted(of_device["forms"]) == sorted(presets.FORMS)
+    assert len(presets.FORMS) == 14
+    of_every_preset = [form for form in presets.FORMS if form not in presets.OFF_BY_DEFAULT]
+    assert len(of_every_preset) == 7 == len(presets.OFF_BY_DEFAULT)
+    head = f"| Preset | {' | '.join(f'`{form}`' for form in of_every_preset)} |"
+    assert head in forms
+    for of_some in (of_every_preset, presets.OFF_BY_DEFAULT):
+        said = "; ".join(f"`{form}` {presets.FORMS[form].words}" for form in of_some)
+        assert f"{said}." in sentences(forms)
     # the five forms that are off unless a preset has them, with the numbers of the one
     # preset that has them on, and how many of its numbers are of the search that its
     # evidence names
-    assert "Five more forms are rules that are off unless a preset has them." in sentences(
-        forms
+    assert (
+        "Five more forms are rules that are off unless a preset has them, the last of them, "
+        "the drift of the eye, with three numbers. `background_most` is the level"
+        in sentences(forms)
     )
     assert "They are off in every preset of this data set." not in sentences(forms)
     of_the_five = [line for line in forms.split("\n- ") if " has `" in sentences(line)]
@@ -1968,10 +2004,19 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         for place, entry in presets.EVIDENCE["plex_3mm_matched"].items()
         if "Experiment: a search over the settings of bed and camera together" in entry
     ]
-    assert len(searched) > 15 and not set(searched) & set(PATTERN)
+    assert len(searched) == 20 and not set(searched) & set(PATTERN)
+    # three of them the search held where they are, by their own entries: they are no
+    # numbers that it found
+    held = ["display.row_offset_removal", "gaps.power", "gaps.soft"]
+    assert held == sorted(
+        place
+        for place in searched
+        if "did not look for another" in presets.EVIDENCE["plex_3mm_matched"][place]
+    )
     assert (
-        f"Of its start values {len(searched)} are of a search over the settings of bed "
-        "and camera together. It was made outside the package, on numbers of published "
+        "Of its start values 17 are of a search over the settings of bed and camera "
+        "together, which held `display.row_offset_removal`, `gaps.power` and `gaps.soft` "
+        "where they are. It was made outside the package, on numbers of published "
         "pictures and on vessels that the package builds with side trees "
         "(`docs/validation.md`, section 7.9). So the numbers belong to those vessels, and "
         "are no measurement of the device." in sentences(forms)
@@ -1979,11 +2024,16 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert sentences(forms).count("are of a search over the settings") == 1
     # and which of them the package itself has a measure for
     assert (
-        "Of the numbers read from real pictures `motion.drift_um` and `motion.drift_even` "
-        "are of no form of the chain: `line_wander` of `vnv/octa_measures.py` read how far "
-        "the rows of the published pictures lie aside of each other." in sentences(forms)
+        "Of the numbers read from real pictures `motion.drift_um` is of no form of the "
+        "chain: `line_wander` of `vnv/octa_measures.py` read how far the rows of the "
+        "published pictures lie aside of each other." in sentences(forms)
     )
-    assert sentences(forms).count("are of no form of the chain") == 1
+    assert sentences(forms).count("is of no form of the chain") == 1
+    assert "are of no form of the chain" not in sentences(forms)
+    # the steps of its drift as the A-scans read them, which are longer than those of the
+    # plan: this run has the preset on the small pattern, with a fine pixel of 2.5 um
+    step_um = PRESETS["plex_3mm_matched"].motion.drift_um
+    assert the_steps_as_read("plex_3mm_matched", step_um, 2.5) in sentences(forms)
     # every preset holds the forms with which its numbers were set
     assert not re.search(r"\*\*The preset `\w+` of this data set holds", forms)
     # what a preset does not claim: every line that holds for a preset of the run
@@ -1991,7 +2041,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         assert sentences(line) in sentences(forms)
         if len(names) < len(PRESETS):
             assert f"{sentences(line)} (Of {joined(names)}.)" in sentences(forms)
-    assert sentences(forms).count("- that ") + sentences(forms).count("- any number") == 20
+    assert sentences(forms).count("- that ") + sentences(forms).count("- any number") == 21
 
     # the labels
     of_labels = sentences(section(readme, "The labels"))
@@ -2200,6 +2250,8 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         in of_pictures
     )
     assert "`limited` counts the A-scans" not in of_pictures
+    # nor did an eye drift, though one of the presets has a drift
+    assert "the eye drifts as well" not in of_pictures
     # of the seven presets two have two volumes, and the README says what a device makes
     # of them
     assert "the band of a blink is dimmer and not empty." in of_pictures
@@ -4085,7 +4137,7 @@ def test_a_policy_of_ones_own_gives_a_label_under_its_name(
     forms = FORMS["angiovue_3mm"]
     assert (
         f"| `angiovue_3mm` | {forms['look_law']} | {forms['speckle_pairs']:g} | at_least_one "
-        f"| {forms['looks_max']:g} | 0 | 0 | 0 and 0 |" in readme
+        f"| 0 | {forms['looks_max']:g} | 0 | 0 and 0 |" in readme
     )
     assert (
         "**The preset `angiovue_3mm` of this data set holds `looks_rule` = 'at_least_one', "
@@ -4227,17 +4279,26 @@ def test_the_params_of_a_run_turn_the_five_forms_of_a_preset_on_and_change_them(
         if "a search over the settings of bed and camera together" in entry
     ]
     assert "gaps.left" in searched and "motion.drift_um" not in searched
-    assert f"Of its start values {len(searched) - 1} are of a search" in sentences(forms)
-    # of the two numbers that were read on the rows of pictures one is left
-    assert "`motion.drift_even` is of no form of the chain: `line_wander`" in sentences(forms)
+    # one of the seventeen that it looked for is replaced, and the three that it held are
+    # as they were
+    assert (
+        f"Of its start values {len(searched) - 4} are of a search over the settings of bed "
+        "and camera together, which held `display.row_offset_removal`, `gaps.power` and "
+        "`gaps.soft` where they are." in sentences(forms)
+    )
+    # the number that was read on the rows of pictures is replaced
+    assert "of no form of the chain: `line_wander`" not in sentences(forms)
+    # and of the steps of a drift the README speaks for the preset that has one
+    assert the_steps_as_read("plex_3mm", 6.0, 2.5) in sentences(forms)
     assert "`gaps.left`" in sentences(forms).split("The params of the run replaced")[2]
 
     # and a data set whose presets have none of the five
     off = sentences(
         section((two_eyes / "README.md").read_text("utf-8"), "The forms of the presets")
     )
-    assert "Five more forms are rules that are off unless a preset has them." in off
-    assert "They are off in every preset of this data set." in off
+    assert "Five more forms are rules that are off unless a preset has them, the last" in off
+    assert "takes at every B-scan. They are off in every preset of this data set." in off
+    assert "displaced by whole fine pixels" not in off
     assert OF_THE_LABELS_AND_THE_FORMS not in off and "`angiovue_3mm` has " not in off
     assert "`angiovue_3mm` of this data set holds" not in off
     assert "are of a search over" not in off
@@ -4919,6 +4980,106 @@ def test_the_white_of_a_row_is_the_white_of_its_shot(
     )
     assert rows.loc["plex_6mm"]["white"] == small["plex_6mm"].display.white
     assert rows.loc["plex_6mm"]["white"] != rows.loc["plex_6mm"]["plateau_gain"]
+
+
+def test_a_row_says_how_much_of_what_a_scan_can_show_is_black_in_its_picture(
+    two_eyes: Path, harness_set: Path, every_preset: Path, in_depth: Path
+) -> None:
+    """``visible_<slab>`` is of a picture before its display, and the row of a scan has for
+    every slab the share of its pixels that are black in the exported picture. Held
+    against the files of four data sets, with a second statement of what black is: the
+    grey that the display of the preset gives to a place without any signal, or less. That
+    is 0 where the black of a scan lies at 0 V or above it. In a drawn scan whose black
+    lies below, no place need have the grey 0, and such a place has the few grey levels
+    that lie between. A slab in which the label marks nothing has no share: the row says
+    null and the table has no number. The README of a data set gives the median over the
+    scans, by preset and slab, and says why a vessel is black."""
+    greys, empty, shares = set(), 0, {}
+    for out in (two_eyes, harness_set, every_preset, in_depth):
+        of_run = read_json(out / "run.json")["settings"]["presets"]
+        scans = pd.read_parquet(out / "scans.parquet")
+        for _, scan in scans.iterrows():
+            in_file = arrays_of(out / "labels" / f"{scan['id']}.npz")
+            display = of_run[scan["preset"]]["fields"]["display"]
+            black = display["black"] + scan["black_shift"]
+            shown = max(0.0, -black / (scan["white"] - black))
+            assert display["gamma"] == 1.0
+            if display["levels"] < 256:
+                shown = round(shown * (display["levels"] - 1)) / (display["levels"] - 1)
+            grey = round(255.0 * shown)
+            greys.add((scan["black_shift"] < 0, grey > 0))
+            row = read_json(out / "scans" / f"{scan['id']}.json")
+            for slab in of_run[scan["preset"]]["slabs"]:
+                picture = picture_of(out / "images" / slab / f"{scan['id']}.png")
+                marked = in_file[f"visible_{slab}"] > 0
+                said = row[f"visible_black_{slab}"]
+                if marked.any():
+                    share = np.count_nonzero(picture[marked] <= grey) / marked.sum()
+                    assert said == share == scan[f"visible_black_{slab}"]
+                    shares.setdefault((out, scan["preset"], slab), []).append(share)
+                else:
+                    assert said is None and math.isnan(scan[f"visible_black_{slab}"])
+                    empty += 1
+    # what is no slab of a preset has no number either
+    of_retina = pd.read_parquet(every_preset / "scans.parquet").set_index("preset")
+    assert of_retina["visible_black_retina"].isna().sum() == 4
+    assert math.isnan(of_retina.loc["angiovue_3mm"]["visible_black_retina"])
+    # scans whose black lies above 0 and below it, a little and far enough to be seen
+    assert greys >= {(False, False), (True, True)} and empty > 0
+    # the preset whose display takes most away has some of it on the few wide vessels of
+    # the tree, where no other has any
+    for (out, name, slab), of_scans in shares.items():
+        if out == every_preset:
+            assert (min(of_scans) > 0.01) == (name == "plex_3mm_matched"), (name, slab)
+            assert (max(of_scans) == 0.0) == (name != "plex_3mm_matched"), (name, slab)
+
+    for out, reasons in (
+        (
+            two_eyes,
+            "where the speckle leaves little of it.",
+        ),
+        (
+            every_preset,
+            "in a stretch without a red cell (`gaps` of `plex_3mm_matched`), where the "
+            "speckle leaves little of it and where the display takes away as much as it "
+            "shows there.",
+        ),
+        (
+            in_depth,
+            "where the speckle leaves little of it and where the display takes away as much "
+            "as it shows there.",
+        ),
+    ):
+        of_presets = []
+        for name, of_device in read_json(out / "run.json")["settings"]["presets"].items():
+            of_slabs = [
+                f"{float(np.median(shares[out, name, slab])):.3f} in `{slab}`"
+                for slab in of_device["slabs"]
+                if (out, name, slab) in shares
+            ]
+            listed = f"{', '.join(of_slabs[:-1])} and {of_slabs[-1]}"
+            of_presets.append(f"`{name}` {listed}")
+        of_labels = sentences(
+            section((out / "README.md").read_text(encoding="utf-8"), "The labels")
+        )
+        assert (
+            "`visible_<slab>` is what a scan is expected to show before the display of its "
+            "device: it runs through a dark stretch of a vessel as somebody who traces the "
+            "vessel does, and some of its pixels are black in the exported picture, with the "
+            "grey 0 or, in a scan whose `black_shift` lies below 0, with that of a place "
+            "without any signal. The row of a scan has their share "
+            "(`visible_black_<slab>`); the median over the scans of this data set in which "
+            f"the label marks a pixel is: {'; '.join(of_presets)}. A vessel is black "
+            f"{reasons}" in of_labels
+        )
+    # the two sentences that a recipient reads beside a file: of the column and of the label
+    of_column = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
+    column = of_column["visible_black_<slab>"]
+    assert (column.kind, column.unit) == ("number", "share")
+    assert "the label is of the picture before its display" in column.meaning
+    assert column.meaning.endswith("Empty where the label marks no pixel.")
+    told = labels.LABELS["visible_<slab>"]["definition"]
+    assert "visible_black_<slab>" in told and "before its display" in told
 
 
 def test_what_names_no_directory_and_no_preset_is_refused_in_one_sentence(
@@ -6031,8 +6192,8 @@ BESIDE_PUBLISHED_PICTURES = (
     "and not ophthalmologists. Shown alone, 3 of 6 pictures made with these numbers "
     "(nominal scans, resized as the printed ones were) were called real, and 5 of 6 "
     "published ones. Side by side the two kinds are told apart: all 18 readers of the last "
-    "three tests, of which the last was made with exactly these numbers, saw two kinds of "
-    "picture, and 6 of the 18 took the simulated kind for the real one. What still "
+    "three tests, of which the last was made with exactly these numbers and with vessels "
+    "whose rules were mended since, saw two kinds of picture, and 6 of the 18 took the simulated kind for the real one. What still "
     "differs, the most often named first: fine vessels as short strokes that lie parallel; "
     "larger vessels that thin steadily towards the fovea and have rough walls; too many "
     "branches of middle size; and a rim of the dark centre that is too bright and angular. "
@@ -6086,9 +6247,10 @@ def lengths_by_kind(scenes: Sequence[dict[str, Any]]) -> tuple[float, float, flo
 
 
 def with_side_trees_in(readme: str) -> list[str]:
-    """The paragraphs of a README that name side trees, each as one line, but for two that
-    stand in other READMEs as well: the known misses, of which the last says that it was
-    found on eyes without them, and the numbers of the preset that was chosen with them."""
+    """The paragraphs of a README that name side trees, each as one line, but for three
+    that stand in other READMEs as well: the known misses, of which the last says that it
+    was found on eyes without them; the numbers of the preset that was chosen with them;
+    and what a preset does not claim, where two lines of that preset name them."""
     paragraphs = [sentences(paragraph) for paragraph in readme.split("\n\n")]
     return [
         said
@@ -6096,6 +6258,7 @@ def with_side_trees_in(readme: str) -> list[str]:
         if ("side tree" in said or "side_trees" in said)
         and dataset.KNOWN_MISSES[0] not in said
         and "are of a search over the settings" not in said
+        and not said.startswith(f"- {presets.NOT_CLAIMED[0][0]}")
     ]
 
 
@@ -6158,9 +6321,10 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
         ),
         "all 18 readers of the last three tests": "So all 18 readers of these tests",
         "of which the last was made with exactly these numbers": (
-            "Three tests with the last three stages followed, the last of them with exactly "
-            "the vessels and the camera that are in the package."
+            "Three tests with the last three stages followed, the last of them with the "
+            "vessels and the camera as they came into the package."
         ),
+        "with vessels whose rules were mended since": "The vessels have been mended since.",
         "saw two kinds of picture": "saw two kinds of picture",
         "6 of the 18 took the simulated kind for the real one": (
             "6 of the 18 took the simulated kind for the real one"
@@ -6364,7 +6528,7 @@ def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_s
         for name in of_the_package.PARAMS
         if name.startswith(dataset._NUMBERS_OF_SIDE_TREES)
     ]
-    assert len(numbers) == 159 and "side_trees" not in numbers and "halo" not in numbers
+    assert len(numbers) == 158 and "side_trees" not in numbers and "halo" not in numbers
     assert {"side_tree_widest", "side_tree_keep_um", "line_left_out"} <= set(numbers)
     own = {"side_tree_widest": 4.0, "halo": 1.6, "line_left_out": 0.0}
     with_numbers = tmp_path / "with_numbers"
@@ -9505,7 +9669,7 @@ def test_the_readme_says_what_shown_and_bed_are_not(in_depth: Path) -> None:
     assert lower_parts >= 4
     # the looks that the sentence names are those of the section on the forms
     readme = (in_depth / "README.md").read_text(encoding="utf-8")
-    assert "`looks_max` the most that an A-scan sees of them" in sentences(
+    assert "`looks_max` is the most looks of blood that an A-scan sees" in sentences(
         section(readme, "The forms of the presets")
     )
 
@@ -10128,6 +10292,26 @@ def test_the_readme_lines_run_where_every_scan_moved(
     assert len(scans) == 4 and (scans["a_scans_displaced"] > 7000).all()
     displaced = int(scans["a_scans_displaced"].sum())
     beside = int(scans["a_scans_beside_field"].sum())
+    # no list of a row names a B-scan that the drift displaced, and the README says where
+    # that is had
+    readme = (out / "README.md").read_text(encoding="utf-8")
+    assert (
+        "the labels of the scan say where each acted in its pictures. In a scan of "
+        "`angiovue_6mm_hd` and `plex_3mm` the eye drifts as well (`drift_um`): nearly every "
+        "B-scan was taken a little beside its place, and none of the lists names that. How "
+        "far every A-scan read from its place is in the label `displacement_um`, and its "
+        "shift along either axis in `shift_px` of `shown/<id>.npz`. The displacement of an "
+        "A-scan is cut to" in sentences(section(readme, "What the pictures are"))
+    )
+    forms = sentences(section(readme, "The forms of the presets"))
+    as_read = (
+        f"whose fine pixel is 2.5 um, {math.hypot(3.0, 2.5 / math.sqrt(6.0)):.2f} um in the "
+        "root mean square of a nominal scan"
+    )
+    assert (
+        f"longer than those of its plan: under `angiovue_6mm_hd`, {as_read}; under "
+        f"`plex_3mm`, {as_read}. With a smaller `motion` the steps" in forms
+    )
     text = of_the_truth(out)
     assert (
         "unless a second volume read the place. Every one of the 4 scans moved, "

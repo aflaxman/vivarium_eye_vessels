@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 326
+    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 325
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -753,6 +753,44 @@ def test_fields_with_side_trees_have_the_layers_that_belong_to_them() -> None:
         assert list(in_force) == list(layers.LAYER_PARAMS)
         for name, default in layers.LAYER_PARAMS.items():
             assert same_form(in_force[name], default), name
+
+
+def test_the_log_says_which_layers_the_side_trees_put_in_force() -> None:
+    """The section of the layers keeps its defaults where side trees put five other numbers in
+    force, and so does the specification that Vivarium writes beside a run, which is made of
+    the configuration. So the component writes into the log, when it is set up, the names and
+    the values of those that are in force beside what the section says: one line, and none
+    where the section says what is in force. A number that the section gives itself is not
+    among them."""
+
+    def said_at_setup(**sections: Any) -> Tuple[List[str], Any, RetinalVasculature]:
+        said: List[str] = []
+        sink = logger.add(
+            lambda message: said.append(message.record["message"]), level="INFO"
+        )
+        try:
+            sim, vasculature = build(retinal_vasculature=sections)
+        finally:
+            logger.remove(sink)
+        written = sim.configuration.retinal_vasculature.layers.to_dict()
+        return [line for line in said if "side trees" in line], written, vasculature
+
+    defaults = configuration_defaults_of(layers.LAYER_PARAMS)
+    (line,), written, vasculature = said_at_setup(capillaries={"side_trees": 1})
+    assert written == defaults
+    for name, value in layers.SIDE_TREE_LAYERS.items():
+        assert vasculature.layer_params[name] == value != layers.LAYER_PARAMS[name]
+        assert f"{name} {value}" in line
+    assert "retinal_vasculature.layers of the configuration" in line
+    assert "written beside the run, has the defaults" in line
+
+    own = {"sheet_level": 0.4, "cover": 7.0}
+    (line,), written, vasculature = said_at_setup(layers=own, capillaries={"side_trees": 1})
+    assert written == {**defaults, **own} and vasculature.layer_params["sheet_level"] == 0.4
+    assert not any(name in line for name in own)
+    assert all(f"{name} " in line for name in layers.SIDE_TREE_LAYERS if name not in own)
+
+    assert said_at_setup(layers=own)[0] == said_at_setup()[0] == []
 
 
 def test_overrides_of_the_layers_and_of_the_beds_are_held_in_their_own_form() -> None:
@@ -1780,10 +1818,11 @@ def test_what_is_found_only_where_a_field_is_built_is_refused_there(
 ) -> None:
     """Whether the halo is wide enough for a field beside the fovea is found where the
     field is built, against the lines at which the beds of this eye end about the
-    fovea, and whether the shares of the pathways add up is for the plan of the eye to
-    say: neither is looked at when the model is set up. Both are refused where the
-    fields are built, the first with the name of the entry and the number of the field,
-    and by then the network of the eye is written."""
+    fovea, and whether the shares of the pathways add up, or whether vessels of this eye
+    could come to cross where they wind under side trees, is for the plan of the eye to
+    say: none is looked at when the model is set up. All are refused where the
+    fields are built, with the name of the entry that asks for them, the first also with
+    the number of the field, and by then the network of the eye is written."""
     # the eye passes for a finished one after its first steps, with the observer and
     # with the module that builds a field
     monkeypatch.setattr(dataset, "unfinished", lambda state: "")
@@ -1796,7 +1835,14 @@ def test_what_is_found_only_where_a_field_is_built_is_refused_there(
         ),
         (
             {"venous_kinds": [0.5, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]},
-            "Parameter 'venous_kinds' of the capillary beds takes the shares",
+            "^vessel_network_observer.capillary_fields: Parameter 'venous_kinds' of the "
+            "capillary beds takes the shares",
+        ),
+        (
+            {"side_trees": 1, "side_tree_meander_um": 24.0},
+            "^vessel_network_observer.capillary_fields: Parameter 'side_tree_meander_um' of "
+            "the capillary beds is 24.0, and with it the drawn vessels of this eye could come "
+            "to cross",
         ),
     )
     for case, (beds, message) in enumerate(refused):
@@ -1808,7 +1854,7 @@ def test_what_is_found_only_where_a_field_is_built_is_refused_there(
             },
             retinal_vasculature={"capillaries": beds},
         )
-        sim.take_steps(3)
+        sim.take_steps(10)
         with pytest.raises(ValueError, match=message):
             sim.finalize()
         assert sorted(path.name for path in directory.iterdir()) == eye_files(SEED)

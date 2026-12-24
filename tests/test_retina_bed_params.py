@@ -198,7 +198,9 @@ THE_TABLE = """
     side_tree_keep_um 19.2
     side_tree_end_apart 0.12
     side_tree_end_turn_deg 48.0
+    side_tree_end_leave_deg 125.0
     side_tree_end_twin 0.13
+    side_tree_lost_taper_um 12.0
     side_tree_taper_um 21.0 30.3
     side_tree_zone_um 9.5
     side_tree_zone_rise_um 42.0
@@ -310,9 +312,6 @@ THE_TABLE = """
     line_way_lumen 2.22
     line_lean 1.58
     line_lean_mm 0.0788
-    line_lean_uneven 0.0
-    line_lean_lengths 0.35 0.8
-    line_lean_vein 1.0
     line_smooth 0.0991
     line_wander_deg 11.3
     line_wander_lengths 0.5 1.1
@@ -326,9 +325,9 @@ THE_TABLE = """
     line_around_mm 0.639
     line_beyond_artery 0.0176
     line_beyond_vein 0.0117
-    line_beyond_lumens 1.0
     line_beyond_uneven 0.588
     line_beyond_lengths 0.4 0.9
+    line_beyond_lumens 1.0
     line_left_out 0.0224
     line_left_out_most 0.12
     line_shortest 0.03
@@ -381,8 +380,9 @@ SWITCHES = ("dive", "stems", "side_trees")
 OF_THE_VESSELS_BETWEEN_SIDE_TREES = """
     side_tree_knee_um side_tree_knee_powers side_tree_held_um side_tree_meander_um
     side_tree_meander_lengths side_tree_meander_fade side_tree_keep_um side_tree_end_apart
-    side_tree_end_turn_deg side_tree_end_twin side_tree_taper_um side_tree_zone_um
-    side_tree_zone_rise_um side_tree_stem_taper_um
+    side_tree_end_turn_deg side_tree_end_leave_deg side_tree_end_twin
+    side_tree_lost_taper_um side_tree_taper_um side_tree_zone_um side_tree_zone_rise_um
+    side_tree_stem_taper_um
 """.split()
 OF_THE_FIELD_WITH_SIDE_TREES = """
     side_tree_waviness side_tree_ring_lumen side_tree_ring_farther side_tree_ring_broken
@@ -392,8 +392,8 @@ IN_MICROMETRES = """
     under_gap_um under_reach_um icp_keep_um sleeve_kept_um sleeve_twig_um sleeve_least_um
     crossing_gap_um warp_um vein_strip_from_um twig_ports_under_um keep_um label_um
     side_tree_knee_um side_tree_held_um side_tree_meander_um side_tree_keep_um
-    side_tree_taper_um side_tree_zone_um side_tree_zone_rise_um side_tree_stem_taper_um
-    rpc_spacing_um rpc_full_um cell_free_layer
+    side_tree_lost_taper_um side_tree_taper_um side_tree_zone_um side_tree_zone_rise_um
+    side_tree_stem_taper_um rpc_spacing_um rpc_full_um cell_free_layer
 """.split()
 # Names that an earlier generator of the beds had and that nothing of the pattern reads,
 # or that the rules never open with the values in force: they are not carried.
@@ -463,7 +463,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 326
+    assert len(defaults) == 325
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -532,7 +532,7 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
 
 def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     """Entries between the plan of an eye and the bed of the nerve fibre layer, in one
-    run: the switch, the 14 numbers of the drawn vessels under side trees, those of the
+    run: the switch, the 16 numbers of the drawn vessels under side trees, those of the
     rule of the trees and those of the bed in lines between them. The two rules know no
     parameters, and their numbers stand here a second time: every number of
     ``side_trees.Rule`` under ``side_tree_`` and its name, every number of ``lines.Rule``
@@ -542,11 +542,11 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     part = names[first:last]
     assert names[first - 1] == "collecting_from_terminal"
     assert [name for name in names if name.startswith(("side_tree", "line_"))] == part
-    assert part[1:15] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
+    assert part[1:17] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
     apart = {*OF_THE_VESSELS_BETWEEN_SIDE_TREES, *OF_THE_FIELD_WITH_SIDE_TREES}
     for rule, prefix, count in (
         (side_trees.Rule(), "side_tree_", 78),
-        (lines.Rule(), "line_", 63),
+        (lines.Rule(), "line_", 60),
     ):
         of_the_rule = {prefix + n: v for n, v in dataclasses.asdict(rule).items()}
         assert len(of_the_rule) == count, prefix
@@ -555,7 +555,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
         for name, value in of_the_rule.items():
             assert bed_params.PARAMS[name] == value, name
             assert type(bed_params.PARAMS[name]) is type(value), name
-    assert len(part) == 1 + 14 + 4 + 78 + 63
+    assert len(part) == 1 + 16 + 4 + 78 + 60
 
 
 def test_a_rule_that_differs_between_the_beds_holds_one_value_for_each() -> None:
@@ -576,7 +576,7 @@ def test_what_is_in_micrometres_says_so_in_its_name_but_for_one_entry() -> None:
     without that ending, and the module says which where it says its units: a number
     read as mm that is in micrometres is wrong a thousand times over."""
     by_name = {name for name in bed_params.PARAMS if name.endswith("_um")}
-    assert len(by_name) == 22
+    assert len(by_name) == 23
     without_the_ending = set(IN_MICROMETRES) - by_name
     assert by_name <= set(IN_MICROMETRES) and without_the_ending == {"cell_free_layer"}
     units = " ".join(bed_params.__doc__.split())

@@ -12,30 +12,32 @@ that retina. The package has no Vivarium dependency.
   ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm, and last
   ``plex_3mm_matched``, the PLEX Elite at 3 mm with some numbers of a search outside the
   package, which matched them to published pictures together with the vessels that the
-  package builds with side trees), and for every number of every preset where it comes from
-  (``EVIDENCE``). ``preset(name, **changes)`` gives a preset with fields replaced. None
-  of the presets is fitted yet: their numbers are published values, assumptions and start
-  values. A preset also has forms, rules of the chain between which the evidence has not
-  decided: the law of one look (``LOOK_LAWS``) with the pairs of repeats that a look is
-  the mean of, the rule by which a lumen has its looks (``LOOKS_RULES``), a speckle that
-  is correlated along depth, a tail whose weight rises with the calibre and a static
-  noise that grows with the tissue. Every preset keeps the forms with which its numbers
-  were set, and no form is changed alone. Five more forms are off unless a preset has
-  them, and only ``plex_3mm_matched`` has: a local background of the picture held at a
-  level (``background_most`` of a ``Display``), a second background over a wider reach
-  (``background_wide``), the gaps of thin vessels in which no red cell passed (a record
-  ``Gaps``), the fade of a slab towards its bottom (``fade`` of a ``SlabRule``) and a
-  drift of the eye, which lays every B-scan a little aside of the one before it
-  (``drift_um``, ``drift_even`` and ``drift_back`` of a ``Motion``). A form of these five
-  that is off leaves every array as it is, and has no evidence. ``looks_gain`` is the
+  package builds with side trees), and for every number of every preset where it comes
+  from (``EVIDENCE``). ``preset(name, **changes)`` gives a preset with fields replaced.
+  None of the presets is fitted yet: their numbers are published values, assumptions and
+  start values. A preset also has forms, rules of the chain between which the evidence
+  has not decided: the law of one look (``LOOK_LAWS``) with the pairs of repeats that a
+  look is the mean of, the rule by which a lumen has its looks (``LOOKS_RULES``), a
+  speckle that is correlated along depth, a tail whose weight rises with the calibre and
+  a static noise that grows with the tissue. Every preset keeps the forms with which its
+  numbers were set, and no form is changed alone. Five more forms are off unless a
+  preset has them, and only ``plex_3mm_matched`` has: a local background of the picture
+  held at a level (``background_most`` of a ``Display``), a second background over a
+  wider reach (``background_wide``), the gaps of thin vessels in which no red cell
+  passed (a record ``Gaps``), the fade of a slab towards its bottom (``fade`` of a
+  ``SlabRule``) and a drift of the eye, which lays every B-scan a little aside of the
+  one before it (``drift_um``, ``drift_even`` and ``drift_back`` of a ``Motion``). A
+  form of these five that is off leaves every array as it is, and has no evidence.
+  ``FORMS`` is the one list of the forms, with what each is and the value with which it
+  is off, and ``forms_of(preset)`` gives those of a preset. ``looks_gain`` is the
   expected largest of some looks and ``plateau_gain(preset, speckle)`` the unit V of a
   picture. ``digest(preset)`` is one text for all fields of a preset,
   ``rests_on_all_scans(name)`` the numbers of a preset that still rest on test pictures
   of a label set, and ``NOT_CLAIMED`` what a preset must not be taken to claim. A preset
   may bring a number of the randomiser of its own (``RANDOMISER``, with
   ``RANDOMISER_EVIDENCE``). Three presets carry a notice: ``NONCOMMERCIAL`` names them,
-  ``NOTICE`` is the notice, and ``terms(name)`` gives it for a preset that carries it and
-  None for the others.
+  ``NOTICE`` is the notice, and ``terms(name)`` gives it for a preset that carries it
+  and None for the others.
 - :mod:`~vivarium_eye_vessels.octa.presets_noncommercial` holds those three presets,
   ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm``, number by number with their
   evidence, under the notice, which stands at its head (``NOTICE``) and in the text
@@ -105,13 +107,14 @@ that retina. The package has no Vivarium dependency.
   blink took it, with the events and the blinks as they were drawn. ``strips(preset,
   seed, motion)`` gives the displacement of every row and of every column of the merged
   picture of a device with two volumes, and ``strips_drawn`` lists the strips.
-  ``shifts(grid, volume, offset_um, strips, reach)`` gives the shift of every A-scan of a
-  volume in whole fine pixels, with the A-scans whose shift the reach cut;
+  ``shifts(grid, volume, offset_um, strips, reach)`` gives the shift of every A-scan of
+  a volume in whole fine pixels, with the A-scans whose shift the reach cut; so the
+  steps of a drift that the A-scans read are longer than those of its plan;
   ``reach_px(preset, beam_fwhm_um)`` is how far the beam of a scan lets an A-scan be
-  displaced; and ``texture`` and ``rise`` say how far the bright lines raise every A-scan
-  towards free flow. A displacement is (dx, dy) in um in the frame of the eye, and an
-  A-scan with the shift (sx, sy) reads a map of the fine grid sx fine columns to the
-  right of its own place and sy fine rows above it. A seed is the same scan at every
+  displaced; and ``texture`` and ``rise`` say how far the bright lines raise every
+  A-scan towards free flow. A displacement is (dx, dy) in um in the frame of the eye,
+  and an A-scan with the shift (sx, sy) reads a map of the fine grid sx fine columns to
+  the right of its own place and sy fine rows above it. A seed is the same scan at every
   ``motion``: the events of less motion are the first events of more, and its drift is
   the same walk with smaller steps. The acquisition draws the plan of every scan that it
   makes.
@@ -119,29 +122,34 @@ that retina. The package has no Vivarium dependency.
   seed, acquisition, slabs)`` draws the motion of the scan, lays the beam of the scan
   over every depth cell (``cell_under_beam``), reads the cells at the A-scans, each at
   the place to which it is displaced (``cells_at_a_scans``, which a scene keeps for the
-  width of a beam and the scan without a displacement; ``mostly_displaced`` says of which
-  volume it keeps nothing), lays the gaps of thin vessels on them for a preset that has
-  gaps (``share_in_gaps``, ``with_gaps``), counts from the top the looks of blood that
-  each A-scan sees (``looks_seen``), gives every cell the speckle of the largest of its
-  looks (``speckle_normals``, ``largest_look``), projects every slab (``project``) and, a
-  second time, the cells above a slab for the tail that the vessels above leave in it,
-  dims the B-scans of dark lines and takes those of a blink away, merges the volumes and
-  smooths them (``merged``), composes every slab of its flow, its tail and its static
-  noise, raises the bright lines, and displays and exports the pictures (``processed``,
+  width of a beam and the scan without a displacement; ``mostly_displaced`` says of
+  which volume it keeps nothing; ``parts_to_lay_again`` and ``cell_in_parts`` lay the
+  beam again where displaced A-scans read, for the labels as well), lays the gaps of
+  thin vessels on them for a preset that has gaps (``share_in_gaps``, ``with_gaps``),
+  counts from the top the looks of blood that each A-scan sees (``looks_seen``), gives
+  every cell the speckle of the largest of its looks (``speckle_normals``,
+  ``largest_look``), projects every slab (``project``) and, a second time, the cells
+  above a slab for the tail that the vessels above leave in it, dims the B-scans of dark
+  lines and takes those of a blink away, merges the volumes and smooths them
+  (``merged``), composes every slab of its flow, its tail and its static noise, raises
+  the bright lines, and displays and exports the pictures (``processed``,
   ``white_of_shot``, ``grey_levels``, ``exported``). It returns a ``Shot``: the exported
-  picture of every slab that was asked for, the same before the display curve in units of
-  V, the noise-free signal, for a slab from which the device removes projections the
-  picture before the removal, and a record of what acted where, with the forms of the
-  preset that the pictures were made with (``forms``), the reflectance of the scan, the
-  masks of where a tail acted and what moved: the events and the blinks of every volume,
-  the strips, the displacement of every B-scan, the shift with which every A-scan read
-  its cells (``shift_px``), and maps of the lines that were raised, dimmed or lost.
-  ``acquire`` takes every scan: ``Acquisition()`` is the nominal scan of the device,
-  ``Acquisition(motion=0)`` the nominal scan without motion and
-  ``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing
-  else. ``check_scan(preset, seed, acquisition, slabs)`` refuses what ``acquire`` would
-  refuse of a preset and of the settings of a scan, without a scene and without a
-  picture: whoever makes many scans asks it of each before the first is taken.
+  picture of every slab that was asked for, the same before the display curve in units
+  of V, the noise-free signal, for a slab from which the device removes projections the
+  picture before the removal, and a record of what acted where, with the scene that it
+  is a scan of (the preset, the field with its centre, the network and one text for its
+  vessels and slabs), the forms of the preset that the pictures were made with
+  (``forms``), the reflectance of the scan, the masks of where a tail acted and what
+  moved: the events and the blinks of every volume, the strips, the displacement of
+  every B-scan, the shift with which every A-scan read its cells (``shift_px``), and
+  maps of the lines that were raised, dimmed or lost. ``acquire`` takes every scan:
+  ``Acquisition()`` is the nominal scan of the device, ``Acquisition(motion=0)`` the
+  nominal scan without motion and ``Acquisition(background=0, tails=0, motion=0)`` the
+  scan with speckle and nothing else. ``check_scan(preset, seed, acquisition, slabs)``
+  refuses what ``acquire`` would refuse of a preset and of the settings of a scan,
+  without a scene and without a picture: whoever makes many scans asks it of each before
+  the first is taken. ``check_shot(scene, shot)`` refuses, by what differs, a shot that
+  is no scan of a scene: the labels and what a scan could show in depth ask it first.
   ``ends_of_filter`` says how many pixels from its centre the filter of a beam ends.
 - :mod:`~vivarium_eye_vessels.octa.compose` is what a scan lays beside the flow of a
   slab, and the rule by which a slab is composed. ``reflectance`` gives the reflectance
@@ -159,35 +167,37 @@ that retina. The package has no Vivarium dependency.
   the largest of flow times the flow gain of the slab, tail and noise, and where the
   device removes projections the flow that stands out from what is left of the tail
   (``Composition``, with the slab before the removal and three masks).
-- :mod:`~vivarium_eye_vessels.octa.labels` gives a shot its truth. ``labels(scene,
-  shot, slabs, fine, policies)`` returns arrays on the grid of the exported picture,
-  each drawn from the network and the record of the shot and never detected in the
-  picture: the lumen of every slab, kind and bed, the calibre, centre lines thinned to
-  one pixel, the avascular zone, the most that the scan can show of a slab
-  (``visible_<slab>``: the vessels whose expected picture value stands above the level
-  that hides a vessel in this scan, which is more than a grader draws), the label of
-  every policy, and where the scan left its marks (the masks of where a tail acted,
-  bright and dark lines, blinks, how far an A-scan read from its place and how far
-  apart two volumes read, and the reflectance). A ``Policy`` is the rule of a public
-  label set as a record of words and numbers, which says which vessels its graders
-  mark and how they draw them; the code that draws reads the record and knows no
-  policy by its name. ``POLICIES`` holds the start values of five, none of them
-  fitted, ``POLICY_EVIDENCE`` where each of their numbers comes from, ``CALIBRATIONS``
-  the calibrations of the large-vessel label that were run for pictures of this chain
-  (none), and ``LABELS`` the type, the unit and the definition of every label. A whole
-  drawn vessel, which a policy keeps or drops as one, is the chain of drawn pieces
-  between two forks, found by the numbers of the nodes of the pieces: a network has
-  no name for it. The labels take every shot that the acquisition makes and follow
-  its scan: a label lies where the picture has what it marks, also in a B-scan or a
-  strip that the movement of the eye displaced, by the shift of every A-scan in the
-  record. A share of a device with two volumes is the mean of what each volume read;
-  a line and a stroke are drawn as the first volume read. What hides a vessel in a
-  scan is the level of its static noise and, in a slab from which the device removes
-  projections, what is left of the tail of the vessels above; what a vessel is
-  expected to show is its flow less what the reflectance of the scan, a dark line and
-  a blink take of it. The labels ask the composition for all three. Where a preset has
-  gaps or a slab a fade, what a vessel is expected to show is less what they take of it,
-  the gaps in the mean of all scans: where the gaps of one scan lie is in no label.
+- :mod:`~vivarium_eye_vessels.octa.labels` gives a shot its truth. ``labels(scene, shot,
+  slabs, fine, policies)`` returns arrays on the grid of the exported picture, each
+  drawn from the network and the record of the shot and never detected in the picture:
+  the lumen of every slab, kind and bed, the calibre, centre lines thinned to one pixel,
+  the avascular zone, the most that the scan can show of a slab (``visible_<slab>``: the
+  vessels whose expected picture value stands above the level that hides a vessel in
+  this scan, before the display of the device, which can leave some of its pixels black;
+  it is more than a grader draws), the label of every policy, and where the scan left
+  its marks (the masks of where a tail acted, bright and dark lines, blinks, how far an
+  A-scan read from its place and how far apart two volumes read, and the reflectance). A
+  ``Policy`` is the rule of a public label set as a record of words and numbers, which
+  says which vessels its graders mark and how they draw them; the code that draws reads
+  the record and knows no policy by its name. ``POLICIES`` holds the start values of
+  five, none of them fitted, ``POLICY_EVIDENCE`` where each of their numbers comes from,
+  ``CALIBRATIONS`` the calibrations of the large-vessel label that were run for pictures
+  of this chain (none), and ``LABELS`` the type, the unit and the definition of every
+  label. A whole drawn vessel, which a policy keeps or drops as one, is the chain of
+  drawn pieces between two forks, found by the numbers of the nodes of the pieces: a
+  network has no name for it. The labels take every shot that the acquisition makes and
+  follow its scan: a label lies where the picture has what it marks, also in a B-scan or
+  a strip that the movement of the eye displaced, by the shift of every A-scan in the
+  record. A share of a device with two volumes is the mean of what each volume read; a
+  line and a stroke are drawn as the first volume read, and what a drift of the eye
+  leaves between two rows, which no A-scan read, lies on the nearer of the two. What
+  hides a vessel in a scan is the level of its static noise and, in a slab from which
+  the device removes projections, what is left of the tail of the vessels above; what a
+  vessel is expected to show is its flow less what the reflectance of the scan, a dark
+  line and a blink take of it. The labels ask the composition for all three. Where a
+  preset has gaps or a slab a fade, what a vessel is expected to show is less what they
+  take of it, the gaps in the mean of all scans: where the gaps of one scan lie is in no
+  label.
 - :mod:`~vivarium_eye_vessels.octa.tubes` holds the rule of the truth in depth and
   nothing else. A piece of vessel is every point within its lumen radius of the
   straight line between its two nodes, and the lumen of a network is the union of its
@@ -243,51 +253,50 @@ that retina. The package has no Vivarium dependency.
   instrument over its field and, last, its row with the rows of its crossings: the truth
   is drawn, measured, written and let go before the cells are made. It then draws and
   takes the scans of the scene, and writes for every scan the pictures of its slabs, one
-  file with all its labels, what the scan could show in depth and, last, its row. Of a
-  scan it takes the acquisition, then what the scan could show, then the labels; of the
-  scans of a scene those in focus first; and a scene whose cells take more for a beam
-  than a bound keeps nothing for beams from one step of a scan to the next, which
-  changes no file. No
-  option leaves the network or a volume out; a run of networks of before the exchange
-  format writes none of them. ``finish_dataset(out)`` writes from the rows what the
-  scans share: four tables (scans, eyes, scenes and crossings), the folders in the
-  layout of the evaluation harness with whole eyes on either side of its cut, a data
-  dictionary and a README that is computed from the run, with a section on the truth in
-  depth: what a truth volume is and what it is not, in numbers of the run, and the lines
-  of code that read one. Several commands with eyes of their own may fill one directory,
-  and a run that was stopped is taken up again: a scan or a scene without its row is
-  made again. It holds every truth file against the digest of its row. ``TABLES``,
-  ``NETWORK_TABLES`` (the columns of the two tables of a network and the keys of its
-  description), ``PICTURES``, ``labels.LABELS``, ``truth.VOLUMES`` and ``other_files``
-  are the one source of the data dictionary, and ``check_dictionary(out)`` refuses a
-  data set that they do not describe. ``KNOWN_MISSES`` lists what the pictures are known
-  not to show as real ones do, ``DATASET_STREAMS`` numbers the streams of random numbers
-  of the command, ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene,
-  and ``FORMAT_VERSION`` the version of the layout of a data set. The eyes are all that a
-  run has to be told: it scans the field about the fovea under ``plex_3mm_matched`` where
-  it is told no other. The command reads the networks that it is given. For a run that is
-  given none it grows its eyes: the eye of a number is the eye of that seed, grown by the
-  growth engine, and the network of every scene is made by the capillary model of the
-  package (:mod:`~vivarium_eye_vessels.retina.capillaries`), without a solved flow, and
-  with side trees unless the params of the run say ``side_trees`` 0 in the section
-  ``capillaries``. A network that is given and was built with side trees is taken as
-  any other. A data set says which of its scenes have such a network, as far as the
-  descriptions of the networks say by their key ``side_trees``: in the column
+  file with all its labels, what the scan could show in depth and, last, its row, which
+  has for every slab how much of what a label calls visible is black in the picture. Of
+  a scan it takes the acquisition, then what the scan could show, then the labels; of
+  the scans of a scene those in focus first; and a scene whose cells take more for a
+  beam than a bound keeps nothing for beams from one step of a scan to the next, which
+  changes no file. No option leaves the network or a volume out; a run of networks of
+  before the exchange format writes none of them. ``finish_dataset(out)`` writes from
+  the rows what the scans share: four tables (scans, eyes, scenes and crossings), the
+  folders in the layout of the evaluation harness with whole eyes on either side of its
+  cut, a data dictionary and a README that is computed from the run, with a section on
+  the truth in depth: what a truth volume is and what it is not, in numbers of the run,
+  and the lines of code that read one. Several commands with eyes of their own may fill
+  one directory, and a run that was stopped is taken up again: a scan or a scene without
+  its row is made again. It holds every truth file against the digest of its row.
+  ``TABLES``, ``NETWORK_TABLES`` (the columns of the two tables of a network and the
+  keys of its description), ``PICTURES``, ``labels.LABELS``, ``truth.VOLUMES`` and
+  ``other_files`` are the one source of the data dictionary, and
+  ``check_dictionary(out)`` refuses a data set that they do not describe.
+  ``KNOWN_MISSES`` lists what the pictures are known not to show as real ones do,
+  ``DATASET_STREAMS`` numbers the streams of random numbers of the command,
+  ``FIXATION_SD_MM`` is the spread of the fixation offset of a scene, and
+  ``FORMAT_VERSION`` the version of the layout of a data set. The eyes are all that a
+  run has to be told: it scans the field about the fovea under ``plex_3mm_matched``
+  where it is told no other. The command reads the networks that it is given. For a run
+  that is given none it grows its eyes: the eye of a number is the eye of that seed,
+  grown by the growth engine, and the network of every scene is made by the capillary
+  model of the package (:mod:`~vivarium_eye_vessels.retina.capillaries`), without a
+  solved flow, and with side trees unless the params of the run say ``side_trees`` 0 in
+  the section ``capillaries``. A network that is given and was built with side trees is
+  taken as any other. A data set says which of its scenes have such a network, as far as
+  the descriptions of the networks say by their key ``side_trees``: in the column
   ``side_trees`` of its scans, in ``dataset.json`` and in its README, which says what
   side trees are and, under ``plex_3mm_matched``, what readers made of such pictures.
   Every scan of a data set is rendered as the randomiser draws it, with its motion and
-  its blinks.
-  A run that cannot be made is refused before anything is written: one whose networks
-  do not hold its scenes, as far as their descriptions say, one that is to grow its eyes
-  with a solved flow, with a parameter that a model of the eye does not take or with a
-  value of the capillary beds with which no field is built, as far as that is known
-  without an eye (``capillaries.check_parameters``), one of
-  which the chain would refuse a scan (``acquire.check_scan``), a preset with more than
-  512 A-scans a side or with pictures of more than 1,024 pixels, the bounds at which
-  tests hold a stand-in and the scene of a grown eye under 2 GB, a preset whose A-scans
-  lie more than 20 um apart, on which no
-  truth in depth is drawn, and one whose A-scans lie less than 0.075 um apart, of which
-  the README could not count the sample lines inside a thin lumen
+  its blinks. A run that cannot be made is refused before anything is written: one whose
+  networks do not hold its scenes, as far as their descriptions say, one that is to grow
+  its eyes with a solved flow, with a parameter that a model of the eye does not take or
+  with a value of the capillary beds with which no field is built, as far as that is
+  known without an eye (``capillaries.check_parameters``), one of which the chain would
+  refuse a scan (``acquire.check_scan``), a preset with more than 512 A-scans a side or
+  with pictures of more than 1,024 pixels, the bounds at which tests hold a stand-in and
+  the scene of a grown eye under 2 GB, a preset whose A-scans lie more than 20 um apart,
+  on which no truth in depth is drawn, and one whose A-scans lie less than 0.075 um
+  apart, of which the README could not count the sample lines inside a thin lumen
   (``tubes.MOST_LINES_ACROSS``). A data set in which a preset that carries the notice
   rendered a scan says so: its README holds the notice, those presets and the number of
   scans of each, and names the folders of the volumes of their scenes and scans;

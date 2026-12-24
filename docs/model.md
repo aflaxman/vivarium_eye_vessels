@@ -8,7 +8,7 @@ real eye, is in [validation.md](validation.md).
 The description follows the code in `src/vivarium_eye_vessels/retina/` (`plexus.py`: growth;
 `geometry.py`: calibers and vessel paths; `network.py`: tables, files and volumes;
 `dataset.py`: datasets of graphs and masks) and in `src/vivarium_eye_vessels/components/` (the
-Vivarium components). Thirteen more modules of `retina/` build, on a finished eye, the capillary
+Vivarium components). Fourteen more modules of `retina/` build, on a finished eye, the capillary
 beds of a square field and give every vessel of the field its depth;
 [section 12](#12-depth-and-capillary-beds) describes them, and sections 1 to 11 the eye that
 they are built on. A field is built in one of two ways: with a superficial bed that is grown, or,
@@ -816,11 +816,11 @@ specification: `dt`, which follows from the step size (section 7).
 
 The capillary beds of a field have parameters of their own in two more dictionaries:
 `layers.LAYER_PARAMS` (78 parameters of the layers of the retina and of where its beds lie,
-section 12.2) and `bed_params.PARAMS` (326 parameters of the beds, section 12.5, 159 of them of
+section 12.2) and `bed_params.PARAMS` (325 parameters of the beds, section 12.5, 158 of them of
 side trees and of the bed in lines). A specification sets them under
 `retinal_vasculature.layers` and `retinal_vasculature.capillaries`, and the same checks hold for
 them. The growth of the eye reads neither: they say how the network of a field is built and take
-effect only where one is built (section 7). A specification can thus set 569 parameters of the
+effect only where one is built (section 7). A specification can thus set 568 parameters of the
 model, and `geometry_interval`.
 
 The parameters of the eye that a user is most likely to change:
@@ -1001,25 +1001,29 @@ digits or more (220 with `snapshot_interval`, 216 with up to ten fields of
 the eye has been grown. A geometry that fails before the first step ends the setup with its
 own error.
 
-**The fields of the capillary beds** (`vessel_network_observer.capillary_fields`) are one
-flat list of numbers in threes: x and y of the centre of a field and its side, in mm. The
-list is empty in the shipped specification, and then nothing of the beds is built. The shipped
+**The fields of the capillary beds** (`vessel_network_observer.capillary_fields`) are one flat
+list of numbers in threes: x and y of the centre of a field and its side, in mm. The list is
+empty in the shipped specification, and then nothing of the beds is built. The shipped
 specification sets `capillaries.side_trees` to 1, so a field that is added to its list has side
 trees and a bed in lines (12.15); without that entry, or with 0, it has the grown bed. Setup
-refuses a list that is not finite numbers in threes, a side that is not above 0 and a field
-that does not lie on the finely meshed part of this eye (`capillaries.check_field`, 12.11),
-each with the entry and the number of the field, and the sections `layers` and `capillaries`
-are checked whether or not a field is listed. What is found only where a field is built is
-refused there, when the eye has been grown and written, with the entry and the number of the
-field in the message: a halo too small for a field beside the fovea (12.11), parameters of the
-right form with which a rule of the beds says nothing (a share of 1.5, a lattice without a
-pitch), and a meander that is too much for this eye (12.6). An entry of `layers` that stands at
-its default counts as not given, so none of the five parameters of the layers that belong to
-side trees (12.2) can be set back to that default beside `side_trees` 1; from Python it can. The
-fields are built once, when the simulation ends, after the
-node table and the volume are written, and of a finished eye only: where the simulation ends
-before development is complete, or `max_steps` ended it, the eye is written as before, no
-field is written and a warning says why.
+refuses a list that is not finite numbers in threes, a side that is not above 0 and a field that
+does not lie on the finely meshed part of this eye (`capillaries.check_field`, 12.11), each with
+the entry and the number of the field, and the sections `layers` and `capillaries` are checked
+whether or not a field is listed. What is found only where a field is built is refused there,
+when the eye has been grown and written, with the entry and the number of the field in the
+message: a halo too small for a field beside the fovea (12.11) and parameters of the right form
+with which a rule of the beds says nothing (a share of 1.5, a lattice without a pitch). What the
+plan of the eye refuses, before its first field, comes with the entry alone: shares of the
+pathways that do not add up, and a meander that is too much for this eye (12.6). An entry of
+`layers` that stands at its default counts as not given, so none of the five parameters of the
+layers that belong to side trees (12.2) can be set back to that default beside `side_trees` 1;
+from Python it can. The configuration does not show the five: the section `layers` keeps its
+defaults, and so does the file `model_specification.yaml` that Vivarium writes beside a run. The
+component therefore writes into the log, when it is set up, which numbers the side trees put in
+force, and the description of every field has all numbers of its layers. The fields are built
+once, when the simulation ends, after the node table and the volume are written, and of a
+finished eye only: where the simulation ends before development is complete, or `max_steps`
+ended it, the eye is written as before, no field is written and a warning says why.
 
 ## 8. Outputs
 
@@ -1309,19 +1313,22 @@ eyes).
 A field is built with a superficial bed that is grown or, where `side_trees` is 1, with side
 trees and a bed in lines (12.15), and what is known of the two rests on different things.
 
-**With side trees and lines** nothing was measured on a network by the quantities of
-[validation.md](validation.md), section 3.9. Their numbers were chosen against pictures: of the
-superficial slab, 3 mm at the fovea, under the preset `plex_3mm_matched`, beside five published
-ones. Side by side the two kinds are still told apart (section 7.9 there; the readers were AI
-vision models). What the readers name against the simulated pictures, most often first: fine
-vessels as short strokes of one brightness that lie parallel over 0.3 to 0.5 mm; larger vessels
-that thin steadily towards the fovea, with small kinks and rough walls, where real ones keep
-their width over 0.5 to 1 mm, and none as wide as the widest of real pictures; too many branches
-of middle size, some with an end in the open; a rim of the avascular zone that is too bright and
-angular and stands off the net; and larger vessels that come in from all sides alike, where in
-real pictures most come from two opposite sides. Beside the vessels of 25 um and more the net
-comes too near: about a fifth too much brightness stands there. The deeper beds of such a field,
-and any place away from the fovea, nobody has looked at.
+**With side trees and lines** few of the quantities of [validation.md](validation.md), section
+3.9, were read on a network, and on two eyes only (12.15). Their numbers were chosen against
+pictures: of the superficial slab, 3 mm at the fovea, under the preset `plex_3mm_matched`,
+beside five published ones. Side by side the two kinds are still told apart (section 7.9 there;
+the readers were AI vision models). What the readers name against the simulated pictures, most
+often first: fine vessels as short strokes of one brightness that lie parallel over 0.3 to 0.5
+mm; larger vessels that thin steadily towards the fovea, with small kinks and rough walls, where
+real ones keep their width over 0.5 to 1 mm, and none as wide as the widest of real pictures;
+too many branches of middle size, some with an end in the open; a rim of the avascular zone that
+is too bright and angular and stands off the net; and larger vessels that come in from all sides
+alike, where in real pictures most come from two opposite sides. And beside the vessels of 25 um
+and more the net came too near: about a fifth too much brightness stood there. All that was read
+on pictures from before the lines kept a zone beside arteries free of capillaries, and from
+before a drawn vessel kept its lumen where a branch of it is not drawn (12.6, 12.15). What
+readers name against fields as they are built now is not reported here. The deeper beds of such
+a field, and any place away from the fovea, nobody has looked at.
 
 **With a grown bed** what stands in the list below comes from measurements on networks, each
 read by itself ([validation.md](validation.md), section 3.9, which has every row). "Eight eyes"
@@ -1526,11 +1533,11 @@ in a process of its own.
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (5,373 tests) takes about an hour, run as the three processes that the README
+The test suite (5,431 tests) takes about an hour, run as the three processes that the README
 names, one after the other on four cores that other jobs share. It has not been timed whole
 since it got the tests of the side trees and lines of 12.15 as they are now and those of the
 forms of a preset (13.5). Before, with 4,843 tests and the data of every test cached, the three
-took 21, 7 and 21 minutes. Since then the 2,132 tests of the OCTA instrument and its measures
+took 21, 7 and 21 minutes. Since then the 2,142 tests of the OCTA instrument and its measures
 took 29 minutes in one run beside other jobs, three of them the test that writes the scene of a
 grown eye at the largest pattern of a data set (13.11), and the three files of the side trees,
 of the lines and of the fields with them 10 minutes. Where the machine is less busy it is
@@ -1561,16 +1568,17 @@ the command `octa_dataset`, which builds the field of every scene for which it i
 network and scans it with the OCTA instrument of
 [section 13](#13-the-octa-instrument-as-far-as-it-is-built) (13.8). The instrument takes its
 networks in the exchange format of `interchange.py` (12.4), whoever made them.
-Thirteen modules of `retina/` make a field. They stand on each other in the order of this table,
+Fourteen modules of `retina/` make a field. They stand on each other in the order of this table,
 and none imports one that stands on it, which a test reads from their syntax trees:
 
 | Module | What it gives |
 |---|---|
+| `retina/doors.py` | what the numbers of a rule may be, one by one, and how one is refused: the door of the rules of `side_trees.py` and `lines.py` |
 | `retina/tissue.py` | random numbers that belong to a place in the tissue of an eye and come from no generator (12.1) |
 | `retina/layers.py` | the layers of the retina of an eye in depth, the avascular zone of its capillaries, for each of four capillary beds where it is, how much of it is asked for and how deep it lies, and the depth of a drawn vessel (12.2) |
 | `retina/hemo.py` | the viscosity of blood in a small vessel, the conductance of a vessel and the pressures of a network (12.3) |
 | `retina/interchange.py` | the files of a network: the three-dimensional vessels of one field of one eye (12.4) |
-| `retina/bed_params.py` | the 326 parameters of the beds (12.5) |
+| `retina/bed_params.py` | the 325 parameters of the beds (12.5) |
 | `retina/beds.py` | the growth of one capillary bed in a plane, from what it is told of the tissue (12.8) |
 | `retina/side_trees.py` | side trees of drawn vessels, small arterioles and venules that are grown once for an eye, for fields with `side_trees` 1 (12.15) |
 | `retina/lines.py` | a capillary bed in lines that run from arteries to veins, the superficial bed of such a field (12.15) |
@@ -1644,7 +1652,7 @@ with the type of its vessel, the number of a wave.
   first 64-bit word that numpy's `SeedSequence` makes of the seed. Seeds of any length are
   therefore different eyes, where a seed taken modulo 2^64 would give seed 1 and seed
   2^64 + 1 every number in common.
-- **The use.** `STREAMS` gives every use a name and a number of its own, 52 of them. Five are
+- **The use.** `STREAMS` gives every use a name and a number of its own, 51 of them. Five are
   read by the layer model: `traits` (0), `ring_noise` (1) and `depth_noise_1` to
   `depth_noise_3` (8, 14 and 20). `bed` (777) is the key of a bed, and 31 are the uses of the
   pattern of the beds (51001 to 52012): the seeds of each bed, the turns, the lives and the
@@ -1653,12 +1661,12 @@ with the type of its vessel, the number of a wave.
   pathway, which vessel lies on top at a crossing, the course of a vessel, the waviness of
   the tissue, and three of the bed of the nerve fibre layer. The numbers are not consecutive:
   they are those with which the pattern was built and measured, so that the tissue of an eye
-  is the tissue that was measured. The last fifteen are the uses of a field with side trees
+  is the tissue that was measured. The last fourteen are the uses of a field with side trees
   (12.15): four of the trees (`side_tree_port`, `side_tree_way`, `side_tree_child` and
-  `side_tree_node`) and eleven of the lines (`line_noise` and the others whose names begin
+  `side_tree_node`) and ten of the lines (`line_noise` and the others whose names begin
   with `line_`), with numbers from 52040 to 52054. Another number for a use is another tissue in
   every eye. A new use takes a new name and a new number, and a number that has made a tissue is
-  not given to another use: 52020 to 52024 had uses that are no more, and stay free. A hash is
+  not given to another use: 52020 to 52024 and 52041 had uses that are no more, and stay free. A hash is
   asked for with a number of `STREAMS`: any other number is refused, unless `any_stream=True`
   says that it is meant.
 - **The hash.** `hash_u64(key, stream, *keys)` gives one unsigned 64-bit number for every
@@ -2413,9 +2421,10 @@ The other rules, in short:
   `eye`, the traits `caliber` and `vein_to_artery` as numbers above 0 (`CALIBER_TRAITS`),
   because what a drawn vessel is to whoever labels the vessels of an image follows from its
   lumen in an eye of average caliber, which is its lumen over these. A description without
-  them is refused. A network that holds a piece of the terminal ring has `outline_mm`, the
-  closed polygon through the nodes of the ring, which is the label of the avascular zone; it is
-  closed also where the ring has gaps, as that of a network with side trees has.
+  them is refused. A network that holds a piece of the terminal ring has `outline_mm`, a closed
+  polygon, which is the label of the avascular zone. It runs through the nodes of the ring; in a
+  network with side trees, whose ring has gaps, it is the innermost closed way of the vessels
+  about the fovea (12.15).
   Under `flow` a description says whether the flow of the network was solved (`solved`,
   True or False) and, in a `note`, how it was solved or that it was not. Where it was
   solved the entry also has the ten keys of `SOLVED_FLOW_KEYS`, each root of the solve the
@@ -2442,14 +2451,14 @@ field that the tests build of the package is held to `validate`.
 
 ### 12.5 The parameters of the beds (`bed_params.py`)
 
-`bed_params.PARAMS` has 326 parameters, 432 numbers in all, each with its unit and its
+`bed_params.PARAMS` has 325 parameters, 430 numbers in all, each with its unit and its
 meaning in a comment and, where it was taken from a measurement, its source by author and
 year: 6 of the field that is built, 53 rules of a growing tip, 52 of what the beds read of an
 eye, 29 of the places at which the beds meet the trees, of the vessels between beds, of
 lumens and of the removal, 8 of what a network draws of the node table, 5 of the plan of an
 eye, 8 of the bed of the nerve fibre layer and 5 of blood; and, of a field with side trees
-(12.15), 97 of the trees and of the drawn vessels under them (`side_trees` and the names that
-begin with `side_tree_`) and 63 of the bed in lines (`line_`). The numbers of the retina itself
+(12.15), 99 of the trees and of the drawn vessels under them (`side_trees` and the names that
+begin with `side_tree_`) and 60 of the bed in lines (`line_`). The numbers of the retina itself
 are not among them: how thick a layer is, where a bed is, how much of it is asked for and
 how deep it lies are parameters of the layer model (12.2), and so is everything that makes
 one eye differ from another. No number is kept twice. `fields.PARAMS` and
@@ -2491,8 +2500,11 @@ The ones a user is most likely to change:
 | `warp_um`, `sinuous` | 4.5 um; 0.05 | The waviness of the tissue, and the sideways swing of a vessel between two nodes as a share of its length. |
 | `prune_reach` | 0.5 mm | How far across a branch on no way from an artery to a vein may be to go (12.9). |
 | `tip_tie_reach` | 0.08 mm | How far from a terminal at which nothing stands the node of a bed may lie to which it is tied (12.9). |
+| `sleeve_scale`, `sleeve_kept_um`, `sleeve_from_ring` | 1; (12, 20) um; (0.05, 0.15) mm | The zone without capillaries of the superficial bed beside an artery: its width in units of the trait `free_zone`, the lumens from which an artery has a part of it and the whole, and how far outside the avascular zone it begins and is whole (12.7, 12.15). |
 | `side_trees` | 0 | Whether a field is built with the side trees of its eye and a superficial bed in lines between them (1) or without them (0); with `stems` 1 only (12.15). `octa_dataset` and the shipped specification set it to 1. |
 | `side_tree_keep_um`, `side_tree_taper_um` | 19.2 um; (21, 30.3) um | Under side trees, in the place of `keep_um`: the lumen from which a vessel is kept, and the lumen that a kept vessel has at the most at its end and more for every mm from it (12.6). |
+| `side_tree_end_turn_deg`, `side_tree_end_leave_deg` | 48; 125 | Degrees: an end of a kept vessel goes where its own course turns round by more than the first within about 0.3 mm, and whole where it leaves its vessel by more than the second from the way on of that vessel (12.6). |
+| `side_tree_lost_taper_um` | 12 um | Where a branch went by one of these rules, its vessel keeps the lumen that it had and thins by this for every mm until it has that of its row. |
 | `side_tree_knee_um`, `side_tree_knee_powers` | 32.5 um; (1.03, 1.39) | The knee about which the lumens of the drawn vessels are drawn apart, and the powers below and above it. |
 | `side_tree_meander_um`, `side_tree_meander_lengths` | 12 um; (0.28, 0.7) mm | By how much, and in waves of which length, the drawn vessels wind; 0 leaves them where the node table has them. |
 | `side_tree_every`, `side_tree_every_branch` | 0.28 mm; 0.4 mm | From one small branch to the next along a side of a drawn vessel of 20 um, and along a branch. |
@@ -2503,7 +2515,7 @@ The ones a user is most likely to change:
 | `side_tree_ring_broken` | 0.18 | The share of the terminal ring that has no capillary. |
 | `line_amount`, `line_between`, `line_uneven` | 1.16; (0.024, 0.13) mm; 0.409 | The distance of the lines of the superficial bed over one over the length that is asked for, what it is held between, and how uneven it is: the levers on how much net stands. |
 | `line_steer`, `line_lean` | 4.5; 1.58 | How closely a line keeps to the direction of its place, and how much it slants towards the tip of a vessel where it leaves the wall. |
-| `line_beyond_artery`, `line_beyond_vein` | 0.0176 mm; 0.0117 mm | How far before the wall of a vessel a line is cut, to stand on that vessel. |
+| `line_beyond_artery`, `line_beyond_vein` | 0.0176 mm; 0.0117 mm | How far before the wall of a vessel a line is cut, to stand on that vessel; before an artery that keeps a wider zone free it is cut at that zone and does not stand on it. |
 | `line_dive_every`, `line_tip_mm` | 0.35 mm; 0.09 mm | How often lines on vessels of one kind alone leave the plane, and how far a capillary goes on from the end of a branch. |
 | `line_lumen` | 1.06 | The lumen of a line in the open, in capillary lumens. |
 | `rpc_spacing_um`, `rpc_length_range` | (46, 0.065, 30) um; (0.25, 0.70) mm | Spacing across the fibres and length of the capillaries of the nerve fibre layer (12.10). |
@@ -2535,12 +2547,14 @@ it, so every field of an eye reads the same plan, and a plan that is made once s
 field (`capillaries.network(..., plan=plan)`). For the default eye it takes 0.9 s, with side
 trees some 5 s.
 
-**The drawn table** is what a network draws of the node table, and all that the beds know
-of the trees. A rule makes it (`DrawnRule`): a rule may leave rows of the node table out
-and may lay rows of its own on segments of the node table, never wider than the segment; it
-moves nothing, but for the third rule below, and adds no course that the node table does not
-have. A table that breaks this is refused by the name of what it breaks and its first row. The
-package has three rules, and the parameters `stems` and `side_trees` say which a plan takes.
+**The drawn table** is what a network draws of the node table, and all that the beds know of the
+trees. A rule makes it (`DrawnRule`): a rule may leave rows of the node table out and may lay
+rows of its own on segments of the node table, never wider than the segment; it moves nothing
+and adds no course that the node table does not have. The third rule below is an exception: it
+moves the vessels, and a row of its can be wider than its segment, but never wider than the row
+on which it hangs. A table that breaks this is refused by the name of what it breaks and its
+first row. The package has three rules, and the parameters `stems` and `side_trees` say which a
+plan takes.
 
 - **Kept segments and stems** (`drawn_table`, `stems` 1, the default). The *average lumen*
   of a row is the lumen that its segment would have in an eye of average caliber: its lumen
@@ -2572,21 +2586,31 @@ package has three rules, and the parameters `stems` and `side_trees` say which a
   square and waves of 0.28 to 0.7 mm (`Meander`), which fade to nothing towards the avascular
   zone and the nerve head: 16 to 17 um in the root mean square and 59 um at the most in eleven
   eyes. Kept is what has an average lumen of 19.2 um, near the fovea as far from it. An end of a
-  kept vessel goes where it runs into a wider vessel of the other type, turns round, or runs
-  beside another of its own type. A kept vessel has at the most 21 um at its end and 30 um more
-  for every mm from it; and at the avascular zone 9.5 um and 42 um more for every mm outside it.
-  Then come the stems, by the rule above, and the main stem at the end of a kept vessel begins
-  with the lumen of that end, so that no vessel becomes thinner in one step. In eye 12, whose
-  node table has 61,450 rows, 24,554 rows are kept, 7,759 are of 2,232 stems, and 893 ends went,
-  85 of which ran into a vessel of the other type and 808 turned round.
+  kept vessel goes for one of four reasons, and no stem begins in its place: it runs into a
+  wider vessel of the other type (the stretch at its tip goes that lies nearer to it than 0.12
+  mm); its own course turns round, by more than 48 degrees within about 0.3 mm (what lies beyond
+  the turn goes); it leaves its vessel backwards, by more than 125 degrees from the way on of
+  that vessel; or it runs beside another of its own type (for these two it goes whole, and so
+  does an end of which less than 0.25 mm would stay). An ordinary branch stays, also one that
+  leaves its vessel square. Where a branch went, nothing leaves the vessel any more, so the
+  vessel keeps the lumen that it had: the widest row that goes on from there begins with it and
+  thins by 12 um a mm until it has the lumen of its own row, and a row that is wider so is wider
+  than its segment. A kept vessel has at the most 21 um at its end and 30 um more for every mm
+  from it; and at the avascular zone 9.5 um and 42 um more for every mm outside it. Then come
+  the stems, by the rule above, and the main stem at the end of a kept vessel begins with the
+  lumen of that end, so that no vessel becomes thinner in one step. In eye 12, whose node table
+  has 61,450 rows, 28,489 rows are kept, 10,210 are of 2,851 stems, and 463 ends went: 168 ran
+  into a vessel of the other type, 295 turned round or left their vessel backwards, and none ran
+  beside another. 391 rows are wider for a branch that went.
 
 Vessels that do not cross in the node table do not cross where they are displaced, as long as
 the displacement changes by less than 1 mm a mm. In eleven eyes it changed by 0.60 to 0.70 at
 the most. Numbers with which it would be too much for every eye are refused with the parameters,
-and an eye in which it reaches 1 at a row where its plan is made. The pieces between two rows
-are straight, so vessels that nearly touch can change sides all the same: in the eleven eyes two
-arteries that lay 2 um apart, far outside the fine mesh, came to cross, and of 1,098 crossings
-of an artery and a vein one went and one came.
+and an eye in which it reaches 1 at a row on the finely meshed part of the retina, where alone a
+field can lie, is refused where its plan is made. The pieces between two rows are straight, so
+vessels that nearly touch can change sides all the same: in the eleven eyes two arteries that
+lay 2 um apart, far outside the fine mesh, came to cross, and of 1,098 crossings of an artery
+and a vein one went and one came.
 
 For the default eye the node table has 60,939 rows. With kept segments and stems the drawn
 table has 41,278: 26,233 kept rows and 15,045 rows of 3,244 stems. The pattern of the beds
@@ -2635,12 +2659,12 @@ which is a function of the eye and not of a field: which venous pathways get the
 added, and which terminal is handed the blood where two ways are exactly equal.
 
 A plan says where every row of the node table stands in the networks of its eye and how wide it
-is there (`EyePlan.x`, `y`, `radius`): without side trees that is the node table, with them it is
-the outcome of the third rule. It also keeps what is made once for its eye by whoever builds
+is there (`EyePlan.x`, `y`, `radius`): without side trees that is the node table, with them it
+is the outcome of the third rule. It also keeps what is made once for its eye by whoever builds
 fields on it: `EyePlan.kept(name, make)` gives what stands under a name, and calls `make` for it
 the first time alone. The module of a field keeps the side trees of the eye so (12.15), which a
 plan itself knows nothing of. The plan of one seed is held as it is (`THE_PLAN_OF_THE_SEED`,
-`tests/test_retina_wiring.py`, 79 tests), and the three rules by the 132 tests of
+`tests/test_retina_wiring.py`, 79 tests), and the three rules by the 141 tests of
 `tests/test_retina_drawn_table.py`.
 
 ### 12.7 What the beds read in a box (`fields.py`)
@@ -2705,19 +2729,25 @@ The prototype applied them within a fixed 1.3 mm: that the reach follows the eye
 of the package that the prototype did not have. It acts outside the three fields of the
 reference.
 
-**What side trees change.** The fields read no parameter of the side trees; a field that is built
-with them (12.15) tells them two things. The *rim*, the line from arrival to arrival about the
-fovea, takes the place of the declared outline of the zone (`BedFields.set_rim`): the superficial
-bed ends there. And the side trees of the eye (`BedFields.set_side_trees`, the two ends of every
-piece): the length of the pieces whose middle lies in a cell of the lattice of 20 um, over the
-area of the cell and smoothed by 18 passes of the weights 1, 2, 1 over 4 along x and then along
-y, is taken off what is asked of the superficial bed there, never below 0, and the dip outside
-the zone (`foveal_dip`) is left out. The pieces are those of the whole eye and the lattice lies at
+**What side trees change.** The fields read no parameter of the side trees. The lines of a field
+that is built with them (12.15) do not ask what they may not enter; they are told how wide the
+zone beside every artery is that stays free of them, and `BedFields.free_beside_an_artery` says
+it for a place and a lumen: the width of the sleeve beyond the wall, by the same clearance, the
+same lumens of 12 and 20 um and the same distances from the line about the fovea. It is the same
+for a drawn artery and for one of a side tree. That the vessel is a twig does not matter here,
+and neither does the depth at which it runs. A field with side trees tells the fields two
+things. The *rim*, the line from arrival to arrival about the fovea, takes the place of the
+declared outline of the zone (`BedFields.set_rim`): the superficial bed ends there. And the side
+trees of the eye (`BedFields.set_side_trees`, the two ends of every piece): the length of the
+pieces whose middle lies in a cell of the lattice of 20 um, over the area of the cell and
+smoothed by 18 passes of the weights 1, 2, 1 over 4 along x and then along y, is taken off what
+is asked of the superficial bed there, never below 0, and the dip outside the zone
+(`foveal_dip`) is left out. The pieces are those of the whole eye and the lattice lies at
 absolute coordinates, so a place is asked the same number in every box, to the last bit, and the
 arithmetic is held bit for bit.
 
-The drawn vessels and the fields of one seed are held as they are
-(`THE_FIELDS_OF_THE_SEED`, `tests/test_retina_fields.py`, 85 tests).
+The drawn vessels and the fields of one seed are held as they are (`THE_FIELDS_OF_THE_SEED`,
+`tests/test_retina_fields.py`, 86 tests).
 
 ### 12.8 The growth of one bed (`beds.py`)
 
@@ -2797,18 +2827,17 @@ place then holds the same bed in every box that holds it with room to spare. For
 that room is the greatest gap, by construction; for growth and for what becomes of a grown
 bed it is measured (12.11).
 
-The 229 tests of the module hold the steps one by one on graphs drawn by hand and, as they
-are, four grown beds and three whole beds (`THE_BEDS_OF_THE_TISSUE`, `THE_BED_OF_THE_FIELD`,
-`THE_BEDS_OF_AN_EYE`); where the reference is cached, growth is held to the prototype's
-round by round. The greatest gap is held on tissue that is made up so that a bed fades in
-it: a candidate 2 mm away takes a seed out that nothing else takes out, and does not with
-the gaps held; and the seeds of a box are those of a larger box as far as they lie farther
-inside its lattice than 0.5 mm, under the keys of five eyes, on two kinds of such tissue
-and for two pairs of boxes each, where without a bound five of those twenty cases have a
-seed that the larger box decides otherwise. The greatest gap is a rule of the seeds alone:
-the places of the second wave of a bed, with the distances within which they want a
-vessel, are held to be the same whatever it is. On a field of a grown eye the greatest gap
-is held by a test of the fields (12.11).
+The 231 tests of the module hold the steps one by one on graphs drawn by hand and, as they are,
+four grown beds and three whole beds (`THE_BEDS_OF_THE_TISSUE`, `THE_BED_OF_THE_FIELD`,
+`THE_BEDS_OF_AN_EYE`); where the reference is cached, growth is held to the prototype's round by
+round. The greatest gap is held on tissue that is made up so that a bed fades in it: a candidate
+2 mm away takes a seed out that nothing else takes out, and does not with the gaps held; and the
+seeds of a box are those of a larger box as far as they lie farther inside its lattice than 0.5
+mm, under the keys of five eyes, on two kinds of such tissue and for two pairs of boxes each,
+where without a bound five of those twenty cases have a seed that the larger box decides
+otherwise. The greatest gap is a rule of the seeds alone: the places of the second wave of a
+bed, with the distances within which they want a vessel, are held to be the same whatever it is.
+On a field of a grown eye the greatest gap is held by a test of the fields (12.11).
 
 ### 12.9 Where the beds meet the trees (`places.py`)
 
@@ -2830,7 +2859,8 @@ on the nerve head and has the kind S there, whatever the plan drew.
   model declares, 1.5 um outside it: one node about every 10 um, at least 24, with one
   lumen for every six nodes and a vessel that leaves it outward about every 0.11 mm. Every
   field that holds a piece of the ring writes the whole chain into its description
-  (`outline_mm`), which is the label of the avascular zone.
+  (`outline_mm`), which is the label of the avascular zone; a field with side trees writes
+  another line (12.15).
 
   Two limits of these rules are the prototype's and are kept (12.13). Places can stand at
   one point. A node of a venous twig of 15 um and more can be listed twice, as a row of its
@@ -3078,7 +3108,7 @@ vessel between beds or a tie a hash of its role and of the 1 um cells of its two
 network, shifted right by one bit, and the `pathway` of a piece the name of the pathway that
 it was made for. The description of a network (12.4) has the whole anatomy of the node
 table with the traits of the eye, the traits of its layers, the outline of the zone as it
-was declared and as the chain of the ring has it, every pathway of the field with its kind
+was declared and the label of the zone (12.4), every pathway of the field with its kind
 and its flow, the collecting venules, the crossings of an artery and a vein with the vessel
 that lies on top, what the removal took out and left, the parameters of the beds and of the
 layers in force, the provenance of the node table and, under `drawn`, the rule by which the
@@ -3328,30 +3358,28 @@ took 10.1 s and 0.46 GB at its peak for 3 mm at the fovea, 14.0 s and 0.53 GB fo
 (0.5, 0), 23.3 s and 0.66 GB for 6 mm at the fovea, 14.6 s and 0.54 GB for 4.5 mm on the
 nerve head and 8.9 s and 0.34 GB for 3 mm at (-4.24, 4.24).
 
-The tests of a field (`tests/test_retina_capillaries.py`, 79 tests; `_rules.py`, 22;
-`_flow.py`, 46; `_side_trees.py`, 41) build four fields of one eye once for the session,
-seed 12: 3 mm at the fovea, 1.5 mm at (0.6137, -0.4051), 1.5 mm at the edge of the nerve
-head and 1.5 mm at (-4.24, 4.24), under the default rule and, the first two, under the
-other rule as well.
-The test of the greatest gap on a field (above) is the one that builds a field of another
-eye than those of the session: it grows eye 2007 and builds its field four times in
-processes of their own, so that nothing of that eye stands in the process of the tests.
-They hold every field to the format, its kept pieces to the node table to the last bit, and
-one field as it is (`THE_SMALL_FIELD`). Two rules are stated a second time in full, in the
-numbers of the defaults, and held on every vessel of two fields that they speak of: every
-capillary between two beds is laid by one of four rules, in their order and with its lumen
-(a tip that left its bed, a tip that joined the bed above, a node that the tissue chooses,
-an inlet of the deep bed), and the rules lay no other; and every point between the two
-nodes of a vessel lies where its course puts it, with its pieces, bow, swing and waviness.
-What the last step takes of the bed of the nerve fibre layer is held on graphs drawn by
-hand and behind the interface of that bed, on a field of 0.5 mm of the same eye: a
-capillary that a made-up generator closes on one node is not in the network, which is the
-network of the field with a bed of nothing; and a part with a junction of its own that
-hangs on one node is in it, on no way and unlisted, which a test states as a limit (12.9).
-The pin of the small field is the one guard of the defaults of fourteen parameters where
-the data directory is empty, and its test names them (`THE_PIN_ALONE_GUARDS`).
-The tests of a field with side trees build the small field with side trees, on a plan of their
-own, two smaller fields on it, and three fields more in processes of their own (12.15).
+The tests of a field (`tests/test_retina_capillaries.py`, 79 tests; `_rules.py`, 22; `_flow.py`,
+46; `_side_trees.py`, 42) build four fields of one eye once for the session, seed 12: 3 mm at
+the fovea, 1.5 mm at (0.6137, -0.4051), 1.5 mm at the edge of the nerve head and 1.5 mm at
+(-4.24, 4.24), under the default rule and, the first two, under the other rule as well. The test
+of the greatest gap on a field (above) is the one that builds a field of another eye than those
+of the session: it grows eye 2007 and builds its field four times in processes of their own, so
+that nothing of that eye stands in the process of the tests. They hold every field to the
+format, its kept pieces to the node table to the last bit, and one field as it is
+(`THE_SMALL_FIELD`). Two rules are stated a second time in full, in the numbers of the defaults,
+and held on every vessel of two fields that they speak of: every capillary between two beds is
+laid by one of four rules, in their order and with its lumen (a tip that left its bed, a tip
+that joined the bed above, a node that the tissue chooses, an inlet of the deep bed), and the
+rules lay no other; and every point between the two nodes of a vessel lies where its course puts
+it, with its pieces, bow, swing and waviness. What the last step takes of the bed of the nerve
+fibre layer is held on graphs drawn by hand and behind the interface of that bed, on a field of
+0.5 mm of the same eye: a capillary that a made-up generator closes on one node is not in the
+network, which is the network of the field with a bed of nothing; and a part with a junction of
+its own that hangs on one node is in it, on no way and unlisted, which a test states as a limit
+(12.9). The pin of the small field is the one guard of the defaults of fourteen parameters where
+the data directory is empty, and its test names them (`THE_PIN_ALONE_GUARDS`). The tests of a
+field with side trees build the small field with side trees, on a plan of their own, two smaller
+fields on it, and three fields more in processes of their own (12.15).
 
 ### 12.12 The blood of a field
 
@@ -3456,7 +3484,7 @@ measurer that is not among the source files, and cannot be made from the reposit
 otherwise, through the three things that a build is given anyway: a layer model with the
 prototype's traits and noises, a plan with the prototype's draws, and the generator of the
 bed of the nerve fibre layer with the prototype's draws; with the parameters of the
-reference (`tests/reference/params.json`, 326, and `layer_params.json`, 78), every row
+reference (`tests/reference/params.json`, 325, and `layer_params.json`, 78), every row
 drawn, no gap of a seed candidate held and no side trees (`stems` 0, `greatest_gap` 0,
 `side_trees` 0) among them. Each
 of the three replaces numbers and no rule. So fed, the package
@@ -3570,8 +3598,9 @@ on OCTA-500.
   one clash over the eye: they are the same in every box by the bound on the gap, as far
   inside as that bound, and not by a plan of the eye.
 - **A check at setup of what is found only where a field is built**: a halo too small for
-  a field beside the fovea, and parameters of the right form with which a rule of the beds
-  says nothing, are refused when the eye has been grown and written (section 7).
+  a field beside the fovea, parameters of the right form with which a rule of the beds
+  says nothing, and a meander that is too much for the eye are refused when the eye has been
+  grown and written (section 7).
 - **The whole eye.** Fields lie on the fine mesh (12.11), and the largest that was built
   for this document has 12 mm, at the fovea; the node table, a dataset and the voxel volume
   know no depth and no capillary (section 8). No command writes the networks of a whole
@@ -3589,26 +3618,26 @@ on OCTA-500.
 
 ### 12.15 Side trees and a bed in lines (`side_trees.py`, `lines.py`)
 
-With the parameter `side_trees` of the beds at 1 a field is built with **side trees**:
-small arterioles and venules that leave the drawn vessels of an eye at their sides and go
-on from their ends, down to capillaries. Its superficial bed is then not grown but laid
-**in lines** between them: fine vessels that run from the arteries to the veins beside
-them and stand on both like the barbs of a feather. The default of the parameter is 0, and
-a field without side trees is what 12.1 to 12.14 say that it is, byte for byte what it was.
-Two things of the package set it to 1 where nobody says otherwise: `octa_dataset`, for the
-eyes that it grows (13.8), and the shipped model specification, for the fields that a user
-adds to its list (section 7). `vnv_capillary_report` builds its fields without them.
+With the parameter `side_trees` of the beds at 1 a field is built with **side trees**: small
+arterioles and venules that leave the drawn vessels of an eye at their sides and go on from
+their ends, down to capillaries. Its superficial bed is then not grown but laid **in lines**
+between them: fine vessels that run from the arteries to the veins beside them and stand on both
+like the barbs of a feather, but on no wide artery. The default of the parameter is 0, and a
+field without side trees is what 12.1 to 12.14 say that it is, byte for byte what it was. Two
+things of the package set it to 1 where nobody says otherwise: `octa_dataset`, for the eyes that
+it grows (13.8), and the shipped model specification, for the fields that a user adds to its
+list (section 7). `vnv_capillary_report` builds its fields without them.
 
-The two modules know nothing of the retina. They take plain arrays and functions of the
-place, and return plain arrays. `side_trees.py` imports `tissue` alone, `lines.py` `tissue`
-and `beds`, and of the package `capillaries.py` alone imports the two, which a test holds.
-The numbers of their rules, 78 in `side_trees.Rule` and 63 in `lines.Rule`, are parameters
-of the beds (12.5). Every random number is a hash of the name of something in the tissue,
-under a stream that nothing else reads (12.1). On one machine with one set of libraries the
-same vessels give the same trees and the same lines in every process. Both modules compute
-with functions whose last digit is the library's (sines, exponentials, Fourier transforms),
-so an eye on another machine can differ in whole branches and in some lines, where a grown
-bed differs in a few nodes.
+The two modules know nothing of the retina. They take plain arrays and functions of the place,
+and return plain arrays. `side_trees.py` imports `tissue` and `doors` alone, `lines.py`
+`tissue`, `beds` and `doors`, and of the package `capillaries.py` alone imports the two, which a
+test holds. The numbers of their rules, 78 in `side_trees.Rule` and 60 in `lines.Rule`, are
+parameters of the beds (12.5). Every random number is a hash of the name of something in the
+tissue, under a stream that nothing else reads (12.1). On one machine with one set of libraries
+the same vessels give the same trees and the same lines in every process. Both modules compute
+with functions whose last digit is the library's (sines, exponentials, Fourier transforms), so
+an eye on another machine can differ in whole branches and in some lines, where a grown bed
+differs in a few nodes.
 
 **How the trees branch.** A branch is a way in steps of 8 um. How long it is to be is
 planned before it runs. It winds a little, in curves of a radius of 0.05 mm where it is
@@ -3623,8 +3652,9 @@ vessel, and where no vessel may stand. The trees of an eye grow in this order:
 2. *Ends.* Every other end of a drawn vessel goes on as a branch, and turns towards the
    fovea where that is within 2.2 mm.
 3. *Filling.* Branches of 1.76 to 0.41 mm, the class of the longest first, run into the wide
-   free places and part into two at their ends. Six in ten of them do not keep from the
-   vessels of the other kind and can come up to a wall of theirs.
+   free places and part into two at their ends. Each keeps its distance from the others that run
+   with it. Six in ten of them do not keep from the vessels of the other kind and can come up to
+   a wall of theirs.
 4. *Covering.* A place that is still 0.195 mm from every vessel gets a branch of the nearest
    vessel of the kind that lies farther from it.
 5. *Small branches*, planned 0.06 to 0.26 mm long, the short ones more often (by a power law
@@ -3635,11 +3665,14 @@ vessel, and where no vessel may stand. The trees of an eye grow in this order:
 The lumen of a tree follows from the length of tree beyond a place, with the power 1 / 2.55:
 1.08 capillary lumens at the end of a branch, 5.36 at the most, and no more than 0.8 of the
 vessel whose side the tree leaves. No vessel thins towards its end by more than 38 um a mm,
-where the end of a drawn vessel and the tree that goes on from it count as one; the forest
-says how thin the drawn vessels are for that (`Forest.thinned`). No node of a tree lies
-farther than 1.4 mm from the drawn node that the tree leaves. What a branch keeps from walls
-and from other branches is read on two rasters of 10 and of 5 um, and holds to the size of
-their cells.
+where the end of a drawn vessel and the tree that goes on from it count as one; the forest says
+how thin the drawn vessels are for that (`Forest.thinned`). No node of a tree lies farther than
+1.4 mm from the drawn node that the tree leaves. What a branch keeps from walls and from other
+branches is read on two rasters of 10 and of 5 um, and holds to the size of their cells. The
+nearest wall is the one that is nearest, and not that of the vessel whose axis is nearest: a
+wide vessel comes before a finer one that runs beside it. A branch that leaves another branch
+does not see what stands of its own kind within 0.034 mm of its beginning, its host and what
+else leaves that there; the vessels of the other kind it sees from its first step on.
 
 **How the lines are laid.** `lines.lay` is told the vessels on which the lines stand, its
 *banks* (drawn vessels, side trees, the terminal ring), and functions of the place that say
@@ -3656,12 +3689,21 @@ the inner edge a place lies and where a bed lies below.
    and held between 0.024 and 0.130 mm. Where the ways spread, lines split; where they run
    together, lines end. Two in a hundred of the lines between two junctions are left out,
    none of them longer than 0.12 mm.
-3. *Feet.* The filter knows nothing of vessels. A line is cut about 0.018 mm before the wall
-   of an artery and 0.012 mm before that of a vein, and stands on the axis of that vessel.
+3. *Feet.* The filter knows nothing of vessels. A line is cut about 0.018 mm before the wall of
+   an artery and 0.012 mm before that of a vein, whichever wall is the nearest, and stands on
+   that vessel, at the node of its axis at whose wall it was cut. An artery of more than 12 um
+   keeps a zone beside it free of lines, as beside a grown bed: the clearance of the eye (the
+   trait `free_zone`, 30 um in the median eye) beyond its wall from 20 um on and less below,
+   nothing within 0.05 mm of the rim (12.7). Drawn arteries and those of the side trees have it
+   alike, by their lumen, at whatever depth they run. Where this zone is wider than the strip of
+   0.018 mm the lines are cut at its border and do not stand on that artery: such an end is an
+   end in the open. A vein has no such zone.
 4. *Ends.* An end in the open goes on to a line that lies ahead of it within 0.054 mm, with
    the chance 0.48, or leaves the plane for the intermediate bed. From the end of a branch a
    capillary goes on to a line, or to a vessel of the other kind, that lies ahead of it
-   within 0.09 mm.
+   within 0.09 mm. Both ways are straight, and so are the ties of the next step. None is laid
+   across a piece that stands, of a vessel, of the ring, of a line, of a foot or of another such
+   way: the next one is taken, or none.
 5. *Ways of the blood.* Lines that hang together and stand on arteries alone, or on veins
    alone, leave the plane once in 0.35 mm of them. Where no bed lies below they are tied to a
    vessel or a line within 0.2 mm.
@@ -3674,7 +3716,8 @@ the inner edge a place lies and where a bed lies below.
   where nothing else is said (`layers.SIDE_TREE_LAYERS`, 12.2): the superficial bed stays in
   the ganglion cell layer up to the zone, and the two deeper beds begin farther out.
 - *The drawn vessels* are those of a rule of their own. They wind beside the segments of the
-  node table, and are thinner towards their ends (12.6).
+  node table, lose ends that run into others, turn round or leave their vessel backwards, keep
+  their lumen where such an end was a branch of them, and are thinner towards their ends (12.6).
 - *The trees of the eye* are grown once, on the drawn vessels over the whole fine mesh, when
   the first field on a plan asks for them, and are kept with the plan (`EyePlan.kept`). Their
   nodes stand on the fine mesh less `fine_inset`, outside the declared outline of the zone and
@@ -3692,12 +3735,25 @@ the inner edge a place lies and where a bed lies below.
   the centre of the disc outward. Of the places of a grown bed (12.9) it has the terminal ring
   alone. The ring lies on the rim, has no capillary along 0.18 of its length, in stretches of
   about 0.1 mm and never where a vessel arrives, and a capillary joins it to every vessel that
-  does.
+  does. A vessel that arrives passes the ring by a few um before it ends.
+- *The label of the avascular zone* (`outline_mm`, 12.4) is the innermost closed way about the
+  fovea of the vessels of the finished network, drawn or not and of whatever bed, as they lie in
+  the plane (`beds.way_about_the_origin`): where two of them cross, the way turns from the one to
+  the other. In a gap of the ring it goes round by the lines behind the gap, so the label is the
+  hole that the vessels leave, and larger than the line of the ring (`ring_outline_deg_mm`).
+  Inside it lies only what hangs into the zone from one place, as the ends of vessels that arrive.
+  Where the built box holds no closed way about the fovea the label is the line of the ring, as
+  it is without side trees. No rule that lays a vessel reads the label.
 - *Every later step is that of 12.11.* The two deeper beds are grown by the rules that they
   have without side trees, the intermediate one from the places where lines left the plane. The
   end of a branch beyond the last line that stands on it is a dead branch, and the removal
-  takes it. So a network does not hold its trees whole, while the lumens of the trees and the
-  length that they take off the bed are those of whole trees.
+  takes it, as it takes the end of a vessel that arrives at a piece of the ring between two gaps
+  on which no line stands. So a network does not hold its trees whole, while the lumens of the
+  trees and the length that they take off the bed are those of whole trees.
+- *What the later steps are given is another thing.* The pathways to the beds stand on the ends of
+  the drawn vessels (12.6), which another rule draws here, and where an end went no stem begins: so
+  there are fewer of them about the fovea. And every line that leaves the plane is a capillary
+  between two beds, so there are more of these. The table below has the numbers of two eyes.
 - *The description* of the network has the key `side_trees`: the four distances of this list
   that are no parameters, how the trees of the box were taken ("by the node"), and the counts
   of the forest of the eye, of the lines and of the field. A data set knows such a network by
@@ -3710,8 +3766,9 @@ and stems; a `tree_piece` above 0.017 mm, because a tree reads the walls of the 
 at their nodes; a `halo` below `side_tree_farthest`, 1.4 mm; and a number of the drawn
 vessels, of the trees, of the lines or of the ring with which nothing can be laid or with
 which an array would have no bound. Three things are refused only where the plan or the field
-is made: a meander with which vessels of this eye could come to cross (12.6), a plan that
-keeps the trees of another fine mesh, and a box too large for the cells of the two modules.
+is made: a meander with which vessels of this eye could come to cross where a field can lie
+(12.6), a plan that keeps the trees of another fine mesh, and a box too large for the cells of
+the two modules.
 
 **What the numbers rest on.** The numbers of the drawn vessels under side trees, of the
 trees, of the lines, of the five layers and of the preset `plex_3mm_matched` (13.3) were set
@@ -3721,7 +3778,12 @@ picture and by what readers named against the simulated ones (`docs/validation.m
 7.9, with the outcome). They are the settings that did that, and no measurements: no study of
 a retina stands behind the length of a branch, the distance of two lines or the winding of a
 vessel, and the likeness says nothing about other pictures, the deeper slabs or another part
-of the retina.
+of the retina. The pictures of that section were made while a few rules were others: the lines
+stood on wide arteries too and left no zone beside them, an end of a kept vessel also went where
+it left its vessel at more than 48 degrees, and a vessel became thinner in one step where such an
+end had been. The zone beside arteries is that of the grown beds (12.7), whose width was set by
+published ones (`docs/validation.md`, section 3.9, I2); the 125 degrees and the 12 um a mm are
+choices.
 
 **What was built**, once and on one machine. The forest of eye 12 has 215,789 nodes in 4,826
 trees and 13,530 branches, and seven of its vessels arrive at the zone. Fields of 3 mm at the
@@ -3738,11 +3800,11 @@ and of 2.0 mm. What the capillaries at the ends of branches do was counted on th
 field: 923 go on from an end, 694 of them to a line and 229 to a vessel, and 125 cross
 another vessel of the bed in the plane without a node in common.
 
-**Tests.** `tests/test_retina_side_trees.py` (222 tests) and `tests/test_retina_lines.py` (192
+**Tests.** `tests/test_retina_side_trees.py` (227 tests) and `tests/test_retina_lines.py` (201
 tests) hold the two modules on vessels that are drawn by hand: what every step promises, the
 doors, that the order of rows changes nothing, and one forest and one bed as they are, to be
 measured again when a rule is meant to change (`THE_FOREST_OF_THE_TESTS`,
-`THE_BED_OF_THE_TISSUE`). `tests/test_retina_capillaries_side_trees.py` (41 tests) builds the
+`THE_BED_OF_THE_TISSUE`). `tests/test_retina_capillaries_side_trees.py` (42 tests) builds the
 small field: it is a valid network, its trees are those of the forest piece for piece, it is
 the same with its blood, from another process, with a halo of 2.0 mm and where a second field
 overlaps it, and it is pinned (`THE_SMALL_FIELD_WITH_SIDE_TREES`). The pin asks for the bytes
@@ -4096,7 +4158,7 @@ them with side trees. Only numbers of those pictures are in the package, and no 
 | `gaps.width_px` | off | 0.965 |
 | `slabs.superficial.fade` | off | 0.272, 0.55, 0.7 |
 | `motion.drift_um` | off | 1.97 |
-| `motion.drift_even` | off | 0.28 |
+| `motion.drift_even` | off | 0 |
 | `motion.drift_back` | off | 0.02 |
 
 Every other number of it is that of `plex_3mm`, and its entry of evidence says so: its scan
@@ -4107,10 +4169,12 @@ is no reading of it. Not all of them were looked for by the search. `gaps.power`
 were held in it. Its camera took no offsets of rows away, and neither does this preset. The two
 places of the fade were read on the vessels (below). And the drift of the eye was read on the
 pictures themselves, on their rows against each other (`line_wander` of `vnv/octa_measures.py`;
-[validation.md](validation.md), section 7.1): the step from one B-scan to the next, 2.0 um by that
-reading and 1.97 by the last search, and the B-scans over which the steps are evened; the share
-of a displacement that is taken back is assumed. The preset carries no notice: none of the data
-sets behind the notice is behind it.
+[validation.md](validation.md), section 7.1): the step from one B-scan to the next is 2.0 um by
+that reading alone and 1.97 by the last search over all settings of the camera. That search
+returned an evening of the steps over 0.28 B-scans as well, which evens nothing (the weights of
+that Gaussian are 0.9966 for a step and 0.0017 for either neighbour), so the preset has 0 there,
+which is assumed, as the share of a displacement that is taken back is. The preset carries no
+notice: none of the data sets behind the notice is behind it.
 
 **What its pictures are, and what is not known of them.** They are for eyes with side trees, the
 vessels with which the numbers were found, and `octa_dataset` takes the two together where it is
@@ -4227,7 +4291,7 @@ rule is off, and only `plex_3mm_matched` has them on, all five:
 
 | Form | Field | Off | What it does where it is on |
 |---|---|---|---|
-| the level of the backgrounds | `background_most` of the display, V | 0 | a background that the display takes away is a mean of the picture held at that level, so that a wide bright vessel does not take its own brightness away |
+| the level of the backgrounds | `background_most` of the display, V | 0 | a background that the display takes away is a mean of the picture held at that level, so that a wide bright vessel takes less of its own brightness away: of 1 V a band of 200 um keeps 0.41 V at its middle under `plex_3mm_matched`, and 0.18 V without the level |
 | a second background | `background_wide` of the display, a share and a length in um | 0 and 0 | beside its local background the picture loses that share of its mean over this wider reach |
 | the gaps of thin vessels | `gaps`, a record `Gaps` of five numbers | none | a thin vessel shows no flow at the places where no red cell passed in any of its looks |
 | the fade of a slab | `fade` of a slab rule, a share and two places | (0, 0, 1) | the slab shows what lies near its bottom more weakly |
@@ -4236,7 +4300,10 @@ rule is off, and only `plex_3mm_matched` has them on, all five:
 The rule of each stands with its step in 13.5. A form that is off leaves every picture, every
 map and every label as it is, to the last bit; it needs no entry of evidence and is not in the
 digest of a preset. So the six presets that do not have these forms give the pictures that they
-gave, and have the digests that they had, which tests hold.
+gave, and have the digests that they had, which tests hold. `presets.FORMS` is the one list of
+the forms, these five and those above: where a preset holds each, what it is, and the value with
+which it is off. The forms in the record of a shot and in `run.json` (`forms_of(preset)`), what a
+digest leaves out and what the README of a data set says of a form are made of it.
 
 **Where a number comes from.** `EVIDENCE[name][place]` has an entry for every number of every
 preset but those of the five forms that are off in it: 80 for an AngioVue or a Triton preset, 84
@@ -4250,8 +4317,8 @@ its data set or its experiment and the statistic that was matched. Of the 80 num
 `angiovue_3mm`, 15 are published, 8 derived, 18 fitted or read, 10 start values of experiments
 and 29 assumed; of the 84 of `plex_3mm`, 14, 8, 18, 11 and 33. Of the 23 numbers that
 `plex_3mm_matched` does not carry from `plex_3mm`, 20 are start values of one experiment, the
-search, two were read on the rows of the same pictures and one is assumed; of the 95 of
-`plex_3mm_matched`, 14, 8, 13, 27 and 33.
+search, which looked for 17 of them and held three where they are, one was read on the rows of
+the same pictures and two are assumed; of the 95 of `plex_3mm_matched`, 14, 8, 12, 27 and 34.
 
 **No preset is fitted.** Every number that a fit of the instrument is to set is a start value,
 and its entry says so (35 of the 80 entries of `angiovue_3mm`, 33 of the 84 of `plex_3mm`). The
@@ -4272,16 +4339,17 @@ preset, which carry such numbers: they stand as start values until they are meas
 the 30 scans of its training folder ([validation.md](validation.md), section 1).
 `rests_on_all_scans(name)` gives their places.
 
-**What a preset must not be taken to claim.** `NOT_CLAIMED` holds 20 lines, each of which
+**What a preset must not be taken to claim.** `NOT_CLAIMED` holds 21 lines, each of which
 completes the sentence "A preset does not claim ..." and stands with the presets that it holds
 for: that it is fitted, that pictures chose its count of looks, that its overlap constant is a
 constant of the device to better than a factor of 2, that its law of a look is what its device
 does, that it gives the continuity of a real capillary bed, and others. Two of the claims stand
 in two wordings, with statistics of real pictures for the presets that carry the notice and
-without them for the others. Four hold for `plex_3mm_matched` alone, among them that its numbers
-are a measurement of its device, that its deep slabs were looked at, and that what is said of
-every form of the chain was found with its five forms. Whatever hands pictures of a preset on
-prints the lines of that preset; the README of a data set does (13.8).
+without them for the others. Five hold for `plex_3mm_matched` alone, among them that its numbers
+are a measurement of its device, that its deep slabs were looked at, that the breaks of its
+events of motion can be told in its pictures (13.10), and that what is said of every form of the
+chain was found with its five forms. Whatever hands pictures of a preset on prints the lines of
+that preset; the README of a data set does (13.8).
 
 `preset(name, **changes)` gives the named preset with fields replaced, and raises `ValueError`
 with a message that names the entry for a name that `PRESETS` does not have, a field that
@@ -4530,11 +4598,18 @@ preset and two settings of the scan: `motion`, a factor that is 1 in the nominal
       d[i] = (1 - drift_back) x d[i - 1] + drift_um x motion x g[i]
       the drift of B-scan i is d[i] less the mean of d over the volume
 
-  So `drift_um` is the step from one B-scan to the next, root mean square along an axis, whether
-  the steps are evened or not; evened steps that follow each other are alike. `drift_back` is the
-  share of a displacement that is taken back at every B-scan, as a tracker does. The mean is taken
-  away because a drift moves no volume as a whole. The drift is added to what the events displace,
-  and it leaves no line. In a scan with a drift nearly every B-scan is displaced.
+  So `drift_um` is the step from one B-scan to the next in the plan, root mean square along an
+  axis, whether the steps are evened or not; evened steps that follow each other are alike.
+  `drift_back` is the share of a displacement that is taken back at every B-scan, as a tracker
+  does. The mean is taken away because a drift moves no volume as a whole. The drift is added to
+  what the events displace, and it leaves no line. In a scan with a drift nearly every B-scan is
+  displaced. The step that the A-scans read is longer than that of the plan, because a shift is
+  a whole number of fine pixels: from a step of 0.4 fine pixels on it is sqrt(`drift_um`^2 + p^2
+  / 6), p the size of a fine pixel, within 1 % up to two fine pixels, and below 0.4 it is less
+  than that and falls to 0 with the step. Over the plans of 40 seeds of `plex_3mm_matched`,
+  whose fine pixel is 2.5 um, it is 2.23 um where the plan has 1.97 um, and a smaller `motion`
+  does not scale it down in its ratio: 1.41 um at 0.5, where the plan has 0.99 um, and 1.00 um
+  at 0.25, where it has 0.49 um. A quarter of the drawn scans have a `motion` below 0.29.
 - *Blinks.* The first volume of a scan has `blinks` bands of B-scans without signal, each a
   whole number of B-scans from `blink_lines` long. The second volume has none.
 - *Strips.* A device that merges two volumes lays them over each other, and where that fails a
@@ -4548,8 +4623,9 @@ with the events and the blinks as they were drawn. Each part has a generator of 
 every number of an event is drawn whether it is used or not, so the scan of a seed is one scan
 at every `motion`: the events of a smaller setting are the first events of a larger one, on the
 same B-scans, with steps that are smaller by the ratio of the two, and the drift of a smaller
-setting is that of a larger one, smaller by the same ratio. The events, the raises and the
-blinks of a seed are the same with a drift and without.
+setting is that of a larger one, smaller by the same ratio in the plan and by less in what the
+A-scans read. The events, the raises and the blinks of a seed are the same with a drift and
+without.
 
 **One convention for a displacement.** A step, an offset and a strip are displacements (dx, dy)
 in um in the frame of the eye: x towards the right of a picture, y towards its top. The A-scan
@@ -4886,6 +4962,8 @@ the removal, displayed as the picture is. `record` says what acted where:
 - the name of the preset and the fields in which it differs from the preset of that name, the
   forms with which the pictures were made, the seed, the settings, the width of the beam, the
   plateau gain and the white, and what the description of the network gives of the eye;
+- the `field`: its centre and its side in mm and its A-scans; and `scene_sha256`, one text for
+  the vessels that can reach the field and for the depths of the slabs and of the noise zones;
 - for each of the `volumes`: its fast axis, its `events` and `blinks` as they were drawn, the
   displacement of each of its B-scans by its events and by its drift (`offset_um`, `offset_px`)
   and `shift_px`, the shift with which every A-scan read its cells;
@@ -4905,6 +4983,11 @@ the removal, displayed as the picture is. `record` says what acted where:
   axis).
 
 The labels are made of this record and of the scene, and of nothing else of a shot (13.7).
+`check_shot(scene, shot)` holds the record against a scene and raises `ValueError` for a shot
+that is no scan of it, naming what differs: the preset, also one of the same name with another
+number, by its place and by the two values; the centre of the field; the seed of the eye; or
+its vessels or layers. The labels and what a scan could show in depth ask it first. A scene that
+is built again from the same tables, surfaces, preset and centre is the same scene.
 
 **What a seed fixes.** `acquire` is a function of its arguments: the same call gives the same
 arrays, byte for byte, in the same process and in a fresh one, in one numerical environment
@@ -5003,7 +5086,7 @@ randomiser (below). With z a standard normal and u a uniform number, and the num
 | `signal` | sd x z, cut to a range, times `amount` | `signal_sd` 0.10, `signal_range` -0.35 to 0.20 |
 | `display_gain` | exp(sd x z) to the power `amount` | `display_gain_sd` of the preset: 0.034 (`angiovue_6mm_hd`), 0.063 (PLEX Elite); that of the three presets under the notice stands with their numbers (13.3) |
 | `speckle`, `background` | exp(sd x z) to the power `amount` | `speckle_sd` 0.10, `background_sd` 0.15 |
-| `black_shift` | sd x z times `amount` | `black_shift_sd` 0.01 V |
+| `black_shift` | sd x z times `amount` | `black_shift_sd` 0.01 V; 0.00263 V for `plex_3mm_matched` (below) |
 | `defocus_um` | where u is below the rate times `amount`: a uniform number of 3 to 10 um, or in one such scan of six, by a uniform number of its own, of 10 to 20 um | rate 0.022 (healthy); 0.190 and 0.271 (clinic, fields up to 4 mm and wider) |
 | `tilt`, `tilt_angle` | by its rate in the same way: uniform from 0.05 to 0.30, in a direction that is uniform over the circle | rate 0.039; 0.073 and 0.368 |
 | `vignette` | on a field wider than 4 mm, by its rate: uniform from 0 to 0.2 | rate 0.3 |
@@ -5018,15 +5101,21 @@ The sizes of defocus, tilt and vignette are not scaled by `amount`, only their r
 **What a preset brings.** A preset may bring a number of the randomiser of its own:
 `presets.RANDOMISER[name]` holds it, and `parameters(params, preset)` gives the numbers with
 which the scans of a preset are drawn, what the preset brings in the place of the defaults and
-the entries of `params` in the place of both. Three presets bring one number, the shape of the
-motion: the scans of `angiovue_3mm`, `triton_3mm` and `triton_6mm` are drawn with a shape of
-their own, which was fitted on pictures of one of the two data sets behind the notice of those
-presets (13.3) and is held with them in their module (`presets_noncommercial.RANDOMISER`, under
-its notice). The default of the randomiser, with which the scans of the other four presets are
-drawn, is 1.0 and assumed: with it the motion of a scan is an exponential number of mean 1.
-Until the three presets brought their number, every scan was drawn with it; so the scans of the
-three are the scans that they were, which a test holds for four seeds, and a drawn scan of
-`angiovue_6mm_hd`, `plex_3mm` or `plex_6mm` has another motion than the same seed gave before.
+the entries of `params` in the place of both. `plex_3mm_matched` brings the spread of the black
+level. The 0.01 V that the randomiser assumes for every device are 2.4 grey levels under the
+white of `plex_3mm`, 1.08 V, and would be 9.0 under the white of this preset, 0.284 V, whose
+display leaves a third of the pixels of a nominal superficial picture at 0: where the black of a
+scan lies below 0 they all show at the grey of that shift. The preset brings as many grey levels
+as the 0.01 V are under the other white, 0.01 x 0.284 / 1.08 = 0.00263 V; a white that is set
+anew sets this number anew. Three presets bring one number, the shape of the motion: the scans
+of `angiovue_3mm`, `triton_3mm` and `triton_6mm` are drawn with a shape of their own, which was
+fitted on pictures of one of the two data sets behind the notice of those presets (13.3) and is
+held with them in their module (`presets_noncommercial.RANDOMISER`, under its notice). The
+default of the randomiser, with which the scans of the other four presets are drawn, is 1.0 and
+assumed: with it the motion of a scan is an exponential number of mean 1. Until the three
+presets brought their number, every scan was drawn with it; so the scans of the three are the
+scans that they were, which a test holds for four seeds, and a drawn scan of `angiovue_6mm_hd`,
+`plex_3mm` or `plex_6mm` has another motion than the same seed gave before.
 
 **Where the numbers come from.** `randomise.EVIDENCE` says where each of the 21 numbers comes
 from, in the form of the evidence of the presets: four are published (the three rates of healthy
@@ -5197,6 +5286,16 @@ depth cells that the slab has at the A-scan where it stands in the picture.
   or a few, and a vessel that crosses the B-scans is drawn as jagged as the picture shows it. All
   parts are drawn at once, each piece in the window of each part that can show it, so how many
   there are costs little time (13.11).
+- Between two rows that the drift alone set apart the picture does not break. Where the walk of
+  the eye leaves fine rows out, fewer than an A-scan has, no A-scan reads them, though the beam
+  of both rows covers them: they belong to the nearer of the two rows, for a line, a stroke and
+  a calibre, and for a piece that a policy asks where the scan shows it. Without that rule a
+  level capillary of 6.5 um along the B-scans would have no pixel of its line at all in 4 of 48
+  scans of `plex_3mm_matched`, and one that runs 3 degrees off them none in 6 % of its columns;
+  with it either has its line in every column, as at rest. In a picture with more pixels than
+  A-scans, which is resized from them, the two rows are joined as well: a line goes on from
+  where the one shows it to where the other does. Where an event or a strip begins or ends, by
+  the lists of the record, nothing is joined, and what is left out there is on no row.
 - `doubling_um` says where the second volume read another place than the first: there a picture
   shows a vessel twice, a line follows the first, and the kind of a pixel is that of the vessel
   which the first volume has there or nearest.
@@ -5226,14 +5325,14 @@ with 0.975 in the place of each field, for the background setting and the reflec
 scan), and not below one grey level above the black of the shot, over its display gain. Nor is
 it taken below 0.001 V. That floor is there for the shots in which one grey level above the
 black is no level above 0. The randomiser shifts the black of a scan to either side, by a normal
-number with a standard deviation of 0.01 V, so that in about three drawn scans of ten of five of
-the presets the black lies a grey level or more below 0 (their grey level is 0.004 to 0.005 V);
-the white of a display that lies next to its black comes to the same. Without the floor the
-level would be 0 or below it there, a vessel whose blood is at rest would stand at its level,
-and no ratio of a ridge to its level could be read. In a scan with static noise the level of the
-noise, which is far higher, decides in such a shot; the floor decides in a scan without static
-noise. The ridge of a pixel is e at the nearest pixel of a centre line of the slab. With g the
-flow gain of the slab,
+number with a standard deviation of 0.01 V, or of 0.00263 V for `plex_3mm_matched`, so that in
+about three drawn scans of ten of six of the presets the black lies a grey level or more below 0
+(their grey level is 0.004 to 0.005 V, and 0.0011 V for that one); the white of a display that
+lies next to its black comes to the same. Without the floor the level would be 0 or below it
+there, a vessel whose blood is at rest would stand at its level, and no ratio of a ridge to its
+level could be read. In a scan with static noise the level of the noise, which is far higher,
+decides in such a shot; the floor decides in a scan without static noise. The ridge of a pixel
+is e at the nearest pixel of a centre line of the slab. With g the flow gain of the slab,
 
     seen     g x ridge >= theta, and in a slab from which the device removes projections also
              ridge > residue x weight of the tail x tails setting x the expected value of the
@@ -5252,6 +5351,11 @@ person. The labels that imitate a grader are the policies. Two scans of a scene 
 settings have the same labels, but for what the seed of a scan puts into its record: what moved
 in it, where the shadows of its floaters lie and, on a device that sets its white for every
 picture, that white.
+
+It is of the picture before its display, and it runs through a dark stretch of a vessel as
+somebody who traces the vessel does. So some of its pixels are black in the exported picture:
+the known limits below have how many, and the row of every scan of a data set has their share
+(`visible_black_<slab>`, 13.8).
 
 **Policies are data.** A `Policy` is a frozen record of words and numbers that says which
 vessels the graders of one label set mark and how they draw them, and the code that draws reads
@@ -5323,7 +5427,31 @@ not been held against the labels of the public sets.
   bright lines of a scan, which lift tissue and vessel towards free flow alike and are marked by
   `bright_lines`, nor what the software of a device takes away after the composition (row
   offsets, a local background and a wide one, whether of the picture as it is or held at
-  `background_most`).
+  `background_most`). Under a preset that takes much away that is no small part: 0.21 of the
+  pixels of `visible_superficial` are black in the picture of `plex_3mm_matched`, 0.12 of those
+  of the deep slab and 0.19 of those of the two others, and 0.14 of those of `policy_all`; under
+  `plex_3mm` it is 0.002 at the most (medians of six nominal scans, two each of three eyes with
+  side trees). Such a pixel lies in a stretch without a red cell, or where the speckle leaves
+  little of the vessel, or where the display takes away as much as is there; a third of the
+  pixels of the whole superficial picture is black under that preset. The row of every scan of a
+  data set has the share of each slab.
+- *What two rows both read is drawn on both.* Where the walk of a drift goes back, two rows read
+  the same fine rows of the eye, up to three, and a line that lies there is on both, in the label
+  as in the picture. In a picture with more pixels than A-scans the end of a vessel in such a
+  strip can stand a second time as a speck of a pixel: of a superficial slab of 3 mm at 1,024
+  pixels under `plex_3mm_matched` the centre lines fall into 42 and 44 parts in two scans, and
+  into 20 at rest (one eye with side trees).
+- *How often a thin vessel is dark hangs on where it lies between the rows.* The chain counts
+  the looks of blood by which a vessel has its gaps at the A-scans (13.5), so a level capillary
+  half way between two rows has more of them than one on a row: the share of its places in a gap
+  is 0.39 and 0.13 for a lumen of 5 um, 0.21 and 0.04 for 6.5 um and 0.07 and 0.005 for 8 um
+  (`plex_3mm_matched`, on the A-scans 10 um apart). A capillary of 5 um that runs 4 degrees off
+  the rows is beaded so with the period of the raster, 14 A-scans: in the mean of 60 scans 0.63
+  to 0.89 of its ridge is left along its course, where the label, which counts the looks on the
+  fine grid, expects 0.86 all along. In an eye it evens out: for capillaries of 6.25 to 6.75 um
+  in fields of 3 mm of three eyes with side trees the share at the middle of a piece is 0.013 to
+  0.021 in the median, and among those within 20 degrees of the rows it is no larger 4 to 5 um
+  beside a row (0.014 to 0.021) than on one (0.021 to 0.029).
 - *The gaps of a scan are in no label.* A label of a preset with `gaps` knows how much they take
   of a vessel on average. Where a vessel shows a gap in one picture, the label goes on. And
   where the gaps take so much of a vessel that its mean lies below the level, `visible_<slab>`
@@ -5512,19 +5640,20 @@ drawn while the rule was designed, and says which.
   voxel has 2 to 4.
 
 **What is refused.** `labels` raises `ValueError`, with a sentence that names the entry, for
-what is no scene and no shot, for a shot that was not made of the scene, for a slab that the
-preset does not have, and for a smoothing of more than 256 pixels of the picture or a beam with
-a sigma of more than 256 fine pixels, which an acquisition does not take either. It refuses a
-shot whose record does not say what happened in its scan as an acquisition writes it: without
-the shifts, the events and the blinks of every volume of the preset or without one of its maps,
-with a shift that reads beyond the fine grid of the scene, and with lists of dark lines and
-blinks that say another thing than its maps, for then the labels would lie beside the picture
-without a word. Of the policies it refuses one that is no record or stands under the name of
-another label, one whose slab was not asked for, one that adds a policy that was not given, one
-whose stroke is wider than the picture, one that counts its level in standard deviations of a
-picture that the shot does not have, one that keeps or drops whole vessels in a network whose
-pieces of the beds have no strand, and every policy in a scene of a network from before the
-exchange format had a version (`policies=False` gives the other labels).
+what is no scene and no shot, for a shot that is no scan of the scene (`check_shot`, 13.5), for
+a slab that the preset does not have, and for a smoothing of more than 256 pixels of the picture
+or a beam with a sigma of more than 256 fine pixels, which an acquisition does not take either.
+It refuses a shot whose record does not say what happened in its scan as an acquisition writes
+it: without the shifts, the events and the blinks of every volume of the preset, without the
+strips of the merged picture or without one of its maps, with a shift that reads beyond the fine
+grid of the scene, and with lists of dark lines and blinks that say another thing than its maps,
+for then the labels would lie beside the picture without a word. Of the policies it refuses one
+that is no record or stands under the name of another label, one whose slab was not asked for,
+one that adds a policy that was not given, one whose stroke is wider than the picture, one that
+counts its level in standard deviations of a picture that the shot does not have, one that keeps
+or drops whole vessels in a network whose pieces of the beds have no strand, and every policy in
+a scene of a network from before the exchange format had a version (`policies=False` gives the
+other labels).
 
 ### 13.8 The data set command (`dataset.py`, `octa_dataset`)
 
@@ -5641,25 +5770,28 @@ row), and `shown`. A data set so has about 9 files for every scan of a preset wi
 and 7 for every scene.
 
 `<prefix>` is the name of a scene, `e<eye>_f<field>_p<number of the preset>`, and `<id>` is
-`e<eye>_f<field>_p<number of the preset>_s<scan>`: the eye padded with zeros to `eye_digits` digits
-(by default those of the largest eye of the command that begins the data set, 5 at the least;
-`--eye-digits` gives another number, and one that an eye of the command does not fit in is refused),
-so that names sort by eye; the field as `fovea`, `disc`, `temporal` (4.24 mm temporal and 4.24 mm
-superior of the fovea, for a preset of 3 mm) or `c<x>_<y>` with the signed whole micrometres of a
-centre given in mm; the number of the preset, its place in `presets.PRESETS`; and the scan in three
-digits. The row of a scan (`scans.parquet`) holds its names and its seed, the field and the centre
-of its picture, its fourteen settings, the events, strips and blinks of its motion as they were
-drawn, `limited` (the A-scans whose displacement the reach cut), the unit V, the white and the beam
-of the scan, the counts of its scene and, for every slab, how much of the field lies over lumen and
-how much of that lumen no A-scan sees. With the truth in depth it holds the name of its scene
-(`scene`), the A-scans that read another place than their own in a volume of the scan
-(`a_scans_displaced`), those of which a fine pixel was read beside the field, which no file holds
-(`a_scans_beside_field`), the voxels in which the scan could have shown flow (`voxels_shown`), and
-the voxels in which it could have shown flow in depth cells of the instrument that the volumes of
-its scene do not hold, which its file under `shown/` leaves out (`voxels_shown_outside_axis`: 0 in
-nearly every scan, 13.12; both are -1 in a run of `--legacy-networks`). The row of an eye
-(`eyes.parquet`) holds what the description of its networks says of it: its seed, its landmarks and
-its traits.
+`e<eye>_f<field>_p<number of the preset>_s<scan>`: the eye padded with zeros to `eye_digits`
+digits (by default those of the largest eye of the command that begins the data set, 5 at the
+least; `--eye-digits` gives another number, and one that an eye of the command does not fit in
+is refused), so that names sort by eye; the field as `fovea`, `disc`, `temporal` (4.24 mm
+temporal and 4.24 mm superior of the fovea, for a preset of 3 mm) or `c<x>_<y>` with the signed
+whole micrometres of a centre given in mm; the number of the preset, its place in
+`presets.PRESETS`; and the scan in three digits. The row of a scan (`scans.parquet`) holds its
+names and its seed, the field and the centre of its picture, its fourteen settings, the events,
+strips and blinks of its motion as they were drawn, `limited` (the A-scans whose displacement
+the reach cut), the unit V, the white and the beam of the scan, the counts of its scene and, for
+every slab, how much of the field lies over lumen, how much of that lumen no A-scan sees and how
+much of what `visible_<slab>` marks is black in the exported picture (`visible_black_<slab>`:
+pixels with the grey of a place without any signal, which is 0 but in a scan whose black lies
+below 0; empty where the label marks nothing). With the truth in depth it holds the name of its
+scene (`scene`), the A-scans that read another place than their own in a volume of the scan
+(`a_scans_displaced`), those of which a fine pixel was read beside the field, which no file
+holds (`a_scans_beside_field`), the voxels in which the scan could have shown flow
+(`voxels_shown`), and the voxels in which it could have shown flow in depth cells of the
+instrument that the volumes of its scene do not hold, which its file under `shown/` leaves out
+(`voxels_shown_outside_axis`: 0 in nearly every scan, 13.12; both are -1 in a run of
+`--legacy-networks`). The row of an eye (`eyes.parquet`) holds what the description of its
+networks says of it: its seed, its landmarks and its traits.
 
 The row of a scene (`scenes.parquet`, 67 columns; `scenes/<prefix>.json` holds the same and, under
 `crossing_rows`, the rows of its crossings) says what the scene is of and gives the grid of its
@@ -5781,16 +5913,21 @@ off in the data set, or which preset has which of them on, with its numbers. Whe
 says that what a label expects of a vessel follows the fade of its slab, and the gaps in the
 mean of all scans, that no file holds where the gaps of a scan lie, and what that means for
 `visible_<slab>`; that a label lies where the A-scans of its scan read, under a drift as under
-every other displacement; and that no label follows the two backgrounds. Of a preset with
-numbers of a search it says how many they are, that they belong to the vessels with side trees on
-which they were set, that they are no measurement of the device, and which other numbers of it a
-measure of the package read on the rows of published pictures. It names every policy with its tag
-(its record is in `dataset.json`), and says of the large-vessel label that it is not calibrated
-for these pictures. Three sentences of its section on the labels follow from the run.
-It counts the pieces of its scenes that are longer than 15 um in space, at whose middle a label
-takes their slab. For the presets of the run whose display subtracts row offsets, a local
-background or a wide one (those of a PLEX Elite), it says that `visible_<slab>` is wider than
-what stands above the noise of the exported picture. And where a policy of the run keeps or
+every other displacement; and that no label follows the two backgrounds. Of a drift it gives the
+steps as the A-scans read them, which are longer than those of its plan (13.5), and says that no
+list of a row names the B-scans that a drift displaced, with the label and the array that do. Of
+a preset with numbers of a search it says how many they are and which others the search held
+where they are, that they belong to the vessels with side trees on which they were set, that
+they are no measurement of the device, and which other numbers of it a measure of the package
+read on the rows of published pictures. It names every policy with its tag (its record is in
+`dataset.json`), and says of the large-vessel label that it is not calibrated for these
+pictures. Four sentences of its section on the labels follow from the run. It counts the pieces
+of its scenes that are longer than 15 um in space, at whose middle a label takes their slab. It
+says that `visible_<slab>` is of the picture before its display, gives by preset and slab how
+much of it is black in the exported pictures, as the median over the scans of the run, and says
+why a vessel is black there. For the presets of the run whose display subtracts row offsets, a
+local background or a wide one (those of a PLEX Elite), it says that `visible_<slab>` is wider
+than what stands above the noise of the exported picture. And where a policy of the run keeps or
 drops whole vessels and draws lines or strokes, it says that such a label runs through dark
 lines, the band of a blink and shadows, and that the maps `dark_lines`, `blink` and
 `reflectance_log10` are there to mask such places. Of the slabs it says when two of them have
@@ -6160,9 +6297,10 @@ five of them made beside other work on the machine (13.11). The other scenes wer
 are held by no test.
 
 All of these scenes are without side trees. The scene of the test has them now, as the command
-grows an eye: 358,168 pieces can then reach its fine grid, where 344,292 do without them, on the
-same 112 depth cells and with as many A-scans displaced, and it took 1,835.5 and 1,838 MB in two
-runs, the most of the first in what its scan could show.
+grows an eye: 349,555 pieces can then reach its fine grid, where 344,292 do without them, on the
+same 112 depth cells and with as many A-scans displaced, and it took 1,832 MB. Before the rules of
+its vessels were mended 358,168 pieces could, and two runs took 1,835.5 and 1,838 MB, the most of
+the first in what its scan could show; the numbers of 13.10 and 13.11 are of these two.
 
 *With the forms of a preset on.* The gaps of thin vessels ask for the looks of blood in five
 depth cells (13.5). The labels of a preset with `gaps` go through the cells with the maps of two
@@ -6353,7 +6491,7 @@ and what else was measured on it, with what is met and what is not, are in
 | The removal of projections | flow is kept where it stands out from a residue of the tail, and the residue stays | a device leaves a part of a tail and takes a part of the flow under a wide vessel; both are in the labels. `removal_residue` is a start value, and that of `plex_6mm` is carried from `plex_3mm` and too small there |
 | Composition by the largest | a slab shows the largest of its flow, its tail and its noise; nothing adds | flow and static signal are not added in a decorrelation picture; open where both are of one size |
 | Reflectance | one number for every A-scan, which lowers the noise along a published line and takes the flow below a mask | a scan of low signal strength then loses noise and no capillaries, where real scans lose capillaries (`KNOWN_MISSES`); the sizes and shapes of floaters, the tilt and the vignette are assumed |
-| Motion as displaced A-scans | a plan of events, raises, strips and blinks and, as a form, a drift that lays every B-scan aside; every A-scan reads at a shift of whole fine pixels, cut to the reach of its beam | a device re-scans what a movement spoils, and what is left is small. Every rate is a start value, the steps and holds are assumed, and the mix of bright lines, dark lines and breaks of real pictures is not met (`KNOWN_MISSES`). The bounds of a slab do not follow a displaced B-scan |
+| Motion as displaced A-scans | a plan of events, raises, strips and blinks and, as a form, a drift that lays every B-scan aside; every A-scan reads at a shift of whole fine pixels, cut to the reach of its beam | a device re-scans what a movement spoils, and what is left is small. Every rate is a start value, the steps and holds are assumed, and the mix of bright lines, dark lines and breaks of real pictures is not met (`KNOWN_MISSES`). The drift of `plex_3mm_matched` hides its events (below). The bounds of a slab do not follow a displaced B-scan |
 | Bright lines as a rise towards free flow | every value below one V rises by a share, by less in a thin slab | movement between repeats decorrelates static tissue as flow does. The texture of a line and the 50 um of tissue from which a rise is whole are constants of the code without evidence |
 | One Gaussian for all blur beyond the beam | `smooth_px` after the merge | the optics of a living eye, registration and export are not modelled one by one |
 | The display of the device | black, white, gamma, grey levels, resize, JPEG; a white for every picture on Triton; a local background and row offsets on PLEX Elite, and as a form a second background over a wider reach; a flow gain per slab in the composition | a straight display curve is assumed (gamma 1): nothing in real pictures settles a bend |
@@ -6416,21 +6554,38 @@ layer model assumes (12.2), and no number of a preset or of the model was change
 `plex_6mm` and `plex_3mm_matched` cut their deep slab by the same rule, and neither was
 measured.
 
+**The drift of `plex_3mm_matched` hides its events.** The preset carries the rate of the events
+of motion, 0.95 a scan, from `plex_3mm`, where it was set so that the line detector of the
+measures ([validation.md](validation.md), section 7.1) finds as many breaks along the rows as
+real pictures have, 0.58 a picture. In the pictures of the preset it finds next to none of them.
+Counted once by a script, on the superficial pictures of fields of 3 mm at the fovea of four
+eyes with side trees (11, 12, 2001 and 6001), 12 nominal scans of each with 48 events in all: 4
+breaks, 0.08 a picture, with the drift; 15, 0.31 a picture, for the same events without it; and
+none for the drift without an event, or at rest. A break counts where the correlation of two
+neighbouring rows falls by more than six robust standard deviations of such falls over the
+picture. A drift, which displaces every row against the next, widens that spread: with it a fall
+counts from 0.51 to 0.58 on, and without it from 0.36 to 0.42 on (by eye, medians of four
+scans). So a picture of this preset has a seventh of the breaks for which its rate was set. The
+step of the drift and the rate of the events were never set together against both numbers, and
+no number was changed for this: whoever fits the preset has to do that. `NOT_CLAIMED` has a line
+for it. The labels are not concerned: where an A-scan was read is in the record of its scan and
+is not looked for in the picture.
+
 **Assumed, by the evidence of the presets** (each is an `A` entry): the speed `flow_v_ref`; the
 travel of the beam, `scan_duty`; that the lumen scatters and not the column of red cells
 (`scatter_inset_um` 0); the beam of the Triton presets, of `plex_3mm` and of `plex_6mm`, carried
 from AngioVue; `flow_coupling`; the cut of Triton; the bottom of the slab `retina` of PLEX Elite
 (13.3); a straight display; the repeats of PLEX Elite at 6 mm, which were not found in the
 publications (repeats are recorded and read by nothing); the steps and holds of an event of
-motion; the share of a drift that is taken back from one B-scan to the next, for the preset that
-has a drift; the sizes of every artifact that the randomiser draws. **Known not to be right, by
-the same evidence:** `interscan_ms` of `angiovue_6mm_hd` and of `plex_6mm` is the value of the 3
-mm pattern and is not derived from their A-scans; `removal_residue` of `plex_6mm` is carried
-from `plex_3mm` and is too small there; the motion numbers of the Triton presets give too many
-bright lines. The slab `retina` of `plex_3mm` was held against real pictures once, on pictures
-of eight eyes of the model ([validation.md](validation.md), section 7.8); that of `plex_6mm`,
-the slab `all` of PLEX Elite and the slab `all` of Triton have not been held against a real
-picture.
+motion; of the drift of `plex_3mm_matched`, that its steps are not evened and the share that is
+taken back from one B-scan to the next; the sizes of every artifact that the randomiser draws.
+**Known not to be right, by the same evidence:** `interscan_ms` of `angiovue_6mm_hd` and of
+`plex_6mm` is the value of the 3 mm pattern and is not derived from their A-scans;
+`removal_residue` of `plex_6mm` is carried from `plex_3mm` and is too small there; the motion
+numbers of the Triton presets give too many bright lines. The slab `retina` of `plex_3mm` was
+held against real pictures once, on pictures of eight eyes of the model
+([validation.md](validation.md), section 7.8); that of `plex_6mm`, the slab `all` of PLEX Elite
+and the slab `all` of Triton have not been held against a real picture.
 
 **Constants of the chain that no preset holds**, and that have no entry of evidence: the
 reflectance at which flow is lost (one decade below the median scan, from half a decade on) and
@@ -6487,17 +6642,19 @@ and nothing was changed for them.
 **Not modelled:** the axial shape of the signal, and with it any volume of signal (the cells
 exist; a picture in depth would need an axial point-spread function, and the truth in depth of
 13.12 is geometry and no such picture); any shadow of blood beyond "an A-scan sees the first
-`looks_max` looks of blood"; a source of the beading of capillaries other than the speckle; the
-registration of two volumes beyond their mean and the strips of a merged picture; an event of
-motion that begins inside a B-scan; errors of a device in finding the surfaces of its slabs, also
-in a displaced B-scan; a loss of capillaries
-with the signal strength of a scan; disease; the icon of the slab that the export of an AngioVue
-stamps into a picture (the measures leave its place out of every picture of such a preset, real
-or rendered: `octa_measures.valid_mask`). A beam that is far wider than any that the randomiser
-draws reaches beyond the fine grid, finds nothing there and reads less at the edge of a picture:
-from a defocus of 44 to 47 um at 3 mm and of 56 to 89 um at 6 mm, where the randomiser draws 20
-um at most. It is refused only where its filter would be longer than a filter of the chain may
-be.
+`looks_max` looks of blood"; a source of the beading of capillaries other than the speckle, in
+the six presets without gaps (in `plex_3mm_matched` they are one: without speckle and noise the
+ridge of a level capillary of 6.5, 5 and 4 um varies along its course by 0.26, 0.48 and 0.73 of
+its mean, standard deviation, and without the gaps not at all); the registration of two volumes
+beyond their mean and the strips of a merged picture; an event of motion that begins inside a
+B-scan; errors of a device in finding the surfaces of its slabs, also in a displaced B-scan; a
+loss of capillaries with the signal strength of a scan; disease; the icon of the slab that the
+export of an AngioVue stamps into a picture (the measures leave its place out of every picture
+of such a preset, real or rendered: `octa_measures.valid_mask`). A beam that is far wider than
+any that the randomiser draws reaches beyond the fine grid, finds nothing there and reads less
+at the edge of a picture: from a defocus of 44 to 47 um at 3 mm and of 56 to 89 um at 6 mm,
+where the randomiser draws 20 um at most. It is refused only where its filter would be longer
+than a filter of the chain may be.
 
 **The room beyond the field.** Of the eight A-scans that the fine grid reaches beyond the field,
 six are for the largest displacement of an A-scan and two for the beam, and the border to which
@@ -7010,27 +7167,27 @@ beside other jobs).
 **With a drift of the eye.** Under a preset with a drift nearly every B-scan of every scan is
 displaced, and the picture of such a scan falls into as many parts as it has shifts of its own.
 Measured with a script, one run each, a process for every line, on the dense network of the tests
-at a load of 2 to 5: the nominal scan of a preset without a drift, and the same with one (a step
+at a load of 5 to 6: the nominal scan of a preset without a drift, and the same with one (a step
 of 2 um, evened over 0.5 B-scans, of which 0.02 is taken back). Seconds by the clock, and the most
 that the process held in the step:
 
 | Scene | Drift | The scan | What it could show | Its labels |
 |---|---|---|---|---|
-| 3 mm, `plex_3mm`: 300 A-scans, 94,481 pieces | none | 4.3 s; 370 MB | 0.1 s | 10.2 s; 556 MB |
-| the same | 2 um, 144 parts | 2.8 s; 370 MB | 2.3 s; 392 MB | 12.7 s; 548 MB |
-| 6 mm, `angiovue_6mm_hd` at the largest pattern: 512 A-scans, pictures of 1,024 pixels, 359,572 pieces | none | 18.8 s; 788 MB | 0.4 s | 39.2 s; 1,225 MB |
-| the same | 2 um, 169 parts | 24.7 s; 730 MB | 19.6 s; 780 MB | 56.0 s; 1,196 MB |
-| the same out of focus by 12 um, with three times the motion | 6 um, 402 parts | 26.3 s; 731 MB | 20.5 s; 805 MB | 64.5 s; 1,160 MB |
+| 3 mm, `plex_3mm`: 300 A-scans, 94,481 pieces | none | 3.5 s; 371 MB | 0.1 s | 9.6 s; 557 MB |
+| the same | 2 um, 144 parts | 2.4 s; 370 MB | 2.0 s; 394 MB | 14.3 s; 589 MB |
+| 6 mm, `angiovue_6mm_hd` at the largest pattern: 512 A-scans, pictures of 1,024 pixels, 359,572 pieces | none | 17.7 s; 790 MB | 0.3 s | 29.3 s; 1,221 MB |
+| the same | 2 um, 169 parts | 15.2 s; 728 MB | 14.2 s; 784 MB | 50.7 s; 1,238 MB |
+| the same out of focus by 12 um, with three times the motion | 6 um, 400 parts | 16.5 s; 728 MB | 14.8 s; 826 MB | 55.2 s; 1,177 MB |
 
-The labels that follow the parts of a picture (lines, strokes, calibres) are drawn for all parts at
-once, and their time hardly grows with the number of parts. While each part was drawn after the
-other, the labels of the scan of 144 parts took 66.1 s and 957 MB, and those of the scan without
-a drift 15.0 s and 550 MB; they are the same labels to the byte. The two scenes at the largest
-pattern that tests hold under 2,048 MB were taken once with this drift in their preset, by the
-steps of their tests: the process of the stand-in with its three scans reached 1,479 MB, and that
-of the nerve head of eye 2003 with its one scan 1,629 MB, where one run of each without a drift in
-the same hours reached 1,530 and 1,774 MB. A scene keeps nothing of a volume that is mostly
-displaced (13.5), so a later scan of a scene costs what the first does under such a preset.
+The labels that follow the parts of a picture (lines, strokes, calibres) are drawn for all parts
+at once, and their time hardly grows with the number of parts. While each part was drawn after
+the other, the labels of the scan of 144 parts took 66.1 s and 957 MB, and those of the scan
+without a drift 15.0 s and 550 MB. The two scenes at the largest pattern that tests hold under
+2,048 MB were taken once with this drift in their preset, by the steps of their tests: the
+process of the stand-in with its three scans reached 1,516 MB, and that of the nerve head of eye
+2003 with its one scan 1,691 MB (13.8 has what they reach without one). A scene keeps nothing of
+a volume that is mostly displaced (13.5), so a later scan of a scene costs what the first does
+under such a preset.
 
 **Not measured:** an eye other than these eight, and at the largest pattern an eye other than
 2003 and 2006; a nerve head that holds lumen in more than 102 depth cells or whose truth needs
@@ -7465,7 +7622,8 @@ places or of radii that holds text, a pitch, a diameter, a top or a depth step t
 are given as text and ends or radii of tubes that hold text, truth values or objects (text is no
 number for either module, also where it spells one), a listed crossing whose place is no finite
 number, pieces about a field that the count on the graph would have to ask in more than 20
-million parts of 2 um or in more than 20 million pairs of parts near enough to cross, and the
+million parts of 2 um or in more than 20 million pairs of parts near enough to cross, for
+`shown` and `shown_beyond` a shot that is no scan of the scene (`check_shot`, 13.5), and the
 scene of a network of before the exchange format, which has six surfaces and gets no truth. A
 network holds the pieces whose middle lies in its field and margin, so a piece just outside can
 reach in by half its length and its radius, and the tables do not have it: the field of a truth

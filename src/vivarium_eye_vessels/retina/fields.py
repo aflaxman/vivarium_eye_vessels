@@ -542,6 +542,35 @@ def _taken_apart(
     return depth
 
 
+def _clearance(
+    key: np.uint64, layers: Layers, params: dict[str, Any], x: np.ndarray, y: np.ndarray
+) -> np.ndarray:
+    """The clearance beside an artery at places, mm: the trait ``free_zone`` of the eye times
+    ``sleeve_scale``, wider and narrower from place to place by ``sleeve_ragged``."""
+    ragged, *wavelengths = params["sleeve_ragged"]
+    waves = tissue.waves(
+        key, tissue.STREAMS["sleeve"], tuple(wavelengths), component=_ONLY_COMPONENT
+    )
+    wider = np.clip(tissue.noise(np.column_stack([x, y]), waves), -2.0, 2.0)
+    return _UM * params["sleeve_scale"] * layers.traits["free_zone"] * (1.0 + ragged * wider)
+
+
+def _share_of_a_sleeve(lumen_um: np.ndarray, between: tuple[float, float]) -> np.ndarray:
+    """The share of its sleeve that an artery has by its lumen: 0 up to the first of two
+    lumens and 1 from the second on."""
+    none, whole = between
+    return np.clip((lumen_um - none) / (whole - none), 0.0, 1.0)
+
+
+def _share_from_a_line(
+    line: _Line, between: tuple[float, float], x: np.ndarray, y: np.ndarray
+) -> np.ndarray:
+    """The share of its sleeve that an artery has at places by how far these lie outside a
+    line about the fovea: 0 up to the first of two distances and 1 from the second on."""
+    nearest, whole = between
+    return _smoothstep((_beyond(line, x, y) - nearest) / (whole - nearest))
+
+
 @whatever_numpy_reports
 def drawn(plan: EyePlan, box: Box, params: dict[str, Any]) -> Drawn:
     """The drawn vessels of a box: the pieces of the drawn table of an eye there, with
@@ -646,29 +675,17 @@ def drawn(plan: EyePlan, box: Box, params: dict[str, Any]) -> Drawn:
     on_twig = np.zeros(len(node_x), bool)
     on_twig[a[below_the_topmost[segment]]] = True
     lumen_um = 2e3 * node_radius
-    (kept_none, kept_whole), (twig_none, twig_whole) = (
-        p["sleeve_kept_um"],
-        p["sleeve_twig_um"],
-    )
     by_lumen = np.where(
         on_twig,
-        np.clip((lumen_um - twig_none) / (twig_whole - twig_none), 0.0, 1.0),
-        np.clip((lumen_um - kept_none) / (kept_whole - kept_none), 0.0, 1.0),
+        _share_of_a_sleeve(lumen_um, p["sleeve_twig_um"]),
+        _share_of_a_sleeve(lumen_um, p["sleeve_kept_um"]),
     )
     from_ring = np.ones(len(node_x))
     if _comes_near(box, edges.reach):
-        nearest, whole = p["sleeve_from_ring"]
-        outside = _beyond(edges.lines[_SUPERFICIAL], node_x, node_y)
-        from_ring = _smoothstep((outside - nearest) / (whole - nearest))
-    ragged, *wavelengths = p["sleeve_ragged"]
-    waves = tissue.waves(
-        tissue.seed_key(plan.seed),
-        tissue.STREAMS["sleeve"],
-        tuple(wavelengths),
-        component=_ONLY_COMPONENT,
-    )
-    wider = np.clip(tissue.noise(np.column_stack([node_x, node_y]), waves), -2.0, 2.0)
-    clearance = _UM * p["sleeve_scale"] * layers.traits["free_zone"] * (1.0 + ragged * wider)
+        from_ring = _share_from_a_line(
+            edges.lines[_SUPERFICIAL], p["sleeve_from_ring"], node_x, node_y
+        )
+    clearance = _clearance(tissue.seed_key(plan.seed), layers, p, node_x, node_y)
     below = layers.bed_depth(_SUPERFICIAL, node_x, node_y) - (depth + node_radius)
     by_sheet = np.clip(1.0 - (below - _SHEET_NEAR) / _SHEET_FADE, 0.0, 1.0)
     sleeve = np.zeros(len(node_x))
@@ -1301,6 +1318,35 @@ class BedFields:
         return (self._before_a_sleeve(x, y)[0] >= 1.0).reshape(shape)
 
     # ------------------------------------------------------------------ the axis
+    @whatever_numpy_reports
+    def free_beside_an_artery(
+        self, x: np.ndarray | float, y: np.ndarray | float, radius: np.ndarray | float
+    ) -> np.ndarray:
+        """How far beyond its wall an artery keeps the lines of the superficial bed of a
+        field with side trees away, mm: at places of its axis, where its lumen has the given
+        ``radius`` (mm). The lines are asked nothing of a vein.
+
+        It is the sleeve by which an artery keeps a grown superficial bed away (:func:`drawn`),
+        less the radius: (radius + clearance) x a x f - radius, with the clearance of the
+        place, the share a that the lumen has by ``sleeve_kept_um`` and the share f by
+        ``sleeve_from_ring`` outside the line about the fovea at which the superficial bed
+        ends; and 0 where that is not more than ``sleeve_least_um``. A drawn artery and an
+        artery of a side tree have it alike, by their lumen: neither how deep the vessel lies
+        nor whether it is a twig says anything here, as they do of the sleeve of a drawn
+        artery (``Drawn.sleeve``).
+        """
+        x, y, shape = _places(x, y)
+        radius = np.broadcast_to(np.asarray(radius, dtype=float), shape).ravel()
+        reach = radius + _clearance(self._key, self._layers, self._p, x, y)
+        reach = reach * _share_of_a_sleeve(2e3 * radius, self._p["sleeve_kept_um"])
+        if self.near_fovea:
+            reach = reach * _share_from_a_line(
+                self._lines[_SUPERFICIAL], self._p["sleeve_from_ring"], x, y
+            )
+        beyond = reach - radius
+        least = _UM * self._p["sleeve_least_um"]
+        return np.where(beyond > least, beyond, 0.0).reshape(shape)
+
     def _own_orientation(self, bed: int, x: np.ndarray, y: np.ndarray) -> _Triple:
         """The orientation that is the tissue's own: two noises are the two parts of
         its doubled angle, and it weighs the more the larger they are."""

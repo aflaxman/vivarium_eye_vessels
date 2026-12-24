@@ -152,10 +152,12 @@ network says by which rule its drawn vessels were taken from the node table:
 ``roles``
     The names of ``ROLES``.
 ``avascular_zone``
-    ``outline_mm``: the closed polygon through the nodes of the terminal ring, which is
-    the label of the zone, or None for a network that was built without touching the
-    ring; a network that holds a piece of the ring has the polygon, closed also where the
-    ring itself has a gap, as that of a network with side trees has.
+    ``outline_mm``: a closed polygon, the label of the zone, or None for a network that
+    was built without touching the terminal ring; a network that holds a piece of the ring
+    has the polygon. It runs through the nodes of the ring. The ring of a network with side
+    trees has gaps; there the polygon is the innermost closed way about the fovea of all
+    vessels as they lie in the plane, with a corner where the way turns from one vessel to
+    another that crosses it.
     ``ring_outline_deg_mm`` and ``smooth_outline_deg_mm``: the outline on which
     the ring was laid and the smooth contour of the zone, as 180 pairs of a direction
     (0, 2, ... 358 degrees) and a radius. ``moved_by_vessels``: how much of the outline
@@ -1005,7 +1007,7 @@ def _check_network(nodes: pd.DataFrame, segments: pd.DataFrame, meta: dict[str, 
         raise ValueError(
             "The segments hold pieces of the terminal ring and 'outline_mm' of the "
             "avascular zone is None; a network that holds a piece of the ring has the "
-            "polygon through the nodes of the ring."
+            "polygon of the zone."
         )
 
 

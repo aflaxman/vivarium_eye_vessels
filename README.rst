@@ -193,7 +193,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (78
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (326 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (325 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table, the side trees and the
   lines between them). The growth of the eye reads neither; they take effect where
   ``vessel_network_observer.capillary_fields`` lists a field.
@@ -289,7 +289,7 @@ in the tissue of an eye), ``layers`` (the layers of the retina of one eye, the a
 of its capillaries, where each bed lies and how much of it is asked for, and the depth of a
 drawn vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the
 pressures of a network), ``interchange`` (the files of a network and the rules that make a
-network of them), ``bed_params`` (the 326 parameters of the beds), ``wiring`` (what a field
+network of them), ``bed_params`` (the 325 parameters of the beds), ``wiring`` (what a field
 draws of the node table, and which beds the end of a tree feeds or drains), ``fields`` (what
 the beds read of an eye in one box), ``beds`` (the growth of one bed), ``side_trees`` (the
 side trees of the drawn vessels of an eye), ``lines`` (a bed in lines), ``places`` (where the
@@ -651,7 +651,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5373
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5431
 tests are skipped and the others pass. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field

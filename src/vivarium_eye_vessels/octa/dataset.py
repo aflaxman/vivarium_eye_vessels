@@ -218,7 +218,10 @@ holds is the choice of whoever makes it.
 it, with its motion and its blinks: the acquisition takes every scan, and the labels
 follow it through displaced B-scans, strips, dark lines, blinks and shadows.
 ``settings_not_rendered``, in ``run.json``, in ``dataset.json`` and in the row of
-every scan, names the settings that a run left out of a scan, and is empty.
+every scan, names the settings that a run left out of a scan, and is empty. What the
+display of a device takes away no label follows: the row of a scan has for every slab how
+much of ``visible_<slab>`` is black in the exported picture (``visible_black_<slab>``),
+and the README the medians of the run, by preset and slab, with what makes a vessel black.
 
 **What is refused.** What is wrong with the arguments is a ``ValueError`` that names
 the entry, raised before an eye is grown, a table of a network read or a file
@@ -321,8 +324,10 @@ from PIL import Image
 from vivarium_eye_vessels.octa import acquire, labels, randomise, raster, truth, tubes
 from vivarium_eye_vessels.octa.presets import EVIDENCE as PRESET_EVIDENCE
 from vivarium_eye_vessels.octa.presets import (
+    FORMS,
     NOT_CLAIMED,
     NOTICE,
+    OFF_BY_DEFAULT,
     PRESETS,
     RANDOMISER,
     RANDOMISER_EVIDENCE,
@@ -330,6 +335,7 @@ from vivarium_eye_vessels.octa.presets import (
     Preset,
     SlabRule,
     digest,
+    forms_of,
     preset,
     rests_on_all_scans,
     terms,
@@ -538,19 +544,11 @@ _REAL_SETS = (
     "the traced regions of Giarratano et al. 2020",
     "OCTA-500",
 )
-# The forms that are off unless a preset has them, by their names in the record of a shot.
-_OFF_BY_DEFAULT = (
-    "background_most",
-    "background_wide",
-    "gaps",
-    "fade",
-    "drift_um",
-    "drift_even",
-    "drift_back",
-)
 # The words by which an entry of evidence says that a number is one of a search that set
-# the numbers of a preset together with those of the capillary beds.
+# the numbers of a preset together with those of the capillary beds, and those by which it
+# says that the search held the number where it is.
 _A_SEARCH = "a search over the settings of bed and camera together"
+_HELD_BY_IT = "did not look for another"
 # The words by which an entry says that a measure of the package read its number on
 # pictures, and in no form of the chain.
 _A_READING = "line_wander of vnv/octa_measures.py"
@@ -617,8 +615,8 @@ _BESIDE_PUBLISHED_PICTURES = (
     "and not ophthalmologists. Shown alone, 3 of 6 pictures made with these numbers "
     "(nominal scans, resized as the printed ones were) were called real, and 5 of 6 "
     "published ones. Side by side the two kinds are told apart: all 18 readers of the last "
-    "three tests, of which the last was made with exactly these numbers, saw two kinds of "
-    "picture, and 6 of the 18 took the simulated kind for the real one. What still "
+    "three tests, of which the last was made with exactly these numbers and with vessels "
+    "whose rules were mended since, saw two kinds of picture, and 6 of the 18 took the simulated kind for the real one. What still "
     "differs, the most often named first: fine vessels as short strokes that lie parallel; "
     "larger vessels that thin steadily towards the fovea and have rough walls; too many "
     "branches of middle size; and a rim of the dark centre that is too bright and angular. "
@@ -798,7 +796,9 @@ _SETTINGS = (
         _NUMBER,
         "factor",
         "Setting of the scan: a factor on the rates of the events and strips of "
-        "residual motion and on their offsets.",
+        "residual motion and on their offsets, on the share of the B-scans that are "
+        "raised a little, and on the steps of the drift of the eye where a preset has "
+        "one.",
     ),
     Column(
         "tails",
@@ -1107,6 +1107,16 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "share",
                 "Share of the lumen of the slab that no A-scan sees, because it lies "
                 "under as many looks of blood as the device sees.",
+            ),
+            Column(
+                "visible_black_<slab>",
+                _NUMBER,
+                "share",
+                "Share of the pixels of the label visible_<slab> that are black in the "
+                "exported picture of the slab: the label is of the picture before its "
+                "display. Black is the grey of a place without any signal: 0, or in a "
+                "scan whose black_shift lies below 0 the few grey levels at which such a "
+                "place then stands. Empty where the label marks no pixel.",
             ),
             Column(
                 "flow_solved",
@@ -2906,29 +2916,6 @@ def _stored_as(entry: Mapping[str, str]) -> str:
     return "uint8" if entry["dtype"] == "bool" else entry["dtype"]
 
 
-def _forms(fields: Mapping[str, Any]) -> dict[str, Any]:
-    """The forms of a preset, from its fields in plain values: the rules of the chain
-    between which the evidence has not decided, as the record of a shot names them. The
-    fade stands by the name of its slab, what a noise zone has as a pair for the two."""
-    display, moves = fields["display"], fields["motion"]
-    return {
-        "look_law": fields["look_law"],
-        "speckle_pairs": fields["speckle_pairs"],
-        "looks_rule": fields["looks_rule"],
-        "speckle_depth_um": fields["speckle_depth_um"],
-        "looks_max": fields["looks_max"],
-        "tail_by_calibre_um": fields["tail_by_calibre_um"],
-        "scale_per_um": [zone["scale_per_um"] for zone in fields["noise"]],
-        "background_most": display["background_most"],
-        "background_wide": display["background_wide"],
-        "gaps": fields["gaps"],
-        "fade": {slab: rule["fade"] for slab, rule in fields["slabs"].items()},
-        "drift_um": moves["drift_um"],
-        "drift_even": moves["drift_even"],
-        "drift_back": moves["drift_back"],
-    }
-
-
 def _policies_of(
     policies: Mapping[str, labels.Policy], slabs: Sequence[str]
 ) -> dict[str, labels.Policy]:
@@ -3105,7 +3092,6 @@ def _run(
     recorded = network.package_version()
     plain_devices = {}
     for name, device in devices.items():
-        of_device = _plain(dataclasses.asdict(device))
         plain_devices[name] = {
             "number": numbers_of[name],
             "digest": digest(device),
@@ -3117,8 +3103,8 @@ def _run(
             },
             "slabs": list(of_slabs[name]),
             "policies": list(of_policies[name]),
-            "forms": _forms(of_device),
-            "fields": of_device,
+            "forms": _plain(forms_of(device)),
+            "fields": _plain(dataclasses.asdict(device)),
         }
     settings = {
         "format_version": FORMAT_VERSION,
@@ -4053,6 +4039,7 @@ def _row(
     scan_seed: int,
     left: bool,
     in_depth: tuple[int, int, int, int],
+    black: Mapping[str, float],
 ) -> dict[str, Any]:
     """The row of one scan: the columns of ``scans.parquet`` for the slabs of its
     preset, under their names and in their order, and under ``network`` what the
@@ -4061,7 +4048,8 @@ def _row(
     ``in_depth`` are the A-scans that read
     another place, those of them that read beside the field, the voxels in which the
     scan could have shown flow, and those of them in depth cells that the volumes of
-    the scene do not hold."""
+    the scene do not hold; ``black`` is by slab the share of what the label calls visible
+    that is black in the picture (:func:`_black_where_visible`)."""
     record, scene = shot.record, made.scene
     counts = record["counts"]
     number = _number_of(device)
@@ -4114,6 +4102,8 @@ def _row(
         values[f"lumen_fraction_{name}"] = float(share)
     for name, share in counts["lumen_unseen"].items():
         values[f"lumen_unseen_{name}"] = float(share)
+    for name, share in black.items():
+        values[f"visible_black_{name}"] = share
     row = _of_row(_scan_columns(run.slabs[device.name]), values)
     row[_ROW_NETWORK] = described
     return _plain(row)
@@ -4275,6 +4265,29 @@ def _write_scene(
     return first_cell, cells
 
 
+def _black_where_visible(
+    device: Preset, shot: acquire.Shot, arrays: Mapping[str, np.ndarray]
+) -> dict[str, float]:
+    """The share of the pixels of ``visible_<slab>`` that are black in the exported
+    picture of the slab, for every slab with a picture; NaN where the label of a slab
+    marks no pixel.
+
+    Black is the grey that the display of the shot gives to a place without any signal,
+    or less: 0, but in a scan whose black lies below 0 V, where such a place stands some
+    grey levels above it and no pixel may have the grey 0."""
+    display, record = device.display, shot.record
+    black = display.black + record["acquisition"]["black_shift"]
+    of_nothing = acquire.grey_levels(
+        np.zeros(1), black, record["white"], display.gamma, display.levels
+    )
+    shares = {}
+    for slab, picture in shot.images.items():
+        grey = picture[arrays[f"visible_{slab}"]]
+        no_more = np.count_nonzero(grey <= of_nothing[0])
+        shares[slab] = no_more / len(grey) if len(grey) else math.nan
+    return shares
+
+
 def _write_scan(
     out: Path,
     run: _Run,
@@ -4367,7 +4380,8 @@ def _write_scan(
         seconds["shown"] = read - scanned
     seconds["files"] = time.perf_counter() - labelled
     _write(out / _TIMES / f"{scan_id}.json", _json(seconds))
-    row = _row(run, made, shot, eye, field, device, scan, scan_seed, left, in_depth)
+    black = _black_where_visible(device, shot, arrays)
+    row = _row(run, made, shot, eye, field, device, scan, scan_seed, left, in_depth, black)
     _write_whole(out / _ROWS / f"{scan_id}.json", _json(row))
 
 
@@ -5109,9 +5123,9 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
         lacking = [entry for entry in _OF_A_PRESET if entry not in of_device]
         unknown = [entry for entry in of_device if entry not in _OF_A_PRESET]
         if "forms" in of_device:
-            forms = _forms(_plain(dataclasses.asdict(PRESETS[name])))
-            lacking += [f"forms.{form}" for form in forms if form not in of_device["forms"]]
-            unknown += [f"forms.{form}" for form in of_device["forms"] if form not in forms]
+            of_run = of_device["forms"]
+            lacking += [f"forms.{form}" for form in FORMS if form not in of_run]
+            unknown += [f"forms.{form}" for form in of_run if form not in FORMS]
         if lacking or unknown:
             other = [f"lacks {_joined(lacking)}"] if lacking else []
             if unknown:
@@ -6170,14 +6184,21 @@ def _of_the_notice(closed: _Closed) -> list[str]:
 
 def _of_what_moved(closed: _Closed) -> list[str]:
     """The paragraph of a README on what the movement of an eye leaves in a scan, with
-    what a device of two volumes makes of it where the run has one, and on the A-scans
-    whose displacement was cut: what their count means where a scan has some."""
-    rows = closed.rows
+    what a device of two volumes makes of it where the run has one and what a drift of
+    the eye adds, which no list of a row names, and on the A-scans whose displacement was
+    cut: what their count means where a scan has some."""
+    rows, settings = closed.rows, closed.settings
     cut = sum(int(row["limited"]) > 0 for row in rows)
     two_volumes = any(
-        int(of_device["fields"]["volumes"]) > 1
-        for of_device in closed.settings["presets"].values()
+        int(of_device["fields"]["volumes"]) > 1 for of_device in settings["presets"].values()
     )
+    # a scan without motion has no drift either
+    moving = {row["preset"] for row in rows if row["motion"] > 0}
+    drifting = [
+        name
+        for name, of_device in settings["presets"].items()
+        if of_device["forms"]["drift_um"] > 0 and name in moving
+    ]
     said = (
         "The movement of an eye and its blinks leave their marks in a scan: B-scans that "
         "were taken beside their place, strips of the merged picture of a device with two "
@@ -6192,8 +6213,23 @@ def _of_what_moved(closed: _Closed) -> list[str]:
         )
     said += (
         "`events`, `strips` and `blink_bands` of a row list them as they were drawn, and "
-        "the labels of the scan say where each acted in its pictures. The displacement of "
-        "an A-scan is cut to what the beam of its scan lets an A-scan be displaced by"
+        "the labels of the scan say where each acted in its pictures. "
+    )
+    if drifting:
+        said += (
+            f"In a scan of {_joined(drifting)} the eye drifts as well (`drift_um`): nearly "
+            "every B-scan was taken a little beside its place, and none of the lists names "
+            "that. How far every A-scan read from its place is in the label "
+            "`displacement_um`"
+            + (
+                ", and its shift along either axis in `shift_px` of `shown/<id>.npz`. "
+                if settings["truth"]["written"]
+                else ". "
+            )
+        )
+    said += (
+        "The displacement of an A-scan is cut to what the beam of its scan lets an A-scan be "
+        "displaced by"
     )
     if cut:
         said += (
@@ -6493,6 +6529,32 @@ def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
     return on
 
 
+def _of_the_steps_of_a_drift(presets: Mapping[str, Mapping[str, Any]]) -> str:
+    """What a README says of the steps of a drift as the A-scans read them, which are
+    displaced by whole fine pixels: for every preset with a drift the size of such a
+    pixel and, from 0.4 of it on, where the formula holds, the step of its nominal scan.
+    Nothing where no preset has a drift."""
+    of_presets = []
+    for name, of_device in presets.items():
+        fields, step_um = of_device["fields"], of_device["forms"]["drift_um"]
+        if step_um > 0:
+            fine_um = 1000.0 * fields["field_mm"] / fields["a_scans"] / FINE_PER_A_SCAN
+            text = f"under `{name}`, whose fine pixel is {_shown(fine_um)} um"
+            if step_um >= 0.4 * fine_um:
+                read_um = math.sqrt(step_um**2 + fine_um**2 / 6.0)
+                text += f", {read_um:.2f} um in the root mean square of a nominal scan"
+            of_presets.append(text)
+    if not of_presets:
+        return ""
+    return (
+        "An A-scan is displaced by whole fine pixels, a quarter of the distance between two "
+        "A-scans each, so the steps of a drift that the A-scans of a scan read are longer "
+        f"than those of its plan: {'; '.join(of_presets)}. With a smaller `motion` the "
+        "steps of the plan shrink in its ratio, and those that the A-scans read shrink by "
+        "less."
+    )
+
+
 def _of_the_forms(closed: _Closed) -> list[str]:
     """The section of a README on the forms of the presets, on where their numbers come
     from and on what a preset does not claim."""
@@ -6502,6 +6564,12 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         for name, of_device in settings["presets"].items()
         if (on := _forms_that_are_on(of_device["forms"]))
     }
+    of_every_preset = [form for form in FORMS if form not in OFF_BY_DEFAULT]
+
+    def said(forms: Sequence[str]) -> str:
+        """What each of some forms is."""
+        return "; ".join(f"`{form}` {FORMS[form].words}" for form in forms)
+
     lines = [
         "## The forms of the presets",
         "",
@@ -6511,57 +6579,36 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "data set were made with these:"
         ),
         "",
-        "| Preset | `look_law` | `speckle_pairs` | `looks_rule` | `looks_max` | "
-        "`speckle_depth_um` | `tail_by_calibre_um` | `scale_per_um` |",
-        "|---|---|---|---|---|---|---|---|",
+        f"| Preset | {' | '.join(f'`{form}`' for form in of_every_preset)} |",
+        "|---" * (len(of_every_preset) + 1) + "|",
     ]
     changed = []
     otherwise = {}
     for name, of_device in settings["presets"].items():
         forms = of_device["forms"]
-        lines.append(
-            f"| `{name}` | {forms['look_law']} | {forms['speckle_pairs']} | "
-            f"{forms['looks_rule']} | {_shown(forms['looks_max'])} | "
-            f"{_shown(forms['speckle_depth_um'])} | {_shown(forms['tail_by_calibre_um'])} | "
-            f"{' and '.join(_shown(scale) for scale in forms['scale_per_um'])} |"
-        )
-        set_with = _forms(_plain(dataclasses.asdict(PRESETS[name])))
+        cells = [
+            " and ".join(map(_shown, value)) if isinstance(value, list) else _shown(value)
+            for value in (forms[form] for form in of_every_preset)
+        ]
+        lines.append(f"| `{name}` | {' | '.join(cells)} |")
+        set_with = _plain(forms_of(PRESETS[name]))
         # a slab that the params added has no fade with which numbers were set
-        set_with["fade"] = {
-            slab: set_with["fade"].get(slab, list(SlabRule.fade)) for slab in forms["fade"]
-        }
+        off = list(FORMS["fade"].default)
+        set_with["fade"] = {slab: set_with["fade"].get(slab, off) for slab in forms["fade"]}
         differing = [form for form, value in forms.items() if value != set_with[form]]
         changed += [
             (name, form, set_with[form], forms[form])
             for form in differing
-            if form not in _OFF_BY_DEFAULT
+            if form in of_every_preset
         ]
-        otherwise[name] = [form for form in differing if form in _OFF_BY_DEFAULT]
+        otherwise[name] = [form for form in differing if form in OFF_BY_DEFAULT]
     lines += [
         "",
-        *_wrapped(
-            "`look_law` is the law of one look, a reading of the signal of moving "
-            "blood, and `speckle_pairs` the pairs of repeats whose mean a look of the "
-            "Weibull law is; `looks_rule` is the rule by which a lumen is given its "
-            "looks and `looks_max` the most that an A-scan sees of them; "
-            "`speckle_depth_um` is the depth over which the looks are correlated; "
-            "`tail_by_calibre_um` gives the tail of a vessel a weight that rises with "
-            "its calibre; `scale_per_um` lets the scale of the static noise grow with "
-            "the tissue, in the inner and in the outer zone. A 0 in one of the last "
-            "three says that its rule is off."
-        ),
+        *_wrapped(f"{said(of_every_preset)}."),
         "",
         *_wrapped(
-            "Five more forms are rules that are off unless a preset has them. "
-            "`background_most` is the level at which the picture is held where the mean "
-            "of its local background is taken; `background_wide` a share of its mean over "
-            "a wider reach that the picture loses beside its local background; `gaps` says "
-            "where a thin vessel shows no flow because no red cell passed in any of its "
-            "looks; `fade` is the share of the signal of what lies near its bottom that a "
-            "slab does not show; and `drift_um` the step by which the eye lies aside from "
-            "one B-scan to the next, all through a scan, which `drift_even` evens over so "
-            "many B-scans and of whose sum `drift_back` takes a share back at every "
-            "B-scan."
+            "Five more forms are rules that are off unless a preset has them, the last of "
+            f"them, the drift of the eye, with three numbers. {said(OFF_BY_DEFAULT)}."
             + ("" if with_more else " They are off in every preset of this data set.")
         ),
         "",
@@ -6569,8 +6616,10 @@ def _of_the_forms(closed: _Closed) -> list[str]:
     if with_more:
         for name, on in with_more.items():
             lines += _wrapped(f"`{name}` has {'; '.join(on)}.", "- ", "  ")
+        of_steps = _of_the_steps_of_a_drift(settings["presets"])
         lines += [
             "",
+            *([*_wrapped(of_steps), ""] if of_steps else []),
             *_wrapped(
                 "What a label expects a vessel to show follows the `fade` of its slab, "
                 "and of the gaps what they leave of the vessel in the mean of all scans. "
@@ -6626,14 +6675,17 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             if kinds.get(letter)
         ]
         text = f"`{name}`: of {sum(kinds.values())} numbers, {', '.join(counted)}."
-        searched = [
-            place
+        of_the_search = {
+            place: _HELD_BY_IT in entry
             for place, entry in PRESET_EVIDENCE[name].items()
             if place not in of_device["replaced"] and _A_SEARCH in entry
-        ]
-        if searched:
+        }
+        if of_the_search:
+            held = [place for place, is_held in of_the_search.items() if is_held]
             text += (
-                f" Of its start values {len(searched)} are of {_A_SEARCH}. It was made "
+                f" Of its start values {len(of_the_search) - len(held)} are of {_A_SEARCH}"
+                + (f", which held {_joined(held)} where they are" if held else "")
+                + ". It was made "
                 "outside the package, on numbers of published pictures and on vessels that "
                 f"the package builds with side trees ({_PICTURES_READ.rstrip(',')}). So the "
                 "numbers belong to those vessels, and are no measurement of the device."
@@ -6700,10 +6752,53 @@ def _subtracting(settings: Mapping[str, Any]) -> list[str]:
     return found
 
 
+def _of_the_black_pixels(closed: _Closed) -> str:
+    """What a README says of the pixels of ``visible_<slab>`` that are black in the
+    pictures of a data set: of what the label is, how many they are, by preset and slab
+    as the median over its scans, and why a vessel is black there."""
+    settings = closed.settings
+    of_presets = []
+    for name, of_device in settings["presets"].items():
+        rows = [row for row in closed.rows if row["preset"] == name]
+        of_slabs = []
+        for slab in of_device["slabs"]:
+            shares = [row[f"visible_black_{slab}"] for row in rows]
+            shares = [share for share in shares if share is not None]
+            if shares:
+                of_slabs.append(f"{float(np.median(shares)):.3f} in `{slab}`")
+        if of_slabs:
+            of_presets.append(f"`{name}` {_joined(of_slabs, mark='')}")
+    with_gaps = [
+        name
+        for name, of_device in settings["presets"].items()
+        if of_device["forms"]["gaps"] is not None
+    ]
+    reasons = ["where the speckle leaves little of it"]
+    if with_gaps:
+        reasons.insert(0, f"in a stretch without a red cell (`gaps` of {_joined(with_gaps)})")
+    if _subtracting(settings):
+        reasons.append("where the display takes away as much as it shows there")
+    return (
+        "`visible_<slab>` is what a scan is expected to show before the display of its "
+        "device: it runs through a dark stretch of a vessel as somebody who traces the "
+        "vessel does, and some of its pixels are black in the exported picture, with the "
+        "grey 0 or, in a scan whose `black_shift` lies below 0, with that of a place "
+        "without any signal. The row of a scan has their share (`visible_black_<slab>`)"
+        + (
+            "; the median over the scans of this data set in which the label marks a pixel "
+            f"is: {'; '.join(of_presets)}. "
+            if of_presets
+            else ". "
+        )
+        + f"A vessel is black {_joined(reasons, mark='')}."
+    )
+
+
 def _of_the_labels(closed: _Closed) -> list[str]:
     """The section of a README on the labels and on the policies behind them: what a
     label file holds, how many pieces of the scenes are longer than a label takes a
-    piece to be, where the display of a preset takes away what the labels do not
+    piece to be, how much of what a scan is expected to show is black in its picture,
+    where the display of a preset takes away what the labels do not
     follow, the policies of the run, and which of them draw a whole vessel through
     what a scan took away; and, where a network was built with side trees, what a piece
     of a side tree is in the labels."""
@@ -6755,6 +6850,8 @@ def _of_the_labels(closed: _Closed) -> list[str]:
             + f" {_LONGER_PIECE} (`segments_over_15um` of a row, among its "
             f"`segments_in_field`): {_WHAT_A_LONGER_PIECE_COSTS}."
         ),
+        "",
+        *_wrapped(_of_the_black_pixels(closed)),
         "",
     ]
     subtracting = _subtracting(settings)

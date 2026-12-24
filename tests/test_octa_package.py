@@ -232,6 +232,10 @@ PUBLIC = {
         "Display",
         "Gaps",
         "Preset",
+        "Form",
+        "FORMS",
+        "OFF_BY_DEFAULT",
+        "forms_of",
         "overlap_b",
         "looks_gain",
         "plateau_gain",
@@ -336,6 +340,9 @@ PUBLIC = {
         "ends_of_filter",
         "cell_under_beam",
         "mostly_displaced",
+        "PartOfGrid",
+        "parts_to_lay_again",
+        "cell_in_parts",
         "cells_at_a_scans",
         "share_in_gaps",
         "with_gaps",
@@ -349,6 +356,7 @@ PUBLIC = {
         "grey_levels",
         "exported",
         "check_scan",
+        "check_shot",
         "acquire",
     ),
     "labels": (
@@ -432,7 +440,10 @@ PUBLIC = {
 # that makes the lumen and no other array over the voxels, where the one drawing of the
 # interface lays five arrays on them. How far the filter of a beam reaches, which the
 # labels ask of the step that lays the beam, is no name of this list: it is a public
-# name of the acquisition (ends_of_filter).
+# name of the acquisition (ends_of_filter). What is left are small functions that stand
+# once and are read where they are needed: whether a value is a number, the place of a
+# uniform number between two limits, and a number for every B-scan of a volume laid over
+# a picture.
 TAKEN_FROM_ANOTHER_MODULE = {
     ("acquire", "compose"): ("_correlated", "_inner_surface", "_tissue_between"),
     ("acquire", "presets"): (
@@ -441,7 +452,11 @@ TAKEN_FROM_ANOTHER_MODULE = {
         "_weibull_quantile",
     ),
     ("compose", "presets"): ("_MOST_SIGMA_PX",),
+    ("labels", "acquire"): ("_along_b_scans",),
     ("labels", "presets"): ("_MOST_SIGMA_PX",),
+    ("motion", "randomise"): ("_within",),
+    ("randomise", "presets"): ("_is_number",),
+    ("scene", "presets"): ("_is_number",),
     ("truth", "tubes"): ("_lumen_alone",),
 }
 

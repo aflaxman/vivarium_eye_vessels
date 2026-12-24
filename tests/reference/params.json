@@ -371,7 +371,9 @@
  "side_tree_keep_um": 21.2,
  "side_tree_end_apart": 0.12,
  "side_tree_end_turn_deg": 48.0,
+ "side_tree_end_leave_deg": 125.0,
  "side_tree_end_twin": 0.13,
+ "side_tree_lost_taper_um": 12.0,
  "side_tree_taper_um": [
   22.2,
   31.6
@@ -492,12 +494,6 @@
  "line_way_lumen": 2.26,
  "line_lean": 0.925,
  "line_lean_mm": 0.111,
- "line_lean_uneven": 0.0,
- "line_lean_lengths": [
-  0.35,
-  0.8
- ],
- "line_lean_vein": 1.0,
  "line_smooth": 0.114,
  "line_wander_deg": 9.14,
  "line_wander_lengths": [
@@ -520,12 +516,12 @@
  "line_around_mm": 0.639,
  "line_beyond_artery": 0.0215,
  "line_beyond_vein": 0.0143,
- "line_beyond_lumens": 1.0,
  "line_beyond_uneven": 0.588,
  "line_beyond_lengths": [
   0.4,
   0.9
  ],
+ "line_beyond_lumens": 1.0,
  "line_left_out": 0.0224,
  "line_left_out_most": 0.0,
  "line_shortest": 0.03,

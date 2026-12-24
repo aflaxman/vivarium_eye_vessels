@@ -1,0 +1,19 @@
+{
+ "clr08": {
+  "P:side_tree_clear_long": 0.08
+ },
+ "clr11": {
+  "P:side_tree_clear_long": 0.11
+ },
+ "even": {
+  "p:line_uneven": 0.05
+ },
+ "lvl": {
+  "p:line_level": -0.15
+ },
+ "slope": {
+  "P:line_beyond_artery": 0.014,
+  "P:line_beyond_vein": 0.007
+ },
+ "cen": {}
+}

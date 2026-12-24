@@ -1,0 +1,35 @@
+{
+ "as": {},
+ "spk05": {
+  "speckle_cv": 0.05
+ },
+ "spk05g05": {
+  "speckle_cv": 0.05,
+  "gaps.looks": 0.05
+ },
+ "beam14": {
+  "beam_fwhm_um": 14.0
+ },
+ "beam16": {
+  "beam_fwhm_um": 16.0
+ },
+ "sm70": {
+  "smooth_px": 0.7
+ },
+ "sm85": {
+  "smooth_px": 0.85
+ },
+ "lb12": {
+  "display.local_background.1": 12.0
+ },
+ "lb16": {
+  "display.local_background.1": 16.0
+ },
+ "lb55": {
+  "display.local_background.0": 0.55
+ },
+ "noi0": {
+  "noise.0.scale": 0.004,
+  "noise.0.offset": 0.02
+ }
+}

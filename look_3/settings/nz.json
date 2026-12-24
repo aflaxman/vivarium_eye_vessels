@@ -1,0 +1,57 @@
+{
+ "z1": {
+  "p:line_amount": 1.05,
+  "p:line_distance_sd": 0.22,
+  "p:line_uneven": 0.05,
+  "p:line_join_share": 0.95,
+  "p:line_left_out": 0.0,
+  "p:line_level": 0.0
+ },
+ "z2": {
+  "p:line_amount": 1.05,
+  "p:line_distance_sd": 0.22,
+  "p:line_uneven": 0.05,
+  "p:line_join_share": 0.95,
+  "p:line_left_out": 0.0,
+  "p:line_level": -0.25
+ },
+ "z3": {
+  "p:line_amount": 1.05,
+  "p:line_distance_sd": 0.22,
+  "p:line_uneven": 0.05,
+  "p:line_join_share": 0.95,
+  "p:line_left_out": 0.0,
+  "p:line_level": 0.0,
+  "p:line_direction_sd_deg": 35.0
+ },
+ "z4": {
+  "p:line_amount": 1.05,
+  "p:line_distance_sd": 0.22,
+  "p:line_uneven": 0.05,
+  "p:line_join_share": 0.95,
+  "p:line_left_out": 0.0,
+  "p:line_level": 0.0,
+  "p:line_rung_mm": 0.12,
+  "P:line_join_mm": 0.07
+ },
+ "z5": {
+  "p:line_amount": 1.05,
+  "p:line_distance_sd": 0.22,
+  "p:line_uneven": 0.05,
+  "p:line_join_share": 0.95,
+  "p:line_left_out": 0.0,
+  "p:line_level": 0.0,
+  "c:gaps.looks": 0.55,
+  "c:gaps.power": 1.2,
+  "c:beam_fwhm_um": 13.0,
+  "c:speckle_cv": 0.36
+ },
+ "z6": {
+  "p:line_amount": 0.92,
+  "p:line_distance_sd": 0.22,
+  "p:line_uneven": 0.05,
+  "p:line_join_share": 0.95,
+  "p:line_left_out": 0.0,
+  "p:line_level": 0.0
+ }
+}

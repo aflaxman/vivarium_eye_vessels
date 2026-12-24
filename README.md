@@ -20,6 +20,9 @@ the fine vessels, with the unfinished pieces of package work that came of it as 
 A fifth snapshot, 24 December 2026, 10:25 UTC, adds the folder `look_2/`: the working material of 23 and 24 December on the
 same question, with the package work in progress as patches against commit 87426e1 (`look_2/README.md`).
 
+A sixth snapshot, 24 December 2026, 17:48 UTC, adds the folder `look_3/`: what was done on that question during the
+day, with the package work in progress as one patch against commit 87426e1 (`look_3/README.md`).
+
 Nothing else has
 changed since the third snapshot, of which the rest of this page speaks.
 

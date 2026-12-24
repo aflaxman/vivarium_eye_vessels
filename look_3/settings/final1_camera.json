@@ -1,0 +1,47 @@
+{
+ "looks_max": 12.0,
+ "overlap_b": 0.511,
+ "speckle_cv": 0.395,
+ "display.local_background": [
+  0.729,
+  9.64
+ ],
+ "display.white": 0.264,
+ "display.background_most": 0.8,
+ "gaps.looks": 0.578,
+ "gaps.left": 0.0293,
+ "beam_fwhm_um": 12.3,
+ "smooth_px": 0.571,
+ "noise.0.scale": 0.0201,
+ "noise.0.offset": 0.0465,
+ "motion.drift_um": 1.7,
+ "display.background_wide": [
+  0.0571,
+  77.4
+ ],
+ "gaps.power": 1.63,
+ "noise.0.scale_per_um": 0.0447,
+ "slabs.superficial.bottom": [
+  "IPL_INL",
+  -18.0
+ ],
+ "noise.0.bottom": [
+  "IPL_INL",
+  -18.0
+ ],
+ "noise.1.offset": -0.00355,
+ "noise.1.scale": 0.0102,
+ "noise.1.scale_per_um": 0.0585,
+ "noise.1.corr_fast_px": 0.766,
+ "noise.1.corr_slow_px": 0.536,
+ "slabs.deep.gain": 0.811,
+ "slabs.deep.top": [
+  "ZEISS_IPL",
+  -15.9
+ ],
+ "noise.1.top": [
+  "ZEISS_IPL",
+  -15.9
+ ],
+ "removal_residue": 0.075
+}

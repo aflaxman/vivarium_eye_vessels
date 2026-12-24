@@ -1,0 +1,21 @@
+{
+ "n0": {},
+ "n1": {
+  "noise.0.scale_per_um": 0.01
+ },
+ "n2": {
+  "noise.0.scale_per_um": 0.02
+ },
+ "n4": {
+  "noise.0.scale_per_um": 0.04
+ },
+ "n2b13": {
+  "noise.0.scale_per_um": 0.02,
+  "beam_fwhm_um": 13.0,
+  "gaps.power": 1.2
+ },
+ "n4lk": {
+  "noise.0.scale_per_um": 0.04,
+  "gaps.looks": 0.5
+ }
+}

@@ -1,0 +1,5 @@
+{"a": {},
+ "b": {"p:side_tree_knee_um": 1.0, "P:side_tree_knee_powers": [1.0, 1.05], "p:side_tree_keep_um": 25.0},
+ "c": {"p:side_tree_knee_um": 1.0, "P:side_tree_knee_powers": [1.0, 1.05], "p:side_tree_keep_um": 25.0, "p:side_tree_beyond": 0.035, "p:side_tree_widest": 5.4},
+ "d": {"p:side_tree_knee_um": 1.0, "P:side_tree_knee_powers": [1.0, 1.05], "p:side_tree_keep_um": 25.0, "p:side_tree_beyond": 0.035, "p:side_tree_widest": 5.4, "p:side_tree_every": 0.28},
+ "e": {"p:side_tree_knee_um": 1.0, "P:side_tree_knee_powers": [1.0, 1.09], "p:side_tree_keep_um": 28.5, "p:side_tree_beyond": 0.035, "p:side_tree_widest": 5.4}}

@@ -1,0 +1,578 @@
+[
+ {
+  "reader": 1,
+  "picture": 1,
+  "kind": "new",
+  "name": "h38_130",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 1,
+  "picture": 2,
+  "kind": "before",
+  "name": "before_2005",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 3,
+  "kind": "pushed",
+  "name": "as_pushed_101",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 1,
+  "picture": 4,
+  "kind": "pushed",
+  "name": "as_pushed_2007",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 5,
+  "kind": "real",
+  "name": "sacconi",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 6,
+  "kind": "new",
+  "name": "h38_126",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 7,
+  "kind": "before",
+  "name": "before_103",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 8,
+  "kind": "real",
+  "name": "terheyden",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 1,
+  "picture": 9,
+  "kind": "real",
+  "name": "zheng",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 1,
+  "picture": 10,
+  "kind": "pushed",
+  "name": "as_pushed_2002",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 11,
+  "kind": "before",
+  "name": "before_104",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 12,
+  "kind": "new",
+  "name": "h38_131",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 1,
+  "kind": "real",
+  "name": "zheng",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 2,
+  "kind": "real",
+  "name": "sacconi",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 3,
+  "kind": "pushed",
+  "name": "as_pushed_2005",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 4,
+  "kind": "new",
+  "name": "h38_128",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 5,
+  "kind": "pushed",
+  "name": "as_pushed_102",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 6,
+  "kind": "real",
+  "name": "singer",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 7,
+  "kind": "before",
+  "name": "before_2007",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 8,
+  "kind": "new",
+  "name": "h38_129",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 9,
+  "kind": "pushed",
+  "name": "as_pushed_104",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 10,
+  "kind": "before",
+  "name": "before_102",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 11,
+  "kind": "before",
+  "name": "before_101",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 12,
+  "kind": "new",
+  "name": "h38_123",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 1,
+  "kind": "before",
+  "name": "before_104",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 2,
+  "kind": "real",
+  "name": "singer",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 3,
+  "kind": "real",
+  "name": "zheng",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 4,
+  "kind": "new",
+  "name": "h38_124",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 5,
+  "kind": "pushed",
+  "name": "as_pushed_2001",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 6,
+  "kind": "pushed",
+  "name": "as_pushed_103",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 7,
+  "kind": "new",
+  "name": "h38_127",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 8,
+  "kind": "before",
+  "name": "before_2007",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 9,
+  "kind": "before",
+  "name": "before_2002",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 10,
+  "kind": "pushed",
+  "name": "as_pushed_2004",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 11,
+  "kind": "new",
+  "name": "h38_125",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 12,
+  "kind": "real",
+  "name": "terheyden",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 1,
+  "kind": "real",
+  "name": "singer",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 4,
+  "picture": 2,
+  "kind": "pushed",
+  "name": "as_pushed_2001",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 3,
+  "kind": "new",
+  "name": "h38_131",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 4,
+  "picture": 4,
+  "kind": "real",
+  "name": "terheyden",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 4,
+  "picture": 5,
+  "kind": "pushed",
+  "name": "as_pushed_2002",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 6,
+  "kind": "pushed",
+  "name": "as_pushed_2004",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 4,
+  "picture": 7,
+  "kind": "real",
+  "name": "sacconi",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 8,
+  "kind": "before",
+  "name": "before_2005",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 9,
+  "kind": "before",
+  "name": "before_2002",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 10,
+  "kind": "new",
+  "name": "h38_130",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 11,
+  "kind": "before",
+  "name": "before_102",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 4,
+  "picture": 12,
+  "kind": "new",
+  "name": "h38_127",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 5,
+  "picture": 1,
+  "kind": "real",
+  "name": "zheng",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 2,
+  "kind": "before",
+  "name": "before_2007",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 5,
+  "picture": 3,
+  "kind": "real",
+  "name": "terheyden",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 5,
+  "picture": 4,
+  "kind": "new",
+  "name": "h38_125",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 5,
+  "picture": 5,
+  "kind": "before",
+  "name": "before_101",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 6,
+  "kind": "pushed",
+  "name": "as_pushed_104",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 5,
+  "picture": 7,
+  "kind": "before",
+  "name": "before_103",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 8,
+  "kind": "real",
+  "name": "sacconi",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 9,
+  "kind": "new",
+  "name": "h38_128",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 10,
+  "kind": "pushed",
+  "name": "as_pushed_101",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 5,
+  "picture": 11,
+  "kind": "pushed",
+  "name": "as_pushed_2007",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 5,
+  "picture": 12,
+  "kind": "new",
+  "name": "h38_124",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 6,
+  "picture": 1,
+  "kind": "pushed",
+  "name": "as_pushed_102",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 6,
+  "picture": 2,
+  "kind": "real",
+  "name": "zheng",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 6,
+  "picture": 3,
+  "kind": "before",
+  "name": "before_103",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 6,
+  "picture": 4,
+  "kind": "pushed",
+  "name": "as_pushed_103",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 6,
+  "picture": 5,
+  "kind": "pushed",
+  "name": "as_pushed_2005",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 6,
+  "picture": 6,
+  "kind": "real",
+  "name": "sacconi",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 6,
+  "picture": 7,
+  "kind": "new",
+  "name": "h38_126",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 6,
+  "picture": 8,
+  "kind": "before",
+  "name": "before_2005",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 6,
+  "picture": 9,
+  "kind": "real",
+  "name": "singer",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 6,
+  "picture": 10,
+  "kind": "before",
+  "name": "before_2002",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 6,
+  "picture": 11,
+  "kind": "new",
+  "name": "h38_123",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 6,
+  "picture": 12,
+  "kind": "new",
+  "name": "h38_129",
+  "turn": 2,
+  "mirror": false
+ }
+]

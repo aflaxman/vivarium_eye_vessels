@@ -1,0 +1,30 @@
+{
+ "looks_max": 12.0,
+ "overlap_b": 0.521,
+ "speckle_cv": 0.43,
+ "display.local_background": [
+  0.726,
+  8.56
+ ],
+ "display.white": 0.259,
+ "display.background_most": 0.75,
+ "display.background_wide": [
+  0.0565,
+  77.4
+ ],
+ "gaps.looks": 0.729,
+ "gaps.left": 0.0293,
+ "beam_fwhm_um": 12.0,
+ "smooth_px": 0.591,
+ "noise.0.scale": 0.0233,
+ "noise.0.offset": 0.0434,
+ "motion.drift_um": 1.71,
+ "slabs.superficial.bottom": [
+  "IPL_INL",
+  -18.0
+ ],
+ "noise.0.bottom": [
+  "IPL_INL",
+  -18.0
+ ]
+}

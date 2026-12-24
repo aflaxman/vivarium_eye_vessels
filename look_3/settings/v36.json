@@ -1,0 +1,4 @@
+{"k5": {"P:side_tree_clear_long": 0.05},
+ "k7": {"P:side_tree_clear_long": 0.07},
+ "k7s": {"P:side_tree_clear_long": 0.07, "P:side_tree_clear_short": 0.03},
+ "f": {"P:side_tree_clear_long": 0.05, "p:side_tree_fork_deg_high": 50.0, "P:side_tree_fork_deg_low": 26.0, "p:side_tree_leave_long": 50.0}}

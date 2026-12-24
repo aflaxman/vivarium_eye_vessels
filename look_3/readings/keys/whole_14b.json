@@ -1,0 +1,242 @@
+[
+ {
+  "reader": 1,
+  "picture": 1,
+  "is": "simulated",
+  "name": "c38_119",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 1,
+  "picture": 2,
+  "is": "simulated",
+  "name": "c38_117",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 3,
+  "is": "simulated",
+  "name": "c38_115",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 4,
+  "is": "simulated",
+  "name": "c38_118",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 5,
+  "is": "real",
+  "name": "terheyden",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 6,
+  "is": "simulated",
+  "name": "c38_114",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 1,
+  "picture": 7,
+  "is": "real",
+  "name": "sacconi",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 1,
+  "picture": 8,
+  "is": "real",
+  "name": "singer",
+  "turn": 0,
+  "mirror": true
+ },
+ {
+  "reader": 1,
+  "picture": 9,
+  "is": "simulated",
+  "name": "c38_116",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 1,
+  "picture": 10,
+  "is": "real",
+  "name": "zheng",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 1,
+  "is": "simulated",
+  "name": "c38_117",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 2,
+  "is": "real",
+  "name": "singer",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 3,
+  "is": "simulated",
+  "name": "c38_119",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 4,
+  "is": "simulated",
+  "name": "c38_118",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 5,
+  "is": "simulated",
+  "name": "c38_115",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 6,
+  "is": "real",
+  "name": "terheyden",
+  "turn": 2,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 7,
+  "is": "simulated",
+  "name": "c38_116",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 8,
+  "is": "real",
+  "name": "sacconi",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 2,
+  "picture": 9,
+  "is": "simulated",
+  "name": "c38_114",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 2,
+  "picture": 10,
+  "is": "real",
+  "name": "zheng",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 1,
+  "is": "simulated",
+  "name": "c38_118",
+  "turn": 3,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 2,
+  "is": "real",
+  "name": "terheyden",
+  "turn": 3,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 3,
+  "is": "real",
+  "name": "zheng",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 4,
+  "is": "simulated",
+  "name": "c38_114",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 5,
+  "is": "simulated",
+  "name": "c38_119",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 6,
+  "is": "simulated",
+  "name": "c38_117",
+  "turn": 1,
+  "mirror": true
+ },
+ {
+  "reader": 3,
+  "picture": 7,
+  "is": "real",
+  "name": "singer",
+  "turn": 2,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 8,
+  "is": "simulated",
+  "name": "c38_116",
+  "turn": 1,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 9,
+  "is": "real",
+  "name": "sacconi",
+  "turn": 0,
+  "mirror": false
+ },
+ {
+  "reader": 3,
+  "picture": 10,
+  "is": "simulated",
+  "name": "c38_115",
+  "turn": 2,
+  "mirror": false
+ }
+]

@@ -1,0 +1,452 @@
+{
+ "eyes": [
+  "12",
+  "2001",
+  "2003",
+  "2005",
+  "2007",
+  "6001"
+ ],
+ "runs_an_eye": 7,
+ "vary": {
+  "p:crown_arms": [
+   "lin",
+   8.242906862690843,
+   1.5,
+   4.0,
+   13.0
+  ],
+  "p:crown_long": [
+   "log",
+   0.23007994632621034,
+   0.18,
+   0.15,
+   0.48
+  ],
+  "p:crown_trunks": [
+   "lin",
+   0.4657641904187246,
+   0.22,
+   0.0,
+   1.0
+  ],
+  "s:crown_trunk": [
+   "log",
+   1.0492347326711093,
+   0.3,
+   0.45,
+   2.0
+  ],
+  "p:crown_clear": [
+   "log",
+   0.027220813782419345,
+   0.15,
+   0.018,
+   0.045
+  ],
+  "p:crown_wander_deg": [
+   "lin",
+   10.936873997248435,
+   2.5,
+   2.0,
+   18.0
+  ],
+  "p:crown_lumen": [
+   "lin",
+   0.9916899018490475,
+   0.08,
+   0.7,
+   1.4
+  ],
+  "p:crown_more": [
+   "lin",
+   0.6375922732089778,
+   0.15,
+   0.0,
+   1.2
+  ],
+  "p:crown_trunk_lumen": [
+   "lin",
+   1.775940317371203,
+   0.2,
+   1.1,
+   2.6
+  ],
+  "p:crown_unequal": [
+   "lin",
+   0.33988752883752654,
+   0.12,
+   0.0,
+   0.9
+  ],
+  "p:crown_fans": [
+   "lin",
+   0.3106275621255493,
+   0.15,
+   0.0,
+   1.0
+  ],
+  "p:crown_bend_deg": [
+   "lin",
+   31.51166897859957,
+   12.0,
+   0.0,
+   80.0
+  ],
+  "p:crown_venule": [
+   "lin",
+   1.8067483500202632,
+   0.3,
+   0.8,
+   3.0
+  ],
+  "p:deep_line_amount": [
+   "log",
+   1.3992725603281826,
+   0.13,
+   0.8,
+   2.2
+  ],
+  "p:deep_line_uneven": [
+   "lin",
+   0.2448804596567757,
+   0.07,
+   0.0,
+   0.5
+  ],
+  "p:deep_line_distance_sd": [
+   "log",
+   0.3729449266888265,
+   0.15,
+   0.25,
+   0.7
+  ],
+  "p:deep_line_level": [
+   "lin",
+   0.3422995374862724,
+   0.15,
+   -0.5,
+   0.8
+  ],
+  "p:deep_line_steer": [
+   "log",
+   2.442281736114245,
+   0.3,
+   1.0,
+   8.0
+  ],
+  "p:deep_line_steer_wall": [
+   "lin",
+   1.8891697743625007,
+   0.8,
+   0.0,
+   5.0
+  ],
+  "p:deep_line_smooth": [
+   "log",
+   0.11652165974081832,
+   0.3,
+   0.03,
+   0.2
+  ],
+  "p:deep_line_wander_deg": [
+   "lin",
+   24.63021938058535,
+   6.0,
+   5.0,
+   50.0
+  ],
+  "s:deep_line_wander_lengths": [
+   "log",
+   1.0315982053109891,
+   0.25,
+   0.5,
+   2.0
+  ],
+  "p:deep_line_wiggle_deg": [
+   "lin",
+   25.23864433413094,
+   5.0,
+   8.0,
+   45.0
+  ],
+  "p:deep_line_around": [
+   "lin",
+   0.3483208314161882,
+   0.15,
+   0.0,
+   1.0
+  ],
+  "p:deep_line_left_out": [
+   "lin",
+   0.009421598748924436,
+   0.012,
+   0.0,
+   0.12
+  ],
+  "p:deep_line_join_share": [
+   "lin",
+   0.6315192982609542,
+   0.12,
+   0.2,
+   1.0
+  ],
+  "p:deep_line_join_mm": [
+   "log",
+   0.04740609202679414,
+   0.2,
+   0.03,
+   0.12
+  ],
+  "p:deep_line_tip_mm": [
+   "log",
+   0.08803491456277023,
+   0.3,
+   0.03,
+   0.2
+  ],
+  "p:deep_edge_farther": [
+   "lin",
+   0.05035212327902146,
+   0.04,
+   0.0,
+   0.2
+  ],
+  "p:deep_edge_rough": [
+   "lin",
+   0.04037234584388929,
+   0.012,
+   0.0,
+   0.08
+  ],
+  "p:deep_line_edge_level": [
+   "lin",
+   0.22457975229924648,
+   0.14,
+   0.0,
+   0.9
+  ],
+  "p:deep_line_edge_between": [
+   "log",
+   0.08233907928016415,
+   0.2,
+   0.035,
+   0.12
+  ],
+  "p:deep_line_edge_between_mm": [
+   "log",
+   0.08781242214592525,
+   0.3,
+   0.05,
+   0.3
+  ],
+  "p:deep_line_lumen": [
+   "lin",
+   0.8785575199942722,
+   0.08,
+   0.7,
+   1.3
+  ],
+  "p:deep_line_lumen_sd": [
+   "lin",
+   0.2947383580098803,
+   0.08,
+   0.0,
+   0.6
+  ],
+  "p:deep_line_lean": [
+   "log",
+   1.2362439111649173,
+   0.35,
+   0.3,
+   3.0
+  ],
+  "p:deep_line_edge_lumen": [
+   "lin",
+   0.22792732985427305,
+   0.1,
+   0.0,
+   0.8
+  ],
+  "p:deep_line_edge_lumen_mm": [
+   "log",
+   0.2122506109611322,
+   0.25,
+   0.08,
+   0.6
+  ],
+  "p:deep_patch_sd": [
+   "lin",
+   0.1643909651046095,
+   0.07,
+   0.0,
+   0.45
+  ],
+  "s:deep_patch_lengths": [
+   "log",
+   1.2012447682478038,
+   0.35,
+   0.45,
+   2.5
+  ],
+  "c:noise.1.offset": [
+   "lin",
+   0.00213,
+   0.008,
+   -0.03,
+   0.07
+  ],
+  "c:noise.1.scale": [
+   "log",
+   0.00871,
+   0.2,
+   0.002,
+   0.03
+  ],
+  "c:noise.1.scale_per_um": [
+   "lin",
+   0.06588,
+   0.03,
+   0.0,
+   0.25
+  ],
+  "c:noise.1.corr_fast_px": [
+   "lin",
+   0.77139,
+   0.07,
+   0.4,
+   1.1
+  ],
+  "c:noise.1.corr_slow_px": [
+   "lin",
+   0.56523,
+   0.07,
+   0.3,
+   1.0
+  ],
+  "c:slabs.deep.gain": [
+   "lin",
+   0.88254,
+   0.08,
+   0.7,
+   1.3
+  ],
+  "c:slabs.deep.top": [
+   "lin",
+   16.76888,
+   2.5,
+   8.0,
+   26.0
+  ],
+  "c:removal_residue": [
+   "lin",
+   0.12,
+   0.05,
+   0.0,
+   0.4
+  ],
+  "p:crown_fork_again": [
+   "lin",
+   0.7467457108987082,
+   0.2,
+   0.0,
+   1.0
+  ]
+ },
+ "above": {
+  "halo": 1.5,
+  "margin": 0.15,
+  "line_lumen_held": [
+   0.6,
+   1.7
+  ],
+  "line_between": [
+   0.024,
+   0.2
+  ],
+  "line_steer_uneven": 0.5856522640811512,
+  "line_smooth": 0.17654922318813032,
+  "line_way_lumen": 2.2149875044154257,
+  "line_join_mm": 0.04502117310773769,
+  "line_around": 0.7347241703509941,
+  "side_tree_aim_deg": 0.0,
+  "line_uneven_lengths": [
+   0.36765692649888326,
+   0.8403586891403046
+  ],
+  "line_wiggle_lengths": [
+   0.10640915349828979,
+   0.23410013769623753
+  ],
+  "side_tree_bend_within": 0.08,
+  "side_tree_eddy_every": 0.9,
+  "side_tree_shortest": 0.08,
+  "side_tree_fork_deg_low": 24.0,
+  "side_tree_fork_from": 0.12,
+  "line_edge_contrast": 0.5,
+  "side_tree_knee_um": 1.0,
+  "side_tree_knee_powers": [
+   1.0,
+   1.0548133211244666
+  ],
+  "side_tree_pull_um": 16.0,
+  "line_amount": 0.7241865430916485,
+  "line_uneven": 0.19998315805030126,
+  "line_distance_sd": 0.4472660706899034,
+  "line_level": 0.02454817886421312,
+  "line_direction_sd_deg": 22.342393241475044,
+  "line_steer": 3.547679079451436,
+  "line_steer_wall": 1.0553507149342332,
+  "line_lean": 1.3683485246903206,
+  "line_wander_deg": 8.64234494941267,
+  "line_wiggle_deg": 24.55727289435062,
+  "line_join_share": 0.5476449978524746,
+  "line_beyond_artery": 0.018501124009243898,
+  "line_beyond_vein": 0.011597980829178876,
+  "line_lumen": 1.0144851876905145,
+  "line_lumen_sd": 0.18909810595194484,
+  "line_edge_between": 0.11234242615112687,
+  "line_edge_between_mm": 0.17448238150534381,
+  "line_edge_level": 0.6228555894783222,
+  "line_steer_edge": 5.836678231695232,
+  "side_tree_every": 0.2645937742304499,
+  "side_tree_fill_every": 0.9975382725661399,
+  "side_tree_fill_farthest": 0.21013069931799816,
+  "side_tree_rim_gap": 0.789824201342514,
+  "side_tree_ring_broken": 0.05416374078219939,
+  "side_tree_ring_lumen": 1.0622663078881862,
+  "side_tree_taper_um": [
+   22.985719038400248,
+   26.67998076983746
+  ],
+  "side_tree_zone_rise_um": 53.12952341091112,
+  "side_tree_power": 1.4672622475985166,
+  "side_tree_keep_um": 25.310919799175295,
+  "side_tree_fill_leave": 72.47417773488175,
+  "side_tree_fill_long": 1.6667060110487277,
+  "side_tree_fill_apart": 0.23510345144009845,
+  "side_tree_beyond": 0.03644639378767392,
+  "side_tree_widest": 5.539632396806838,
+  "side_tree_longest": 0.3672181722287256,
+  "side_tree_every_branch": 0.295125978856104,
+  "side_tree_leave_long": 42.26532877332142,
+  "side_tree_end_twin": 0.1856586406102449,
+  "side_tree_zone_um": 11.732683692978226,
+  "side_tree_rim_ends": 0.487770813494276,
+  "side_tree_rim_lumen_out": 1.8016022940954237,
+  "side_tree_eddy": 0.5574706903863336,
+  "side_tree_eddy_mm": 0.40558184874431297,
+  "side_tree_away": 0.3068793698728052,
+  "line_edge_mm": 0.13339944526970884,
+  "line_rung_mm": 0.06058594576491849,
+  "line_edge_calm": 0.3293857177845083,
+  "line_edge_calm_mm": 0.2778930004372166,
+  "side_tree_fill_reach": 0.3099382938483613,
+  "line_edge_lumen": 0.11503069716472829,
+  "line_left_out": 0.0060790032298166045,
+  "side_tree_fork_deg_high": 46.66639741292071,
+  "side_tree_leave_short": 59.34334468965302,
+  "side_tree_clear_long": 0.05063139895263126,
+  "middle_line_amount": 1.7
+ }
+}

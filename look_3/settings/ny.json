@@ -1,0 +1,24 @@
+{
+ "am90": {
+  "p:line_amount": 0.9
+ },
+ "am110": {
+  "p:line_amount": 1.1
+ },
+ "am130": {
+  "p:line_amount": 1.29
+ },
+ "a110l": {
+  "p:line_amount": 1.1,
+  "p:line_lumen": 1.22
+ },
+ "a110s": {
+  "p:line_amount": 1.1,
+  "p:line_distance_sd": 0.55
+ },
+ "a110b": {
+  "p:line_amount": 1.1,
+  "c:beam_fwhm_um": 13.5,
+  "c:gaps.power": 1.2
+ }
+}

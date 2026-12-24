@@ -1,0 +1,30 @@
+{
+ "am64": {
+  "p:line_amount": 0.64
+ },
+ "am56": {
+  "p:line_amount": 0.56
+ },
+ "sd55": {
+  "p:line_distance_sd": 0.55
+ },
+ "sd75": {
+  "p:line_distance_sd": 0.75
+ },
+ "bt34": {
+  "P:line_between": [
+   0.034,
+   0.2
+  ]
+ },
+ "bt40": {
+  "P:line_between": [
+   0.04,
+   0.2
+  ]
+ },
+ "a64s55": {
+  "p:line_amount": 0.64,
+  "p:line_distance_sd": 0.55
+ }
+}

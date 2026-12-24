@@ -1,0 +1,428 @@
+[
+ {
+  "findings": [
+   {
+    "title": "On and around the optic disc the two single slabs of plex_3mm_matched overlap by up to 126 um; the documents say 4 um at the most, or that tissue always lies between them",
+    "file": "/home/user/vivarium_eye_vessels/docs/model.md",
+    "line": 6945,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "Section 13.10 says that beyond 3 mm from the fovea the deep slab begins 'here and there above the end of the superficial one, by up to 4 um'. IPL_INL follows the nerve fibre layer and ZEISS_IPL does not, so on the nerve head and around it the overlap is 20 to 30 times that, over most of the field `disc` that octa_dataset offers by name. There both pictures and both sets of labels hold the same vessels, the two noise zones overlap too, and nothing of the intermediate bed is in neither slab. Other places say without any condition that tissue lies between the two which neither shows, 'with most of the intermediate bed in it': the NOT_CLAIMED line that the README of every data set of this preset prints, also one with a disc field (octa/presets.py 2308-2309), octa/presets.py 108-117 and 2019, octa/compose.py 65 ('which do not meet'), octa/__init__.py 57-60, README.rst 354, and docs/model.md 4541 and 4590. Whoever takes the two slabs as disjoint on the disc counts a quarter of the superficial bed twice. The paragraph on the slabs in a data set's README puts the condition rightly.",
+    "evidence": "Run: slab_bounds on the layers with SIDE_TREE_LAYERS of the eleven eyes that the document names. Within 3 mm of the fovea the least gap is 4.7 um, so that half of the sentence holds. Beyond 3 mm the greatest overlap by eye is 78 to 126 um on the disc (100 % of its area), 60 to 100 um within 0.1 mm of its rim, and 26 to 45 um at 0.5 to 1 mm from it (32 to 61 % of the area). In fields of 3 mm centred on the disc the slabs overlap over 70 to 86 % of the field. Run: the scene of the disc field of eye 12, grown at this commit. The slabs overlap in 77.2 % of the A-scans, by up to 87.7 um. By the rule of the labels 24.8 % of the length of the superficial bed and 14.3 % of the drawn vessels are in both slabs, and 0.0 % of the 137.5 mm of the intermediate bed is in neither. The code itself is consistent there: the pictures and labels of superficial, deep and all were identical whether each slab was asked alone or with the others (one drawn scan with motion).",
+    "how_bad": "middling",
+    "mend": "Correct the sentence in 13.10 with the numbers for the disc and its surroundings. Put the condition ('at the fovea'; 'on and around the nerve head the two overlap and both hold what lies there') into the NOT_CLAIMED line, the three docstrings, README.rst and section 13.3."
+   },
+   {
+    "title": "The README of a data set gives shares of the beds in the two slabs that the vessels of this commit do not have",
+    "file": "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/presets.py",
+    "line": 2309,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "The NOT_CLAIMED line that every README of the default preset prints says as a fact that, in fields of 3 mm at the fovea of eleven eyes with side trees, 72 to 80 % of the intermediate bed is in neither slab, 18 to 27 % in the deep one and 1 to 4 % in the superficial one. The numbers are of an earlier state of the beds. Only the head of docs/model.md, section 13 (4174-4179), says so; the README, CHANGELOG.rst 148 and section 13.10 itself do not. In 13.10 the error is larger. The table (6963) gives the superficial slab 40 % of the intermediate bed within 0.45 mm of the fovea, and 6968 concludes that the superficial picture has that bed at the rim of the avascular zone. At this commit there is none of it there, as section 12.2 (2115) says itself. The series of cuts at 6973, by which somebody would choose another offset, is also of the old beds. The line is printed unchanged for a run whose params file replaced a bound of these slabs.",
+    "evidence": "Run: five of the eleven eyes (11, 12, 2001, 2005, 6001) grown at this commit, fields of 3 mm at the fovea, length in space, by the labels' own _vessels(...).reaches. Intermediate bed in the superficial / deep / neither slab, %: 0.9/19.9/79.3, 0.3/20.0/79.7, 0.7/18.1/81.2, 1.3/15.8/82.9, 0.5/23.8/75.8. Within 0.45 mm of the fovea: 0.0 % superficial in all five, against 40 in the table. Vessels between beds: 40.9 to 43.8 % superficial (table 45 to 56) and 24.5 to 27.8 % deep (table 17 to 25). Cut at 0, 5, 10, 12, 15, 18 and 21 um above IPL_INL the superficial slab holds 60, 36, 17, 11, 4, 0.7 and 0 % (medians of the five), where the document has 57, 46, 31, 22, 8, 1 and 1. The deep bed agrees (4.5 to 7.2 % in neither, document 3 to 7), so the way of counting is the same. The README of a data set written with this code was read whole and has the line without a caveat; a second one, with other bounds for slabs.deep in its params, has the same line.",
+    "how_bad": "middling",
+    "mend": "Count the shares, the table by distance and the series of cuts again on the vessels of this commit and drop the sentence on the rim. Until then say in the line, in 13.10 and in the changelog that they are of an earlier state. Leave the shares out of the README where the params replaced a bound of either slab."
+   },
+   {
+    "title": "Labels mark vessels where a slab holds no depth cell",
+    "file": "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/labels.py",
+    "line": 1070,
+    "kind": "wrong result",
+    "what_goes_wrong": "_reaches asks highest < end and lowest >= first. Where a slab that does not begin at ILM has no thickness, first and end are the same cell f, and every lumen that straddles the cells f-1 and f passes, though the documents say that no cell belongs to the slab there. So centreline_<slab>, and policies with seen=False, draw vessels at places where lumen_<slab> is 0. No shipped slab is concerned. It takes a slab of one's own whose two bounds cross, which a params file can add (dataset._new_slab): the obvious one is the tissue between the two slabs of plex_3mm_matched, from (IPL_INL, -18) to (ZEISS_IPL, -15), which has no thickness on most of a disc field. The function is older than this commit; the commit makes slabs with two bounds of their own a feature of the package.",
+    "evidence": "Run: that slab added to plex_3mm_matched, disc field of eye 12, one scan at rest. The slab holds no depth cell in 83.1 % of the A-scans. centreline_between marks 1,054 pixels, 543 of them at such places, and lumen_between is 0 at all 543. A policy on this slab with seen=False marks 851 pixels, 399 of them wrongly. With the condition first < end added in memory 9 and 9 remain, which I take for the ends of lines that reach over from a neighbouring A-scan. At the fovea of the same eye there are none. dataset._device takes the slab from a params mapping (run).",
+    "how_bad": "small",
+    "mend": "Add `& (slab.first[scan] < slab.end[scan])` to _reaches, and a test with a slab whose bounds cross inside the field."
+   },
+   {
+    "title": "Section 13.8 gives a halo that the command refuses, and names two of seven groups of numbers",
+    "file": "/home/user/vivarium_eye_vessels/docs/model.md",
+    "line": 6537,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "The paragraph on what octa_dataset refuses says 'a halo below the 1.4 mm that a side tree reaches'. With the default parameters the door asks 1.481 mm, because of the crowns of the deep bed, so a params file with a halo of 1.4 or 1.45 mm written after this section ends as an error of the arguments. Section 12.15 (3989-3995) has the rule right. Line 6475 says that the README of a run names the numbers that its params give of the side trees or of the lines (`side_tree_`, `line_`). The code also names those that begin with middle_, deep_line_, deep_edge_, deep_patch_ and crown_.",
+    "evidence": "Run: capillaries.check_parameters({'side_trees': 1, 'halo': h}). 1.39 is refused for the side tree; 1.40, 1.41 and 1.45 are refused with 'the crowns of the deep bed at a place follow from the venules up to 1.481 mm from it'; 1.5 is taken. Read only: octa/dataset.py 454-462, _NUMBERS_OF_SIDE_TREES.",
+    "how_bad": "small",
+    "mend": "Say in 13.8 that the least halo with the defaults is 1.481 mm, set by the crowns, and refer to 12.15 for the other limits. Name all seven prefixes at 6475."
+   }
+  ],
+  "read_whole": [
+   "The diff 87426e1b..49e81307 of all PATHS of the part (src/vivarium_eye_vessels/octa and the eight test files); no test that holds nothing was found in it",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/compose.py",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/scene.py",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/surfaces.py",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/labels.py",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/acquire.py",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/presets.py",
+   "/home/user/vivarium_eye_vessels/docs/model.md, sections 13.9 and 13.10",
+   "The README of a data set that I wrote with this code (eye 12, fields fovea and disc, plex_3mm_matched)"
+  ],
+  "not_read": [
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/dataset.py outside its diff and the README generator: most of lines 760 to 1985 (the data dictionary), 2110 to 2560, 4450 to 5087 and smaller gaps",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/truth.py, tubes.py, raster.py, motion.py, randomise.py and __init__.py beyond their diffs and the places that were looked up",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/octa/presets_noncommercial.py",
+   "/home/user/vivarium_eye_vessels/docs/model.md, sections 13.1, 13.2, 13.6, 13.11 and 13.12, and parts of 13.3 to 13.5, 13.7 and 13.8, beyond their diffs and the places that were looked up",
+   "The test files outside the diff; no test of the package was run",
+   "Not measured: the shares of the beds for the eyes 2002, 2003, 2004, 2006, 2007 and 2008, and a grown disc field of any eye but 12"
+  ]
+ },
+ {
+  "findings": [
+   {
+    "title": "The measured numbers of fields with side trees in model.md (sections 8, 12.6, 12.12, 12.15) are not those of the code that the commit ships",
+    "file": "docs/model.md",
+    "line": 4034,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "12.15 heads its table 'What was built, once and on one machine, with the defaults', but its counts and densities, the rows of section 3.9 on two eyes, the plan of eye 12 (lines 2635-2638), the network sizes of section 8 (line 1087) and the blood of the small field (lines 3513-3516) come from an earlier state of the rules. Unlike section 13, nothing there says so. Whoever builds the same field with the defaults gets another network, and some rows are plainly wrong for it: H7 (superficial and intermediate lumens through each other) is given as 56 and 29 and is 0, and the avascular zone of eye 2001 is given as 0.15 mm^2 with acircularity 1.08.",
+    "evidence": "Without a run: the table gives 44,834 nodes and 47,219 pieces for 'the small field of the tests'; the pin in the same commit (THE_SMALL_FIELD_WITH_SIDE_TREES, tests/test_retina_capillaries_side_trees.py:2797) has 43,879 nodes and pieces by role that sum to 46,150. Built here with the defaults (document in brackets). Small field: 43,879 / 46,150; blood 152 roots (175), 151 pieces in 13 parts unsolved (126 in 17), highest pressure of a kept vein 26.8 mmHg (30.7). Eye 12, 3 mm at the fovea: 133,370 / 140,641 (134,514 / 141,921), crowns 3.9 (4.1). Forest of eye 12: 205,057 nodes, 5,742 trees, 13,895 branches, 8 arrivals (199,412; 5,429; 13,399; 7). Plan of eye 12: 10,147 rows of 2,836 stems, 467 ends went, 2 of them beside another, 438 rows wider (10,154; 2,837; 470; 0; 421). Eye 2001, 3 mm: 143,571 / 151,385 (143,447 / 151,271). Rows by vnv.capillary_anatomy. Eye 12: H6 14 (17), H7 0 (56), H1 0.028 (0.016), D3 0.0 (3.0), E6 draining 4.1 (3.0). Eye 2001: H7 0 (29), zone 0.20 mm^2 and acircularity 1.61 followed at 2 um, 1.53 at 10 um (0.15, 1.08), E6 feeding 2.0 (3.2).",
+    "how_bad": "middling",
+    "mend": "Measure these passages again with the committed defaults (the table of ten fields, the forest and plan of eye 12, the blood of the small field, the ring of 0.7 to 1.4 mm, the rows of 3.9 on two eyes, the sizes in section 8), or say at each, as the head of section 13 does, that it is of an earlier state and what changed since. Let a test hold the row of the small field against its pin."
+   },
+   {
+    "title": "13.10 says the two single slabs of plex_3mm_matched overlap by up to 4 um away from the fovea; about the nerve head it is up to about 90 um",
+    "file": "docs/model.md",
+    "line": 6945,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "'farther out the deep slab begins here and there above the end of the superficial one, by up to 4 um, and both have what lies between'. In the field `disc` of octa_dataset, with the preset that is the default, the deep slab begins above the end of the superficial one over most of the field. There the two pictures and their labels hold the same tissue over many depth cells, while the README (line 353) says only that the two slabs leave tissue between them that neither shows.",
+    "evidence": "Scene of a 3 mm field about the disc of eye 12, built with build_scene and plex_3mm_matched on the layers of side trees: the deep slab begins above the end of the superficial one at 77 % of the A-scans, by 88 um at the most and 15 um in the median; up to 18 depth cells of 5 um lie in both slabs. Under plex_3mm the overlap is 0. By the layer model alone, for the eyes 2001 to 2008, 11, 12 and 6001: within 1.5 mm of the disc centre and outside the disc, 72 to 92 % of the area overlaps, by 55 to 92 um at the most; farther than 2.5 mm from the disc, by 1 to 8 um. The statement for within 3 mm of the fovea (at least 5 um between the slabs) holds.",
+    "how_bad": "middling",
+    "mend": "Give the overlap by region, with the nerve head named, and say in the README, in NOT_CLAIMED or in KNOWN_MISSES that in the field `disc` the two slabs of this preset share a large part of their tissue."
+   },
+   {
+    "title": "13.10 has the intermediate bed in the superficial slab at the rim of the avascular zone; with the layers of this commit none of it is there",
+    "file": "docs/model.md",
+    "line": 6968,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "The table gives '40, 0, 60' within 0.45 mm of the fovea, and the text says 'the superficial picture has the intermediate bed at the rim of the avascular zone, where that bed lies as high as the superficial one'. The commit changed SIDE_TREE_LAYERS['icp_blend'] from (32, 30) to (0, 30), so that bed no longer begins on the sheet of the superficial one. 12.2 and 12.15 say that, against 13.10. The head of section 13 says in general that its numbers are of an earlier state, but the figures counted with them stand without that remark in CHANGELOG.rst:148 and in presets.NOT_CLAIMED (presets.py:2310), which the README of every data set made with the default preset prints as a fact ('1 to 4 % in the superficial one').",
+    "evidence": "By the layer model, for the eleven eyes that 13.10 names: with the shipped layers none of the bed asked for within 0.45 mm of the fovea lies in the superficial slab, and the bed lies at least 12 um and 33 to 38 um in the median below the superficial one; with icp_blend (32, 30) the share is 10 to 100 %, 34 % in the median. On networks built here (3 mm at the fovea): eye 12 has 0 % of the intermediate bed in the superficial slab, 20 % in the deep one and 80 % in neither; eye 2001 has 1, 18 and 81 %, against 72 to 80 % in neither in the document. Within 0.45 mm both have 0 % in the superficial slab and 100 % in neither. The dependence on the offset has moved as well: cut 10 um above IPL_INL the slab holds 15 and 17 % of the bed, where the text says 31. A data set that the command wrote from the network of eye 12 has the old sentence in its README.",
+    "how_bad": "middling",
+    "mend": "Count again on networks of this code, correct the table, the sentence on the rim and the list of offsets, and with them NOT_CLAIMED and the changelog."
+   },
+   {
+    "title": "Line parameters with which no line is laid are taken by the door and end in an IndexError, where 12.15 says they are refused by name",
+    "file": "src/vivarium_eye_vessels/retina/capillaries.py",
+    "line": 1618,
+    "kind": "crash",
+    "what_goes_wrong": "model.md 12.15 (lines 3987-3999) and the docstring of check_parameters say that a number of the lines of a bed with which nothing can be laid is refused by its name before an eye is read. With side_trees 1 and line_left_out 1.0, line_left_out_most 0, deep_line_left_out 1.0 (shares from 0 to 1 by their comments, the natural way to ask for the trees without capillaries), or with line_level 5 and deep_line_level 5, the parameters are taken. The trees of the eye are grown, the intermediate bed comes back without a node, and _write_bed indexes an empty array. No parameter is named.",
+    "evidence": "Eye 12, field of 0.5 mm at the fovea. Both sets are taken by capillaries.check_parameters; capillaries.network then raises 'IndexError: index 0 is out of bounds for axis 0 with size 0' in _write_bed, line 1618, after 101 s and 79 s. deep_line_left_out 1.0 alone, and deep_line_level 5 alone, build a field.",
+    "how_bad": "small",
+    "mend": "Let _write_bed take a bed without nodes (place_node all -1 where the bed is empty), so that such a field is built without lines, or refuse a bed that has no line with a ValueError that names the parameters; and make 12.15 say which of the two happens."
+   },
+   {
+    "title": "What the documents give as bounds of a crown is not held: lumen and length of a trunk, number of arms, clearance",
+    "file": "docs/model.md",
+    "line": 3780,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "'A trunk has crown_trunk_lumen at the least', 'a trunk of a length within crown_trunk', 'As many as crown_arms says', 'A branch keeps crown_clear from every other branch of its crown but for the first crown_free of its way', and in bed_params.py (lines 909-951) 'a trunk, at the least', 'the least and the greatest length of one', 'the least and the most'. In crowns.py the lumen of a trunk, its length and the number of arms are multiplied by the strength of the crown, which is below 1 for half of them, and a branch ends only below 0.8 of crown_clear (_LEAST_CLEAR). Whoever sets one of these parameters as a bound does not get one. Line 3765 also says 'steps of 10 um as well', where a step of a side tree is 8 um.",
+    "evidence": "crowns.Rule with its defaults. On 1,200 crowns: 52 % of the trunks have pieces thinner than 1.75 capillary lumens, the thinnest 1.25; trunks are 0.05 to 0.48 mm long, 22 % of them outside (0.10, 0.32); 3 to 13 arms, 20 % of the crowns outside (6, 10). On 600 crowns: beyond the free stretch the nearest node of another branch lies 0.0216 mm away where crown_clear is 0.027, and 37 % of the branches have a node nearer than crown_clear.",
+    "how_bad": "small",
+    "mend": "Say in 12.15 and in the comments that length, number and lumen are those of a crown of strength 1 and are multiplied by its strength (with the factors at which that is held), and that a branch comes as near as 0.8 of crown_clear; or hold the bounds in the code."
+   },
+   {
+    "title": "The documents contradict each other on whether pictures of the deep slab were looked at, and on what the numbers of the deeper beds rest on",
+    "file": "docs/model.md",
+    "line": 4026,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "12.15 says that the numbers of the two deeper beds and of the crowns are choices and that 'nobody has looked at pictures of the deeper slabs that were made with these beds'; README.rst:264-265 and 547-548 and CHANGELOG.rst:74 say the same. But 13.3 (line 4538) and the evidence of slabs.deep.top say 'Two other tops were seen to be wrong: ... the intermediate bed crossed the deep one in the picture and hid its small trees ... the rim of the dark centre was a hard step', and the evidence of the deep numbers is 'a search over the settings of bed and camera together, on pictures of the deep slab', with its small trees as a statistic. README.rst:336-338 says that the numbers of the side trees and of the preset were chosen so that pictures of the deep slab come near published ones. Both cannot be so, and a reader cannot tell what the deep bed and the deep pictures rest on.",
+    "evidence": "Read side by side: docs/model.md:4022-4027 and 4536-4540; README.rst:262-266, 336-338 and 547-548; CHANGELOG.rst:74 and 139 (there only the slabs all and retina are said not to have been looked at); src/vivarium_eye_vessels/octa/presets.py, _BY_THE_DEEP_SEARCH and the entry slabs.deep.top (line 1976).",
+    "how_bad": "small",
+    "mend": "Say once what is so (for instance: whoever made the search looked at deep pictures with these beds, no reader judged one; which numbers of the deep bed that search varied and which are choices) and use the same words in 12.15, 13.3, the README and the changelog."
+   },
+   {
+    "title": "13.8 still names 1.4 mm as the least halo of a run with side trees; the door refuses everything below 1.481 mm",
+    "file": "docs/model.md",
+    "line": 6537,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "On the params of octa_dataset it lists what is refused as 'a halo below the 1.4 mm that a side tree reaches'. With the defaults the crowns ask for three times 0.48 mm, 0.027 mm and 0.014 mm. A params file with capillaries: {halo: 1.45} follows this text and is refused. 12.15 and the docstring of octa/dataset.py have the new bound; this passage does not.",
+    "evidence": "capillaries.check_parameters, the door that this passage names, with side_trees 1: halo 1.45 and 1.48 are refused ('the crowns of the deep bed at a place follow from the venules up to 1.481 mm from it'), 1.481 is taken.",
+    "how_bad": "small",
+    "mend": "Name the bounds of crowns, corners and shared lumens here as well, or refer to 12.15 without a number."
+   },
+   {
+    "title": "A model specification can set 646 parameters, not 647; and the README gives a memory peak that the other documents have as higher",
+    "file": "docs/model.md",
+    "line": 824,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "'A specification can thus set 647 parameters of the model' here and in CHANGELOG.rst:97 is one too many. Beside it, README.rst:687 still gives 1,835 MB for the largest process that a test starts, where model.md (lines 6680 and 7136) and validation.md (line 3283) now give 1,832 to 1,862 MB. No test holds either number.",
+    "evidence": "RetinalVasculature.CONFIGURATION_DEFAULTS has 123 entries under plexus (124 less dt), 42 under geometry, 78 under layers and 403 under capillaries: 646. The number before the commit, 568, was right with 325 parameters of the beds, and 78 were added.",
+    "how_bad": "small",
+    "mend": "Write 646 in both places and hold it with a test against CONFIGURATION_DEFAULTS; bring the peak in the README up to date."
+   }
+  ],
+  "read_whole": [
+   "The diff 87426e1b..49e81307 of CHANGELOG.rst",
+   "The diff of README.rst, and README.rst from line 20 to its end",
+   "The diff of CLAUDE.md",
+   "The diff of docs/model.md (as a word diff)",
+   "The diff of docs/validation.md (as a word diff)",
+   "The diff of src/vivarium_eye_vessels/retina/__init__.py",
+   "The diff of src/vivarium_eye_vessels/octa/__init__.py",
+   "The diff of src/vivarium_eye_vessels/retina/bed_params.py, and its parameters of a field with side trees with their comments",
+   "src/vivarium_eye_vessels/retina/crowns.py",
+   "src/vivarium_eye_vessels/retina/lines.py",
+   "The diffs of retina/side_trees.py, places.py, fields.py, interchange.py, layers.py, doors.py and tissue.py",
+   "The diffs of octa/dataset.py, labels.py, compose.py, scene.py, motion.py, acquire.py and randomise.py, and of the three modules of vnv"
+  ],
+  "not_read": [
+   "docs/model.md and docs/validation.md outside the changed passages, but for the sections on which a changed sentence leans",
+   "docs/comprehensive_review.md",
+   "retina/capillaries.py and retina/wiring.py: read in the parts that the documents describe, not whole; the last part of the diff of octa/presets.py was not read, its numbers, evidence and NOT_CLAIMED were read from the module",
+   "The tests: only the pins, the counts by file (collected: 5657, as the documents say) and the docstring of the pinned field with side trees",
+   "Not repeated, for want of the tools or because more than the allowed time or eyes would be needed: the measurements of sections 13 and 7 that scripts outside the package made (breaks under a drift, free ends of the labels, line_wander of the preset, readings by AI models), the times and peaks of the tables, the ten fields of 12.15 but for three of them, the halo of 2.0 mm against 1.5 mm, and the count of crossings under stronger eddies",
+   "The field lines of the README were run on eye 12 with a field of 1 mm and side trees, since eye 123456 was not to be grown; the picture lines were run as they are written"
+  ]
+ },
+ {
+  "findings": [
+   {
+    "title": "Two default fields of one eye can hold different deep lines where they overlap: a box grows its outer crowns without the feet just outside it, and lines read those crowns from up to 0.9 mm away",
+    "file": "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/capillaries.py",
+    "line": 2096,
+    "kind": "wrong result",
+    "what_goes_wrong": "`_with_crowns` gives `crowns.grow` only the feet of the built box. A crown whose foot lies within 2 x crown_longest + crown_clear (0.987 mm) of the border of the box can therefore be another crown than the eye's. `_reach_of_the_crowns` (line 778, 1.481 mm against the halo of 1.5) only sees to it that no such crown comes into what is saved. It does not see to it that no saved line reads one. A deep line takes its direction from the nearest crown wall within `deep_line_sight` (0.9 mm), smoothed over 0.09 mm. Where the saved border runs through a void between crowns, the saved deep lines hang on where the box ends. That breaks the rule of docs/model.md 12.4 (line 2412) that a small field is exactly the pieces of a larger one, at the default parameters and without a word. It is rare, and the case found lies in the outer 0.08 mm of the margin.",
+    "evidence": "Eye 12, side_trees 1, all other parameters default, one plan: `capillaries.network` for 1 mm at (5.0, -5.45) and for 1 mm at (5.9, -5.45). The saved squares share 1.61 mm^2. They hold 10,241 and 10,237 pieces there: 75 only in the first and 71 only in the second (0.6 mm of vessel each, beds 3 and 4), and 7 more on each side differ in lumen or label. The pieces that differ in place lie at x 5.827 to 5.898; the first field saves up to 5.9. The direction of the deep lines of the first field is off by up to 6.2 degrees there against crowns grown for the whole eye. I found the place by searching the voids of whole eyes for another nearest crown wall 0.15 mm outside a saved square: one such spot in six eyes (12, 11, 2001, 2003, 2005, 6001). Two other overlapping default pairs (eye 6001) and three pairs with a halo of 1.0 mm and crown_longest 0.3 (eye 12) were identical to the last lumen. Trial of the mend, in my own process only: the crowns of the box's feet were grown among all feet of the eye within 0.987 mm of them. Then 0 and 0 pieces differ, and the first field holds what the second one held before.",
+    "how_bad": "middling",
+    "mend": "In `_with_crowns`, let `crowns.grow` also know the feet of the eye's pathways that lie outside the box within 2 x crown_longest + crown_clear of one of its feet (the plan has all pathways), as neighbours only. Growing them and dropping their crowns was enough in the trial. Hold it with a test on this pair of fields, and say in 12.15 that the reach of a deep line is that of a crown plus `deep_line_sight`."
+   },
+   {
+    "title": "The table \"What was built ... with the defaults\" in 12.15 and the numbers under it are of an earlier state of the code than the commit that adds them",
+    "file": "/home/user/vivarium_eye_vessels/docs/model.md",
+    "line": 4045,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "Whoever builds the listed fields with this commit gets other networks than the document gives for the defaults: other counts, another density of every bed, another forest, another area of the avascular zone. The same old number stands in line 1087 (134,514 nodes).",
+    "evidence": "The pin in the same commit (tests/test_retina_capillaries_side_trees.py:2797) has 43,879 nodes for the small field, with 46,150 pieces by role. The table has 44,834 and 47,219, and the docstring at line 2866 says \"The field had 44,834 nodes then\". I built it: 43,879 nodes, 46,150 pieces, 19.2 / 24.3 / 19.7 mm per mm^2 and crowns 2.8 (table: 19.5 / 24.0 / 20.7 and 2.5). Eye 12, 3 mm at the fovea: 133,370 nodes, 140,641 pieces, 22.3 / 27.8 / 24.4 and 3.9 (table: 134,514, 141,921, 21.1 / 27.3 / 25.0 and 4.1). The ring of 0.7 to 1.4 mm holds 23.8 / 30.8 / 27.0 (text: 22.6 / 30.1 / 27.6). The forest of eye 12 has 205,057 nodes, 5,742 trees, 13,895 branches and 8 arrivals (text: 199,412, 5,429, 13,399 and 7). The label of its avascular zone has 0.47 mm^2 and acircularity 1.18 (row D2: 0.48 and 1.16). I did not rebuild the other rows. The paragraph on the corners (up to 742 feet in a built box) does agree with the code.",
+    "how_bad": "middling",
+    "mend": "Measure the table, the two paragraphs under it, the columns \"with side trees\" of the rows of 3.9 and line 1087 again with the committed code. Let tests/test_documents.py hold the row of the small field against `THE_SMALL_FIELD_WITH_SIDE_TREES`, so that the next change of the pin shows it."
+   },
+   {
+    "title": "What the document and the parameter comments give as bounds of a crown is not kept: for about half of the trunks and a fifth of the arm counts it is not so",
+    "file": "/home/user/vivarium_eye_vessels/docs/model.md",
+    "line": 3780,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "The document says that as many arms as `crown_arms` says leave a foot, that a trunk has a length within `crown_trunk` and `crown_trunk_lumen` at the least, and that a branch keeps `crown_clear` from every other. bed_params.py (lines 909, 925, 950) calls them \"the least and the most\", \"the least and the greatest length\" and \"a trunk, at the least\". The code multiplies the first three by the strength of the crown (crowns.py 434, 447, 416), so a weak crown has fewer arms and a thinner trunk than the least. A branch goes on until 0.8 of `clear` (line 395). Whoever sets crown_trunk_lumen to have trunks of that width at least gets about half of them thinner.",
+    "evidence": "Computed from the names of all feet of the eyes 12, 11, 2001 and 6001 (562 to 602 crowns each) with the defaults. Arms planned: 4 to 13, outside 6 to 10 in 19 to 22 % of the crowns. Trunks planned outside 0.10 to 0.32 mm: 20 to 26 % (0.04 to 0.48 mm). Least lumen of a trunk below 1.75: 46 to 49 % (from 1.24). In the grown crowns the widest piece at the foot of a crown with a trunk is below 1.75 in 47 to 49 %. In eye 12, 2.8 % of 119,186 nodes beyond the free stretch lie nearer than 27 um to a branch laid before; the nearest is at 21.6 um.",
+    "how_bad": "small",
+    "mend": "Say that these are the numbers of a crown of strength 1 and what the strength does to each: arms times its root up to 1.3 but never fewer than 3, trunk length times it up to 1.5, trunk lumen beyond 1 times it up to 1.4. Say also that a branch keeps 0.8 of `crown_clear` at the least. Change the comments in bed_params.py, the record `Rule` and table 12.5 likewise."
+   },
+   {
+    "title": "`crown_clear` from 0.010 to about 0.0135 mm is taken, though branches of a crown then cross",
+    "file": "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/crowns.py",
+    "line": 203,
+    "kind": "refusal that is wrong or missing",
+    "what_goes_wrong": "The record refuses a clearance below one step \"with which two branches could cross\" (line 137), and docs/model.md 3783 says that a branch crosses none, not even in its free stretch. But `_room` (line 366) asks whether a step crosses a piece only where the step ends within `free` of the branch's beginning. A step that begins within `free` and ends beyond it is held by distance alone, 0.8 x clear from the nodes. For a clearance below about 1.4 steps that does not keep it from crossing a piece of 0.01 mm. The parameter gives a deep bed with crossing venules and no refusal.",
+    "evidence": "400 crowns in the open, all other numbers at their defaults. clear 0.010: 176 pairs of crossing pieces in 136 crowns; 0.012: 19 pairs in 19 crowns; 0.0135: 1; 0.014, 0.016, 0.0187 and the default 0.027: none. Every one of the 196 pairs is of two branches, and in every one the later step begins within `free` and ends beyond it. With the defaults there is none in the 2,354 crowns of the four eyes either.",
+    "how_bad": "small",
+    "mend": "Ask `_crosses` of every step that begins within `free`, not only of those that end there. Or refuse `clear` below 0.014 mm (half a step across a piece: sqrt(1.25) x STEP / 0.8)."
+   },
+   {
+    "title": "The test that no two pieces of a crown cross passes by the choice of its 40 feet: a branch can cross itself with the very numbers of the test",
+    "file": "/home/user/vivarium_eye_vessels/tests/test_retina_crowns.py",
+    "line": 715,
+    "kind": "test that holds nothing",
+    "what_goes_wrong": "`test_no_two_pieces_of_a_crown_cross` asserts 0 crossings with wander_deg 20 and arms (9, 12), as if the rule promised it. A branch does not look at its own last nodes (`_behind`, crowns.py 335, six or seven of them) and is never asked whether it crosses its own pieces, so with such a stray it curls over itself. Whoever sets `crown_wander_deg` to about 16 degrees or more (180 are allowed) gets crossing pieces.",
+    "evidence": "The numbers of the test with 400 other feet: 19 pairs of crossing pieces in 17 crowns, each within one branch. Defaults with wander_deg 16: 6 of 400 crowns; 20: 12; 30: 155; 12 and the default 8: none.",
+    "how_bad": "small",
+    "mend": "Hold a step also against the earlier pieces of its own branch with `_crosses`. Or bound `wander_deg`, say in the docstring that a branch can cross itself from about 16 degrees on, and let the test ask for no crossing of two different branches."
+   }
+  ],
+  "read_whole": [
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/crowns.py",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/lines.py (the module and its diff)",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/tissue.py",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/doors.py",
+   "/home/user/vivarium_eye_vessels/tests/test_retina_crowns.py",
+   "the diff of /home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/fields.py",
+   "the diff of /home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/layers.py",
+   "the diff of /home/user/vivarium_eye_vessels/tests/test_retina_lines.py",
+   "/home/user/vivarium_eye_vessels/docs/model.md, sections 12.1, 12.4, 12.7 and 12.15"
+  ],
+  "not_read": [
+   "/home/user/vivarium_eye_vessels/tests/test_retina_lines.py outside its diff",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/fields.py outside lines 177 to 184 and 560 to 1330",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/layers.py outside lines 340 to 470 and 700 to 1330",
+   "/home/user/vivarium_eye_vessels/src/vivarium_eye_vessels/retina/capillaries.py: only the parts that call the crowns and the lines (lines 1 to 470, 560 to 1000, 1073 to 2368, 3700 to 3854)",
+   "the test files were read, not run; the rows of the table in 12.15 other than eye 12 at 3 mm and the small field were not rebuilt, nor the quantities of its rows of section 3.9 but the area of the zone"
+  ]
+ },
+ {
+  "verdicts": [
+   {
+    "number": 0,
+    "holds": "yes",
+    "why": "Computed again with my own script from the layer model with SIDE_TREE_LAYERS for the eleven eyes. The least gap within 3 mm of the fovea is 4.7 um (eye 6001), so that half of the sentence stands. The greatest overlap by eye is 78 to 126 um on the disc, over 100 % of its area. It is 60 to 100 um within 0.1 mm of the rim, 27 to 46 um at 0.5 to 1 mm from it (32 to 61 % of the area), and at most 10 um over less than 1 % of the area beyond 1.5 mm. In a field of 3 mm centred on the disc 70 to 86 % of the area overlaps. The 4 um is what a box of 6 mm about the fovea gives (4.3 um in eye 6001, 1.1 in 2003, 0 in the nine others), and the sentence says 'farther out' without that limit. I grew the disc field of eye 12 with the code of this commit; the same saved plan gives exactly the node and piece counts of the pinned small field. The slabs overlap in 77.2 % of the A-scans, by up to 87.7 um. 24.8 % of the superficial bed and 14.3 % of the drawn vessels are in both, and 0.0 % of the 137.5 mm of the intermediate bed is in neither. My own count and labels._vessels agree. I also wrote a data set with a fovea and a disc field: its README prints the NOT_CLAIMED line unchanged ('tissue lies between them that neither shows, with most of the intermediate bed in it'), and its section on the fields does not mention the overlap. The other places named have no condition either. What tempers it: the paragraph on the slabs in the README and section 13.4 state the general rule rightly, the code is consistent, and the default field is the fovea. One correction to the cause given: ZEISS_IPL does follow the nerve fibre layer, by 0.7 of its thickness, while IPL_INL follows it whole. That layer is 214 to 336 um thick at the centre of the disc in three eyes.",
+    "how_bad": "middling",
+    "mend": "In 13.10 say of what the 4 um is (a field of 6 mm at the fovea), and add the numbers for the nerve head: up to 78 to 126 um by eye on the disc, over all of it, fading out about 1.5 mm from its rim, and 70 to 86 % of a field of 3 mm about it. Put 'at the fovea' and 'on and around the nerve head the two overlap and both hold what lies there' into the NOT_CLAIMED line, presets.py 108-117 and 2019, compose.py 65, octa/__init__.py 57-60, README.rst 354 and model.md 4541 and 4590. Wordings held by tests/test_octa_presets.py have to move with it: line 1818 (evidence of noise.1.top), the words 'that its two single slabs together show every vessel: tissue lies', and the regular expression for the shares at about 2096-2105."
+   },
+   {
+    "number": 1,
+    "holds": "yes",
+    "why": "I grew two of the eyes with the code of this commit, fields of 3 mm at the fovea, and counted with my own code and with labels._vessels, which agree. Intermediate bed in the superficial / deep / neither slab: eye 12 0.3 / 20.0 / 79.7 %, eye 2005 1.3 / 15.8 / 82.9 %. The line says 1 to 4, 18 to 27 and 72 to 80 'least to greatest', so 82.9 and 15.8 lie outside it. Vessels between beds in the superficial slab: 40.9 and 43.8 % (table 45 to 56). Within 0.45 mm of the fovea 0.0 % of the intermediate bed is in the superficial slab in both eyes, where the table has 40 % and the text concludes that the bed is seen at the rim. Cut 0, 5, 10, 12, 15, 18 and 21 um above IPL_INL the slab holds 60, 35, 15, 9, 2, 0.3 and 0 % (eye 12) and 59, 36, 17, 12, 5, 1.3 and 0.1 % (eye 2005), where the document has 57, 46, 31, 22, 8, 1 and 1. The README that I had written has the line without a caveat, dataset.json takes the same lines (does_not_claim), and CHANGELOG 148 repeats the shares. I rate it lower than the reader does. The shares in the README are off by a few points and their sense ('most in neither') is unchanged. For the document, the head of section 13 says that these numbers are of an earlier state and names this very change of the intermediate bed. The worst part is the sentence on the rim in 13.10, to which the README sends its reader and which contradicts 12.2.",
+    "how_bad": "small",
+    "mend": "Count the shares, the table by distance and the series of cuts again on the eleven eyes, and drop the sentence on the rim. Until then say 'of an earlier state of the beds' in the line, in 13.10 and in the changelog. The line and the table have to change together, because test_what_two_slabs_do_not_show_is_the_same_in_the_module_and_in_the_document holds their numbers and the wording against each other. For replaced bounds the least change is to say in the line that the shares are those of the preset's own bounds. Better is to leave the line out, in the README and in dataset.json, where the params replaced a bound of either slab."
+   },
+   {
+    "number": 2,
+    "holds": "yes",
+    "why": "Run on the disc field of eye 12 with the slab (IPL_INL, -18) to (ZEISS_IPL, -15), which dataset._device takes without a word. The slab has no depth cell in 83.1 % of the A-scans. centreline_between marks 1,054 pixels, 543 of them there, with lumen_between 0 at all 543; a policy with seen=False marks 851, 399 there. visible_between is touched as well (32 pixels there, 12 after the mend). With the added condition 9 and 9 remain. The cause is as described: where first == end the two comparisons pass for every lumen that straddles that border. The entry of the labels themselves says that a piece reaches a slab when a depth cell of its lumen belongs to it, and section 13.4 says that no cell belongs to a slab without thickness. No test covers it. It comes about rarely. No shipped slab of the 3 mm presets has such a place on that field, single layers used as slabs at the fovea of eye 12 give no such pixel, and 'between' has cells everywhere there. It takes a slab of one's own that crosses, as on the disc, or one thinner than a depth cell. The function is older than this commit.",
+    "how_bad": "small",
+    "mend": "Add `& (slab.first[scan] < slab.end[scan])` to _reaches, with a test on a slab whose bounds cross inside the field. With that condition patched in memory the nine label tests on slabs that I ran pass, the pinned labels (LABELS_BEFORE_THE_SCAN) among them. Slabs from ILM are not touched, since their first cell lies above the inner surface."
+   },
+   {
+    "number": 3,
+    "holds": "yes",
+    "why": "Run: with the defaults check_parameters refuses a halo of 1.39 for the side tree, and 1.40, 1.41, 1.45 and 1.48 for the crowns ('up to 1.481 mm'); it takes 1.481 and 1.5. The door of a data set gives the same refusals as errors of the section 'capillaries'. The bound is three times crown_longest (0.48), crown_clear (0.027) and 0.014 mm; with crown_longest 0.45 a halo of 1.4 is taken. Section 13.8 names only the 1.4 mm. Section 12.15, to which it refers, and the docstrings of octa/dataset.py have the crowns. For line 6475, _NUMBERS_OF_SIDE_TREES has seven prefixes, and I ran the README sentence: it names crown_longest, deep_edge_calm and middle_line_apart as well. The two prefixes in the document cover 171 of the 236 parameters that the code names. The commit left both sentences as they were. Whoever follows 13.8 gets a clear message before anything is written, so little is lost.",
+    "how_bad": "small",
+    "mend": "In 13.8 write 'a halo below what a side tree, a crown, a corner or the lumen of a line reads (12.15), with the defaults 1.481 mm, set by the crowns'. At 6475 name the side trees, the lines of the three beds and the crowns with all seven prefixes, or point to the constant."
+   }
+  ],
+  "found_besides": [
+   "docs/model.md, 12.15, 'What was built, once and on one machine, with the defaults' (4031-4049) is not of this commit and has no caveat. It gives the small field of the tests 44,834 nodes and 47,219 pieces, while the pin THE_SMALL_FIELD_WITH_SIDE_TREES of the same commit has 43,879 nodes and 46,150 pieces, and my build gives exactly those, role by role. Eye 12, 3 mm at the fovea: the table has 134,514 nodes and 141,921 pieces, built 133,370 and 140,641. The forest of eye 12: the text has 199,412 nodes, 5,429 trees, 13,399 branches and 7 arrivals; built 205,057, 5,742, 13,895 and 8.",
+   "The NOT_CLAIMED line on the two slabs is false as a whole, and not only in its shares, where a params file gives the two slabs one border. Run with slabs.deep.top at (IPL_INL, -18), and with both bounds at ZEISS_IPL: the README still says that tissue lies between them that neither shows, with most of the intermediate bed in it, while its own section on the slabs then says nothing of tissue between. A condition for the line should ask the bounds in force.",
+   "labels._reaches fails in the same way for a slab that is thinner than a depth cell, not only for one whose bounds cross. A slab 4 um thick at IPL_INL, at the fovea of eye 12, has no depth cell in 18.4 % of the A-scans, and centreline_<slab> marks 1,546 of its 10,793 pixels there, where lumen_<slab> is 0. The mend of finding 2 covers it."
+  ]
+ },
+ {
+  "verdicts": [
+   {
+    "number": 0,
+    "holds": "yes",
+    "why": "Rebuilt with the committed defaults; the source is the same at 49e81307 and HEAD. Plan of eye 12: 10,147 rows of 2,836 stems, 467 ends went (167 met, 298 turned, 2 beside another), 438 rows wider. 12.6 says 10,154; 2,837; 470 (170, 300, 0); 421. Forest: 205,057 nodes, 5,742 trees, 13,895 branches, 8 arrivals (12.15: 199,412; 5,429; 13,399; 7). Small field: 43,879 nodes and 46,150 pieces, as the pin in the same commit has it, against 44,834 and 47,219 in the table. The docstring of the pinned test itself says 'The field had 44,834 nodes then'. Eye 12, 3 mm: 133,370 / 140,641, 8.6 MB, crowns 3.9. Eye 2001, 3 mm: 143,571 / 151,385, crowns 2.5 (table 3.1). Blood of the small field: 152 roots, 47 arterial, median 63.3 and most 145 mmHg, kept vein 26.8 mmHg, 151 pieces in 13 parts unsolved. The node that 12.12 gives as out of balance by 1.03e-7 does not exist now (worst 9.6e-9). Rows of 3.9, eye 12: H6 14, H7 0, H1 0.028, D3 0, I1 0.03, E6 draining 4.1. Eye 2001: H7 0, zone 0.204 mm^2, acircularity 1.61 at 2 um and 1.53 at 10 um, E6 feeding 2.0. The label there runs behind gaps of the ring, which is the documented rule, so only the numbers are stale. Nothing in sections 8, 12.6, 12.12 or 12.15 says that they are of an earlier state; 12.15 heads the table 'with the defaults'. The passage on the corners (742 feet) is of the current code. I rebuilt three of the ten fields of the table.",
+    "how_bad": "middling",
+    "mend": "As proposed: measure again the ten fields, forest and plan of eye 12, the sizes in section 8, the blood of the small field with its node out of balance, the ring of 0.7 to 1.4 mm and the 'with side trees' columns of the 3.9 rows. Until then put a sentence at each place, as the head of section 13 has one. A test should hold the row of the small field against THE_SMALL_FIELD_WITH_SIDE_TREES (nodes, sum of pieces_by_role). No test holds the present numbers, so nothing breaks."
+   },
+   {
+    "number": 1,
+    "holds": "yes",
+    "why": "Computed with surfaces.slab_bounds on the side-tree layers and with build_scene on a 3 mm field that I built about the disc of eye 12. The deep slab begins above the end of the superficial one at 77 % of the A-scans, by up to 87.7 um and 15 um in the median. 71 % of the A-scans have depth cells in both slabs, 18 at the most; under plex_3mm none. 25 % of the length of the superficial bed and 14 % of the drawn vessels lie in both pictures there. Over the eleven eyes the share of such a field is 70 to 86 %, with 78 to 126 um at the most (60 to 99 um outside the disc). Farther than 3 mm from the fovea and 2.5 mm from the disc the overlap is 1.2 to 8.5 um on at most 0.4 % of the tissue, so 'up to 4 um' is not right for every eye there either. Within 3 mm of the fovea the statement holds (4.8 um at the least). Partly dealt with: the README of a data set says in general that where the deep slab begins above the end of the superficial one both have what lies between, and cells/ holds the cells of each slab. Nothing gives the size or names the nerve head, although `disc` is a named field of the command and this is its default preset.",
+    "how_bad": "middling",
+    "mend": "In 13.10 give the overlap by region, with the nerve head named. Correct the unqualified sentences in 13.3, README.rst:353 and octa/__init__.py. In NOT_CLAIMED put it into the existing line on the two single slabs: tests hold 24 lines in all and 18 for this preset, and a test holds the middle of that line against the table of 13.10."
+   },
+   {
+    "number": 2,
+    "holds": "yes",
+    "why": "On my networks the intermediate bed is, per cent in the superficial slab, in the deep one and in neither: 0.3, 20, 80 (eye 12) and 0.7, 18, 81 (eye 2001). Within 0.45 mm of the fovea it is 0, 0, 100 in both, where the table says 40, 0, 60. With the shipped layers the layer model puts 0 % of the bed that is asked for within 0.45 mm into the superficial slab in all eleven eyes; it lies 12.5 um at the least and 34 to 38 um in the median below the superficial bed. With icp_blend (32, 30) the share is 10 to 100 %. By the cut 0, 5, 10, 12 and 15 um above IPL_INL the slab holds about 60, 36, 16, 10 and 3 %, where the text says 57, 46, 31, 22 and 8. The row 'vessels between beds' is off too (41, 27, 32). Mitigated: the head of section 13 says that this bed 'begins below it since' and that nothing was measured again. NOT_CLAIMED, printed in the README of every data set of this preset, and CHANGELOG.rst:148 have the old shares without that remark, but those are off by few points and their message (most of the bed is in neither slab) stands.",
+    "how_bad": "small",
+    "mend": "Count again and change the two tables, the list of offsets and the changelog. Take out the sentence on the rim at once. The table of 13.10 and the line of NOT_CLAIMED have to change together, because test_what_two_slabs_do_not_show_is_the_same_in_the_module_and_in_the_document holds them equal. run.json holds no such text, so begun data sets are not affected."
+   },
+   {
+    "number": 3,
+    "holds": "yes",
+    "why": "Reproduced through the public functions. {side_trees 1, line_left_out 1.0, line_left_out_most 0, deep_line_left_out 1.0} is taken by check_parameters and check_field, and capillaries.network then raises 'IndexError: index 0 is out of bounds for axis 0 with size 0' in _write_bed, line 1618, after 74 s, when the trees of the eye have been grown. line_level 5 with deep_line_level 5 ends the same way. Either deep_line_left_out 1.0 alone or line_left_out 1.0 alone builds a field. The door allows these values: left_out is a share from 0 to 1, level may have any sign. So the promise of 12.15 and of the docstring of check_parameters, that a number with which nothing can be laid is refused by its name, is not kept. octa_dataset asks only that door before it prepares a directory. The input is extreme, and the outcome is a crash and no wrong network.",
+    "how_bad": "small",
+    "mend": "Let _write_bed fill place_node with -1 and set only the places that were reached. Tried in a process of my own: the field of 0.5 mm is then built without lines (1,025 nodes, 1,026 pieces), saved and loaded, and a bed with nodes is written as before, so no pin moves. Then say in 12.15 and in the docstring that a bed without lines is allowed, and hold it with a test."
+   },
+   {
+    "number": 4,
+    "holds": "yes",
+    "why": "crowns.py multiplies length, number and lumen by functions of the strength of a crown and ends a branch only below 0.8 of `clear`. On 1,200 crowns with the defaults: 52 % of the trunks have pieces thinner than 1.75 capillary lumens (thinnest 1.27); trunks are 0.05 to 0.48 mm long, 20 % outside (0.10, 0.32); 4 to 13 arms, 19 % of the crowns outside (6, 10). On 400 crowns the nearest node of another branch beyond the free stretch lies 0.0216 mm away, and 38 % of the branches have one nearer than 0.027 mm. 12.15 does say that a strong crown has more, longer and wider arms, but 'within', 'at the least', 'as many as' and 'keeps' are not held. The table of 12.5 and the comments of bed_params.py have the same words. That two crowns keep crown_clear from each other is exact. The code is meant so: tests/test_retina_crowns.py states the action of the strength a second time. The remark on 'steps of 10 um as well' is a matter of reading, not a fault.",
+    "how_bad": "small",
+    "mend": "Change the words, not the code: say in 12.15, in 12.5 and in the comments that these are the numbers of a crown of strength 1, with the factors at which the strength is held, and that a branch comes as near as 0.8 of crown_clear. Holding the bounds in the code would break the tests of the rule and the pins THE_CROWNS_OF_THE_TESTS and THE_SMALL_FIELD_WITH_SIDE_TREES."
+   },
+   {
+    "number": 5,
+    "holds": "yes",
+    "why": "The passages stand as quoted. 12.15 (4022-4027), section 10 (1332), README.rst:264 and 547, CHANGELOG.rst:74 and validation.md 3.9 say that the numbers of the two deeper beds are choices, and all but the last of these that nobody has looked at pictures of them. 13.3 and the evidence of slabs.deep.top say that two other tops 'were seen to be wrong', because the intermediate bed crossed the deep one in the picture and 'hid its small trees'. Such trees (the crowns) exist only in these beds. The evidence of the deep numbers is 'a search over the settings of bed and camera together, on pictures of the deep slab'. CLAUDE.md:14 goes further and says that the numbers 'of the lines' were chosen against five superficial and five deep pictures. A reading that reconciles them (the search used other beds than the packaged ones) is nowhere given. Which of the two is true cannot be told from the repository.",
+    "how_bad": "small",
+    "mend": "Say once who looked at deep pictures and which numbers of the deep bed the search varied, and use the same words in 12.15, section 10, 13.3, README.rst, CHANGELOG.rst, CLAUDE.md and validation.md 3.9. tests/test_octa_presets.py:1760 holds the words 'Two other tops were seen to be wrong' of the evidence and has to follow if they change."
+   },
+   {
+    "number": 6,
+    "holds": "yes",
+    "why": "Asked of the door with side_trees 1: halo 1.45, 1.48 and 1.4809 are refused ('the crowns of the deep bed at a place follow from the venules up to 1.481 mm from it'), 1.481 is taken. 13.8 names only 'a halo below the 1.4 mm that a side tree reaches'. The passage points to 12.15, which has the right bounds, and the docstring of octa/dataset.py was brought up to date. The refusal names the parameter and the bound before anything is written, so who follows the text loses nothing but a try.",
+    "how_bad": "small",
+    "mend": "Write 'a halo below what a side tree, a crown, a corner or the lumen of a line reads (12.15)' without a number. No test holds the sentence."
+   },
+   {
+    "number": 7,
+    "holds": "yes",
+    "why": "CONFIGURATION_DEFAULTS has 123 entries under plexus (124 less dt), 42 under geometry, 78 under layers and 403 under capillaries, 646 in all. model.md:824 says '647 parameters of the model, and `geometry_interval`', so that entry is not the missing one. The number of the parent commit, 568, was right by the same count, and 78 parameters were added. CHANGELOG.rst:97 has 647 as well. No test holds it. README.rst:687 gives 1,835 MB for the largest process of a test, where model.md:6680 and 7136 and validation.md:3283 give 1,832 to 1,862 MB: a number within the range, but no longer the most.",
+    "how_bad": "small",
+    "mend": "Write 646 in model.md and in the changelog and hold it by a test against CONFIGURATION_DEFAULTS. Give 1,832 to 1,862 MB in the README."
+   }
+  ],
+  "found_besides": [
+   "src/vivarium_eye_vessels/retina/bed_params.py:426-428 (new in this commit) says that with side_trees 1 'no rule of a tip, no arm and none of a1, v1 and v3 is read'. That is wrong for a1 and v1 and for rules of a tip; the docstring of capillaries.check_parameters says the same of the rules of a tip. nerve_fibre.py:1111 gives the ends of the radial capillaries the lumens a1 and v1, and places.bare_terminal_ties (places.py:1747) does so for the ties of bare terminals, in every field. Built on eye 12, 0.8 mm at (4.6, 0.772) on the nerve head, with side trees: a1 2.44 and v1 2.84 in the place of 1.22 and 1.42 give 1,085 of the 5,242 pieces twice the lumen; v3 changes nothing. In 0.5 mm at the fovea least_length 6 gives 9,079 nodes and 9,469 pieces and step 0.02 gives 9,350 and 9,815, where the defaults give 9,073 and 9,462. Small. Mend: name v3 and the arms alone, and say that a1, v1, step, least_length and ring_depth are read by the bed of the nerve fibre layer, the ties, the terminal ring, the capillaries between beds and the check of the halo.",
+   "docs/validation.md:3890-3891 (section 7.9) says that the last search over the camera was made 'on the vessels as they are now', and 3941-3943 of the same section that no number of it is of the vessels that the package builds now. The first sentence is older than the commit, but the commit changed the vessels again and left it. Small. Mend: 'on the vessels as they were then'.",
+   "docs/validation.md:3941-3942 says that 'the two deeper beds are laid in lines about crowns'. Only the deep bed has crowns; the lines of the intermediate bed stand on arrivals, hubs and draining places (12.15). The list there of what has changed since the readings also lacks the eddies, the bends at which branches leave, the corners, the calm of the lines at the zone and the shared lumens, which 12.15 names. Small."
+  ]
+ },
+ {
+  "findings": [
+   {
+    "title": "With side trees the intermediate bed is laid where the layer model says it has ended",
+    "file": "src/vivarium_eye_vessels/retina/capillaries.py",
+    "line": 2015,
+    "kind": "wrong result",
+    "what_goes_wrong": "`_deeper_bed_in_lines` tells `lines.lay` only that no line stands on the nerve head. Nothing asks `least_length` (3 mm per mm^2: 'a bed stands where at least this is asked of it'), and lines lie at most `line_between`[1] = 0.13 mm apart however little is asked. So wherever less than about 9 mm per mm^2 is asked, the intermediate bed is one and the same dense net. That includes places where the same build says there is no such bed: `places.py` lays no hub and no venule there and turns pathways from I to D, and `_stands` lets no superficial line dive there. Because `_chosen` divides by max(asked, 1), about ten times as many capillaries go down to that bed as `bridges` asks for. The state is a field with side trees (the default of octa_dataset and of the shipped specification) far from the fovea: 31 to 38 % of the fine mesh in three eyes, 2 to 4 % of a 12 mm field at the fovea, and the outer corner of the field `temporal`. Networks, and the truth volumes and labels drawn from them, then hold a plexus that should not be there. docs/model.md, 12.15, says that the bed 'follows what is asked of it from place to place'. The default field of 3 mm at the fovea is not touched by this.",
+    "evidence": "Built and counted in the field proper. Eye 12, 1 mm at (-9.4, 0): 0.72 mm per mm^2 asked, 14.3 held with side trees, 0.0 without them, and 0.0 with side trees at the commit before (87426e1b, unpacked into my folder). 86 capillaries a mm^2 come down to that bed there, where `bridges` says 9. Eye 2004, 1 mm at (0, -7): 2.65 asked, 15.1 held, 3.0 without side trees. Eye 12, 3 mm at (-4.24, 4.24): in the outermost cell of 0.5 mm 2.7 asked, 15.3 held, 2.6 without side trees. The tests ask only that `stands` is true everywhere off the nerve head.",
+    "how_bad": "serious",
+    "mend": "Give `lines.lay` for the two deeper beds a mask that also asks `of_box.length(label, x, y) >= least_length`, as `_stands` does. I tried it by wrapping `lines.lay`: at (-9.4, 0) the bed becomes 0.0 mm per mm^2, and the network is valid, with no blind end and nothing on no way. Where 3 to 9 mm per mm^2 are asked the cap of 0.13 mm still gives about 15; either lift the cap for that bed or say so in 12.15."
+   },
+   {
+    "title": "The counts that the document gives for fields with side trees 'with the defaults' are not those of the defaults",
+    "file": "docs/model.md",
+    "line": 4029,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "The table 'What was built, once and on one machine, with the defaults', the size of the forest of eye 12 below it (line 4049), the counts of the drawn rows of eye 12 in 12.6 (line 2636) and the sizes in section 8 (line 1087) are of an earlier state of the rules. Whoever builds these fields to check an installation gets other numbers and has to think that the machine or the package is at fault. The pin of the small field in tests/test_retina_capillaries_side_trees.py already contradicts the table.",
+    "evidence": "Built here. Small field of eye 12: 43,879 nodes and 46,150 pieces, which are the numbers of the pin; the table says 44,834 and 47,219. Eye 12, 3 mm at the fovea: 133,370 and 140,641 (document 134,514 and 141,921), 21.0 / 27.3 / 24.3 mm per mm^2 and 3.9 of crowns (document 21.1 / 27.3 / 25.0 and 4.1). Forest of eye 12: 205,057 nodes, 5,742 trees, 13,895 branches, 8 arrivals (document 199,412, 5,429, 13,399, 7). Drawn table: 10,147 rows of 2,836 stems, ends that went 167 / 298 / 2, 438 rows wider (document 10,154 of 2,837, 170 / 300 / 0, 421). With `side_tree_eddy` 0 the rule gives exactly the document's counts of 12.6, so they were taken before the eddies. What 12.6 says of the eleven eyes (1,205 crossings, no pair of one type, edges moved by 33 and 25 um) does hold.",
+    "how_bad": "middling",
+    "mend": "Measure these places again with the defaults of the commit, the two-eye table of the rows of section 3.9 among them (its area of the zone of eye 12 is 0.48 where I read 0.47), or say of which state they are."
+   },
+   {
+    "title": "A quickly fading turn, or eddies at their bounds, pass the door of the parameters and end in a RuntimeError",
+    "file": "src/vivarium_eye_vessels/retina/wiring.py",
+    "line": 1471,
+    "kind": "refusal that is wrong or missing",
+    "what_goes_wrong": "`side_tree_numbers` refuses eddies that shear the tissue by more than 2 mm a mm, but of the turn about the fovea it asks only that the two distances of `side_tree_away_mm` rise. The shear of that turn is about 1.5 x distance x `side_tree_away` over their difference and has no bound. `check_parameters` takes such numbers. Segments between two moved rows then become much longer than `fields.drawn` presumes, which takes a segment only if both of its rows lie within 0.25 mm of the box. A side tree in the box can then have its port on a segment that the box does not have, and the build ends in a RuntimeError ('their ports are no drawn nodes of the box') after the trees of the eye were grown. Veins also come to cross veins, which is the reason why eddies are refused.",
+    "evidence": "Eye 12, each accepted by `check_parameters`. `side_tree_away_mm` (2.0, 2.05): the field of 1 mm at (1.8694, 3.8429) raises the RuntimeError. `side_tree_away` 0.4 with (2.0, 2.1): there is such a border for 122 tree nodes, the field of 1 mm at (-1.3566, -1.5847) raises it, and 5 pairs of veins cross where the defaults have none. Eddies at the bound (1.5, 0.42 mm, 0.8487 mm): the field of 1 mm at (-3.8364, 1.6462) raises it, a rare case (borders within 0.02 mm). With the defaults I found no such border on the eyes 12, 2001, 2002 and 2004; in three of them the nearest came within 0.015 to 0.03 mm of one.",
+    "how_bad": "small",
+    "mend": "Hold the shear of the turn, or of the turn and the eddies together, to the bound that the eddies have. Or let `fields.drawn` take every segment that comes into the widened box, however far away its other row lies."
+   },
+   {
+    "title": "`bridges_edge` does nothing in a field with side trees, and the deep bed loses its capillaries at its inner edge",
+    "file": "src/vivarium_eye_vessels/retina/capillaries.py",
+    "line": 2313,
+    "kind": "wrong result",
+    "what_goes_wrong": "`_capillaries_at_nodes` gives the nodes on the inner edge of a deeper bed `bridges_edge` (8.5) capillaries per mm of edge, and finds these nodes by `Bed.on_edge`. A bed in lines marks no node so (lines.py, line 2221). Since this commit the two deeper beds are laid in lines, so nothing reads the parameter in such a field, without a word. docs/model.md 12.9, the sentence of 12.15 that every other step is that of 12.11 ('the capillaries between beds at hashed nodes') and the docstring of the function still say that the rule holds.",
+    "evidence": "Eye 12, 1 mm at the fovea, capillaries at chosen nodes of the deep bed within 0.1 mm of its inner edge: 2, or 0.5 a mm of edge, with this commit; 11, or 2.6 a mm, with side trees at the commit before; 4.1 a mm without side trees. No node is marked as on the edge, where the commit before had 264 and 120 in the two beds. A field of 0.4 mm at the fovea built with `bridges_edge` 0 and with 8.5 is the same network to the last bit. At the edge of the intermediate bed the count stays about as it was (6.5 against 7.8 a mm), because so little is asked there that nodes are chosen more often.",
+    "how_bad": "small",
+    "mend": "Mark the nodes of a deeper bed in lines that lie at its inner edge, or say at the parameter, in 12.9 and in 12.15 that it is not read with side trees."
+   },
+   {
+    "title": "The parameters say that a1 and v1 are not read with side trees, but they are",
+    "file": "src/vivarium_eye_vessels/retina/bed_params.py",
+    "line": 428,
+    "kind": "document says what is not so",
+    "what_goes_wrong": "The comment on the side trees says that with `side_trees` 1 'none of a1, v1 and v3 is read'. The step that ties bare terminals to a bed runs in every field and takes the lumen of its ties from `a1` and `v1` (`places.bare_terminal_ties`). Whoever changes the two and trusts the comment changes vessels of a field with side trees.",
+    "evidence": "Eye 12, 3 mm at the fovea with side trees: 32 bare terminals are tied, and the ties have 1.22 and 1.42 capillary lumens, which are `a1` and `v1`; one of them lies in what is saved. In the small field of the tests 20 of 22 bare terminals are tied. For `v3` the comment is right: doubling it changed nothing in a field of 0.4 mm.",
+    "how_bad": "small",
+    "mend": "Say that of the three `v3` alone is not read, and that `a1` and `v1` are the lumens of the ties of bare terminals."
+   }
+  ],
+  "read_whole": [
+   "diff of src/vivarium_eye_vessels/retina/capillaries.py",
+   "diff of src/vivarium_eye_vessels/retina/places.py",
+   "diff of src/vivarium_eye_vessels/retina/wiring.py",
+   "diff of src/vivarium_eye_vessels/retina/side_trees.py",
+   "diff of src/vivarium_eye_vessels/retina/interchange.py",
+   "diff of src/vivarium_eye_vessels/retina/doors.py",
+   "diffs of retina/fields.py, layers.py and tissue.py",
+   "src/vivarium_eye_vessels/retina/capillaries.py (the file)",
+   "src/vivarium_eye_vessels/retina/wiring.py (from line 95 to the end)",
+   "src/vivarium_eye_vessels/retina/places.py (the file)",
+   "src/vivarium_eye_vessels/retina/crowns.py",
+   "src/vivarium_eye_vessels/retina/lines.py",
+   "src/vivarium_eye_vessels/retina/bed_params.py",
+   "tests/test_retina_capillaries_corners.py",
+   "tests/test_retina_capillaries_side_trees.py",
+   "diff of tests/test_retina_drawn_table.py",
+   "diff of tests/test_retina_side_trees.py",
+   "docs/model.md, 12.4, 12.5, 12.6, 12.7, 12.9, 12.11 and 12.15"
+  ],
+  "not_read": [
+   "src/vivarium_eye_vessels/retina/side_trees.py outside the diff and the code of paths and ports",
+   "src/vivarium_eye_vessels/retina/interchange.py and doors.py outside the diff",
+   "src/vivarium_eye_vessels/retina/fields.py outside the diff, the drawn vessels and the first half of BedFields",
+   "src/vivarium_eye_vessels/retina/beds.py and nerve_fibre.py",
+   "tests/test_retina_drawn_table.py and tests/test_retina_side_trees.py outside the diff",
+   "the rest of the commit: octa/, vnv/, their tests, README.rst, docs/validation.md and the other sections of docs/model.md beyond single passages",
+   "not run: the test suite, but for tests/test_retina_capillaries_corners.py (23 passed); no field wider than 3 mm was built"
+  ]
+ }
+]

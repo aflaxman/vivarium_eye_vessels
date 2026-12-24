@@ -1,0 +1,1 @@
+{"now": {}, "w10": {"display.background_wide": [0.10, 77.4]}, "w15": {"display.background_wide": [0.15, 77.4]}, "w15t": {"display.background_wide": [0.15, 77.4], "noise.0.scale_per_um": 0.0, "noise.1.scale_per_um": 0.0, "noise.0.scale": 0.045, "noise.1.scale": 0.03}, "flat": {"noise.0.scale_per_um": 0.0, "noise.1.scale_per_um": 0.0, "noise.0.scale": 0.045, "noise.1.scale": 0.03}}

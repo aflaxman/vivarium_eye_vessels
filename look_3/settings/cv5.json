@@ -1,0 +1,11 @@
+{
+ "bm70": {
+  "display.background_most": 0.7
+ },
+ "bm80": {
+  "display.background_most": 0.8
+ },
+ "bm90": {
+  "display.background_most": 0.9
+ }
+}

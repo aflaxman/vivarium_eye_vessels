@@ -23,6 +23,9 @@ same question, with the package work in progress as patches against commit 87426
 A sixth snapshot, 24 December 2026, 17:48 UTC, adds the folder `look_3/`: what was done on that question during the
 day, with the package work in progress as one patch against commit 87426e1 (`look_3/README.md`).
 
+A seventh snapshot, 24 December 2026, 23:05 UTC, adds to `look_3/` the package work that came after commit b4fcbb0,
+as one patch, the trial code of the deep picture with its searches, and three readings (`look_3/README.md`).
+
 Nothing else has
 changed since the third snapshot, of which the rest of this page speaks.
 

@@ -1,0 +1,3 @@
+{"old110": {"p:deep_line_amount": 1.10, "p:deep_edge_rough": 0.0469, "s:deep_edge_lengths": 1.0, "p:deep_edge_farther": 0.0735, "p:deep_line_edge_between_mm": 0.0837},
+ "am110l": {"p:deep_line_amount": 1.10, "p:deep_line_level": 0.30},
+ "am105e": {"p:deep_line_amount": 1.05, "p:deep_line_uneven": 0.15, "p:deep_line_distance_sd": 0.34}}

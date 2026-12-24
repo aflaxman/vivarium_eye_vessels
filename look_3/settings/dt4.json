@@ -1,0 +1,6 @@
+{"A": {"p:deep_line_level": 0.20, "p:deep_line_amount": 1.10},
+ "B": {"p:deep_line_level": 0.10, "p:deep_line_amount": 1.16},
+ "C": {"p:deep_line_level": 0.20, "p:deep_line_amount": 1.10, "p:deep_line_steer": 3.8, "p:deep_line_around": 0.65},
+ "F": {"p:deep_line_level": 0.20, "p:deep_line_amount": 1.10, "p:deep_line_join_share": 0.80, "p:deep_line_left_out": 0.0},
+ "G": {"p:deep_line_level": 0.20, "p:deep_line_amount": 1.10, "c:noise.1.scale": 0.0098, "c:noise.1.scale_per_um": 0.070},
+ "H": {"p:deep_line_level": 0.0, "p:deep_line_amount": 1.24, "p:deep_line_steer": 3.8}}

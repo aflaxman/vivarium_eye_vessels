@@ -1,0 +1,70 @@
+diff -r -x __pycache__ src_u/vivarium_eye_vessels/octa/acquire.py src_x/vivarium_eye_vessels/octa/acquire.py
+1780a1781,1796
+> import os as _os
+> 
+> LOSS = float(_os.environ.get("LOSS", "0"))
+> VEIL = VEIL_2 = (0.0, 2.0, 0.0, 1.0)  # weight in V, sigma in pixels, least of A/V, power
+> LOSS_PX = 0.0
+> VEIL_CV = 0.0  # spread of the grain of the veil over its mean
+> 
+> 
+> def _normal_scores(u):
+>     from scipy.special import ndtri
+>     return ndtri(np.clip(np.asarray(u, float), 1e-6, 1 - 1e-6))
+> 
+> 
+> PIT = (0.0, 20.0)  # so much more noise of a deeper slab where it lies at the inner surface, um over which that fades
+> 
+> 
+1838a1855
+>     aboves: dict[str, list[np.ndarray]] = {name: [] for name in with_tail}
+1857a1875,1878
+>         if (LOSS > 0 or VEIL[0] > 0 or VEIL_2[0] > 0) and with_tail:
+>             over = project(scene, sampled, seed, volume, speckle_cv, with_tail, above=True)
+>             for name in with_tail:
+>                 aboves[name].append(_dimmed(over.flow[name] * of_flow, left))
+1874a1896,1901
+>     if PIT[0] > 0:
+>         surface = compose._inner_surface(scene)
+>         for name in with_tail:
+>             deep = np.maximum(scene.slabs[name].top_um - surface, 0.0)
+>             with np.errstate(under="ignore"):
+>                 noise[name] = noise[name] * (1.0 + PIT[0] * np.exp(-deep / PIT[1]))
+1878a1906,1912
+>         if LOSS > 0 and name in with_tail and preset.slabs[name].removal:
+>             of_upper = np.minimum(merged(aboves[name], preset.smooth_px) / unit, 1.0)
+>             if LOSS_PX > 0:
+>                 with np.errstate(under="ignore"):
+>                     of_upper = ndimage.gaussian_filter(of_upper, LOSS_PX, mode="nearest")
+>             lost = 1.0 - LOSS * of_upper
+>             flow, noise[name] = flow * lost, noise[name] * lost
+1882a1917,1926
+>         for weight_v, sigma, least, power in (VEIL, VEIL_2):
+>             if weight_v > 0 and name in with_tail and preset.slabs[name].removal:
+>                 of_upper = np.minimum(merged(aboves[name], preset.smooth_px) / unit, 1.0)
+>                 with np.errstate(under="ignore"):
+>                     if sigma > 0:
+>                         of_upper = ndimage.gaussian_filter(of_upper, sigma, mode="nearest")
+>                     veil = weight_v * unit * (np.maximum(of_upper - least, 0.0) / (1.0 - least)) ** power
+>                 if VEIL_CV > 0:
+>                     veil = veil * np.maximum(1.0 + VEIL_CV * _normal_scores(fields[-1]), 0.0)
+>                 shown = shown + veil
+diff -r -x __pycache__ src_u/vivarium_eye_vessels/retina/capillaries.py src_x/vivarium_eye_vessels/retina/capillaries.py
+1938a1939,1941
+> MIDDLE_EDGE = 0.0  # mm that the lines of the intermediate bed begin outside its inner edge
+> 
+> 
+1949a1953,1954
+>     if label == _INTERMEDIATE and MIDDLE_EDGE != 0.0:
+>         return lambda x, y: outside(x, y) - MIDDLE_EDGE
+diff -r -x __pycache__ src_u/vivarium_eye_vessels/retina/lines.py src_x/vivarium_eye_vessels/retina/lines.py
+2070a2071,2073
+> FADE = None  # least share of the lumen at the inner edge, mm, so much more round it, mm
+> 
+> 
+2197a2201,2205
+>         if FADE is not None and bed == 3 and outside is not None:
+>             least, over, more, more_over = FADE
+>             far = np.maximum(outside(0.5 * (whole.x[whole.a] + whole.x[whole.b]), 0.5 * (whole.y[whole.a] + whole.y[whole.b])), 0.0)
+>             factor = (1.0 + more * np.exp(-((far / more_over) ** 2))) * (1.0 - (1.0 - least) * np.exp(-((far / over) ** 2)))
+>             pieces.radius[len(places.links):] *= factor[len(places.links):]

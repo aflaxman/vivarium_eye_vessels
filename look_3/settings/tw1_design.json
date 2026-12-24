@@ -1,0 +1,242 @@
+{
+ "design": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/look2p/deep_design10.json",
+ "eyes": [
+  "2001",
+  "2005",
+  "6001",
+  "2003",
+  "12",
+  "2007"
+ ],
+ "nets": 5,
+ "cameras": 4,
+ "net": {
+  "p:crown_arms": [
+   6.0,
+   11.0
+  ],
+  "p:crown_long": 0.226,
+  "p:crown_trunks": 0.492,
+  "p:crown_trunk": [
+   0.0811,
+   0.26
+  ],
+  "p:crown_clear": 0.0302,
+  "p:crown_wander_deg": 11.2,
+  "p:crown_lumen": 0.92,
+  "p:crown_more": 0.718,
+  "p:crown_trunk_lumen": 1.85,
+  "p:crown_unequal": 0.436,
+  "p:crown_fans": 0.446,
+  "p:crown_bend_deg": 32.5,
+  "p:crown_venule": 2.08,
+  "p:deep_line_amount": 1.1,
+  "p:deep_line_uneven": 0.211,
+  "p:deep_line_distance_sd": 0.381,
+  "p:deep_line_level": 0.376,
+  "p:deep_line_steer": 2.78,
+  "p:deep_line_steer_wall": 1.93,
+  "p:deep_line_smooth": 0.113,
+  "p:deep_line_wander_deg": 19.2,
+  "p:deep_line_wander_lengths": [
+   0.292,
+   0.65
+  ],
+  "p:deep_line_wiggle_deg": 20.8,
+  "p:deep_line_around": 0.438,
+  "p:deep_line_left_out": 0.00451,
+  "p:deep_line_join_share": 0.605,
+  "p:deep_line_join_mm": 0.0476,
+  "p:deep_line_tip_mm": 0.0877,
+  "p:deep_edge_farther": 0.095,
+  "p:deep_edge_rough": 0.07,
+  "p:deep_line_edge_level": 0.22,
+  "p:deep_line_edge_between": 0.09,
+  "p:deep_line_edge_between_mm": 0.18,
+  "p:deep_line_lumen": 0.87,
+  "p:deep_line_lumen_sd": 0.225,
+  "p:deep_line_lean": 1.16,
+  "p:deep_line_edge_lumen": 0.184,
+  "p:deep_line_edge_lumen_mm": 0.207,
+  "p:deep_patch_sd": 0.101,
+  "p:deep_patch_lengths": [
+   0.448,
+   1.12
+  ],
+  "p:crown_fork_again": 0.568,
+  "p:deep_edge_lengths": [
+   0.35,
+   1.19
+  ]
+ },
+ "camera": {
+  "veil": 0.18973377814330772,
+  "veil_px": 2.3,
+  "veil_c": 0.37181048260124416,
+  "loss": 0.4989720511672539,
+  "n1_off": -0.0013632027033699378,
+  "n1_30": 0.027986127563747125,
+  "n1_g": 0.058811170012638504,
+  "gain": 0.9423493167976654,
+  "fast": 0.711,
+  "slow": 0.532,
+  "residue": 0.064,
+  "pit": 0.0
+ },
+ "vary": {
+  "A:middle_line_amount": [
+   "log",
+   1.75,
+   0.17,
+   1.0,
+   3.2
+  ],
+  "A:deep_line_lumen": [
+   "log",
+   0.87,
+   0.08,
+   0.68,
+   1.15
+  ],
+  "p:deep_line_amount": [
+   "log",
+   1.2,
+   0.13,
+   0.82,
+   1.85
+  ],
+  "p:deep_edge_farther": [
+   "lin",
+   0.15,
+   0.045,
+   0.03,
+   0.3
+  ],
+  "p:deep_edge_rough": [
+   "lin",
+   0.085,
+   0.03,
+   0.0,
+   0.17
+  ],
+  "p:deep_line_edge_lumen": [
+   "lin",
+   0.13,
+   0.09,
+   0.0,
+   0.42
+  ],
+  "p:deep_line_lumen": [
+   "log",
+   0.88,
+   0.06,
+   0.7,
+   1.12
+  ],
+  "p:deep_line_lumen_sd": [
+   "log",
+   0.2,
+   0.25,
+   0.09,
+   0.42
+  ],
+  "p:deep_line_uneven": [
+   "log",
+   0.19,
+   0.13,
+   0.11,
+   0.32
+  ],
+  "p:deep_line_level": [
+   "lin",
+   0.3,
+   0.09,
+   0.0,
+   0.6
+  ],
+  "P:deep_line_lumen_along": [
+   "lin",
+   0.05,
+   0.04,
+   0.0,
+   0.15
+  ],
+  "p:deep_line_join_share": [
+   "lin",
+   0.66,
+   0.08,
+   0.4,
+   0.95
+  ],
+  "p:deep_line_wiggle_deg": [
+   "log",
+   20.8,
+   0.15,
+   12.0,
+   34.0
+  ],
+  "p:crown_long": [
+   "log",
+   0.226,
+   0.12,
+   0.14,
+   0.36
+  ],
+  "x:top": [
+   "log",
+   23.0,
+   0.2,
+   14.0,
+   40.0
+  ],
+  "x:gain": [
+   "log",
+   0.9,
+   0.1,
+   0.6,
+   1.3
+  ],
+  "x:n1_30": [
+   "log",
+   0.0265,
+   0.15,
+   0.014,
+   0.05
+  ],
+  "x:n1_off": [
+   "lin",
+   -0.002,
+   0.008,
+   -0.04,
+   0.02
+  ],
+  "x:n1_g": [
+   "log",
+   0.055,
+   0.35,
+   0.01,
+   0.18
+  ],
+  "x:loss": [
+   "lin",
+   0.46,
+   0.1,
+   0.1,
+   0.8
+  ],
+  "x:veil": [
+   "log",
+   0.18,
+   0.25,
+   0.06,
+   0.5
+  ],
+  "x:veil_c": [
+   "lin",
+   0.34,
+   0.09,
+   0.05,
+   0.6
+  ]
+ }
+}

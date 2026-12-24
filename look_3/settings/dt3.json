@@ -1,0 +1,7 @@
+{"even": {"p:deep_line_uneven": 0.10, "p:deep_line_distance_sd": 0.30},
+ "lev": {"p:deep_line_level": 0.10},
+ "evlev": {"p:deep_line_uneven": 0.10, "p:deep_line_distance_sd": 0.30, "p:deep_line_level": 0.10},
+ "evam": {"p:deep_line_uneven": 0.10, "p:deep_line_distance_sd": 0.30, "p:deep_line_level": 0.10, "p:deep_line_amount": 1.12},
+ "loc": {"c:display.local_background": [0.729, 9.64]},
+ "along": {"P:deep_line_lumen_along": 0.14, "P:deep_line_lumen_tie": 0.75},
+ "noi": {"c:noise.1.scale": 0.0165, "c:noise.1.scale_per_um": 0.0455}}

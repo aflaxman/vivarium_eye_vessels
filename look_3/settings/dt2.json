@@ -1,0 +1,4 @@
+{"thin2": {"p:crown_trunk_lumen": 1.30, "p:crown_venule": 1.30, "p:crown_more": 0.30},
+ "med1": {"p:crown_trunk_lumen": 1.30, "p:crown_venule": 1.30, "p:crown_more": 0.30, "p:crown_arms": 12.0, "p:crown_fork_again": 0.30, "p:crown_long": 0.28, "p:crown_trunks": 0.30},
+ "med2": {"p:crown_trunk_lumen": 1.30, "p:crown_venule": 1.30, "p:crown_more": 0.30, "p:crown_arms": 13.0, "p:crown_fork_again": 0.20, "p:crown_long": 0.30, "p:crown_trunks": 0.30, "p:crown_clear": 0.024, "P:crown_fork": [0.45, 0.85], "P:crown_fork_deg": [16.0, 30.0]},
+ "med3": {"p:crown_trunk_lumen": 1.30, "p:crown_venule": 1.30, "p:crown_more": 0.30, "p:crown_arms": 13.0, "p:crown_fork_again": 0.20, "p:crown_long": 0.24, "p:crown_trunks": 0.15, "p:crown_clear": 0.024, "P:crown_fork": [0.45, 0.85], "P:crown_fork_deg": [16.0, 30.0], "p:crown_unequal": 0.25}}

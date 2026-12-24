@@ -1,0 +1,1 @@
+{"c": {}, "thin": {"p:crown_trunk_lumen": 1.40, "p:crown_venule": 1.50}, "arms": {"p:crown_arms": 11.0}, "nopatch": {"p:deep_patch_sd": 0.0}, "rough": {"p:deep_edge_rough": 0.11, "s:deep_edge_lengths": 0.45}, "am110": {"p:deep_line_amount": 1.10}, "join": {"p:deep_line_join_share": 0.90, "p:deep_line_left_out": 0.0}, "long": {"p:crown_long": 0.30}}

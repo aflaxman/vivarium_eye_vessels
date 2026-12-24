@@ -7,15 +7,20 @@ from PIL import Image
 from whole_camera import camera_of, pictures
 from numbers14 import as_print
 from fit14_parts import plain
+from vivarium_eye_vessels.octa import acquire as _acquire
 
 
 def camera_places(x):
     """The places of the camera from the settings of a run."""
     d = {}
-    d["display.white"] = x["white"]; d["display.local_background"] = [x["local"], x["local_um"]]; d["display.background_wide"] = [x["wide"], x["wide_um"]]
-    d["noise.0.scale_per_um"] = x["n0_g"]; d["noise.0.scale"] = x["n0_28"] / (1 + 28 * x["n0_g"]); d["noise.0.offset"] = x["n0_off"]
-    d["noise.1.scale_per_um"] = x["n1_g"]; d["noise.1.scale"] = x["n1_30"] / (1 + 30 * x["n1_g"]); d["noise.1.offset"] = x["n1_off"]; d["noise.1.corr_fast_px"] = x["n1_fast"]; d["noise.1.corr_slow_px"] = x["n1_slow"]; d["slabs.deep.gain"] = x["deep_gain"]
-    return {k: float(v) if not isinstance(v, list) else [float(q) for q in v] for k, v in d.items()}
+    if "white" in x: d["display.white"] = x["white"]
+    if "local" in x: d["display.local_background"] = [x["local"], x["local_um"]]
+    if "wide" in x: d["display.background_wide"] = [x["wide"], x["wide_um"]]
+    if "n0_g" in x: d["noise.0.scale_per_um"] = x["n0_g"]; d["noise.0.scale"] = x["n0_28"] / (1 + 28 * x["n0_g"]); d["noise.0.offset"] = x["n0_off"]
+    if "n1_g" in x: d["noise.1.scale_per_um"] = x["n1_g"]; d["noise.1.scale"] = x["n1_30"] / (1 + 30 * x["n1_g"]); d["noise.1.offset"] = x["n1_off"]; d["noise.1.corr_fast_px"] = x["n1_fast"]; d["noise.1.corr_slow_px"] = x["n1_slow"]; d["slabs.deep.gain"] = x["deep_gain"]
+    if "residue" in x: d["removal_residue"] = x["residue"]
+    if "top" in x: d["slabs.deep.top"] = ["ZEISS_IPL", -x["top"]]; d["noise.1.top"] = ["ZEISS_IPL", -x["top"]]
+    return {k: float(v) if not isinstance(v, list) else [q if isinstance(q, str) else float(q) for q in v] for k, v in d.items()}
 
 
 def base_camera():
@@ -33,5 +38,5 @@ if __name__ == "__main__":
         e = design["eyes"][k % len(design["eyes"])]; f = out / f"r{k}_{e}.png"
         if f.with_name(f.stem + "_deep.png").exists(): continue
         if e not in kept: kept.clear(); gc.collect(); kept[e] = pickle.load(open(nets / f"{prefix}_{e}.pkl", "rb"))
-        x = drawn(design, k); pics = pictures(kept[e], camera_of({**base_camera(), **camera_places(x)}), 7000 + int(e)); f.with_suffix(".x.txt").write_text(json.dumps(x))
+        x = drawn(design, k); _acquire.LOSS = x.get("loss", float(os.environ.get("LOSS", "0"))); pics = pictures(kept[e], camera_of({**base_camera(), **camera_places(x)}), 7000 + int(e)); f.with_suffix(".x.txt").write_text(json.dumps(x))
         Image.fromarray(as_print(pics["superficial"])).save(f); Image.fromarray(as_print(pics["deep"])).save(f.with_name(f.stem + "_deep.png")); print(k, e, flush=True)

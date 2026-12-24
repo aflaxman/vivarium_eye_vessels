@@ -1,0 +1,1 @@
+{"b": {"noise.1.scale_per_um": 0.0455, "noise.1.scale": 0.0125, "noise.1.offset": -0.00269, "noise.1.corr_fast_px": 0.721, "noise.1.corr_slow_px": 0.57, "slabs.deep.gain": 0.944, "removal_residue": 0.0639, "slabs.deep.top": ["ZEISS_IPL", -15.2], "noise.1.top": ["ZEISS_IPL", -15.2]}}

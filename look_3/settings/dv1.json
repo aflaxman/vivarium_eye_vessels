@@ -1,0 +1,1 @@
+{"V0": {"p:deep_line_amount": 1.1, "x:top": 30.0}, "V1": {"p:deep_line_amount": 1.1, "x:top": 30.0, "middle_edge": 0.3}, "V2": {"p:deep_line_amount": 0.85, "x:top": 30.0, "middle_edge": 0.3, "above": {"middle_line_amount": 1.0}}, "V3": {"p:deep_line_amount": 0.95, "x:top": 22.0, "middle_edge": 0.3, "above": {"middle_line_amount": 1.3}}}

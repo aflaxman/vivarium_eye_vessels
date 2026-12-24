@@ -1,0 +1,23 @@
+{
+ "as": {},
+ "bm10": {
+  "display.background_most": 1.0
+ },
+ "bm14": {
+  "display.background_most": 1.4
+ },
+ "r7": {
+  "display.local_background.1": 7.0
+ },
+ "r7a8": {
+  "display.local_background.1": 7.0,
+  "display.local_background.0": 0.8
+ },
+ "bw10": {
+  "display.background_wide.0": 0.1
+ },
+ "bm14w": {
+  "display.background_most": 1.4,
+  "display.white": 0.29
+ }
+}

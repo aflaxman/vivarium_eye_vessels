@@ -1,0 +1,5 @@
+{"base": {"p:deep_line_amount": 1.10},
+ "R130": {"p:deep_line_amount": 1.30, "p:deep_line_uneven": 0.12, "p:deep_line_distance_sd": 0.29, "p:deep_line_level": 0.0, "P:deep_line_lumen_along": 0.14, "P:deep_line_lumen_tie": 0.75, "p:deep_line_join_share": 0.85},
+ "R145": {"p:deep_line_amount": 1.45, "p:deep_line_uneven": 0.12, "p:deep_line_distance_sd": 0.29, "p:deep_line_level": 0.0, "P:deep_line_lumen_along": 0.14, "P:deep_line_lumen_tie": 0.75, "p:deep_line_join_share": 0.85},
+ "R145g": {"p:deep_line_amount": 1.45, "p:deep_line_uneven": 0.12, "p:deep_line_distance_sd": 0.29, "p:deep_line_level": 0.0, "P:deep_line_lumen_along": 0.14, "P:deep_line_lumen_tie": 0.75, "p:deep_line_join_share": 0.85, "c:noise.1.scale": 0.0105, "c:noise.1.scale_per_um": 0.075, "c:noise.1.offset": 0.004},
+ "R160g": {"p:deep_line_amount": 1.60, "p:deep_line_uneven": 0.12, "p:deep_line_distance_sd": 0.29, "p:deep_line_level": 0.0, "P:deep_line_lumen_along": 0.14, "P:deep_line_lumen_tie": 0.75, "p:deep_line_join_share": 0.85, "c:noise.1.scale": 0.0105, "c:noise.1.scale_per_um": 0.075, "c:noise.1.offset": 0.004}}

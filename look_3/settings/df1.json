@@ -1,0 +1,1 @@
+{"f1": {"p:deep_line_edge_lumen": 0.0, "fade": [1.0, 0.1, 0.18, 0.4]}, "f2": {"p:deep_line_edge_lumen": 0.0, "p:deep_edge_farther": 0.14, "fade": [0.55, 0.12, 0.2, 0.45]}, "f3": {"p:deep_line_lumen_sd": 0.27}, "f4": {"p:crown_long": 0.3, "p:crown_trunk_lumen": 2.1}, "f5": {"p:deep_line_wiggle_deg": 14.0, "P:deep_line_lumen_along": 0.1}}

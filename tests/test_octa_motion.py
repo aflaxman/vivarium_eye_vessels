@@ -779,8 +779,8 @@ def test_the_steps_that_the_a_scans_read_are_longer_than_those_of_the_plan() -> 
     numbers over a pixel do: sqrt(step^2 + pixel^2 / 6), within 2 % for steps of 0.4 to 2
     fine pixels on three patterns. Of a shorter step the A-scans read less than that,
     because most rows then lie where their neighbour does. So a scan with half the motion
-    does not read half the steps, and the head of the module has what is read of the drift
-    of ``plex_3mm_matched`` at three settings."""
+    does not read half the steps, and the head of the module has what is read of a drift
+    of 2 um on the pattern of a PLEX Elite at 3 mm at three settings."""
 
     def planned_and_read(device: Preset, amount: float) -> tuple[float, float]:
         """The step along either axis over 40 seeds, um, root mean square, in the plan of
@@ -818,12 +818,12 @@ def test_the_steps_that_the_a_scans_read_are_longer_than_those_of_the_plan() -> 
         planned, read = planned_and_read(with_drift(device, 0.1 * fine_um), 1.0)
         assert planned < read < 0.75 * math.sqrt(planned**2 + fine_um**2 / 6.0)
 
-    matched = calm("plex_3mm_matched")
-    at = {amount: planned_and_read(matched, amount) for amount in (1.0, 0.5, 0.25)}
+    drifting = with_drift(calm("plex_3mm"), 2.0, 0.0, 0.02)
+    at = {amount: planned_and_read(drifting, amount) for amount in (1.0, 0.5, 0.25)}
     assert at[0.5][1] > 0.6 * at[1.0][1] and at[0.25][1] > 0.4 * at[1.0][1]
     head = " ".join((motion.__doc__ or "").split())
     told = re.search(
-        r"The nominal scan of ``plex_3mm_matched``, whose fine pixel is 2\.5 um, reads steps "
+        r"With a fine pixel of 2\.5 um a nominal scan under a drift of 2\.0 um reads steps "
         r"of ([\d.]+) um where the plan has ([\d.]+) um, ([\d.]+) um where half the "
         r"``motion`` plans ([\d.]+) um, and ([\d.]+) um at a quarter, where the plan has "
         r"([\d.]+) um\.",

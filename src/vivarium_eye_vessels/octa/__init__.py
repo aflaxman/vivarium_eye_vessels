@@ -10,24 +10,24 @@ that retina. The package has no Vivarium dependency.
 - :mod:`~vivarium_eye_vessels.octa.presets` holds a device, its scan pattern and its
   export software as numbers: the frozen record ``Preset``, the seven presets of
   ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm, and last
-  ``plex_3mm_matched``, the PLEX Elite at 3 mm with some numbers of a search outside the
-  package, which matched them to published pictures together with the vessels that the
-  package builds with side trees), and for every number of every preset where it comes
-  from (``EVIDENCE``). ``preset(name, **changes)`` gives a preset with fields replaced.
-  None of the presets is fitted yet: their numbers are published values, assumptions and
-  start values. A preset also has forms, rules of the chain between which the evidence
-  has not decided: the law of one look (``LOOK_LAWS``) with the pairs of repeats that a
-  look is the mean of, the rule by which a lumen has its looks (``LOOKS_RULES``), a
-  speckle that is correlated along depth, a tail whose weight rises with the calibre and
-  a static noise that grows with the tissue. Every preset keeps the forms with which its
-  numbers were set, and no form is changed alone. Five more forms are off unless a
-  preset has them, and only ``plex_3mm_matched`` has: a local background of the picture
-  held at a level (``background_most`` of a ``Display``), a second background over a
-  wider reach (``background_wide``), the gaps of thin vessels in which no red cell
-  passed (a record ``Gaps``), the fade of a slab towards its bottom (``fade`` of a
-  ``SlabRule``) and a drift of the eye, which lays every B-scan a little aside of the
-  one before it (``drift_um``, ``drift_even`` and ``drift_back`` of a ``Motion``). A
-  form of these five that is off leaves every array as it is, and has no evidence.
+  ``plex_3mm_matched``, the PLEX Elite at 3 mm with some numbers of two searches outside
+  the package, which matched them to published pictures of the superficial and of the
+  deep slab together with the vessels that the package builds with side trees), and for
+  every number of every preset where it comes from (``EVIDENCE``). ``preset(name,
+  **changes)`` gives a preset with fields replaced. None of the presets is fitted yet:
+  their numbers are published values, assumptions and start values. A preset also has
+  forms, rules of the chain between which the evidence has not decided: the law of one
+  look (``LOOK_LAWS``) with the pairs of repeats that a look is the mean of, the rule by
+  which a lumen has its looks (``LOOKS_RULES``), a speckle that is correlated along
+  depth, a tail whose weight rises with the calibre and a static noise that grows with
+  the tissue. Every preset keeps the forms with which its numbers were set, and no form
+  is changed alone. Four more forms are off unless a preset has them, and only
+  ``plex_3mm_matched`` has: a local background of the picture held at a level
+  (``background_most`` of a ``Display``), a second background over a wider reach
+  (``background_wide``), the gaps of thin vessels in which no red cell passed (a record
+  ``Gaps``) and a drift of the eye, which lays every B-scan a little aside of the one
+  before it (``drift_um``, ``drift_even`` and ``drift_back`` of a ``Motion``). A form of
+  these four that is off leaves every array as it is, and has no evidence.
   ``FORMS`` is the one list of the forms, with what each is and the value with which it
   is off, and ``forms_of(preset)`` gives those of a preset. ``looks_gain`` is the
   expected largest of some looks and ``plateau_gain(preset, speckle)`` the unit V of a
@@ -54,7 +54,10 @@ that retina. The package has no Vivarium dependency.
   the Zeiss software, by which the PLEX Elite presets cut: ``ZEISS_OPL`` lies 110 um
   above the surface fitted to the pigment epithelium (``RPE``), and ``ZEISS_IPL`` below
   the inner surface by 0.7 of the thickness from ``ILM`` to ``ZEISS_OPL``, which is 0.7
-  of the depth of ``ZEISS_OPL`` where the inner surface lies at depth 0.
+  of the depth of ``ZEISS_OPL`` where the inner surface lies at depth 0. One slab of one
+  preset is cut otherwise: the superficial slab of ``plex_3mm_matched`` ends by a border
+  of the layers (``IPL_INL``), which lies less deep, so that tissue lies between it and
+  the deep slab of that preset which neither shows.
 - :mod:`~vivarium_eye_vessels.octa.raster` draws the straight pieces of a network on a
   grid, with numpy alone: how much of every pixel lies over lumen in every depth cell of
   5 um, how much of that is moving blood, and the looks that the lumen has there by one
@@ -195,9 +198,8 @@ that retina. The package has no Vivarium dependency.
   the device removes projections, what is left of the tail of the vessels above; what a
   vessel is expected to show is its flow less what the reflectance of the scan, a dark
   line and a blink take of it. The labels ask the composition for all three. Where a
-  preset has gaps or a slab a fade, what a vessel is expected to show is less what they
-  take of it, the gaps in the mean of all scans: where the gaps of one scan lie is in no
-  label.
+  preset has gaps, what a vessel is expected to show is less what they take of it in the
+  mean of all scans: where the gaps of one scan lie is in no label.
 - :mod:`~vivarium_eye_vessels.octa.tubes` holds the rule of the truth in depth and
   nothing else. A piece of vessel is every point within its lumen radius of the
   straight line between its two nodes, and the lumen of a network is the union of its

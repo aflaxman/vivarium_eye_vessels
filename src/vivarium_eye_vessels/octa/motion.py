@@ -71,9 +71,9 @@ displacement takes that array and nothing else of a plan. So the steps of a drif
 the A-scans read are not those of the plan: rounded to whole fine pixels, the step from
 one B-scan to the next has the root mean square sqrt(step^2 + pixel^2 / 6) for a step of
 0.4 fine pixels or more, and less than that formula for a shorter one, down to nothing.
-The nominal scan of ``plex_3mm_matched``, whose fine pixel is 2.5 um, reads steps of 2.23
-um where the plan has 1.97 um, 1.41 um where half the ``motion`` plans 0.99 um, and 1.00
-um at a quarter, where the plan has 0.49 um.
+With a fine pixel of 2.5 um a nominal scan under a drift of 2.0 um reads steps of 2.25 um
+where the plan has 2.00 um, 1.42 um where half the ``motion`` plans 1.00 um, and 1.00 um
+at a quarter, where the plan has 0.50 um.
 
 **The reach** (:func:`reach_px`). The fine grid of a scene ends eight A-scans beyond the
 field, and beyond it a beam finds nothing. A displaced A-scan must still have all of its

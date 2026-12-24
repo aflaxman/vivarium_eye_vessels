@@ -42,6 +42,12 @@ afterwards: ``cut_by_node`` gives the tree nodes that lie in a box. It grows in 
    drawn vessels send branches, and a branch of the filling parts into two at its end. They
    run in classes of planned length, the longest first, and send branches of their own.
 
+**Where a branch leaves.** Along a vessel a place is drawn for every branch. A branch at the
+side of a drawn vessel, of the filling or of the power law, and one of the filling that leaves
+another of the filling look about that place for a bend (``bend_within``): they leave where the
+vessel turns most away from their side, so on the outer side of a bend. On a straight stretch
+they leave at the place itself. Every other branch leaves its host at the place that was drawn.
+
 **What stands already** is looked up in two rasters over the box. One has cells of 10 um and
 holds how far the middle of each lies beyond the nearest wall of the drawn vessels, whose axes
 are places 6 um apart or less; it is read linear between the middles. The nearest wall is not
@@ -133,6 +139,8 @@ _ANY_BEND = 9.0
 # it is this near to the outline (mm).
 _CURVE_TO_THE_CENTRE = 0.5
 _FREE_TO_BEND = 0.05
+# No branch of the filling leaves another at a step before this one.
+_FIRST_STEP_WITH_A_PORT = 4
 # A branch of the filling that may come up to a wall may become so many times as long as it
 # was planned, and ends where its next step would lie nearer to the wall than this (mm).
 _GOES_ON_BY = 1.6
@@ -141,6 +149,14 @@ _AT_THE_WALL = 0.010
 # branch had left over which it is planned; and mm, the shortest that one is planned.
 _ARMS = ((1, 0.80, 1.15), (-1, 0.45, 0.95))
 _LEAST_ARM = 0.045
+# A branch that looks for a bend asks so many places, evenly spread over ``bend_within`` to
+# either side of its own. mm: the turn of a vessel at a place is that between the straight way
+# to it from so far before it and the straight way on to so far beyond it. And radians: what a
+# place loses by lying as far from that of the branch as it may, and by its share if it is
+# nearer, so that a branch does not leave its place for next to no turn.
+_PLACES_ASKED = 9
+_A_BEND = 0.06
+_OFF_ITS_PLACE = 0.03
 # Two branches at the two sides of a drawn vessel face each other below this share of
 # ``every`` along it.
 _FACING = 0.22
@@ -188,8 +204,9 @@ class Rule:
     names it and whatever kind of number it comes as: what is no finite number, a whole
     number beyond every 64-bit number among it; a length that is not above 0 where it has
     to be; a share outside 0 to 1 and an angle outside 0 to 180 degrees; two numbers that
-    belong together and stand the wrong way round; a length of a branch of more than 1,000
-    steps; a distance from branch to branch below a step; a curve of a longest branch that
+    belong together and stand the wrong way round; a length of a branch, or of the stretch on
+    which it looks for a bend, of more than 1,000 steps; a distance from branch to branch
+    below a step; a curve of a longest branch that
     is tighter than a step or than that of a shortest one, and arms at the end of the
     filling that are planned shorter than a shortest branch, where the number is not the 0
     that switches the one or the other off; a clearance of more than 0.5 mm; more than
@@ -213,6 +230,7 @@ class Rule:
     leave_long: float = 38.8  # the angle to its vessel at which a longest branch leaves
     leave_short: float = 67.1  # and at which a shortest does
     leave_sd: float = 9.0  # spread of that angle
+    bend_within: float = 0.08  # how far from its place a branch looks for a bend; 0: not
     wind: float = 10.0  # spread of the bend that a step adds, of a shortest branch
     wind_long: float = 0.66  # share of that which a longest branch has
     wind_kept: float = 0.72  # share of the last bend that a step keeps
@@ -368,8 +386,9 @@ _ASCENDING = (
     ("end_lumen", "widest"),
     ("rim_from_low", "rim_from_high"),
 )
-# Lengths that a branch can run, and distances from branch to branch.
+# Lengths that a branch can run, and distances from branch to branch and to a bend.
 _LENGTHS_OF_BRANCHES = (
+    "bend_within",
     "longest",
     "fill_long",
     "fill_fan",
@@ -752,6 +771,21 @@ def _wrapped(angle: np.ndarray) -> np.ndarray:
     return np.arctan2(np.sin(angle), np.cos(angle))
 
 
+def _worth_leaving_at(
+    before: np.ndarray, at: np.ndarray, beyond: np.ndarray, side: int, off: float
+) -> np.ndarray:
+    """What places (n, 2) are worth to branches of a side (1 left, -1 right) that look for a
+    bend to leave from, radians: by how much the vessel turns away from the side at each,
+    between the way to it from the place ``before`` and the way on to the one ``beyond``, less
+    what it loses by lying ``off`` from the place of the branch, a share of the farthest that
+    it may. Where one of the two ways has no length, as at the end of a vessel, it does not
+    turn."""
+    came, goes = at - before, beyond - at
+    across = came[:, 0] * goes[:, 1] - came[:, 1] * goes[:, 0]
+    turn = np.arctan2(across, (came * goes).sum(axis=1))
+    return -side * turn - _OFF_ITS_PLACE * abs(off)
+
+
 def _signed(size: float, least: float, most: float) -> float:
     """An angle with its sign, held between two sizes given in degrees; one of 0 counts as
     turned to the left."""
@@ -858,6 +892,7 @@ class _Paths:
 
     def __init__(self, vessels: _Vessels, key: np.uint64, *more: int) -> None:
         self._by, tops, self._begin, self._end = vessels.paths()
+        self._xy = vessels.xy
         self._far = vessels.far[self._by]
         self.length = self._far[self._end - 1]
         cells = tissue.cell_names(vessels.xy[tops, 0], vessels.xy[tops, 1])
@@ -874,6 +909,28 @@ class _Paths:
                 before, high, middle
             )
         return self._by[low]
+
+    def at_a_bend(
+        self, path: np.ndarray, way: np.ndarray, side: int, within: float
+    ) -> np.ndarray:
+        """The node of a path at which a branch of a side (1 left, -1 right) leaves whose
+        place lies ``way`` mm from the top: of the places asked within ``within`` mm of that
+        the one that is worth most (:func:`_worth_leaving_at`). With 0 it is that place."""
+        if not within or not len(path):
+            return self.node_at(path, way)
+
+        def place(to: np.ndarray) -> np.ndarray:
+            """The nodes of the paths so far from their tops, or at their ends."""
+            return self._xy[self.node_at(path, np.clip(to, 0.0, self.length[path]))]
+
+        best, most = way, np.full(len(way), -np.inf)
+        for off in np.linspace(-1.0, 1.0, _PLACES_ASKED):
+            to = np.clip(way + off * within, 0.0, self.length[path])
+            worth = _worth_leaving_at(
+                place(to - _A_BEND), place(to), place(to + _A_BEND), side, off
+            )
+            best, most = np.where(worth > most, to, best), np.maximum(worth, most)
+        return self.node_at(path, best)
 
 
 class _Raster:
@@ -1511,8 +1568,9 @@ class _Growth:
 
         From one branch of a side to the next lie ``every`` mm times the root of the lumen
         over 20 um (held between 14 and 34 um), times a factor of its own (``uneven``, held
-        between 0.25 and 3), the first a share of that from the top. Of two branches of the
-        two sides that lie nearer than 0.22 of ``every`` along the path the later goes. A
+        between 0.25 and 3), the first a share of that from the top. About each of these
+        places a branch looks for a bend to leave from (``bend_within``). Of two branches of
+        the two sides that leave nearer than 0.22 of ``every`` along the path the later goes. A
         branch begins 1 um outside the wall of its vessel and is planned up to
         ``per_lumen`` lumens long."""
         d, r = self.vessels, self.rule
@@ -1532,7 +1590,7 @@ class _Growth:
                 way[live] += gap
                 live = live[way[live] < paths.length[live]]
                 if len(live):
-                    node = paths.node_at(live, way[live])
+                    node = paths.at_a_bend(live, way[live], side, r.bend_within)
                     same = np.ones(len(live), dtype=np.int64)
                     found.append(np.column_stack([live, node, side * same, number * same]))
                 number += 1
@@ -1632,7 +1690,8 @@ class _Growth:
     def _ports_of_the_filling(self, low: float, high: float, number: int) -> _Filling:
         """Where branches of the class of lengths from ``low`` to ``high`` mm begin: along
         both sides of the drawn vessels and of the branches of the filling that stand,
-        one in every ``fill_every`` x ``high`` of a side. A vessel sends no branch longer
+        one in every ``fill_every`` x ``high`` of a side, each at a bend near its place if
+        there is one (``bend_within``). A vessel sends no branch longer
         than ``fill_per_lumen`` of its lumens, and a branch none longer than ``of_host`` of
         what it has left there, or of 0.6 of its own length where that is more."""
         r, d = self.rule, self.vessels
@@ -1648,7 +1707,7 @@ class _Growth:
             )
             on = way < paths.length[path]
             path, stretch, way = path[on], stretch[on], way[on]
-            node = paths.node_at(path, way)
+            node = paths.at_a_bend(path, way, side, r.bend_within)
             tangent = d.tangent[node]
             found.append(
                 (
@@ -1679,8 +1738,9 @@ class _Growth:
         for side in (1, -1):
             of, stretch, way = self._one_in_every(name, steps * r.step, every, side, number)
             step = (way / r.step).astype(np.int64)
-            on = (step >= 4) & (step < steps[of])
+            on = (step >= _FIRST_STEP_WITH_A_PORT) & (step < steps[of])
             of, stretch, step = of[on], stretch[on], step[on]
+            step = self._at_a_bend(nodes, begin[of], steps[of], step, side)
             node = nodes[begin[of] + step]
             left = np.maximum(whole[of] - step * r.step, 0.6 * whole[of])
             found.append(
@@ -1718,6 +1778,38 @@ class _Growth:
             heading=heading[order],
             first=heading[order],
         )
+
+    def _at_a_bend(
+        self,
+        nodes: np.ndarray,
+        begin: np.ndarray,
+        steps: np.ndarray,
+        step: np.ndarray,
+        side: int,
+    ) -> np.ndarray:
+        """The steps at which branches of a side leave branches of the filling whose places are
+        at a ``step`` of these, as :meth:`_Paths.at_a_bend` has it for a drawn vessel: of the
+        steps asked within ``bend_within`` of it, but for the first four of a host, the one
+        that is worth most. ``nodes`` are the nodes of the hosts one after the other, and a
+        host has ``steps`` of them from ``begin`` on."""
+        r = self.rule
+        farthest = int(round(r.bend_within / r.step))
+        if not farthest or not len(step):
+            return step
+        over, xy = max(1, int(round(_A_BEND / r.step))), self.nodes["xy"]
+
+        def place(to: np.ndarray) -> np.ndarray:
+            """The nodes of the hosts at steps, or at their ends."""
+            return xy[nodes[begin + np.clip(to, 0, steps - 1)]]
+
+        best, most = step, np.full(len(step), -np.inf)
+        for off in np.unique(np.rint(np.linspace(-farthest, farthest, _PLACES_ASKED))):
+            to = np.clip(step + int(off), _FIRST_STEP_WITH_A_PORT, steps - 1)
+            worth = _worth_leaving_at(
+                place(to - over), place(to), place(to + over), side, off / farthest
+            )
+            best, most = np.where(worth > most, to, best), np.maximum(worth, most)
+        return best
 
     def _run_filling(
         self,

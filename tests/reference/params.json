@@ -368,6 +368,15 @@
   0.7
  ],
  "side_tree_meander_fade": 0.3,
+ "side_tree_away": 0.12,
+ "side_tree_away_mm": [
+  2.0,
+  3.6
+ ],
+ "side_tree_eddy": 0.0,
+ "side_tree_eddy_mm": 0.42,
+ "side_tree_eddy_every": 0.9,
+ "side_tree_eddy_within": 2.6,
  "side_tree_keep_um": 21.2,
  "side_tree_end_apart": 0.12,
  "side_tree_end_turn_deg": 48.0,
@@ -393,6 +402,7 @@
  "side_tree_leave_long": 38.8,
  "side_tree_leave_short": 67.1,
  "side_tree_leave_sd": 9.0,
+ "side_tree_bend_within": 0.0,
  "side_tree_wind": 10.0,
  "side_tree_wind_long": 0.66,
  "side_tree_wind_kept": 0.72,
@@ -442,6 +452,8 @@
  "side_tree_ease": 0.42,
  "side_tree_thin": 0.0,
  "side_tree_waviness": 0.32,
+ "side_tree_pull_um": 0.0,
+ "side_tree_pull_mm": 0.11,
  "side_tree_rim_ends": 1.4,
  "side_tree_rim_apart": 0.222,
  "side_tree_rim_gap": 0.265,
@@ -514,6 +526,8 @@
  ],
  "line_around": 0.554,
  "line_around_mm": 0.639,
+ "line_edge_calm": 0.0,
+ "line_edge_calm_mm": 0.35,
  "line_beyond_artery": 0.0215,
  "line_beyond_vein": 0.0143,
  "line_beyond_uneven": 0.588,
@@ -541,12 +555,106 @@
  "line_edge_lumen": 0.18,
  "line_edge_lumen_mm": 0.2,
  "line_lumen_sd": 0.0435,
+ "line_lumen_along": 0.0,
+ "line_lumen_tie": 1.0,
  "line_lumen_held": [
   0.75,
   1.35
  ],
  "line_sink": 0.05,
  "line_waviness": 0.435,
+ "middle_line_amount": 1.16,
+ "middle_line_edge_level": 0.2,
+ "middle_line_lean": 1.0,
+ "middle_line_dive_every": 0.0,
+ "middle_level_um": 7.0,
+ "middle_level_lengths": [
+  0.15,
+  0.45
+ ],
+ "deep_line_amount": 1.4,
+ "deep_line_uneven": 0.2,
+ "deep_line_edge_between": 0.062,
+ "deep_line_edge_between_mm": 0.12,
+ "deep_line_distance_sd": 0.42,
+ "deep_line_level": 0.12,
+ "deep_line_steer": 2.5,
+ "deep_line_steer_wall": 2.0,
+ "deep_line_way_lumen": 0.7,
+ "deep_line_sight": 0.9,
+ "deep_line_lean": 1.0,
+ "deep_line_smooth": 0.09,
+ "deep_line_wander_deg": 25.0,
+ "deep_line_wander_lengths": [
+  0.27,
+  0.6
+ ],
+ "deep_line_wiggle_deg": 23.0,
+ "deep_line_edge_level": 0.3,
+ "deep_line_edge_calm": 0.0,
+ "deep_line_around": 0.25,
+ "deep_line_left_out": 0.015,
+ "deep_line_left_out_most": 0.0,
+ "deep_line_join_mm": 0.065,
+ "deep_line_join_share": 0.85,
+ "deep_line_rung_mm": 0.0,
+ "deep_line_tip_mm": 0.08,
+ "deep_line_edge_lumen": 0.26,
+ "deep_line_edge_lumen_mm": 0.22,
+ "deep_line_lumen": 0.98,
+ "deep_line_lumen_sd": 0.28,
+ "deep_line_lumen_along": 0.0,
+ "deep_line_lumen_tie": 1.0,
+ "deep_line_lumen_held": [
+  0.45,
+  1.8
+ ],
+ "deep_edge_farther": 0.06,
+ "deep_edge_rough": 0.035,
+ "deep_edge_lengths": [
+  0.5,
+  1.7
+ ],
+ "deep_patch_sd": 0.16,
+ "deep_patch_lengths": [
+  0.36,
+  0.9
+ ],
+ "crown_arms": [
+  6,
+  10
+ ],
+ "crown_fans": 0.3,
+ "crown_long": 0.27,
+ "crown_spread": 0.35,
+ "crown_longest": 0.48,
+ "crown_shortest": 0.045,
+ "crown_unequal": 0.35,
+ "crown_trunks": 0.6,
+ "crown_trunk": [
+  0.1,
+  0.32
+ ],
+ "crown_clear": 0.027,
+ "crown_free": 0.035,
+ "crown_wander_deg": 8.0,
+ "crown_bend_deg": 28.0,
+ "crown_outward": 0.12,
+ "crown_fork": [
+  0.3,
+  0.7
+ ],
+ "crown_fork_deg": [
+  22.0,
+  42.0
+ ],
+ "crown_fork_again": 0.6,
+ "crown_lumen": 1.02,
+ "crown_more": 0.55,
+ "crown_more_mm": 0.5,
+ "crown_more_power": 0.6,
+ "crown_trunk_lumen": 1.75,
+ "crown_venule": 1.6,
  "rpc_spacing_um": [
   46.0,
   0.065,

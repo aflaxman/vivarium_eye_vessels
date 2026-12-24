@@ -392,8 +392,9 @@ LAYER_PARAMS: dict[str, Any] = dict(
     # share of the inner nuclear layer
     icp_limits=(0.6, 0.45),
     # um of inner retina beyond the critical thickness from which, and over which, the
-    # intermediate bed leaves the single sheet. It leaves the sheet where it begins: the
-    # first number is the third of rise_icp, and the two are changed together.
+    # intermediate bed leaves the single sheet. It leaves the sheet where it begins, since the
+    # first number is the third of rise_icp; where that lies as far beyond the first number as
+    # the second says, the bed is nowhere on the sheet and begins at its own depth
     icp_blend=(2.0, 30.0),
     # um: on the single sheet the intermediate bed lies this much above the superficial
     one_offset=2.0,
@@ -426,12 +427,13 @@ LAYER_PARAMS: dict[str, Any] = dict(
 # and of the lines of the superficial bed between them, which were set with them. The model
 # itself never takes them: ``wiring.eye_layers`` does, for fields that are built with side
 # trees. With them the superficial bed stays in the ganglion cell layer to the edge of the
-# avascular zone, and the two deeper beds begin farther out.
+# avascular zone, and the two deeper beds begin farther out, the intermediate one at its own
+# depth and not on the sheet of the superficial one.
 SIDE_TREE_LAYERS: dict[str, Any] = {
     "sheet_level": 1.0,
     "rise_svp": (0.69, 60.0, 0.0),
     "rise_icp": (0.0, 90.0, 32.0),
-    "icp_blend": (32.0, 30.0),
+    "icp_blend": (0.0, 30.0),
     "rise_dcp": (0.0, 90.0, 40.0),
 }
 

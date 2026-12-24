@@ -4,7 +4,7 @@ The layer grid of these tests is made by hand, in the form of the layer file of 
 network: eleven surfaces in mm as float32 on a grid of 20 um, with a pit in which the
 inner layers thin to nearly nothing and a place where the inner surface rises above the
 layer model. What the surfaces have to return is computed here a second time from the
-arrays, with code of the tests' own. Three tests use more: two make their grid from the
+arrays, with code of the tests' own. Four tests use more: three make their grid from the
 layer model of the package, as a build of the package makes the layer grid of a network,
 and one reads the layer files of two test eyes from the cache directory, where they
 are, and holds numbers that were measured on them with other code.
@@ -13,10 +13,11 @@ are, and holds numbers that were measured on them with other code.
 import json
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pytest
+from octa_helpers import with_tissue_between
 
 from vivarium_eye_vessels.octa.presets import PRESETS, Noise, SlabRule
 from vivarium_eye_vessels.octa.surfaces import (
@@ -651,16 +652,54 @@ def test_the_cuts_of_the_six_presets_in_a_flat_retina() -> None:
 
 @pytest.mark.parametrize("name", list(PRESETS))
 def test_a_noise_zone_has_the_bounds_of_its_slab(name: str) -> None:
+    """The inner zone lies where the superficial slab does and the outer one where the deep
+    slab does, also in the preset whose deep slab begins elsewhere than the superficial one
+    ends: there the outer zone begins at another depth than the inner one ends."""
     grid = hand_made_grid()
     made = from_layer_grid(grid)
     x, y = places_inside(grid, 100)
+    slabs = PRESETS[name].slabs
 
+    bounds = []
     for zone, slab in zip(PRESETS[name].noise, ("superficial", "deep")):
         assert isinstance(zone, Noise)
-        of_zone = slab_bounds(made, zone, x, y)
-        of_slab = slab_bounds(made, PRESETS[name].slabs[slab], x, y)
-        assert np.array_equal(of_zone[0], of_slab[0])
-        assert np.array_equal(of_zone[1], of_slab[1])
+        bounds.append(slab_bounds(made, zone, x, y))
+        for of_zone, of_slab in zip(bounds[-1], slab_bounds(made, slabs[slab], x, y)):
+            assert np.array_equal(of_zone, of_slab)
+    # a zone that would end above its beginning ends there
+    (top, end), (begins, _) = bounds
+    assert np.array_equal(end, np.maximum(begins, top)) == (name != "plex_3mm_matched")
+
+
+def test_two_slabs_with_a_border_each_leave_the_tissue_between_them() -> None:
+    """A slab is cut by its own two bounds, whatever the other slabs of its preset are. Where
+    one begins below the bottom of another the tissue between them is in neither. In the
+    middle of a fovea without inner layers the border of the one lies above the inner
+    surface, and that slab has no thickness, while the other begins where its rule puts it:
+    everything above it is between the two. In the layers of an eye of the package the deep
+    slab of such a preset begins below the superficial one at every place of a field."""
+    device = with_tissue_between(PRESETS["plex_3mm"])
+
+    def bounds(made: Surfaces) -> List[float]:
+        slabs = [device.slabs[slab] for slab in ("superficial", "deep", "all", "retina")]
+        return [
+            round(float(bound), 6)
+            for rule in slabs
+            for bound in slab_bounds(made, rule, 0, 0)
+        ]
+
+    assert bounds(flat(FLAT_UM)) == [0.0, 81.0, 130.0, 200.0, 0.0, 200.0, 0.0, 310.0]
+    in_the_middle = flat({**FLAT_UM, "IPL_INL": 8.0, "INL_OPL": 10.0, "RPE": 210.0})
+    assert bounds(in_the_middle) == [0.0, 0.0, 60.0, 100.0, 0.0, 100.0, 0.0, 210.0]
+
+    _, grid = grid_of_the_layer_model(11)
+    xx, yy = np.meshgrid(grid["x"], grid["y"])
+    made = from_layer_grid(grid)
+    top, end = slab_bounds(made, device.slabs["superficial"], xx, yy)
+    beginning, bottom = slab_bounds(made, device.slabs["deep"], xx, yy)
+    thin = end == top
+    assert (beginning > end).all() and (bottom > beginning).all() and thin.any()
+    assert np.hypot(xx, yy)[thin].max() < 0.3
 
 
 def test_a_slab_between_surfaces_that_are_not_there_is_refused() -> None:
@@ -773,7 +812,8 @@ def test_where_the_inner_surface_lies_at_0_the_cut_of_the_zeiss_rule_is_what_it_
     at every point, and there the surface is, to the last bit, the 0.7 of the depth of
     the outer plexiform surface that it was while the share was counted from depth 0:
     at the points of the grid and between them, and with it the bounds of every slab
-    and of every noise zone of the three PLEX Elite presets."""
+    and of every noise zone of the three PLEX Elite presets, of which one cuts by a border
+    of the layers as well."""
     _, grid = grid_of_the_layer_model(seed)
     assert not grid["z_ilm"].any()
     made = from_layer_grid(grid)
@@ -791,7 +831,7 @@ def test_where_the_inner_surface_lies_at_0_the_cut_of_the_zeiss_rule_is_what_it_
             assert len(rules) == 6
             for rule in rules.values():
                 depths = {"ILM": inner, "ZEISS_IPL": as_it_was, "ZEISS_OPL": outer}
-                depths["RPE"] = made.boundary("RPE", x, y)
+                depths.update({one: made.boundary(one, x, y) for one in ("RPE", "IPL_INL")})
                 (upper, upper_offset), (lower, lower_offset) = rule.top, rule.bottom
                 top = depths[upper] + upper_offset
                 bottom = np.maximum(depths[lower] + lower_offset, top)

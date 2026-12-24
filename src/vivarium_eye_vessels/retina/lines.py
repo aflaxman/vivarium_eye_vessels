@@ -9,11 +9,12 @@ whatever reads a grown bed reads this one.
     bed = lay(key, 1, box, length, depth, stands, banks, places, lumen, rule)
 
 The module knows nothing of the retina. It is told the vessels on which the lines stand
-(:class:`Banks`: drawn vessels, side trees, the chain of a terminal ring); by functions of
-the place how much vessel is asked for, how deep the bed lies, where a line may stand, how
-far outside its inner edge a place lies and where a bed below stands; and the numbers of
-the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds`` and ``doors``
-alone.
+(:class:`Banks`: drawn vessels, side trees, the chain of a terminal ring; in a deeper bed the
+crowns of the collecting venules and the places at which a vessel comes to the bed); by
+functions of the place how much vessel is asked for, how deep the bed lies, where a line may
+stand, how far outside its inner edge a place lies and where a bed below stands; and the
+numbers of the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds`` and
+``doors`` alone.
 
 A bed is made in this order:
 
@@ -22,7 +23,8 @@ A bed is made in this order:
    vessel it leaves the wall at a slant towards the tip of that vessel. Beside the inner
    edge of the bed it follows the edge, on some sides more than on others. The directions
    are smoothed by a diffusion in which no cell of a vessel takes part, so that the slants
-   on the two sides of a vessel do not cancel, and stray a little from place to place.
+   on the two sides of a vessel do not cancel, and stray a little from place to place, less
+   so beside the inner edge.
 2. *Lines.* White noise is filtered, at every place, to the distance and to the direction
    that the lines have there. Where what is left lies above a level is a ridge, and the
    middle of a ridge is a line. Where the ways spread, lines split; where they run together,
@@ -33,18 +35,28 @@ A bed is made in this order:
    (``Banks.free``): a line that comes to that zone ends there, in the open.
 4. *Ends of lines.* An end in the open goes on to a line that is near and ahead of it, or
    else leaves the plane for the bed below. Where no bed lies below, every end goes on to
-   what is near.
+   what is near, if the rule has it so (``rung_mm`` above 0); and an end that stays in the
+   open there is handed on as one that rises, where the bed is told that one lies above it.
 5. *Ends of branches.* Where a branch of a vessel ends, a capillary goes on from it to a
    line, or to a vessel of another kind, that is near and ahead of it, unless a line stands
-   on that end already.
-6. *Ways of the blood.* Lines that are joined to each other and stand on arteries alone, or
-   on veins alone, leave the plane for the bed below at some of their nodes; where no bed
-   lies below they are tied once to a vessel of the other kind, to the ring or to lines that
-   stand on both kinds, by a tie that runs along the lines rather than square to them.
-   The way on of an end, a capillary from the end of a branch and a tie are straight, and
-   none of them crosses a piece that stands: the next of its ways is taken, or none.
+   on that end already. A place at which a vessel comes to the bed and that has no direction
+   in its plane is joined to the nearest line on any side, unless one stands on it.
+6. *Ways of the blood.* Lines that are joined to each other and stand on arteries alone, or on
+   veins alone, leave the plane for the bed below at some of their nodes (``dive_every``);
+   where no bed lies below they are tied once to a vessel of the other kind, to the ring or to
+   lines that stand on both kinds, by a capillary that runs along the lines rather than square
+   to them. Both ask what a whole net of lines stands on, which the box has to hold: a bed
+   whose net runs on beyond it is laid without them. The way on of an end, a capillary from
+   the end of a branch and a tie are straight, and none of them crosses a piece that stands:
+   the next of its ways is taken, or none.
 7. *Lumens.* A line is widest where it stands on a vessel and thinner from point to point as
-   it goes away from it.
+   it goes away from it. Its strands, the stretches between two junctions, are wider and
+   narrower by numbers of their own, which those near each other on one line share: at a
+   junction a line goes on in the strand that leaves it the straightest. A strand that stands
+   on another line at both ends, a *tie*, is thinner than they are, whichever step made it.
+   That is a device of the drawing: it was chosen because a thread of a published picture
+   keeps its brightness farther than from one junction to the next. Whether a path of
+   capillaries in a retina is of one width all along was not measured.
 
 **The same tissue comes out of every box** that holds a place with room to spare. Every
 place is a cell of a lattice at absolute coordinates, every random number is a hash of whole
@@ -131,10 +143,19 @@ _SQUARE, _SQUARES_AT_ONCE = 0.08, 1024
 # lies as near to a line as this lies on it.
 _PART, _ON_IT = 0.02, 1e-9
 
+# At a junction a line goes on in the strand that leaves it the straightest, if it turns by
+# less than the first of these; the way in which a strand leaves is that to its first node
+# which is at least so far (mm) away.
+_TURNS_LESS_THAN, _WAY_IS_READ = math.radians(40.0), 0.03
+# A strand shares the numbers of the strands of its line that begin within so many times
+# ``lumen_along`` of its middle; mm that a strand is long at the least, as a weight.
+_SHARED_WITHIN, _LEAST_LONG = 3.0, 1e-6
+
 _MOST_CELLS = 1 << 24  # of the fine lattice of a box
 _MOST_DIFFUSION = 10_000  # steps of the diffusion of the directions
 _MOST_ROUNDS = 1000  # of easing
-_MOST_REACH = 0.5  # mm, of an end or of a tie
+_MOST_REACH = 0.5  # mm, of an end, of a tie or along a line
+_WIDEST_TIE = 5.0  # lumens of a line
 
 
 # ----------------------------------------------------------------------------------
@@ -149,19 +170,20 @@ class Rule:
     whole numbers.
 
     A number with which no bed can be laid, or with which one would take memory or time
-    without bound, is refused when the record is made, with a ``ValueError`` that names it
-    and whatever kind of number it comes as: what is no finite number, a whole number
-    beyond every 64-bit number among it; a number below 0 (``level`` alone may be) or a
-    length that is not above 0 where it has to be; a share above 1; a pair that is none or
-    falls; a distance between lines of less than two cells or more than 48; one at the inner
-    edge outside the two distances of ``between``; a spread of the distance above 1, or one
-    of the closeness or of the strip before a vessel above 5; a filter so
-    narrow that it lets next to nothing through, or wider than anything it can tell apart
-    (``distance_sd`` from 0.01 to 5, ``direction_sd_deg`` from 0.1 to 180); directions that
-    are not from 1 to 64; a line that keeps so closely to its direction that none of the
-    filters answers it; a smoothing of more than 10,000 steps of diffusion; more than 1,000
-    rounds of easing; ends or ties that reach farther than 0.5 mm; and lines that leave the
-    plane more than once in a cell of their length.
+    without bound, is refused when the record is made, with a ``ValueError`` that names it and
+    whatever kind of number it comes as: what is no finite number, a whole number beyond every
+    64-bit number among it; a number below 0 (``level`` alone may be) or a length that is not
+    above 0 where it has to be; a share above 1; a pair that is none or falls; a distance
+    between lines of less than two cells or more than 48; one at the inner edge outside the
+    two distances of ``between``; a spread of the distance above 1, or one of the closeness or
+    of the strip before a vessel above 5; a filter so narrow that it lets next to nothing
+    through, or wider than anything it can tell apart (``distance_sd`` from 0.01 to 5,
+    ``direction_sd_deg`` from 0.1 to 180); directions that are not from 1 to 64; a line that
+    keeps so closely to its direction that none of the filters answers it; a smoothing of more
+    than 10,000 steps of diffusion; more than 1,000 rounds of easing; ends or ties that reach
+    farther than 0.5 mm, and lumens that are shared over more than that along a line; ties of
+    more than five times the lumen of a line; and lines that leave the plane more than once in
+    a cell of their length.
     """
 
     cell: float = 0.005  # a cell of the lattice on which lines are found
@@ -200,6 +222,8 @@ class Rule:
     edge_lengths: tuple[float, float] = (0.35, 0.80)  # the wavelengths of the sides
     around: float = 0.7  # weight of the way round the edge farther out, against 1
     around_mm: float = 0.639  # outside the edge, over which that weight fades
+    edge_calm: float = 0.7  # share of the two strayings that is missing at the edge
+    edge_calm_mm: float = 0.35  # outside the edge, over which it comes back
     # --- where a line is cut before a vessel
     beyond_artery: float = 0.0176  # beyond the wall of an artery
     beyond_vein: float = 0.0117  # beyond that of a vein, or of a vessel that is neither
@@ -212,7 +236,8 @@ class Rule:
     shortest: float = 0.03  # lines that are joined and shorter together than this go
     join_mm: float = 0.0542  # an end in the open goes on to a line ahead within this,
     join_share: float = 0.482  # with this chance
-    dive_every: float = 0.35  # lines on one kind of vessel leave the plane once in so much
+    dive_every: float = 0.35  # lines on one kind of vessel leave the plane once in so much;
+    # 0: they do not
     rung_mm: float = 0.2  # and are tied to others within this where no bed lies below
     rung_aside: float = 2.5  # by so much of its length a tie square to its line counts more
     tip_mm: float = 0.09  # the end of a branch goes on to what lies ahead within this
@@ -229,15 +254,24 @@ class Rule:
     edge_lumen_mm: float = 0.20  # outside the edge, over which that fades
     lumen_sd: float = 0.0435  # spread of the logarithm of the lumen from line to line
     lumen_held: tuple[float, float] = (0.75, 1.35)  # that factor is held between these
+    lumen_along: float = 0.15  # mm along a line over which its strands share that factor
+    lumen_tie: float = 0.7  # of its lumen has a strand that stands on a line at both ends
     sink: float = 0.05  # beyond a wall, from the axis of the vessel to the depth of the bed
     waviness: float = 0.21  # share of the waviness of the tissue that a node takes
 
     def __post_init__(self) -> None:
         _check_rule(self)
 
+    @property
+    def shared_within(self) -> float:
+        """How far (mm) along its line from the middle of a strand another begins at the most
+        whose number it shares."""
+        return _SHARED_WITHIN * self.lumen_along
 
-_REACHES = ("join_mm", "rung_mm", "tip_mm")
+
+_REACHES = ("join_mm", "rung_mm", "tip_mm", "lumen_along")
 _SHARES = (
+    "edge_calm",
     "edge_level",
     "edge_sides",
     "left_out",
@@ -263,11 +297,12 @@ _DOOR = Door(
         "lean_mm",
         "edge_mm",
         "around_mm",
-        "dive_every",
+        "edge_calm_mm",
         "piece",
         "lumen",
         "foot_mm",
         "edge_lumen_mm",
+        "lumen_tie",
         "sink",
     ),
     any_sign=("level",),
@@ -278,6 +313,7 @@ _DOOR = Door(
             name: (least, most, f"from {least} to {most} as the width of a filter")
             for name, (least, most) in _WIDTHS.items()
         },
+        "lumen_tie": (0.0, _WIDEST_TIE, f"at most {_WIDEST_TIE:g} times that of a line"),
     },
 )
 
@@ -314,9 +350,11 @@ def _check_rule(rule: Rule) -> None:
     for name in ("steer_uneven", "beyond_uneven"):
         if as_float(getattr(rule, name)) > 5.0:
             raise _DOOR.refused(name, "at most 5", getattr(rule, name))
-    if as_float(rule.dive_every) < cell:
+    if 0.0 < as_float(rule.dive_every) < cell:
         raise _DOOR.refused(
-            "dive_every", f"at least one cell ('cell', {rule.cell!r} mm)", rule.dive_every
+            "dive_every",
+            f"0 or at least one cell ('cell', {rule.cell!r} mm)",
+            rule.dive_every,
         )
     closest = max(closest * math.exp(2.0 * rule.steer_uneven), as_float(rule.steer_edge))
     if closest * off > 600.0:
@@ -344,8 +382,9 @@ class Banks:
     ``along_x``, ``along_y``
         The unit vector along the vessel towards its tip, 0 and 0 where it has none.
     ``tip``
-        Whether a branch ends at the node, from which a capillary goes on to what lies ahead
-        of it (truth values). Without it no branch does.
+        Whether a capillary goes on from the node, as from the end of a branch, unless
+        something is joined to it there (truth values): to what lies ahead of it, or, from a
+        node without a direction, to the nearest line on any side. Without it none does.
     ``parent``
         The bank at the other end of the piece of its vessel that ends at the node, on the
         side of the root, and -1 where the node has none: the pieces of the vessels, which no
@@ -729,28 +768,6 @@ def _on_the_fine(way: np.ndarray, coarse: _Lattice, fine: _Lattice) -> np.ndarra
     return 0.5 * np.arctan2(imaginary, real)
 
 
-def _angles(
-    key: np.uint64,
-    guides: Banks,
-    coarse: _Lattice,
-    fine: _Lattice,
-    outside: Field | None,
-    rule: Rule,
-) -> np.ndarray:
-    """The angle of the lines in the cells of the fine lattice (radians, from +x towards
-    +y), with what they stray over a long way and over a short one."""
-    angle = _on_the_fine(_directions(key, guides, coarse, outside, rule), coarse, fine)
-    angle = angle + math.radians(rule.wander_deg) * _noise_over(
-        key, "line_wander", rule.wander_lengths, fine
-    )
-    return angle + math.radians(rule.wiggle_deg) * _noise_over(
-        key, "line_wiggle", rule.wiggle_lengths, fine
-    )
-
-
-# ----------------------------------------------------------------------------------
-# the lines: how far apart, how closely they keep to their directions, and the ridges
-# ----------------------------------------------------------------------------------
 @dataclass(frozen=True, eq=False)
 class _Edge:
     """The inner edge of a bed in the cells of the fine lattice."""
@@ -761,6 +778,35 @@ class _Edge:
     share: np.ndarray
 
 
+def _angles(
+    key: np.uint64,
+    guides: Banks,
+    coarse: _Lattice,
+    fine: _Lattice,
+    outside: Field | None,
+    edge: _Edge | None,
+    rule: Rule,
+) -> np.ndarray:
+    """The angle of the lines in the cells of the fine lattice (radians, from +x towards
+    +y): that of the directions, and what they stray from it over a long way and over a short
+    one. Of both strayings the share ``edge_calm`` is missing at the inner edge, and less of
+    them outside it, by a bell of ``edge_calm_mm``."""
+    angle = _on_the_fine(_directions(key, guides, coarse, outside, rule), coarse, fine)
+    strays = np.ones(fine.shape)
+    if edge is not None and rule.edge_calm > 0.0:
+        beyond = np.maximum(edge.outside, 0.0) / rule.edge_calm_mm
+        strays = 1.0 - rule.edge_calm * np.exp(-(beyond**2))
+    angle = angle + strays * math.radians(rule.wander_deg) * _noise_over(
+        key, "line_wander", rule.wander_lengths, fine
+    )
+    return angle + strays * math.radians(rule.wiggle_deg) * _noise_over(
+        key, "line_wiggle", rule.wiggle_lengths, fine
+    )
+
+
+# ----------------------------------------------------------------------------------
+# the lines: how far apart, how closely they keep to their directions, and the ridges
+# ----------------------------------------------------------------------------------
 def _edge_of(outside: Field | None, grid: _Lattice, rule: Rule) -> _Edge | None:
     """The inner edge in the cells of a lattice, None for a bed that has none there."""
     if outside is None:
@@ -1157,6 +1203,47 @@ def _cross(
 _Ways = tuple[np.ndarray, np.ndarray, np.ndarray]
 
 
+class _NewWays:
+    """The straight ways that are laid one after the other, none longer than ``longest``,
+    to be asked whether another crosses one of them. A way is found by the cells of a
+    lattice, as wide as the longest is long, that the box about it touches."""
+
+    def __init__(self, longest: float) -> None:
+        self._side = longest + 4.0 * _ON_IT
+        self._cells: dict[tuple[int, int], list[int]] = {}
+        self._begin: list[np.ndarray] = []
+        self._end: list[np.ndarray] = []
+
+    def _touched(self, begin: np.ndarray, end: np.ndarray) -> list[tuple[int, int]]:
+        """The cells that the box about a way touches, a hair wider than the way."""
+        low, high = (
+            np.minimum(begin, end) - 2.0 * _ON_IT,
+            np.maximum(begin, end) + 2.0 * _ON_IT,
+        )
+        (i0, j0), (i1, j1) = (np.floor(v / self._side).astype(np.int64) for v in (low, high))
+        return [(i, j) for i in range(i0, i1 + 1) for j in range(j0, j1 + 1)]
+
+    def crossed_by(self, begin: np.ndarray, end: np.ndarray) -> bool:
+        """Whether a way crosses one of those that were laid."""
+        near = {k for cell in self._touched(begin, end) for k in self._cells.get(cell, ())}
+        if not near:
+            return False
+        others = [np.array([ends[k] for k in near]) for ends in (self._begin, self._end)]
+        return bool(_cross(begin, end, *others).any())
+
+    def add(self, begin: np.ndarray, end: np.ndarray) -> None:
+        """Lay one more."""
+        for cell in self._touched(begin, end):
+            self._cells.setdefault(cell, []).append(len(self._begin))
+        self._begin.append(begin)
+        self._end.append(end)
+
+    def ends(self) -> tuple[np.ndarray, np.ndarray]:
+        """The places (n, 2) at which the ways begin and end, in the order of their laying."""
+        begin, end = (np.array(ends).reshape(-1, 2) for ends in (self._begin, self._end))
+        return begin, end
+
+
 class _Standing:
     """The straight pieces that stand in the plane of a bed, across which no way is laid.
 
@@ -1244,22 +1331,24 @@ class _Standing:
             for _, _, cost in ways
         ]
         first = self._first_free(ways, order)
-        new_begin, new_end = np.zeros((len(ways), 2)), np.zeros((len(ways), 2))
-        laid, count = [], 0
+        long = [
+            np.hypot(*(end - begin)[those].T).max(initial=0.0)
+            for (begin, end, _), those in zip(ways, order)
+        ]
+        new, laid = _NewWays(float(max(long, default=0.0))), []
         for (begin, end, _), those, at in zip(ways, order, first):
             way = _NONE
             for place in range(at, len(those)):
                 one, other = begin[those[place]], end[those[place]]
-                if _cross(one, other, new_begin[:count], new_end[:count]).any():
+                if new.crossed_by(one, other):
                     continue
                 if place == at or not self._crossed(one[None], other[None])[0]:
                     way = int(those[place])
-                    new_begin[count], new_end[count] = one, other
-                    count += 1
+                    new.add(one, other)
                     break
             self.kept_from_crossing += len(those) > 0 and way != those[0]
             laid.append(way)
-        self._add(new_begin[:count], new_end[:count])
+        self._add(*new.ends())
         return laid
 
 
@@ -1347,8 +1436,8 @@ def _found_lines(
 ) -> _Lines:
     """The lines of a bed as they are found on its lattice, cut before the vessels:
     directions, distances, filtered noise, ridges and their middles."""
-    angle = _angles(key, guides, coarse, fine, outside, rule)
     edge = _edge_of(outside, fine, rule)
+    angle = _angles(key, guides, coarse, fine, outside, edge, rule)
     between = _distances(key, fine, length, edge, rule)
     beyond, _ = walls.nearest(*fine.centres(), 4 * rule.steer_wall_mm)
     steer = _steering(key, fine, beyond, edge, rule)
@@ -1399,11 +1488,14 @@ def _from_the_tips(
     to a bank of another kind of vessel on which a line can stand (``bears``), that lies
     within ``tip_mm`` and no more than 60 degrees aside of the branch: to the nearest to which
     the way crosses nothing that stands, where a way square to the branch counts as longer by
-    ``tip_aside`` of its length; of a line and a vessel that count alike to the line. An end
-    has none that is joined to something already: one at which a vessel of ``links`` ends, and
-    one on which a line stands ahead of it. ``feet`` are the nodes of lines that stand on the
-    banks ``on_bank``. The ends are asked in the order of the banks' places."""
+    ``tip_aside`` of its length; of a line and a vessel that count alike to the line. From a
+    bank without a direction one goes to a line alone, whatever side that lies on, as if it
+    lay ahead. An end has none that is joined to something already: one at which a vessel of
+    ``links`` ends that is no piece of its branch, and one on which a line stands ahead of
+    it. ``feet`` are the nodes of lines that stand on the banks ``on_bank``. The ends are
+    asked in the order of the banks' places."""
     ends = np.flatnonzero(banks.tip)
+    has_way = (banks.along_x != 0.0) | (banks.along_y != 0.0)
     asks, ways = [], []
     if rule.tip_mm > 0.0 and len(ends):
         places = (
@@ -1414,19 +1506,22 @@ def _from_the_tips(
         far = np.maximum(np.hypot(to[:, 0], to[:, 1]), 1e-9)
         ahead = (to[:, 0] * banks.along_x[on_bank] + to[:, 1] * banks.along_y[on_bank]) / far
         joined = np.zeros(len(banks.x), dtype=bool)
-        joined[on_bank[ahead >= _MET_AHEAD]] = True
-        joined[links[["a", "b"]].to_numpy(np.int64).ravel()] = True
+        joined[on_bank[(ahead >= _MET_AHEAD) | ~has_way[on_bank]]] = True
+        a, b = (links[end].to_numpy(np.int64) for end in ("a", "b"))
+        of_others = (banks.parent[a] != b) & (banks.parent[b] != a)
+        joined[a[of_others]] = joined[b[of_others]] = True
         ends = ends[~joined[ends]]
         ends = ends[np.lexsort((banks.y[ends], banks.x[ends]))]
         near = [cKDTree(at).query_ball_point(places[1][ends], rule.tip_mm) for at in places]
         for end, of_lines, of_banks in zip(ends.tolist(), *near):
             nodes = np.array(sorted(of_lines), dtype=np.int64)
-            some = np.array(sorted(of_banks), dtype=np.int64)
+            some = np.array(sorted(of_banks) if has_way[end] else (), dtype=np.int64)
             some = some[bears[some] & (banks.vtype[some] != banks.vtype[end])]
             at = np.vstack([places[0][nodes], places[1][some]])
             to = at - places[1][end]
             far = np.maximum(np.hypot(to[:, 0], to[:, 1]), 1e-9)
             ahead = (to[:, 0] * banks.along_x[end] + to[:, 1] * banks.along_y[end]) / far
+            ahead = ahead if has_way[end] else np.ones(len(far))
             cost = far * (1.0 + rule.tip_aside * (1.0 - ahead))
             cost = np.where(ahead >= _AHEAD_OF_A_TIP, cost, np.inf)
             asks.append((end, nodes, some))
@@ -1670,6 +1765,131 @@ class _Pieces:
     strands: int
 
 
+@dataclass(frozen=True, eq=False)
+class _Strands:
+    """The strands of a bed, the stretches of its lines between two junctions, and how the
+    lines go on through the junctions. Strand s has the ends 2 s and 2 s + 1.
+
+    ``long`` is the length of every strand (mm). ``on`` is for every end the end of the strand
+    in which its line goes on there, and -1 where it goes on in none. ``on_a_line`` says of
+    every end whether it stands on another line: whether it goes on in none, and another line
+    goes through its junction."""
+
+    long: np.ndarray
+    on: np.ndarray
+    on_a_line: np.ndarray
+
+    @classmethod
+    def of(
+        cls, whole: _Whole, held: np.ndarray, strand: np.ndarray, strands: int
+    ) -> "_Strands":
+        """The strands of a bed, of which every piece has its ``strand``. A line ends at the
+        nodes that are ``held``, the places. At any other junction it goes on in the strand
+        that leaves it the straightest, if it turns by less than 40 degrees
+        (:func:`_straight_on`).
+        """
+        a, b, x, y, pieces = whole.a, whole.b, whole.x, whole.y, len(whole.a)
+        # every piece as two steps, from a to b and, ``pieces`` behind that, from b to a
+        tail, head = np.r_[a, b], np.r_[b, a]
+        through = (np.bincount(tail, minlength=len(x)) == 2) & ~held
+        # the step that follows each inside its strand: of the two that leave a node through
+        # which a strand runs each follows the one that comes there by the piece of the other
+        leaving = np.argsort(tail, kind="stable")
+        one, other = leaving[through[tail[leaving]]].reshape(-1, 2).T
+        following = np.full(2 * pieces, _NONE, dtype=np.int64)
+        following[(one + pieces) % (2 * pieces)] = other
+        following[(other + pieces) % (2 * pieces)] = one
+        # the steps that leave a junction, two for every strand but for a ring without one
+        first = np.flatnonzero(~through[tail])
+        first = first[np.argsort(strand[first % pieces], kind="stable")]
+        of, node = strand[first % pieces], tail[first]
+        end = 2 * of + np.r_[False, of[1:] == of[:-1]]
+        # the way in which a strand leaves: to its first node that is so far away, or its end
+        last = first.copy()
+        while True:
+            away = np.hypot(x[head[last]] - x[node], y[head[last]] - y[node])
+            short = (away < _WAY_IS_READ) & (following[last] >= 0)
+            if not short.any():
+                break
+            last[short] = following[last[short]]
+        way = np.arctan2(y[head[last]] - y[node], x[head[last]] - x[node])
+        long = np.bincount(strand, np.hypot(x[a] - x[b], y[a] - y[b]), strands)
+        into = _straight_on(node, way, long[of], ~held[node] & (away > 0.0))
+        on, on_a_line = np.full(2 * strands, _NONE, np.int64), np.zeros(2 * strands, bool)
+        goes_on, passed = into >= 0, np.zeros(len(x), dtype=bool)
+        passed[node[goes_on]] = True
+        on[end[goes_on]] = end[into[goes_on]]
+        on_a_line[end] = ~goes_on & passed[node]
+        return cls(long, on, on_a_line)
+
+    def ties(self) -> np.ndarray:
+        """Which strands are ties: those that stand on a line at both ends."""
+        return self.on_a_line[0::2] & self.on_a_line[1::2]
+
+    def shared(self, number: np.ndarray, along: float) -> np.ndarray:
+        """The standard normal ``number`` of every strand, shared along its line: the sum of
+        its own and of those of the strands before and behind it, each times its length and
+        exp(-d / ``along``), with d the way along the line from middle to middle (mm). It is
+        divided by the root of the sum of the squares of these weights, and is so a standard
+        normal number again.
+
+        Counted are the strands that begin within three times ``along`` of the middle of the
+        strand, each once: on a line that closes on itself by the nearer way. With 0 every
+        strand keeps its own number."""
+        if along <= 0.0 or not len(number):
+            return number
+        strands, long = np.arange(len(number)), np.maximum(self.long, _LEAST_LONG)
+        found = [(strands, strands, np.zeros(len(strands)))]
+        for side in (0, 1):
+            of, end, gone = strands, 2 * strands + side, 0.5 * long
+            while len(of):
+                goes = (self.on[end] >= 0) & (gone < _SHARED_WITHIN * along)
+                of, end, gone = of[goes], self.on[end[goes]], gone[goes]
+                round_it = end // 2 == of
+                of, end, gone = of[~round_it], end[~round_it], gone[~round_it]
+                found.append((of, end // 2, gone + 0.5 * long[end // 2]))
+                end, gone = end ^ 1, gone + long[end // 2]
+        of, other, away = (np.concatenate(column) for column in zip(*found))
+        order = np.lexsort((away, other, of))
+        of, other, away = of[order], other[order], away[order]
+        once = np.r_[True, (of[1:] != of[:-1]) | (other[1:] != other[:-1])]
+        of, other, away = of[once], other[once], away[once]
+        weight = long[other] * np.exp(-away / along)
+        total = np.bincount(of, weight * number[other], len(number))
+        return total / np.sqrt(np.bincount(of, weight * weight, len(number)))
+
+
+def _straight_on(
+    node: np.ndarray, way: np.ndarray, long: np.ndarray, may: np.ndarray
+) -> np.ndarray:
+    """For every end of a strand the one in which its line goes on, or -1.
+
+    An end leaves its ``node`` in the direction ``way`` (radians); ``long`` is the length of
+    its strand. Of all pairs of ends at one node that ``may`` go on the one whose line turns
+    the least is taken first, until none is left whose line turns by less than 40 degrees. So
+    two lines can cross at a node, and of three strands that meet one stands on the line of
+    the two others, or none goes on. The two ends can be those of one strand, a ring that
+    closes on itself where another strand leaves it. Of two pairs that turn alike the shorter
+    comes first: two strands between the same two junctions leave both of them alike where
+    these are near each other, and the line runs through the shorter."""
+    on = np.full(len(node), _NONE, dtype=np.int64)
+    ends = np.flatnonzero(may)
+    ends = ends[np.argsort(node[ends], kind="stable")]
+    one, other = [np.zeros(0, np.int64)], [np.zeros(0, np.int64)]
+    for apart in range(1, int(np.bincount(node[ends]).max(initial=0))):
+        same = node[ends[apart:]] == node[ends[:-apart]]
+        one.append(ends[:-apart][same])
+        other.append(ends[apart:][same])
+    i, j = np.concatenate(one), np.concatenate(other)
+    turn = np.abs((way[i] - way[j]) % (2.0 * math.pi) - math.pi)
+    pairs = np.flatnonzero(turn < _TURNS_LESS_THAN)
+    by = (j[pairs], i[pairs], (long[i] + long[j])[pairs], turn[pairs])
+    for k in pairs[np.lexsort(by)].tolist():
+        if on[i[k]] < 0 and on[j[k]] < 0:
+            on[i[k]], on[j[k]] = j[k], i[k]
+    return on
+
+
 def _pieces(
     key: np.uint64,
     whole: _Whole,
@@ -1681,17 +1901,28 @@ def _pieces(
     """What the pieces of a bed are. A vessel that was laid between places stays what it
     was; every other piece is a capillary of the bed, whose lumen is that of a line in the
     open times a number of its strand, wider towards the wall on which the line stands and
-    at the inner edge, the wider of the two counting."""
+    at the inner edge, the wider of the two counting.
+
+    The logarithm of the number of a strand is ``lumen_sd`` times a standard normal one, which
+    is a hash of its name and which it shares with the strands of its line within
+    ``lumen_along`` (:meth:`_Strands.shared`); the number is held within ``lumen_held``. A tie
+    (:meth:`_Strands.ties`) has ``lumen_tie`` of the lumen that follows."""
     a, b = whole.a, whole.b
     held = np.zeros(len(whole.x), dtype=bool)
     held[: len(whole.places.xy)] = True
-    strand, strands, _, _, _ = beds.chains(len(whole.x), a, b, held)
+    strand, strands = beds.chains(len(whole.x), a, b, held)[:2]
     x, y = 0.5 * (whole.x[a] + whole.x[b]), 0.5 * (whole.y[a] + whole.y[b])
     name = tissue.hash_u64(key, tissue.STREAMS["lumen"], *tissue.cell_names(x, y))
     least = np.full(strands, np.iinfo(np.uint64).max, np.uint64)
     np.minimum.at(least, strand, name)
-    own = np.exp(rule.lumen_sd * tissue.normal_of(tissue.rehash(least))[strand])
-    own = np.clip(own, *rule.lumen_held)
+    number = tissue.normal_of(tissue.rehash(least))
+    if rule.lumen_along > 0.0 or rule.lumen_tie != 1.0:
+        lines = _Strands.of(whole, held, strand, strands)
+        number, ties = lines.shared(number, rule.lumen_along), lines.ties()
+    else:
+        ties = np.zeros(strands, dtype=bool)
+    own = np.clip(np.exp(rule.lumen_sd * number[strand]), *rule.lumen_held)
+    own = own * np.where(ties[strand], rule.lumen_tie, 1.0)
     from_wall, _ = walls.nearest(x, y, 4 * rule.foot_mm)
     wide = 1.0 + rule.foot * np.exp(-from_wall / rule.foot_mm)
     if outside is not None:
@@ -1774,7 +2005,9 @@ def _leaving(
     rank = tissue.hash01(
         key, tissue.STREAMS["line_rank"], *tissue.cell_names(lines.x, lines.y), np.int64(1)
     )
-    inside = _leaving_one_kind(lines, kind, from_wall, out, below, rank, rule.dive_every)
+    inside = np.zeros(0, dtype=np.int64)
+    if rule.dive_every > 0.0:
+        inside = _leaving_one_kind(lines, kind, from_wall, out, below, rank, rule.dive_every)
     beside = lines.neighbour(inside)
     head_x = lines.x[out] - lines.x[before_out]
     head_y = lines.y[out] - lines.y[before_out]
@@ -1849,6 +2082,7 @@ def lay(
     outside: Field | None = None,
     can_dive: Field | None = None,
     warp: Field | None = None,
+    rise: bool = False,
 ) -> beds.Bed:
     """Lay the bed ``bed`` of an eye in lines.
 
@@ -1864,30 +2098,34 @@ def lay(
     (below 0 inside it, where no line stands), ``can_dive(x, y)`` whether a bed lies below
     for which a line may leave the plane (without it one lies below everywhere) and
     ``warp(x, y)`` the share of the waviness of the tissue that a node takes there.
+    ``rise`` says that a bed lies above to which lines can rise: every end in the open that
+    has no bed below is then a row of ``rises``, and whoever lays the bed ties it to what is
+    near above, or it ends blind.
 
     ``banks`` are the vessels on which the lines stand, and ``places`` the same nodes as the
     places of the bed: one for each bank, in their order. Of the places are read ``what`` a
     place is to the bed (0 passing, 1 draining, 2 feeding), the ``node`` of the field that
     it is, if it is one already, and the ``links``, vessels of the bed that were laid
-    between places before it. A bed in lines reads no tips and no arms of a place.
+    between places before it. What a link is stays what it was, its lumen among it. A bed in
+    lines reads no tips and no arms of a place.
 
     The bed that is returned holds what a grown bed holds. Its nodes are the banks on
     which a piece stands, in their order, and the nodes of the lines in the order of
-    their cells; ``rises`` has no row and ``on_edge`` marks no node, ``factor`` is 1 for
-    every piece. Its counts are ``nodes_of_lines``, ``strands`` (those of the banks and
-    links among them), ``feet`` (the ties to a vessel and the capillaries from the end
-    of a branch to a line among them), ``left_out``, ``joined_ahead``,
+    their cells; ``rises`` has no row without ``rise``, ``on_edge`` marks no node,
+    ``factor`` is 1 for every piece. Its counts are ``nodes_of_lines``, ``strands`` (those of
+    the banks and links among them), ``feet`` (the ties to a vessel and the capillaries from
+    the end of a branch to a line among them), ``left_out``, ``joined_ahead``,
     ``ends_in_the_open``, ``left_the_plane`` with ``left_from_one_sided_lines`` among
-    them, ``tied_to_others``, ``from_ends_to_lines`` and ``from_ends_to_vessels`` (the
-    capillaries that go on from the end of a branch), ``kept_from_crossing`` (how many
-    ends of lines, ends of branches and lines to be tied did not get the way that costs
-    least, because it crosses a piece that stands) and ``pieces_kept``. Two pieces can join
-    one node of a line to one bank: the foot with
-    which the line stands on the end of a branch, not ahead of it, and the capillary that
-    goes on from that end; a field lets the first of the two stand. The piece with which an
-    end goes on, a tie and a capillary from the end of a branch are straight. None is laid
-    across a piece that stands, those of the vessels among them (``Banks.parent`` and the
-    ``links``), but they can cut a corner of the inner edge.
+    them, ``rose`` (the rows of ``rises``), ``tied_to_others``, ``from_ends_to_lines`` and
+    ``from_ends_to_vessels`` (the capillaries that go on from the end of a branch),
+    ``kept_from_crossing`` (how many ends of lines, ends of branches and lines to be tied did
+    not get the way that costs least, because it crosses a piece that stands) and
+    ``pieces_kept``. Two pieces can join one node of a line to one bank: the foot with which
+    the line stands on the end of a branch, not ahead of it, and the capillary that goes on
+    from that end; a field lets the first of the two stand. The piece with which an end goes
+    on, a tie and a capillary from the end of a branch are straight. None is laid across a
+    piece that stands, those of the vessels among them (``Banks.parent`` and the ``links``),
+    but they can cut a corner of the inner edge.
 
     What cannot be used is refused with a ``ValueError`` that names it, and a key that is no
     key with a ``TypeError``; so is a ``cell`` so small that the lattice of the box has more
@@ -1952,7 +2190,9 @@ def lay(
         whole = _Whole.of(places, lines, feet, on_bank, tips)
         pieces_at, count = whole.pieces_at(), len(places.xy)
         used = pieces_at > 0
-        leaves = _leaving(bed_key, lines, pieces_at[count:] == 1, kind, below, walls, rule)
+        in_the_open = pieces_at[count:] == 1
+        leaves = _leaving(bed_key, lines, in_the_open, kind, below, walls, rule)
+        rising = np.flatnonzero(in_the_open & ~below) if rise else np.zeros(0, np.int64)
         first, last, lean, way_out = _directed(whole)
         pieces = _pieces(bed_key, whole, walls, lumen, outside, rule)
         new = used.copy()
@@ -1989,7 +2229,7 @@ def lay(
             )
         ),
         rises=pd.DataFrame(
-            dict(node=np.zeros(0, dtype=np.int64), x=np.zeros(0), y=np.zeros(0))
+            dict(node=number[rising + count], x=lines.x[rising], y=lines.y[rising])
         ),
         counts=dict(
             nodes_of_lines=len(lines.x),
@@ -2000,6 +2240,7 @@ def lay(
             ends_in_the_open=leaves.ends_in_the_open,
             left_the_plane=len(leaves.nodes),
             left_from_one_sided_lines=leaves.inside_lines,
+            rose=len(rising),
             tied_to_others=len(tied),
             from_ends_to_lines=len(tips.node),
             from_ends_to_vessels=len(tips.bank),

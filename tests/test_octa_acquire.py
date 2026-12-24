@@ -75,6 +75,7 @@ from octa_helpers import (
     vessel,
     with_drift,
     with_roles,
+    with_tissue_between,
 )
 from octa_presets_noncommercial import FORMS
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
@@ -2128,8 +2129,8 @@ def test_the_brightness_of_a_capillary_does_not_step_with_its_depth() -> None:
 # had its forms (the law of a look and its pairs, the rule of the looks, a tail by
 # calibre, a noise that grows with the tissue, a unit V with a correlation along depth)
 # and are held so that a form which no preset asks for changes no picture; and so are
-# the five forms that came later, which are off in these six. The seventh preset, which
-# has some of the five on, is younger than they are, and no picture of it is held here.
+# the four forms that came later, which are off in these six. The seventh preset, which
+# has all of the four on, is younger than they are, and no picture of it is held here.
 #
 # A digest of a picture is carried from machine to machine here, as the one of the
 # reference scan of the measures is (REFERENCE_SCAN_SHA256 of
@@ -2460,22 +2461,20 @@ SHOTS_BEFORE_THE_FORMS = {
 PIXELS_HELD = [((37 * number + 11) % 100, (53 * number + 29) % 100) for number in range(20)]
 
 
-def test_every_preset_without_the_five_forms_has_its_picture_held() -> None:
-    """Six presets have the five later forms off, and the shot of each stands in the table
+def test_every_preset_without_the_four_forms_has_its_picture_held() -> None:
+    """Six presets have the four later forms off, and the shot of each stands in the table
     above: a preset that is added with these forms off needs its shot there, and one that
     has a form on is no preset whose picture was the same before there was that form."""
-    of_the_five = {
+    of_the_four = {
         name: {
             form: value
             for form, value in forms_of(device).items()
-            if form in forms_that_are_off(device)
+            if form in forms_that_are_off()
         }
         for name, device in PRESETS.items()
     }
     assert list(SHOTS_BEFORE_THE_FORMS) == [
-        name
-        for name, device in PRESETS.items()
-        if of_the_five[name] == forms_that_are_off(device)
+        name for name in PRESETS if of_the_four[name] == forms_that_are_off()
     ]
     assert len(SHOTS_BEFORE_THE_FORMS) == 6
 
@@ -2960,6 +2959,74 @@ def test_a_trunk_leaves_its_tail_in_the_slabs_under_it(under_a_trunk: Scene) -> 
     for slab in device.slabs:
         assert np.array_equal(trunk_alone.linear[slab], shots[0].linear[slab]), slab
         assert np.array_equal(trunk_alone.images[slab], shots[0].images[slab]), slab
+
+
+def test_a_vessel_between_two_slabs_is_in_neither_picture_but_for_its_copy() -> None:
+    """Three level arteries lie above the place at which the superficial slab ends, between
+    that and the place at which the deep one begins, and below both. The one between is in
+    the picture of neither, with noise and without, and in those of the slabs that reach
+    over it. The tail of the deep slab is made of every cell above its top, so that each of
+    the two vessels above it has its copy there, the one between as the one that the
+    superficial slab shows; and the removal of projections leaves its share of either. Of
+    the lumen under the beam a third lies in none of the two slabs."""
+    device = with_tissue_between(small("plex_3mm", smooth_px=0.0))
+    rows = {"higher": 20, "between": 50, "deeper": 80}
+    tables = level_vessels(device, [20.0] * 3, [45.0, 105.0, 150.0], list(rows.values()))
+    made = build_scene(*tables, FLAT, device)
+    still = Acquisition(speckle=0.0, background=0.0, motion=0.0)
+    shot = acquire(made, 5, still)
+    speckled = acquire(made, 5, WITH_TAILS)
+
+    seen = {"superficial": ["higher"], "deep": ["deeper"], "all": [*rows], "retina": [*rows]}
+    for slab, held in seen.items():
+        for name, row in rows.items():
+            for pictures in (shot.clean, speckled.clean):
+                if name in held:
+                    assert pictures[slab][row].min() > 0.9, (slab, name)
+                else:
+                    assert not pictures[slab][row].any(), (slab, name)
+    assert not speckled.linear["superficial"][rows["between"]].any()
+    # the copies of the deep slab: as much as the removal leaves of the weight of a tail
+    left = device.removal_residue * device.tail_weight
+    for name in ("higher", "between"):
+        copy_of_it = shot.linear["deep"][rows[name]]
+        assert copy_of_it == pytest.approx(left * shot.clean["all"][rows[name]], rel=1e-6)
+        assert speckled.linear["deep"][rows[name]].min() > 0.0
+        assert speckled.record["replica"]["deep"][rows[name]].all()
+    assert not speckled.record["replica"]["deep"][rows["deeper"]].any()
+
+    outside = {
+        slabs: acquire(made, 5, QUIET, list(slabs)).record["counts"]["lumen_outside_slabs"]
+        for slabs in (("superficial", "deep"), ("superficial",), ("superficial", "all"))
+    }
+    assert list(outside.values()) == pytest.approx([1 / 3, 2 / 3, 0.0], abs=1e-3)
+
+
+def test_in_a_fovea_without_inner_layers_the_superficial_picture_is_its_noise() -> None:
+    """Where the layers above the border by which the superficial slab ends are missing,
+    that slab has no thickness. Its picture shows no vessel of the tissue there, and the
+    noise of the inner zone, which has its least number of cells and goes to the slab whose
+    rule holds its rule. A vessel in the tissue below is in the slab of both complexes, and
+    so is that noise; the deep slab, which begins further down, shows neither."""
+    missing = {"NFL_GCL": 0.0, "GCL_IPL": 0.0, "IPL_INL": 2.0, "INL_OPL": 4.0}
+    device = with_tissue_between(small("plex_3mm", smooth_px=0.0))
+    silent = dataclasses.replace(device.noise[1], scale=1e-9, offset=0.0)
+    device = dataclasses.replace(device, noise=(device.noise[0], silent))
+    tables = level_vessels(device, [20.0], [40.0], [50])
+    surfaces = flat({**FLAT_DEPTHS_UM, **missing})
+    made = build_scene(*tables, surfaces, device)
+    assert not made.slabs["superficial"].thickness_um.any()
+
+    shot = acquire(made, 5, Acquisition(speckle=0.0, tails=0.0, motion=0.0))
+
+    noise = shot.linear["superficial"]
+    assert not shot.clean["superficial"].any() and not shot.clean["deep"].any()
+    assert noise.min() >= 0.0 and noise.mean() == pytest.approx(
+        device.noise[0].offset, rel=0.05
+    )
+    assert shot.linear["all"][:40] == pytest.approx(noise[:40], abs=1e-6)
+    assert shot.linear["all"][50].min() > 0.9 > noise[50].max()
+    assert shot.linear["deep"].max() < 1e-6
 
 
 def test_the_record_counts_the_lumen_that_no_slab_holds_and_that_no_a_scan_sees(
@@ -4559,7 +4626,7 @@ def test_a_shot_is_a_scan_of_its_own_scene_and_of_no_other(eye: Tables) -> None:
         r"another than that of the scene: export_pixels \(100 and 80\)\.$": build_scene(
             *eye, FLAT, small("plex_3mm_matched", export_pixels=80)
         ),
-        r"another than that of the scene: beam_fwhm_um \(.*, 1\d more\.$": build_scene(
+        r"another than that of the scene: beam_fwhm_um \(.*, \d\d more\.$": build_scene(
             *eye, FLAT, under_its_name
         ),
         r"field lies about \(0\.0, 0\.0\) mm, and that of the scene about \(0\.05, 0\.0\)": (
@@ -4616,7 +4683,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     assert record["white"] == device.display.white
     # the forms with which the pictures were made, also where they are those of the
     # preset of the name
-    assert record["forms"] == {**FORMS["angiovue_3mm"], **forms_that_are_off(device)}
+    assert record["forms"] == {**FORMS["angiovue_3mm"], **forms_that_are_off()}
     assert record["network"] == {
         "seed": 7,
         "anat": eye[2]["anat"],
@@ -4699,11 +4766,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     written = json.loads(json.dumps(plain))
     assert written["counts"] == counts and written["seed"] == 2**70 + 3
     assert written["preset_changes"]["slabs"]["deep"]["top"] == ["IPL_INL", -9.0]
-    as_lists = {
-        "scale_per_um": [0.0, 0.0],
-        "background_wide": [0.0, 0.0],
-        "fade": dict.fromkeys(device.slabs, [0.0, 0.0, 1.0]),
-    }
+    as_lists = {"scale_per_um": [0.0, 0.0], "background_wide": [0.0, 0.0]}
     assert written["forms"] == {**record["forms"], **as_lists}
     # a preset with other forms says so in both places
     noise = device.noise
@@ -4727,7 +4790,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         "looks_max": 12.0,
         "tail_by_calibre_um": 30.0,
         "scale_per_um": (0.0, 0.002),
-        **forms_that_are_off(device),
+        **forms_that_are_off(),
     }
     assert {"look_law", "speckle_pairs", "looks_rule", "tail_by_calibre_um", "noise"} < set(
         of_other["preset_changes"]

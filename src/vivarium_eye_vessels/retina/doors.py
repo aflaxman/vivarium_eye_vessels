@@ -1,8 +1,9 @@
 """The door of a rule: what every one of its numbers may be.
 
-The side trees of an eye are grown, and a capillary bed is laid in lines, by a *rule*: a
-frozen record of sixty to eighty numbers with their defaults
+The side trees of an eye and the crowns of its deep bed are grown, and a capillary bed is
+laid in lines, by a *rule*: a frozen record of numbers with their defaults
 (:class:`~vivarium_eye_vessels.retina.side_trees.Rule`,
+:class:`~vivarium_eye_vessels.retina.crowns.Rule`,
 :class:`~vivarium_eye_vessels.retina.lines.Rule`). A number with which nothing can be
 grown is refused when the record is made, by its name. What the numbers of a rule may be one
 by one stands in a :class:`Door`, a table beside the record, which is held to it here; what

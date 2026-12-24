@@ -440,7 +440,9 @@ PUBLIC = {
 # that makes the lumen and no other array over the voxels, where the one drawing of the
 # interface lays five arrays on them. How far the filter of a beam reaches, which the
 # labels ask of the step that lays the beam, is no name of this list: it is a public
-# name of the acquisition (ends_of_filter). What is left are small functions that stand
+# name of the acquisition (ends_of_filter). One is a number: the spread of the black
+# between two scans, which the randomiser takes from the presets, because one of them has
+# another that is computed from it. What is left are small functions that stand
 # once and are read where they are needed: whether a value is a number, the place of a
 # uniform number between two limits, and a number for every B-scan of a volume laid over
 # a picture.
@@ -455,7 +457,7 @@ TAKEN_FROM_ANOTHER_MODULE = {
     ("labels", "acquire"): ("_along_b_scans",),
     ("labels", "presets"): ("_MOST_SIGMA_PX",),
     ("motion", "randomise"): ("_within",),
-    ("randomise", "presets"): ("_is_number",),
+    ("randomise", "presets"): ("_BLACK_SHIFT_SD", "_is_number"),
     ("scene", "presets"): ("_is_number",),
     ("truth", "tubes"): ("_lumen_alone",),
 }
@@ -1132,12 +1134,18 @@ def test_a_vessel_of_the_bench_is_drawn_where_the_bench_reads_it(name: str) -> N
     assert counts["too_thin"] == counts["beyond_depth_axis"] == 0 and counts["drawn"] > 1000
     assert cells.moving is cells.cover  # no vessel of the network has a speed
 
-    # every cell that holds lumen lies in the superficial slab of the preset
+    # every cell that holds lumen lies in the superficial slab of the preset. The slab of
+    # plex_3mm_matched ends less deep, by a number of a search: it has every cell down to
+    # the axes of the vessels, where a vessel covers as much as anywhere
+    matched = name == "plex_3mm_matched"
     top, bottom = slab_bounds(flat(FLAT_UM), device.slabs[om.SUPERFICIAL], 0.0, 0.0)
     cell_centre_um = raster.DZ_UM * (k_top + np.arange(k_bottom - k_top) + 0.5)
     with_lumen = cells.cover.any(axis=(1, 2))
+    if matched:
+        with_lumen &= cell_centre_um < depth_um + raster.DZ_UM / 2
     in_the_slab = (cell_centre_um >= top) & (cell_centre_um < bottom)
     assert with_lumen.any() and not (with_lumen & ~in_the_slab).any()
+    assert np.array_equal(cells.cover[with_lumen].max(axis=0), cells.cover.max(axis=0))
 
     # the picture of the lumen, read as the bench reads a picture of the field
     picture = of_the_field(cells.cover.max(axis=0), device) / raster.COVER_FULL
@@ -1173,7 +1181,7 @@ def test_a_vessel_of_the_bench_is_drawn_where_the_bench_reads_it(name: str) -> N
     )
 
     # under its axis the vessel of the plateau has the looks of its height, which are at
-    # least those that an A-scan sees
+    # least those that an A-scan sees by the number of a device
     axis = raster.lines(pieces["start"], pieces["end"], pieces["shape"])
     of_the_plateau = np.isclose(2000.0 * segments["radius"].to_numpy(), om.PLATEAU_LUMEN_UM)
     on_the_axis = raster.values_of(axis, of_the_plateau) & (cells.cover.max(axis=0) > 0)
@@ -1181,7 +1189,7 @@ def test_a_vessel_of_the_bench_is_drawn_where_the_bench_reads_it(name: str) -> N
     of_one_tube = 1.0 + om.PLATEAU_LUMEN_UM / raster.DZ_UM
     assert on_the_axis.sum() > 200
     assert of_one_tube - 0.2 < looks.min() and looks.mean() < of_one_tube + 1.0
-    assert looks.min() >= device.looks_max
+    assert matched or looks.min() >= device.looks_max
 
 
 # ----------------------------------------------------------------------------

@@ -493,6 +493,7 @@ COUNTED_IN_THE_MODEL = {
         "fields",
         "beds",
         "side_trees",
+        "crowns",
         "lines",
         "places",
         "nerve_fibre",
@@ -500,6 +501,7 @@ COUNTED_IN_THE_MODEL = {
         "capillaries_rules",
         "capillaries_flow",
         "capillaries_side_trees",
+        "capillaries_corners",
     )
 }
 COUNTED_IN_THE_VALIDATION = {

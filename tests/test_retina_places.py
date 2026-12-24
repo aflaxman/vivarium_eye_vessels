@@ -1739,13 +1739,22 @@ def deep_by_the_rules(
     ways: list[dict[str, Any]],
     arrivals: pd.DataFrame,
     p: dict[str, Any],
+    a_line_may_stand: beds.Mask | None = None,
 ) -> tuple[Stated, list[tuple[tuple[float, float], tuple[float, float], float]]]:
     """The places of the deep bed of a box as the three items of the rule state them,
     and what the fields of the box are to be told: for every draining place of the bed
     its place, the foot of its collecting venule and the swirl of that venule. Every
-    pathway is given its ``begin_place``, ``foot_place`` and ``landing_places``."""
+    pathway is given its ``begin_place``, ``foot_place`` and ``landing_places``.
+
+    Of a bed in lines it is told as well where a line may stand (``a_line_may_stand``):
+    the bed is nowhere else, and item 2 is another one."""
     lumen = UM * plan.layers.traits["lumen"]
     stated = Stated(p["step"])
+
+    def the_bed_is_at(at: tuple[float, float], margin: float) -> bool:
+        may = a_line_may_stand is None or bool(a_line_may_stand(*np.array([at]).T)[0])
+        return may and a_deeper_bed_is_at(plan, of_box, 3, at, margin)
+
     # 1. arrivals: every end of a tip that left the intermediate bed is a feeding place
     # that sends one tip along the heading that the tip had
     for tip in arrivals.itertuples(index=False):
@@ -1764,10 +1773,18 @@ def deep_by_the_rules(
         if way["vessel"] != VEIN or "D" not in way["kind"]:
             continue
         begin = way["begin"]
-        if not a_deeper_bed_is_at(plan, of_box, 3, begin, 0.03):
-            continue
         foot = point_of(way["x"], way["y"], 2)
-        if not a_deeper_bed_is_at(plan, of_box, 3, foot, 0.0):
+        if a_line_may_stand is not None:
+            # in lines a pathway has its foot alone, at point(2) where the bed is, without
+            # a vessel, an arm or a swirl, wherever its venule would begin
+            if the_bed_is_at(foot, 0.0):
+                way["begin_place"] = way["foot_place"] = stated.place(*foot, DRAINING)
+                way["pieces"] = 0
+                told.append((foot, foot, 0.0))
+            continue
+        if not the_bed_is_at(begin, 0.03):
+            continue
+        if not the_bed_is_at(foot, 0.0):
             foot = begin
         # with c the vector from the beginning to the foot and l its length, the venule
         # is the chain of draining places at beginning + s c + 0.12 l (2 hash(E,
@@ -1837,7 +1854,7 @@ def deep_by_the_rules(
             for far in (0.06, 0.11)
             for turn in directions
         ]
-        candidates = [at for at in sixteen if a_deeper_bed_is_at(plan, of_box, 3, at, 0.02)]
+        candidates = [at for at in sixteen if the_bed_is_at(at, 0.02)]
         from_drains = [
             np.hypot(drains[:, 0] - at[0], drains[:, 1] - at[1]) for at in candidates
         ]
@@ -1918,6 +1935,65 @@ def test_the_places_of_the_deeper_beds_are_those_of_the_rules(
     if len(told):
         _, _, coherence = field.of_box.axis(3, points[:, 0] + 0.05, points[:, 1])
         assert coherence.mean() > 0.5
+
+
+def a_line_may_stand(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Where a line of a deep bed in lines may stand, made up: in patches about 0.4 mm
+    wide."""
+    return np.sin(9.0 * x) * np.cos(7.0 * y) > -0.4
+
+
+@pytest.mark.parametrize("box", list(BOXES))
+def test_in_a_deep_bed_in_lines_a_collecting_venule_is_its_foot_alone(
+    grown: dict[str, Field], box: str
+) -> None:
+    """Told where a line may stand, the deep bed has its places there alone. A venous
+    pathway that drains it has one draining place, the point 14 um beside its terminal,
+    if the bed is there, and none otherwise, wherever the plan lets its venule begin: no
+    vessel lies between places, and no arm leaves a foot. The landings are those of the
+    rule, of the points at which a line may stand and far from the feet; the ends of tips
+    are places as they come. All of it is what the rules state, and the fields are told the
+    feet."""
+    field = grown[box]
+    plan, drawn, arrivals = field.plan, field.drawn, field.arrivals[3]
+    of_box = Told(plan, drawn, BOXES[box], {})
+    made, entries = places.deep_places(
+        plan, drawn, of_box, arrivals, field.pathways[2], {}, a_line_may_stand
+    )
+    _, ways = superficial_by_the_rules(plan, drawn, of_box, P)
+    intermediate_by_the_rules(plan, of_box, ways, field.arrivals[2], P)
+    stated, told = deep_by_the_rules(plan, of_box, ways, arrivals, P, a_line_may_stand)
+    assert_the_places(made, stated)
+    points, feet, swirl = of_box.told
+    expected = np.array([at for at, _, _ in told]).reshape(-1, 2)
+    np.testing.assert_allclose(points, expected, rtol=0, atol=1e-12)
+    assert np.array_equal(points, feet) and not swirl.any()
+    without = with_a_foot = moved = 0
+    for way in ways:
+        entry = entries[way["name"]]
+        assert (entry.begin, entry.foot) == (way["begin_place"], way["foot_place"])
+        assert entry.landings == way["landing_places"]
+        grown_one = field.pathways[3][way["name"]]
+        with_a_foot += entry.foot >= 0
+        without += entry.foot < 0 <= grown_one.foot
+        moved += len(entry.landings) != len(grown_one.landings)
+    assert len(made.links) == 0 and with_a_foot >= 3
+    assert (made.arms["kind"] == ARTERY).all() and (made.arms["role"] == ARTERIOLE).all()
+    # what is no end of a tip lies where a line may stand
+    count = len(arrivals)
+    assert a_line_may_stand(*made.xy[count:].T).all()
+    assert without >= 1 and (moved >= 1 or box == "far")
+    # and where a line may stand everywhere, every pathway that drains the bed has its foot
+    everywhere, ways_there = places.deep_places(
+        *(plan, drawn, Told(plan, drawn, BOXES[box], {}), arrivals, field.pathways[2], {}),
+        lambda x, y: np.ones(np.shape(x), dtype=bool),
+    )
+    drains = [entry for entry in ways_there.values() if "D" in entry.kind]
+    of_veins = [entry for entry in drains if entry.vessel == VEIN]
+    assert sum(entry.foot >= 0 for entry in of_veins) == (everywhere.what == DRAINING).sum()
+    assert sum(entry.foot >= 0 for entry in of_veins) >= sum(
+        entry.foot >= 0 for entry in field.pathways[3].values()
+    )
 
 
 def test_every_rule_of_the_deeper_beds_acts_in_a_box_of_the_grown_eye(
@@ -4003,7 +4079,7 @@ def test_every_parameter_that_the_places_read_moves_them_and_no_other_does(
     eye: wiring.EyePlan, grown: dict[str, Field]
 ) -> None:
     """Each of the 31 parameters that the places of a field read changes them, by itself,
-    in a box at the fovea; the other 294 parameters of the beds, all changed together,
+    in a box at the fovea; the other 366 parameters of the beds, all changed together,
     change nothing, those of a field with side trees among them. (The fields of the box
     read parameters of their own; they are those of the defaults here.)"""
     box = BOXES["fovea"]
@@ -4036,7 +4112,7 @@ def test_every_parameter_that_the_places_read_moves_them_and_no_other_does(
     others = {
         name: another(name, value) for name, value in P.items() if name not in OTHER_VALUES
     }
-    assert len(others) == len(P) - 31 == 294
+    assert len(others) == len(P) - 31 == 366
     assert same(usual, with_parameters(others))
 
 
@@ -4188,8 +4264,8 @@ def test_what_is_no_field_of_one_eye_is_refused(
 
 def test_the_module_reads_what_stands_above_it_and_makes_no_generator() -> None:
     """Read from its syntax tree, the module imports of the package the two vessel
-    types, the parameters of the beds, the tissue, the places and the strands of the
-    growth of a bed, the plan of an eye and the drawn vessels and fields of a box, and
+    types, the parameters of the beds, the tissue, the places, the masks and the strands of
+    the growth of a bed, the plan of an eye and the drawn vessels and fields of a box, and
     nothing of the module that builds a field; it needs no graph library; it makes no
     random generator; the hashes that it draws are those of four streams; and it
     offers six names."""
@@ -4208,6 +4284,7 @@ def test_the_module_reads_what_stands_above_it_and_makes_no_generator() -> None:
         f"{package}.bed_params",
         f"{package}.tissue",
         f"{package}.whatever_numpy_reports",
+        f"{package}.beds.Mask",
         f"{package}.beds.Places",
         f"{package}.beds.chains",
         f"{package}.fields.BedFields",
@@ -4216,11 +4293,9 @@ def test_the_module_reads_what_stands_above_it_and_makes_no_generator() -> None:
         f"{package}.wiring.EyePlan",
     }
     roots = {name.split(".")[0] for name in imported}
-    assert roots == {"__future__", "dataclasses", "numbers", "operator", "typing"} | {
-        "numpy",
-        "pandas",
-        "scipy",
-        "vivarium_eye_vessels",
+    assert roots == {
+        *("__future__", "collections", "dataclasses", "numbers", "operator", "typing"),
+        *("numpy", "pandas", "scipy", "vivarium_eye_vessels"),
     }
     named = {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
     named |= {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}

@@ -55,6 +55,7 @@ from octa_helpers import (
     tables_of_roles,
     vessel,
     with_roles,
+    with_tissue_between,
 )
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 
@@ -1502,6 +1503,75 @@ def test_a_cell_whose_centre_lies_on_a_bound_belongs_to_the_slab_below() -> None
     assert (slabs["superficial"].end == 20).all() and (slabs["deep"].first == 20).all()
     assert not slabs["superficial"].holds(20).any() and slabs["deep"].holds(20).all()
     assert slabs["superficial"].holds(19).all() and not slabs["deep"].holds(19).any()
+
+
+@pytest.mark.parametrize("apart", [True, False])
+def test_tissue_between_two_slabs_is_in_neither_and_in_every_slab_over_both(
+    apart: bool,
+) -> None:
+    """Every slab is cut by its own two bounds. Three level capillaries lie above the place
+    at which one slab ends, between that and the place at which the other begins, and below
+    both. Where the deep slab begins below the end of the superficial one, the vessel
+    between the two is in neither, and in the slabs that reach over it; where it begins
+    above that end, both have it."""
+    bounds = [("IPL_INL", -30.0), ("ZEISS_IPL", -10.0)]
+    device = with_tissue_between(small("plex_3mm"), *(bounds if apart else bounds[::-1]))
+    rows = {"higher": 120, "between": 200, "deeper": 280}
+    depths_um = {"higher": 45.0, "between": 105.0, "deeper": 150.0}
+    tables = network(
+        [
+            vessel((0.0, 0.5 - row / 400.0), 0.0, 6.5, depths_um[name])
+            for name, row in rows.items()
+        ]
+    )
+
+    slabs = build_scene(*tables, FLAT, device).slabs
+
+    held = {
+        name: [one for one, row in rows.items() if slab.lumen[row].any()]
+        for name, slab in slabs.items()
+    }
+    assert held == {
+        "superficial": ["higher"] if apart else ["higher", "between"],
+        "deep": ["deeper"] if apart else ["between", "deeper"],
+        "all": list(rows),
+        "retina": list(rows),
+    }
+    # the bounds lie at 81 and at 130 um, and the cells 16 to 25 have their centres between
+    end, first = (16, 26) if apart else (26, 16)
+    assert (slabs["superficial"].end == end).all() and (slabs["deep"].first == first).all()
+    for k in range(-2, 40):
+        both = slabs["superficial"].holds(k) & slabs["deep"].holds(k)
+        either = slabs["superficial"].holds(k) | slabs["deep"].holds(k)
+        assert both.all() == both.any() == (not apart and 16 <= k < 26), k
+        assert either.all() == either.any() == (not (apart and 16 <= k < 26)), k
+
+
+def test_without_inner_layers_the_superficial_slab_has_what_rises_above_the_retina() -> None:
+    """Where the layers above the border by which a slab ends are missing, as in the middle
+    of a fovea, the border lies above the inner surface: the slab has no thickness and no
+    cell of the tissue. As a slab from the inner surface it keeps the cells above that
+    surface, so that no lumen lies above every slab. A vessel in the tissue below is in
+    neither of the two slabs down to the place where the deep one begins."""
+    missing = {"NFL_GCL": 0.0, "GCL_IPL": 0.0, "IPL_INL": 2.0, "INL_OPL": 4.0}
+    tables = network(
+        [
+            vessel((0.0, 0.2), 0.0, 30.0, 4.0, kind=ARTERY),
+            vessel((0.0, 0.0), 0.0, 6.5, 40.0),
+            vessel((0.0, -0.2), 0.0, 6.5, 150.0),
+        ]
+    )
+
+    device = with_tissue_between(small("plex_3mm"))
+    slabs = build_scene(*tables, flat({**FLAT_DEPTHS_UM, **missing}), device).slabs
+
+    superficial, deep = slabs["superficial"], slabs["deep"]
+    assert not superficial.thickness_um.any() and not superficial.bottom_um.any()
+    assert (superficial.first == -3).all() and (superficial.end == 0).all()
+    assert [slab.lumen[120].any() for slab in slabs.values()] == [True, False, True, True]
+    assert [slab.lumen[200].any() for slab in slabs.values()] == [False, False, True, True]
+    assert [slab.lumen[280].any() for slab in slabs.values()] == [False, True, True, True]
+    assert (deep.first == 26).all()
 
 
 def test_a_slab_from_the_inner_surface_takes_the_cells_above_it_whatever_its_offset() -> None:

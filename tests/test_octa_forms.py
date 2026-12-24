@@ -1,23 +1,21 @@
-"""The five forms of the OCTA instrument that are off unless a preset has them: the
+"""The four forms of the OCTA instrument that are off unless a preset has them: the
 picture is held at a level where its local background is taken (``background_most``), it
 loses a second background over a wider reach (``background_wide``), a thin vessel has gaps
-where no red cell passed (``gaps``), a slab shows what lies near its bottom more weakly
-(``fade``), and the eye drifts, so that every B-scan of a volume lies a little aside of the
-one before it (``drift_um``, ``drift_even``, ``drift_back``).
+where no red cell passed (``gaps``), and the eye drifts, so that every B-scan of a volume
+lies a little aside of the one before it (``drift_um``, ``drift_even``, ``drift_back``).
 
 Each rule is worked out a second time here, with code of the tests' own: a Gaussian as
 the matrix of its weights, the places without a red cell from the looks of blood place by
-place, what a slab keeps of a vessel from the depth of its axis, and the walk of a drift
-B-scan by B-scan. What is random is held against numbers that are drawn here from the
-generators that the rule names. Then the forms are followed through a whole scan: a
-form acts on the pictures, the noise-free maps and the tails that its rule names, and on
-nothing else; the labels expect what the forms leave of a vessel in the mean of all
-scans, where the A-scans of the scan read it; and a form that is off leaves every array
-as it is, to the last bit.
+place, and the walk of a drift B-scan by B-scan. What is random is held against numbers
+that are drawn here from the generators that the rule names. Then the forms are followed
+through a whole scan: a form acts on the pictures, the noise-free maps and the tails that
+its rule names, and on nothing else; the labels expect what the forms leave of a vessel in
+the mean of all scans, where the A-scans of the scan read it; and a form that is off
+leaves every array as it is, to the last bit.
 
 The networks are level vessels and the little eye of the helpers, in fields of 0.4 and
 1 mm. The plan of a drift by itself is held with the plans of the other motions
-(``tests/test_octa_motion.py``), and the preset that has the five forms on with the others
+(``tests/test_octa_motion.py``), and the preset that has the four forms on with the others
 (``tests/test_octa_presets.py``). Nothing is downloaded, and no test reads a file from
 outside the package.
 """
@@ -88,7 +86,7 @@ from vivarium_eye_vessels.octa.presets import (
     SlabRule,
     preset,
 )
-from vivarium_eye_vessels.octa.randomise import QUIET, Acquisition
+from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import Scene, build_scene
 from vivarium_eye_vessels.octa.surfaces import from_layer_grid
 
@@ -359,64 +357,6 @@ def test_a_scan_with_a_drift_reads_every_b_scan_where_the_walk_lays_it(name: str
     assert not rest.record["displacement_um"].any()
 
 
-# ----------------------------------------------------------------------------
-# the fade of a slab
-# ----------------------------------------------------------------------------
-def kept_by_hand(way: float, fade: tuple[float, float, float]) -> float:
-    """What a slab keeps of the signal of a cell at a place on the way from its top (0)
-    to its bottom (1)."""
-    share, first, second = fade
-    if way <= first:
-        return 1.0
-    if way >= second:
-        return 1.0 - share
-    return 1.0 - share * (way - first) / (second - first)
-
-
-@pytest.mark.parametrize("name", ["plex_3mm", "angiovue_6mm_hd"])
-def test_a_slab_keeps_of_a_vessel_what_its_depth_leaves_of_it(name: str) -> None:
-    """The fade goes by the place of the middle of a depth cell between the top and the
-    bottom of the slab: down to the first place nothing is lost, from the second on the
-    whole share, and a straight line lies between them. Thin level vessels, each in one
-    cell, lie in a slab from the inner surface to 100 um: what the slab shows of each,
-    with speckle and without, is what it shows without a fade times that, on a device of
-    one volume and on one of two, both of which lose it. Another slab over the same cells
-    shows them as they are, and so does the slab below, whose tail is made of the vessels
-    above it."""
-    fade = (0.6, 0.35, 0.75)
-    depths_um = [12.5, 32.5, 37.5, 47.5, 57.5, 72.5, 77.5, 92.5]
-    device = with_slab(small(name, smooth_px=0.0), "superficial", bottom=("ILM", 100.0))
-    device = with_slab(device, "deep", top=("ILM", 100.0), removal=False)
-    # one vessel a row, 12 A-scans apart, on the centre of an A-scan
-    rows = [8 + 12 * number for number in range(len(depths_um))]
-    tables = network(
-        [
-            vessel((0.0, 0.5 - (row + 0.5) * 0.01), 0.0, 4.0, depth_um)
-            for row, depth_um in zip(rows, depths_um)
-        ]
-    )
-    plain = acquire(build_scene(*tables, FLAT, device), 6, WITH_TAILS)
-    faded = with_slab(device, "superficial", fade=fade)
-    shot = acquire(build_scene(*tables, FLAT, faded), 6, WITH_TAILS)
-
-    kept = [kept_by_hand(depth_um / 100.0, fade) for depth_um in depths_um]
-    assert kept[:2] == [1.0, 1.0] and kept[-2:] == pytest.approx([0.4, 0.4])
-    assert 1.0 > kept[2] > kept[3] > kept[4] > kept[5] > 0.4
-    for row, of_it in zip(rows, kept):
-        for made, before in (
-            (shot.linear["superficial"], plain.linear["superficial"]),
-            (shot.clean["superficial"], plain.clean["superficial"]),
-        ):
-            assert before[row].min() > 0.1
-            np.testing.assert_allclose(made[row], of_it * before[row], rtol=1e-6)
-    others = [slab for slab in device.slabs if slab != "superficial"]
-    assert set(others) >= {"deep", "all"}
-    for slab in others:
-        assert plain.linear[slab].max() > 0.1
-        assert np.array_equal(shot.linear[slab], plain.linear[slab]), slab
-        assert np.array_equal(shot.clean[slab], plain.clean[slab]), slab
-
-
 def sinking_surfaces(um_per_mm: float) -> Any:
     """The flat surfaces of the helpers, sinking by so many um a mm towards positive x
     everywhere but at the inner surface."""
@@ -427,83 +367,6 @@ def sinking_surfaces(um_per_mm: float) -> Any:
         sunk = depth_um + (0.0 if surface == "ILM" else um_per_mm) * x
         grid[f"z_{surface.lower()}"] = (sunk / 1000.0).astype(np.float32)
     return from_layer_grid(grid)
-
-
-def test_a_fade_goes_by_the_bounds_of_the_slab_at_the_a_scan() -> None:
-    """Between surfaces that sink towards the right of a picture one level vessel lies
-    near the bottom of its slab at the left and far from it at the right, and the slab
-    keeps less of it at the left. An A-scan that the eye displaced shows what it read
-    elsewhere by the bounds of its slab where it stands in the picture: a row that read
-    60 um to the right of its place keeps what the row beside it keeps, and not what is
-    kept where it read."""
-    fade = (0.8, 0.3, 0.9)
-    device = small(smooth_px=0.0, beam_fwhm_um=8.6)
-    device = with_slab(device, "superficial", bottom=("IPL_INL", -9.0))
-    tables = network([vessel((0.0, 0.005 - 0.01 * row), 0.0, 4.0, 72.5) for row in range(2)])
-    surfaces = sinking_surfaces(40.0)
-    faded = with_slab(device, "superficial", fade=fade)
-    shot = acquire(build_scene(*tables, surfaces, faded), 1, QUIET, ["superficial"])
-    plain = acquire(build_scene(*tables, surfaces, device), 1, QUIET, ["superficial"])
-
-    x_mm = -0.5 + (np.arange(100) + 0.5) * 0.01
-    bottom_um = FLAT_DEPTHS_UM["IPL_INL"] - 9.0 + 40.0 * x_mm
-    kept = np.array([kept_by_hand(72.5 / bottom, fade) for bottom in bottom_um])
-    assert kept[0] < 0.25 and kept[-1] > 0.6
-    for row in (49, 50):
-        before = plain.clean["superficial"][row]
-        assert before.min() > 0.2
-        np.testing.assert_allclose(shot.clean["superficial"][row], kept * before, rtol=2e-5)
-
-    # the second of the two rows reads 60 um to the right of its place
-    lines = planted(events=[event(50, step_um=(60.0, 0.0), hold=1)])
-    for rule, expected in ((faded, shot), (device, plain)):
-        moved = scan_with(build_scene(*tables, surfaces, rule), 1, QUIET, [lines])
-        assert (moved.record["volumes"][0]["shift_px"][50, :, 0] == 24).all()
-        np.testing.assert_allclose(
-            moved.clean["superficial"][50], expected.clean["superficial"][50], rtol=2e-5
-        )
-
-
-def test_a_cell_above_the_top_and_a_slab_without_thickness_lose_nothing() -> None:
-    """A slab from the inner surface takes every cell above it, and those lie at the
-    beginning of the way; and where a slab has no thickness there is no way. The scene
-    says so of any cell. Two places as near to each other as two numbers can be are a
-    step: what lies beyond them has lost all of the share."""
-    device = small()
-    surfaces = from_layer_grid(flat_grid_with_a_step())
-    made = build_scene(*network([vessel((0.0, 0.0), 0.0, 8.0, 42.0)]), surfaces, device)
-    slab = made.slabs["superficial"]
-    thin, thick = slab.thickness_um[:, 0], slab.thickness_um[:, -1]
-    assert thin.max() < 1e-3 and thick.min() > 100.0
-
-    left = [slab.left_by_fade(k, (0.7, 0.0, 0.5)) for k in (-3, 0, 8, 40)]
-    assert (left[0] == 1.0).all()
-    assert (np.array(left)[:, :, 0] == 1.0).all()
-    of_the_thick = [
-        kept_by_hand((5 * k + 2.5) / thick[0], (0.7, 0.0, 0.5)) for k in (0, 8, 40)
-    ]
-    for made_of_it, by_hand in zip(left[1:], of_the_thick):
-        assert made_of_it[:, -1] == pytest.approx(by_hand, rel=1e-6)
-    for fade, kept in (
-        ((0.75, 0.0, 5e-324), 0.25),
-        ((0.75, 0.5, math.nextafter(0.5, 1)), 1.0),
-    ):
-        of_a_step = [slab.left_by_fade(k, fade)[:, -1] for k in (-3, 0, 40)]
-        assert (of_a_step[0] == 1.0).all()
-        assert (of_a_step[1] == kept).all() and (of_a_step[2] == 0.25).all()
-
-
-def flat_grid_with_a_step() -> dict[str, np.ndarray]:
-    """A layer grid whose layers down to the pigment epithelium have no thickness in the
-    left half of the field and that of the flat retina in the right half."""
-    steps = 0.02 * np.arange(-45, 46)
-    x, _ = np.meshgrid(steps, steps)
-    grid = {"x": steps, "y": steps}
-    for surface, depth_um in FLAT_DEPTHS_UM.items():
-        grid[f"z_{surface.lower()}"] = (np.where(x < 0.05, 0.0, depth_um) / 1000.0).astype(
-            np.float32
-        )
-    return grid
 
 
 # ----------------------------------------------------------------------------
@@ -700,14 +563,6 @@ def test_a_scan_has_its_gaps_in_its_flow_in_its_copy_and_in_its_noise_free_map()
 # ----------------------------------------------------------------------------
 # the labels follow what a form leaves of a vessel
 # ----------------------------------------------------------------------------
-def with_form(device: Preset, form: str) -> Preset:
-    """A preset with one form that acts on what a vessel shows, strong enough to be
-    seen in the mean of some scans."""
-    if form == "fade":
-        return with_slab(device, "superficial", fade=(0.6, 0.2, 0.5))
-    return dataclasses.replace(device, gaps=dataclasses.replace(MANY_GAPS, looks=2.5))
-
-
 def dice(one: np.ndarray, other: np.ndarray) -> float:
     """The overlap of two masks: 1 for two that are alike."""
     return 2.0 * float((one & other).sum()) / float(one.sum() + other.sum())
@@ -733,15 +588,15 @@ def from_a_grey(made: Scene, shot: Shot, cut: float) -> np.ndarray:
     return labels(made, shot, policies={"from_a_grey": record})["from_a_grey"]
 
 
-@pytest.mark.parametrize("form", ["fade", "gaps"])
-def test_what_the_labels_expect_with_a_form_is_the_mean_of_the_pictures(form: str) -> None:
+def test_what_the_labels_expect_with_gaps_is_the_mean_of_the_pictures() -> None:
     """A policy that marks from a grey level on shows what the labels expect a vessel to
-    show: with each of the two forms that act on it, it marks what the mean of 16
-    pictures has from that level on. What it marks without the form is another thing."""
+    show: with gaps, the form that acts on it, it marks what the mean of 16 pictures has
+    from that level on. What it marks without them is another thing."""
     tables, plain = little_eye(), small()
+    with_them = small(gaps=dataclasses.replace(MANY_GAPS, looks=2.5))
     of_pictures: dict[float, np.ndarray] = {}
     marked: dict[str, dict[float, np.ndarray]] = {}
-    for name, device in (("with", with_form(plain, form)), ("without", plain)):
+    for name, device in (("with", with_them), ("without", plain)):
         made = build_scene(*tables, FLAT, device)
         shots = [
             acquire(made, seed, CORE, ["superficial"])
@@ -804,12 +659,12 @@ def test_the_labels_lie_where_a_drift_has_laid_the_vessels(name: str) -> None:
 def seen_the_long_way(
     made: Scene, beam_um: float, volume: int, shift: np.ndarray
 ) -> dict[Any, np.ndarray]:
-    """What the A-scans of a volume of a preset with gaps and a fade are expected to see,
-    worked out on whole maps of the fine grid: of every slab, and of the cells above a
-    slab that does not begin at the inner surface, the largest over its cells that are
-    seen of their signal, times what the gaps leave of it in the mean and what the fade
-    of the slab leaves. Each fine pixel of the field reads at the place to which its
-    A-scan is displaced; a fade and a slab are those of its A-scan in the picture."""
+    """What the A-scans of a volume of a preset with gaps are expected to see, worked out
+    on whole maps of the fine grid: of every slab, and of the cells above a slab that does
+    not begin at the inner surface, the largest over its cells that are seen of their
+    signal, times what the gaps leave of it in the mean. Each fine pixel of the field
+    reads at the place to which its A-scan is displaced; a slab is that of its A-scan in
+    the picture."""
     grid, device, gaps = made.grid, made.preset, made.preset.gaps
     assert gaps is not None
     across, along = beam_sigmas_px(device, beam_um)
@@ -841,14 +696,11 @@ def seen_the_long_way(
             seen = looks_seen(lumen, of_lumen, above, device.looks_max) > 0
             above += lumen.astype(float) * of_lumen
             for name, slab in made.slabs.items():
-                way = (5.0 * k + 2.5 - slab.top_um) / slab.thickness_um
-                fade = device.slabs[name].fade
-                kept = np.vectorize(lambda one: kept_by_hand(one, fade))(way)
-                inside = (slab.first <= k) & (k < slab.end)
-                over = k < slab.first
-                parts = [(name, inside * kept)]
+                parts: list[tuple[Any, np.ndarray]] = [
+                    (name, (slab.first <= k) & (k < slab.end))
+                ]
                 if device.slabs[name].top[0] != "ILM":
-                    parts.append((("above", name), over * 1.0))
+                    parts.append((("above", name), k < slab.first))
                 for part, of_a_scan in parts:
                     shown = np.where(seen, of_cell, 0.0) * np.kron(of_a_scan, block)
                     signal[part] = np.maximum(signal.get(part, 0.0), shown)
@@ -856,16 +708,20 @@ def seen_the_long_way(
 
 
 @pytest.mark.parametrize("name", ["plex_3mm", "angiovue_6mm_hd"])
-def test_the_labels_lay_the_forms_on_the_cells_where_an_a_scan_reads_them(name: str) -> None:
+def test_the_labels_lay_the_gaps_on_the_cells_where_an_a_scan_reads_them(name: str) -> None:
     """The labels go through the depth cells from the top down with a few of them at
     hand, and for displaced A-scans through parts of the fine grid. Held against whole
     maps of every cell, under surfaces that sink across the field and with B-scans
-    displaced to either side: at every fine pixel, still or displaced, a slab is
-    expected to show what the gaps leave in the mean and what the fade of the slab
-    leaves, and the cells above a slab what the gaps leave alone. A volume that a drift
-    has displaced as a whole is read at once, and what is read then is the same."""
-    device = with_slab(small(name, gaps=MANY_GAPS), "superficial", fade=(0.7, 0.1, 0.8))
-    made = build_scene(*little_eye(), sinking_surfaces(60.0), device)
+    displaced to either side: at every fine pixel, still or displaced, a slab and the
+    cells above a slab are expected to show what the gaps leave in the mean. The
+    superficial slab ends far above the place at which the deep one begins, and a vessel
+    lies between the two: the cells above the deep slab hold it, and those of the
+    superficial slab do not. A volume that a drift has displaced as a whole is read at
+    once, and what is read then is the same."""
+    device = small(name, gaps=MANY_GAPS)
+    device = with_slab(device, "superficial", bottom=("IPL_INL", -45.0))
+    nodes, segments, meta = little_eye()
+    made = build_scene(nodes, segments, meta, sinking_surfaces(60.0), device)
     for volume in range(device.volumes):
         shift = np.zeros((100, 100, 2), dtype=np.int64)
         lines = np.s_[30:34] if volume == 0 else np.s_[:, 30:34]
@@ -877,6 +733,8 @@ def test_the_labels_lay_the_forms_on_the_cells_where_an_a_scan_reads_them(name: 
             seen = lb._seen(made, 8.6, volume)
             read = lb._read_displaced(made, 8.6, volume, shift)
         assert read is not None and set(seen) == set(read.key_of) == set(still)
+        between = still["above", "deep"] - still["superficial"]
+        assert between.min() >= 0.0 and between.max() > 0.3
         for part, (signal, _) in seen.items():
             assert still[part].max() > 0.3, part
             np.testing.assert_allclose(signal[32:-32, 32:-32], still[part], atol=1e-6)
@@ -895,27 +753,6 @@ def test_the_labels_lay_the_forms_on_the_cells_where_an_a_scan_reads_them(name: 
         assert set(seen) == set(moved) and (shift != 0).any(axis=-1).mean() > 0.8
         for part, (signal, _) in seen.items():
             np.testing.assert_allclose(signal, moved[part], atol=1e-6)
-
-
-def test_a_vessel_that_a_fade_takes_below_the_level_is_in_the_other_slab_alone() -> None:
-    """A thin vessel near the bottom of the superficial slab, whose fade leaves next to
-    nothing of it: it is no vessel that the scan can show in that slab, and in the slab
-    over the whole depth, which has no fade, it is one. Its lumen is in both."""
-    device = with_slab(small(), "superficial", fade=(0.95, 0.1, 0.2))
-    tables = network(
-        [vessel((0.0, 0.205), 0.0, 6.5, 77.0), vessel((0.0, -0.2), 0.0, 6.5, 12.0)]
-    )
-    found = labels(
-        made := build_scene(*tables, FLAT, device),
-        acquire(made, 3, Acquisition(motion=0.0)),
-        policies=False,
-    )
-    deeper, higher = np.s_[26:33], np.s_[66:73]
-    assert not found["visible_superficial"][deeper].any()
-    assert found["visible_all"][deeper].any(axis=0).all()
-    for slab in ("superficial", "all"):
-        assert found[f"visible_{slab}"][higher].any(axis=0).all()
-        assert (found[f"lumen_{slab}"][deeper] > 0.1).any(axis=0).all()
 
 
 def test_a_vessel_that_shows_between_its_gaps_alone_is_not_in_the_label() -> None:
@@ -1049,13 +886,12 @@ def test_gaps_carry_a_displacement_one_line_further() -> None:
 
 def test_a_form_that_is_off_leaves_every_array_as_it_is() -> None:
     """A form is off by its share or by its step, whatever the numbers beside it say: a
-    fade of 0 between two other places, a drift of steps of 0 that are evened and taken
-    back, and a level and a wide reach of backgrounds of which none is taken away leave
-    every picture, map and label to the bit."""
+    drift of steps of 0 that are evened and taken back, and a level and a wide reach of
+    backgrounds of which none is taken away leave every picture, map and label to the
+    bit."""
     device = small("angiovue_6mm_hd")
     assert device.display.local_background == (0.0, 0.0)
-    off = with_slab(device, "superficial", fade=(0.0, 0.3, 0.4))
-    off = with_drift(off, 0.0, 3.0, 0.4)
+    off = with_drift(device, 0.0, 3.0, 0.4)
     display = dataclasses.replace(
         off.display, background_most=0.1, background_wide=(0.0, 80.0)
     )
@@ -1070,7 +906,7 @@ def test_a_form_that_is_off_leaves_every_array_as_it_is() -> None:
 
 @pytest.mark.parametrize("name", ["plex_3mm", "angiovue_6mm_hd"])
 def test_a_scan_with_every_form_is_the_same_in_another_process(name: str) -> None:
-    """A scan and its labels with all five forms on are a function of the arguments: the
+    """A scan and its labels with all four forms on are a function of the arguments: the
     same arrays in this process, a second time, and in a fresh one. One slab asked for
     alone is the slab that it is together with the others."""
     script = "\n".join(
@@ -1113,13 +949,12 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         acquire(build_scene(*little_eye(), FLAT, device), 1, CORE, ["superficial"]).record
         for device in (plain, changed)
     )
-    off = forms_that_are_off(plain)
-    assert len(off) == 7 and {name: of_plain["forms"][name] for name in off} == off
+    off = forms_that_are_off()
+    assert len(off) == 6 and {name: of_plain["forms"][name] for name in off} == off
     assert {name: of_changed["forms"][name] for name in off} == {
         "background_most": 0.3,
         "background_wide": (0.2, 90.0),
         "gaps": {"looks": 1.6, "power": 1.5, "left": 0.2, "soft": 0.4, "width_px": 0.8},
-        "fade": {**off["fade"], "superficial": (0.5, 0.2, 0.6)},
         "drift_um": 2.5,
         "drift_even": 0.8,
         "drift_back": 0.05,
@@ -1134,7 +969,6 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         "display",
         "gaps",
         "motion",
-        "slabs",
     }
 
 
@@ -1164,28 +998,19 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         ("gaps", "left", -0.01, "takes a number from 0 to 1"),
         ("gaps", "width_px", 256.5, "takes a number from 0 to 256"),
         ("gaps", "width_px", math.nan, "finite"),
-        ("slab", "fade", (1.1, 0.2, 0.6), "takes a share from 0 to 1 and two places"),
-        ("slab", "fade", (-0.1, 0.2, 0.6), "takes a share from 0 to 1 and two places"),
-        ("slab", "fade", (0.2, -0.2, 0.6), "takes a share from 0 to 1 and two places"),
-        ("slab", "fade", (0.2, 0.2, 1.6), "takes a share from 0 to 1 and two places"),
-        ("slab", "fade", (0.2, 0.6, 0.6), "the second above the first"),
-        ("slab", "fade", (0.2, 0.7, 0.6), "the second above the first"),
-        ("slab", "fade", (0.2, 0.6), "takes 3 values, a share and two places"),
-        ("slab", "fade", 0.2, "takes 3 values, a share and two places"),
     ],
 )
 def test_a_number_that_a_form_cannot_have_is_refused_by_its_name(
     record: str, field: str, value: Any, said: str
 ) -> None:
     """Where a record is made, before anything is computed with it: a share outside its
-    range, a length or a level below 0 and one that would take memory without bound, a
-    fade whose places do not follow each other, and what is no number or no record."""
+    range, a length or a level below 0 and one that would take memory without bound, and
+    what is no number or no record."""
     device = PRESETS["plex_3mm"]
     records: dict[str, Any] = {
         "preset": device,
         "display": device.display,
         "gaps": MANY_GAPS,
-        "slab": device.slabs["superficial"],
         "motion": device.motion,
     }
     with pytest.raises(ValueError) as refused:
@@ -1198,11 +1023,10 @@ def test_the_ends_of_the_ranges_are_taken_and_computed_with() -> None:
     """The least and the greatest value of every form gives a scan and its labels: gaps
     that leave nothing with a hard edge and no width, gaps whose numbers are so small that
     the power of the looks of blood and the field over the edge are no numbers, and gaps
-    that leave everything, a fade that takes all from the top on, wide backgrounds of the
-    picture itself and of a mean over 256 pixels, and drifts with steps as long as an
-    A-scan may be displaced, each its own or evened over 256 B-scans, and with steps whose
-    sum is taken back whole."""
-    made = with_slab(small("angiovue_6mm_hd"), "deep", fade=(1.0, 0.0, 1.0))
+    that leave everything, wide backgrounds of the picture itself and of a mean over 256
+    pixels, and drifts with steps as long as an A-scan may be displaced, each its own or
+    evened over 256 B-scans, and with steps whose sum is taken back whole."""
+    made = small("angiovue_6mm_hd")
     ends = [
         (
             Gaps(looks=1e-3, power=0.1, left=0.0, soft=1e-6, width_px=0.0),
@@ -1257,9 +1081,6 @@ def variations() -> list[Preset]:
             dataclasses.replace(device, gaps=dataclasses.replace(gaps, **{field.name: 0.7}))
             for field in dataclasses.fields(Gaps)
         ),
-        with_slab(device, "superficial", fade=(0.2, 0.0, 1.0)),
-        with_slab(device, "superficial", fade=(0.0, 0.1, 1.0)),
-        with_slab(device, "deep", fade=(0.2, 0.0, 1.0)),
         with_drift(device, 1.0),
         with_drift(device, 0.0, 1.0),
         with_drift(device, 0.0, 0.0, 1.0),
@@ -1282,10 +1103,6 @@ def test_a_digest_leaves_out_what_is_off_and_tells_every_other_preset() -> None:
         display=dataclasses.replace(
             plain.display, background_most=0.0, background_wide=(0, 0)
         ),
-        slabs={
-            name: dataclasses.replace(rule, fade=(0, 0, 1))
-            for name, rule in plain.slabs.items()
-        },
     )
     assert spelt_out == plain and presets.digest(spelt_out) == presets.digest(plain)
     # nothing of a form is in the text of a preset that has none on
@@ -1293,7 +1110,6 @@ def test_a_digest_leaves_out_what_is_off_and_tells_every_other_preset() -> None:
     assert "gaps" not in fields
     assert not {"background_most", "background_wide"} & set(fields["display"])
     assert not {"drift_um", "drift_even", "drift_back"} & set(fields["motion"])
-    assert all("fade" not in rule for rule in fields["slabs"].values())
 
 
 def test_the_unit_of_a_picture_follows_no_form() -> None:
@@ -1310,8 +1126,8 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
     in the table the default of its field. A field of a record with a default is such a
     form, but for the scale of a noise zone that grows with the tissue, which every
     preset holds: a new field with a default is a decision that is made in the table.
-    ``forms_of`` reads a preset by the places, one value for every slab and for both
-    zones of the noise, and a digest leaves out what stands at its default."""
+    ``forms_of`` reads a preset by the places, one value for each of the two zones of the
+    noise, and a digest leaves out what stands at its default."""
     records = {
         "": Preset,
         "noise.*.": Noise,
@@ -1325,7 +1141,7 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
         for field in dataclasses.fields(record)
     }
     table = {form.place: form.default for form in presets.FORMS.values()}
-    assert len(table) == len(presets.FORMS) == 14 and set(table) <= set(fields)
+    assert len(table) == len(presets.FORMS) == 13 and set(table) <= set(fields)
     assert [place.split(".")[-1] for place in table] == list(presets.FORMS)
     of_before = {place for place in table if table[place] is dataclasses.MISSING}
     assert {place: table[place] for place in table if place not in of_before} == {
@@ -1336,7 +1152,7 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
     assert presets.OFF_BY_DEFAULT == tuple(
         name for name, form in presets.FORMS.items() if form.place not in of_before
     )
-    assert set(presets.OFF_BY_DEFAULT) == set(forms_that_are_off(PRESETS["plex_3mm"]))
+    assert set(presets.OFF_BY_DEFAULT) == set(forms_that_are_off())
     assert all(field.default is dataclasses.MISSING for field in dataclasses.fields(Gaps))
 
     device = with_every_form(small("plex_3mm"))
@@ -1350,7 +1166,6 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
     assert read["scale_per_um"] == (0.01, 0.02) and read["gaps"] == dataclasses.asdict(
         device.gaps
     )
-    assert read["fade"] == {name: rule.fade for name, rule in device.slabs.items()}
     for name in ("drift_um", "drift_even", "drift_back"):
         assert read[name] == getattr(device.motion, name)
     for name in ("background_most", "background_wide"):

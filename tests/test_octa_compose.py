@@ -45,6 +45,7 @@ from octa_helpers import (
     digests,
     network,
     vessel,
+    with_tissue_between,
 )
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 from octa_presets_noncommercial import UNIT_V
@@ -556,9 +557,10 @@ PARTS_OF_ZONES = {
 }
 # Whether the rule of a slab holds the rule of the inner and of the outer zone of its
 # preset, written down slab by slab: the superficial slab is the inner zone and the deep
-# slab the outer one, the slab of both complexes and that of the whole retina reach from
-# the inner surface to the lower bound of the outer zone or beyond it, and the two slabs
-# of the tests end inside a zone or begin inside one.
+# slab the outer one, or a part of it where that zone is laid to begin above the slab, the
+# slab of both complexes and that of the whole retina reach from the inner surface to the
+# lower bound of the outer zone or beyond it, the two slabs of the tests end inside a zone or
+# begin inside one, and a slab of the tissue between two slabs holds no zone.
 HOLDS_THE_ZONES = {
     "superficial": (True, False),
     "deep": (False, True),
@@ -566,21 +568,24 @@ HOLDS_THE_ZONES = {
     "retina": (True, True),
     "upper": (False, False),
     "across": (False, False),
+    "between": (False, False),
 }
 
 
 @pytest.mark.parametrize(
-    "name, per_um, offsets",
+    "name, per_um, offsets, apart",
     [
-        ("angiovue_3mm", (0.0, 0.0), (0.0, 0.0)),
-        ("angiovue_3mm", (0.012, 0.004), (0.0, 0.0)),
-        ("triton_3mm", (0.0, 0.0), (0.03, 0.06)),
-        ("plex_3mm", (0.0, 0.0), (0.1333, 0.0776)),
-        ("plex_3mm", (0.005, 0.02), (0.1333, 0.0776)),
+        ("angiovue_3mm", (0.0, 0.0), (0.0, 0.0), ""),
+        ("angiovue_3mm", (0.012, 0.004), (0.0, 0.0), ""),
+        ("triton_3mm", (0.0, 0.0), (0.03, 0.06), ""),
+        ("plex_3mm", (0.0, 0.0), (0.1333, 0.0776), ""),
+        ("plex_3mm", (0.005, 0.02), (0.1333, 0.0776), ""),
+        ("plex_3mm", (0.0, 0.03), (0.06, -0.01), "slabs and zones"),
+        ("plex_3mm", (0.0, 0.03), (0.06, -0.01), "slabs alone"),
     ],
 )
 def test_the_static_noise_of_a_place_by_the_rule(
-    name: str, per_um: tuple[float, float], offsets: tuple[float, float]
+    name: str, per_um: tuple[float, float], offsets: tuple[float, float], apart: str
 ) -> None:
     """At places in the pit, on its slope and outside it: from each zone a slab takes
     the largest of psi K values, K a straight line in the thickness of the zone and psi
@@ -592,16 +597,33 @@ def test_the_static_noise_of_a_place_by_the_rule(
     slabs whose rule holds its rule take all of it, its least number of cells, and the
     others nothing: the deep slab shows the noise of the outer zone alone there. No
     preset has an offset in a zone of the Laplace family, where it lifts the lower
-    half of the values above 0: the Triton of this test is given one."""
-    device = small(name)
+    half of the values above 0: the Triton of this test is given one.
+
+    One device has two slabs without a border in common: its superficial slab ends, with its
+    inner zone, at a border of the layers, and its deep slab begins further down by the rule
+    of the Zeiss software. Where the outer zone begins there as well, the deep slab has all of
+    it, and the tissue between the two slabs has no noise. Where that zone begins at the end
+    of the inner one, the tissue between is in it, and the deep slab has a part of it
+    everywhere. In the pit of either no rule says whether the slab of both complexes, which
+    ends by that software, ends below the inner zone; it does at every place of the pit, and
+    has all of that zone."""
+    device, slabs = small(name), dict(PARTS_OF_ZONES)
+    if apart:
+        end = ("IPL_INL", -30.0)
+        one_border = end if apart == "slabs alone" else None
+        device = with_tissue_between(device, end, outer_zone_from=one_border)
+        slabs["between"] = SlabRule(
+            top=end, bottom=device.slabs["deep"].top, removal=False, gain=1.0
+        )
     device = with_zones(
-        dataclasses.replace(device, slabs={**device.slabs, **PARTS_OF_ZONES}),
+        dataclasses.replace(device, slabs={**device.slabs, **slabs}),
         scale_per_um=per_um,
         offset=offsets,
     )
-    assert tuple(zone.offset for zone in PRESETS[name].noise) == (
-        (0.0, 0.0) if name == "triton_3mm" else offsets
-    )
+    if not apart:
+        assert tuple(zone.offset for zone in PRESETS[name].noise) == (
+            (0.0, 0.0) if name == "triton_3mm" else offsets
+        )
     made = empty_with_a_pit(device, 0.12, 0.42)
     fields = zone_fields(made, 7)
     unit, gain, background = 1.7, 0.8, 1.3
@@ -636,19 +658,26 @@ def test_the_static_noise_of_a_place_by_the_rule(
             of_inner_zone.append(max(zones_um[0][1], 0.0) - max(zones_um[0][0], 0.0))
     # the places are in the pit, on its slope and in the tissue beside it; in the pit
     # the inner zone of an AngioVue and of a Triton has no thickness
-    assert min(of_inner_zone) < 15.0 and max(of_inner_zone) > 100.0
+    assert min(of_inner_zone) < 15.0 and max(of_inner_zone) > (80.0 if apart else 100.0)
     assert sum(15.0 < thickness < 90.0 for thickness in of_inner_zone) > 100
-    assert (min(of_inner_zone) == 0.0) == (name != "plex_3mm")
+    assert (min(of_inner_zone) == 0.0) == (name != "plex_3mm" or bool(apart))
+    if apart:
+        assert found["between"].any() == (apart == "slabs alone")
     # where the inner zone has no thickness, the deep slab has the noise of the outer
     # zone alone, which the slab of both complexes has beside that of the superficial
     # slab; the Triton of this test has an offset there, so its superficial slab is
     # nowhere without noise
     no_inner = (made.zones[0].bottom_um <= 0.0) & (made.zones[0].top_um <= 0.0)
-    assert no_inner.any() == (name != "plex_3mm")
+    assert no_inner.any() == (name != "plex_3mm" or bool(apart))
     if no_inner.any():
         of_outer_alone = static_noise(made, (1e-9, fields[1]), "all", unit, gain, background)
-        assert (found["deep"][no_inner] == of_outer_alone[no_inner]).all()
-        both = np.maximum(found["superficial"], found["deep"])
+        if apart == "slabs alone":
+            # the deep slab holds less of the outer zone than the slab of both complexes
+            less = found["deep"] < of_outer_alone
+            assert (found["deep"] <= of_outer_alone).all() and less[no_inner].mean() > 0.3
+        else:
+            assert (found["deep"][no_inner] == of_outer_alone[no_inner]).all()
+        both = np.maximum(found["superficial"], of_outer_alone)
         assert found["all"][no_inner] == pytest.approx(both[no_inner], rel=1e-12)
         assert (found["superficial"][no_inner] > found["deep"][no_inner]).any()
     # a factor on unit, gain or background is a factor on the noise, and a gain may be
@@ -675,21 +704,38 @@ def test_which_slab_takes_a_zone_that_has_no_thickness() -> None:
     begins at the upper bound of the zone or further in and ends at its lower bound or
     further out. Two bounds at one surface are compared by their offsets, and two at
     different surfaces by the surfaces, from the inside. For the slabs of every preset
-    and of these tests the answer is the one that is written down beside them; a slab
-    that is cut at a border of the layers does not hold a zone that is cut by the
-    Zeiss rule, of which no rule says where it lies among those borders."""
+    and of these tests the answer is the one that is written down beside them. No rule
+    says of a surface of the Zeiss rule where it lies among the borders of the layers:
+    there the answer is what the depths at the place say, and without them it is no. So it
+    is for the slab of both complexes of the preset whose inner zone ends at a border of
+    the layers, for a deep slab by the Zeiss rule whose outer zone begins at such a border,
+    and for a slab between two borders and a zone of the Zeiss rule."""
     holds = compose._holds_the_rule
     for name, device in PRESETS.items():
         slabs = {**device.slabs, **PARTS_OF_ZONES}
         for slab, rule in slabs.items():
             expected = HOLDS_THE_ZONES[slab]
-            if name.startswith("plex") and slab in PARTS_OF_ZONES:
-                expected = (False, False)
+            if (name, slab) == ("plex_3mm_matched", "all"):
+                expected = (False, True)
             found = tuple(holds(rule, zone) for zone in device.noise)
             assert found == expected, (name, slab)
+            if slab in device.slabs and name != "plex_3mm_matched":
+                # the depths say nothing where the rules do
+                assert found == tuple(holds(rule, zone, True, True) for zone in device.noise)
         # a zone is held by the slab that it is the zone of, and by no other single slab
         assert device.noise[0].top == device.slabs["superficial"].top
         assert device.noise[1].bottom == device.slabs["deep"].bottom
+    matched = PRESETS["plex_3mm_matched"]
+    inner, outer = matched.noise
+    end = matched.slabs["superficial"].bottom
+    _, from_the_border = with_tissue_between(matched, end, outer_zone_from=end).noise
+    for there in (True, False):
+        assert holds(matched.slabs["all"], inner, False, there) is there
+        assert not holds(matched.slabs["superficial"], outer, True, False)
+        assert not holds(matched.slabs["deep"], inner, True, there)
+        assert holds(matched.slabs["deep"], from_the_border, there, False) is there
+    here = np.array([True, False])
+    assert holds(matched.slabs["all"], inner, ~here, here).tolist() == [True, False]
     # every surface has its place in an order from the inside, the borders of the
     # layers as the surfaces list them
     orders = compose._FROM_THE_INSIDE

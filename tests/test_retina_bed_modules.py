@@ -12,13 +12,13 @@ drawn vessels (``nerve_fibre``). The order in which the modules stand on each ot
 read from their syntax trees, the module of the places (``places``) and that of a field
 (``capillaries``) among them, and so is what stands apart from all of them: the modules
 that make the eye of a seed, its node table and a dataset import none. The first of them
-(``doors``) knows of nothing: it says what the numbers of a rule may be, for the two rules
-of a field with side trees. The module of the
-side trees (``side_trees``) and that of a bed in lines (``lines``) stand in that order
-between the growth of a bed and the plan of an eye, and of the package the module of a
-field alone imports the two: a field is built with side trees, and with its superficial
-bed in lines between them, where the parameter ``side_trees`` asks for them, and no
-other module reads either module or loads one by its name.
+(``doors``) knows of nothing: it says what the numbers of a rule may be, for the three rules
+of a field with side trees. The module of the side trees (``side_trees``), that of the
+crowns (``crowns``) and that of a bed in lines (``lines``) stand in that order between the
+growth of a bed and the plan of an eye, and of the package the module of a field alone
+imports the three: a field is built with side trees and with its three beds in lines, the
+deep one about the crowns, where the parameter ``side_trees`` asks for them, and no other
+module reads one of the three or loads one by its name.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
@@ -85,6 +85,7 @@ ORDER = (
     "bed_params",
     "beds",
     "side_trees",
+    "crowns",
     "lines",
     "wiring",
     "fields",
@@ -101,6 +102,7 @@ IMPORTS = {
     "bed_params": set(),
     "beds": {"tissue"},
     "side_trees": {"doors", "tissue"},
+    "crowns": {"doors", "tissue"},
     "lines": {"doors", "tissue", "beds"},
     "wiring": {"tissue", "layers", "bed_params"},
     "fields": {"tissue", "layers", "bed_params", "wiring"},
@@ -114,6 +116,7 @@ IMPORTS = {
         "bed_params",
         "beds",
         "side_trees",
+        "crowns",
         "lines",
         "wiring",
         "fields",
@@ -273,16 +276,40 @@ def test_the_side_trees_know_of_the_tissue_alone_and_a_field_alone_reads_them() 
         names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
         assert ("side_trees" in names) == (source == of_a_field), source.name
     assert naming == set(NAME_THE_SIDE_TREES)
-    # the two modules below a field read no parameter of the side trees or of the lines
-    # between them
-    of_the_trees = [
-        name for name in bed_params.PARAMS if name.startswith(("side_tree", "line_"))
-    ]
-    assert len(of_the_trees) == 159 and "side_trees" in of_the_trees
+    # the two modules below a field read no parameter of the side trees, of the lines of a
+    # bed or of the crowns
+    names = list(bed_params.PARAMS)
+    of_the_trees = names[names.index("side_trees") : names.index("rpc_spacing_um")]
+    assert {"side_trees", "line_lumen", "deep_line_lumen", "crown_venule"} <= {*of_the_trees}
     for module in ("places", "fields"):
         source = Path(retina.__file__).with_name(f"{module}.py")
         for name in of_the_trees:
             assert not strings_with(source, name), (module, name)
+
+
+def test_the_crowns_know_of_the_tissue_alone_and_a_field_alone_grows_them() -> None:
+    """The module of the crowns stands beside that of the side trees: of the package it
+    imports ``tissue`` and the door of its rule and nothing beside them, so it knows neither
+    the retina nor the lines that stand on its crowns, and it makes no random generator and
+    names none. Of the package the module of a field alone imports it, and no string of a
+    source is the name by which it could be loaded."""
+    assert ORDER.index("beds") < ORDER.index("crowns") < ORDER.index("wiring")
+    path = Path(retina.__file__).with_name("crowns.py")
+    assert from_the_package(path) == {
+        f"{retina.__name__}.doors.Door",
+        f"{retina.__name__}.doors.as_float",
+        f"{retina.__name__}.tissue",
+    }
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+    names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
+    assert len(names) > 100, "the module of the crowns was not read"
+    assert not names & {"random", "default_rng", "RandomState", "Generator", "SeedSequence"}
+    root = Path(vivarium_eye_vessels.__file__).parent
+    for source in sorted(root.rglob("*.py")):
+        full = f"{retina.__name__}.crowns"
+        assert (full in from_the_package(source)) == (source == Path(capillaries.__file__))
+        assert not strings_with(source, "retina.crowns"), source.name
 
 
 def test_a_bed_in_lines_knows_of_the_growth_of_a_bed_and_a_field_alone_lays_one() -> None:

@@ -81,8 +81,8 @@ the module states, with a flow that is conserved and uneven.
   told by functions of the place, and ``rules(params, bed)`` gives it the rules of a tip in
   one bed.
 - :mod:`~vivarium_eye_vessels.retina.doors` is the door of a rule, by which the side trees
-  are grown and a bed is laid in lines: a ``Door`` says what every number of such a record
-  may be and refuses a number that is not that, by its name.
+  and the crowns are grown and a bed is laid in lines: a ``Door`` says what every number of
+  such a record may be and refuses a number that is not that, by its name.
 - :mod:`~vivarium_eye_vessels.retina.side_trees` is a generator of side trees of drawn
   vessels, the branches by which arterioles and venules go on down to capillaries, grown
   once for an eye. ``grow`` makes a forest (``Forest``) of plain arrays: the drawn
@@ -94,29 +94,35 @@ the module states, with a flow that is conserved and uneven.
   asks for side trees (``capillaries``), and no other module does; the switch is off by
   default, and with it off no field, network, picture or data set is made with a side
   tree.
+- :mod:`~vivarium_eye_vessels.retina.crowns` is a generator of the small trees by which the
+  deep bed of a field with side trees drains, one about the foot of every collecting venule.
+  ``grow`` makes them (``Crowns``) of the feet with their names, a function of places that
+  says where a branch may stand, and the capillary lumen; ``Rule`` holds the numbers of the
+  pattern. A crown follows from the feet near its own and from no branch of another crown, so
+  a field grows those of its built box for itself. The module knows nothing of the retina.
 - :mod:`~vivarium_eye_vessels.retina.lines` is a capillary bed in lines: fine vessels
   that run from the arteries to the veins beside them, at an even distance from each
   other. ``lay`` makes one bed of the vessels on which its lines stand (``Banks``), some of
   which can keep a zone beside them free of lines, and of functions of the place, and
   returns it as a ``beds.Bed``, as the growth of a bed does; ``Rule`` holds the numbers of
-  the pattern. It knows nothing of the retina. In a field with side trees the superficial
-  bed is laid so, and nowhere else is a bed.
+  the pattern. It knows nothing of the retina. In a field with side trees the superficial,
+  the intermediate and the deep bed are laid so, and nowhere else is a bed.
 - :mod:`~vivarium_eye_vessels.retina.wiring` is the plan of an eye, made once of a growth
-  state and its node table and before any field: ``eye_plan(state, nodes)`` has the
-  drawn table (what a network draws of the node table, by a rule), the terminals with
-  their twigs, and for every terminal a pathway with its kind, its flow and its name.
-  The package has three rules, and two parameters of the beds say which a plan takes:
-  ``drawn_table`` (``stems`` 1, the default) keeps the wider segments of the node table
-  as they are and lets every thinner vessel that leaves one of them end in a short
-  stem, ``every_row`` (``stems`` 0) draws every row, and ``drawn_with_side_trees``
-  (``side_trees`` 1) lays kept segments and stems that thin sooner towards their ends,
-  where side trees go on, and that wind beside the segments of the node table; its parts
-  are ``steepened``, ``Meander``, ``shortened``, ``without_steps``, ``tapered`` and
-  ``narrowed``. ``x``, ``y`` and ``radius`` of a plan are those of the rows of the node
-  table as a network draws them. ``eye_layers`` is the layer model that a plan has without
-  one of its own, and
-  ``EyePlan.kept`` keeps with the plan what a module that stands on it makes once for
-  the eye.
+  state and its node table and before any field: ``eye_plan(state, nodes)`` has the drawn
+  table (what a network draws of the node table, by a rule), the terminals with their twigs,
+  and for every terminal a pathway with its kind, its flow and its name. The package has three
+  rules, and two parameters of the beds say which a plan takes: ``drawn_table`` (``stems`` 1,
+  the default) keeps the wider segments of the node table as they are and lets every thinner
+  vessel that leaves one of them end in a short stem, ``every_row`` (``stems`` 0) draws every
+  row, and ``drawn_with_side_trees`` (``side_trees`` 1) lays kept segments and stems that thin
+  sooner towards their ends, where side trees go on, and that lie beside the segments of the
+  node table: they wind, and are turned about the fovea away from the horizontal and about
+  places of the tissue, so that they run round the fovea as well as towards it. Its parts are
+  ``steepened``, ``Meander``, ``shortened``, ``without_steps``, ``tapered`` and ``narrowed``.
+  ``x``, ``y`` and ``radius`` of a plan are those of the rows of the node table as a network
+  draws them, but for the corners that a field with side trees gives its vessels.
+  ``eye_layers`` is the layer model that a plan has without one of its own, and
+  ``EyePlan.kept`` keeps with the plan what a module that stands on it makes once for the eye.
 - :mod:`~vivarium_eye_vessels.retina.fields` is what the beds read of an eye in one box,
   made of the plan and of the layer model: ``drawn(plan, box, params)`` has the drawn
   vessels of the box in short pieces, with their depth, their crossings and their
@@ -127,7 +133,8 @@ the module states, with a flow that is conserved and uneven.
   length off what the superficial bed is asked, and told the line about the fovea that
   its vessels make (``BedFields.set_rim``) it reads that in the place of the outline of
   the avascular zone. ``BedFields.free_beside_an_artery`` is the zone beside an artery that
-  a bed in lines keeps free.
+  a bed in lines keeps free, and ``BedFields.intermediate_depth_in_lines`` holds the
+  intermediate bed in its thickness where that is laid in lines.
 - :mod:`~vivarium_eye_vessels.retina.nerve_fibre` is the capillary bed of the nerve fibre
   layer behind the interface through which it is exchanged: a generator is given what
   stands in a field (``NerveFibreRequest``) and returns the nodes, pieces and joins
@@ -136,21 +143,23 @@ the module states, with a flow that is conserved and uneven.
 - :mod:`~vivarium_eye_vessels.retina.places` is where the pathways of an eye meet its
   capillary beds in one field. ``superficial_places``, ``intermediate_places`` and
   ``deep_places`` make, bed after bed, the places from which a bed is grown and say what
-  every pathway of the field has in the beds so far (``PathwayPlaces``). Two rules on the
+  every pathway of the field has in the beds so far (``PathwayPlaces``); a deep bed in lines
+  has the foot of a collecting venule in the place of the venule. Two rules on the
   graph of a whole field stand with them: ``dead_branches`` says which vessels lie on no
   way from a drawn artery to a drawn vein and go, and ``bare_terminal_ties`` ties a
   terminal at which nothing is left to the nearest node of a bed.
 - :mod:`~vivarium_eye_vessels.retina.capillaries` builds one field of an eye:
-  ``network(state, nodes, centre, side)`` gives the nodes, the segments, the description
-  and the layer grid of its network, which ``interchange.save`` writes as four files.
+  ``network(state, nodes, centre, side)`` gives the nodes, the segments, the description and
+  the layer grid of its network, which ``interchange.save`` writes as four files.
   ``check_field`` says whether a field lies on the finely meshed part of the retina,
-  ``check_parameters`` whether a field can be built with parameters of the beds, as far
-  as that is known without an eye (it raises what a field would, and builds nothing),
-  ``eye_layers`` is the layer model that a field has without one of its own, and
-  ``PARAMS`` and ``parameters`` are those of ``bed_params``, given again. With the
-  parameter ``side_trees`` at 1 it builds the field with the side trees of its eye,
-  which it grows once and keeps with the plan, and lays the superficial bed in lines
-  between them; the switch is 0 by default. Such a field has the layer model that
+  ``check_parameters`` whether a field can be built with parameters of the beds, as far as
+  that is known without an eye (it raises what a field would, and builds nothing),
+  ``eye_layers`` is the layer model that a field has without one of its own, and ``PARAMS``
+  and ``parameters`` are those of ``bed_params``, given again. With the parameter
+  ``side_trees`` at 1 it builds the field with the side trees of its eye, which it grows once
+  and keeps with the plan, lays the superficial bed in lines between them, and the two deeper
+  beds in lines too, the deep one about its crowns, and gives the vessels a small corner where
+  a branch leaves them; the switch is 0 by default. Such a field has the layer model that
   ``SIDE_TREE_LAYERS`` gives where none is given.
 
 A seed is a whole number from 0 up, and a parameter name that ``PARAMS``,

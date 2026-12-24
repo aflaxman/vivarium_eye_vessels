@@ -1,7 +1,7 @@
 **Unreleased**
 
- - Side trees by one rule for every size, a superficial bed in lines
-   between them, five forms of the OCTA instrument, and a preset,
+ - Side trees by one rule for every size, three beds in lines between
+   them, four forms of the OCTA instrument, and a preset,
    ``plex_3mm_matched``, whose numbers were chosen together with those
    of the vessels on published pictures. ``octa_dataset`` makes all of
    it unless it is told otherwise: ``octa_dataset OUT --eyes 0-9`` is a
@@ -24,33 +24,88 @@
      their ends, places that are still far from a vessel get a branch,
      and small branches of 0.06 to 0.26 mm leave at uneven distances.
      They run on curves, keep from each other and thin from fork to
-     fork, and no vessel thins towards its end in one step
-   - **The bed in lines** (``retina/lines.py``, new). Between arteries
-     and veins the superficial capillaries of such a field are laid as
-     lines: a noise that is filtered to the direction from artery to vein
-     and to the distance that the length asked for gives. They stand on
-     the vessels at both ends, go on from the ends of branches and leave
-     the plane for the intermediate bed
+     fork, and no vessel thins towards its end in one step. A branch
+     leaves on the outer side of a bend of its vessel, where there is one
+     near its place (``side_tree_bend_within``)
+   - **Corners at the branches** (``side_tree_pull_um``,
+     ``side_tree_pull_mm``). Where a branch leaves a drawn vessel or a side
+     tree the vessel does not run straight on but bends away from it: the
+     place is drawn a little to the side of the branch, and what lies about
+     it moves with it, in every bed. That is a device of the drawing, chosen
+     because the larger vessels of published pictures have such corners. The
+     pathways, the collecting venules and the crossings that the description
+     of a network lists are moved with the vessels, and
+     ``side_trees.corners`` counts the places. A row of the node table
+     stands where ``EyePlan.x`` and ``y`` say but for that
+   - **The superficial bed in lines** (``retina/lines.py``, new). Between
+     arteries and veins the superficial capillaries of such a field are
+     laid as lines: a noise that is filtered to the direction from artery
+     to vein and to the distance that the length asked for gives. They
+     stand on the vessels at both ends, go on from the ends of branches
+     and leave the plane for the intermediate bed. Their directions stray
+     from place to place, and less at the avascular zone
+     (``line_edge_calm``, ``line_edge_calm_mm``). At a junction a line goes
+     on in the strand that leaves it the straightest: the strands of a line
+     share their lumens with those near them (``line_lumen_along``), and one
+     that stands on another line at both ends is thinner
+     (``line_lumen_tie``). That was chosen because a thread of a published
+     picture keeps its brightness farther than from one junction to the
+     next; how wide a path of capillaries in a retina is all along was not
+     measured
+   - **The two deeper beds in lines.** With side trees they are no longer
+     grown either. The lines of the intermediate bed stand on what the
+     superficial bed and the pathways bring down, those of the deep bed on
+     its crowns. A line that ends in the open leaves the intermediate bed
+     for the deep one, or rises to the nearest node of a bed above. The
+     intermediate bed goes up and down a little within its thickness
+     (``BedFields.intermediate_depth_in_lines``). A number of the deep bed
+     is the parameter ``deep_line_*``, and where there is none the
+     ``line_*`` of the superficial one; one of the intermediate bed is
+     ``middle_line_*``, and else that of the deep bed. So whoever sets a
+     ``line_*`` sets it for three beds, but where a deeper one has a
+     number of its own
+   - **Crowns** (``retina/crowns.py``, new): small venule trees of the
+     deep bed about the feet of the collecting venules, by which it drains.
+     Their pieces are venules of the bed (role 3) and belong to the pathway
+     of their foot; no piece of a field with side trees has the role of a
+     collecting venule (6) any more. The description of a network counts
+     them (``side_trees.crowns``), and the lines of each bed
+     (``lines_of_the_intermediate_bed``, ``lines_of_the_deep_bed``).
+     Nobody has looked at pictures of the deeper slabs of such a field, and
+     its numbers are choices
    - **The drawn vessels of such a field** (``wiring``, a third rule,
-     ``drawn_with_side_trees``) wind up to 0.06 mm beside the segments of
-     the node table, have lumens of their own and thin towards their ends
-     and the avascular zone. ``EyePlan.x``, ``y`` and ``radius`` say
-     where a row stands; ``tree_node`` and ``tree_segment`` of a network
-     name the row that a node or a piece is of, not a place. The layer
-     model has a parameter more, ``sheet_level``, and five of its
-     parameters have values that belong to side trees
-     (``layers.SIDE_TREE_LAYERS``), which a field takes where none is
-     given. The terminal ring lies on the line at which the vessels
-     arrive and has gaps (``ring_lumen`` is new)
-   - **Parameters.** The beds have 325 (430 numbers), 98 of them
-     ``side_tree_*`` and 60 ``line_*``, the layers 78, and a model
-     specification can set 568. ``tissue.STREAMS`` has 51 uses, fourteen
-     of them of side trees and lines (52040 to 52054); 52020 to 52024 and
-     52041 are not given out again. What the numbers of a rule may be
-     one by one stands in a table (``retina/doors.py``). A field with side trees refuses ``stems`` 0, a
-     ``tree_piece`` above 0.017 mm, a ``halo`` below
-     ``side_tree_farthest`` (1.4 mm) and numbers with which nothing can
-     be laid, by the name of the parameter and before an eye is read
+     ``drawn_with_side_trees``) lie beside the segments of the node table:
+     they are turned a little about the fovea, away from the horizontal
+     through it (``side_tree_away``), and wind. And they are turned by
+     eddies (``side_tree_eddy``), about places of the tissue one way or
+     the other, less with the distance from each, by which some run round
+     the fovea where those of the engine run towards it: a device of the
+     drawing, chosen because published pictures have as many of the one as
+     of the other, and no finding about how vessels grow. They have lumens
+     of their own and thin towards their ends and the avascular zone.
+     ``EyePlan.x``, ``y`` and ``radius`` say where a row stands;
+     ``tree_node`` and ``tree_segment`` of a network name the row that a
+     node or a piece is of, not a place. The layer model has a parameter
+     more, ``sheet_level``, and five of its parameters have values that
+     belong to side trees (``layers.SIDE_TREE_LAYERS``), which a field
+     takes where none is given. The terminal ring lies on the line at
+     which the vessels arrive and has gaps (``ring_lumen`` is new)
+   - **Parameters.** The beds have 403 (518 numbers), 107 of them
+     ``side_tree_*``, 64 ``line_*``, 42 of the two deeper beds in lines
+     (``middle_*``, ``deep_line_*``, ``deep_edge_*``, ``deep_patch_*``)
+     and 23 ``crown_*``, the layers 78, and a model specification can set
+     647. ``tissue.STREAMS`` has 54 uses, seventeen of them of side trees,
+     crowns, lines and the vessels drawn with them (52040 to 52057); 52020
+     to 52024 and 52041 are not given out again. What the numbers of a
+     rule may be one by one stands in a table (``retina/doors.py``). A
+     field with side trees refuses ``stems`` 0, a ``tree_piece`` above
+     0.017 mm, a ``halo`` below ``side_tree_farthest``, below what a crown
+     reads (three times ``crown_longest``, ``crown_clear`` and 0.014 mm),
+     below what a corner of a vessel reads (three times
+     ``side_tree_pull_mm`` and 0.067 mm) or below what the lumen of a line
+     does (three times ``line_lumen_along``), and numbers with which
+     nothing can be laid, by the name of the parameter and before an eye is
+     read
    - **Defaults.** ``octa_dataset``, ``octa.dataset.write_dataset`` and
      ``scene_of`` take ``plex_3mm_matched`` and the field at the fovea
      where they are not told, and grow an eye with side trees;
@@ -62,50 +117,73 @@
      and a specification without that entry build what they built, and
      ``vnv_capillary_report`` builds without side trees whatever a default
      is
-   - **Five forms of a preset**, each off by default
-     (``octa/presets.py``, ``motion.py``, ``acquire.py``, ``scene.py``).
+   - **Four forms of a preset**, each off by default
+     (``octa/presets.py``, ``motion.py``, ``acquire.py``).
      ``Motion.drift_um``, ``drift_even`` and ``drift_back``: every B-scan
      lies a little aside of the one before it. ``Display.background_most``
      and ``Display.background_wide``: the level at which a background
      holds the picture, and a second background over a wider reach.
      ``Preset.gaps`` (a record ``Gaps``): a thin vessel shows no flow
-     where no red cell passed in any of its looks. ``SlabRule.fade``: a
-     slab shows what lies near its bottom more weakly. The record of a
+     where no red cell passed in any of its looks. The record of a
      shot, ``run.json`` and ``dataset.json`` name them, the labels follow
      them as far as ``docs/model.md``, 13.7, says, and each number is
      refused by its name where nothing can be computed with it
    - **The preset** ``plex_3mm_matched``, the seventh, is ``plex_3mm``
-     with 23 numbers set anew and all five forms on. It was set together
-     with the vessels on five published pictures of a PLEX Elite 9000 at
-     3 x 3 mm (Sacconi et al. 2020, Singer et al. 2020, Terheyden et al.
-     2020, Kawai et al. 2021, Zheng et al. 2026, each under CC BY 4.0;
-     numbers of them alone are in the package). It is no measurement of
-     the device, and nobody has looked at its deeper slabs. ``EVIDENCE``
-     has 95 entries for it and 583 in all, ``NOT_CLAIMED`` 21 lines
+     with 35 numbers set anew, all four forms on and a static noise whose
+     scale can grow with the tissue in either zone (``scale_per_um``). It was
+     set together with the vessels on published pictures of a PLEX Elite
+     9000 at 3 x 3 mm, one of the superficial and one of the deep slab in
+     each of five articles (Sacconi et al. 2020, Singer et al. 2020,
+     Terheyden et al. 2020, Kawai et al. 2021, Zheng et al. 2026, each
+     under CC BY 4.0; numbers of them alone are in the package). It is no
+     measurement of the device, and nobody has looked at its slabs
+     ``all`` and ``retina``. ``EVIDENCE`` has 94 entries for it and 582 in
+     all, ``NOT_CLAIMED`` 24 lines
+   - **Two slabs without one border.** The superficial slab of that preset
+     ends above the border of the inner plexiform and the inner nuclear
+     layer, so that next to nothing of the intermediate bed is in the
+     slab: the published pictures ask for that under the layer model of
+     the package, where the published rule of the device cuts far deeper.
+     Its deep slab begins beside that rule. The tissue between the two is
+     in neither, and with it 72 to 80 % of the length of the intermediate
+     bed and 3 to 7 % of that of the deep one in fields of 3 mm at the
+     fovea of eleven eyes (``docs/model.md``, 13.10). The two noise zones
+     are the two slabs, as in every preset, so that tissue has no noise of
+     its own in ``all`` and ``retina``, which show it. The README of a
+     data set says of such a preset where either slab is cut and what lies
+     between. A noise zone without thickness goes to a slab by the depths
+     at the place where no rule says which of two surfaces is the inner
+     one (13.5)
    - **What was read on the pictures**, outside the package
      (``docs/validation.md``, 7.9): of readers that were AI vision models
-     3 of 6 called a picture made with these numbers real when they saw
-     it alone, and 5 of 6 a published one; side by side all 18 readers of
-     the last tests saw two kinds of picture, and 6 of them took the
-     simulated kind for the real one. What still differs is listed there.
-     No human grader has seen them in a blind test
-   - **The vessels were mended after those readings**, so none of them is
-     of what the package builds now. A line stands on the wall at which
-     it was cut, and what goes on from an end or ties a line is laid
-     only where it crosses no piece that stands, where lines ran through
-     vessels. The zone beside an artery that a grown bed keeps free is
-     free in a bed in lines as well (``BedFields.free_beside_an_artery``,
-     ``Banks.free``). The nearest wall of a vessel is the nearest, where
-     it was that of the nearest axis. A branch keeps from the vessels of
-     the other kind from its first step on. An end of a drawn vessel that
-     turns against its own course goes, one that leaves its vessel
-     backwards goes whole (``side_tree_end_leave_deg``), and a vessel
-     keeps its lumen where such a branch went
-     (``side_tree_lost_taper_um``). ``outline_mm`` of a field with side
-     trees is the innermost closed way of its vessels.
-     ``RetinalVasculature`` says in its log which layers the side trees
-     put in force. ``line_lean_uneven``, ``line_lean_lengths`` and
-     ``line_lean_vein`` are gone
+     3 of 6 called a superficial picture made with an earlier state of
+     these numbers real when they saw it alone, and 5 of 6 a published
+     one; side by side all 18 readers of the last tests saw two kinds of
+     picture, and 6 of them took the simulated kind for the real one.
+     What differs is listed there. No human grader has seen them in a
+     blind test
+   - **The vessels were mended after those readings** and the numbers of
+     the preset set anew, so none of them is of what the package builds
+     now. The two deeper beds were grown then, the drawn vessels were
+     turned neither away from the horizontal nor by eddies, branches left
+     at no bend, and the lines strayed at the avascular zone as elsewhere.
+     Since then a line stands on the wall at which it was cut, and what
+     goes on from an end or ties a line is laid only where it crosses no
+     piece that stands, where lines ran through vessels. The zone beside
+     an artery that a grown bed keeps free is free in a bed in lines as
+     well (``BedFields.free_beside_an_artery``, ``Banks.free``). The
+     nearest wall of a vessel is the nearest, where it was that of the
+     nearest axis. A branch keeps from the vessels of the other kind
+     from its first step on. An end of a drawn vessel that turns against
+     its own course goes, one that leaves its vessel backwards goes
+     whole (``side_tree_end_leave_deg``), and a vessel keeps its lumen
+     where such a branch went (``side_tree_lost_taper_um``).
+     ``outline_mm`` of a field with side trees is the innermost closed
+     way of its vessels. ``vnv_capillary_report`` refuses a network with
+     side trees that it is given (``--networks``): its rows were set on
+     beds without them. ``RetinalVasculature`` says in its log which
+     layers the side trees put in force. ``line_lean_uneven``,
+     ``line_lean_lengths`` and ``line_lean_vein`` are gone
    - **Labels under a drift.** Where the drift of the eye alone set two
      rows apart, what lies between them in the eye is drawn on the
      nearer row, for lines, strokes, calibres and the pieces that a
@@ -115,11 +193,11 @@
      stays one, and a scan without a drift has the labels that it had,
      to the byte
    - **Black in what is called visible.** ``visible_<slab>`` is of the
-     picture before its display, and its entry says so. ``scans.parquet``
-     has ``visible_black_<slab>``, the share of its pixels that are black
-     in the exported picture (a fifth in the superficial slab of
-     ``plex_3mm_matched``), and the README of a data set has the medians
-     of its run and what makes a vessel black
+     picture before its display, and its entry says so.
+     ``scans.parquet`` has ``visible_black_<slab>``, the share of its
+     pixels that are black in the exported picture (13.7 has it for
+     ``plex_3mm_matched``, where it is not small), and the README of a
+     data set has the medians of its run and what makes a vessel black
    - **A shot knows its scene.** The record of a shot has ``field`` (the
      centre, the side and the A-scans) and ``scene_sha256``.
      ``labels.labels``, ``truth.shown`` and ``truth.shown_beyond`` refuse a
@@ -131,11 +209,12 @@
      was read, at which size, and what the fifth gives. It hides the
      breaks of the events that the preset carries, which ``EVIDENCE``,
      ``NOT_CLAIMED`` and ``docs/model.md``, 13.10, say. The steps that the
-     A-scans read are longer than those of the plan, 2.23 um for 1.97
-     (13.5)
-   - **The black of its scans** moves by 0.00263 V in the place of 0.01 V
-     (``presets.RANDOMISER``): as many grey levels under its white as
-     under that of ``plex_3mm``
+     A-scans read are longer than those of the plan, 2.25 um for 2.0 with
+     a fine pixel of 2.5 um (13.5)
+   - **The black of its scans** moves by as many grey levels under its
+     white as the 0.01 V of the randomiser are under that of
+     ``plex_3mm`` (``presets.RANDOMISER``); the package computes the
+     number from the two whites
    - **One table of the forms** (``presets.FORMS``, with
      ``OFF_BY_DEFAULT`` and ``forms_of``), and one reading of displaced
      A-scans for the acquisition and the labels
@@ -160,13 +239,13 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 5431 tests, 2142 of them of the
+   - **Tests and documents.** 5657 tests, 2141 of them of the
      instrument and its measures. ``tests/test_retina_side_trees.py`` is
-     written anew, ``tests/test_retina_lines.py`` and
-     ``tests/test_octa_forms.py`` are new, and the pin of the small field
-     with side trees is measured again. ``docs/model.md``, 12.15, is
-     written anew; ``CLAUDE.md`` is a tenth of what it was and names the
-     sections that have the rest
+     written anew, ``tests/test_retina_lines.py``,
+     ``tests/test_retina_crowns.py`` and ``tests/test_octa_forms.py`` are
+     new, and the pin of the small field with side trees is measured again.
+     ``docs/model.md``, 12.15, is written anew; ``CLAUDE.md`` is a tenth of
+     what it was and names the sections that have the rest
 
  - Data sets say which of their networks were built with side trees, and
    the parameters of a field have a door

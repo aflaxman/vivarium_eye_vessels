@@ -57,9 +57,10 @@ Box = tuple[float, float, float, float]
 # The first five are read by the layer model, and the layers of every eye follow from
 # their numbers. The next 32 are the uses of the pattern of the capillary beds, under
 # the numbers with which that pattern was built and measured, so that the tissue of an
-# eye is the tissue that was measured. The last 14 are the uses of a field with side
-# trees: ten of the bed that is laid in lines (``lines``) and four of the side trees
-# themselves (``side_trees``). Another number for a use is another tissue in every eye.
+# eye is the tissue that was measured. The last 17 are the uses of a field with side
+# trees: ten of the beds that are laid in lines (``lines``), four of the side trees
+# themselves (``side_trees``), two of the crowns of the deep bed (``crowns``) and one of the
+# drawn vessels (``wiring``). Another number for a use is another tissue in every eye.
 #
 # The numbers 52020 to 52024 were those of an earlier generator of side trees, and 52041
 # that of an unevenness which the lines no longer have. Nothing reads them any more, and
@@ -85,14 +86,15 @@ STREAMS: dict[str, int] = {
     "axis": 51020,  # the orientation that is the tissue's own
     "swirl": 51021,  # the swirl of a collecting venule
     "ripple": 51022,  # the ripple of a lumen along its vessel
-    "patch": 51023,  # the patchiness of a bed
+    "patch": 51023,  # the patchiness of a bed; the lumens of the deep bed in lines
     "collecting": 51024,  # the bow of a collecting venule
-    "edge": 51025,  # the ragged inner edges of the two deeper beds
+    "edge": 51025,  # the ragged inner edges of the two deeper beds, and of deep lines
     "second_wave": 51026,  # the places of the second wave of growth
     "rim": 51027,  # where the pull along the avascular zone acts
     "sleeve": 51030,  # the clearance along an artery
     "ring": 51031,  # the terminal ring: its lumen, the vessels that leave it, its gaps
-    "levels": 51032,  # the level of a junction and of a strand in the intermediate bed
+    # the level of a junction and of a strand in the intermediate bed; its depth in lines
+    "levels": 51032,
     "pathway_kind": 52001,  # the kind of a pathway
     "collecting_begin": 52002,  # where a collecting venule begins
     "crossing": 52003,  # which vessel is on top where an artery and a vein cross
@@ -121,6 +123,11 @@ STREAMS: dict[str, int] = {
     "side_tree_node": 52053,  # and those of their nodes
     # and of a bed in lines once more
     "line_left_out": 52054,  # which lines are left out
+    # the crowns of the deep bed
+    "crown": 52055,  # their names, what a crown is and what its branches are,
+    "crown_way": 52056,  # and how a branch strays from step to step
+    # the drawn vessels of a field with side trees
+    "eddy": 52057,  # the places about which they are turned, by how much and how far off
 }
 
 _GOLDEN = np.uint64(0x9E3779B97F4A7C15)

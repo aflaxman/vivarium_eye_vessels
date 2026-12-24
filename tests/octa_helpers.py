@@ -26,11 +26,12 @@ made from the lists of its events and its blinks (``planted``), as the labels ne
 or from its arrays alone (``plan_of``), which the acquisition takes and the labels
 refuse.
 
-A preset with the five forms that are off by default all on is made here too, with a scan
+A preset with the four forms that are off by default all on is made here too, with a scan
 of it (``with_every_form``, ``a_scan_with_every_form``), one with a drift of the eye alone
 (``with_drift``), with the walk of a drift worked out a second time, step by step
 (``walk_of_a_drift``), and what the record of a shot says of these forms where a preset
-has none of them on (``forms_that_are_off``).
+has none of them on (``forms_that_are_off``). So is a preset whose two single slabs leave
+tissue between them (``with_tissue_between``).
 
 And the memory that a call asks for at one time is counted here (``traced_peak``), for
 the tests that hold how many bytes a drawing of the tubes lays on a voxel.
@@ -581,22 +582,16 @@ def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
 
 
 def with_every_form(device: Preset) -> Preset:
-    """A preset with the five forms that are off by default all on, each strong enough
-    to be seen: a fade of the superficial slab, a local background and a wide one of the
-    picture held at a level, the gaps of thin vessels and a drift of the eye."""
-    superficial = dataclasses.replace(device.slabs["superficial"], fade=(0.5, 0.2, 0.6))
+    """A preset with the four forms that are off by default all on, each strong enough
+    to be seen: a local background and a wide one of the picture held at a level, the
+    gaps of thin vessels and a drift of the eye."""
     display = dataclasses.replace(
         device.display,
         local_background=(0.5, 40.0),
         background_most=0.3,
         background_wide=(0.2, 90.0),
     )
-    formed = dataclasses.replace(
-        device,
-        slabs={**device.slabs, "superficial": superficial},
-        display=display,
-        gaps=MANY_GAPS,
-    )
+    formed = dataclasses.replace(device, display=display, gaps=MANY_GAPS)
     return with_drift(formed, 2.5, 0.8, 0.05)
 
 
@@ -608,6 +603,29 @@ def with_drift(device: Preset, um: float, even: float = 0.0, back: float = 0.0) 
         device.motion, drift_um=um, drift_even=even, drift_back=back
     )
     return dataclasses.replace(device, motion=drifting)
+
+
+def with_tissue_between(
+    device: Preset,
+    end: tuple[str, float] = ("IPL_INL", -30.0),
+    beginning: tuple[str, float] = ("ZEISS_IPL", -10.0),
+    outer_zone_from: tuple[str, float] | None = None,
+) -> Preset:
+    """A preset whose two single slabs have no border in common: the superficial slab and
+    the inner noise zone end at ``end``, and the deep slab and the outer noise zone begin at
+    ``beginning``; or that zone begins at ``outer_zone_from``, so that the deep slab holds a
+    part of it. In the flat retina of the tests the two places lie at 81 and at 130 um, with
+    49 um of tissue between them that neither slab has. The slabs that begin at the inner
+    surface and reach further down are left as they are."""
+    slabs = {
+        **device.slabs,
+        "superficial": dataclasses.replace(device.slabs["superficial"], bottom=end),
+        "deep": dataclasses.replace(device.slabs["deep"], top=beginning),
+    }
+    inner, outer = device.noise
+    begins = beginning if outer_zone_from is None else outer_zone_from
+    zones = (dataclasses.replace(inner, bottom=end), dataclasses.replace(outer, top=begins))
+    return dataclasses.replace(device, slabs=slabs, noise=zones)
 
 
 def walk_of_a_drift(
@@ -635,15 +653,13 @@ def walk_of_a_drift(
     return walk - walk.mean(axis=0)
 
 
-def forms_that_are_off(device: Preset) -> dict[str, Any]:
-    """The five forms as the record of a shot and a data set name them, of a preset that
-    has none of them on: the fade by the names of its slabs, the drift by its three
-    numbers."""
+def forms_that_are_off() -> dict[str, Any]:
+    """The four forms as the record of a shot and a data set name them, of a preset that
+    has none of them on: the drift by its three numbers."""
     return {
         "background_most": 0.0,
         "background_wide": (0.0, 0.0),
         "gaps": None,
-        "fade": dict.fromkeys(device.slabs, (0.0, 0.0, 1.0)),
         "drift_um": 0.0,
         "drift_even": 0.0,
         "drift_back": 0.0,

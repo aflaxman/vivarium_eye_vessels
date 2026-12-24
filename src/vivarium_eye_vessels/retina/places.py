@@ -25,16 +25,21 @@ whoever lays the vessels between a terminal and its places read it.
 whose kind holds S, each with two tips; nodes of wider veins that take capillaries
 directly; every node of a thin twig, and of a twig at the avascular zone; and the chain
 of the terminal ring, which is laid on the declared outline of the zone, with the tips
-that leave it. All of them are ports. A field that is built with side trees takes the
-ring from these places and nothing else: its superficial bed is laid in lines on the
-drawn vessels and their side trees, and no tip grows in it. **The intermediate bed** has
-the ends of the tips, or of the lines, that left the superficial bed, a draining place
-beside the terminal of a venous pathway and a hub beside that of an arterial one. **The
-deep bed** has the ends of the tips that left the intermediate bed, the collecting
-venules, each a chain of draining places from where the plan lets it begin to the foot
-of its ascent, and the places at which an arterial pathway lands. A place of a pathway
-in a deeper bed sends arms: tips whose first steps are a vessel of the pathway, an
-arteriole or a venule of the bed.
+that leave it. All of them are ports. **The intermediate bed** has the ends of the tips that
+left the superficial bed, a draining place beside the terminal of a venous pathway and a
+hub beside that of an arterial one. **The deep bed** has the ends of the tips that left the
+intermediate bed, the collecting venules, each a chain of draining places from where the
+plan lets it begin to the foot of its ascent, and the places at which an arterial pathway
+lands. A place of a pathway in a deeper bed sends arms: tips whose first steps are a vessel
+of the pathway, an arteriole or a venule of the bed.
+
+**In a field with side trees** the three beds are laid in lines and no tip grows, so the
+tips and the arms of these places are read by nobody. Of the superficial places such a field
+takes the ring and nothing else, and the pathways. Those of the intermediate bed are its
+arrivals, the ends of the lines that left the superficial bed, its draining places and its
+hubs. In the deep bed a collecting venule is one place, its foot, about which the field grows
+a crown (:mod:`~vivarium_eye_vessels.retina.crowns`), and a foot or a landing lies only where
+a line of that bed may stand, which the field says (``in_lines`` of :func:`deep_places`).
 
 Two more rules of a field stand here, because they read the graph of the whole field
 and nothing of a bed. :func:`dead_branches` says which vessels lie on no way from a
@@ -55,6 +60,7 @@ from __future__ import annotations
 
 import dataclasses
 import operator
+from collections.abc import Callable
 from dataclasses import dataclass
 from numbers import Integral, Real
 from typing import Any
@@ -70,7 +76,7 @@ from vivarium_eye_vessels.retina import (
     tissue,
     whatever_numpy_reports,
 )
-from vivarium_eye_vessels.retina.beds import Places, chains
+from vivarium_eye_vessels.retina.beds import Mask, Places, chains
 from vivarium_eye_vessels.retina.fields import BedFields, Drawn, in_box
 from vivarium_eye_vessels.retina.wiring import EyePlan
 
@@ -90,8 +96,9 @@ _S, _I, _D = "S", "I", "D"
 # Numbers that stand in the rules themselves: a change of one is a change of the rule.
 # Disc radii from the centre of the disc within which a pathway is on the nerve head.
 _ON_THE_NERVE_HEAD = 1.02
-# mm: the points of a pathway lie this far beside its terminal.
-_BESIDE = 0.014
+# mm: the points of a pathway lie this far beside its terminal, the foot of its collecting
+# venule in a deep bed in lines among them.
+BESIDE = 0.014
 # The draws of the stream of the places, under the 1 um cell of a place: the side to
 # which the first tip of a place on a twig leaves, and the angle of its tip k (20 + k);
 # whether a node of a vein takes capillaries; the rank of a candidate for a landing;
@@ -175,7 +182,8 @@ class PathwayPlaces:
         bed, and the hub of an arterial pathway.
     ``begin``, ``foot``
         Among the places of the deep bed: the two ends of the collecting venule of a
-        venous pathway, the same place for a venule of one place.
+        venous pathway, the same place for a venule of one place, as each is in a bed that is
+        laid in lines.
     ``landings``
         Among the places of the deep bed: where an arterial pathway lands.
     """
@@ -617,7 +625,7 @@ def _beside(
     cell_i, cell_j = tissue.cell_names(x, y)
     draw = tissue.hash01(key, tissue.STREAMS["place"], cell_i, cell_j, _POINT_DRAW + point)
     angle = 2 * np.pi * draw
-    return x + _BESIDE * np.cos(angle), y + _BESIDE * np.sin(angle)
+    return x + BESIDE * np.cos(angle), y + BESIDE * np.sin(angle)
 
 
 # ----------------------------------------------------------------------------------
@@ -1129,7 +1137,7 @@ def _lay_a_collecting_venule(
 
 
 def _landings(
-    fields: BedFields,
+    there: Callable[[np.ndarray, np.ndarray, float], np.ndarray],
     eye: _Eye,
     origin: np.ndarray,
     flow: float,
@@ -1140,7 +1148,7 @@ def _landings(
     places are taken.
 
     Candidates are the points 0.06 and 0.11 mm from ``origin`` in eight directions at
-    which the deep bed is, with a margin of 0.02 mm. They are gone through in the
+    which the deep bed is (``there``), with a margin of 0.02 mm. They are gone through in the
     order of falling distance from the nearest of the draining places ``drains`` plus
     0.02 times a hash of the cell of the candidate, of equal ones the first; one is
     taken when it lies farther than ``apart`` from every draining place and farther
@@ -1152,8 +1160,7 @@ def _landings(
         [[far * np.cos(turn), far * np.sin(turn)] for far in _LANDING_RINGS for turn in turns]
     )
     candidates = origin + about
-    bed_is_there = fields.exists(_DEEP, candidates[:, 0], candidates[:, 1], _LANDING_MARGIN)
-    candidates = candidates[bed_is_there]
+    candidates = candidates[there(candidates[:, 0], candidates[:, 1], _LANDING_MARGIN)]
     if len(candidates) == 0:
         return []
     distance, _ = tree.query(candidates)
@@ -1181,6 +1188,7 @@ def deep_places(
     arrivals: pd.DataFrame,
     pathways: dict[int, PathwayPlaces],
     params: dict[str, Any],
+    in_lines: Mask | None = None,
 ) -> tuple[Places, dict[int, PathwayPlaces]]:
     """The places of the deep bed of a field, and the pathways of the field with what
     each has in that bed. It also tells the fields of the box where the deep bed is
@@ -1212,6 +1220,12 @@ def deep_places(
        from the draining places. Each is a feeding place with the arms
        ``arms_dcp_feed``, the first away from the nearest draining place: arterioles
        of the bed of ``a1`` lumens.
+
+    ``in_lines`` is given where the deep bed is laid in lines, and says for arrays of places
+    whether a line may stand there. The bed is then at a place only where that is so as well.
+    And a collecting venule is then one draining place without an arm and without a vessel in
+    the plane of the bed: point 2 of its pathway, where the bed is there; where it is not, and
+    wherever the plan lets the venule begin, the pathway has none.
     """
     eye = _eye(plan, drawn, fields, params)
     p, key = eye.p, eye.key
@@ -1222,22 +1236,32 @@ def deep_places(
     listed = _PlaceList(key, p["step"])
     _take_arrivals(listed, reaching, _FEEDING)
 
+    def there(x: np.ndarray, y: np.ndarray, margin: float) -> np.ndarray:
+        """Whether the deep bed is at places, with a margin."""
+        exists = fields.exists(_DEEP, x, y, margin)
+        return exists if in_lines is None else exists & in_lines(x, y)
+
     # the collecting venules
     begins = of_field.begin
     at_x, at_y = _beside(key, of_field.x, of_field.y, _FOOT_POINT)
-    begins_in_the_bed = fields.exists(_DEEP, begins[:, 0], begins[:, 1], _BEGIN_MARGIN)
-    foot_in_the_bed = fields.exists(_DEEP, at_x, at_y, _FOOT_MARGIN)
+    foot_in_the_bed = there(at_x, at_y, _FOOT_MARGIN)
+    has_one = foot_in_the_bed
+    if in_lines is None:
+        has_one = there(begins[:, 0], begins[:, 1], _BEGIN_MARGIN)
     begin, foot = [-1] * count, [-1] * count
     drains: list[int] = []
     feet: list[np.ndarray] = []
     swirls: list[float] = []
     for k in venous:
-        if _D not in of_field.kind[k] or not begins_in_the_bed[k]:
+        if _D not in of_field.kind[k] or not has_one[k]:
             continue
         at_the_foot = np.array([at_x[k], at_y[k]]) if foot_in_the_bed[k] else begins[k]
-        places, swirl = _lay_a_collecting_venule(
-            listed, eye, begins[k], at_the_foot, of_field.name[k]
-        )
+        if in_lines is None:
+            places, swirl = _lay_a_collecting_venule(
+                listed, eye, begins[k], at_the_foot, of_field.name[k]
+            )
+        else:
+            places, swirl = [listed.add(*at_the_foot, _DRAINING)], 0.0
         begin[k], foot[k] = places[0], places[-1]
         drains += places
         feet += [at_the_foot] * len(places)
@@ -1263,7 +1287,7 @@ def deep_places(
                 continue
             origin = hubs[k] if entries[k].hub >= 0 else np.array([point_x[k], point_y[k]])
             taken = []
-            for at in _landings(fields, eye, origin, of_field.flow[k], drained_at, tree):
+            for at in _landings(there, eye, origin, of_field.flow[k], drained_at, tree):
                 place = listed.add(at[0], at[1], _FEEDING)
                 listed.arms(
                     place,

@@ -103,6 +103,7 @@ from octa_helpers import (
     with_drift,
     with_every_form,
     with_roles,
+    with_tissue_between,
 )
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 from scipy import ndimage
@@ -134,7 +135,7 @@ from vivarium_eye_vessels.octa.labels import (
 from vivarium_eye_vessels.octa.presets import Preset, plateau_gain, preset
 from vivarium_eye_vessels.octa.randomise import QUIET, Acquisition
 from vivarium_eye_vessels.octa.scene import Scene, build_scene, legacy_network
-from vivarium_eye_vessels.octa.surfaces import SURFACES, Surfaces, from_layer_grid
+from vivarium_eye_vessels.octa.surfaces import SURFACES, Surfaces, flat, from_layer_grid
 from vivarium_eye_vessels.retina import interchange
 from vivarium_eye_vessels.vnv import octa_measures as om
 
@@ -618,7 +619,8 @@ def test_the_tables_the_scene_and_the_shot_are_the_same_after_the_labels(eye: Ta
         assert set(kept) == {*made.preset.slabs, ("above", "deep")}
         for signal, looks in kept.values():
             assert not signal.flags.writeable and not looks.flags.writeable
-        # the cells above the deep slab are those of the superficial slab: one pair of maps
+        # the deep slab begins where the superficial one ends, so the cells above it are
+        # those of the superficial slab: one pair of maps
         assert kept["above", "deep"][0] is kept["superficial"][0]
 
 
@@ -1644,6 +1646,81 @@ def test_a_slab_between_layers_that_sink_has_its_labels_where_its_picture_has_a_
     assert (found["centreline_all"][65:75] == 30.0).any(axis=0).all()
 
 
+def test_a_vessel_between_two_slabs_is_in_the_labels_of_neither() -> None:
+    """Three level arterioles lie above the place at which the superficial slab ends,
+    between that and the place at which the deep one begins, and below both. The label of
+    the lumen, that of the centre lines and that of what the scan can show have the one
+    between in neither of the two slabs, as the pictures have it, and in the slabs that
+    reach over it; its kind and its calibre are in the labels that know no slab. The cells
+    above the deep slab hold both vessels above its top and those of the superficial slab
+    one of them: they are two runs of cells, each with maps of its own."""
+    device = with_tissue_between(small("plex_3mm"))
+    rows = {"higher": 20, "between": 50, "deeper": 80}
+    depths_um = {"higher": 45.0, "between": 105.0, "deeper": 150.0}
+    tables = network(
+        [
+            vessel((0.0, 0.5 - (row + 0.5) / 100.0), 0.0, 14.0, depths_um[name], kind=ARTERY)
+            for name, row in rows.items()
+        ]
+    )
+    made = build_scene(*tables, FLAT, device)
+
+    found = labels(made, acquire(made, 3, Acquisition(motion=0.0)), policies=False)
+
+    seen = {"superficial": ["higher"], "deep": ["deeper"], "all": [*rows], "retina": [*rows]}
+    for slab, held in seen.items():
+        for label in ("lumen", "visible", "centreline"):
+            for name, row in rows.items():
+                marked = found[f"{label}_{slab}"][row] > 0
+                assert marked.all() == marked.any() == (name in held), (label, slab, name)
+    for row in rows.values():
+        assert (found["lumen_artery"][row] > 0.5).all() and (found["calibre"][row] > 13).all()
+
+    kept = made.cached(device.beam_fwhm_um, ("labels: what the A-scans see", 0), dict)
+    above, superficial = kept["above", "deep"][0], kept["superficial"][0]
+    assert above is not superficial
+    # the fine row through the axis of a vessel, 32 rows from the edge of the fine grid
+    at = {name: 32 + 4 * row + 2 for name, row in rows.items()}
+    assert [bool(above[at[name], 40:-40].all()) for name in rows] == [True, True, False]
+    assert [bool(superficial[at[name], 40:-40].all()) for name in rows] == [
+        True,
+        False,
+        False,
+    ]
+
+
+def test_without_inner_layers_the_superficial_labels_hold_no_vessel_of_the_tissue() -> None:
+    """Where the layers above the border by which the superficial slab ends are missing, the
+    slab has no thickness. Its labels hold of an artery that rises above the inner surface
+    what stands above it, and nothing of a capillary in the tissue, which is in the labels
+    of the slabs that reach over it. The deep slab begins below both."""
+    missing = {"NFL_GCL": 0.0, "GCL_IPL": 0.0, "IPL_INL": 2.0, "INL_OPL": 4.0}
+    tables = network(
+        [
+            vessel((0.0, 0.295), 0.0, 30.0, 4.0, kind=ARTERY),
+            vessel((0.0, -0.005), 0.0, 6.5, 40.0),
+        ]
+    )
+    device = with_tissue_between(small("plex_3mm"))
+    made = build_scene(*tables, flat({**FLAT_DEPTHS_UM, **missing}), device)
+
+    found = labels(made, acquire(made, 3, Acquisition(motion=0.0)), policies=False)
+
+    for label in ("lumen", "visible"):
+        in_the_rows = {
+            slab: [bool((found[f"{label}_{slab}"][row] > 0).all()) for row in (20, 50)]
+            for slab in device.slabs
+        }
+        assert in_the_rows == {
+            "superficial": [True, False],
+            "deep": [False, False],
+            "all": [True, True],
+            "retina": [True, True],
+        }, label
+        assert not found[f"{label}_deep"].any()
+        assert not found[f"{label}_superficial"][40:].any()
+
+
 def seen_on_the_whole_grid(
     made: Scene, beam_um: float, volume: int
 ) -> tuple[dict[Any, np.ndarray], dict[Any, np.ndarray], int, int]:
@@ -1695,9 +1772,11 @@ def seen_on_the_whole_grid(
     return signal, looks, cut, cut_away
 
 
-@pytest.mark.parametrize("name", ["plex_3mm", "angiovue_6mm_hd"])
+@pytest.mark.parametrize(
+    "name, apart", [("plex_3mm", False), ("angiovue_6mm_hd", False), ("plex_3mm", True)]
+)
 def test_under_surfaces_that_are_not_level_an_a_scan_sees_a_cell_in_the_slabs_of_its_place(
-    name: str,
+    name: str, apart: bool
 ) -> None:
     """Under surfaces that are not level a slab holds a depth cell at some A-scans and
     not at others, and what the A-scans of a volume see of the slab is cut there by
@@ -1708,10 +1787,11 @@ def test_under_surfaces_that_are_not_level_an_a_scan_sees_a_cell_in_the_slabs_of
     the last bit, those of the long way round, in which every fine pixel is asked
     where a run of cells begins and ends. The cut is no formality there: six pairs of
     a cell with lumen and a run or more are cut, and an A-scan sees lumen on the far
-    side of a cut at more than a hundred thousand fine pixels."""
+    side of a cut at more than a hundred thousand fine pixels. One device has tissue
+    between its two single slabs, which the cells above the deep slab hold."""
     nodes, segments, meta, layer_grid = eye_in_depth()
-    made = build_scene(nodes, segments, meta, from_layer_grid(layer_grid), small(name))
-    device = made.preset
+    device = with_tissue_between(small(name)) if apart else small(name)
+    made = build_scene(nodes, segments, meta, from_layer_grid(layer_grid), device)
     assert any(np.ptp(slab.first) > 0 or np.ptp(slab.end) > 0 for slab in made.slabs.values())
     for beam_um in (device.beam_fwhm_um, math.hypot(device.beam_fwhm_um, 12.0)):
         for volume in range(device.volumes):

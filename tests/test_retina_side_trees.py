@@ -4,9 +4,9 @@ The module is given drawn vessels as plain arrays, the key of an eye, a mask, a 
 lumen of a capillary and, where the tissue has a centre without vessels, the outline of
 that centre; it returns a forest. The tests hand it two kinds of tissue.
 
-*Vessels that stand alone.* One or two straight vessels in a wide free place, and numbers
-of the rule with which every tree is one branch, or one branch with its arms or with its
-children. What such a branch does follows from hashes and from a few lines of arithmetic,
+*Vessels that stand alone.* One or two straight vessels in a wide free place, or one in waves,
+and numbers of the rule with which every tree is one branch, or one branch with its arms or
+with its children. What such a branch does follows from hashes and from a few lines of arithmetic,
 which stand here a second time (``way_in_the_open``, ``way_to_the_centre``): where it leaves
 its vessel, how long it is planned, at which angle it leaves, how it winds, forks and is
 evened, node by node.
@@ -19,7 +19,8 @@ arrives at the centre and what the line between the arrivals is.
 
 The numbers of the rule stand here a second time (``THE_NUMBERS_OF_THE_TESTS``) and are not
 the defaults of the module: a few of them are others, so that every rule acts on tissue as
-small as this one. A default that is set anew therefore moves no test of this file.
+small as this one, and a branch looks for a bend to leave from only where a test asks for it
+(``bend_within``). A default that is set anew therefore moves no test of this file.
 
 The growth takes sines, exponentials, logarithms and powers, whose last digits differ
 between numerical libraries. The forest of the made-up tissue is held by its digest where
@@ -33,6 +34,7 @@ a simulation and in a run of all tests.
 import ast
 import dataclasses
 import hashlib
+import itertools
 import math
 import random
 import subprocess
@@ -89,7 +91,8 @@ PIECE = 0.012
 # less far (``aim_from``), that no tree reaches as far (``farthest``), that a wide tree is
 # thinner (``widest``), also farther from the centre (``rim_slope``), and that the last
 # generation is the second (``generations``): with the numbers of a field these six would not
-# act, or hardly, on tissue of this size.
+# act, or hardly, on tissue of this size. And no branch looks for a bend (``bend_within`` 0): so
+# the forest that is held here is, to the bit, the one that it was before one did.
 THE_NUMBERS_OF_THE_TESTS: dict[str, int | float] = dict(
     step=0.008,
     every=0.189,
@@ -103,6 +106,7 @@ THE_NUMBERS_OF_THE_TESTS: dict[str, int | float] = dict(
     leave_long=38.8,
     leave_short=67.1,
     leave_sd=9.0,
+    bend_within=0.0,
     wind=10.0,
     wind_long=0.66,
     wind_kept=0.72,
@@ -274,6 +278,19 @@ def alone(radius: float, kind: int = ARTERY) -> Drawn:
     """One straight vessel of 4.9 mm that lies along no axis, in pieces of 10 um: node 0 is
     its end and the last node its root."""
     return drawn_by_hand(((kind, radius, ((0.1, 0.2), (4.9, 1.3))),), piece=0.01)
+
+
+def in_waves(radius: float, kind: int = ARTERY) -> Drawn:
+    """One vessel of the same way that swings to either side of it by 0.09 mm, a wave in every
+    0.8 mm, so that it bends to the left and to the right in turn, in pieces of at most 10 um.
+    Its corners are rounded, so that they are the same on every machine. Node 0 is its end and
+    the last node its root."""
+    share = np.arange(601) / 600.0
+    swing = 0.09 * np.sin(2.0 * np.pi * share * math.hypot(4.8, 1.1) / 0.8)
+    along, across = np.array([4.8, 1.1]), np.array([-1.1, 4.8]) / math.hypot(4.8, 1.1)
+    course = np.array([0.1, 0.2]) + share[:, None] * along + swing[:, None] * across
+    corners = tuple((x, y) for x, y in np.round(course, 5).tolist())
+    return drawn_by_hand(((kind, radius, corners),), piece=0.01)
 
 
 # A box in which the vessel that stands alone has a wide free place about it.
@@ -499,11 +516,11 @@ def begins(forest: side_trees.Forest) -> tuple[np.ndarray, np.ndarray]:
 
 
 def test_the_numbers_of_the_tests_are_all_numbers_of_the_rule() -> None:
-    """The record has the 78 numbers that are stated here, in their order, four of them
+    """The record has the 79 numbers that are stated here, in their order, four of them
     whole numbers, and the defaults of a rule are of the same kinds. The four streams of the
     trees have the numbers under which the forests of this file were grown."""
     names = [entry.name for entry in dataclasses.fields(side_trees.Rule)]
-    assert names == list(THE_NUMBERS_OF_THE_TESTS) and len(names) == 78
+    assert names == list(THE_NUMBERS_OF_THE_TESTS) and len(names) == 79
     assert dataclasses.asdict(numbers()) == THE_NUMBERS_OF_THE_TESTS
     for rule in (numbers(), side_trees.Rule()):
         for name, value in dataclasses.asdict(rule).items():
@@ -582,6 +599,41 @@ def test_the_end_of_a_vessel_goes_on_from_its_node(radius: float, curve: float) 
     assert turned_back > 5 and (in_the_curve > 50) == (curve > 0.0)
 
 
+def turn_away(course: np.ndarray, before: int, at: int, beyond: int, side: int) -> float:
+    """By how much a line turns away from a side of it (1 left, -1 right) at one of its nodes,
+    radians: between the straight way to it from a node before it and the straight way on to a
+    node beyond it, 0 where one of the two is the node itself."""
+    if before == at or at == beyond:
+        return 0.0
+    came, goes = course[at] - course[before], course[beyond] - course[at]
+    turn = math.atan2(goes[1], goes[0]) - math.atan2(came[1], came[0])
+    return -side * wrapped(turn)
+
+
+def where_it_bends(
+    course: np.ndarray, far: np.ndarray, at: float, side: int, within: float
+) -> int:
+    """The node of a vessel at which a branch of a side leaves whose place lies ``at`` mm from
+    its root: the first that lies so far, unless the branch looks for a bend. Then nine places
+    are asked, from ``within`` mm before its own to ``within`` mm beyond it, none beyond the ends
+    of the vessel. Each is worth the angle by which the vessel turns away from the side of the
+    branch there, over 0.06 mm before it and 0.06 mm beyond it, less 0.03 radians times the share
+    of ``within`` that it lies off; and the branch leaves where that is most. ``course`` and
+    ``far`` are the nodes of the vessel from its root and the way to each."""
+
+    def node(way: float) -> int:
+        return int(np.searchsorted(far, min(max(way, 0.0), far[-1])))
+
+    if within == 0.0:
+        return node(at)
+    asked = []
+    for number in range(-4, 5):
+        way = min(max(at + number / 4.0 * within, 0.0), far[-1])
+        worth = turn_away(course, node(way - 0.06), node(way), node(way + 0.06), side)
+        asked.append((worth - 0.03 * abs(number) / 4.0, node(way)))
+    return max(asked, key=lambda one_of_them: one_of_them[0])[1]
+
+
 def ports_on_the_sides(
     drawn: Drawn, rule: side_trees.Rule, key: np.uint64
 ) -> tuple[list[tuple[int, int, np.uint64]], np.ndarray]:
@@ -593,12 +645,13 @@ def ports_on_the_sides(
     From one branch of a side to the next lie ``every`` mm times the root of the lumen over
     20 um, which is held between 0.7 and 1.7, times a factor of its own between 0.25 and 3;
     the first lies a share of that from the root. A branch leaves at the first node that lies
-    so far. Of two that follow each other on the two sides nearer than 0.22 of ``every`` the
-    later goes."""
+    so far, or at a bend near it (``where_it_bends``). Of two that follow each other on the two
+    sides nearer than 0.22 of ``every`` the later goes."""
     x, y, root = drawn["x"], drawn["y"], len(drawn["x"]) - 1
     cells = tissue.cell_names(x[root:], y[root:])
     vessel = tissue.hash_u64(key, PORT, *cells, drawn["vtype"][root])[0]
-    way = np.hypot(np.diff(x[::-1]), np.diff(y[::-1]))
+    course = np.column_stack([x[::-1], y[::-1]])
+    way = np.hypot(*np.diff(course, axis=0).T)
     far = np.concatenate([[0.0], np.cumsum(way)])
     wide = min(max(2000.0 * float(drawn["radius"][root]) / 20.0, 0.7), 1.7)
     said = np.zeros(3, dtype=np.int64)
@@ -616,7 +669,8 @@ def ports_on_the_sides(
             if at >= far[-1]:
                 break
             name = tissue.hash_u64(vessel, CHILD, side + 2, number)
-            found.append((int(np.searchsorted(far, at)), side, name[()]))
+            node = where_it_bends(course, far, at, side, rule.bend_within)
+            found.append((node, side, name[()]))
             number += 1
     found.sort(key=lambda port: port[0])
     ports = []
@@ -629,9 +683,12 @@ def ports_on_the_sides(
     return ports, said
 
 
-@pytest.mark.parametrize("radius, power, curve", tuple(zip(RADII, (2.19, 1.0, 2.19), CURVES)))
+@pytest.mark.parametrize(
+    "radius, power, curve, bend_within",
+    tuple(zip(RADII, (2.19, 1.0, 2.19), CURVES, (0.0, 0.08, 0.3))),
+)
 def test_branches_leave_the_two_sides_of_a_vessel(
-    radius: float, power: float, curve: float
+    radius: float, power: float, curve: float, bend_within: float
 ) -> None:
     """Every branch of the sides of the vessel that stands alone, counted again from the
     hashes of its place: the node that it leaves, its side, its planned length, which
@@ -641,7 +698,8 @@ def test_branches_leave_the_two_sides_of_a_vessel(
     by no more than the curve of its length allows, which is the wider the longer it is
     planned, never points farther than ``turn`` from its first direction and is evened by
     ``even`` passes. No other branch leaves the vessel, whose end is too short here to go
-    on."""
+    on. The vessel is straight, so a branch leaves at its place, however far it looks for a bend
+    (``bend_within``)."""
     changed = dict(
         ONE_BRANCH_A_TREE,
         **dict(every=0.9, uneven=0.9, per_lumen=14.0, leave_long=48.0, leave_short=75.0),
@@ -649,6 +707,7 @@ def test_branches_leave_the_two_sides_of_a_vessel(
         **dict(wind=4.0, wind_kept=0.6, turn=9.0, run_low=0.0, run_high=0.001),
         power=power,
         curve_long=curve,
+        bend_within=bend_within,
     )
     rule = numbers(**changed)
     drawn = alone(radius)
@@ -658,6 +717,10 @@ def test_branches_leave_the_two_sides_of_a_vessel(
     for key in KEYS:
         forest = grown(drawn, key=key, box=ABOUT_THE_ONE, rule=rule)
         ports, of_the_ports = ports_on_the_sides(drawn, rule, key)
+        assert (
+            ports
+            == ports_on_the_sides(drawn, numbers(**{**changed, "bend_within": 0.0}), key)[0]
+        )
         said += of_the_ports
         assert forest.record["branches_of_drawn_vessels"] == len(ports)
         assert forest.record["trees"] == len(ports) and forest.record["ends_that_go_on"] == 1
@@ -686,6 +749,175 @@ def test_branches_leave_the_two_sides_of_a_vessel(
     assert (min(in_the_curve.values()) > 0) == (curve > 0.0)
     assert max(lengths) <= min(rule.longest, 14.0 * 2.0 * radius)
     assert rule.shortest <= min(lengths) < 1.2 * rule.shortest
+
+
+@pytest.mark.parametrize("kind", (ARTERY, VEIN))
+def test_a_branch_leaves_a_vessel_on_the_outer_side_of_a_bend(kind: int) -> None:
+    """A vessel in waves. A branch looks along the vessel for a bend, as far as ``bend_within``
+    to either side of its place, and leaves where the vessel turns most away from its side: a
+    branch of the left side where it bends to the right, and one of the right side where it
+    bends to the left. Every tree that stands leaves the node that the text says, counted from
+    the hashes, on the side of its name; those of the power law at the sides of the vessel, and
+    those of the filling. In the mean the vessel turns away from a branch by many degrees where
+    it leaves, and to neither side where no bend is looked for."""
+    drawn = in_waves(0.010, kind)
+    course = np.column_stack([drawn["x"], drawn["y"]])[::-1]
+    far = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(course, axis=0).T))])
+    root = len(course) - 1
+    of_the_power_law = dict(
+        ONE_BRANCH_A_TREE,
+        **dict(every=0.3, per_lumen=8.0, run_low=0.0, run_high=0.001, room=0.0),
+        **dict(clear_short=0.0, clear_long=0.0),
+    )
+    of_the_filling = dict(A_FEW_BRANCHES, fill_every=1.0)
+    for changed, least in ((of_the_power_law, 60), (of_the_filling, 40)):
+        turns: dict[float, list[float]] = {0.0: [], 0.15: []}
+        sides = {1: 0, -1: 0}
+        for within, turned in turns.items():
+            rule = numbers(**changed, bend_within=within)
+            for key in KEYS:
+                forest = grown(drawn, key=key, box=ABOUT_THE_ONE, rule=rule)
+                if changed is of_the_power_law:
+                    ports = ports_on_the_sides(drawn, rule, key)[0]
+                else:
+                    of_it = ports_of_the_filling(drawn, rule, key)
+                    ports = [(port.node, port.side, port.name) for port in of_it]
+                stated = {int(name): (node, side) for node, side, name in ports}
+                stand = 0
+                for name, (node, side) in stated.items():
+                    rows = nodes_of(forest, np.uint64(name))
+                    if not len(rows):
+                        continue
+                    stand += 1
+                    sides[side] += 1
+                    assert forest.port_node[forest.tree[rows[0]]] == node
+                    at = root - node
+                    before, beyond = (
+                        int(np.searchsorted(far, min(max(far[at] + way, 0.0), far[-1])))
+                        for way in (-0.06, 0.06)
+                    )
+                    turned.append(turn_away(course, before, at, beyond, side))
+                    out = np.array([forest.x[rows[0]], forest.y[rows[0]]]) - course[at]
+                    way = course[min(at + 1, root)] - course[max(at - 1, 0)]
+                    assert side * (way[0] * out[1] - way[1] * out[0]) > 0.0
+                assert stand == int((~forest.port_tip).sum()) > 0.6 * len(stated)
+        assert min(map(len, turns.values())) > least and min(sides.values()) > least
+        straight_on, at_a_bend = (math.degrees(np.mean(found)) for found in turns.values())
+        assert abs(straight_on) < 3.0 and at_a_bend > 6.0 + abs(straight_on)
+
+
+def step_at_a_bend(course: np.ndarray, step: int, side: int) -> int:
+    """The step of a branch of the filling at which another one of a side leaves it whose place
+    is ``step``, with a ``bend_within`` of 0.08 mm, which are ten steps: nine steps are asked,
+    none among the first four of the branch and none beyond its end. ``course`` has the places
+    of its steps."""
+    asked = []
+    for off in (-10, -8, -5, -2, 0, 2, 5, 8, 10):
+        to = min(max(step + off, 4), len(course) - 1)
+        before, beyond = max(to - 8, 0), min(to + 8, len(course) - 1)
+        worth = turn_away(course, before, to, beyond, side) - 0.03 * abs(off) / 10
+        asked.append((worth, to))
+    return max(asked, key=lambda one_of_them: one_of_them[0])[1]
+
+
+def test_a_branch_of_the_filling_leaves_another_at_its_bend() -> None:
+    """The same for a branch of the filling that leaves another one, asked of the step that finds
+    it, for every step of three branches and for both sides: one that bends to the left half way,
+    one that bends to the right, and a straight one. A step is as good a place to leave from as
+    the branch turns away from the side there, between the way to it from 8 steps before and the
+    way on to 8 steps beyond, less 0.03 radians times the share of ``bend_within`` that it lies
+    off; nine steps are asked, none among the first four of the branch. On the straight one, and
+    with ``bend_within`` 0, a branch leaves at its step."""
+    drawn = alone(0.012)
+    vessels = side_trees._Vessels(
+        *(drawn[name] for name in ("x", "y", "radius", "vtype", "a", "b"))
+    )
+    rule = numbers(bend_within=0.08)
+
+    def growth_with(rule: side_trees.Rule) -> side_trees._Growth:
+        return side_trees._Growth(KEY, vessels, everywhere, ABOUT_THE_ONE, LUMEN, rule, None)
+
+    growth = growth_with(rule)
+    count, steps = 3, np.array([90, 70, 40])
+    branch = growth._begin(np.arange(3, dtype=np.uint64), np.zeros(3, dtype=np.int64))
+    # step by step, as the filling is laid: the nodes of the three lie between each other
+    heading, at = np.zeros(count), np.array([[0.0, 0.0], [0.0, 0.5], [0.0, 1.0]])
+    last, courses = np.full(count, -1), [[] for _ in range(count)]
+    for step in range(steps.max()):
+        go = np.flatnonzero(step < steps)
+        heading[0] += 0.1 if 40 <= step < 50 else 0.0
+        heading[1] -= 0.08 if 30 <= step < 36 else 0.0
+        at[go] += rule.step * np.column_stack([np.cos(heading[go]), np.sin(heading[go])])
+        last[go] = growth._lay(at[go], last[go], branch[go], heading[go])
+        for one_of_them in go.tolist():
+            courses[one_of_them].append(at[one_of_them].copy())
+    nodes, begin = growth._nodes_of(branch)
+
+    moved = {}
+    for side in (1, -1):
+        for number, course in enumerate(courses):
+            line, step = np.array(course), np.arange(4, steps[number])
+            of = np.full(len(step), number)
+            leaves = growth._at_a_bend(nodes, begin[of], steps[of], step, side)
+            by_the_text = [step_at_a_bend(line, one_step, side) for one_step in step.tolist()]
+            assert leaves.tolist() == by_the_text
+            assert np.abs(leaves - step).max() <= 10 and leaves.min() >= 4
+            moved[number, side] = leaves[(step > 12) & (step < steps[number] - 12)]
+            without = growth_with(numbers(bend_within=0.0))
+            assert without._at_a_bend(nodes, begin[of], steps[of], step, side) is step
+    # the outer side of a bend to the left is the right one
+    for number, outer, first, end in ((0, -1, 40, 50), (1, 1, 30, 36)):
+        in_the_bend = {
+            side: ((moved[number, side] >= first) & (moved[number, side] < end)).sum()
+            for side in (1, -1)
+        }
+        assert in_the_bend[outer] > 20 > 2 >= in_the_bend[-outer]
+    for side in (1, -1):
+        assert np.array_equal(moved[2, side], np.arange(13, 28))
+
+
+def test_in_a_forest_the_filling_leaves_its_own_branches_at_their_bends() -> None:
+    """The same in a forest that is grown on one vessel: every branch of the filling that hangs
+    on another one hangs on the node of that step (``step_at_a_bend``), counted from the place
+    that is drawn for it in the hashes of its host. Many of them leave beside that place."""
+    changed = dict(fill_long=1.4, fill_short=0.2, fill_every=0.5, of_host=0.62)
+    rule = numbers(**{**A_FEW_BRANCHES, **changed}, bend_within=0.08)
+    classes, high = [], rule.fill_long
+    while high > 1.001 * rule.fill_short:
+        classes.append(high)
+        high = max(high * rule.fill_ratio, rule.fill_short)
+    at_the_step = beside_the_place = 0
+    for key in KEYS:
+        drawn = alone(0.014)
+        forest = grown(drawn, key=key, box=ABOUT_THE_ONE, rule=rule)
+        row = {name: number for number, name in enumerate(forest.name.tolist())}
+
+        def nodes_of_it(branch: np.uint64) -> list[int]:
+            names = tissue.hash_u64(branch, NODE, np.arange(400)).tolist()
+            return list(
+                itertools.takewhile(lambda at: at >= 0, (row.get(n, -1) for n in names))
+            )
+
+        hosts = [port.name for port in ports_of_the_filling(drawn, rule, key)]
+        while hosts:
+            host = np.uint64(hosts.pop())
+            rows = nodes_of_it(host)
+            course = np.column_stack([forest.x[rows], forest.y[rows]])
+            for number, side in itertools.product(range(len(classes)), (1, -1)):
+                every = rule.fill_every * classes[number]
+                for stretch in range(int(len(rows) * rule.step / every) + 1):
+                    place = one(tissue.hash01(host, PORT, side + 2, stretch, 40 + number))
+                    step = int((stretch + place) * every / rule.step)
+                    name = tissue.hash_u64(host, CHILD, side + 2, stretch, 60 + number)[()]
+                    own = nodes_of_it(name)
+                    if not own:
+                        continue
+                    leaves = step_at_a_bend(course, step, side)
+                    assert forest.parent[own[0]] == rows[leaves]
+                    at_the_step += 1
+                    beside_the_place += leaves != step
+                    hosts.append(name)
+    assert at_the_step > 30 and beside_the_place > 0.5 * at_the_step
 
 
 def test_a_long_branch_forks_into_a_stronger_and_a_weaker_arm() -> None:
@@ -1589,11 +1821,13 @@ def ports_of_the_filling(
     the class, counted from the root. A length is drawn between the shortest and the longest
     of the class, and a vessel sends no class of which the shortest is longer than
     ``fill_per_lumen`` of its lumens. ``fill_reach`` is the share of the branches that may
-    come up to a wall."""
+    come up to a wall. A branch leaves at a bend near its place, if it looks for one
+    (``where_it_bends``)."""
     x, y, root = vessel["x"], vessel["y"], len(vessel["x"]) - 1
     cells = tissue.cell_names(x[root:], y[root:])
     path = tissue.hash_u64(key, PORT, *cells, vessel["vtype"][root], 31)[0]
-    way = np.hypot(np.diff(x[::-1]), np.diff(y[::-1]))
+    course = np.column_stack([x[::-1], y[::-1]])
+    way = np.hypot(*np.diff(course, axis=0).T)
     far = np.concatenate([[0.0], np.cumsum(way)])
     most = rule.fill_per_lumen * 2.0 * float(vessel["radius"][root])
     ports, high, number = [], rule.fill_long, 0
@@ -1614,7 +1848,7 @@ def ports_of_the_filling(
                     PortOfTheFilling(
                         of_class=number,
                         least=low,
-                        node=root - int(np.searchsorted(far, at)),
+                        node=root - where_it_bends(course, far, at, side, rule.bend_within),
                         side=side,
                         name=name,
                         long=min(low * (high / low) ** share, max(most, low)),
@@ -2492,6 +2726,9 @@ def how_numbers_are_computed_here() -> str:
 # again. A number of the rule that is set anew moves nothing here, because this forest is
 # grown with the numbers of this file.
 #
+# These are digest and counts of a time when no branch looked for a bend to leave from. The
+# forest is grown with ``bend_within`` 0, and so it holds that with 0 nothing of that rule acts.
+#
 # The digest is asked where numbers are computed as where it was taken, which the second
 # entry says; the counts everywhere, with room for a branch more or less. In 24 trials in
 # which a fifth of all last digits was moved at random (``OtherLastDigits``), and in 144 more
@@ -3244,8 +3481,9 @@ def test_every_number_of_the_rule_is_refused_by_its_name(name: str) -> None:
 def test_numbers_of_the_rule_that_do_not_go_together_are_refused() -> None:
     """Refused by the name of one of them: two numbers of a pair the wrong way round; a
     shortest length that is not below the longest, and that of the filling above its
-    longest; a length that a branch can run of more than 1,000 steps, which is what a step
-    that is next to nothing comes to; a curve of a longest branch that is tighter than a step
+    longest; a length that a branch can run, or on which it looks for a bend, of more than
+    1,000 steps, which is what a step that is next to nothing comes to; a curve of a longest
+    branch that is tighter than a step
     or than that of a shortest one, and arms of the filling that are planned shorter than a
     shortest branch, where they are not 0; branches that leave nearer to each other than a
     step; a clearance of more than 0.5 mm; more than 0.95 from class to class of the filling;
@@ -3261,7 +3499,7 @@ def test_numbers_of_the_rule_that_do_not_go_together_are_refused() -> None:
     refused("fill_long", "0 or not below 'fill_short'", fill_short=1.62)
     assert numbers(fill_long=0.0).fill_long == 0.0
     lengths = ("longest", "fill_long", "fill_fan", "run_high", "aim_most", "rim_ends")
-    for name in (*lengths, "rim_from_high"):
+    for name in (*lengths, "rim_from_high", "bend_within"):
         refused(name, r"at most 1000 steps of a branch \('step', 0.008 mm\)", **{name: 8.001})
         assert getattr(numbers(**{name: 8.0}), name) == 8.0
     refused("longest", "at most 1000 steps", step=1e-320)

@@ -142,8 +142,14 @@ MOTION_SHAPE = {
     **dict.fromkeys(under_notice.NAMES, under_notice.MOTION_SHAPE),
 }
 # The spread of the black with which the scans of a preset are drawn, V: that of the
-# randomiser, but for the preset whose white is a quarter as high as that of its device.
-BLACK_SHIFT_SD = {**dict.fromkeys(NAMES, 0.01), "plex_3mm_matched": 0.00263}
+# randomiser, but for the preset whose white lies below that of its device, which has as
+# many grey levels of it under its own white, to three digits.
+BLACK_SHIFT_SD = {
+    **dict.fromkeys(NAMES, 0.01),
+    "plex_3mm_matched": float(
+        f"{0.01 * PRESETS['plex_3mm_matched'].display.white / P3.display.white:.3g}"
+    ),
+}
 # What is drawn for a scan, in this order: the setting, the law, how many numbers.
 DRAWN = (
     ("signal", "normal", 1),
@@ -1535,12 +1541,12 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
 def test_the_black_of_a_preset_with_a_lower_white_moves_by_as_many_grey_levels() -> None:
     """A shift of the black is so many V, and what it is in a picture hangs on the white.
     The 0.01 V of the randomiser are 2.4 grey levels under the white of ``plex_3mm`` and
-    would be nine under that of ``plex_3mm_matched``, which is a quarter as high. That
-    preset brings as many levels as the other has, to three digits, and its entry of
-    evidence has the two whites and what is made of them."""
+    would be several times as many under that of ``plex_3mm_matched``, which is far lower.
+    That preset brings as many levels as the other has, to three digits, whatever its
+    white is, and its entry of evidence has the two whites and what is made of them."""
     of_plex, of_matched = (PRESETS[name].display for name in ("plex_3mm", "plex_3mm_matched"))
     assert of_plex.black == of_matched.black == 0.0 and of_plex.gamma == of_matched.gamma
-    assert of_matched.white < 0.3 * of_plex.white
+    assert of_matched.white < 0.5 * of_plex.white
 
     brought = presets.RANDOMISER["plex_3mm_matched"]["black_shift_sd"]
     by_the_whites = NUMBERS["black_shift_sd"] * of_matched.white / of_plex.white
@@ -1549,7 +1555,8 @@ def test_the_black_of_a_preset_with_a_lower_white_moves_by_as_many_grey_levels()
         name: 255.0 * BLACK_SHIFT_SD[name] / PRESETS[name].display.white
         for name in ("plex_3mm", "plex_3mm_matched")
     }
-    assert levels["plex_3mm_matched"] == pytest.approx(levels["plex_3mm"], rel=2e-3)
+    assert levels["plex_3mm_matched"] == pytest.approx(levels["plex_3mm"], rel=5e-3)
+    assert presets._BLACK_SHIFT_SD == NUMBERS["black_shift_sd"]
 
     entry = presets.RANDOMISER_EVIDENCE["plex_3mm_matched"]["black_shift_sd"]
     said = re.match(

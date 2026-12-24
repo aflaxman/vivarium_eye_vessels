@@ -59,6 +59,15 @@ two readings differ where an arteriole or a venule of a bed is thinner than 10 u
 capillary wider. A measurement says which one it takes; those that anatomy was measured
 with on networks of several makers read by lumen.
 
+**A network with side trees** (its description has the key ``side_trees``; ``docs/model.md``,
+12.15) is measured as any other, and some of it answers otherwise. A piece of a side tree is
+no drawn vessel and no capillary by its role, but a vessel of the superficial bed, and a piece
+of a crown is one of the deep bed; by lumen the thin ones of both are capillaries. No piece
+has the role of a collecting venule: what goes up from the middle of a crown is a venule
+between beds, and a collecting venule by lumen where it is 10 um wide. The terminal ring has
+gaps, so it is no closed chain. And its drawn vessels do not lie on the node table
+(:func:`segments_kept`).
+
 **Labels.** A drawn vessel is *labelled*, an arteriole or a venule to whoever labels the
 large vessels of an image, when its lumen is 15 um or more in an eye of average caliber
 (:func:`labelled`).
@@ -2840,7 +2849,8 @@ def collecting_venules(
     and the standard deviation of the lumen over the venules of the field.
     ``by_role`` is the other reading: the number of nodes of the field at which a
     vessel with the role of a collecting venule of the deep bed meets a venule between
-    beds, the foot of its ascent.
+    beds, the foot of its ascent. It is 0 in a network with side trees, which has no
+    vessel of that role: there the foot of an ascent is the middle of a crown.
     """
     venules = _collecting_venules(net, _incidence(net), least_lumen_um)
     in_field = net.in_field(venules.x, venules.y)
@@ -3900,9 +3910,10 @@ def segments_kept(
 
     This is a question to a network without side trees. One that is built with them draws
     its vessels with lumens of their own and beside the segments of the node table, so
-    nearly every segment counts as not whole there, and stems can be as wide as that. Held
-    against the rows as the plan of the eye has them (``wiring.EyePlan.x``, ``y`` and
-    ``radius``) its places can be asked; its lumens cannot, which change along a segment.
+    nearly every segment counts as not whole there, and stems can be as wide as that. Nor can
+    it be held against the rows as the plan of the eye has them (``wiring.EyePlan.x``, ``y``
+    and ``radius``): its lumens change along a segment, and its vessels have corners where
+    branches leave them.
 
     ``nodes`` is the node table of the eye, with its rows numbered from 0 and its
     landmarks in ``attrs["anat"]``, whose caliber traits are read; a table that is

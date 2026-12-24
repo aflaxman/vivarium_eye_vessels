@@ -1125,6 +1125,38 @@ def test_the_functions_of_the_report_refuse_in_words_what_they_cannot_use(
     cr.on_the_fine_mesh([*cr.FIELDS, *cr.FAR_FIELDS, cr.field_of("0,0,12")])
 
 
+def test_a_report_takes_no_network_that_was_built_with_side_trees(tmp_path: Path) -> None:
+    """The rows of a report were set on beds without side trees. A directory that holds a
+    network whose description says that it has them is refused by the name of that network, on
+    the command line and by ``evaluate``, before anything is measured or written. A network
+    without them is taken, and so is one whose entry is empty; a description that cannot be
+    read is left to the door of the format."""
+    for name, said in {
+        "a_plain": '{"seed": 1}',
+        "b_with_none": '{"seed": 1, "side_trees": {}}',
+        "c_broken": '{"seed": 1',
+    }.items():
+        (tmp_path / f"{name}_nodes.parquet").write_bytes(b"")
+        (tmp_path / f"{name}.json").write_text(said, encoding="utf-8")
+    (tmp_path / "d_without_nodes_nodes.parquet").write_bytes(b"")
+    taken = ["a_plain", "b_with_none", "c_broken", "d_without_nodes"]
+    assert cr.network_names(tmp_path) == taken
+
+    (tmp_path / "with_them_nodes.parquet").write_bytes(b"")
+    said = '{"seed": 1, "side_trees": {"forest": {"trees": 3}}}'
+    (tmp_path / "with_them.json").write_text(said, encoding="utf-8")
+    message = "The network with_them of .* was built with side trees"
+    with pytest.raises(ValueError, match=message):
+        cr.network_names(tmp_path)
+    with pytest.raises(ValueError, match=message):
+        cr.evaluate(seeds=(), networks=tmp_path, zone_eyes=0)
+    out = tmp_path / "report"
+    asked = ["--networks", str(tmp_path), "--output-dir", str(out), "--seeds", "1"]
+    result = CliRunner().invoke(cr.main, asked)
+    assert result.exit_code == 2 and "was built with side trees" in result.output
+    assert not out.exists()
+
+
 def test_a_field_is_a_square_at_a_point_or_on_the_nerve_head() -> None:
     """A field of the command line shows every target; one of the report stands at a
     point or on the nerve head of the eye that it is built of."""

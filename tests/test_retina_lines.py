@@ -71,7 +71,10 @@ BOX: Box = (0.0, 1.6, 0.0, 0.8)
 CELL = 0.005
 
 # The numbers of the pattern with which the beds of this file are laid, all of them: a number
-# that is renamed, or goes, is one here as well. They lie near those of a field.
+# that is renamed, or goes, is one here as well. They lie near those of a field, but for
+# ``edge_calm``, ``lumen_along`` and ``lumen_tie``: here the directions stray at the inner
+# edge as they do elsewhere, every strand has a lumen of its own and a tie that of any other,
+# and so the bed that is held below is, to the bit, the one that it was before these rules.
 THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
     cell=0.005,
     amount=1.19,
@@ -106,6 +109,8 @@ THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
     edge_lengths=(0.35, 0.80),
     around=0.554,
     around_mm=0.639,
+    edge_calm=0.0,
+    edge_calm_mm=0.35,
     beyond_artery=0.0215,
     beyond_vein=0.0143,
     beyond_uneven=0.588,
@@ -131,6 +136,8 @@ THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
     edge_lumen_mm=0.20,
     lumen_sd=0.0435,
     lumen_held=(0.75, 1.35),
+    lumen_along=0.0,
+    lumen_tie=1.0,
     sink=0.05,
     waviness=0.435,
 )
@@ -332,10 +339,10 @@ def direction(found: Lines, some: np.ndarray) -> tuple[float, float]:
 
 
 def test_the_numbers_of_the_tests_are_all_numbers_of_the_pattern() -> None:
-    """The record has the 60 numbers that are stated here, in their order: two of them whole
+    """The record has the 64 numbers that are stated here, in their order: two of them whole
     numbers, eight of them pairs. The defaults of a rule are of the same kinds."""
     names = [entry.name for entry in dataclasses.fields(lines.Rule)]
-    assert names == list(THE_NUMBERS_OF_THE_TESTS) and len(names) == 60
+    assert names == list(THE_NUMBERS_OF_THE_TESTS) and len(names) == 64
     assert dataclasses.asdict(numbers()) == THE_NUMBERS_OF_THE_TESTS
     kinds = {name: type(value) for name, value in THE_NUMBERS_OF_THE_TESTS.items()}
     assert [name for name, kind in kinds.items() if kind is int] == [
@@ -549,6 +556,41 @@ def test_beside_the_inner_edge_the_lines_follow_it(level: float, along: bool) ->
     some = (off > 0.15) & (off < 0.40)
     across = np.abs(found.way_x * out_x + found.way_y * out_y)[some] / found.long[some]
     assert math.sqrt(float(np.average(across**2, weights=found.long[some]))) < 0.35
+
+
+def test_beside_the_inner_edge_the_directions_stray_less() -> None:
+    """Asked of the step that finds the directions. What they stray is ``wander_deg`` of a
+    noise of long waves and ``wiggle_deg`` of one of short waves. At the inner edge the share
+    ``edge_calm`` of both is missing, inside it as well, and outside it exp(-1) of that share at
+    ``edge_calm_mm`` and next to nothing at three times that. With ``edge_calm`` 0 nothing is
+    missing, whatever ``edge_calm_mm`` is, and nothing is in a bed without an inner edge: the
+    directions are the same to the bit."""
+    coarse, fine = lines._lattices((0.0, 1.6, 0.0, 1.6), CELL)
+    x, y = fine.centres()
+    off = np.maximum(from_the_circle(x, y)[0], 0.0)
+    guides = banks_of(Vessel(ARTERY, 0.012, (-0.3, 0.1), (1.9, 0.1)))
+    straying = dict(wander_deg=12.0, wiggle_deg=7.0)
+    due = math.radians(12.0) * noise_there("line_wander", (0.50, 1.10), x, y)
+    due = due + math.radians(7.0) * noise_there("line_wiggle", (0.10, 0.22), x, y)
+    for outside in (outside_a_circle, None):
+
+        def angles(**changed: Any) -> np.ndarray:
+            rule = numbers(**changed)
+            edge = lines._edge_of(outside, fine, rule)
+            return lines._angles(BED_KEY, guides, coarse, fine, outside, edge, rule)
+
+        straight, whole = angles(wander_deg=0.0, wiggle_deg=0.0), angles(**straying)
+        np.testing.assert_allclose(whole - straight, due, rtol=0, atol=1e-12)
+        assert np.array_equal(angles(**straying, edge_calm=0.0, edge_calm_mm=0.05), whole)
+        for calm, over in ((0.7, 0.2), (1.0, 0.1)):
+            found = angles(**straying, edge_calm=calm, edge_calm_mm=over)
+            if outside is None:
+                assert np.array_equal(found, whole)
+                continue
+            left = 1.0 - calm * np.exp(-((off / over) ** 2))
+            np.testing.assert_allclose(found - straight, left * due, rtol=0, atol=1e-12)
+            assert np.abs(found - whole)[off == 0.0].max() > calm * math.radians(10.0)
+            assert np.abs(found - whole)[off > 3.0 * over].max() < math.radians(0.01)
 
 
 def from_the_circle(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, ...]:
@@ -1357,6 +1399,34 @@ def test_which_ways_cross_a_piece_that_stands() -> None:
         assert held._crossed(a[None], b[None])[0] == crossed, way
 
 
+@pytest.mark.parametrize("longest", (0.03, 0.2))
+def test_a_way_is_held_against_every_way_that_was_laid_before_it(longest: float) -> None:
+    """Of 500 ways that are asked for one after the other a way is laid if it crosses none of
+    those that were laid, wherever they lie, and not otherwise: short ones and long ones, each
+    at a place of its own, on tissue on which nothing stands and on tissue with pieces. Counted
+    again by holding every way against all."""
+    draw = np.random.default_rng(7)
+    begin = draw.uniform(-0.4, 0.4, (500, 2))
+    turn, long = draw.uniform(0.0, 7.0, 500), longest * draw.random(500)
+    end = begin + long[:, None] * np.column_stack([np.cos(turn), np.sin(turn)])
+    pieces = np.column_stack([begin[:20] + 0.1, end[:20] + 0.1])
+    for standing in (np.zeros((0, 4)), pieces):
+        of_the_module = lines._Standing(standing[:, :2], standing[:, 2:])
+        asked = [(one[None], other[None], np.ones(1)) for one, other in zip(begin, end)]
+        laid_ways = of_the_module.lay(asked)
+        held, expected = standing.copy(), []
+        for one, other in zip(begin, end):
+            free = not len(held) or not crosses(one, other, held)
+            expected.append(0 if free else -1)
+            if free:
+                held = np.vstack([held, [*one, *other]])
+        assert laid_ways == expected and 10 < expected.count(-1) < 490
+        # and all that were laid stand for whoever asks later
+        assert of_the_module.lay([asked[k] for k in range(0, 500, 9)]).count(0) == sum(
+            not crosses(begin[k], end[k], held) for k in range(0, 500, 9)
+        )
+
+
 def test_lines_that_are_short_together_go() -> None:
     """Lines that are joined to each other and shorter together than ``shortest`` go, and all
     others stay as they are: counted on the parts of the lines as they are found."""
@@ -1683,6 +1753,11 @@ def test_lines_on_one_kind_of_vessel_leave_the_plane() -> None:
     assert (pieces[ends] == 1).all()
     assert bed.counts["left_from_one_sided_lines"] == len(expected)
     assert bed.counts["left_the_plane"] == len(bed.dives) == len(ends) + len(inside)
+    # with 0 they leave at their ends in the open alone, whatever they stand on
+    of_the_ends = laid(banks, numbers(**dict(STRICT, dive_every=0.0)))
+    assert as_pieces(of_the_ends) == as_pieces(bed)
+    assert of_the_ends.counts["left_from_one_sided_lines"] == 0
+    assert of_the_ends.dives.equals(bed.dives[: len(ends)])
 
 
 def ties_that_are_due(
@@ -1944,6 +2019,61 @@ def test_an_end_that_is_linked_to_something_sends_no_capillary() -> None:
         assert bed.role[0] == RING_ROLE
 
 
+def test_a_place_without_a_direction_is_joined_to_the_nearest_line_on_any_side() -> None:
+    """Points between an artery and a vein at which a vessel comes to the bed from above or
+    from below: each is a bank that sends a capillary on and has no direction in the plane. The
+    capillary goes to the node of a line that is the nearest of all about it within ``tip_mm``,
+    of those to which it crosses nothing that stands, and to no vessel, be one ever so near. A
+    point on which a line stands already has none, and neither has one that asks for none.
+    Counted again for every point, in the order of their places."""
+    vessels = banks_of(LOW_ARTERY, HIGH_VEIN)
+    draw = np.random.default_rng(3)
+    x, y = draw.uniform(0.1, 1.5, 40), draw.uniform(0.23, 0.57, 40)
+    count, none = len(vessels.x), np.zeros(40)
+    asks = np.arange(40) % 8 != 7
+    banks = lines.Banks(
+        x=np.r_[vessels.x, x],
+        y=np.r_[vessels.y, y],
+        radius=np.r_[vessels.radius, np.full(40, 0.004)],
+        depth=np.r_[vessels.depth, np.full(40, np.nan)],
+        vtype=np.r_[vessels.vtype, np.full(40, NEITHER)],
+        along_x=np.r_[vessels.along_x, none],
+        along_y=np.r_[vessels.along_y, none],
+        tip=np.r_[vessels.tip, asks],
+        parent=np.r_[vessels.parent, np.full(40, -1)],
+    )
+    node = np.r_[np.arange(count), np.full(40, -1)]
+    told = dict(places=places_of(banks, node=node))
+    before = laid(banks, numbers(tip_mm=0.0), **told)
+    after = laid(banks, numbers(tip_mm=0.05), **told)
+    at = graph_of(before)[0]
+    feet, bank = feet_of(before)
+    standing, expected, met, far_away = standing_in(before, banks), set(), 0, 0
+    for point in (count + np.lexsort((y, x))).tolist():
+        if point in bank.tolist():
+            met += 1
+            continue
+        here = np.array([banks.x[point], banks.y[point]])
+        away = np.hypot(*(at - here).T)
+        cost = np.where(away <= 0.05, away, np.inf)
+        way, _ = first_free(np.broadcast_to(here, at.shape), at, cost, standing)
+        if way >= 0 and banks.tip[point]:
+            expected.add((way, point))
+            standing = np.vstack([standing, [*here, *at[way]]])
+        far_away += way < 0
+    nodes = np.flatnonzero(~after.of_place)
+    more, on = feet_of(after)
+    found = list(zip(np.searchsorted(nodes, more).tolist(), on.tolist()))
+    assert set(found[len(feet) :]) == expected and len(expected) >= 10 and met >= 3
+    assert after.counts["from_ends_to_lines"] == len(expected)
+    assert after.counts["from_ends_to_vessels"] == 0
+    # the points that have a line stand in the bed, at the depth of it, and no other does
+    joined = np.unique(np.r_[bank[bank >= count], [point for _, point in expected]])
+    stands = np.flatnonzero(after.place_node[count:] >= 0) + count
+    assert np.array_equal(stands, joined)
+    np.testing.assert_allclose(after.depth[after.place_node[stands]], 0.030, rtol=1e-12)
+
+
 def test_an_end_goes_on_to_a_line_before_a_vessel_that_counts_alike() -> None:
     """The end of an artery that runs along x, asked of the step that lets it go on, with the
     end of a line and the node of a vein as far ahead of it and as far aside, to its left and
@@ -2092,6 +2222,270 @@ def test_from_the_ends_of_branches_among_lines() -> None:
 
 
 ##############################################
+# One line through its junctions             #
+##############################################
+
+
+@dataclasses.dataclass(frozen=True)
+class Drawn:
+    """Lines that are drawn by hand, in strands: what the module finds of them, the strand of
+    every piece, and the lines themselves."""
+
+    found: lines._Strands
+    strand: np.ndarray
+    lines: lines._Lines
+
+    def between(self, one: Point, other: Point) -> int:
+        """The strand of the piece between two places."""
+        at = list(zip(self.lines.x.tolist(), self.lines.y.tolist()))
+        ends = {at.index(one), at.index(other)}
+        pairs = zip(self.lines.a.tolist(), self.lines.b.tolist())
+        (piece,) = [k for k, pair in enumerate(pairs) if set(pair) == ends]
+        return int(self.strand[piece])
+
+    def goes_on(self, strand: int) -> set[int]:
+        """The strands in which the line of a strand goes on at its two ends."""
+        into = self.found.on[[2 * strand, 2 * strand + 1]]
+        for end, other in zip((2 * strand, 2 * strand + 1), into.tolist()):
+            assert other < 0 or self.found.on[other] == end
+        return set((into[into >= 0] // 2).tolist())
+
+
+def in_strands(*ways: tuple[Point, ...], held: tuple[Point, ...] = ()) -> Drawn:
+    """Lines drawn by hand, as :func:`drawn_lines` joins them, in strands. The places that are
+    ``held`` are those of vessels, at which a line ends."""
+    drawn = drawn_lines(*ways)
+    at = list(zip(drawn.x.tolist(), drawn.y.tolist()))
+    hold = np.isin(np.arange(len(at)), [at.index(place) for place in held])
+    strand, count = beds.chains(len(at), drawn.a, drawn.b, hold)[:2]
+    whole = lines._Whole(None, drawn.x, drawn.y, drawn.a, drawn.b)
+    return Drawn(lines._Strands.of(whole, hold, strand, count), strand, drawn)
+
+
+def straight(begin: Point, degrees: float, long: float = 0.1, parts: int = 4) -> list[Point]:
+    """The places of a straight way that leaves a place in a direction, the place among
+    them."""
+    way = np.array([math.cos(math.radians(degrees)), math.sin(math.radians(degrees))])
+    steps = long * np.arange(parts + 1)[:, None] / parts * way
+    return [begin, *map(tuple, (np.array(begin) + steps[1:]).round(12).tolist())]
+
+
+HERE: Point = (0.1, 0.0)
+
+
+@pytest.mark.parametrize(
+    "first, second, line",
+    [
+        (0.0, -90.0, "first"),
+        (39.0, -90.0, "first"),
+        (41.0, -90.0, None),
+        (60.0, -90.0, "the two"),
+        (30.0, -20.0, "second"),
+        (120.0, -120.0, None),
+    ],
+)
+def test_a_line_goes_on_in_the_strand_that_leaves_a_junction_the_straightest(
+    first: float, second: float, line: str | None
+) -> None:
+    """A strand comes to a junction from the left, and two leave it at two angles to its way
+    on. It goes on in the one that turns the least, if that is by less than 40 degrees, and
+    the third stands on their line. Where the two that leave lie nearly on one straight they
+    are the line and the first stands on it. Where no two lie so none goes on, and none stands
+    on a line either: there is none. An end in the open goes on in nothing and stands on
+    nothing.
+    """
+    ways = [straight(HERE, degrees) for degrees in (180.0, first, second)]
+    drawn = in_strands(*map(tuple, ways))
+    came, one, other = (drawn.between(way[0], way[1]) for way in ways)
+    pairs = {"first": (came, one), "second": (came, other), "the two": (one, other)}
+    joined = pairs.get(line, ()) if line else ()
+    stands = set()
+    for strand in (came, one, other):
+        expected = set(joined) - {strand} if strand in joined else set()
+        assert drawn.goes_on(strand) == expected, line
+        if drawn.found.on_a_line[[2 * strand, 2 * strand + 1]].any():
+            stands.add(strand)
+        assert drawn.found.on_a_line[[2 * strand, 2 * strand + 1]].sum() <= 1
+    assert stands == ({came, one, other} - set(joined) if joined else set())
+    assert drawn.found.long == pytest.approx([0.1, 0.1, 0.1])
+    assert not drawn.found.ties().any()
+
+
+def test_two_lines_cross_at_a_junction_of_four_strands() -> None:
+    """Of four strands at one node each goes on in the one across, whichever was drawn first,
+    and none stands on a line. A fifth stands on them."""
+    ways = [straight(HERE, degrees) for degrees in (180.0, 85.0, 0.0, -95.0, 40.0)]
+    for order in ((0, 1, 2, 3), (3, 0, 2, 1)):
+        drawn = in_strands(*(tuple(ways[k]) for k in order))
+        left, up, right, down = (drawn.between(way[0], way[1]) for way in ways[:4])
+        assert drawn.goes_on(left) == {right} and drawn.goes_on(up) == {down}
+        assert not drawn.found.on_a_line.any()
+    drawn = in_strands(*map(tuple, ways))
+    fifth = drawn.between(ways[4][0], ways[4][1])
+    assert not drawn.goes_on(fifth) and drawn.found.on_a_line.sum() == 1
+    assert drawn.found.on_a_line[[2 * fifth, 2 * fifth + 1]].any()
+
+
+def test_the_way_of_a_strand_is_read_over_30_um() -> None:
+    """The way in which a strand leaves a junction is that to its first node that lies 0.03 mm
+    or more away from the junction, and not that of its first piece; of a shorter strand it is
+    that to its end."""
+    kinked = (HERE, (0.11, 0.012), (0.131, 0.0), (0.2, 0.0))
+    left, down = straight(HERE, 180.0), straight(HERE, -90.0)
+    drawn = in_strands(tuple(left), kinked, tuple(down))
+    came, on = drawn.between(left[0], left[1]), drawn.between(HERE, kinked[1])
+    assert drawn.goes_on(came) == {on} and drawn.goes_on(on) == {came}
+    # the node 0.0299 mm away says nothing of its way
+    before = (HERE, (0.11, 0.012), (0.1299, 0.0), (0.13, 0.05), (0.13, 0.1))
+    drawn = in_strands(tuple(left), before, tuple(down))
+    assert not drawn.goes_on(drawn.between(left[0], left[1]))
+    short = (HERE, (0.105, 0.0), (0.11, 0.012))
+    drawn = in_strands(tuple(left), short, tuple(down))
+    assert not drawn.goes_on(drawn.between(left[0], left[1]))
+
+
+def test_of_two_strands_between_the_same_junctions_the_line_runs_through_the_shorter() -> (
+    None
+):
+    """Two strands between two junctions 0.02 mm apart leave each of them in one direction,
+    that of the other junction. The line runs through the shorter, at both junctions and
+    whichever of them was drawn first, and the longer stands on it at both ends. Of two of one
+    length it runs through one, at both junctions through the same."""
+    there: Point = (0.12, 0.0)
+    left, right = tuple(straight(HERE, 180.0)), tuple(straight(there, 0.0))
+    near, far = (HERE, (0.11, 0.002), there), (HERE, (0.11, -0.006), there)
+    for ways in (
+        (left, near, far, right),
+        (right, far, left, near),
+        (far, near, right, left),
+    ):
+        drawn = in_strands(*ways)
+        through, beside = drawn.between(HERE, near[1]), drawn.between(HERE, far[1])
+        came, on = drawn.between(left[0], left[1]), drawn.between(right[0], right[1])
+        assert drawn.goes_on(through) == {came, on} and not drawn.goes_on(beside)
+        assert np.flatnonzero(drawn.found.ties()).tolist() == [beside]
+    alike = in_strands(left, near, (HERE, (0.11, -0.002), there), right)
+    assert alike.found.ties().sum() == 1 and (alike.found.on >= 0).sum() == 4
+
+
+def test_the_strands_of_a_line_share_their_numbers_by_the_formula() -> None:
+    """A straight line in seven strands of known lengths, with a strand that leaves it at
+    every junction. The number of each strand is the sum of those of the strands of its line
+    that begin within three times the length of the rule of its middle, each times its length
+    and exp(-d / the length of the rule), d from middle to middle, over the root of the sum of
+    the squares of these weights. The strands beside the line keep their numbers, and with 0
+    all do.
+    """
+    long = np.array([0.05, 0.04, 0.10, 0.06, 0.02, 0.30, 0.05])
+    ends = np.r_[0.0, np.cumsum(long)].round(12)
+    line = [(float(x), 0.0) for x in ends]
+    beside = [tuple(straight(place, 90.0)) for place in line[1:-1]]
+    drawn = in_strands(tuple(line), *beside)
+    of_line = [drawn.between(one, other) for one, other in zip(line, line[1:])]
+    assert len(set(of_line)) == 7 and drawn.found.long[of_line] == pytest.approx(long)
+    number = tissue.normal_of(tissue.hash_u64(KEY, 7, np.arange(13), any_stream=True))
+    along, middle, counted = 0.1, 0.5 * (ends[1:] + ends[:-1]), []
+    shared = drawn.found.shared(number, along)
+    for one in range(7):
+        weights = {}
+        for other in range(7):
+            begins = abs(middle[one] - middle[other]) - 0.5 * long[other]
+            if one == other or begins < 3.0 * along:
+                away = abs(middle[one] - middle[other])
+                weights[of_line[other]] = long[other] * math.exp(-away / along)
+        size = math.sqrt(sum(weight**2 for weight in weights.values()))
+        expected = sum(weight * number[strand] for strand, weight in weights.items()) / size
+        assert shared[of_line[one]] == pytest.approx(expected, rel=1e-12)
+        counted.append(len(weights))
+    # the sixth begins 0.245 mm from the middle of the first, and its middle lies 0.395 mm
+    # away
+    assert counted == [6, 6, 6, 6, 6, 5, 2] and np.abs(shared - number).max() > 0.3
+    others = np.setdiff1d(np.arange(13), of_line)
+    assert shared[others] == pytest.approx(number[others], rel=1e-14)
+    assert drawn.found.shared(number, 0.0) is number
+
+
+def test_a_line_that_closes_on_itself_is_followed_once_round() -> None:
+    """A ring of 24 nodes and 0.439 mm with a strand that leaves it at three nodes is a line
+    without an end, of three strands that go on in each other. Each shares the numbers of the
+    two others once, by the nearer way round, though either way comes to both and back to
+    itself. A ring without a junction is one strand and keeps its number, and so does one that
+    a single strand leaves, whose line goes on in itself. However many strands leave a ring,
+    each stands on it. Whatever the lines are, a shared number is a standard normal one if
+    those of the strands are: the squares of the shares of every strand add up to 1."""
+
+    def ring_with(*spokes: int) -> tuple[Drawn, list[Point]]:
+        turn = 2.0 * math.pi * np.arange(24) / 24
+        at = np.column_stack([np.cos(turn), np.sin(turn)]).round(9)
+        ring: list[Point] = list(map(tuple, (0.07 * at).round(12).tolist()))
+        ways = [(ring[k], tuple((0.13 * at[k]).round(12).tolist())) for k in spokes]
+        return in_strands((*ring, ring[0]), *ways), ring
+
+    def shares(drawn: Drawn, along: float) -> np.ndarray:
+        """What every strand (a row) has of the number of every other."""
+        count = len(drawn.found.long)
+        found = [drawn.found.shared(one, along) for one in np.eye(count)]
+        return np.array(found).T
+
+    drawn, ring = ring_with(0, 6, 16)
+    first, second, third = (drawn.between(ring[k], ring[k + 1]) for k in (0, 6, 16))
+    assert drawn.goes_on(first) == {second, third} and drawn.goes_on(second) == {first, third}
+    piece = 2.0 * 0.07 * math.sin(math.pi / 24)
+    long = {first: 6 * piece, second: 10 * piece, third: 8 * piece}
+    found = shares(drawn, 0.15)
+    for one, others in ((first, (second, third)), (second, (first, third))):
+        weight = {one: long[one]}
+        for other in others:
+            # the middles lie half of either strand apart, by the nearer way
+            away = 0.5 * (long[one] + long[other])
+            assert away < 24 * piece - away
+            weight[other] = long[other] * math.exp(-away / 0.15)
+        size = math.sqrt(sum(value**2 for value in weight.values()))
+        for other, value in weight.items():
+            assert found[one, other] == pytest.approx(value / size, rel=1e-6)
+    for spokes, strands in (((), 1), ((0,), 2), ((0, 12), 4), ((0, 6, 16), 6)):
+        drawn, _ = ring_with(*spokes)
+        assert len(drawn.found.long) == strands
+        found = shares(drawn, 0.15)
+        assert (found**2).sum(axis=1) == pytest.approx(np.ones(strands), rel=1e-12)
+        assert drawn.found.on_a_line.sum() == len(spokes) and not drawn.found.ties().any()
+        assert (drawn.found.on >= 0).sum() == 2 * len(spokes)
+        if strands < 3:
+            assert np.array_equal(found, np.eye(strands))
+    # three times round is 1.32 mm, and three times this length is 1.5
+    drawn, _ = ring_with(0, 12)
+    assert (shares(drawn, 0.5) ** 2).sum(axis=1) == pytest.approx(np.ones(4), rel=1e-12)
+
+
+def test_a_tie_stands_on_a_line_at_both_ends() -> None:
+    """A strand between two lines that go on through its two junctions is a tie. One that
+    stands on a vessel at one end is none, nor one that ends in the open, nor one that ends at
+    a node at which three strands meet of which none goes on in another; and the two lines are
+    none."""
+    low, high = 0.0, 0.05
+    lower = tuple((0.05 * k, low) for k in range(7))
+    upper = tuple((0.05 * k, high) for k in range(7))
+    rung = (lower[2], (0.1, 0.025), upper[2])
+    on_a_vessel = (lower[3], (0.15, -0.03), (0.15, -0.06))
+    in_the_open = (upper[4], (0.2, 0.08), (0.2, 0.11))
+    fork: Point = (0.25, -0.05)
+    to_a_fork = (lower[5], fork)
+    arms = (tuple(straight(fork, -30.0)), tuple(straight(fork, -150.0)))
+    drawn = in_strands(
+        *(lower, upper, rung, on_a_vessel, in_the_open, to_a_fork, *arms),
+        held=(on_a_vessel[-1],),
+    )
+    tie = drawn.between(rung[0], rung[1])
+    assert np.flatnonzero(drawn.found.ties()).tolist() == [tie]
+    of_the_fork = drawn.between(*to_a_fork)
+    ends = drawn.found.on_a_line[[2 * of_the_fork, 2 * of_the_fork + 1]]
+    assert ends.sum() == 1 and not drawn.goes_on(of_the_fork)
+    # held at a place in its middle neither line goes on there, and the tie is none
+    drawn = in_strands(lower, upper, rung, held=(lower[2],))
+    assert not drawn.found.ties().any() and not drawn.goes_on(drawn.between(*lower[1:3]))
+
+
+##############################################
 # The planted tissue, and its bed            #
 ##############################################
 
@@ -2221,7 +2615,7 @@ def test_a_bed_in_lines_holds_what_a_grown_bed_holds(tissue_bed: beds.Bed) -> No
     assert counts["left_out"] > 0 and counts["joined_ahead"] > 100
     assert set(counts) == {
         *("nodes_of_lines", "strands", "feet", "left_out", "joined_ahead", "pieces_kept"),
-        *("ends_in_the_open", "left_the_plane", "left_from_one_sided_lines"),
+        *("ends_in_the_open", "left_the_plane", "left_from_one_sided_lines", "rose"),
         *("tied_to_others", "from_ends_to_lines", "from_ends_to_vessels"),
         "kept_from_crossing",
     }
@@ -2259,6 +2653,131 @@ def test_the_names_and_the_lumens_of_a_bed_in_lines(tissue_bed: beds.Bed) -> Non
     held = bed_of_the_tissue(rule=numbers(lumen_sd=1.0, lumen_held=(0.9, 1.1)))
     share = held.radius[RING:].max() / held.radius[RING:].min()
     assert 1.2 < share < 1.1 / 0.9 * (1.0 + rule.edge_lumen) + 1e-9
+
+
+def on_one_line(bed: beds.Bed) -> tuple[np.ndarray, list[dict[int, float]], np.ndarray]:
+    """The strands of a bed as one after the other finds them by hand: the strand of every
+    piece; for every strand how far (mm, from middle to middle) along its line the strands lie
+    that begin within 0.45 mm of its middle, by their numbers; and which strands are ties."""
+    count, x, y = len(bed.x), bed.x.tolist(), bed.y.tolist()
+    strand, strands = beds.chains(count, bed.a, bed.b, bed.of_place)[:2]
+    at: list[list[tuple[int, int]]] = [[] for _ in range(count)]
+    for piece, (a, b) in enumerate(zip(bed.a.tolist(), bed.b.tolist())):
+        at[a].append((piece, b))
+        at[b].append((piece, a))
+    long = np.zeros(strands)
+    np.add.at(
+        long, strand, np.hypot(bed.x[bed.a] - bed.x[bed.b], bed.y[bed.a] - bed.y[bed.b])
+    )
+    # where a line goes on: from a strand and the junction at its end to a strand
+    into: dict[tuple[int, int], int] = {}
+    ends_at: list[list[int]] = [[] for _ in range(strands)]
+    for node in range(count):
+        if len(at[node]) == 2 and not bed.of_place[node]:
+            continue
+        leaving = []
+        for piece, there in at[node]:
+            ends_at[strand[piece]].append(node)
+            of = piece
+            while math.hypot(x[there] - x[node], y[there] - y[node]) < 0.03:
+                if len(at[there]) != 2 or bed.of_place[there]:
+                    break
+                (of, there), *_ = [step for step in at[there] if step[0] != of]
+            way = math.atan2(y[there] - y[node], x[there] - x[node])
+            leaving.append((int(strand[piece]), way))
+        if bed.of_place[node]:
+            continue
+        pairs = []
+        for k, (one, way) in enumerate(leaving):
+            for other, back in leaving[k + 1 :]:
+                turn = abs((way - back + 2.0 * math.pi) % (2.0 * math.pi) - math.pi)
+                if turn < math.radians(40.0):
+                    pairs.append((turn, long[one] + long[other], one, other))
+        for _, _, one, other in sorted(pairs):
+            if (one, node) not in into and (other, node) not in into:
+                into[one, node], into[other, node] = other, one
+    lines_at = {node for _, node in into}
+    ties = np.array(
+        [
+            len(nodes) == 2
+            and all((one, node) not in into and node in lines_at for node in nodes)
+            for one, nodes in enumerate(ends_at)
+        ]
+    )
+    away: list[dict[int, float]] = []
+    for one in range(strands):
+        found = {one: 0.0}
+        for node in dict.fromkeys(ends_at[one]):
+            here, gone = one, 0.5 * long[one]
+            while gone < 0.45 and into.get((here, node), one) != one:
+                here = into[here, node]
+                found[here] = min(found.get(here, math.inf), gone + 0.5 * long[here])
+                gone += long[here]
+                (node,) = [other for other in ends_at[here] if other != node] or [node]
+        away.append(found)
+    return strand, away, ties
+
+
+def test_the_lumens_of_whole_lines_and_of_ties(tissue_bed: beds.Bed) -> None:
+    """With ``lumen_along`` the strands of a line share their numbers, and with ``lumen_tie``
+    a tie is narrower, by that much of the lumen that it would have; counted again for every
+    strand of the planted tissue, and nothing else of the bed is another. The number of a
+    strand is held within ``lumen_held`` first, so a tie can be narrower than that has it. The
+    pieces of the ring, which were laid before, keep their lumen. The lumens spread as they
+    did where every strand had its own."""
+    rule = numbers(lumen_sd=0.2, lumen_held=(0.7, 1.4), lumen_along=0.15, lumen_tie=0.7)
+    alone = bed_of_the_tissue(rule=dataclasses.replace(rule, lumen_along=0.0, lumen_tie=1.0))
+    bed = bed_of_the_tissue(rule=rule)
+    for entry in dataclasses.fields(bed):
+        if entry.name not in ("radius", "dives", "rises", "counts"):
+            mine, theirs = getattr(bed, entry.name), getattr(tissue_bed, entry.name)
+            assert np.array_equal(mine, theirs, equal_nan=mine.dtype.kind == "f"), entry.name
+    assert bed.counts == tissue_bed.counts and np.array_equal(
+        bed.radius[:RING], alone.radius[:RING]
+    )
+
+    strand, away, ties = on_one_line(bed)
+    least = np.zeros(len(away), dtype=np.uint64)
+    least[strand] = bed.strand
+    own = tissue.normal_of(tissue.rehash(least))
+    long = np.zeros(len(away))
+    np.add.at(
+        long, strand, np.hypot(bed.x[bed.a] - bed.x[bed.b], bed.y[bed.a] - bed.y[bed.b])
+    )
+    shared = np.empty(len(away))
+    for one, found in enumerate(away):
+        others = np.array(list(found))
+        weight = long[others] * np.exp(-np.array(list(found.values())) / 0.15)
+        shared[one] = (weight * own[others]).sum() / np.sqrt((weight**2).sum())
+    held = [np.clip(np.exp(0.2 * number), 0.7, 1.4) for number in (shared, own)]
+    share = np.where(ties, 0.7, 1.0) * held[0] / held[1]
+    expected = alone.radius[RING:] * share[strand[RING:]]
+    np.testing.assert_allclose(bed.radius[RING:], expected, rtol=1e-10, atol=0)
+    together = np.array([len(found) for found in away])
+    assert ties.sum() > 15 and (together > 2).sum() > 100 and together.max() > 5
+    assert (np.abs(shared - own) > 0.1).sum() > 100
+    of_a_tie = np.unique(strand[RING:][ties[strand[RING:]]])
+    assert held[0][of_a_tie].min() * 0.7 < 0.7 < held[0].min() + 1e-12
+    of_lines = np.unique(strand[RING:])
+    assert shared[of_lines].std() == pytest.approx(own[of_lines].std(), abs=0.15)
+    assert own[of_lines].std() == pytest.approx(1.0, abs=0.1)
+    assert len(laid(banks_of(LOW_ARTERY, HIGH_VEIN), rule, stands=nowhere).radius) == 0
+
+
+def test_with_0_and_1_every_strand_has_a_lumen_of_its_own(
+    monkeypatch: pytest.MonkeyPatch, tissue_bed: beds.Bed
+) -> None:
+    """With ``lumen_along`` 0 and ``lumen_tie`` 1 nothing is asked of how the lines go on: the
+    bed is laid where that cannot be found out. With another number of either it is asked."""
+
+    def nobody(*given: Any, **more: Any) -> Any:
+        raise AssertionError("how the lines go on was asked")
+
+    monkeypatch.setattr(lines._Strands, "of", nobody)
+    assert digest(bed_of_the_tissue()) == digest(tissue_bed)
+    for changed in ({"lumen_along": 0.1}, {"lumen_tie": 0.9}):
+        with pytest.raises(AssertionError, match="how the lines go on was asked"):
+            bed_of_the_tissue(rule=numbers(**changed))
 
 
 def test_the_depth_and_the_waviness_of_a_bed_in_lines(tissue_bed: beds.Bed) -> None:
@@ -2375,6 +2894,31 @@ def test_where_and_how_the_lines_leave_the_plane(tissue_bed: beds.Bed) -> None:
             assert np.abs(along).min() < 1e-9
 
 
+def test_an_end_above_no_bed_rises_where_one_lies_above(tissue_bed: beds.Bed) -> None:
+    """Told that a bed lies above it, a bed hands on every end in the open that has no bed
+    below as one that rises, by its node and its place, and leaves it an end of its own: whoever
+    lays the bed ties it. The bed is the same in everything else, and without a word of a bed
+    above no end rises."""
+    bed = bed_of_the_tissue(rise=True)
+    rises, dives = bed.rises, bed.dives
+    node = rises["node"].to_numpy()
+    assert list(rises.columns) == ["node", "x", "y"]
+    assert np.array_equal(rises["x"], bed.x[node]) and np.array_equal(rises["y"], bed.y[node])
+    pieces = np.bincount(np.r_[bed.a, bed.b], minlength=len(bed.x))
+    ends = np.flatnonzero((pieces == 1) & ~bed.of_place)
+    above_none = ~a_bed_lies_below(bed.x[ends], bed.y[ends])
+    assert np.array_equal(node, ends[above_none]) and len(node) >= 3
+    assert bed.counts["rose"] == len(node) and not set(node) & set(dives["node"])
+    assert bed.counts["ends_in_the_open"] == len(ends)
+    assert tissue_bed.counts == {**bed.counts, "rose": 0} and len(tissue_bed.rises) == 0
+    as_it_is = dataclasses.replace(bed, rises=tissue_bed.rises, counts=tissue_bed.counts)
+    assert digest(as_it_is) == digest(tissue_bed)
+    # where a bed lies below everywhere every end leaves, and where none does all of them rise
+    assert len(bed_of_the_tissue(rise=True, can_dive=everywhere).rises) == 0
+    alone = bed_of_the_tissue(rise=True, can_dive=nowhere)
+    assert alone.counts["rose"] == alone.counts["ends_in_the_open"] > 0 == len(alone.dives)
+
+
 ##############################################
 # One bed, however it is asked for           #
 ##############################################
@@ -2451,6 +2995,30 @@ def test_two_boxes_hold_the_same_lines_where_they_overlap(tissue_bed: beds.Bed) 
     assert len(ours["lines"] - theirs["lines"]) > 0.15 * len(ours["lines"])
     same_tiles = bed_of_the_tissue(box=(0.1, 1.5, 0.7, 1.3))
     assert digest(same_tiles) == digest(tissue_bed)
+
+
+def test_two_boxes_hold_the_same_lumens_of_whole_lines() -> None:
+    """Where the strands of a line share their numbers a lumen follows from what stands
+    farther off: from the strands that begin within three times ``lumen_along`` along the
+    line, each as long as it is. With 0.06 mm the planted tissue in two boxes, the one larger
+    by 0.8 mm on every side, has the same lumens about the inner edge, 0.44 mm and more inside
+    the smaller, to the last digit; at the border of the smaller they are others."""
+    rule = numbers(lumen_sd=0.2, lumen_along=0.06, lumen_tie=0.7)
+    assert rule.shared_within == pytest.approx(0.18)
+    found = [
+        bed_of_the_tissue(rule=rule, box=box) for box in (ABOUT_THE_RING, (-0.8, 2.4) * 2)
+    ]
+
+    def lumens(bed: beds.Bed, within: float) -> dict[tuple[float, ...], float]:
+        x, y = 0.5 * (bed.x[bed.a] + bed.x[bed.b]), 0.5 * (bed.y[bed.a] + bed.y[bed.b])
+        inside = np.maximum(np.abs(x - 0.8), np.abs(y - 0.8)) < within
+        return dict(zip(zip(x[inside].tolist(), y[inside].tolist()), bed.radius[inside]))
+
+    ours, theirs = (lumens(bed, 0.36) for bed in found)
+    assert ours == theirs and len(ours) > 300
+    ours, theirs = (lumens(bed, 0.8) for bed in found)
+    both = [middle for middle in ours if middle in theirs]
+    assert len(both) > 1_000 and any(ours[middle] != theirs[middle] for middle in both)
 
 
 def test_a_line_does_not_hang_on_the_tile_in_which_it_lies(
@@ -2564,7 +3132,8 @@ def how_numbers_are_computed_here() -> str:
 # arithmetic of a step, a draw, a stream, a number that stands in the module), every bed of
 # every eye is another one: the change says so, and digest and counts are measured again. A
 # number of the pattern that is set anew moves nothing here, because this bed is laid with the
-# numbers of this file.
+# numbers of this file. It is the bed of a time when the directions strayed at the inner edge
+# as they do elsewhere: with ``edge_calm`` 0, as here, nothing of that rule acts.
 #
 # The digest is asked where numbers are computed as where it was taken, which the second entry
 # says; the counts everywhere, with room for a line more or less. In 24 trials in which a
@@ -2572,7 +3141,7 @@ def how_numbers_are_computed_here() -> str:
 # and in four in which every number was off by about a hundred-thousandth of itself none was
 # either; the first are where they are off by a ten-thousandth.
 THE_BED_OF_THE_TISSUE: dict[str, Any] = dict(
-    sha256="1dde7e147df52305da933d056f2dbf77ca4159a476cfcf1416551ce25d6ab260",
+    sha256="4830c3e73cc215962c499831f41476526840094470e9020d9af131253b379fcf",
     computed="32f807c7772058e449feab66ea20bf60948eeab4ac48ad98d8b3d7897f1eb27e",
     lines_mm=42.38414149219666,
     counts=dict(
@@ -2587,6 +3156,7 @@ THE_BED_OF_THE_TISSUE: dict[str, Any] = dict(
         left_the_plane=121,
         nodes_of_lines=3949,
         pieces_kept=4219,
+        rose=0,
         strands=594,
         tied_to_others=2,
     ),
@@ -2751,7 +3321,7 @@ OTHERWISE: dict[str, Any] = dict(
     steer_wall_mm=0.08,
     steer_edge=7.0,
     sight=0.2,
-    way_lumen=2.4,
+    way_lumen=2.6,
     lean=0.7,
     lean_mm=0.09,
     smooth=0.08,
@@ -2765,6 +3335,8 @@ OTHERWISE: dict[str, Any] = dict(
     edge_lengths=(0.30, 0.70),
     around=0.8,
     around_mm=0.3,
+    edge_calm=0.9,
+    edge_calm_mm=0.2,
     beyond_artery=0.03,
     beyond_vein=0.009,
     beyond_uneven=0.4,
@@ -2790,6 +3362,8 @@ OTHERWISE: dict[str, Any] = dict(
     edge_lumen_mm=0.1,
     lumen_sd=0.08,
     lumen_held=(0.95, 1.05),
+    lumen_along=0.15,
+    lumen_tie=0.7,
     sink=0.03,
     waviness=0.3,
 )
@@ -2798,9 +3372,10 @@ OTHERWISE: dict[str, Any] = dict(
 def test_every_number_of_the_pattern_acts() -> None:
     """Whatever number of the pattern is another one, one of two tiles of the planted tissue
     has another bed: no number is read by nothing. More lines are left out here, so that the
-    longest of them is seen, and in half of the tissue no bed lies below."""
+    longest of them is seen, the directions stray less at the inner edge, so that it is seen
+    over which distance they do, and in half of the tissue no bed lies below."""
     assert list(OTHERWISE) == list(THE_NUMBERS_OF_THE_TESTS)
-    of_the_test = {**THE_NUMBERS_OF_THE_TESTS, "left_out": 0.2}
+    of_the_test = {**THE_NUMBERS_OF_THE_TESTS, "left_out": 0.2, "edge_calm": 0.5}
     tiles: tuple[Box, ...] = ((0.0, 0.8, 0.0, 0.8), (0.0, 0.8, 0.8, 1.6))
 
     def below(x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -2828,9 +3403,10 @@ def test_every_number_of_the_pattern_acts() -> None:
 WHOLE_NUMBERS = dict(directions=(1, 64), ease_rounds=(0, 1000))
 ABOVE_0 = """
     cell amount edge_between edge_between_mm distance_sd direction_sd_deg steer_wall_mm
-    sight lean_mm edge_mm around_mm dive_every piece lumen foot_mm edge_lumen_mm sink
+    sight lean_mm edge_mm around_mm edge_calm_mm piece lumen foot_mm edge_lumen_mm lumen_tie
+    sink
 """.split()
-SHARES = "uneven edge_level edge_sides left_out join_share ease waviness".split()
+SHARES = "uneven edge_level edge_sides edge_calm left_out join_share ease waviness".split()
 AT_MOST = dict(
     distance_sd=5.0,
     direction_sd_deg=180.0,
@@ -2839,6 +3415,8 @@ AT_MOST = dict(
     join_mm=0.5,
     rung_mm=0.5,
     tip_mm=0.5,
+    lumen_along=0.5,
+    lumen_tie=5.0,
 )
 PAIRS = [name for name, value in THE_NUMBERS_OF_THE_TESTS.items() if type(value) is tuple]
 NO_NUMBER = ("1", None, True, [1.0], np.nan, np.inf, -np.inf, 10**400, -(10**400))
@@ -2921,7 +3499,7 @@ def test_numbers_of_the_pattern_that_do_not_go_together_are_refused() -> None:
     assert numbers(edge_between=0.130).edge_between == 0.130
     refused("smooth", "at most 10000 steps of diffusion", smooth=0.633)
     assert numbers(smooth=0.632).smooth == 0.632
-    refused("dive_every", r"at least one cell \('cell', 0.005 mm\)", dive_every=0.00499)
+    refused("dive_every", r"0 or at least one cell \('cell', 0.005 mm\)", dive_every=0.00499)
     assert numbers(dive_every=0.005).dive_every == 0.005
     refused("distance_sd", "from 0.01 to 5.0 as the width of a filter", distance_sd=0.0099)
     refused(

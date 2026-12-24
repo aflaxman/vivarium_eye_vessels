@@ -79,7 +79,12 @@ from typing import Any
 import numpy as np
 from scipy.special import gammaincinv, pdtrc
 
-from vivarium_eye_vessels.octa.presets import RANDOMISER, Preset, _is_number
+from vivarium_eye_vessels.octa.presets import (
+    _BLACK_SHIFT_SD,
+    RANDOMISER,
+    Preset,
+    _is_number,
+)
 
 # ----------------------------------------------------------------------------
 # the streams of random numbers of the instrument
@@ -258,7 +263,7 @@ PARAMS: dict[str, Any] = {
     "signal_range": (-0.35, 0.20),
     "speckle_sd": 0.10,
     "background_sd": 0.15,
-    "black_shift_sd": 0.01,
+    "black_shift_sd": _BLACK_SHIFT_SD,
     "defocus_rate_healthy": 0.022,
     "defocus_rate_clinic": (0.190, 0.271),
     "defocus_range_um": (3.0, 10.0),

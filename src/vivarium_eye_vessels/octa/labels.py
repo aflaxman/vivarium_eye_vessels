@@ -151,17 +151,15 @@ flow is the factor that the composition applies for its reflectance
 record holds), the gain of the dark line of the B-scan, and nothing in a B-scan that a
 blink took.
 
-Two forms of a preset act on what a vessel is expected to show. Where the rule of a
-slab has a ``fade``, the signal of a depth cell in c is what the fade leaves of it in
-that slab; what the cells above a slab show for its tail has no fade, as in the
-picture. Where a preset has ``gaps``, the signal of a cell is what they leave of it in
-the mean of all scans, 1 - (1 - ``left``) x the share of all places that lie in a gap
-there (:func:`~vivarium_eye_vessels.octa.acquire.share_in_gaps`, with the looks of blood
-that the 3 x 3 A-scans about a place have in the eye), and never where the gaps of this
-scan lie. So a label goes on where the picture has a gap; and a vessel of which the gaps
-take so much that its mean lies below the level is not in the label, though it can stand
-above the level between its gaps. A third form, the drift of the eye, acts on where the
-A-scans read, as every displacement does.
+Two forms of a preset act on a label. Where a preset has ``gaps``, the signal of a cell
+in c is what they leave of it in the mean of all scans, 1 - (1 - ``left``) x the share of
+all places that lie in a gap there
+(:func:`~vivarium_eye_vessels.octa.acquire.share_in_gaps`, with the looks of blood that
+the 3 x 3 A-scans about a place have in the eye), and never where the gaps of this scan
+lie. So a label goes on where the picture has a gap; and a vessel of which the gaps take
+so much that its mean lies below the level is not in the label, though it can stand
+above the level between its gaps. The other form, the drift of the eye, acts on where
+the A-scans read, as every displacement does.
 
 The level theta is what hides a vessel at a place: the level that the static noise of
 the slab stays below there in 97.5 of 100 scans, and not below one grey level above the
@@ -1154,43 +1152,30 @@ def _on_fine_grid(a_scan_map: np.ndarray) -> np.ndarray:
 
 def _cells_of_parts(
     scene: Scene,
-) -> tuple[dict[Any, Any], dict[Any, tuple[np.ndarray, np.ndarray]], dict[Any, str]]:
+) -> tuple[dict[Any, Any], dict[Any, tuple[np.ndarray, np.ndarray]]]:
     """The runs of depth cells that the labels read: for every slab of the preset its
     own cells, and for a slab that does not begin at the inner surface the cells above
     its top as well, under ``("above", name)``.
 
-    Returns the key of the run of each, by key the first cell of a run and the first
-    cell below it at every A-scan, and by the keys of the runs that a fade acts on the
-    name of their slab. Two runs of the same cells have one key: the cells above the
-    deep slab of a device are those of its superficial slab. The cells of a slab with a
-    fade are a run of their own, because the slab shows them otherwise than whatever
-    else holds them.
+    Returns the key of the run of each, and by key the first cell of a run and the
+    first cell below it at every A-scan. Two runs of the same cells have one key: where
+    the deep slab of a preset begins as its superficial slab ends, the cells above the
+    one are those of the other. Where tissue lies between the two, they are two runs.
     """
     top = np.full((scene.grid.a_scans, scene.grid.a_scans), scene.grid.k_top, dtype=np.int16)
     key_of: dict[Any, Any] = {}
     runs: dict[Any, tuple[np.ndarray, np.ndarray]] = {}
-    faded: dict[Any, str] = {}
 
-    def enter(part: Any, first: np.ndarray, end: np.ndarray, *of_its_own: str) -> None:
-        key = (first.tobytes(), end.tobytes(), *of_its_own)
+    def enter(part: Any, first: np.ndarray, end: np.ndarray) -> None:
+        key = (first.tobytes(), end.tobytes())
         key_of[part] = key
         runs.setdefault(key, (first, end))
-        for name in of_its_own:
-            faded[key] = name
 
     for name, slab in scene.slabs.items():
-        fades = scene.preset.slabs[name].fade[0] > 0
-        enter(name, slab.first, slab.end, *([name] if fades else []))
+        enter(name, slab.first, slab.end)
         if scene.preset.slabs[name].top[0] != _INNER_SURFACE:
             enter(("above", name), top, slab.first)
-    return key_of, runs, faded
-
-
-def _left_by_fade(scene: Scene, name: str, k: int) -> np.ndarray:
-    """What the fade of a slab leaves of the signal of a depth cell at every A-scan, as
-    32-bit numbers."""
-    left = scene.slabs[name].left_by_fade(k, scene.preset.slabs[name].fade)
-    return left.astype(np.float32)
+    return key_of, runs
 
 
 def _with_the_blood_about(
@@ -1414,21 +1399,20 @@ def _seen(
     largest noise-free signal over the cells that are seen, and the looks that are
     seen in them, not above ``looks_max``. They are worked out cell by cell from the
     top as the projection of the acquisition works them out at the A-scans, with the
-    cells of a slab at a fine pixel those of its A-scan. The signal of a cell is what
-    the fade of the slab leaves of it, and what the gaps of thin vessels leave of it in
-    the mean of all scans.
+    cells of a slab at a fine pixel those of its A-scan. The signal of a cell is what the
+    gaps of thin vessels leave of it in the mean of all scans.
 
     With ``tiles`` it is what the A-scans of a displaced volume saw: the maps are those
     of the field alone, every fine pixel read at the place to which its A-scan is
-    displaced, with the cells and the fade of a slab those of the A-scan where it stands
-    in the picture, as the acquisition reads them.
+    displaced, with the cells of a slab those of the A-scan where it stands in the
+    picture, as the acquisition reads them.
     """
     grid, preset = scene.grid, scene.preset
     sigma_px = _sigmas_on_grid(preset, beam_fwhm_um, volume)
     side = FINE_PER_A_SCAN * grid.a_scans
     shape = grid.shape if tiles is None else (side, side)
     of_a_scans = _on_fine_grid if tiles is None else _per_fine_pixel
-    key_of, runs, faded = _cells_of_parts(scene)
+    key_of, runs = _cells_of_parts(scene)
     bounds = {
         key: (int(first.min()), int(first.max()), int(end.min()), int(end.max()))
         for key, (first, end) in runs.items()
@@ -1459,12 +1443,9 @@ def _seen(
                 if not (most_first <= k < least_end):
                     # the run holds the cell at some A-scans and not at others
                     picked = seen & of_a_scans((first <= k) & (k < end))
-                shown = of_cell
-                if key in faded:
-                    shown = of_cell * of_a_scans(_left_by_fade(scene, faded[key], k))
-                np.maximum(signal[key], np.where(picked, shown, 0.0), out=signal[key])
+                np.maximum(signal[key], np.where(picked, of_cell, 0.0), out=signal[key])
                 looks[key] += np.where(picked, are_seen, 0.0)
-                del picked, shown
+                del picked
         del of_cell, are_seen, seen
     if math.isfinite(preset.looks_max):
         for key in runs:
@@ -1579,7 +1560,7 @@ def _read_displaced(
     behind = np.cumsum([f * f * len(part.row) for part in parts]).tolist()
     pixels_of = [slice(*ends) for ends in zip([0, *behind[:-1]], behind)]
 
-    key_of, runs, faded = _cells_of_parts(scene)
+    key_of, runs = _cells_of_parts(scene)
     cells = {key: (first[of_scan], end[of_scan]) for key, (first, end) in runs.items()}
     of_slabs = {
         name: (slab.first[of_scan], slab.end[of_scan]) for name, slab in scene.slabs.items()
@@ -1634,10 +1615,7 @@ def _read_displaced(
             continue
         for key, (first, end) in cells.items():
             picked = seen & (first <= k) & (k < end)
-            shown = of_cell
-            if key in faded:
-                shown = of_cell * _left_by_fade(scene, faded[key], k)[of_scan]
-            np.maximum(signal[key], np.where(picked, shown, 0.0), out=signal[key])
+            np.maximum(signal[key], np.where(picked, of_cell, 0.0), out=signal[key])
             looks[key] += np.where(picked, are_seen, 0.0)
     if math.isfinite(preset.looks_max):
         for key in runs:

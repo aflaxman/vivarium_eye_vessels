@@ -2344,6 +2344,52 @@ def test_towards_the_zone_the_intermediate_bed_joins_the_single_sheet(
     )
 
 
+def test_an_intermediate_bed_in_lines_goes_up_and_down_within_its_thickness(
+    eye: wiring.EyePlan,
+    fovea: tuple[fields.Drawn, fields.BedFields],
+    nerve_head: tuple[fields.Drawn, fields.BedFields],
+) -> None:
+    """Laid in lines the bed has at a place the depth of the layer model, and so much more or
+    less as it is told there, between the two limits of its thickness less 4.5 um at either;
+    towards the zone all of it gives way to the single sheet of the foveal slope, by the blend
+    of the layer model. So however far it is to go up or down it leaves its thickness nowhere,
+    and on the sheet it goes neither way."""
+    layers = eye.layers
+    turn, r = places_in((-np.pi, np.pi, 0.2, 0.8), 3000, seed=9)
+    about_the_fovea = (r * np.cos(turn), r * np.sin(turn))
+    farther_out = places_in((2.2, 3.4, -1.2, 2.2), 3000, seed=8)
+    for (_, bed_fields), (x, y) in ((fovea, about_the_fovea), (nerve_head, farther_out)):
+        top, bottom = limits_of_the_intermediate_bed(layers, x, y)
+        middle, half = 0.5 * (top + bottom), np.maximum(0.5 * (bottom - top), 0.0)
+        blend = layers.blend(2, x, y)
+        sheet = layers.single_sheet(x, y) - 0.002
+        highest, lowest = (
+            (1.0 - blend) * sheet + blend * (middle + side * half) for side in (-1.0, 1.0)
+        )
+        for off in (0.0, 0.004, -0.004, 0.5, -0.5, 0.012 * np.sin(40.0 * x)):
+            depth = bed_fields.intermediate_depth_in_lines(x, y, off)
+            by_the_rule = np.minimum(
+                np.maximum(layers.bed_depth(2, x, y) + blend * off, highest), lowest
+            )
+            np.testing.assert_allclose(depth, by_the_rule, rtol=0, atol=1e-12)
+            on_the_sheet = blend == 0
+            np.testing.assert_allclose(
+                depth[on_the_sheet], sheet[on_the_sheet], rtol=0, atol=1e-12
+            )
+        as_deep_as_it_may = bed_fields.intermediate_depth_in_lines(x, y, 0.5)
+        np.testing.assert_allclose(as_deep_as_it_may, lowest, rtol=0, atol=1e-12)
+        inside = depth[blend == 1]
+        assert (inside >= top[blend == 1] - 1e-12).all()
+        assert (inside <= bottom[blend == 1] + 1e-12).all()
+    assert (blend == 1).all() and (bottom > top + 0.01).all()
+    # a place, a list and a table of places are answered in their shape
+    assert bed_fields.intermediate_depth_in_lines(2.5, 0.3, 0.001).shape == ()
+    assert bed_fields.intermediate_depth_in_lines(x[:6].reshape(2, 3), 0.3, 0.0).shape == (
+        2,
+        3,
+    )
+
+
 #######################
 # The lines           #
 #######################
@@ -3282,6 +3328,7 @@ def test_the_module_reads_the_plan_the_layers_and_the_tissue_and_makes_no_genera
         "length",
         "depth",
         "intermediate_depth",
+        "intermediate_depth_in_lines",
         "barrier",
         "rim",
         "in_sleeve",

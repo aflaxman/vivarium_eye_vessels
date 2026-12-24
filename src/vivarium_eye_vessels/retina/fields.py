@@ -1062,7 +1062,8 @@ class BedFields:
         the lower wall of that vessel, the widest capillary and ``under_gap_um``,
         wholly so within the first distance of ``under_reach_um`` beside the wall and
         not at all from the second. The depth of the intermediate bed follows from
-        the graph of the bed: :meth:`intermediate_depth`.
+        the graph of the bed where it is grown (:meth:`intermediate_depth`), and from what
+        its lines are told where it is laid in lines (:meth:`intermediate_depth_in_lines`).
         """
         bed = _bed(bed, (_SUPERFICIAL, _DEEP), "A depth that follows from the place alone")
         x, y, shape = _places(x, y)
@@ -1198,20 +1199,57 @@ class BedFields:
             strand_of[b] = strand
             level = of_strand[strand_of]
 
-        surfaces, thickness = layers.boundaries(x, y), layers.thickness(x, y)
-        of_ipl, of_inl = layers.params["icp_limits"]
-        keep = _UM * p["icp_keep_um"]
-        top = surfaces["z_gcl_ipl"] + of_ipl * thickness["ipl"] + keep
-        bottom = surfaces["z_ipl_inl"] + of_inl * thickness["inl"] - keep
-        half = np.maximum(0.5 * (bottom - top), 0.0)
+        middle, half = self._room_of_the_intermediate_bed(x, y)
         by_level, by_place = p["icp_levels"]
         wave = layers.depth_noise(_INTERMEDIATE, x, y)
-        own_depth = 0.5 * (top + bottom) + half * np.clip(
-            by_level * level + by_place * wave, -1.0, 1.0
-        )
+        own_depth = middle + half * np.clip(by_level * level + by_place * wave, -1.0, 1.0)
+        return self._towards_the_zone(x, y, own_depth)
+
+    def _room_of_the_intermediate_bed(
+        self, x: np.ndarray, y: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """The middle of the thickness that the layer model gives the intermediate bed at
+        places, less ``icp_keep_um`` at either limit, and half of it, mm."""
+        layers = self._layers
+        surfaces, thickness = layers.boundaries(x, y), layers.thickness(x, y)
+        of_ipl, of_inl = layers.params["icp_limits"]
+        keep = _UM * self._p["icp_keep_um"]
+        top = surfaces["z_gcl_ipl"] + of_ipl * thickness["ipl"] + keep
+        bottom = surfaces["z_ipl_inl"] + of_inl * thickness["inl"] - keep
+        return 0.5 * (top + bottom), np.maximum(0.5 * (bottom - top), 0.0)
+
+    def _towards_the_zone(
+        self, x: np.ndarray, y: np.ndarray, own_depth: np.ndarray
+    ) -> np.ndarray:
+        """The depth of the intermediate bed at places where it has a depth of its own, which
+        gives way to the single sheet of the foveal slope (``Layers.blend``)."""
+        layers = self._layers
         apart = layers.blend(_INTERMEDIATE, x, y)
         on_the_sheet = layers.single_sheet(x, y) - _UM * layers.params["one_offset"]
         return (1 - apart) * on_the_sheet + apart * own_depth
+
+    @whatever_numpy_reports
+    def intermediate_depth_in_lines(
+        self, x: np.ndarray | float, y: np.ndarray | float, off: np.ndarray | float
+    ) -> np.ndarray:
+        """The depth of the intermediate bed at places where it is laid in lines, mm below the
+        inner limiting membrane: that of the layer model (``Layers.bed_depth``), and deeper
+        by ``off`` mm at each place, or less deep where that is below 0.
+
+        The bed keeps to the thickness that the layer model gives it, less ``icp_keep_um`` at
+        either limit, whatever ``off`` says. Towards the avascular zone both the thickness and
+        ``off`` give way to the single sheet of the foveal slope, as ``Layers.blend`` says:
+        there the bed goes neither up nor down.
+        """
+        x, y, shape = _places(x, y)
+        off = np.broadcast_to(np.asarray(off, dtype=float), shape).ravel()
+        middle, half = self._room_of_the_intermediate_bed(x, y)
+        highest, lowest = (
+            self._towards_the_zone(x, y, middle + side * half) for side in (-1.0, 1.0)
+        )
+        apart = self._layers.blend(_INTERMEDIATE, x, y)
+        depth = self._layers.bed_depth(_INTERMEDIATE, x, y) + apart * off
+        return np.clip(depth, highest, lowest).reshape(shape)
 
     # ------------------------------------------------------------------ what is barred
     def _before_the_disc(self, x: np.ndarray, y: np.ndarray) -> _Triple:

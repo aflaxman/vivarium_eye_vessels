@@ -1227,6 +1227,7 @@ MODULES_OF_THE_BEDS = (
     "bed_params",
     "beds",
     "side_trees",
+    "crowns",
     "lines",
     "wiring",
     "fields",
@@ -1595,7 +1596,7 @@ def test_no_module_of_the_beds_makes_a_generator_or_needs_another_library() -> N
     no module of them: all that is read of numpy's random numbers is the seed
     sequence, which makes the key of an eye of its seed in ``tissue``. None imports
     the graph library that a test uses to check the removal. And the module of a
-    field stands on all the others, the generator of the side trees and that of a bed in
+    field stands on all the others, those of the side trees, of the crowns and of a bed in
     lines among them, on the law of the blood and, for the demand of the tissue that the
     blood answers, on the growth engine, and on nothing else of the package."""
     for module in MODULES_OF_THE_BEDS:
@@ -1613,6 +1614,7 @@ def test_no_module_of_the_beds_makes_a_generator_or_needs_another_library() -> N
     } == {
         "bed_params",
         "beds",
+        "crowns",
         "fields",
         "hemo",
         "interchange",

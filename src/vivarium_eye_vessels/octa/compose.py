@@ -57,12 +57,16 @@ slab:
     x      the quantile of the family at u^(1 / (psi K)); nothing where psi K is 0
     noise  (offset + scale x) x unit x gain x background, not below 0
 
-and shows the largest noise of its zones. So the slab of both complexes shows the noise
-of the two single slabs where each is the larger, and a slab that holds a part of a zone
-a weaker form of the same field. With ``scale_per_um`` of a zone above 0 its scale grows
-with the tissue of the zone that the slab holds, t um of it: ``scale`` x (1 +
-``scale_per_um`` x t). Thicknesses are counted from the inner surface down: where the
-rule of a zone or of a slab puts a bound above that surface, as the rule of the deep
+and shows the largest noise of its zones. In every preset the inner zone is that of the
+superficial slab and the outer one that of the deep slab. So the slab of both complexes
+shows the noise of the two single slabs where each is the larger. A slab that holds a part
+of a zone shows a weaker form of the same field, and one that holds less than one value of
+it, psi K below 1, no noise at many places. Tissue in no zone has no noise: that between
+the two zones of ``plex_3mm_matched``, which do not meet, as its two slabs do not, adds
+nothing to a slab that holds it. With ``scale_per_um`` of a zone above 0
+its scale grows with the tissue of the zone that the slab holds, t um of it: ``scale`` x
+(1 + ``scale_per_um`` x t). Thicknesses are counted from the inner surface down: where
+the rule of a zone or of a slab puts a bound above that surface, as the rule of the deep
 slab of an AngioVue does in the foveal pit, the part above it is no tissue.
 
 Where a zone has no thickness, as the inner zone of an AngioVue has none in the pit,
@@ -73,8 +77,12 @@ begins at the upper bound of the zone or further in and ends at its lower bound 
 further out; two bounds at one surface are compared by their offsets, two at different
 surfaces by the surfaces, in the order in which a retina has them. So the superficial
 slab and the slab of both complexes show the noise of the inner zone in the pit, and
-the deep slab, which begins where that zone ends, shows there the noise of the outer
-zone alone: the numbers of the outer zone were set on deep pictures so.
+the deep slab, which begins where that zone ends or below it, shows there the noise of
+the outer zone alone: the numbers of the outer zone were set on deep pictures so. A
+border of the layers and a surface of the Zeiss rule have no order that every retina
+has: there the depths of the two bounds at the place decide, and a slab that reaches
+beyond the bound of the zone holds it. The slab of both complexes of
+``plex_3mm_matched`` ends at such a surface, and its inner zone at such a border.
 
 Given constants in the place of the fields, :func:`static_noise` is the level below
 which the noise of each zone stays in that share of all scans, which is what a label of
@@ -359,24 +367,37 @@ def _tissue_between(
     return np.maximum(top_um, inner_um), np.maximum(bottom_um, inner_um)
 
 
-def _not_below(bound: tuple[str, float], other: tuple[str, float]) -> bool:
+def _not_below(bound: tuple[str, float], other: tuple[str, float]) -> bool | None:
     """Whether a bound of a rule, a surface and an offset, lies at another or above it by
     the rules alone: two bounds at one surface by their offsets, and two at different
     surfaces where the first surface is the inner one in every retina, whatever their
-    offsets."""
+    offsets. None for two surfaces of which no rule says which is the inner one: a border
+    of the layers and a surface of the Zeiss rule."""
     (surface, offset), (other_surface, other_offset) = bound, other
     if surface == other_surface:
         return offset <= other_offset
     for order in _FROM_THE_INSIDE:
         if surface in order and other_surface in order:
             return order.index(surface) < order.index(other_surface)
-    return False
+    return None
 
 
-def _holds_the_rule(slab: SlabRule, zone: Noise) -> bool:
+def _holds_the_rule(
+    slab: SlabRule,
+    zone: Noise,
+    begins_above: np.ndarray | bool = False,
+    ends_below: np.ndarray | bool = False,
+) -> np.ndarray | bool:
     """Whether the rule of a slab holds the rule of a noise zone: the slab begins at the
-    upper bound of the zone or further in, and ends at its lower bound or further out."""
-    return _not_below(slab.top, zone.top) and _not_below(zone.bottom, slab.bottom)
+    upper bound of the zone or further in, and ends at its lower bound or further out.
+
+    Where the rules do not say it of two bounds (:func:`_not_below`), their depths do:
+    ``begins_above`` says whether the slab begins above the upper bound of the zone at a
+    place, and ``ends_below`` whether it ends below the lower one."""
+    upper, lower = _not_below(slab.top, zone.top), _not_below(zone.bottom, slab.bottom)
+    return (begins_above if upper is None else upper) & (
+        ends_below if lower is None else lower
+    )
 
 
 def _quantile(family: str, share: np.ndarray) -> np.ndarray:
@@ -410,7 +431,8 @@ def static_noise(
     thickness, and psi the share of that thickness which lies in the slab. Where the
     zone has no thickness, psi is 1 for a slab whose rule holds the rule of the zone
     (it begins at the upper bound of the zone or further in and ends at its lower bound
-    or further out, by the surfaces and, at one surface, by the offsets) and 0 for
+    or further out, by the surfaces and, at one surface, by the offsets; by the depths of
+    the bounds there where no rule says which of two surfaces is the inner one) and 0 for
     every other slab: in a foveal pit the deep slab of an AngioVue has nothing of the
     inner zone. A value is ``offset`` + ``scale`` x the quantile, with the scale grown
     by ``scale_per_um`` for every um of the zone that the slab holds, times unit, gain
@@ -438,11 +460,12 @@ def static_noise(
         top, bottom = _tissue_between(zone.top_um, zone.bottom_um, inner_um)
         thickness = bottom - top
         held = np.clip(np.minimum(slab_bottom, bottom) - np.maximum(slab_top, top), 0.0, None)
+        # a zone without thickness lies on the bound of two slabs, and is in the one whose
+        # rule holds its rule
         whole = (slab_top <= top) & (bottom <= slab_bottom)
-        if not _holds_the_rule(slab_rule, rule):
-            # a zone without thickness lies on the bound of two slabs, and is in the
-            # one whose rule holds its rule
-            whole &= thickness > 0
+        whole &= (thickness > 0) | _holds_the_rule(
+            slab_rule, rule, slab_top < top, bottom < slab_bottom
+        )
         share = np.where(whole, 1.0, 0.0)
         np.divide(held, thickness, out=share, where=(thickness > 0) & (share == 0))
         cells = share * (rule.cells_min + rule.cells_per_um * thickness)

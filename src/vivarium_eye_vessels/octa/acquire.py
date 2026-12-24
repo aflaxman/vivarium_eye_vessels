@@ -76,17 +76,15 @@ them:
   or more reads :func:`~vivarium_eye_vessels.octa.presets.plateau_gain` times the
   signal of free flow, which is the unit V of the picture; with a speckle that is
   correlated in depth that unit is lower, because the cells of a lumen then give a
-  projection fewer independent values. A slab whose rule has a ``fade`` shows what lies
-  near its bottom more weakly: it takes of a cell what the fade leaves of its signal,
-  by the depth of the middle of the cell between the bounds of the slab at the A-scan
-  (``Slab.left_by_fade`` of the scene).
+  projection fewer independent values.
 - *Tails.* A vessel leaves a copy of itself in every slab below it. The tail of a slab
   that does not begin at the inner surface is a second projection of the cells above
   its top that are seen (:func:`project` with ``above``), with a speckle of its own
   from the stream ``tail``, times the weight of the tail
   (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`) and the tails setting of
   the scan: the copy of a vessel is that share of a picture value which the vessel
-  could have had, with a grain of its own. The fade of a slab does not act on a tail.
+  could have had, with a grain of its own. The cells above the top of a slab are all of
+  them, also those that no other slab shows because it ends higher.
 - *Reflectance.* The flow and the tail of every volume are multiplied by what the
   reflectance of the scan makes of them
   (:func:`~vivarium_eye_vessels.octa.compose.reflectance`,
@@ -129,12 +127,11 @@ them:
   where it takes the offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``, the
   band of a blink is 0 before the display and grey in the exported picture.
 
-**The forms.** Five of the things above are forms of a preset that are off unless it has
+**The forms.** Four of the things above are forms of a preset that are off unless it has
 them (:mod:`~vivarium_eye_vessels.octa.presets`): the drift of the eye (``drift_um`` of
-the motion), ``gaps``, the ``fade`` of a slab, and ``background_most`` and
-``background_wide`` of the display. A form that is off leaves every array as it is, to
-the last bit. ``record["forms"]`` says which of them the pictures of a shot were made
-with.
+the motion), ``gaps``, and ``background_most`` and ``background_wide`` of the display. A
+form that is off leaves every array as it is, to the last bit. ``record["forms"]`` says
+which of them the pictures of a shot were made with.
 
 **Which scans.** ``acquire`` takes every scan: the nominal scan of the device,
 ``Acquisition()``, which has the motion of the preset, and every scan that the
@@ -366,16 +363,15 @@ class Shot:
     (``look_law``, ``speckle_pairs``, ``looks_rule``, ``speckle_depth_um``,
     ``looks_max``, ``tail_by_calibre_um``, ``scale_per_um`` for the two noise zones,
     ``background_most``, ``background_wide``, ``gaps``, which is None for a preset
-    without them, the ``fade`` of every slab by its name, and ``drift_um``,
-    ``drift_even`` and ``drift_back``); the ``seed``; the settings of the
-    ``acquisition``; the width of the beam (``beam_um``), the ``plateau_gain`` of the
-    scan, which is its unit V, and its ``white``; what the description of the
-    ``network`` gives of the eye (``seed``, ``anat``, ``traits``); the ``field`` that
-    was scanned (``centre_mm``: x and y, ``field_mm``, ``a_scans``) and
-    ``scene_sha256``, one text for the vessels that can reach it and for the depths of
-    its slabs and noise zones, by which and by the preset :func:`check_shot` knows the
-    scene again; the motion of the scan; maps of what acted where; and ``counts``. The
-    counts are the ``lumen_fraction`` of each slab (the share of the field that lies
+    without them, and ``drift_um``, ``drift_even`` and ``drift_back``); the ``seed``;
+    the settings of the ``acquisition``; the width of the beam (``beam_um``), the
+    ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
+    description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
+    the ``field`` that was scanned (``centre_mm``: x and y, ``field_mm``, ``a_scans``)
+    and ``scene_sha256``, one text for the vessels that can reach it and for the depths
+    of its slabs and noise zones, by which and by the preset :func:`check_shot` knows
+    the scene again; the motion of the scan; maps of what acted where; and ``counts``.
+    The counts are the ``lumen_fraction`` of each slab (the share of the field that lies
     over lumen in it), ``lumen_outside_slabs`` (the share of the lumen under the beam
     that lies in none of the slabs asked for), ``lumen_unseen`` (the share of the lumen
     of each slab that no A-scan sees, because it lies under ``looks_max`` looks of
@@ -1093,14 +1089,12 @@ def project(
     multiplied by the largest of them (:func:`largest_look`, on the normal numbers of
     the ``stream`` and by the law of a look of the preset), and each slab keeps the
     largest value over its cells that are seen. A cell belongs to a slab at an A-scan
-    as the scene says (``Slab.holds``). A slab whose rule has a ``fade`` takes of a cell
-    what the fade leaves of its signal there (``Slab.left_by_fade``), with speckle and
-    without.
+    as the scene says (``Slab.holds``).
 
     With ``above`` a slab takes, in the place of its own cells, the cells above its top:
     what the vessels over a slab would show, of which their tail in the slab is made
     (on the stream ``"tail"``, a speckle of its own under the same looks). A slab from
-    the inner surface has no cell above its top and takes nothing. No fade acts on them.
+    the inner surface has no cell above its top and takes nothing.
 
     Where a slab has no cell that is seen, everything is 0. A slab that is named twice
     is one slab, and one that the preset of the scene does not have raises
@@ -1151,13 +1145,8 @@ def project(
             unseen[name] += float(hidden[inside].sum())
             picked = seen & inside
             if picked.any():
-                shown, noise_free = value, signal
-                fade = preset.slabs[name].fade
-                if fade[0] > 0 and not above:
-                    left = scene.slabs[name].left_by_fade(int(k), fade)
-                    shown, noise_free = value * left, signal * left
-                np.maximum(flow[name], np.where(picked, shown, 0.0), out=flow[name])
-                np.maximum(clean[name], np.where(picked, noise_free, 0.0), out=clean[name])
+                np.maximum(flow[name], np.where(picked, value, 0.0), out=flow[name])
+                np.maximum(clean[name], np.where(picked, signal, 0.0), out=clean[name])
                 looks[name] += np.where(picked, are_seen, 0.0)
     if math.isfinite(looks_max):
         for name in names:

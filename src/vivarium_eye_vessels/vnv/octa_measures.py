@@ -1372,9 +1372,9 @@ def line_wander(
     root mean square. A covariance below 0 gives a number below 0, the root of its size
     with that sign. A scan without motion gives numbers near 0, of either sign. On
     pictures of 3 mm of eyes of the model, as they are exported, a single such scan lay
-    within 0.1 pixels of it, and the mean over four scans of a field within 0.06 for rows
-    one and two apart and within 0.08 for rows up to five apart: the number of one picture
-    says nothing below 0.1. A walk of the eye by steps of s pixels, root mean square along
+    within 0.11 pixels of it, and the mean over four scans of a field within 0.06 for rows
+    one and two apart and within 0.1 for rows up to five apart: the number of one picture
+    says nothing below 0.12. A walk of the eye by steps of s pixels, root mean square along
     an axis, gives for rows next to each other about 0.7 s along the rows and up to 1.1 s
     across them, where the slopes are those of a picture smoothed over 0.7 pixels, less
     what the beam evens out from row to row. For rows further apart the number stays

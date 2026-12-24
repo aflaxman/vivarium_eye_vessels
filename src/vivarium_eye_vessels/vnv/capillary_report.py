@@ -33,7 +33,8 @@ of each quantity (``capillary_anatomy.TARGETS``). In this order:
    that its definition names. **No field of a report has side trees**, here and in the
    steps below, whatever the default of the beds is (``WITHOUT_SIDE_TREES``): the rows
    were set on beds without them, and several read the drawn vessels or the capillaries
-   by their roles, of which a piece of a side tree is neither.
+   by their roles, of which a piece of a side tree is neither. For the same reason a
+   network that is given and has them is refused (:func:`network_names`).
 3. **Reach and cost.** Every field is built a second time with less tissue about it (a
    halo of 0.6 mm), and the place of the innermost vessel that differs says how far
    the rules of the beds reached into what that smaller build saved. That is a reach
@@ -1763,14 +1764,31 @@ def falls_below(profile: Mapping[str, float], plateau: float) -> dict[str, float
 def network_names(directory: str | Path) -> list[str]:
     """The networks of the exchange format that a directory holds: the beginnings of
     the names of their files, in their order. ``capillary_anatomy.load`` reads the
-    network of a name in that directory."""
+    network of a name in that directory.
+
+    A network that was built with side trees, which its description says under the key
+    ``side_trees``, is refused by its name: the rows of a report were set on beds without
+    them. Its description alone is read here."""
     found = sorted(Path(directory).glob("*_nodes.parquet"))
     if not found:
         raise ValueError(
             f"{directory} holds no network of the exchange format: no file whose name "
             "ends in _nodes.parquet."
         )
-    return [path.name[: -len("_nodes.parquet")] for path in found]
+    names = [path.name[: -len("_nodes.parquet")] for path in found]
+    for name in names:
+        try:
+            said = json.loads((Path(directory) / f"{name}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue  # what is wrong with a description the format says where it is loaded
+        if isinstance(said, dict) and said.get("side_trees"):
+            raise ValueError(
+                f"The network {name} of {directory} was built with side trees, as its "
+                "description says ('side_trees'). The rows of a report were set on beds "
+                "without them, and several would not be of what they name there; the "
+                "functions of capillary_anatomy measure such a network one by one."
+            )
+    return names
 
 
 def second_measurement(path: str | Path) -> dict[str, list[dict[str, str]]]:

@@ -25,8 +25,8 @@ index ``node``, and the file has no column for it. Nodes stand in the order of (
 depth) rounded to 1 nm, and every node is an end of a piece. A row of the node table is
 one node of the network. The node stands at the place that the row has in the node table,
 unless the network was built with side trees: the drawn vessels of such a network wind
-beside the segments of the node table, and ``tree_node`` names the row whose node stands
-there, not a node of the table at that place. ::
+beside the segments of the node table and have corners where branches leave them, and
+``tree_node`` names the row whose node stands there, not a node of the table at that place. ::
 
     x, y       float64  mm
     depth      float64  mm, of the centre of the lumen; negative where a wide vessel in
@@ -92,14 +92,18 @@ from piece to piece, and a stem is not wider than the vessel on which it hangs.
 
 An arteriole or a venule of a bed (roles 2 and 3) carries the label of its bed: the
 first steps of a vessel that a pathway sends into the bed, a grown vessel of the bed
-that is wide enough to be one, a short tie, of the bare end of a drawn vessel to a bed
-or of a radial capillary to a drawn vessel, or, in a field that is built with side
-trees, a piece of a side tree of a drawn vessel, which carries the label of the
-superficial bed and belongs to no pathway. It lies in the plane of its bed, but for a
-tie and for a piece of a side tree near the drawn vessel that it leaves: over the first
-0.06 mm of its tree such a piece passes from the depth of that vessel to the sheet of
-the bed. A vessel between beds (roles 4, 5 and 11) carries the label 4: it runs from
-one bed to another, or between the end of a drawn vessel and a bed below it.
+that is wide enough to be one, or a short tie, of the bare end of a drawn vessel to a bed
+or of a radial capillary to a drawn vessel. In a field that is built with side trees it is
+also a piece of a side tree of a drawn vessel, which carries the label of the superficial
+bed and belongs to no pathway, or a piece of a crown, the small tree about the foot of a
+collecting venule, which carries that of the deep bed and belongs to the pathway of that
+venule. It lies in the plane of its bed, but for a tie and for a piece of a side tree near
+the drawn vessel that it leaves: over the first 0.06 mm of its tree such a piece passes from
+the depth of that vessel to the sheet of the bed. A collecting venule of the deep bed (role
+6) is the part of it that runs in the plane of that bed, which a network with side trees
+does not have; the part that goes up from its foot is a venule between beds in every
+network. A vessel between beds (roles 4, 5 and 11) carries the label 4: it runs from one bed
+to another, or between the end of a drawn vessel and a bed below it.
 "Capillary" is a piece of the roles 7 to 11, whatever its lumen; the terminal ring
 (``RING_ROLE``) is the innermost of the superficial bed, and role 9 that of the
 intermediate and of the deep bed.
@@ -163,7 +167,9 @@ network says by which rule its drawn vessels were taken from the node table:
     (0, 2, ... 358 degrees) and a radius. ``moved_by_vessels``: how much of the outline
     the drawn vessels moved, and how far; None where nothing moves it.
 ``pathways``, ``collecting_venules``, ``crossings``
-    Lists of dicts with the keys that ``DESCRIPTION_KEYS`` gives for each.
+    Lists of dicts with the keys that ``DESCRIPTION_KEYS`` gives for each. ``x`` and ``y`` of
+    a pathway are the place of the end of its drawn vessel, and those of a crossing the place
+    at which the two drawn vessels of the network cross.
 ``flow``
     ``solved``, True or False, and ``note``, in which the maker says how the flow was
     solved or that it was not. Where ``solved`` is True the entry also has the keys of

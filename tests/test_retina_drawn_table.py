@@ -728,7 +728,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
         for name, value in bed_params.PARAMS.items()
         if name not in RULES
     }
-    assert len(others) == 397 and {"stems", "side_trees"} < set(others)
+    assert len(others) == 399 and {"stems", "side_trees"} < set(others)
     unmoved = wiring.drawn_table(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -1116,9 +1116,12 @@ def test_lumens_are_drawn_apart_about_a_knee() -> None:
     that it would make wider than 64 um keeps 64, or its own if that is more. A radius that
     is no finite number stays what it is.
 
-    The law never falls. With the defaults a vessel below the knee becomes thinner and one
-    above it wider, and nothing below the lesser or above the greater of the two lumens
-    between which the law holds changes."""
+    With these numbers, with one of the two powers at 1 and with the defaults, whatever they
+    are: the law never falls; nothing below the lesser of the two lumens becomes thinner and
+    nothing above the greater wider, and where the knee lies between the two neither changes;
+    and a power above 1 draws every vessel that is not held by them away from the knee,
+    thinner below it and wider above it, one below 1 draws it nearer, and one of 1 leaves it
+    as it is."""
     lumens = {6: 6, 8: 8, 12: 8, 16: 8, 24: 18, 32: 32, 50: 62.5, 56: 64, 64: 64, 72: 72}
     radius = np.array([*lumens, np.nan, np.inf]) / 2000.0
     made = wiring.steepened(radius, 32.0, (2.0, 1.5), (8.0, 64.0))
@@ -1127,19 +1130,31 @@ def test_lumens_are_drawn_apart_about_a_knee() -> None:
     assert 2000.0 * radius[: len(lumens)] == pytest.approx(list(lumens), rel=1e-14)
 
     lumen = np.linspace(0.5, 200.0, 4000)
-    knee, powers, held = (
+    defaults = tuple(
         UNDER_SIDE_TREES[f"side_tree_{name}"]
         for name in ("knee_um", "knee_powers", "held_um")
     )
-    drawn = 2000.0 * wiring.steepened(lumen / 2000.0, knee, powers, held)
-    assert (np.diff(drawn) >= 0.0).all() and min(powers) > 1.0
-    least, most = held
-    for beyond in (lumen < least, lumen > most):
-        assert drawn[beyond] == pytest.approx(lumen[beyond], rel=1e-14)
-    thin = (lumen > 1.05 * least) & (lumen < 0.99 * knee)
-    wide = (lumen > 1.01 * knee) & (lumen < 0.99 * most)
-    assert thin.sum() > 100 and wide.sum() > 100
-    assert (drawn[thin] < lumen[thin]).all() and (drawn[wide] > lumen[wide]).all()
+    of_the_test = [
+        (32.0, powers, (8.0, 64.0)) for powers in ((2.0, 1.5), (1.0, 1.5), (2.0, 1.0))
+    ]
+    for knee, powers, (least, most) in (*of_the_test, defaults):
+        drawn = 2000.0 * wiring.steepened(lumen / 2000.0, knee, powers, (least, most))
+        assert (np.diff(drawn) >= 0.0).all(), powers
+        below, above = lumen < least, lumen > most
+        assert (drawn[below] > lumen[below] - 1e-9).all(), powers
+        assert (drawn[above] < lumen[above] + 1e-9).all(), powers
+        if least <= knee <= most and min(powers) >= 1.0:
+            for beyond in (below, above):
+                assert drawn[beyond] == pytest.approx(lumen[beyond], rel=1e-14), powers
+        thin = (lumen > 1.05 * least) & (lumen < 0.99 * knee)
+        wide = (lumen > 1.01 * knee) & (lumen < 0.99 * most)
+        assert thin.sum() + wide.sum() > 100, powers
+        for some, power, side in ((thin, powers[0], -1), (wide, powers[1], 1)):
+            away = side * (drawn[some] - lumen[some])
+            if power == 1.0:
+                assert away == pytest.approx(np.zeros(some.sum()), abs=1e-9), powers
+            else:
+                assert ((away > 0.0) == (power > 1.0)).all(), powers
 
 
 def whole_displacement(
@@ -1507,12 +1522,13 @@ def test_the_eddies_keep_every_area_and_bring_no_two_places_to_one(young_eye: Ey
     state, nodes = young_eye
     of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
     greatest = dict(eddy=1.5, eddy_mm=0.42, eddy_every=0.85, eddy_within=4.0)
-    assert wiring.side_tree_numbers({f"side_tree_{n}": v for n, v in greatest.items()})
+    # without the turn about the fovea, which shears the tissue as well
+    still = {"side_tree_away": 0.0}
+    by_name = {f"side_tree_{name}": value for name, value in greatest.items()}
+    assert wiring.side_tree_numbers({**still, **by_name})
     turns = meander_of(of_eye, anat, meander_um=0.0, **greatest)
     with pytest.raises(ValueError, match="'side_tree_eddy' .* is 1.5: with eddies of 0.421 "):
-        wiring.side_tree_numbers(
-            {**{f"side_tree_{n}": v for n, v in greatest.items()}, "side_tree_eddy_mm": 0.421}
-        )
+        wiring.side_tree_numbers({**still, **by_name, "side_tree_eddy_mm": 0.421})
     assert len(turns.eddies) > 60 and np.abs(turns.eddies[:, 2]).max() == 3.0
     draws, half = np.random.default_rng(10), 1e-6
     x, y = draws.uniform(-4.0, 4.0, (2, 20_000))
@@ -2578,7 +2594,7 @@ def test_every_parameter_of_the_rule_under_side_trees_moves_the_table(
         for name, value in bed_params.PARAMS.items()
         if name not in OTHER_VESSELS and name != "stems"
     }
-    assert len(others) == 376 and {"keep_um", "keep_radii", "side_trees"} < set(others)
+    assert len(others) == 378 and {"keep_um", "keep_radii", "side_trees"} < set(others)
     unmoved = wiring.drawn_with_side_trees(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -2686,9 +2702,10 @@ def test_no_drawn_vessel_becomes_thinner_in_one_step_where_nothing_leaves_it(
     """A step is a kept row that is thinner than the row on which it hangs by more than 4 um
     and by more than 0.12 of that lumen beyond what a vessel thins per mm towards its end
     (``side_tree_taper_um``), where nothing else of the drawn table hangs on that row, no kept
-    vessel and no stem, and which is no root. In a grown eye there is one at the most. Where
-    the lumen that a branch gave back is not carried on (``side_tree_lost_taper_um`` 0) there
-    are more: at each a branch of the node table left that went with the end of a vessel."""
+    vessel and no stem, and which is no root. In either grown eye there is one at the most.
+    Where the lumen that a branch gave back is not carried on (``side_tree_lost_taper_um`` 0)
+    there are more in each: at every one a branch of the node table left that went with the
+    end of a vessel."""
     to_an_end = UNDER_SIDE_TREES["side_tree_taper_um"][1]
 
     def steps(drawn: pd.DataFrame) -> int:
@@ -2708,7 +2725,7 @@ def test_no_drawn_vessel_becomes_thinner_in_one_step_where_nothing_leaves_it(
         )
         found.append((steps(drawn), steps(at_once)))
     print(f"\nsteps with the lumen carried on and without: {found}")
-    assert all(with_it <= 1 and without > 5 for with_it, without in found)
+    assert all(with_it <= 1 and without > with_it for with_it, without in found)
 
 
 def test_vessels_that_wind_cross_where_they_crossed(
@@ -2959,6 +2976,28 @@ NO_VESSELS: dict[str, tuple[dict[str, Any], str]] = {
         r"lattice of 0.84 mm .* sheared by 2.02 mm a mm in the root mean square\. With more "
         "than 2 drawn vessels, which are straight from row to row, come to cross others",
     ),
+    "a turn that fades over too narrow a ring": (
+        {
+            "side_tree_away": 0.3,
+            "side_tree_away_mm": (2.0, 2.05),
+            "side_tree_eddy": 0.0,
+        },
+        r"'side_tree_away_mm' of the capillary beds is \(2.0, 2.05\): a turn of 0.3 radians "
+        r"\('side_tree_away'\) that fades between these distances shears the tissue there by "
+        r"9.41 mm a mm in the root mean square, and with the eddies .* by 0, by 9.41\. With "
+        "more than 2 drawn vessels, which are straight from row to row, come to cross others",
+    ),
+    "a turn and eddies that shear the tissue together": (
+        {
+            "side_tree_away": 0.3,
+            "side_tree_away_mm": (2.0, 2.4),
+            "side_tree_eddy": 1.3,
+            "side_tree_eddy_mm": 0.42,
+            "side_tree_eddy_every": 0.84,
+        },
+        "'side_tree_away_mm' .* shears the tissue there by 1.28 mm a mm in the root mean "
+        r"square, and with the eddies .* which shear it by 1.75, by 2.17\. With more than 2",
+    ),
     "a lumen below nothing": ({"side_tree_keep_um": -1.0}, "'side_tree_keep_um'"),
     "a distance below nothing": (
         {"side_tree_end_apart": -0.01},
@@ -3047,6 +3086,67 @@ def test_numbers_with_which_no_vessels_are_drawn_under_side_trees_are_refused(
         (1.5, 0.42, 2.6, 0.8487),
     ):
         taken = {f"side_tree_{name}": value for name, value in zip(of_eddies, values)}
+        # by themselves: the turn about the fovea shears the tissue as well
+        taken["side_tree_away"] = 0.0
+        assert wiring.side_tree_numbers(taken) == bed_params.parameters(taken)
+
+
+def shear_of_a_turn(away: float, away_mm: tuple[float, float]) -> float:
+    """How much the turn about the fovea shears the tissue in the ring in which it fades, mm a
+    mm, root mean square over places that lie there as densely everywhere: how much the angle
+    to which the text of the rule brings a place changes with its distance from the fovea,
+    times that distance."""
+    p, (whole, gone) = {"side_tree_away": away, "side_tree_away_mm": away_mm}, away_mm
+    far = whole + (np.arange(4_000) + 0.5) / 4_000 * (gone - whole)
+    angle = 2.0 * math.pi * (np.arange(32) + 0.5) / 32
+    far, angle = np.meshgrid(far, angle, indexing="ij")
+    step = 1e-5 * (gone - whole)
+    nearer, farther = (
+        np.arctan2(*turned_by_the_text(at * np.cos(angle), at * np.sin(angle), p)[::-1])
+        for at in (far - step, far + step)
+    )
+    shear = far * np.angle(np.exp(1j * (farther - nearer))) / (2.0 * step)
+    return math.sqrt((far * shear**2).sum() / far.sum())
+
+
+@pytest.mark.parametrize(
+    "away, whole, eddy",
+    ((0.3, 2.0, 0.0), (0.12, 1.0, 0.0), (0.307, 2.0, 0.75), (0.4, 0.5, 1.2)),
+)
+def test_a_turn_shears_the_tissue_no_more_than_eddies_may(
+    away: float, whole: float, eddy: float
+) -> None:
+    """Between the two distances at which the turn about the fovea is whole and gone it shears
+    the tissue, by the more the nearer they lie to each other, and a drawn vessel is straight
+    from row to row. In the root mean square over that ring the shear is held to the 2 mm a mm
+    to which that of the eddies is held, both together, as the root of the sum of their
+    squares. The narrowest ring that keeps to that is found here by the map itself: one that is
+    narrower by a hundredth is refused, and one that is as much wider is taken. A turn that
+    fades from the fovea on shears no more however near the second distance is, and what does
+    not turn shears nothing."""
+    eddies = {
+        "side_tree_eddy": eddy,
+        "side_tree_eddy_mm": 0.42,
+        "side_tree_eddy_every": 0.84,
+    }
+    by_eddies = eddy * 0.42 / 0.84 * math.sqrt(4.0 * math.pi / math.sqrt(3.0))
+    narrow, wide = 1e-3, 10.0
+    while wide - narrow > 1e-4 * narrow:
+        width = math.sqrt(narrow * wide)
+        together = math.hypot(shear_of_a_turn(away, (whole, whole + width)), by_eddies)
+        narrow, wide = (width, wide) if together > 2.0 else (narrow, width)
+    assert 0.02 < width < 5.0
+
+    def numbers(first: float, second: float, turn: float = away) -> dict[str, Any]:
+        return {**eddies, "side_tree_away": turn, "side_tree_away_mm": (first, second)}
+
+    with pytest.raises(ValueError, match="'side_tree_away_mm' .* shears the tissue there by"):
+        wiring.side_tree_numbers(numbers(whole, whole + 0.99 * width))
+    for taken in (
+        numbers(whole, whole + 1.01 * width),
+        numbers(0.0, 1e-3),
+        numbers(whole, whole + 1e-3, 0.0),
+    ):
         assert wiring.side_tree_numbers(taken) == bed_params.parameters(taken)
 
 

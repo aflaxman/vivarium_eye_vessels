@@ -64,7 +64,9 @@ numbers that name such a cell, the noise is filtered on tiles that lie at fixed 
 the lines stand in the order of the cells. What a place holds follows from the banks within
 ``sight``, from the directions about it, which the diffusion smooths over ``smooth``, from
 the filtered noise within 0.24 mm and from the lines that are joined to those about it, as
-far as they run. How much room that is together is measured on fields and is not proven.
+far as they run. How much room that is together is measured on fields and is not proven. A
+vessel that says a direction and that the box does not hold can be told beside the banks
+(``beyond`` of :func:`lay`).
 
 **The last digit.** The pattern computes with Fourier transforms, exponentials, logarithms
 and arc tangents, whose last digits can differ between numerical libraries and processors. A
@@ -172,8 +174,9 @@ class Rule:
     A number with which no bed can be laid, or with which one would take memory or time
     without bound, is refused when the record is made, with a ``ValueError`` that names it and
     whatever kind of number it comes as: what is no finite number, a whole number beyond every
-    64-bit number among it; a number below 0 (``level`` alone may be) or a length that is not
-    above 0 where it has to be; a share above 1; a pair that is none or falls; a distance
+    64-bit number among it; a number below 0 (``level`` alone may be, and ``edge_lumen``, which
+    is refused below -0.9: a line keeps a tenth of its lumen) or a length that is not above 0
+    where it has to be; a share above 1; a pair that is none or falls; a distance
     between lines of less than two cells or more than 48; one at the inner edge outside the
     two distances of ``between``; a spread of the distance above 1, or one of the closeness or
     of the strip before a vessel above 5; a filter so narrow that it lets next to nothing
@@ -188,57 +191,57 @@ class Rule:
 
     cell: float = 0.005  # a cell of the lattice on which lines are found
     # --- how far the lines lie from each other
-    amount: float = 1.16  # their distance, times the mm per mm^2 that are asked for
-    between: tuple[float, float] = (0.024, 0.130)  # the least and the greatest distance
-    uneven: float = 0.409  # spread of the logarithm of the distance from place to place
-    uneven_lengths: tuple[float, float] = (0.35, 0.80)  # the wavelengths of that
-    edge_between: float = 0.13  # the distance at the inner edge, whatever is asked there
-    edge_between_mm: float = 0.17  # outside it, over which it goes over to that of the bed
+    amount: float = 0.977  # their distance, times the mm per mm^2 that are asked for
+    between: tuple[float, float] = (0.024, 0.2)  # the least and the greatest distance
+    uneven: float = 0.125  # spread of the logarithm of the distance from place to place
+    uneven_lengths: tuple[float, float] = (0.368, 0.84)  # the wavelengths of that
+    edge_between: float = 0.112  # the distance at the inner edge, whatever is asked there
+    edge_between_mm: float = 0.174  # outside it, over which it goes over to that of the bed
     edge_sides: float = 1.0  # share of 0.35 of it by which they lie closer on bare sides
-    distance_sd: float = 0.332  # width of a filter, relative to its distance
-    level: float = 0.298  # a ridge begins at this height, in local spreads of the noise
+    distance_sd: float = 0.287  # width of a filter, relative to its distance
+    level: float = -0.0148  # a ridge begins at this height, in local spreads of the noise
     # --- how closely they keep to the direction of their place
-    direction_sd_deg: float = 18.7  # width of a filter about its direction
+    direction_sd_deg: float = 31.1  # width of a filter about its direction
     directions: int = 16  # filters over half a turn
-    steer: float = 4.5  # how closely a line keeps to its direction
-    steer_uneven: float = 0.7  # spread of the logarithm of that from place to place
+    steer: float = 3.57  # how closely a line keeps to its direction
+    steer_uneven: float = 0.586  # spread of the logarithm of that from place to place
     steer_lengths: tuple[float, float] = (0.50, 1.20)  # the wavelengths of that
-    steer_wall: float = 2.04  # so much more closely at a wall, relative
+    steer_wall: float = 1.19  # so much more closely at a wall, relative
     steer_wall_mm: float = 0.06  # beyond the wall, over which that fades
-    steer_edge: float = 5.6  # how closely at the inner edge, within edge_between_mm
+    steer_edge: float = 5.84  # how closely at the inner edge, within edge_between_mm
     # --- the direction of a place
     sight: float = 0.622  # a vessel farther away says nothing of a direction
-    way_lumen: float = 2.22  # capillary lumens: neither does a thinner one
-    lean: float = 1.58  # at a wall, the part along the vessel over the part away from it
+    way_lumen: float = 2.21  # capillary lumens: neither does a thinner one
+    lean: float = 1.38  # at a wall, the part along the vessel over the part away from it
     lean_mm: float = 0.0788  # beyond the wall, over which that slant fades
-    smooth: float = 0.0991  # width of the smoothing of the directions between the vessels
-    wander_deg: float = 11.3  # spread by which the directions stray over a long way
+    smooth: float = 0.177  # width of the smoothing of the directions between the vessels
+    wander_deg: float = 8.18  # spread by which the directions stray over a long way
     wander_lengths: tuple[float, float] = (0.50, 1.10)  # the wavelengths of that
-    wiggle_deg: float = 20.0  # and over a short one
-    wiggle_lengths: tuple[float, float] = (0.10, 0.22)  # the wavelengths of that
-    edge_mm: float = 0.105  # outside the inner edge, within which lines follow it
-    edge_level: float = 0.2  # share of the edge that has such lines
-    edge_contrast: float = 0.8  # how sharply its sides are parted
+    wiggle_deg: float = 26.5  # and over a short one
+    wiggle_lengths: tuple[float, float] = (0.106, 0.234)  # the wavelengths of that
+    edge_mm: float = 0.133  # outside the inner edge, within which lines follow it
+    edge_level: float = 0.75  # share of the edge that has such lines
+    edge_contrast: float = 0.5  # how sharply its sides are parted
     edge_lengths: tuple[float, float] = (0.35, 0.80)  # the wavelengths of the sides
-    around: float = 0.7  # weight of the way round the edge farther out, against 1
+    around: float = 0.735  # weight of the way round the edge farther out, against 1
     around_mm: float = 0.639  # outside the edge, over which that weight fades
-    edge_calm: float = 0.7  # share of the two strayings that is missing at the edge
-    edge_calm_mm: float = 0.35  # outside the edge, over which it comes back
+    edge_calm: float = 0.5  # share of the two strayings that is missing at the edge
+    edge_calm_mm: float = 0.278  # outside the edge, over which it comes back
     # --- where a line is cut before a vessel
-    beyond_artery: float = 0.0176  # beyond the wall of an artery
-    beyond_vein: float = 0.0117  # beyond that of a vein, or of a vessel that is neither
+    beyond_artery: float = 0.0185  # beyond the wall of an artery
+    beyond_vein: float = 0.0116  # beyond that of a vein, or of a vessel that is neither
     beyond_uneven: float = 0.588  # spread of the logarithm of that strip
     beyond_lengths: tuple[float, float] = (0.40, 0.90)  # the wavelengths of that
     beyond_lumens: float = 1.0  # but no farther than so many lumens of that vessel
     # --- which lines stay, and where their ends go
-    left_out: float = 0.0224  # share of the lines between two junctions that are left out
+    left_out: float = 0.00348  # share of the lines between two junctions that are left out
     left_out_most: float = 0.12  # but none that is longer than this; 0: whatever its length
     shortest: float = 0.03  # lines that are joined and shorter together than this go
-    join_mm: float = 0.0542  # an end in the open goes on to a line ahead within this,
-    join_share: float = 0.482  # with this chance
+    join_mm: float = 0.045  # an end in the open goes on to a line ahead within this,
+    join_share: float = 0.908  # with this chance
     dive_every: float = 0.35  # lines on one kind of vessel leave the plane once in so much;
     # 0: they do not
-    rung_mm: float = 0.2  # and are tied to others within this where no bed lies below
+    rung_mm: float = 0.0545  # and are tied to others within this where no bed lies below
     rung_aside: float = 2.5  # by so much of its length a tie square to its line counts more
     tip_mm: float = 0.09  # the end of a branch goes on to what lies ahead within this
     tip_aside: float = 2.0  # by so much of its length a way square to the branch counts more
@@ -247,15 +250,15 @@ class Rule:
     ease: float = 0.2  # share of that way, in a round
     piece: float = 0.0125  # two pieces that are together no longer than this become one
     # --- lumens, depth and waviness
-    lumen: float = 1.06  # capillary lumens: a line in the open
+    lumen: float = 1.07  # capillary lumens: a line in the open
     foot: float = 0.0816  # so much more where it stands on a vessel, relative
     foot_mm: float = 0.055  # beyond the wall, over which that fades
-    edge_lumen: float = 0.18  # so much more at the inner edge, relative
+    edge_lumen: float = 0.104  # so much more at the inner edge, relative; below 0 less
     edge_lumen_mm: float = 0.20  # outside the edge, over which that fades
-    lumen_sd: float = 0.0435  # spread of the logarithm of the lumen from line to line
-    lumen_held: tuple[float, float] = (0.75, 1.35)  # that factor is held between these
-    lumen_along: float = 0.15  # mm along a line over which its strands share that factor
-    lumen_tie: float = 0.7  # of its lumen has a strand that stands on a line at both ends
+    lumen_sd: float = 0.224  # spread of the logarithm of the lumen from line to line
+    lumen_held: tuple[float, float] = (0.6, 1.7)  # that factor is held between these
+    lumen_along: float = 0.14  # mm along a line over which its strands share that factor
+    lumen_tie: float = 0.75  # of its lumen has a strand that stands on a line at both ends
     sink: float = 0.05  # beyond a wall, from the axis of the vessel to the depth of the bed
     waviness: float = 0.21  # share of the waviness of the tissue that a node takes
 
@@ -281,6 +284,7 @@ _SHARES = (
     "uneven",
 )
 _WIDTHS = {"distance_sd": (0.01, 5.0), "direction_sd_deg": (0.1, 180.0)}
+_THINNEST_AT_THE_EDGE = -0.9
 # What every number of the pattern may be by itself.
 _DOOR = Door(
     of="a bed in lines",
@@ -305,7 +309,7 @@ _DOOR = Door(
         "lumen_tie",
         "sink",
     ),
-    any_sign=("level",),
+    any_sign=("level", "edge_lumen"),
     within={
         **{name: (0.0, 1.0, "from 0 to 1") for name in _SHARES},
         **{name: (0.0, _MOST_REACH, f"at most {_MOST_REACH} mm") for name in _REACHES},
@@ -350,6 +354,12 @@ def _check_rule(rule: Rule) -> None:
     for name in ("steer_uneven", "beyond_uneven"):
         if as_float(getattr(rule, name)) > 5.0:
             raise _DOOR.refused(name, "at most 5", getattr(rule, name))
+    if as_float(rule.edge_lumen) < _THINNEST_AT_THE_EDGE:
+        raise _DOOR.refused(
+            "edge_lumen",
+            f"at least {_THINNEST_AT_THE_EDGE:g}: a line keeps a tenth of its lumen",
+            rule.edge_lumen,
+        )
     if 0.0 < as_float(rule.dive_every) < cell:
         raise _DOOR.refused(
             "dive_every",
@@ -474,6 +484,16 @@ class Banks:
         number = np.full(len(self.x), _NONE, dtype=np.int64)
         number[which] = np.arange(len(held["parent"]))
         held["parent"] = np.where(held["parent"] >= 0, number[held["parent"]], _NONE)
+        return Banks(**held)
+
+    def and_those(self, others: "Banks") -> "Banks":
+        """The banks with others behind them."""
+        held = {
+            e.name: np.r_[getattr(self, e.name), getattr(others, e.name)]
+            for e in dataclasses.fields(self)
+        }
+        hangs = np.flatnonzero(others.parent >= 0)
+        held["parent"][len(self.x) + hangs] += len(self.x)
         return Banks(**held)
 
 
@@ -816,6 +836,12 @@ def _edge_of(outside: Field | None, grid: _Lattice, rule: Rule) -> _Edge | None:
     return _Edge(beyond, share)
 
 
+def _asked_apart(asked: np.ndarray, patch: np.ndarray, rule: Rule) -> np.ndarray:
+    """How far from each other (mm) lines have to lie to hold what is ``asked`` for: ``amount``
+    over it, uneven from place to place by a noise ``patch``."""
+    return rule.amount / np.maximum(asked, _LEAST_ASKED) * np.exp(rule.uneven * patch)
+
+
 def _distances(
     key: np.uint64, grid: _Lattice, length: Field, edge: _Edge | None, rule: Rule
 ) -> np.ndarray:
@@ -824,9 +850,8 @@ def _distances(
     at the inner edge ``edge_between``, uneven by half as much. On the sides of the edge that
     the lines do not follow they lie closer there, by ``edge_sides`` of 0.35 of that."""
     x, y = grid.centres()
-    asked = np.maximum(length(x, y), _LEAST_ASKED)
     patch = _noise_over(key, "line_patch", rule.uneven_lengths, grid)
-    between = rule.amount / asked * np.exp(rule.uneven * patch)
+    between = _asked_apart(length(x, y), patch, rule)
     at_the_edge = rule.edge_between * np.exp(0.5 * rule.uneven * patch)
     share = np.zeros(grid.shape)
     if edge is not None:
@@ -1093,11 +1118,36 @@ def _without_the_short(lines: _Lines, shortest: float) -> None:
     lines.keep(of_part[part] >= shortest)
 
 
-def _without_the_left_out(lines: _Lines, key: np.uint64, share: float, longest: float) -> int:
+def _too_close(
+    key: np.uint64, lines: _Lines, length: Field, thins: Field | None, rule: Rule
+) -> np.ndarray:
+    """The share of the lines at the middle of every piece that stands beyond what is asked
+    for, because lines lie no farther from each other than the greater of ``between``: 1 less
+    that distance over the one at which they would hold what is asked; 0 where they lie as
+    far apart as they have to, and where the bed does not thin out (``thins``)."""
+    x = 0.5 * (lines.x[lines.a] + lines.x[lines.b])
+    y = 0.5 * (lines.y[lines.a] + lines.y[lines.b])
+    share = np.zeros(len(x))
+    if thins is None or not len(x):
+        return share
+    some = np.flatnonzero(thins(x, y))
+    x, y = x[some], y[some]
+    apart = _asked_apart(
+        length(x, y), _noise(key, "line_patch", rule.uneven_lengths, x, y), rule
+    )
+    share[some] = np.maximum(1.0 - rule.between[1] / apart, 0.0)
+    return share
+
+
+def _without_the_left_out(
+    lines: _Lines, key: np.uint64, share: float, longest: float, too_close: np.ndarray
+) -> int:
     """Leave out a share of the lines between two junctions or feet, by a hash of the least
     name of their pieces, but none that is longer than ``longest`` mm (0: whatever its
-    length); how many went. A junction at which another line ends stays."""
-    if share <= 0.0 or not len(lines.a):
+    length); how many went. Whatever its length one goes, by the same hash, with the share
+    ``too_close``, the mean over its pieces, which has one entry for each. A junction at which
+    another line ends stays."""
+    if not len(lines.a) or not (share > 0.0 or too_close.any()):
         return 0
     strand, strands, _, _, _ = beds.chains(len(lines.x), lines.a, lines.b, lines.foot >= 0)
     middle_x = 0.5 * (lines.x[lines.a] + lines.x[lines.b])
@@ -1106,9 +1156,12 @@ def _without_the_left_out(lines: _Lines, key: np.uint64, share: float, longest: 
     name = tissue.hash_u64(key, stream, *tissue.cell_names(middle_x, middle_y))
     least = np.full(strands, np.iinfo(np.uint64).max, dtype=np.uint64)
     np.minimum.at(least, strand, name)
-    goes = tissue.hash01(least, stream, np.int64(1)) < share
+    chance = tissue.hash01(least, stream, np.int64(1))
+    goes = chance < share
     if longest > 0.0:
         goes &= np.bincount(strand, weights=lines.lengths(), minlength=strands) <= longest
+    pieces = np.bincount(strand, minlength=strands)
+    goes |= chance < np.bincount(strand, weights=too_close, minlength=strands) / pieces
     stay = ~goes[strand]
     lines.a, lines.b = lines.a[stay], lines.b[stay]
     lines.keep(lines.pieces_at() > 0)
@@ -1901,7 +1954,8 @@ def _pieces(
     """What the pieces of a bed are. A vessel that was laid between places stays what it
     was; every other piece is a capillary of the bed, whose lumen is that of a line in the
     open times a number of its strand, wider towards the wall on which the line stands and
-    at the inner edge, the wider of the two counting.
+    at the inner edge, the wider of the two counting. With an ``edge_lumen`` below 0 it is
+    narrower at the inner edge, by a factor on all of that.
 
     The logarithm of the number of a strand is ``lumen_sd`` times a standard normal one, which
     is a hash of its name and which it shares with the strands of its line within
@@ -1927,7 +1981,8 @@ def _pieces(
     wide = 1.0 + rule.foot * np.exp(-from_wall / rule.foot_mm)
     if outside is not None:
         near_edge = np.maximum(outside(x, y), 0.0) / rule.edge_lumen_mm
-        wide = np.maximum(wide, 1.0 + rule.edge_lumen * np.exp(-(near_edge**2)))
+        at_the_edge = 1.0 + rule.edge_lumen * np.exp(-(near_edge**2))
+        wide = np.maximum(wide, at_the_edge) if rule.edge_lumen >= 0.0 else wide * at_the_edge
     found = dict(
         radius=0.5 * lumen * rule.lumen * own * wide,
         kind=np.full(len(a), _CAPILLARY, np.int64),
@@ -2083,6 +2138,8 @@ def lay(
     can_dive: Field | None = None,
     warp: Field | None = None,
     rise: bool = False,
+    thins: Field | None = None,
+    beyond: Banks | None = None,
 ) -> beds.Bed:
     """Lay the bed ``bed`` of an eye in lines.
 
@@ -2100,7 +2157,13 @@ def lay(
     ``warp(x, y)`` the share of the waviness of the tissue that a node takes there.
     ``rise`` says that a bed lies above to which lines can rise: every end in the open that
     has no bed below is then a row of ``rises``, and whoever lays the bed ties it to what is
-    near above, or it ends blind.
+    near above, or it ends blind. ``thins(x, y)`` says where the bed thins out with what is
+    asked of it. Lines lie no farther from each other than the greater of the two distances
+    ``between``; where they would have to, so many of them are left out there that what is
+    left holds what is asked, whatever their length. Without it none are. ``beyond`` are
+    vessels that say something of the directions of the lines, as the ``banks`` do, and on
+    which none stands: those that lie outside a box that does not hold all from which the
+    lines in it take their directions.
 
     ``banks`` are the vessels on which the lines stand, and ``places`` the same nodes as the
     places of the bed: one for each bank, in their order. Of the places are read ``what`` a
@@ -2136,6 +2199,11 @@ def lay(
         raise ValueError(
             f"The banks of a bed in lines are a lines.Banks; got {type(banks).__name__}."
         )
+    if beyond is not None and not isinstance(beyond, Banks):
+        raise ValueError(
+            "The vessels beyond the box of a bed in lines are a lines.Banks, or None; got "
+            f"{type(beyond).__name__}."
+        )
     if not 0.0 < as_float(lumen) < math.inf:
         raise ValueError(
             "The capillary lumen of an eye is one finite number above 0 mm; got "
@@ -2147,19 +2215,24 @@ def lay(
     outside = _checked_function(outside, "outside", False, True)
     can_dive = _checked_function(can_dive, "can_dive", True, True)
     warp = _checked_function(warp, "warp", False, True)
+    thins = _checked_function(thins, "thins", True, True)
     places = _checked_places(places, banks)
     coarse, fine = _lattices(box, float(rule.cell))
     bed_key = tissue.hash_u64(key, tissue.STREAMS["bed"], bed)
     with np.errstate(all="ignore"):
         walls = _Walls(banks, np.ones(len(banks.x), dtype=bool))
-        guides = banks.taken(
-            (banks.vtype > 0) & (banks.radius >= 0.5 * lumen * rule.way_lumen)
+        guides = banks if beyond is None else banks.and_those(beyond)
+        guides = guides.taken(
+            (guides.vtype > 0) & (guides.radius >= 0.5 * lumen * rule.way_lumen)
         )
         lines = _found_lines(
             bed_key, coarse, fine, length, stands, banks, walls, guides, outside, rule
         )
         _without_the_short(lines, rule.shortest)
-        left_out = _without_the_left_out(lines, bed_key, rule.left_out, rule.left_out_most)
+        too_close = _too_close(bed_key, lines, length, thins, rule)
+        left_out = _without_the_left_out(
+            lines, bed_key, rule.left_out, rule.left_out_most, too_close
+        )
         _eased(lines, rule.ease_rounds, rule.ease)
         _thinned(lines, bed_key, rule.piece)
         below = np.ones(len(lines.x), dtype=bool)

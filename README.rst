@@ -193,7 +193,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (78
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (403 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (405 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table, and the side trees, the
   crowns and the lines of the other kind of field). The growth of the eye reads neither; they take
   effect where ``vessel_network_observer.capillary_fields`` lists a field.
@@ -261,9 +261,11 @@ What a field is, and what it is not:
   the feet of the venules that drain it. This is what ``octa_dataset`` and the shipped
   specification ask for. The first such field of an eye takes one to two minutes, in which its
   trees are grown once for all its fields. The numbers of its trees and of its superficial bed
-  were chosen against five published pictures of the superficial slab, 3 mm at the fovea; those of
-  the two deeper beds are choices, and nobody has looked at pictures of them
-  (`docs/model.md <docs/model.md>`__, 12.15).
+  were chosen against five published pictures of the superficial slab, 3 mm at the fovea, and
+  those of the two deeper beds by a search over the settings of the deep bed and of the camera
+  together, on numbers of four published pictures of the deep slab of one device, and then by
+  readers, AI vision models, who put versions of three eyes in the order of their likeness to
+  these (`docs/model.md <docs/model.md>`__, 12.15).
 - **Nothing is drawn from a random generator.** Every choice is a hash of the eye and of a place
   in its tissue, so the eye of a seed stays the eye it was, and the same place of an eye holds the
   same capillaries in every field that holds it, as far as that was measured: a field is built
@@ -293,7 +295,7 @@ the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avas
 capillaries, where each bed lies and how much of it is asked for, and the depth of a drawn
 vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the pressures of
 a network), ``interchange`` (the files of a network and the rules that make a network of them),
-``bed_params`` (the 403 parameters of the beds), ``wiring`` (what a field draws of the node table,
+``bed_params`` (the 405 parameters of the beds), ``wiring`` (what a field draws of the node table,
 and which beds the end of a tree feeds or drains), ``fields`` (what the beds read of an eye in one
 box), ``beds`` (the growth of one bed), ``side_trees`` (the side trees of the drawn vessels of an
 eye), ``crowns`` (the small venule trees by which a deep bed in lines drains), ``lines`` (a bed in
@@ -333,28 +335,30 @@ of every scene with its capillary beds and scans it::
   (vivarium_eye_vessels) :~$ octa_dataset scans --eyes 0-9
 
 That is a whole command. It grows ten eyes with side trees and writes, for the field of 3 mm at
-the fovea of each, a scan under the preset ``plex_3mm_matched`` with its labels and with the
-truth in depth, in the directory ``scans``. The numbers of that preset and those of the side
-trees were chosen together, outside the package, so that pictures of the superficial and of the
-deep slab come near to published ones of a PLEX Elite 9000, five of each. Readers that were AI
-vision models, not graders and not ophthalmologists, said of superficial pictures with an earlier
-state of these numbers which are real. Shown alone, 3 of 6 of them were called real, and 5 of 6
-published ones; side by side the two kinds were told apart. No reader has seen its deeper slabs,
-other fields or a picture with the numbers as they are now
-(`docs/validation.md <docs/validation.md>`__, section 7.9). Of the other presets, one was
-measured against the scans of a public set as it stands (section 7.8 there), and none is fitted;
-no rule of a label is calibrated. No command and no test of the package repeats either
-comparison. What is there, in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
+the fovea of each, a scan under the preset ``plex_3mm_matched`` with its labels and with the truth
+in depth, in the directory ``scans``. The numbers of that preset and those of the side trees were
+chosen together, outside the package, so that pictures of the superficial and of the deep slab
+come near to published ones of a PLEX Elite 9000, five of the superficial and four of the deep
+slab. Readers that were AI vision models, not graders and not ophthalmologists, said of ten
+pictures side by side which are real, in the last tests of eyes on which no number was chosen. Of
+the superficial slab they called 29 of 36 simulated pictures real and 6 of 24 published ones: they
+still see two kinds, and most of them took the simulated kind for the real one. Of the deep slab
+all 60 calls were right. No reader has seen other fields
+(`docs/validation.md <docs/validation.md>`__, section 7.9). Of the other presets, one was measured
+against the scans of a public set as it stands (section 7.8 there), and none is fitted; no rule of
+a label is calibrated. No command and no test of the package repeats either comparison. What is
+there, in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
 
 - ``octa.presets``: seven presets, each a device as numbers with the source of every number
   (``EVIDENCE``): AngioVue, Triton and PLEX Elite, each at 3 and at 6 mm, and
-  ``plex_3mm_matched``, the PLEX Elite at 3 mm with 35 numbers set anew, nearly all of them by
-  the searches above, and with four rules of the chain on that are off in the others, a drift of
-  the eye from one line of a scan to the next among them (`docs/model.md <docs/model.md>`__,
-  section 13.3). Its superficial and its deep slab leave tissue between them that neither shows
-  (section 13.10 there). **No preset is fitted on a set of scans**: the numbers are published
-  values, assumptions and start values. Three of the seven carry a notice of their own
-  (`Licences`_).
+  ``plex_3mm_matched``, the PLEX Elite at 3 mm with 39 numbers set anew, nearly all of them by
+  searches outside the package, and with six rules of the chain on that are off in the others,
+  among them a drift of the eye from one line of a scan to the next and a deep slab that is dimmer
+  where the scan shows a vessel above it (`docs/model.md <docs/model.md>`__, sections 13.3 and
+  13.5). At the fovea its superficial and its deep slab leave tissue between them that neither
+  shows, and about the nerve head they overlap (section 13.10 there). **No preset is fitted on a
+  set of scans**: the numbers are published values, assumptions and start values. Three of the
+  seven carry a notice of their own (`Licences`_).
 - ``octa.surfaces`` and ``octa.scene``: the surfaces between the layers of a retina, and the
   scene of a network for a preset: its A-scans, the lumen of every vessel in depth cells of
   5 um, the slabs that the device cuts, and the share of its full signal that each vessel gives
@@ -362,14 +366,15 @@ comparison. What is there, in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_v
 - ``octa.randomise``: the settings of a single scan (``Acquisition``) and a randomiser that
   draws them for training data (``draw``), by which a seed is the same scan at every amount of
   randomisation.
-- ``octa.acquire``, with ``octa.compose`` and ``octa.motion``: one scan of a scene. The chain
-  has the beam, the law by which a vessel that fills a part of the beam gives a part of the
-  signal, speckle, the projection of every slab, the copies that vessels leave in the slabs
-  below them and their removal, the reflectance of a scan (signal strength, tilt, vignette,
-  shadows), the static noise of the tissue, what the movement of the eye leaves (B-scans that
-  were taken beside their place, one after the other where a preset has a drift, bright and
-  dark lines, blinks) and the display of the device. ``acquire(scene, seed)`` gives the
-  nominal scan of a device, and the record of the shot says what acted where.
+- ``octa.acquire``, with ``octa.compose`` and ``octa.motion``: one scan of a scene. The chain has
+  the beam, the law by which a vessel that fills a part of the beam gives a part of the signal,
+  speckle, the projection of every slab, the copies that vessels leave in the slabs below them,
+  their removal, what a slab can lose with them and the grey that this can leave, the reflectance
+  of a scan (signal strength, tilt, vignette, shadows), the static noise of the tissue, what the
+  movement of the eye leaves (B-scans that were taken beside their place, one after the other
+  where a preset has a drift, bright and dark lines, blinks) and the display of the device.
+  ``acquire(scene, seed)`` gives the nominal scan of a device, and the record of the shot says
+  what acted where.
 - ``octa.labels``: the labels of a shot. They are drawn from the network, never detected in
   the picture, and lie where the scan acquired what they mark: the lumen, the kind and the bed
   of the vessels, their centre lines, the avascular zone, the most that the scan can show of a
@@ -451,8 +456,8 @@ An eye that the command grows is scanned without a solved flow, so that every ve
 full signal, and ``--flow`` is for networks that are given. The data set says which of its
 scenes have a network with side trees, in the column ``side_trees`` of its scans and in its
 README, with what is known of such networks and of pictures of them. One eye (``octa_dataset
-scans --eyes 12``) took 125 seconds, 95 of them for its network, and 0.7 GB on a four-core
-machine that other jobs shared, and wrote 18.7 MB.
+scans --eyes 12``) took 130 seconds, 101 of them for its network, and 0.7 GB on a four-core
+machine that other jobs shared, and wrote 16.8 MB.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
 what it assumes, and `docs/validation.md <docs/validation.md>`__, section 7, how it is tested.
@@ -538,22 +543,21 @@ had cost about one eye in a hundred a part of its venous tree; none of the eyes 
 was such an eye, and every other eye has the vessels that it had. The evidence, with every
 number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
-No human grader has judged the capillary beds. The superficial bed **with side trees** was chosen
-against five published OCT angiograms, and what AI vision models said of its pictures is told
-above (`An OCTA instrument: what is there`_). What they name against them, most often first: fine
-vessels as short strokes that lie parallel, larger vessels that thin steadily towards the fovea
-and have rough walls, too many branches of middle size, and a rim of the avascular zone that is
-too bright and angular. Since those pictures were made the drawn vessels of such a field have been
-turned, so that some run round the fovea, and its two deeper beds have been laid in lines; nobody
-has looked at pictures of these beds. Beds **without side trees** were measured on networks:
-fields of eight eyes, row by row, and some rows read outside their tolerance. A field draws fewer
-arterioles and venules than graders label on angiograms (2.7 mm of labelled vessel per mm^2 where
-the graders of ROSE-O drew 4.4, and 8 crossings of an artery and a vein where 17 are marked), the
-meshes are less closed than measured, lumens run through each other in places, the bed of the
-nerve fibre layer is a first rule of long parallel capillaries, and the blood that can be solved
-for a field is not the blood of an eye. `docs/model.md <docs/model.md>`__, section 10, lists the
-differences of both, and `docs/validation.md <docs/validation.md>`__, sections 3.9 and 7.8, has
-every row.
+No human grader has judged the capillary beds. The beds **with side trees** were chosen against
+published OCT angiograms, five of the superficial and four of the deep slab, and what AI vision
+models said of their pictures is told above (`An OCTA instrument: what is there`_). What readers
+name first against a deep picture is the places where its vessels gather: stars of a few straight
+and bright arms, where real ones have more and thinner vessels that bend and join in steps. In a
+superficial one fine vessels of one brightness lie side by side over 0.3 to 0.5 mm, and larger
+ones have rough walls and thin steadily towards the fovea. Beds **without side trees** were
+measured on networks: fields of eight eyes, row by row, and some rows read outside their
+tolerance. A field draws fewer arterioles and venules than graders label on angiograms (2.7 mm of
+labelled vessel per mm^2 where the graders of ROSE-O drew 4.4, and 8 crossings of an artery and a
+vein where 17 are marked), the meshes are less closed than measured, lumens run through each other
+in places, the bed of the nerve fibre layer is a first rule of long parallel capillaries, and the
+blood that can be solved for a field is not the blood of an eye. `docs/model.md
+<docs/model.md>`__, section 10, lists the differences of both, and `docs/validation.md
+<docs/validation.md>`__, sections 3.9 and 7.8, has every row.
 
 Data of real eyes and their terms
 ---------------------------------
@@ -580,28 +584,28 @@ Real data from several sources are used with this package, and their terms diffe
   - network weights trained or fine-tuned on ROSE are not distributed;
   - commercial use, by anyone, needs the permission of the dataset's authors.
 
-- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device
-  presets, of the randomiser and of the label rules are published values, assumptions and
-  start values, and some of the start values were fitted on, or read from, the exports of real
-  devices and the labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019; CC BY-NC
-  4.0), AROMA (CC BY 4.0), the control eyes of a study on Edmond (CC0 1.0), UT-FSOCTA (free
-  for non-commercial scientific research), the traced regions of Giarratano et al. 2020 (CC BY
-  4.0) and OCTA-500 (Li et al. 2024; Creative Commons Attribution, by the page of the set at
-  its host). Those of ``plex_3mm_matched``, and those of the side trees and lines of the capillary
-  beds, were matched to numbers of published pictures, one of the superficial and one of the deep
-  slab in each of five articles under CC BY 4.0 (Sacconi et al. 2020, Singer et al. 2020,
-  Terheyden et al. 2020, Kawai et al. 2021, Zheng et al. 2026). The package holds numbers of them
-  and no picture, cites each where its number stands (``EVIDENCE`` and ``RANDOMISER_EVIDENCE`` of
-  ``octa.presets``, ``octa.randomise.EVIDENCE``, ``octa.labels.POLICY_EVIDENCE``) and
-  downloads none of them. The presets whose numbers rest on OCTAGON or on UT-FSOCTA carry a
-  notice of their own (`Licences`_). Numbers that were measured on a whole label set, its test
-  part included, are marked as start values that are to be measured again on the training
-  part: those of ``angiovue_3mm`` and of the presets that carry them, which rest on all 39
-  scans of ROSE-1, nine of which are its test folder, and four numbers of the label rules.
-  Until they are, a method that was trained on renderings of such a preset, or on such a
-  label, has not left that test part unseen, and a result on it is not to be reported as if it
-  had; the ``README.md`` of every data set names the numbers of its run of which this holds.
-  `docs/validation.md <docs/validation.md>`__, section 1, has the records and their terms.
+- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device presets,
+  of the randomiser and of the label rules are published values, assumptions and start values, and
+  some of the start values were fitted on, or read from, the exports of real devices and the
+  labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019; CC BY-NC 4.0), AROMA (CC BY
+  4.0), the control eyes of a study on Edmond (CC0 1.0), UT-FSOCTA (free for non-commercial
+  scientific research), the traced regions of Giarratano et al. 2020 (CC BY 4.0) and OCTA-500 (Li
+  et al. 2024; Creative Commons Attribution, by the page of the set at its host). Those of
+  ``plex_3mm_matched``, and those of the side trees and lines of the capillary beds, were matched
+  to numbers of published pictures, five of the superficial and four of the deep slab, from five
+  articles under CC BY 4.0 (Sacconi et al. 2020, Singer et al. 2020, Terheyden et al. 2020, Kawai
+  et al. 2021, Zheng et al. 2026). The package holds numbers of them and no picture, cites each
+  where its number stands (``EVIDENCE`` and ``RANDOMISER_EVIDENCE`` of ``octa.presets``,
+  ``octa.randomise.EVIDENCE``, ``octa.labels.POLICY_EVIDENCE``) and downloads none of them. The
+  presets whose numbers rest on OCTAGON or on UT-FSOCTA carry a notice of their own (`Licences`_).
+  Numbers that were measured on a whole label set, its test part included, are marked as start
+  values that are to be measured again on the training part: those of ``angiovue_3mm`` and of the
+  presets that carry them, which rest on all 39 scans of ROSE-1, nine of which are its test
+  folder, and four numbers of the label rules. Until they are, a method that was trained on
+  renderings of such a preset, or on such a label, has not left that test part unseen, and a
+  result on it is not to be reported as if it had; the ``README.md`` of every data set names the
+  numbers of its run of which this holds. `docs/validation.md <docs/validation.md>`__, section 1,
+  has the records and their terms.
 
 Licences
 --------
@@ -662,7 +666,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5657
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5749
 tests are skipped and the others pass. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field
@@ -677,15 +681,15 @@ One more, which looks for copies of cached files in the repository, is skipped w
 directory holds no data set; no test needs a real OCTA picture. The Python lines of this page
 are run by a test as they are written.
 
-As one process the tests of everything but the OCTA instrument take 2.8 GB of memory where
-every data set is cached: the fields of the capillary beds that the tests share stay in the
-process while the tests that measure the real labels take theirs, and handing back to the system
-what a test file has freed does not lower that peak. With nothing in the cache, as the build on
-GitHub runs them, all tests as one process held 2.4 GB in one run. As the three processes below,
-one after the other, each stays under 2 GB. The largest that a test starts holds a scene of the
-OCTA instrument at the largest pattern that its data set command takes, of an eye with side trees:
-1,835 MB of the 2,048 MB that the test allows. The second command leaves out the two files of the
-measures of the instrument, which the first runs::
+As one process the tests of everything but the OCTA instrument take 2.8 GB of memory where every
+data set is cached: the fields of the capillary beds that the tests share stay in the process
+while the tests that measure the real labels take theirs, and handing back to the system what a
+test file has freed does not lower that peak. With nothing in the cache, as the build on GitHub
+runs them, all tests as one process held 2.4 GB in one run. As the three processes below, one
+after the other, each stays under 2 GB. The largest that a test starts holds a scene of the OCTA
+instrument at the largest pattern that its data set command takes, of an eye with side trees:
+1,832 to 1,862 MB in five runs, of the 2,048 MB that the test allows. The second command leaves
+out the two files of the measures of the instrument, which the first runs::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
   (vivarium_eye_vessels) :~$ pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py

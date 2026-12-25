@@ -437,6 +437,43 @@ def test_what_says_nothing_of_a_direction() -> None:
         assert abs(math.remainder(angle - across, 180.0)) < 4.0 and agree > 0.8
 
 
+def test_a_vessel_beyond_the_box_says_a_direction_and_no_line_stands_on_it() -> None:
+    """A box need not hold every vessel from which its lines take their directions. One that a
+    bed is told beside its banks (``beyond``) says what a bank says: a vein above the box gives
+    the lines that it gives as a bank on which none can stand, piece for piece, and without it
+    they run otherwise. A thin one says nothing, as a bank says nothing. Where such a vessel
+    runs through the box the lines have its direction, but none is cut at it and none stands on
+    it."""
+    rule = numbers(**STRICT)
+    above = banks_of(Vessel(VEIN, 0.012, (-0.5, 0.95), (2.1, 0.95)))
+    beside = banks_of(Vessel(ARTERY, 0.012, (0.2, -0.1), (0.2, 0.9)))
+    nothing = as_pieces(laid(beside, rule))
+    of_both = as_pieces(laid(beside.and_those(above), rule))
+    assert as_pieces(laid(beside, rule, beyond=above)) == of_both != nothing
+    assert len(of_both - nothing) > 0.2 * len(of_both)
+    thin = dataclasses.replace(above, radius=np.full(len(above.x), 0.0061))
+    for says_nothing in (thin, banks_of(), None):
+        assert as_pieces(laid(beside, rule, beyond=says_nothing)) == nothing
+
+    through = banks_of(HIGH_VEIN)
+    bed, as_a_bank = laid(beside, rule, beyond=through), laid(beside.and_those(through), rule)
+    assert not (feet_of(bed)[1] >= len(beside.x)).any() and len(bed.place_node) == len(
+        beside.x
+    )
+    assert (feet_of(as_a_bank)[1] >= len(beside.x)).sum() > 10
+    near = np.abs(lines_of(bed).y - 0.6) < 0.012
+    assert near.sum() > 5 and not (np.abs(lines_of(as_a_bank).y - 0.6) < 0.012).any()
+    found, other = (as_pieces(one) for one in (bed, as_a_bank))
+    assert len(found & other) > 0.3 * len(other)
+
+    # the banks with others behind them: every node keeps the one before it
+    parent = beside.and_those(above).parent
+    assert np.array_equal(parent[: len(beside.x)], beside.parent)
+    hangs = above.parent >= 0
+    assert np.array_equal(parent[len(beside.x) :][hangs] - len(beside.x), above.parent[hangs])
+    assert (parent[len(beside.x) :][~hangs] == -1).all() and (~hangs).sum() == 1
+
+
 @pytest.mark.parametrize("kind", (ARTERY, VEIN))
 def test_the_direction_at_a_wall_and_ahead_of_a_tip(kind: int) -> None:
     """The direction of the lines about a vessel that stands alone, asked of the step that
@@ -1475,6 +1512,79 @@ def test_a_share_of_the_lines_between_two_junctions_is_left_out(longest: float) 
     }
     assert as_pieces(left) == expected
     assert left.counts["left_out"] == int(goes.sum()) and found.counts["left_out"] == 0
+
+
+def asked_less_and_less(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """From 24 mm per mm^2 at the left border of a box of 3.2 mm to 1.6 at the right one: 1.19
+    over 0.13 mm, the greatest distance of the lines of the tests, is 9.2, at x = 2.12."""
+    return 24.0 - 7.0 * x
+
+
+def on_the_right(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    return x > 1.8
+
+
+def test_where_a_bed_thins_out_the_lines_that_lie_too_close_are_left_out() -> None:
+    """Lines lie no farther from each other than the greater of ``between``, so where less is
+    asked than they hold at that distance they hold too much. Where a bed is told that it thins
+    out (``thins``) a line between two junctions goes there with the share by which it lies too
+    close: 1 less that distance over the one that the length asked for would have, ``amount``
+    over it and uneven by the noise of the distances, in the mean over its pieces. The hash is
+    that of the lines that are left out anyway, and how long a line is does not count. What is
+    left is as it was; and a bed that is told nothing, or that is asked for more than that
+    everywhere, loses no line by it.
+
+    So what stands follows what is asked: of the length that a bed without the rule has, what is
+    left goes with the length that is asked for."""
+    rule = numbers(**dict(AS_FOUND, uneven=0.3, left_out=0.05, left_out_most=0.06))
+    of_all = numbers(**dict(AS_FOUND, uneven=0.3))
+    told = dict(length=asked_less_and_less, box=(0.0, 3.2, 0.0, 3.2))
+    found = laid(banks_of(), of_all, **told)
+    at, a, b, stands = graph_of(found)
+    strand, count, _, _, _ = beds.chains(len(at), a, b, stands)
+    x, y = (0.5 * (at[a] + at[b])).T
+    waves = tissue.waves(
+        BED_KEY, tissue.STREAMS["line_patch"], rule.uneven_lengths, component=0
+    )
+    patch = np.clip(tissue.noise(np.stack([x, y], axis=-1), waves), -2.0, 2.0)
+    apart = 1.19 / np.maximum(asked_less_and_less(x, y), 1e-3) * np.exp(0.3 * patch)
+    too_close = np.where(on_the_right(x, y), np.maximum(1.0 - 0.130 / apart, 0.0), 0.0)
+    share = np.bincount(strand, weights=too_close) / np.bincount(strand)
+    stream = tissue.STREAMS["line_left_out"]
+    name = tissue.hash_u64(BED_KEY, stream, *tissue.cell_names(x, y))
+    least = np.array([name[strand == one].min() for one in range(count)], dtype=np.uint64)
+    chance = tissue.hash01(least, stream, 1)
+    long = np.bincount(strand, weights=np.hypot(*(at[a] - at[b]).T))
+    anyway = (chance < 0.05) & (long <= 0.06)
+    goes = anyway | (chance < share)
+    assert (goes & ~anyway & (long > 0.06)).sum() > 25 and anyway.sum() > 5
+
+    left = laid(banks_of(), rule, thins=on_the_right, **told)
+    place = list(map(tuple, at.tolist()))
+    expected = {
+        (min(place[one], place[two]), max(place[one], place[two]))
+        for one, two, out in zip(a.tolist(), b.tolist(), goes[strand].tolist())
+        if not out
+    }
+    assert as_pieces(left) == expected
+    assert left.counts["left_out"] == int(goes.sum())
+    for thins in (None, nowhere):
+        assert laid(banks_of(), rule, thins=thins, **told).counts["left_out"] == anyway.sum()
+    enough = dict(told, length=even(24.0))
+    assert digest(laid(banks_of(), rule, thins=everywhere, **enough)) == digest(
+        laid(banks_of(), rule, **enough)
+    )
+
+    # what is left of the length, by what is asked: all of it at 9.2 mm per mm^2, uneven
+    # distances apart, and in proportion less below
+    remains = np.bincount(strand, weights=np.hypot(*(at[a] - at[b]).T)) * ~goes
+    middle = np.bincount(strand, weights=x) / np.bincount(strand)
+    for begins, ends in ((2.1, 2.5), (2.5, 2.9), (2.8, 3.2)):
+        some = (middle >= begins) & (middle < ends)
+        asked = asked_less_and_less(np.array([0.5 * (begins + ends)]), np.zeros(1))[0]
+        assert remains[some].sum() / long[some].sum() == pytest.approx(
+            asked / 9.15, abs=0.13
+        ), begins
 
 
 def test_the_lines_are_eased() -> None:
@@ -2655,6 +2765,24 @@ def test_the_names_and_the_lumens_of_a_bed_in_lines(tissue_bed: beds.Bed) -> Non
     assert 1.2 < share < 1.1 / 0.9 * (1.0 + rule.edge_lumen) + 1e-9
 
 
+def test_lines_can_be_narrower_at_the_inner_edge(tissue_bed: beds.Bed) -> None:
+    """With an ``edge_lumen`` below 0 the lines run as they do, and the lumen of a piece is
+    what it is in the open or at a wall times a factor that is so much less than 1 at the
+    inner edge and comes back over ``edge_lumen_mm``: a vessel does not make up for the edge.
+    The pieces of the ring and the links keep theirs."""
+    in_the_open = bed_of_the_tissue(rule=numbers(edge_lumen=0.0))
+    narrower = bed_of_the_tissue(rule=numbers(edge_lumen=-0.35, edge_lumen_mm=0.16))
+    for name in ("x", "y", "a", "b", "name", "strand"):
+        assert np.array_equal(getattr(narrower, name), getattr(tissue_bed, name)), name
+    x = 0.5 * (narrower.x[narrower.a] + narrower.x[narrower.b])
+    y = 0.5 * (narrower.y[narrower.a] + narrower.y[narrower.b])
+    off = np.maximum(outside_a_circle(x, y), 0.0) / 0.16
+    share = narrower.radius[RING:] / in_the_open.radius[RING:]
+    np.testing.assert_allclose(share, (1.0 - 0.35 * np.exp(-(off**2)))[RING:], rtol=1e-12)
+    assert np.array_equal(narrower.radius[:RING], in_the_open.radius[:RING])
+    assert (share < 0.7).sum() > 50 and (share > 0.999).sum() > 50
+
+
 def on_one_line(bed: beds.Bed) -> tuple[np.ndarray, list[dict[int, float]], np.ndarray]:
     """The strands of a bed as one after the other finds them by hand: the strand of every
     piece; for every strand how far (mm, from middle to middle) along its line the strands lie
@@ -3399,7 +3527,8 @@ def test_every_number_of_the_pattern_acts() -> None:
 
 # What a number of the pattern may be, stated a second time: whole numbers from and to;
 # numbers that have to be above 0; shares from 0 to 1; numbers with a greatest of their own;
-# every other number is 0 or more, but for the level of a ridge, which may be below 0.
+# every other number is 0 or more, but for the level of a ridge, which may be below 0, and for
+# what a line is wider at the inner edge, which may be as low as -0.9.
 WHOLE_NUMBERS = dict(directions=(1, 64), ease_rounds=(0, 1000))
 ABOVE_0 = """
     cell amount edge_between edge_between_mm distance_sd direction_sd_deg steer_wall_mm
@@ -3462,6 +3591,11 @@ def test_every_number_of_the_pattern_is_refused_by_its_name(name: str) -> None:
         return
     if name == "level":
         assert numbers(level=-3.0).level == -3.0
+        return
+    if name == "edge_lumen":
+        refused(name, "at least -0.9: a line keeps a tenth of its lumen", edge_lumen=-0.901)
+        for value in (-0.9, 0.0, 3.0):
+            assert numbers(edge_lumen=value).edge_lumen == value
         return
     refused(name, "above 0" if name in ABOVE_0 else "0 or more", **{name: -1e-9})
     if name in ABOVE_0:
@@ -3656,6 +3790,10 @@ LAY_REFUSED: dict[str, tuple[dict[str, Any], str]] = {
         "^The numbers of a bed in lines are a lines.Rule, or None for the defaults; got dict",
     ),
     "places for banks": (dict(banks=beds.Places()), "are a lines.Banks; got Places"),
+    "places beyond the box": (
+        dict(beyond=beds.Places()),
+        "^The vessels beyond the box of a bed in lines are a lines.Banks, or None; got Places",
+    ),
     "banks for places": (dict(places=banks_of()), "are a beds.Places; got Banks"),
     "no places": (dict(places=beds.Places()), f"{OTHER_PLACES}: 442 banks and 0 places"),
     "places in another order": (
@@ -3696,6 +3834,10 @@ LAY_REFUSED: dict[str, tuple[dict[str, Any], str]] = {
         dict(warp=everywhere),
         f"'warp' {A_NUMBER.format('warp')}; for .* the type bool",
     ),
+    "a bed that thins by a number": (
+        dict(thins=of_the_shape(0.5)),
+        f"'thins' {A_TRUTH.format('thins')}; for .* the type float64",
+    ),
     "a box of three": (dict(box=(0.0, 1.0, 0.0)), NO_BOX),
     "a box that is none": (dict(box=None), NO_BOX),
     "a box the wrong way round": (dict(box=(1.0, 0.0, 0.0, 1.0)), NO_BOX),
@@ -3719,7 +3861,8 @@ LAY_REFUSED: dict[str, tuple[dict[str, Any], str]] = {
 @pytest.mark.parametrize("what", list(LAY_REFUSED))
 def test_what_lay_cannot_use_is_refused_by_name(what: str) -> None:
     """``lay`` refuses, with the name of the argument: numbers that are no ``Rule``, banks
-    that are no ``Banks``, places that are none or not the banks in their order, a function
+    and vessels beyond the box that are no ``Banks``, places that are none or not the banks in
+    their order, a function
     that is none or that does not give one finite number, or one truth value, for every
     place, a box that is not four finite numbers with x0 <= x1 and y0 <= y1 or whose lattice
     has more than 2^24 cells, and a capillary lumen that is none."""
@@ -3814,15 +3957,17 @@ def test_what_the_module_gives_to_others_and_how_it_is_written() -> None:
 def test_every_hash_of_the_module_is_asked_under_a_stream_of_its_own() -> None:
     """Every random number of a bed in lines is a hash under one of the streams of such beds,
     each of which stands in the source once, but for the rank of a node, which is asked for
-    two uses that differ in one number; or it belongs to the key of the bed or to the lumen
-    of a piece, as in a bed that is grown. None is asked with ``any_stream``."""
+    two uses that differ in one number, and for the noise of the distances, which is one noise
+    asked of cells and, where a bed thins out, of pieces; or it belongs to the key of the bed or
+    to the lumen of a piece, as in a bed that is grown. None is asked with ``any_stream``."""
     text = Path(lines.__file__).read_text(encoding="utf-8")
     of_lines = {name for name in tissue.STREAMS if name.startswith("line_")}
     named = re.findall(r'"(line_\w+|lumen|bed)"', text)
     # two of these words are names of arguments or of numbers as well
     count = {name: named.count(name) for name in set(named)}
     assert set(count) == of_lines | {"lumen", "bed"}
-    assert {name for name in of_lines if count[name] != 1} == {"line_rank"}
+    assert {name for name in of_lines if count[name] != 1} == {"line_rank", "line_patch"}
     assert count["line_rank"] == 2 and text.count("np.int64(1)") == 2
+    assert count["line_patch"] == 2 and text.count('"line_patch", rule.uneven_lengths') == 2
     assert text.count('tissue.STREAMS["lumen"]') == text.count('tissue.STREAMS["bed"]') == 1
     assert "any_stream" not in text

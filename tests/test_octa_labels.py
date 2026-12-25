@@ -132,7 +132,7 @@ from vivarium_eye_vessels.octa.labels import (
     Policy,
     labels,
 )
-from vivarium_eye_vessels.octa.presets import Preset, plateau_gain, preset
+from vivarium_eye_vessels.octa.presets import Preset, SlabRule, plateau_gain, preset
 from vivarium_eye_vessels.octa.randomise import QUIET, Acquisition
 from vivarium_eye_vessels.octa.scene import Scene, build_scene, legacy_network
 from vivarium_eye_vessels.octa.surfaces import SURFACES, Surfaces, flat, from_layer_grid
@@ -1321,6 +1321,61 @@ def test_a_vessel_is_on_the_lines_of_the_slabs_that_its_lumen_reaches() -> None:
     assert (found["lumen_superficial"][:40, :40] > 0).any() and not found[
         "lumen_superficial"
     ][:40, 62:].any()
+
+
+def test_no_vessel_is_on_a_line_of_a_slab_where_the_slab_has_no_depth_cell() -> None:
+    """A slab of one's own whose two bounds cross in the field, as the tissue between the two
+    single slabs of the matched preset does beside the nerve head: its top sinks from left to
+    right and passes its bottom in the right third of the picture. Beyond that place no depth
+    cell belongs to it, which the test counts from the two bounds by itself. Two level
+    arterioles run through the field, one through the slab in the left half of the picture and
+    one at the depth at which the bounds cross, whose lumen lies about the top of the slab all
+    the way to the right. The label of the centre lines, and that of a policy that does not ask
+    whether the slab shows a vessel, mark neither where the slab holds no cell, but for the end
+    of a line that comes from the A-scan beside. So does the label of the lumen, which is made
+    of the cells."""
+    x = np.linspace(-1.0, 1.0, 81)
+    depths: dict[str, Any] = {
+        name: np.full((81, 81), float(depth)) for name, depth in FLAT_DEPTHS_UM.items()
+    }
+    depths["IPL_INL"] = np.broadcast_to(136.0 + 60.0 * x, (81, 81))
+    surfaces = Surfaces(depths, x, x)
+    # 18 um above the sloped border, and 15 um above a level one that lies at 140 um
+    between = SlabRule(("IPL_INL", -18.0), ("ZEISS_IPL", -15.0), removal=False, gain=1.0)
+    usual = small()
+    device = dataclasses.replace(usual, slabs={**usual.slabs, "between": between})
+    a_scan = -0.495 + 0.01 * np.arange(100)
+    centres = CELL_UM * (np.arange(80) + 0.5)
+    holds = (centres[:, None] >= 118.0 + 60.0 * a_scan) & (centres < 125.0)[:, None]
+    cells = holds.sum(axis=0)
+    empty = np.flatnonzero(cells == 0)
+    assert 20 < len(empty) < 50 and empty[0] > 50 and (np.diff(empty) == 1).all()
+
+    rows, lumen = {"through it": 25, "at the crossing": 75}, 24.0
+    depth_um = {"through it": 100.0, "at the crossing": 128.0}
+    tables = network(
+        [
+            vessel((0.0, 0.5 - (row + 0.5) / 100.0), 0.0, lumen, depth_um[name], kind=ARTERY)
+            for name, row in rows.items()
+        ]
+    )
+    made = build_scene(*tables, surfaces, device)
+    policy = Policy("between", (ARTERY, VEIN, CAPILLARY), whole=False, seen=False)
+    found = labels(made, acquire(made, 0, QUIET), policies={"policy_between": policy})
+
+    for name, row in rows.items():
+        highest, lowest = (depth_um[name] + side * lumen / 2 for side in (-1.0, 1.0))
+        of_lumen = np.arange(math.floor(highest / CELL_UM), math.floor(lowest / CELL_UM) + 1)
+        reaches = holds[of_lumen].any(axis=0)
+        assert 20 < reaches.sum() < 80 and not reaches[empty].any(), name
+        for label in ("centreline_between", "policy_between", "lumen_between"):
+            marked = (found[label][row - 3 : row + 4] > 0).any(axis=0)
+            assert marked[reaches].mean() > 0.95, (label, name)
+            assert not marked[empty[2:]].any(), (label, name)
+        # its lumen does lie on both sides of the top of the slab where no cell is held
+        top = 118.0 + 60.0 * a_scan[empty]
+        if name == "at the crossing":
+            assert ((highest < top) & (top < lowest)).sum() > 10
 
 
 # ----------------------------------------------------------------------------
@@ -4574,7 +4629,7 @@ def test_a_vessel_is_seen_from_the_level_that_hides_it_and_not_from_below() -> N
     def under(where: np.ndarray) -> dict[str, np.ndarray]:
         planted = np.where(where, ridge / 1.4, ridge / 0.7)
         with pytest.MonkeyPatch.context() as patch:
-            patch.setattr(lb, "_level", lambda scan, slab: planted.copy())
+            patch.setattr(lb, "_level", lambda scan, slab, left, grey: planted.copy())
             asked = {**records, "as_expected": as_expected}
             return labels(made, shot, ["superficial"], fine=True, policies=asked)
 

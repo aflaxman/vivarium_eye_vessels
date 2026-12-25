@@ -38,7 +38,10 @@ does not is the same tissue, because none of them touches a place of it. Its pad
 may be touched by the weak end of one of them: the pull of the deep bed round the fovea
 ends 0.70 mm outside the edge of that bed, 0.05 mm short of the 0.75. In a field with
 side trees the first of the three lines is the one that the vessels make which arrive
-at the zone (``BedFields.set_rim``), and the superficial bed has no dip.
+at the zone (``BedFields.set_rim``), and the superficial bed has no dip. There the lines of
+the two deeper beds are told the place where they begin in every box, near or far:
+parameters say how far outside the edge of their bed that is, and it can be more than those
+0.75 mm.
 
 **The lattice.** The length that is asked of a bed and the axis of a bed are read on a
 square lattice of ``axis_pitch`` at absolute coordinates: the value at a place is that
@@ -172,6 +175,13 @@ def _checked_box(box: Box) -> Box:
             f"y0 <= y1; got {box!r}."
         )
     return x0, x1, y0, y1
+
+
+def padded(box: Box) -> Box:
+    """The box on which the beds of a built box are grown: that box widened by 0.08 mm on
+    every side."""
+    x0, x1, y0, y1 = _checked_box(box)
+    return x0 - _PAD, x1 + _PAD, y0 - _PAD, y1 + _PAD
 
 
 def in_box(
@@ -572,7 +582,9 @@ def _share_from_a_line(
 
 
 @whatever_numpy_reports
-def drawn(plan: EyePlan, box: Box, params: dict[str, Any]) -> Drawn:
+def drawn(
+    plan: EyePlan, box: Box, params: dict[str, Any], also: np.ndarray | None = None
+) -> Drawn:
     """The drawn vessels of a box: the pieces of the drawn table of an eye there, with
     their depth, their crossings and their sleeves.
 
@@ -582,7 +594,9 @@ def drawn(plan: EyePlan, box: Box, params: dict[str, Any]) -> Drawn:
     drawn table both of whose rows lie in the box widened by 0.25 mm; :class:`Drawn`
     says what is returned and in which order. A segment that passes the border of the
     box with a row beyond that quarter mm is not taken, so the vessels of the box
-    itself are complete while no segment of the table is longer than 0.25 mm.
+    itself are complete while no segment of the table is longer than 0.25 mm. ``also``
+    names rows of the drawn table whose segments are taken as well, wherever their ends
+    lie: those of which whoever asks knows that something in the box stands on them.
 
     The depth of a node is ``Layers.vessel_depth`` of its place, its radius and its
     type, and more where the node passes under a vessel of the other type. Which
@@ -620,7 +634,16 @@ def drawn(plan: EyePlan, box: Box, params: dict[str, Any]) -> Drawn:
 
     # the segments of the box, by the rows at their lower ends, and its nodes
     near = in_box(box, x, y, _BEYOND_THE_BOX)
-    segments = np.flatnonzero(near & (parent >= 0) & near[np.maximum(parent, 0)])
+    taken = near & (parent >= 0) & near[np.maximum(parent, 0)]
+    if also is not None and len(also):
+        if np.min(also) < 0 or np.max(also) >= len(x) or (parent[also] < 0).any():
+            raise ValueError(
+                "The segments that the drawn vessels of a box have besides are named by rows "
+                f"of the drawn table that have a parent, of {len(x)} rows; some of those given "
+                "are none."
+            )
+        taken[also] = True
+    segments = np.flatnonzero(taken)
     above = parent[segments]
     rows = np.unique(np.r_[segments, above])
     node_of_row = np.full(len(x), -1, np.int64)
@@ -753,6 +776,13 @@ class _Lattice:
         column = np.clip(column, 0, self._columns - 1)
         row = np.clip(row, 0, self._rows - 1)
         return tuple(values[row, column] for values in self._values)
+
+    def holds(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """Which of the places ``x``, ``y`` lie in a cell of the lattice."""
+        column = np.floor(np.asarray(x) / self._pitch) - self._i0
+        row = np.floor(np.asarray(y) / self._pitch) - self._j0
+        inside = (column >= 0) & (column < self._columns)
+        return inside & (row >= 0) & (row < self._rows)
 
     def take_off(
         self,
@@ -902,8 +932,7 @@ class BedFields:
                 f"These drawn vessels were made for the box {drawn.box} and the fields "
                 f"are asked for the box {self.box}: both are made for one box."
             )
-        x0, x1, y0, y1 = self.box
-        self.padded_box: Box = (x0 - _PAD, x1 + _PAD, y0 - _PAD, y1 + _PAD)
+        self.padded_box: Box = padded(self.box)
         self._layers = plan.layers
         self._drawn = drawn
         self._key = key = tissue.seed_key(plan.seed)
@@ -984,16 +1013,39 @@ class BedFields:
         self, bed: int, x: np.ndarray | float, y: np.ndarray | float, extra: float = 0.0
     ) -> np.ndarray:
         """Whether a deeper bed can have a place of a pathway at places (bool): not
-        within 1.03 disc radii of the centre of the disc, and, where the box applies
-        the rules of the fovea, not inside the inner edge of the bed moved outward by
-        ``extra`` mm. Said of the intermediate (2) and of the deep bed (3)."""
+        within 1.03 disc radii of the centre of the disc, and not inside the inner edge
+        of the bed moved outward by ``extra`` mm. The edge is asked in every box, so the
+        answer is that of the eye also for a place outside the box. Said of the
+        intermediate (2) and of the deep bed (3)."""
         bed = _bed(bed, _DEEPER_BEDS, "Where a bed can have the place of a pathway")
         x, y, shape = _places(x, y)
         from_disc = np.hypot(x - self._disc[0], y - self._disc[1])
         there = ~(from_disc < _DISC_WITHOUT_PLACES * self._disc_radius)
-        if self.near_fovea:
-            limit = _radius(self._lines[bed], np.arctan2(y, x))
-            there &= ~(np.hypot(x, y) < limit + extra)
+        limit = _radius(self._lines[bed], np.arctan2(y, x))
+        there &= ~(np.hypot(x, y) < limit + extra)
+        return there.reshape(shape)
+
+    @whatever_numpy_reports
+    def ended(self, bed: int, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
+        """Whether a deeper bed has ended at places towards the periphery (bool): whether
+        less than ``least_length`` is asked of it there, farther from the fovea than the
+        rules of the foveal slope reach (the second number of ``foveal_reach`` of the layer
+        model). Nearer to the fovea a bed ends at its inner edge and nowhere else, however
+        little is asked of it where it begins. The length is that of :meth:`length`, read at
+        the centre of the cell of a place, but beyond the lattice of the box as well, so the
+        answer is that of the eye also for a place outside the box. Said of the intermediate
+        (2) and of the deep bed (3)."""
+        bed = _bed(bed, _DEEPER_BEDS, "Where a bed has ended")
+        x, y, shape = _places(x, y)
+        far = np.flatnonzero(np.hypot(x, y) > self._layers.params["foveal_reach"][1])
+        lattice, pitch = self._lattice("length", bed), self._p["axis_pitch"]
+        asked = lattice(x[far], y[far])[0]
+        beyond = np.flatnonzero(~lattice.holds(x[far], y[far]))
+        if len(beyond):
+            centre = (pitch * (np.floor(v[far][beyond] / pitch) + 0.5) for v in (x, y))
+            asked[beyond] = self._asked(bed, *centre)
+        there = np.zeros(len(x), dtype=bool)
+        there[far] = asked < self._p["least_length"]
         return there.reshape(shape)
 
     # ------------------------------------------------------------------ how much

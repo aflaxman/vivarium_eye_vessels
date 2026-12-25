@@ -190,40 +190,40 @@ THE_TABLE = """
     collecting_from_terminal 0.26
 
     side_trees 0
-    side_tree_knee_um 32.5
-    side_tree_knee_powers 1.03 1.39
+    side_tree_knee_um 1.0
+    side_tree_knee_powers 1.0 1.05
     side_tree_held_um 9.0 90.0
     side_tree_meander_um 12.0
     side_tree_meander_lengths 0.28 0.7
     side_tree_meander_fade 0.3
-    side_tree_away 0.12
+    side_tree_away 0.307
     side_tree_away_mm 2.0 3.6
-    side_tree_eddy 0.72
-    side_tree_eddy_mm 0.42
+    side_tree_eddy 0.557
+    side_tree_eddy_mm 0.406
     side_tree_eddy_every 0.9
     side_tree_eddy_within 2.6
-    side_tree_keep_um 19.2
+    side_tree_keep_um 25.3
     side_tree_end_apart 0.12
     side_tree_end_turn_deg 48.0
     side_tree_end_leave_deg 125.0
-    side_tree_end_twin 0.13
+    side_tree_end_twin 0.186
     side_tree_lost_taper_um 12.0
-    side_tree_taper_um 21.0 30.3
-    side_tree_zone_um 9.5
-    side_tree_zone_rise_um 42.0
+    side_tree_taper_um 23.0 26.7
+    side_tree_zone_um 11.7
+    side_tree_zone_rise_um 53.1
     side_tree_stem_taper_um 30.3
 
     side_tree_step 0.008
-    side_tree_every 0.28
-    side_tree_every_branch 0.4
+    side_tree_every 0.265
+    side_tree_every_branch 0.295
     side_tree_uneven 0.415
-    side_tree_shortest 0.06
-    side_tree_longest 0.26
-    side_tree_power 1.79
+    side_tree_shortest 0.08
+    side_tree_longest 0.367
+    side_tree_power 1.46
     side_tree_per_lumen 35.1
     side_tree_of_host 0.597
-    side_tree_leave_long 38.8
-    side_tree_leave_short 67.1
+    side_tree_leave_long 42.3
+    side_tree_leave_short 59.3
     side_tree_leave_sd 9.0
     side_tree_bend_within 0.08
     side_tree_wind 10.0
@@ -237,40 +237,40 @@ THE_TABLE = """
     side_tree_curve_short 0.05
     side_tree_even 12
     side_tree_even_long 24
-    side_tree_fork_from 0.138
+    side_tree_fork_from 0.12
     side_tree_fork_low 0.45
     side_tree_fork_high 0.8
-    side_tree_fork_deg_low 14.0
-    side_tree_fork_deg_high 34.0
+    side_tree_fork_deg_low 24.0
+    side_tree_fork_deg_high 46.7
     side_tree_generations 4
     side_tree_farthest 1.4
-    side_tree_fill_long 1.76
+    side_tree_fill_long 1.67
     side_tree_fill_short 0.406
     side_tree_fill_ratio 0.72
-    side_tree_fill_apart 0.25
+    side_tree_fill_apart 0.235
     side_tree_fill_same 1.39
-    side_tree_fill_every 0.55
+    side_tree_fill_every 0.998
     side_tree_fill_least 0.6
     side_tree_fill_per_lumen 61.2
-    side_tree_fill_farthest 0.195
+    side_tree_fill_farthest 0.21
     side_tree_fill_rounds 6
     side_tree_fill_turn 60.0
-    side_tree_fill_leave 42.8
-    side_tree_fill_reach 0.6
+    side_tree_fill_leave 72.5
+    side_tree_fill_reach 0.31
     side_tree_fill_fan 0.16
     side_tree_clear_short 0.0195
-    side_tree_clear_long 0.0315
+    side_tree_clear_long 0.0506
     side_tree_run_low 0.253
     side_tree_run_high 0.497
     side_tree_aim_from 2.2
-    side_tree_aim_deg 40.0
+    side_tree_aim_deg 0.0
     side_tree_aim_low 0.55
     side_tree_aim_high 0.95
     side_tree_aim_most 1.2
     side_tree_end_lumen 1.08
-    side_tree_beyond 0.0298
+    side_tree_beyond 0.0364
     side_tree_law 2.55
-    side_tree_widest 5.36
+    side_tree_widest 5.54
     side_tree_of_wall 0.8
     side_tree_ease 0.42
     side_tree_thin 0.0379
@@ -278,13 +278,13 @@ THE_TABLE = """
     side_tree_pull_um 16.0
     side_tree_pull_mm 0.11
 
-    side_tree_rim_ends 1.4
+    side_tree_rim_ends 0.488
     side_tree_rim_apart 0.372
-    side_tree_rim_gap 0.564
+    side_tree_rim_gap 0.782
     side_tree_rim_from_low 0.1
     side_tree_rim_from_high 1.3
     side_tree_rim_lumen 1.17
-    side_tree_rim_lumen_out 1.61
+    side_tree_rim_lumen_out 1.8
     side_tree_rim_over 0.35
     side_tree_rim_slope 0.042
     side_tree_rim_pull 0.1
@@ -295,143 +295,145 @@ THE_TABLE = """
     side_tree_rim_aside 0.6
     side_tree_rim_deepest 0.045
     side_tree_rim_taut 0.2
-    side_tree_rim_wavy 0.00903
-    side_tree_ring_lumen 0.916
+    side_tree_rim_wavy 0.003
+    side_tree_ring_lumen 1.05
     side_tree_ring_farther 0.015
-    side_tree_ring_broken 0.18
+    side_tree_ring_broken 0.0542
 
     line_cell 0.005
-    line_amount 1.16
-    line_between 0.024 0.13
-    line_uneven 0.409
-    line_uneven_lengths 0.35 0.8
-    line_edge_between 0.13
-    line_edge_between_mm 0.17
+    line_amount 0.977
+    line_between 0.024 0.2
+    line_uneven 0.125
+    line_uneven_lengths 0.368 0.84
+    line_edge_between 0.112
+    line_edge_between_mm 0.174
     line_edge_sides 1.0
-    line_distance_sd 0.332
-    line_level 0.298
-    line_direction_sd_deg 18.7
+    line_distance_sd 0.287
+    line_level -0.0148
+    line_direction_sd_deg 31.1
     line_directions 16
-    line_steer 4.5
-    line_steer_uneven 0.7
+    line_steer 3.57
+    line_steer_uneven 0.586
     line_steer_lengths 0.5 1.2
-    line_steer_wall 2.04
+    line_steer_wall 1.19
     line_steer_wall_mm 0.06
-    line_steer_edge 5.6
+    line_steer_edge 5.84
     line_sight 0.622
-    line_way_lumen 2.22
-    line_lean 1.58
+    line_way_lumen 2.21
+    line_lean 1.38
     line_lean_mm 0.0788
-    line_smooth 0.0991
-    line_wander_deg 11.3
+    line_smooth 0.177
+    line_wander_deg 8.18
     line_wander_lengths 0.5 1.1
-    line_wiggle_deg 20.0
-    line_wiggle_lengths 0.1 0.22
-    line_edge_mm 0.105
-    line_edge_level 0.2
-    line_edge_contrast 0.8
+    line_wiggle_deg 26.5
+    line_wiggle_lengths 0.106 0.234
+    line_edge_mm 0.133
+    line_edge_level 0.75
+    line_edge_contrast 0.5
     line_edge_lengths 0.35 0.8
-    line_around 0.7
+    line_around 0.735
     line_around_mm 0.639
-    line_edge_calm 0.7
-    line_edge_calm_mm 0.35
-    line_beyond_artery 0.0176
-    line_beyond_vein 0.0117
+    line_edge_calm 0.5
+    line_edge_calm_mm 0.278
+    line_beyond_artery 0.0185
+    line_beyond_vein 0.0116
     line_beyond_uneven 0.588
     line_beyond_lengths 0.4 0.9
     line_beyond_lumens 1.0
-    line_left_out 0.0224
+    line_left_out 0.00348
     line_left_out_most 0.12
     line_shortest 0.03
-    line_join_mm 0.0542
-    line_join_share 0.482
+    line_join_mm 0.045
+    line_join_share 0.908
     line_dive_every 0.35
-    line_rung_mm 0.2
+    line_rung_mm 0.0545
     line_rung_aside 2.5
     line_tip_mm 0.09
     line_tip_aside 2.0
     line_ease_rounds 30
     line_ease 0.2
     line_piece 0.0125
-    line_lumen 1.06
+    line_lumen 1.07
     line_foot 0.0816
     line_foot_mm 0.055
-    line_edge_lumen 0.18
+    line_edge_lumen 0.104
     line_edge_lumen_mm 0.2
-    line_lumen_sd 0.0435
-    line_lumen_held 0.75 1.35
-    line_lumen_along 0.15
-    line_lumen_tie 0.7
+    line_lumen_sd 0.224
+    line_lumen_held 0.6 1.7
+    line_lumen_along 0.14
+    line_lumen_tie 0.75
     line_sink 0.05
     line_waviness 0.21
 
-    middle_line_amount 1.16
+    middle_line_amount 1.7
     middle_line_edge_level 0.2
     middle_line_lean 1.0
     middle_line_dive_every 0.0
     middle_level_um 7.0
     middle_level_lengths 0.15 0.45
+    middle_edge_farther 0.13
 
-    deep_line_amount 1.4
-    deep_line_uneven 0.2
-    deep_line_edge_between 0.062
-    deep_line_edge_between_mm 0.12
-    deep_line_distance_sd 0.42
-    deep_line_level 0.12
-    deep_line_steer 2.5
-    deep_line_steer_wall 2.0
+    deep_line_amount 0.92
+    deep_line_uneven 0.12
+    deep_line_edge_between 0.105
+    deep_line_edge_between_mm 0.45
+    deep_line_distance_sd 0.27
+    deep_line_level 0.376
+    deep_line_steer 2.78
+    deep_line_steer_wall 1.93
     deep_line_way_lumen 0.7
     deep_line_sight 0.9
-    deep_line_lean 1.0
-    deep_line_smooth 0.09
-    deep_line_wander_deg 25.0
-    deep_line_wander_lengths 0.27 0.6
-    deep_line_wiggle_deg 23.0
-    deep_line_edge_level 0.3
+    deep_line_lean 1.16
+    deep_line_smooth 0.113
+    deep_line_wander_deg 19.2
+    deep_line_wander_lengths 0.292 0.65
+    deep_line_wiggle_deg 20.8
+    deep_line_edge_level 0.8
     deep_line_edge_calm 0.0
-    deep_line_around 0.25
-    deep_line_left_out 0.015
+    deep_line_around 0.438
+    deep_line_left_out 0.00451
     deep_line_left_out_most 0.0
-    deep_line_join_mm 0.065
-    deep_line_join_share 0.85
+    deep_line_join_mm 0.0476
+    deep_line_join_share 0.605
     deep_line_rung_mm 0.0
-    deep_line_tip_mm 0.08
-    deep_line_edge_lumen 0.26
-    deep_line_edge_lumen_mm 0.22
-    deep_line_lumen 0.98
-    deep_line_lumen_sd 0.28
+    deep_line_tip_mm 0.0877
+    deep_line_edge_lumen -0.35
+    deep_line_edge_lumen_mm 0.16
+    deep_line_lumen 0.87
+    deep_line_lumen_sd 0.32
     deep_line_lumen_held 0.45 1.8
-    deep_line_lumen_along 0.0
+    deep_line_lumen_along 0.1
     deep_line_lumen_tie 1.0
-    deep_edge_farther 0.06
-    deep_edge_rough 0.035
-    deep_edge_lengths 0.5 1.7
-    deep_patch_sd 0.16
-    deep_patch_lengths 0.36 0.9
+    deep_edge_farther 0.045
+    deep_edge_wide 0.13
+    deep_edge_rough 0.055
+    deep_edge_lengths 0.35 1.19
+    deep_patch_sd 0.101
+    deep_patch_lengths 0.448 1.12
 
-    crown_arms 6 10
-    crown_fans 0.3
-    crown_long 0.27
+    crown_arms 10 14
+    crown_fans 0.446
+    crown_long 0.32
     crown_spread 0.35
     crown_longest 0.48
     crown_shortest 0.045
-    crown_unequal 0.35
-    crown_trunks 0.6
-    crown_trunk 0.1 0.32
-    crown_clear 0.027
+    crown_unequal 0.1
+    crown_trunks 0.15
+    crown_trunk 0.0811 0.26
+    crown_clear 0.0302
     crown_free 0.035
-    crown_wander_deg 8.0
-    crown_bend_deg 28.0
+    crown_wander_deg 6.0
+    crown_bend_deg 18.0
     crown_outward 0.12
     crown_fork 0.3 0.7
     crown_fork_deg 22.0 42.0
-    crown_fork_again 0.6
-    crown_lumen 1.02
-    crown_more 0.55
+    crown_fork_again 0.568
+    crown_lumen 0.92
+    crown_more 0.9
     crown_more_mm 0.5
     crown_more_power 0.6
-    crown_trunk_lumen 1.75
-    crown_venule 1.6
+    crown_trunk_lumen 2.3
+    crown_venule 2.08
 
     rpc_spacing_um 46.0 0.065 30.0
     rpc_full_um 38.0
@@ -473,8 +475,8 @@ OF_THE_FIELD_WITH_SIDE_TREES = """
     side_tree_ring_farther side_tree_ring_broken
 """.split()
 OF_THE_DEEPER_BEDS_IN_LINES = """
-    middle_level_um middle_level_lengths deep_edge_farther deep_edge_rough deep_edge_lengths
-    deep_patch_sd deep_patch_lengths
+    middle_level_um middle_level_lengths middle_edge_farther deep_edge_farther deep_edge_wide
+    deep_edge_rough deep_edge_lengths deep_patch_sd deep_patch_lengths
 """.split()
 # The entries that are given in micrometres, where every other length is in mm.
 IN_MICROMETRES = """
@@ -553,7 +555,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 403
+    assert len(defaults) == 405
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]

@@ -2437,6 +2437,38 @@ def test_an_edge_is_a_polygon_that_is_read_as_a_line(
             bed_fields.edge_radius(1, np.array([0.0, refused]))
 
 
+def test_segments_that_are_named_are_taken_wherever_their_ends_lie(
+    eye: wiring.EyePlan,
+) -> None:
+    """Whoever knows that something in a box stands on a segment whose ends lie beyond the
+    quarter of a mm names its row, and the segment is taken with the others: the drawn vessels
+    are then what they would be if the rule had taken it, the rows first and then the points
+    between, in the order of the table. A row that is taken anyway changes nothing. A row that
+    is none, and one without a parent, is refused."""
+    box: Box = (0.6, 1.0, -0.4, 0.0)
+    table = eye.table
+    x, y, parent = (table[name].to_numpy() for name in ("x", "y", "parent"))
+    usual = fields.drawn(eye, box, {})
+    taken = np.unique(usual.segment)
+    near = fields.in_box(box, x, y, BEYOND_THE_BOX)
+    has_parent = parent >= 0
+    due = np.flatnonzero(near & has_parent & near[np.maximum(parent, 0)])
+    assert np.array_equal(taken, due) and len(taken) > 50
+    others = np.flatnonzero(has_parent & ~near & fields.in_box(box, x, y, 0.6))[:3]
+    more = fields.drawn(eye, box, {}, np.r_[others, taken[:5]])
+    assert np.array_equal(np.unique(more.segment), np.union1d(taken, others))
+    rows = np.unique(np.r_[more.segment, parent[more.segment]])
+    assert np.array_equal(more.row[more.row >= 0], rows)
+    assert np.array_equal(more.x[: len(rows)], x[rows])
+    for named in (None, taken, taken[:0]):
+        same = fields.drawn(eye, box, {}, named)
+        for name in ("x", "y", "depth", "a", "b", "segment"):
+            assert np.array_equal(getattr(same, name), getattr(usual, name)), name
+    for wrong in ([-1], [len(x)], np.flatnonzero(parent < 0)[:1]):
+        with pytest.raises(ValueError, match="named by rows of the drawn table that have a"):
+            fields.drawn(eye, box, {}, np.array(wrong))
+
+
 def test_a_box_applies_the_rules_of_the_fovea_when_it_comes_near_it_in_both_coordinates(
     eye: wiring.EyePlan,
 ) -> None:
@@ -2551,6 +2583,60 @@ def test_a_deeper_bed_has_a_place_outside_its_inner_edge_and_off_the_nerve_head(
         np.testing.assert_array_equal(far.exists(bed, x, y, 0.02), off_the_head)
     with pytest.raises(ValueError, match="Where a bed can have the place of a pathway"):
         far.exists(1, x, y)
+
+
+def test_where_a_deeper_bed_has_ended_is_the_same_from_every_box(eye: wiring.EyePlan) -> None:
+    """A deeper bed has ended where less than ``least_length`` is asked of it, farther from
+    the fovea than the rules of the foveal slope reach, the second number of ``foveal_reach``
+    of the layers; nearer it has not, however little is asked at its inner edge. The length is
+    that of the bed at the centre of the cell of a place, uneven from place to place, and it is
+    that of the eye also for a place that lies far outside the box that is asked. So is whether
+    a bed can have a place of a pathway somewhere, whose inner edge a box asks that lies too far
+    from the fovea to apply its rules elsewhere."""
+    layers = eye.layers
+    reach = layers.params["foveal_reach"][1]
+    assert reach == 1.5
+    beyond: Box = (-8.8, -7.4, 0.2, 1.4)
+    of_boxes = [of_a_box(eye, box)[1] for box in (FOVEA, beyond)]
+    assert of_boxes[0].near_fovea and not of_boxes[1].near_fovea
+    about = places_in((-9.6, 1.6, -1.6, 2.4), 40_000, seed=16)
+    beside = places_in(beyond, 10_000, seed=17, pad=1.0)
+    for x, y in (about, beside):
+        for bed in (2, 3):
+            centre = cell_centres(x, y)
+            asked = layers.bed_length(bed, *centre) * np.exp(
+                P["density_noise"]
+                * np.clip(
+                    noise_of("patch", P["density_lengths"], bed - 1, *centre), -2.0, 2.0
+                )
+            )
+            sure = np.abs(asked - 3.0) > 1e-9
+            due = (asked < 3.0) & (np.hypot(x, y) > reach)
+            for bed_fields in of_boxes:
+                found = bed_fields.ended(bed, x, y)
+                assert found.dtype == bool
+                np.testing.assert_array_equal(found[sure], due[sure])
+            if bed == 2 and x is about[0]:
+                assert 0.02 < due.mean() < 0.9
+            np.testing.assert_array_equal(
+                of_boxes[0].exists(bed, x, y, 0.02), of_boxes[1].exists(bed, x, y, 0.02)
+            )
+    one_place = of_boxes[1].ended(2, -9.0, 0.5)
+    assert np.shape(one_place) == () and bool(one_place) == bool(
+        of_boxes[0].ended(2, -9.0, 0.5)
+    )
+    # with a least length that no place is asked the bed ends where the rules of the slope do
+    x, y = about
+    none = {"least_length": 1e3}
+    ends = fields.BedFields(eye, fields.drawn(eye, FOVEA, none), FOVEA, none)
+    for bed in (2, 3):
+        assert np.array_equal(ends.ended(bed, x, y), np.hypot(x, y) > reach)
+    # and with none it does not end
+    drawn = fields.drawn(eye, beyond, {"least_length": 0.0})
+    never = fields.BedFields(eye, drawn, beyond, {"least_length": 0.0})
+    assert not never.ended(2, *beside).any()
+    with pytest.raises(ValueError, match="Where a bed has ended"):
+        of_boxes[0].ended(1, *beside)
 
 
 def test_the_ring_takes_little_of_the_waviness_of_the_tissue(
@@ -3313,7 +3399,7 @@ def test_the_module_reads_the_plan_the_layers_and_the_tissue_and_makes_no_genera
         for node in tree.body
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and not node.name.startswith("_")
     }
-    assert public == {"Drawn", "drawn", "BedFields", "in_box"}
+    assert public == {"Drawn", "drawn", "BedFields", "in_box", "padded"}
     methods = {
         node.name
         for holder in tree.body
@@ -3325,6 +3411,7 @@ def test_the_module_reads_the_plan_the_layers_and_the_tissue_and_makes_no_genera
         "edge_radius",
         "outside",
         "exists",
+        "ended",
         "length",
         "depth",
         "intermediate_depth",

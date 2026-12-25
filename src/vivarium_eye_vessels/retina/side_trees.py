@@ -217,18 +217,18 @@ class Rule:
 
     step: float = 0.008  # a step of a branch, which is the length of a tree piece
     # --- where branches leave
-    every: float = 0.28  # along one side of a drawn vessel of 20 um, from branch to branch
-    every_branch: float = 0.4  # the same along a branch, its two sides together
+    every: float = 0.265  # along one side of a drawn vessel of 20 um, from branch to branch
+    every_branch: float = 0.295  # the same along a branch, its two sides together
     uneven: float = 0.415  # spread of the logarithm of these two distances
     # --- how long they are planned
-    shortest: float = 0.06  # the least planned length
-    longest: float = 0.26  # and the greatest
-    power: float = 1.79  # a length is planned the less often by this power of it
+    shortest: float = 0.08  # the least planned length
+    longest: float = 0.367  # and the greatest
+    power: float = 1.46  # a length is planned the less often by this power of it
     per_lumen: float = 35.1  # the longest branch of a drawn vessel, in lumens of the vessel
     of_host: float = 0.597  # the longest of a branch, as a share of what that has left
     # --- how they run
-    leave_long: float = 38.8  # the angle to its vessel at which a longest branch leaves
-    leave_short: float = 67.1  # and at which a shortest does
+    leave_long: float = 42.3  # the angle to its vessel at which a longest branch leaves
+    leave_short: float = 59.3  # and at which a shortest does
     leave_sd: float = 9.0  # spread of that angle
     bend_within: float = 0.08  # how far from its place a branch looks for a bend; 0: not
     wind: float = 10.0  # spread of the bend that a step adds, of a shortest branch
@@ -243,55 +243,55 @@ class Rule:
     even: int = 12  # passes that draw the nodes of a branch between their neighbours
     even_long: int = 24  # the same for the filling, for ends and on the way to the centre
     # --- how they fork
-    fork_from: float = 0.138  # a branch that is planned at least so long forks
+    fork_from: float = 0.12  # a branch that is planned at least so long forks
     fork_low: float = 0.45  # the least share of its planned length at which it does
     fork_high: float = 0.80  # and the greatest
-    fork_deg_low: float = 14.0  # the least angle by which an arm turns off
-    fork_deg_high: float = 34.0  # and the greatest
+    fork_deg_low: float = 24.0  # the least angle by which an arm turns off
+    fork_deg_high: float = 46.7  # and the greatest
     generations: int = 4  # branches of this generation have none; the first leave vessels
     farthest: float = 1.4  # no node of a tree lies farther from the node that it leaves
     # --- the filling
-    fill_long: float = 1.76  # the longest planned length of the filling; 0: no filling
+    fill_long: float = 1.67  # the longest planned length of the filling; 0: no filling
     fill_short: float = 0.406  # and the shortest
     fill_ratio: float = 0.72  # from the longest length of a class to the shortest
-    fill_apart: float = 0.25  # what a branch keeps from vessels, in planned lengths
+    fill_apart: float = 0.235  # what a branch keeps from vessels, in planned lengths
     fill_same: float = 1.39  # so many times that from its kind, one over it from the other
-    fill_every: float = 0.55  # from port to port on a side, in longest lengths of the class
+    fill_every: float = 0.998  # from port to port on a side, in longest lengths of the class
     fill_least: float = 0.60  # one that stays below this share of its class goes again
     fill_per_lumen: float = 61.2  # the longest that a vessel sends, in lumens of the vessel
-    fill_farthest: float = 0.195  # a place this far from every vessel is covered; 0: none
+    fill_farthest: float = 0.21  # a place this far from every vessel is covered; 0: none
     fill_rounds: int = 6  # rounds of covering at the most
     fill_turn: float = 60.0  # the farthest from the first direction
-    fill_leave: float = 42.8  # the angle to its vessel at which such a branch leaves
-    fill_reach: float = 0.6  # share of them that may come up to a wall of the other kind
+    fill_leave: float = 72.5  # the angle to its vessel at which such a branch leaves
+    fill_reach: float = 0.31  # share of them that may come up to a wall of the other kind
     fill_fan: float = 0.16  # the two arms into which one parts at its end; 0: it does not
     # --- what branches keep from others
     clear_short: float = 0.0195  # a shortest branch
-    clear_long: float = 0.0315  # a longest one
+    clear_long: float = 0.0506  # a longest one
     # --- the ends of drawn vessels
     run_low: float = 0.253  # an end of 20 um goes on over at least so much
     run_high: float = 0.497  # and at the most
     aim_from: float = 2.2  # one that lies nearer to the middle of the centre turns to it
-    aim_deg: float = 40.0  # by so much at the most
+    aim_deg: float = 0.0  # by so much at the most
     aim_low: float = 0.55  # and goes on over at least this share of the way there
     aim_high: float = 0.95  # and at the most
     aim_most: float = 1.2  # but no farther than this
     # --- lumens
     end_lumen: float = 1.08  # capillary lumens: a branch at its end, and the thinnest tree
-    beyond: float = 0.0298  # length of tree beyond a piece from which its lumen grows
+    beyond: float = 0.0364  # length of tree beyond a piece from which its lumen grows
     law: float = 2.55  # the power of a lumen that goes as the tree beyond it
-    widest: float = 5.36  # capillary lumens: the widest tree piece
+    widest: float = 5.54  # capillary lumens: the widest tree piece
     of_wall: float = 0.80  # a branch at the side of a drawn vessel, in lumens of the vessel
     ease: float = 0.42  # over which an end goes from the lumen of its vessel to the law
     thin: float = 0.0379  # lumen per length: no vessel thins faster to its end; 0: any may
     # --- the centre
-    rim_ends: float = 1.4  # an end that lies nearer to the outline goes on to it
+    rim_ends: float = 0.488  # an end that lies nearer to the outline goes on to it
     rim_apart: float = 0.372  # but not to a place that is nearer to an arrival
-    rim_gap: float = 0.564  # the longest stretch of the outline to which nothing comes
+    rim_gap: float = 0.782  # the longest stretch of the outline to which nothing comes
     rim_from_low: float = 0.10  # a branch to such a stretch comes from at least so far
     rim_from_high: float = 1.3  # and at the most
     rim_lumen: float = 1.17  # capillary lumens: the thinnest vessel where it arrives
-    rim_lumen_out: float = 1.61  # capillary lumens: and rim_over before it
+    rim_lumen_out: float = 1.8  # capillary lumens: and rim_over before it
     rim_over: float = 0.35  # the length between the two
     rim_slope: float = 0.042  # lumen per length that a branch may be wider away from there
     rim_pull: float = 0.10  # share of the angle to its goal that a step takes back
@@ -302,7 +302,7 @@ class Rule:
     rim_aside: float = 0.60  # share of a stretch over which the goal of its branch is drawn
     rim_deepest: float = 0.045  # how far inside the outline the rim may lie
     rim_taut: float = 0.2  # share of the way from the outline to the chord of two arrivals
-    rim_wavy: float = 0.00903  # by which the rim strays
+    rim_wavy: float = 0.003  # by which the rim strays
 
     def __post_init__(self) -> None:
         _check_rule(self)

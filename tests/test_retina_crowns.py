@@ -721,6 +721,47 @@ def test_no_two_pieces_of_a_crown_cross(free: float) -> None:
         assert crossings(grown) == 0
 
 
+def of_feet_far_apart(count: int, **changed: Any) -> crowns.Crowns:
+    """The crowns of so many feet in the open, 1.1 mm from each other: none reads another."""
+    x, y = 1.1 * (np.arange(count) % 10), 1.1 * (np.arange(count) // 10)
+    names = tissue.hash_u64(KEY, CROWN, 1000 + np.arange(count))
+    return crowns.grow(names, x, y, everywhere, LUMEN, numbers(**changed))
+
+
+@pytest.mark.parametrize(
+    "changed, short",
+    [
+        (dict(clear=0.010), 0.010),
+        (dict(clear=0.012), 0.012),
+        (dict(wander_deg=20.0, arms=(9, 12)), 0.025),
+        (dict(wander_deg=40.0), 0.025),
+        (dict(wander_deg=90.0, bend_deg=180.0, clear=0.010), 0.010),
+    ],
+)
+def test_a_branch_crosses_no_other_and_not_itself_whatever_the_numbers(
+    changed: dict[str, Any], short: float
+) -> None:
+    """On the crowns of 150 feet. With a clearance of little more than a step a branch keeps so
+    near to others that a step which begins in its free stretch and ends beyond it could cross
+    one: such a step is asked as one that ends within the stretch is. And a branch that strays
+    by tens of degrees a step curls: it does not look at its last nodes, which are near it
+    however straight it runs, but it crosses none of its own pieces. With each of these numbers
+    a rule that asks a step for crossings only where it ends within the free stretch, and never
+    of its own branch, leaves pairs of pieces that cross. No node beyond the free stretch lies
+    nearer to those of others than 0.8 of the clearance."""
+    rule, grown = numbers(**changed), of_feet_far_apart(150, **changed)
+    assert rule.clear == short and (grown.parent >= 0).sum() > 8_000
+    assert crossings(grown) == 0
+    at = np.column_stack([grown.x, grown.y])
+    for nodes in branches_of(grown)[::25]:
+        begin = at[grown.parent[nodes[0]]]
+        foot = grown.foot[nodes[0]]
+        others = np.flatnonzero(grown.foot[: nodes[0]] == foot)
+        beyond = nodes[np.hypot(*(at[nodes] - begin).T) > rule.free]
+        if len(beyond):
+            assert cdist(at[beyond], at[others]).min() >= 0.8 * short - 1e-12
+
+
 ##############################################
 # The crowns of a tissue                     #
 ##############################################
@@ -833,6 +874,33 @@ def test_a_crown_follows_from_the_feet_about_it_and_from_nothing_else(
             of_a_foot(grown, foot)[0]
         )
     assert others >= 5
+
+
+def test_a_foot_of_which_no_crown_is_asked_is_known_to_the_others(
+    grown: crowns.Crowns,
+) -> None:
+    """A field asks for the crowns of the feet in its box and names the places of those outside
+    (``others``). The crowns are then those that grow among all feet, bit for bit, in whatever
+    order the others are named; none grows about these, and nothing of them is in what comes
+    back. Without a word of them some crowns are other ones."""
+    names, x, y = the_feet()
+    inside = x < 0.1
+    feet, places_of_others = np.flatnonzero(inside), np.column_stack([x, y])[~inside]
+    assert 10 < len(feet) < 30
+    asked = names[inside], x[inside], y[inside], outside_the_disc, LUMEN, numbers()
+    for told in (places_of_others, places_of_others[::-1], places_of_others.tolist()):
+        some = crowns.grow(*asked, others=told)
+        assert np.array_equal(some.x[: len(feet)], x[inside])
+        assert set(some.foot.tolist()) == set(range(len(feet)))
+        for number, foot in enumerate(feet.tolist()):
+            for one, two in zip(of_a_foot(grown, foot), of_a_foot(some, number)):
+                assert np.array_equal(one, two), foot
+    alone_in_the_box = crowns.grow(*asked)
+    assert digest(alone_in_the_box) == digest(crowns.grow(*asked, others=np.zeros((0, 2))))
+    assert digest(alone_in_the_box) != digest(crowns.grow(*asked, others=places_of_others))
+    # how far another foot can say what stands about one
+    rule = numbers()
+    assert rule.apart == 2 * rule.longest + rule.clear
 
 
 def test_a_crown_is_that_of_its_name() -> None:
@@ -1104,6 +1172,13 @@ def test_feet_that_are_none_are_refused() -> None:
             ValueError, match="The feet of crowns are given as their names and"
         ):
             crowns.grow(*given, everywhere, LUMEN, numbers())
+
+
+def test_other_feet_that_are_none_are_refused() -> None:
+    """Three numbers a place, a flat list and a place that is no finite number."""
+    for others in (np.zeros((4, 3)), np.zeros(4), [(0.0, np.nan)], [(np.inf, 0.0)], [[]]):
+        with pytest.raises(ValueError, match="The other feet, of which no crown is asked"):
+            crowns.grow(*the_feet(), everywhere, LUMEN, numbers(), others)
 
 
 def test_a_lumen_that_is_none_is_refused() -> None:

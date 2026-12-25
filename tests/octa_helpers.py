@@ -26,7 +26,7 @@ made from the lists of its events and its blinks (``planted``), as the labels ne
 or from its arrays alone (``plan_of``), which the acquisition takes and the labels
 refuse.
 
-A preset with the four forms that are off by default all on is made here too, with a scan
+A preset with the six forms that are off by default all on is made here too, with a scan
 of it (``with_every_form``, ``a_scan_with_every_form``), one with a drift of the eye alone
 (``with_drift``), with the walk of a drift worked out a second time, step by step
 (``walk_of_a_drift``), and what the record of a shot says of these forms where a preset
@@ -533,16 +533,18 @@ def digest(array: np.ndarray) -> str:
 def digests(shot: Shot, record: bool = False) -> dict[str, str]:
     """A digest of every array of a shot, by its place in the shot. With ``record``
     also of the maps of its record that the composition of a picture makes: the
-    reflectance of the scan with its parts, and for every slab the three masks of where
-    a tail acted."""
+    reflectance of the scan with its parts, for every slab the three masks of where a
+    tail acted, and for one that loses a share of itself to the removal of projections,
+    or is left with a grey, that share and that grey."""
     found = {}
     for part in ("images", "linear", "clean", "raw"):
         for slab, array in getattr(shot, part).items():
             found[f"{part}.{slab}"] = digest(array)
     if record:
-        for mask in ("replica", "replica_left", "removed_flow"):
-            for slab, array in shot.record[mask].items():
-                found[f"{mask}.{slab}"] = digest(array)
+        masks = ("replica", "replica_left", "removed_flow")
+        for by_slab in (*masks, "lost_to_removal", "grey_of_removal"):
+            for slab, array in shot.record[by_slab].items():
+                found[f"{by_slab}.{slab}"] = digest(array)
         found["reflectance"] = digest(shot.record["reflectance_log10"])
         for part, array in shot.record["reflectance_parts"].items():
             found[f"reflectance.{part}"] = digest(array)
@@ -582,16 +584,25 @@ def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
 
 
 def with_every_form(device: Preset) -> Preset:
-    """A preset with the four forms that are off by default all on, each strong enough
-    to be seen: a local background and a wide one of the picture held at a level, the
-    gaps of thin vessels and a drift of the eye."""
+    """A preset with the six forms that are off by default all on, each strong enough
+    to be seen: a slab that loses a share of itself to the removal of projections and one
+    that this removal leaves grey, a local background and a wide one of the picture held at
+    a level, the gaps of thin vessels and a drift of the eye."""
     display = dataclasses.replace(
         device.display,
         local_background=(0.5, 40.0),
         background_most=0.3,
         background_wide=(0.2, 90.0),
     )
-    formed = dataclasses.replace(device, display=display, gaps=MANY_GAPS)
+    formed = dataclasses.replace(
+        device,
+        display=display,
+        gaps=MANY_GAPS,
+        removal_loss=0.4,
+        removal_loss_power=1.5,
+        removal_grey=0.2,
+        removal_grey_power=6.0,
+    )
     return with_drift(formed, 2.5, 0.8, 0.05)
 
 
@@ -654,9 +665,14 @@ def walk_of_a_drift(
 
 
 def forms_that_are_off() -> dict[str, Any]:
-    """The four forms as the record of a shot and a data set name them, of a preset that
-    has none of them on: the drift by its three numbers."""
+    """The six forms as the record of a shot and a data set name them, of a preset that
+    has none of them on: the drift by its three numbers, what the removal takes and the
+    grey that it leaves each with its power."""
     return {
+        "removal_loss": 0.0,
+        "removal_loss_power": 1.0,
+        "removal_grey": 0.0,
+        "removal_grey_power": 1.0,
         "background_most": 0.0,
         "background_wide": (0.0, 0.0),
         "gaps": None,

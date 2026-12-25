@@ -250,6 +250,7 @@ PUBLIC = {
         "RANDOMISER",
         "RANDOMISER_EVIDENCE",
         "NOT_CLAIMED",
+        "NOT_CLAIMED_OF_ITS_CUT",
     ),
     "presets_noncommercial": (
         "NOTICE",
@@ -316,6 +317,8 @@ PUBLIC = {
         "static_noise",
         "tail_weights",
         "Composition",
+        "lost_to_removal",
+        "grey_of_removal",
         "composed",
     ),
     "motion": (
@@ -2839,8 +2842,10 @@ def test_the_labels_draw_a_vessel_where_it_stands_above_the_noise_of_the_picture
             assert not drawn(1.05 * reaches_the_ridge / 0.7836, signal=-0.1)[near].any(), case
 
 
-@pytest.mark.parametrize("rise_um", [0.0, 37.5])
-def test_the_labels_drop_a_vessel_where_the_removal_takes_its_flow(rise_um: float) -> None:
+@pytest.mark.parametrize("rise_um, loss", [(0.0, 0.0), (37.5, 0.0), (0.0, 0.6)])
+def test_the_labels_drop_a_vessel_where_the_removal_takes_its_flow(
+    rise_um: float, loss: float
+) -> None:
     """In a slab from which the device removes projections the composition keeps the
     flow that stands out from what is left of the tail above it, and marks in the record
     of the shot where it took flow away. The labels ask the same of the values that they
@@ -2849,12 +2854,17 @@ def test_the_labels_drop_a_vessel_where_the_removal_takes_its_flow(rise_um: floa
     20 um and another alone, along rows of A-scans, in a preset that does not smooth and
     in scans without speckle, so that a picture is what the labels expect. The tails
     setting up to which the flow of the capillary stands out is read from two pictures:
-    of the flow alone, and of the tail alone. Just below it the record marks no flow as
+    of the flow alone, and of the tail alone. Where the slab loses a share of itself to the
+    removal, that is the flow less the share, by the picture of the vessel above, and the
+    capillary goes at weaker tails. Just below that setting the record marks no flow as
     removed and the capillary is in the label of the deep slab; just above it the
     record marks its whole course and the label has dropped it. The capillary that lies
     alone is drawn in both."""
     device = dataclasses.replace(
-        small_pattern("angiovue_3mm"), smooth_px=0.0, tail_by_calibre_um=rise_um
+        small_pattern("angiovue_3mm"),
+        smooth_px=0.0,
+        tail_by_calibre_um=rise_um,
+        removal_loss=loss,
     )
     rule = device.slabs["deep"]
     assert rule.removal and rule.gain > 0
@@ -2884,8 +2894,12 @@ def test_the_labels_drop_a_vessel_where_the_removal_takes_its_flow(rise_um: floa
         assert isinstance(weight, np.ndarray) and 0.3 < weight[under].max() < 0.5
     else:
         assert weight == device.tail_weight
-    stands_out_up_to = float(flow[under][0] / (device.removal_residue * tail[under][0]))
-    assert 2.0 < stands_out_up_to < 4.0
+    above = acquire(made, 1, scan, ["superficial"]).linear["superficial"][under][0]
+    left = 1.0 - loss * min(float(above), 1.0)
+    stands_out_up_to = float(
+        left * flow[under][0] / (device.removal_residue * tail[under][0])
+    )
+    assert (0.8 if loss else 2.0) < stands_out_up_to < (1.5 if loss else 4.0)
 
     labels_of = {}
     for tails in (0.0, 0.98 * stands_out_up_to, 1.02 * stands_out_up_to):
@@ -2907,6 +2921,58 @@ def test_the_labels_drop_a_vessel_where_the_removal_takes_its_flow(rise_um: floa
         assert np.array_equal(
             labels_of[0.0][name], labels_of[1.02 * stands_out_up_to][name]
         ), name
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
+@pytest.mark.parametrize("flow, power", [(1.0, 1.0), (0.6, 1.0), (0.6, 3.0)])
+def test_the_labels_expect_of_a_slab_what_the_removal_leaves_of_it(
+    name: str, flow: float, power: float
+) -> None:
+    """Where a slab loses a share of itself to the removal of projections, the labels ask
+    the composition how much, by the value that they expect of the vessels above and by the
+    power of the preset. A deep vessel runs along a column under a wider one that lies along
+    a row, in a preset that sees both and does not smooth, and in scans without speckle and
+    without noise, so that a picture is what the labels expect. Read from the pictures, what
+    is left of the deep vessel where the two cross is 1 - 0.5 x a^power of what it shows
+    elsewhere, a the value of the vessel above: half of it under one with its full flow, some
+    0.7 of it under one whose blood is so slow that it shows about 0.6 of that, and some 0.9
+    there with a power of 3. In a scan whose black lies so that one grey level above it is 3 %
+    below that value, the crossing is in the label of the slab, and where it is 3 % above it
+    the crossing is not; the rest of the vessel is in both."""
+    device = dataclasses.replace(
+        small_pattern(name),
+        smooth_px=0.0,
+        looks_max=40.0,
+        removal_loss=0.5,
+        removal_loss_power=power,
+    )
+    assert device.slabs["deep"].removal
+    speed = math.nan
+    if flow < 1.0:
+        by_speed = device.flow_alpha_per_ms * device.interscan_ms / device.flow_v_ref
+        speed = -math.log(1.0 - flow) / by_speed
+    row, column, elsewhere = 35, 60, 70
+    tables = network(
+        [
+            vessel((0.0, a_row_of_a_scans(device, row)), 0.0, 40.0, 50.0, speed=speed),
+            vessel((-a_row_of_a_scans(device, column), 0.0), 90.0, 20.0, 170.0, bed=3),
+        ]
+    )
+    made = scene.build_scene(*tables, flat(FLAT_UM), device)
+    scan = Acquisition(speckle=0.0, background=0.0, motion=0.0)
+    shot = acquire(made, 1, scan)
+    picture, above = shot.linear["deep"], float(shot.linear["superficial"][row, column])
+    at_the_crossing = float(picture[row, column])
+    share_left = at_the_crossing / float(picture[elsewhere, column])
+    assert above == pytest.approx(flow, abs=0.05)
+    assert share_left == pytest.approx(1.0 - 0.5 * above**power, abs=0.005)
+    for share, shows in ((0.97, True), (1.03, False)):
+        black = (255.0 * share * at_the_crossing - device.display.white) / 254.0
+        settings = dataclasses.replace(scan, black_shift=black - device.display.black)
+        shot = acquire(made, 1, settings)
+        found = lb.labels(made, shot, ["deep"], policies=False)["visible_deep"]
+        assert found[row, column] == shows, share
+        assert found[elsewhere, column], share
 
 
 def test_the_labels_of_a_shot_lie_where_its_picture_lies() -> None:

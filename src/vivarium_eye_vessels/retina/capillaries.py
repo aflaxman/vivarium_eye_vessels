@@ -95,14 +95,20 @@ in such a field:
   rises to the nearest node of the beds above within ``rise_reach``, or ends blind; from
   inside a line none leaves that bed (``middle_line_dive_every``), whose net is one with that
   of the tissue beyond the box. The intermediate bed goes up and down in its thickness
-  (``middle_level_um``). In the deep bed a collecting venule is its foot alone, beside the
+  (``middle_level_um``), and its lines begin ``middle_edge_farther`` outside its inner edge.
+  In the deep bed a collecting venule is its foot alone, beside the
   terminal of its pathway, and about every foot grows a crown. The crowns are venules of that
   bed, belong to the pathway of their foot and stand in the bed before its lines, which stand
   on them; the venule that goes up from the foot has ``crown_venule`` capillary lumens in the
   place of ``v3``. The lines of the deep bed begin ``deep_edge_farther`` outside its inner
-  edge, and neither a foot nor a landing lies inside of that. A field grows the crowns of its
+  edge, ``deep_edge_wide`` farther beside the fovea than above and below it, and neither a
+  foot nor a landing lies inside of that. A field grows the crowns of its
   built box for itself, and nothing of them is kept with the plan: a crown follows from the
-  feet about its own.
+  feet about its own, and the field is told those that lie outside its box. It grows the
+  crowns about such feet as well, as far away as a line that it saves can take its direction
+  from them; no line stands on these and they are no part of the field. Farther from the fovea
+  than the rules of the foveal slope reach either bed ends where less than ``least_length`` is
+  asked of it, and thins out with what is asked before that (``thins`` of ``lines.lay``).
 - *Step 9.* Last, the vessels get *corners*: where a branch leaves a drawn vessel or a side
   tree, the vessel does not run straight on but bends away from the branch, as if the place
   were drawn a little to the side of the branch (``side_tree_pull_um``). Whatever lies within
@@ -308,7 +314,8 @@ _SHORTEST_OF_THE_SOLVE = 1e-6
 # A segment of a tree whose length squared (mm^2) is below this has no shares of its
 # length: a node on it has the pressure at its upper end.
 _NO_LENGTH = 1e-18
-# mm: an outline that comes nearer to the fovea than this is there at the fovea.
+# mm: an outline that comes nearer to the fovea than this is there at the fovea, and a place
+# that lies as near has no angle about it.
 _NO_RADIUS = 1e-9
 # A node carries blood when the flows of its pieces add up to more than this (mm^3/s),
 # and a venous root gives blood when it gives more than this share of the most that any
@@ -345,6 +352,9 @@ _LINES_FROM_THE_DISC = 1.03
 # keep from the inner edge of the lines of the deep bed.
 _POINT_OF_A_BED = 0.004
 _CROWNS_FROM_THE_EDGE = 0.01
+# The directions of the lines of a bed are smoothed over a width (``line_smooth``): what lies
+# farther from a line than so many of them has less than a billionth of a say in its direction.
+_SMOOTHED_FROM = 6.5
 # The noises of the two deeper beds in lines, by their numbers in a stream that holds others:
 # in ``edge`` that of the inner edge of the lines of the deep bed, behind those of the two
 # deeper beds that are grown; in ``patch`` that of the lumens of the deep bed, behind those of
@@ -634,7 +644,8 @@ class _SideTreesOfTheEye:
     once and closed to writing: the forest; for every node the place of the other end of
     the piece that ends there, which is the node before it or, for the first node of a
     tree, its port, and whether the node is the end of a branch, a node on which no other
-    of the forest hangs; the drawn nodes that are thinner than their vessels are drawn,
+    of the forest hangs; for every tree the row of the drawn table on whose segment its port
+    lies (``port_segment``); the drawn nodes that are thinner than their vessels are drawn,
     because these end in side trees (``thinner``: x, y, vessel type and radius, one row
     each); and the half axes of the fine mesh on which the forest was grown."""
 
@@ -642,6 +653,7 @@ class _SideTreesOfTheEye:
     from_x: np.ndarray
     from_y: np.ndarray
     ends: np.ndarray
+    port_segment: np.ndarray
     thinner: np.ndarray
     fine_axes: tuple[float, float]
 
@@ -825,8 +837,18 @@ def _numbers_of_the_beds_in_lines(p: dict[str, Any]) -> None:
         ),
         two_lengths("middle_level_lengths"),
         (
+            "middle_edge_farther",
+            0.0 <= p["middle_edge_farther"] <= farthest,
+            f"a distance from 0 to {farthest} mm",
+        ),
+        (
             "deep_edge_farther",
             0.0 <= p["deep_edge_farther"] <= farthest,
+            f"a distance from 0 to {farthest} mm",
+        ),
+        (
+            "deep_edge_wide",
+            0.0 <= p["deep_edge_wide"] <= farthest,
             f"a distance from 0 to {farthest} mm",
         ),
         (
@@ -953,11 +975,13 @@ def check_parameters(params: dict[str, Any] | None) -> None:
     though not those of every eye (``side_tree_meander_um``); a plan that keeps the side
     trees of another fine mesh; a box too large for the cells of the lines (``line_cell``)
     or for the side trees; and a wrong value of a rule of a tip, which the growth of a bed
-    refuses under the name of the rule, and which a field with side trees does not read.
-    Nor is what the plan of an eye and the fields of a box refuse of the parameters that
-    they read, as a longest piece of a stem that is no length (``stem_piece``): that is
-    refused where the plan or the fields are made. Of a field with side trees the numbers
-    of the stems are asked here as well.
+    refuses under the name of the rule; a field with side trees grows no tip, and of these
+    numbers it reads ``least_length``, ``step`` and ``ring_depth`` alone. Nor is what the
+    plan of an eye and the fields of a box refuse of the parameters that they read, as a
+    longest piece of a stem that is no length (``stem_piece``): that is refused where the
+    plan or the fields are made. Of a field with side trees the numbers of the stems are
+    asked here as well. Numbers with which a bed in lines has no line are not refused: such
+    a field has the vessels that stand without them.
     """
     _in_force(params)
 
@@ -1205,9 +1229,12 @@ def _drawn_vessels(build: _Build) -> _Build:
     """The drawn vessels of the built box in pieces, each node at its depth: the first
     nodes and the first vessels of the graph. A drawn piece runs from the side of its
     row to the side of the parent, has the lumen and the type of its segment and the
-    role of its row of the drawn table, and takes nothing of the waviness."""
+    role of its row of the drawn table, and takes nothing of the waviness. With side trees
+    the segments on which the trees of the box stand are among them, however far away the
+    ends of these lie (:func:`_segments_under_the_trees`)."""
     plan = _made(build.plan)
-    build.drawn = drawn = fields.drawn(plan, build.box, build.params)
+    under = _segments_under_the_trees(build) if build.params["side_trees"] else None
+    build.drawn = drawn = fields.drawn(plan, build.box, build.params, under)
     table = plan.table
     of_segment = {
         name: table[name].to_numpy()[drawn.segment] for name in ("radius", "vtype", "role")
@@ -1329,11 +1356,19 @@ def _grown_side_trees(build: _Build) -> _SideTreesOfTheEye:
     from_x = np.where(has_parent, forest.x[above], forest.port_x[forest.tree])
     from_y = np.where(has_parent, forest.y[above], forest.port_y[forest.tree])
     ends = np.bincount(forest.parent[has_parent], minlength=len(forest.x)) == 0
+    # a node lies on the segment of the piece that ends there from the side of the root, and a
+    # root on that of one that begins there
+    segment = np.full(len(drawn.x), -1, dtype=np.int64)
+    segment[drawn.b] = drawn.segment
+    segment[drawn.a] = drawn.segment
+    port_segment = segment[forest.port_node]
     of_drawn = np.column_stack([drawn.x, drawn.y, drawn.vtype, forest.thinned])
     thinner = of_drawn[forest.thinned < drawn.radius]
-    for held in (from_x, from_y, ends, thinner):
+    for held in (from_x, from_y, ends, port_segment, thinner):
         held.setflags(write=False)
-    return _SideTreesOfTheEye(forest, from_x, from_y, ends, thinner, (axis_x, axis_y))
+    return _SideTreesOfTheEye(
+        forest, from_x, from_y, ends, port_segment, thinner, (axis_x, axis_y)
+    )
 
 
 def _side_trees_of_the_eye(build: _Build) -> _SideTreesOfTheEye:
@@ -1352,6 +1387,24 @@ def _side_trees_of_the_eye(build: _Build) -> _SideTreesOfTheEye:
             "it keeps serve the fields of one growth state."
         )
     return kept
+
+
+def _needs_its_port(first: np.ndarray, along: np.ndarray) -> np.ndarray:
+    """Which nodes of side trees read the drawn node that their tree leaves: the first of a
+    tree, and those that lie nearer to it along the tree than 0.06 mm."""
+    return first | (along < _TREE_BLEND)
+
+
+def _segments_under_the_trees(build: _Build) -> np.ndarray:
+    """The rows of the drawn table on whose segments the ports lie that tree nodes of the
+    built box read. A drawn vessel is straight from row to row, and where the map of the plane
+    that moves the rows shears the tissue two rows can lie so far apart that the vessels of a
+    box, which are taken by their rows, would lack the segment between them."""
+    of_eye = _side_trees_of_the_eye(build)
+    forest = of_eye.forest
+    inside = fields.in_box(fields.padded(build.box), forest.x, forest.y)
+    reads = inside & _needs_its_port(forest.parent < 0, forest.along)
+    return np.unique(of_eye.port_segment[forest.tree[reads]])
 
 
 def _no_wider(
@@ -1429,7 +1482,7 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
     x, y, along = found["x"], found["y"], found["along"]
     kind, port = found["vtype"], found["port"]
     blended = along < _TREE_BLEND
-    without_port = (first | blended) & (port < 0)
+    without_port = _needs_its_port(first, along) & (port < 0)
     if without_port.any():
         raise RuntimeError(
             f"{int(without_port.sum())} nodes of side trees that are the first of their tree "
@@ -1489,7 +1542,10 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
 
 def _stands(build: _Build, bed: int) -> beds.Mask:
     """Where a bed stands, as the bed above it asks: outside the margin of what the
-    bed may not enter, and where at least ``least_length`` is asked of it."""
+    bed may not enter, and where at least ``least_length`` is asked of it. In a field with
+    side trees the lines of a deeper bed begin a little farther out than that
+    (:func:`_outside_the_edge`), so an end that leaves the bed above in the strip between can
+    find no line there; it is removed with what is dead."""
     of_box, least = _made(build.fields), build.params["least_length"]
 
     def there(x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -1598,7 +1654,7 @@ def _add_between(
 def _write_bed(build: _Build, label: int, standing: beds.Places, bed: beds.Bed) -> None:
     """Write a grown bed into the graph of the field. A place that is a node of the
     graph already keeps its number, every other node of the bed is new; the pieces run
-    as the bed hands them on."""
+    as the bed hands them on. A bed without a node has nothing to write."""
     graph = build.graph
     node = np.full(len(bed.x), -1, dtype=np.int64)
     reached = np.flatnonzero(bed.place_node >= 0)
@@ -1615,7 +1671,8 @@ def _write_bed(build: _Build, label: int, standing: beds.Places, bed: beds.Bed) 
         bed.pathway,
         name=bed.name,
     )
-    place_node = np.where(bed.place_node >= 0, node[np.maximum(bed.place_node, 0)], -1)
+    place_node = np.full(len(bed.place_node), -1, dtype=np.int64)
+    place_node[reached] = node[bed.place_node[reached]]
     build.beds[label] = _GrownBed(standing, bed, node, place_node, vessels)
 
 
@@ -1936,26 +1993,65 @@ def _off_the_disc(build: _Build) -> beds.Mask:
     return stands
 
 
-def _edge_of_the_lines(build: _Build, label: int) -> beds.Field | None:
-    """How far places lie outside the inner edge of the lines of a bed, mm, below 0 inside
-    it; None in a box that does not apply the rules of the fovea.
+def _where_lines_stand(build: _Build, label: int) -> beds.Mask:
+    """Where a line of a deeper bed may stand but for the inner edge of the bed: off the nerve
+    head, and not where the bed has ended towards the periphery, because less than
+    ``least_length`` is asked of it (``fields.BedFields.ended``)."""
+    off_the_disc, ended = _off_the_disc(build), _made(build.fields).ended
 
-    It is the inner edge of the bed as the fields have it, but for the deep bed. The lines of
-    that bed begin ``deep_edge_farther`` outside its edge, more or less from place to place by
-    a noise of the tissue of ``deep_edge_rough``."""
+    def stands(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return off_the_disc(x, y) & ~ended(label, x, y)
+
+    return stands
+
+
+def _outside_the_edge(build: _Build, label: int) -> beds.Field:
+    """How far places lie outside the inner edge of the lines of a bed, mm, below 0 inside
+    it, whatever the box.
+
+    Of the superficial bed it is the inner edge of the bed as the fields have it. The lines of
+    the intermediate bed begin ``middle_edge_farther`` outside the edge of theirs. Those of the
+    deep bed begin ``deep_edge_farther`` outside its edge, by ``deep_edge_wide`` times the
+    square of the cosine of the angle from the horizontal through the fovea farther, more or
+    less from place to place by a noise of the tissue of ``deep_edge_rough``."""
     of_box, p = _made(build.fields), build.params
-    if not of_box.near_fovea:
-        return None
     outside = functools.partial(of_box.outside, label)
-    if label != _DEEP:
+    if label == _SUPERFICIAL:
         return outside
+    if label == _INTERMEDIATE:
+        return lambda x, y: outside(x, y) - p["middle_edge_farther"]
     ragged = _wave(build, "edge", p["deep_edge_lengths"], _EDGE_OF_THE_DEEP_LINES)
 
     def beyond(x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        begins = p["deep_edge_farther"] + p["deep_edge_rough"] * ragged(x, y)
-        return outside(x, y) - begins
+        # 0 at the fovea itself, which has no angle
+        beside = x * x / np.maximum(x * x + y * y, _NO_RADIUS**2)
+        begins = p["deep_edge_farther"] + p["deep_edge_wide"] * beside
+        return outside(x, y) - (begins + p["deep_edge_rough"] * ragged(x, y))
 
     return beyond
+
+
+def _edge_of_the_lines(build: _Build, label: int) -> beds.Field | None:
+    """How far places lie outside the inner edge of the lines of a bed
+    (:func:`_outside_the_edge`), as its lines are told it. The lines of a deeper bed are told
+    it in every box: the parameters say how far outside the edge of their bed they begin, and
+    that can be farther than the rules of the fovea reach (``fields``). Those of the
+    superficial bed are not (None) in a box that does not apply these rules."""
+    if label == _SUPERFICIAL and not _made(build.fields).near_fovea:
+        return None
+    return _outside_the_edge(build, label)
+
+
+def _beyond_the_slope(build: _Build) -> beds.Mask:
+    """Where a deeper bed can thin out towards the periphery: farther from the fovea than the
+    rules of the foveal slope reach (the second number of ``foveal_reach`` of the layer model).
+    Nearer to it the inner edge of the bed says how far apart its lines lie."""
+    reach = build.layers.params["foveal_reach"][1]
+
+    def thins(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.hypot(x, y) > reach
+
+    return thins
 
 
 def _points_of_a_bed(
@@ -1993,15 +2089,19 @@ def _deeper_bed_in_lines(
     depth: beds.Field,
     below: beds.Mask,
     wider: beds.Field | None = None,
+    beyond: lines.Banks | None = None,
 ) -> None:
     """Lay the intermediate or the deep bed of a field with side trees in lines, and tie it to
     the beds above.
 
     The lines stand on the ``banks``, which are the places ``standing`` in their order. The bed
-    is asked its length as the fields give it and has the ``depth`` of its place. An end of a
-    line in the open leaves the plane where a bed lies ``below``; where none does it rises, to
-    the nearest node of the beds above within ``rise_reach``. The lumen of every piece is
-    multiplied by the number that ``wider`` gives its middle."""
+    is asked its length as the fields give it and has the ``depth`` of its place. No line stands
+    where the bed has ended (:func:`_where_lines_stand`), and where the bed thins out beyond the
+    foveal slope lines are left out (:func:`_beyond_the_slope`). An end of a line in the open
+    leaves the plane where a bed lies ``below``; where none does it rises, to the nearest node
+    of the beds above within ``rise_reach``. The lumen of every piece is multiplied by the
+    number that ``wider`` gives its middle. ``beyond`` are vessels of the bed outside the box
+    that say something of the direction of its lines."""
     of_box = _made(build.fields)
     dives = _made(build.beds[label - 1]).bed.dives
     _arrivals_first(standing, dives, label)
@@ -2012,7 +2112,7 @@ def _deeper_bed_in_lines(
         of_box.padded_box,
         functools.partial(of_box.length, label),
         depth,
-        _off_the_disc(build),
+        _where_lines_stand(build, label),
         banks,
         standing,
         build.lumen,
@@ -2021,6 +2121,8 @@ def _deeper_bed_in_lines(
         can_dive=below,
         warp=of_box.warp_share,
         rise=True,
+        thins=_beyond_the_slope(build),
+        beyond=beyond,
     )
     if wider is not None:
         middle = (0.5 * (of[bed.a] + of[bed.b]) for of in (bed.x, bed.y))
@@ -2072,41 +2174,63 @@ def _intermediate_bed(build: _Build) -> _Build:
 
 def _where_lines_of_the_deep_bed_stand(build: _Build, beyond: float = 0.0) -> beds.Mask:
     """Where a line of the deep bed of a field with side trees may stand, or what keeps
-    ``beyond`` mm from its inner edge: off the nerve head and outside that edge."""
-    off_the_disc, edge = _off_the_disc(build), _edge_of_the_lines(build, _DEEP)
+    ``beyond`` mm from its inner edge: off the nerve head, not where the bed has ended, and
+    outside that edge. The answer is that of the eye, also for a place outside the box."""
+    may, edge = _where_lines_stand(build, _DEEP), _outside_the_edge(build, _DEEP)
 
     def there(x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        may = off_the_disc(x, y)
-        return may if edge is None else may & (edge(x, y) > beyond)
+        return may(x, y) & (edge(x, y) > beyond)
 
     return there
 
 
 def _with_crowns(
     build: _Build, points: lines.Banks, standing: beds.Places
-) -> tuple[lines.Banks, beds.Places]:
+) -> tuple[lines.Banks, beds.Places, lines.Banks]:
     """The banks of the deep bed and the same nodes as its places: the ``points`` at which a
     vessel comes to it, which are the places ``standing``, and behind them the nodes of the
     crowns that grow about the feet of the collecting venules
-    (:mod:`~vivarium_eye_vessels.retina.crowns`).
+    (:mod:`~vivarium_eye_vessels.retina.crowns`). And the crowns about feet outside the box
+    that say something of the direction of a line that is saved, on which none stands.
 
     A crown is named by its pathway, and its branches keep 0.01 mm from the inner edge of the
     lines. Its pieces are venules of the bed and belong to that pathway. They drain the bed,
-    and the end of every branch is a tip, from which a capillary goes on."""
+    and the end of every branch is a tip, from which a capillary goes on. The crowns are told
+    the feet of the eye that lie outside the box as well (``places.feet_of_others``), as far
+    away as one can say what stands about a foot: so each is the crown that the eye has there.
+
+    A line takes its direction from the nearest crown within ``deep_line_sight``, smoothed
+    with the directions about it. That crown can reach ``crown_longest`` from its foot, and
+    where no other is near the foot can lie outside the box, however wide the halo. So the
+    crowns of all feet that lie so near to what is saved are grown."""
     of_foot = sorted(
         (pathway.foot, name)
         for name, pathway in _made(build.pathways).items()
         if pathway.foot >= 0
     )
     feet, pathway_of = np.array(of_foot, dtype=np.int64).reshape(-1, 2).T
-    grown = crowns.grow(
-        tissue.hash_u64(build.key, tissue.STREAMS["crown"], pathway_of),
-        points.x[feet],
-        points.y[feet],
-        _where_lines_of_the_deep_bed_stand(build, _CROWNS_FROM_THE_EDGE),
-        build.lumen,
-        _crown_rule(build.params),
+    rule, of_lines = _crown_rule(build.params), _line_rule(build.params, _DEEP)
+    reads = of_lines.sight + rule.longest + _SMOOTHED_FROM * of_lines.smooth
+    names, others = places.feet_of_others(
+        _made(build.plan),
+        _made(build.drawn),
+        _made(build.fields),
+        _made(build.pathways),
+        build.params,
+        _where_lines_of_the_deep_bed_stand(build),
+        max(reads - build.params["halo"], 0.0) + rule.apart + 2.0 * places.BESIDE,
     )
+    may_stand = _where_lines_of_the_deep_bed_stand(build, _CROWNS_FROM_THE_EDGE)
+
+    def about(names: np.ndarray, at: np.ndarray, others: np.ndarray) -> crowns.Crowns:
+        """The crowns of the pathways ``names`` about their feet ``at``."""
+        of_crowns = tissue.hash_u64(build.key, tissue.STREAMS["crown"], names)
+        return crowns.grow(of_crowns, *at.T, may_stand, build.lumen, rule, others)
+
+    of_box = np.column_stack([points.x[feet], points.y[feet]])
+    grown = about(pathway_of, of_box, others)
+    read = fields.in_box(build.saved, *others.T, reads)
+    beyond = about(names[read], others[read], np.vstack([of_box, others[~read]]))
     more = len(grown.x) - len(feet)
     # the bank of every node of the crowns: a foot is one of the points already
     bank = np.r_[feet, len(points.x) + np.arange(more)]
@@ -2152,13 +2276,24 @@ def _with_crowns(
         "ends_of_branches": int(ends[len(feet) :].sum()),
         "length_mm": float(more * crowns.STEP),
     }
-    return banks, beds.Places(
+    at = beds.Places(
         xy=np.column_stack([banks.x, banks.y]),
         what=with_them(standing.what, _DRAINS),
         port=np.ones(len(banks.x), dtype=bool),
         node=with_them(standing.node, -1),
         links=links,
     )
+    count = len(beyond.x)
+    of_others = lines.Banks(
+        x=beyond.x,
+        y=beyond.y,
+        radius=0.5 * beyond.lumen,
+        depth=np.full(count, np.nan),
+        vtype=np.full(count, VEIN),
+        along_x=beyond.along_x,
+        along_y=beyond.along_y,
+    )
+    return banks, at, of_others
 
 
 def _deep_bed_in_lines(build: _Build, standing: beds.Places) -> None:
@@ -2168,7 +2303,7 @@ def _deep_bed_in_lines(build: _Build, standing: beds.Places) -> None:
     logarithm is a noise of the tissue of ``deep_patch_sd``."""
     p = build.params
     neither = np.zeros(len(standing.xy), dtype=np.int64)
-    banks, at = _with_crowns(
+    banks, at, beyond = _with_crowns(
         build, _points_of_a_bed(build, _DEEP, standing, neither), standing
     )
     patch = _wave(build, "patch", p["deep_patch_lengths"], _LUMENS_OF_THE_DEEP_LINES)
@@ -2180,6 +2315,7 @@ def _deep_bed_in_lines(build: _Build, standing: beds.Places) -> None:
         functools.partial(_made(build.fields).depth, _DEEP),
         lambda x, y: np.zeros(np.shape(x), dtype=bool),
         lambda x, y: np.exp(p["deep_patch_sd"] * patch(x, y)),
+        beyond,
     )
 
 
@@ -2292,8 +2428,9 @@ def _capillaries_at_nodes(build: _Build) -> None:
 
     A node of the intermediate bed, and one of the deep bed, is chosen so many per mm^2
     (``bridges``), and on the inner edge of its bed so many per mm of edge
-    (``bridges_edge``); a chosen node gets a capillary from the nearest node of the bed
-    above within 0.045 mm in the plane. An inlet of the deep bed: a node of that bed
+    (``bridges_edge``; a bed in lines has no node that is one of its edge); a chosen node
+    gets a capillary from the nearest node of the bed above within 0.045 mm in the plane.
+    An inlet of the deep bed: a node of that bed
     whose way to a draining place is longer than the second number of ``deep_inlets``,
     or that has none, is chosen so many per mm^2 (its first number) and gets a
     capillary from the node of the intermediate bed within 0.06 mm that has the

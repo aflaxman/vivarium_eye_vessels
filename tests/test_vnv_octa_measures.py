@@ -1854,7 +1854,7 @@ FILES_OF_THE_REPOSITORY = {
         "capillary beds were made: numbers of the model, none of a picture"
     ),
     "tests/reference/params.json": (
-        "the 403 parameters of the capillary beds with which their reference networks "
+        "the 405 parameters of the capillary beds with which their reference networks "
         "were made: numbers of the model, none of a picture"
     ),
 }

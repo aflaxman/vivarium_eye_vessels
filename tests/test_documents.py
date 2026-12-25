@@ -14,7 +14,9 @@ numbers of the layer model there, and the counts that the page gives in its pros
 many parameters, how many quantities, how many tests) are read here and held against
 the dictionaries, the targets and the tests themselves: a default that is changed
 without its line in the documents fails a test, and so does the line without the
-default. The counts of tests that ``CLAUDE.md``, ``docs/model.md`` and
+default. The table there of what fields with side trees are built of has the small field of
+the tests in a row, which is held against its pin: whoever measures that pin again is told
+that the table is of before. The counts of tests that ``CLAUDE.md``, ``docs/model.md`` and
 ``docs/validation.md`` state, of the whole suite, of the tests of the OCTA instrument
 and file by file, are held against the suite in the same way: a test that is added
 without its count in the documents fails here. And the three commands with which the
@@ -28,6 +30,7 @@ the sections, the files and the pins that it names are there. The rules on the u
 data that have no exception stand in it, in ``README.rst`` and in ``docs/validation.md``.
 """
 
+import ast
 import functools
 import glob
 import re
@@ -295,6 +298,54 @@ def test_the_table_of_the_parameters_of_the_beds_gives_their_defaults() -> None:
     assert len(held) == len(set(held)) >= 30
     # among them the field, the rule for what is drawn and the lumens of a grown vessel
     assert {"margin", "halo", "stems", "lumen_base", "lumen_sd", "warp_um"} <= set(held)
+
+
+def stored(file: str, name: str) -> Any:
+    """What a test file stores under a name, read from its source."""
+    tree = ast.parse((REPOSITORY / "tests" / file).read_text(encoding="utf-8"))
+    (value,) = (
+        node.value
+        for node in tree.body
+        if isinstance(node, ast.AnnAssign)
+        and isinstance(node.target, ast.Name)
+        and node.target.id == name
+    )
+    assert value is not None
+    return ast.literal_eval(value)
+
+
+def test_the_table_of_fields_with_side_trees_is_of_the_beds_that_are_pinned() -> None:
+    """``docs/model.md``, 12.15, has what fields with side trees hold with the defaults, once
+    measured, and among them the small field of the tests. Its nodes and its pieces are those
+    of the pin of that field: a pin that is measured again without the table fails here, and
+    then every row of it is of another state of the beds."""
+    rows = table_under(
+        MODEL.read_text(encoding="utf-8"),
+        "| Field with side trees | Nodes | Pieces | Superficial | Intermediate | Deep | Crowns |",
+    )
+    (small,) = (row for row in rows if row[0].endswith("the small field of the tests"))
+    pin = stored("test_retina_capillaries_side_trees.py", "THE_SMALL_FIELD_WITH_SIDE_TREES")
+    nodes, pieces = (as_number(cell) for cell in small[1:3])
+    assert (nodes, pieces) == (pin["nodes"], sum(pin["pieces_by_role"])), (
+        "the table of docs/model.md, 12.15, is of another state of the beds than the pin of "
+        "the small field: measure it again"
+    )
+    assert len(rows) >= 5
+
+
+def test_a_specification_can_set_as_many_parameters_as_the_document_says() -> None:
+    """``docs/model.md`` counts the parameters of the model that a specification can set: the
+    defaults that the component has in the sections of the growth, the geometry, the layers
+    and the beds. The time step of the engine is none of them."""
+    from vivarium_eye_vessels.components.vasculature import RetinalVasculature
+
+    defaults = RetinalVasculature.CONFIGURATION_DEFAULTS["retinal_vasculature"]
+    sections = {name: held for name, held in defaults.items() if isinstance(held, dict)}
+    assert set(sections) == {"plexus", "geometry", "layers", "capillaries"}
+    assert "dt" not in sections["plexus"] and len(defaults) == len(sections) + 1
+    count = sum(map(len, sections.values()))
+    stated = r"A specification can thus set (\d+) parameters of the model, and `geometry_int"
+    assert stated_once(stated, MODEL.read_text(encoding="utf-8")) == [count]
 
 
 # The rows of the table of the macular layers, by the parameter that holds each.

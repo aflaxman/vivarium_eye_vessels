@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 403
+    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 405
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}

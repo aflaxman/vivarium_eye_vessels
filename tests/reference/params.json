@@ -572,6 +572,7 @@
   0.15,
   0.45
  ],
+ "middle_edge_farther": 0.0,
  "deep_line_amount": 1.4,
  "deep_line_uneven": 0.2,
  "deep_line_edge_between": 0.062,
@@ -610,6 +611,7 @@
   1.8
  ],
  "deep_edge_farther": 0.06,
+ "deep_edge_wide": 0.0,
  "deep_edge_rough": 0.035,
  "deep_edge_lengths": [
   0.5,

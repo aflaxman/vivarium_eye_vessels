@@ -1996,6 +1996,54 @@ def test_in_a_deep_bed_in_lines_a_collecting_venule_is_its_foot_alone(
     )
 
 
+@pytest.mark.parametrize("box", list(BOXES))
+def test_the_feet_outside_a_box_are_those_that_a_larger_box_gives_its_pathways(
+    eye: wiring.EyePlan, grown: dict[str, Field], box: str
+) -> None:
+    """A field whose deep bed is laid in lines is told where the collecting venules of other
+    pathways of the eye have their feet, under the names of these (``feet_of_others``). They
+    are the feet that a box so much larger gives the pathways that the field does not have, in
+    the order of their terminals: with the kinds that the nerve head and the end of the
+    intermediate bed leave them, and only where a line may stand. With no pathway of its own a
+    field is told every one, its own among them, and with a distance of 0 those alone whose
+    terminals lie in the box and are no nodes of its drawn vessels."""
+    field = grown[box]
+    (x0, x1, y0, y1), more = BOXES[box], 0.7
+    wider: Box = (x0 - more, x1 + more, y0 - more, y1 + more)
+    drawn = fields.drawn(eye, wider, {})
+    of_wider = Told(eye, drawn, wider, {})
+    _, ways = places.superficial_places(eye, drawn, of_wider, {})
+    _, ways = places.intermediate_places(eye, drawn, of_wider, field.arrivals[2], ways, {})
+    made, ways = places.deep_places(
+        eye, drawn, of_wider, field.arrivals[3], ways, {}, a_line_may_stand
+    )
+    own = field.pathways[2]
+    of_the_larger = {
+        name: made.xy[entry.foot] for name, entry in ways.items() if entry.foot >= 0
+    }
+    outside = {name: tuple(at) for name, at in of_the_larger.items() if name not in own}
+    given = (eye, field.drawn, field.of_box)
+
+    def told(*asked: Any) -> dict[int, tuple[float, float]]:
+        """The feet of other pathways, by the names of these."""
+        names, at = places.feet_of_others(*given, *asked)
+        assert names.dtype == np.int64 and at.shape == (len(names), 2)
+        assert len(np.unique(names)) == len(names)
+        return dict(zip(names.tolist(), map(tuple, at.tolist())))
+
+    found = told(own, {}, a_line_may_stand, more)
+    # a terminal that the larger box does not have either stands at its border
+    assert len(found) - len(outside) in (0, 1, 2) and len(outside) >= 3
+    assert outside.items() <= found.items() and not set(found) & set(own)
+    order = eye.pathways["name"].tolist()
+    assert list(found) == sorted(found, key=order.index)
+    every = told({}, {}, a_line_may_stand, more)
+    assert {name: tuple(at) for name, at in of_the_larger.items()}.items() <= every.items()
+    assert len(every) > len(found) == len(set(found.values()))
+    assert len(told(own, {}, a_line_may_stand, 0.0)) <= 2
+    assert not told(own, {}, lambda x, y: np.zeros(np.shape(x), dtype=bool), more)
+
+
 def test_every_rule_of_the_deeper_beds_acts_in_a_box_of_the_grown_eye(
     grown: dict[str, Field],
 ) -> None:
@@ -4112,7 +4160,7 @@ def test_every_parameter_that_the_places_read_moves_them_and_no_other_does(
     others = {
         name: another(name, value) for name, value in P.items() if name not in OTHER_VALUES
     }
-    assert len(others) == len(P) - 31 == 372
+    assert len(others) == len(P) - 31 == 374
     assert same(usual, with_parameters(others))
 
 
@@ -4320,6 +4368,7 @@ def test_the_module_reads_what_stands_above_it_and_makes_no_generator() -> None:
         "superficial_places",
         "intermediate_places",
         "deep_places",
+        "feet_of_others",
         "dead_branches",
         "bare_terminal_ties",
     ]

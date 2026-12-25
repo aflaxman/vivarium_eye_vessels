@@ -39,6 +39,7 @@ default of a number of the trees, of the lines or of the crowns. What is pinned 
 measured again when a rule or a number of it is meant to change.
 """
 
+import copy
 import dataclasses
 import inspect
 import json
@@ -204,6 +205,11 @@ LITTLE_PARAMS = {
 }
 # A field of half a millimetre that is built without side trees.
 A_PLAIN_FIELD = ((2.0, 0.6), 0.5)
+# Far from the fovea of the eye of the fixtures: two fields of 1 mm that overlap where the
+# intermediate bed thins out and ends, and one at a place where nothing is left of it. Each is
+# built in the process of the tests, on the plan of the small field.
+WHERE_A_BED_ENDS = ((5.0, -5.45), (5.9, -5.45))
+BEYOND_THE_END = (-9.4, 0.0)
 
 # What a process of its own runs to build a field with side trees, on the layers that belong
 # to them as it hands them over, while numpy raises, and to pickle the build with every
@@ -331,6 +337,38 @@ def little(capillary_eye: Eye) -> Little:
         plan = wiring.eye_plan(on_a_little_mesh, table, LITTLE_PARAMS)
         build = capillaries._built(on_a_little_mesh, table, *LITTLE_FIELD, plan=plan)
     return Little(build, on_a_little_mesh, before, asked)
+
+
+@dataclasses.dataclass(frozen=True)
+class FarOut:
+    """A field of 1 mm far from the fovea: its centre, its network, its built box, what is
+    asked of its beds, and the crown about every foot of its box, by the hash of the foot: x,
+    y and lumen of its nodes."""
+
+    centre: tuple[float, float]
+    network: Any
+    box: tuple[float, float, float, float]
+    asked: fields.BedFields
+    crowns: dict[int, np.ndarray]
+
+
+@pytest.fixture(scope="module")
+def far_out(field: Any, capillary_eye: Eye) -> dict[tuple[float, float], FarOut]:
+    """The three fields far from the fovea, by their centres."""
+    found = {}
+    for centre in (*WHERE_A_BED_ENDS, BEYOND_THE_END):
+        calls: list[dict[str, Any]] = []
+        with pytest.MonkeyPatch.context() as patch, np.errstate(all="raise"):
+            patch.setattr(crowns, "grow", noted(crowns.grow, calls))
+            build = capillaries._built(*capillary_eye, centre, 1.0, plan=field.plan)
+        made = calls[0]["returned"]
+        nodes = np.column_stack([made.x, made.y, made.lumen])
+        of_feet = {
+            name: nodes[made.foot == foot]
+            for foot, name in enumerate(calls[0]["names"].tolist())
+        }
+        found[centre] = FarOut(centre, build.result, build.box, build.fields, of_feet)
+    return found
 
 
 def without_corners(build: Any) -> Any:
@@ -952,9 +990,11 @@ def test_a_field_with_side_trees_draws_its_vessels_where_its_plan_has_them(
 ) -> None:
     """The drawn vessels of a field with side trees wind and turn a little about the fovea: a
     node of them that stands at a row of the node table (``tree_node``) has the place to which
-    the plan of the eye moves that row (``EyePlan.x``, ``y``), to the bit but for the corners
-    that the vessels make at their branches, and not its place in the node table, beside which
-    it lies, no farther than the description says (``drawn.meander.farthest_mm`` and
+    the plan of the eye moves that row (``EyePlan.x``, ``y``), but for the corners that the
+    vessels make at their branches: a kept row to the bit, and one of a stem, whose places are
+    worked out along the way to it, to the last digit or two. It has not its place in the node
+    table, beside which it lies, no farther than the description says
+    (``drawn.meander.farthest_mm`` and
     ``side_trees.corners.farthest_mm``). The pieces of a kept segment lie on the straight line
     between two such places before the corners. No drawn artery crosses an artery, and no
     drawn vein a vein. The node table of the eye keeps its places."""
@@ -964,7 +1004,10 @@ def test_a_field_with_side_trees_draws_its_vessels_where_its_plan_has_them(
     of_plan = np.column_stack([plan.x, plan.y])
     row = nodes["tree_node"].to_numpy()
     stands = row >= 0
-    assert np.array_equal(places_of_nodes[stands], of_plan[row[stands]])
+    off_the_plan = np.abs(places_of_nodes[stands] - of_plan[row[stands]]).max(axis=1)
+    of_kept = np.isin(row[stands], plan.table["node"][plan.table["role"] == KEPT])
+    assert of_kept.any() and not of_kept.all()
+    assert not off_the_plan[of_kept].any() and off_the_plan.max() < 1e-14
     in_the_network = nodes[["x", "y"]].to_numpy()
     assert np.array_equal(in_the_network, cornered(field, places_of_nodes))
     by = np.hypot(*(in_the_network - places_of_nodes)[stands].T)
@@ -1069,7 +1112,7 @@ def test_the_places_of_a_description_lie_on_the_vessels_of_the_network(field: An
         found = (p[:, None] + on_u[..., None] * u[:, None])[meet]
         away.append(np.hypot(*found.T).min(initial=np.inf))
     assert max(away) < 0.002
-    assert len(away) > 10
+    assert len(away) == len(listed["crossings"]) > 1
     before = field.drawn.crossings[["x", "y"]].to_numpy()
     assert np.array_equal(listed["crossings"], cornered(field, before))
     assert np.median(np.hypot(*(listed["crossings"] - before).T)) > 0.002
@@ -1196,11 +1239,16 @@ def noise_of(
 
 def outside_the_deep_lines(build: Any, x: np.ndarray, y: np.ndarray) -> np.ndarray:
     """How far places lie outside the inner edge of the lines of the deep bed of a build, mm:
-    that edge lies ``deep_edge_farther`` outside the one of the bed, more or less from place to
-    place by a noise of ``deep_edge_rough``."""
+    that edge lies ``deep_edge_farther`` outside the one of the bed, by the share of
+    ``deep_edge_wide`` that belongs to the angle about the fovea farther, all of it to its left
+    and right and none above and below it, more or less from place to place by a noise of
+    ``deep_edge_rough``."""
     p = build.params
     rough = noise_of(build, OF_THE_EDGE, p["deep_edge_lengths"], x, y)
-    begins = p["deep_edge_farther"] + p["deep_edge_rough"] * rough
+    share = np.cos(np.arctan2(y, x)) ** 2
+    begins = (
+        p["deep_edge_farther"] + p["deep_edge_wide"] * share + p["deep_edge_rough"] * rough
+    )
     return np.asarray(build.fields.outside(DEEP, x, y) - begins)
 
 
@@ -1214,6 +1262,15 @@ def ring_as_laid(build: Any) -> beds.Places:
     return standing
 
 
+def from_a_closed_line(places_beside: np.ndarray, line: np.ndarray) -> np.ndarray:
+    """How far places, (n, 2), lie from a closed polygon."""
+    way = np.roll(line, -1, axis=0) - line
+    from_begin = places_beside[:, None] - line
+    share = np.clip((from_begin * way).sum(axis=2) / (way**2).sum(axis=1), 0.0, 1.0)
+    away = from_begin - share[..., None] * way
+    return np.hypot(away[..., 0], away[..., 1]).min(axis=1)
+
+
 def in_the_waves(build: Any, places_of_lines: np.ndarray) -> np.ndarray:
     """Where the waviness of the tissue puts nodes of a bed in lines that is laid at the given
     places, (n, 2)."""
@@ -1223,9 +1280,10 @@ def in_the_waves(build: Any, places_of_lines: np.ndarray) -> np.ndarray:
 
 
 def test_the_terminal_ring_lies_on_the_line_from_arrival_to_arrival(field: Any) -> None:
-    """The vessels that arrive at the avascular zone end ``side_tree_ring_farther`` mm
-    outside its declared outline, to a step, and make its rim. In a field with side
-    trees that line, which the forest carries, stands in the place of the declared outline:
+    """The vessels that arrive at the avascular zone end on a line that lies
+    ``side_tree_ring_farther`` mm outside its declared outline on the way out from the fovea,
+    nearer to it than the 7.5 um at which one has arrived, and make its rim. In a field with
+    side trees the rim, which the forest carries, stands in the place of the declared outline:
     the chain of the terminal ring is laid 1.5 um outside it, one node after the other all
     round, each where the waviness of the tissue puts it. The description has the line in 72
     directions (``ring_outline_deg_mm``).
@@ -1249,8 +1307,9 @@ def test_the_terminal_ring_lies_on_the_line_from_arrival_to_arrival(field: Any) 
     declared = fields.BedFields(field.plan, field.drawn, field.box, field.params)
     assert not np.array_equal(declared.outline, forest.rim)
     assert bed_params.PARAMS["side_tree_ring_farther"] == RING_FARTHER
-    arrive = declared.outside(SUPERFICIAL, forest.tips[:, 0], forest.tips[:, 1])
-    assert len(arrive) >= 3 and np.abs(arrive - RING_FARTHER).max() < 0.01
+    out = declared.outline * (1.0 + RING_FARTHER / np.hypot(*declared.outline.T))[:, None]
+    beside_it = from_a_closed_line(forest.tips[:, :2], out)
+    assert len(beside_it) >= 3 and beside_it.max() < 0.0075
 
     grown, standing = field.beds[SUPERFICIAL], ring_as_laid(field)
     chain = np.unique(standing.links[["a", "b"]].to_numpy())
@@ -1434,8 +1493,8 @@ def test_a_share_of_the_terminal_ring_has_no_capillary(field: Any) -> None:
     of the stretch, but none is left out within 0.04 mm of an arrival. The capillaries of the
     bed's ring are those of the whole chain without these, with their lumens, and the
     description counts the ones that are left out. So in the network the ring is no closed
-    chain and falls into parts, and every piece of its role lies on the chain and in no gap.
-    With a share of 0 none is left out, and with 1 all but those by an arrival."""
+    chain and has no more parts than gaps, and every piece of its role lies on the chain and
+    in no gap. With a share of 0 none is left out, and with 1 all but those by an arrival."""
     assert field.params["side_tree_ring_broken"] == RING_BROKEN
     grown, standing = field.beds[SUPERFICIAL].places, ring_as_laid(field)
     a, b = (standing.xy[standing.links[end].to_numpy()] for end in ("a", "b"))
@@ -1448,11 +1507,14 @@ def test_a_share_of_the_terminal_ring_has_no_capillary(field: Any) -> None:
     lumens = standing.links["radius"].to_numpy()
     assert np.array_equal(of_the_ring["radius"], lumens[~gap])
     counts = field.result[2]["side_trees"]["field"]
-    assert counts["ring_pieces_left_out"] == gap.sum() > 10
+    assert counts["ring_pieces_left_out"] == gap.sum() > 0
 
     found = capillary_anatomy.terminal_ring(network_of(field))
     assert found["pieces"] == int((field.result[1]["role"] == RING).sum()) > 100
-    assert not found["chain_closed"] and found["parts"] > 1 and found["branches"] == 0
+    around = np.argsort(np.arctan2(middle[1], middle[0]))
+    gaps = int((gap[around] & ~np.roll(gap[around], 1)).sum())
+    assert not found["chain_closed"] and 1 <= found["parts"] <= gaps
+    assert found["branches"] == 0
     ring, graph = ring_of(field), field.graph
     assert not len(ring["beside"]) and len(ring["chain"]) > 100
     first, second = graph.a[ring["chain"]], graph.b[ring["chain"]]
@@ -1499,7 +1561,7 @@ def test_the_deep_bed_of_a_field_with_side_trees_drains_by_its_crowns(field: Any
     of_crowns = np.flatnonzero((role == VENULE) & (label == DEEP) & (pathway >= 0))
     at = nodes[["x", "y"]].to_numpy()
     middle = 0.5 * (at[segments["a"]] + at[segments["b"]])[of_crowns]
-    assert len(of_crowns) > 1_000 and len(np.unique(pathway[of_crowns])) > 5
+    assert len(of_crowns) > 500 and len(np.unique(pathway[of_crowns])) > 5
     away = np.hypot(*(middle - [foot_of[name] for name in pathway[of_crowns].tolist()]).T)
     assert 0.1 < away.max() <= p["crown_longest"] + 1e-3 * p["warp_um"] * 2.0
     assert {vessel_of[name] for name in np.unique(pathway[of_crowns]).tolist()} == {VEIN}
@@ -1669,9 +1731,10 @@ def test_the_side_trees_of_an_eye_are_grown_once_and_kept_with_its_plan(
     its plan, and are kept with the plan: a second field on that plan reads them and grows
     none. What is kept is closed to writing: the forest; the places of the other ends of its
     pieces, the node before, or the port for the first node of a tree; which nodes are the
-    end of a branch, on which no other hangs; and the drawn nodes that are thinner than their
-    vessels were handed over, with place, type and radius. A plan keeps with them the fine
-    mesh on which they stand.
+    end of a branch, on which no other hangs; for every tree the row of the drawn table on
+    whose segment its port lies; and the drawn nodes that are thinner than their vessels were
+    handed over, with place, type and radius. A plan keeps with them the fine mesh on which
+    they stand.
 
     The fields of the second box are told the rim and the pieces of all the trees of the
     eye, as those of the first were: at places that both boxes hold, the superficial bed is
@@ -1683,13 +1746,13 @@ def test_the_side_trees_of_an_eye_are_grown_once_and_kept_with_its_plan(
     (given,) = little.asked["grow"]
     forest = of_eye.forest
     assert forest is given["returned"] and of_eye.fine_axes == LITTLE_MESH
-    held = [of_eye.from_x, of_eye.from_y, of_eye.ends, of_eye.thinner]
+    held = [of_eye.from_x, of_eye.from_y, of_eye.ends, of_eye.port_segment, of_eye.thinner]
     held += [
         getattr(forest, entry.name)
         for entry in dataclasses.fields(forest)
         if isinstance(getattr(forest, entry.name), np.ndarray)
     ]
-    assert len(held) == 23
+    assert len(held) == 24
     for array in held:
         assert not array.flags.writeable
         with pytest.raises(ValueError, match="read-only"):
@@ -1704,6 +1767,15 @@ def test_the_side_trees_of_an_eye_are_grown_once_and_kept_with_its_plan(
         assert np.array_equal(ends[~has_parent], of_port[port])
     bears = np.isin(np.arange(len(forest.x)), forest.parent)
     assert np.array_equal(of_eye.ends, ~bears) and 50 < of_eye.ends.sum() < bears.sum()
+    on = of_eye.port_segment
+    drawn_rows = build.plan.table
+    ends = [drawn_rows[name].to_numpy() for name in ("x", "y")]
+    low = np.column_stack([of[on] for of in ends])
+    high = np.column_stack([of[drawn_rows["parent"].to_numpy()[on]] for of in ends])
+    port_at = np.column_stack([forest.port_x, forest.port_y])
+    along = np.hypot(*(port_at - low).T) + np.hypot(*(port_at - high).T)
+    np.testing.assert_allclose(along, np.hypot(*(low - high).T), rtol=0, atol=1e-9)
+    assert np.array_equal(drawn_rows["vtype"].to_numpy()[on], forest.port_vtype)
     thin = forest.thinned < given["radius"]
     of_thin = [given["x"], given["y"], given["vtype"], forest.thinned]
     assert np.array_equal(of_eye.thinner, np.column_stack(of_thin)[thin])
@@ -1822,7 +1894,7 @@ def test_the_superficial_bed_is_laid_in_lines_on_the_vessels_of_the_box(
     )
     assert np.array_equal(banks.free[artery], beside) and not banks.free[~artery].any()
     for some in (slice(0, of_drawn), slice(of_drawn, solid)):
-        assert (banks.free[some] > 0.0).sum() > 10
+        assert (banks.free[some] > 0.0).any()
 
     # which way the tip of the vessel lies
     along = np.column_stack([banks.along_x, banks.along_y])
@@ -1849,7 +1921,7 @@ def test_the_superficial_bed_is_laid_in_lines_on_the_vessels_of_the_box(
     chain = links["role"].to_numpy() == RING
     whole = [standing.xy[standing.links[end].to_numpy()] for end in ("a", "b")]
     gap = in_a_gap(build, *(0.5 * (whole[0] + whole[1])).T)
-    assert trees.record["ring_pieces_left_out"] == gap.sum() > 10
+    assert trees.record["ring_pieces_left_out"] == gap.sum() > 0
     for end, there in zip(("a", "b"), whole):
         assert np.array_equal(at.xy[links[end].to_numpy()[chain]], there[~gap]), end
         assert (links[end].to_numpy()[chain] >= solid).all()
@@ -1894,9 +1966,12 @@ def test_the_intermediate_bed_is_laid_in_lines_between_the_points_of_the_pathway
     free, or a depth of its own.
 
     The bed is told how much is asked of it; its depth, which goes up and down in its
-    thickness by a noise of ``middle_level_um``; that no line stands on the nerve head; how
-    far outside its inner edge a place lies; that a line may leave the plane where the deep
-    bed stands, and that one rises where none does; and the share of the waviness."""
+    thickness by a noise of ``middle_level_um``; that no line stands on the nerve head, and
+    none where the bed has ended towards the periphery, which is nowhere in this box; how far
+    a place lies outside the edge at which its lines begin, ``middle_edge_farther`` outside the
+    inner edge of the bed; that a line may leave the plane where the deep bed
+    stands, and that one rises where none does; the share of the waviness; and that it can
+    thin out farther from the fovea than the rules of the foveal slope reach."""
     build = little.build
     of_box, p, laid = build.fields, build.params, little.asked["lay"][1]
     bed, above = build.beds[INTERMEDIATE], build.beds[SUPERFICIAL].bed
@@ -1932,12 +2007,18 @@ def test_the_intermediate_bed_is_laid_in_lines_between_the_points_of_the_pathway
     off = noise_of(build, OF_THE_LEVEL, p["middle_level_lengths"], x, y)
     deep = of_box.intermediate_depth_in_lines(x, y, 1e-3 * p["middle_level_um"] * off)
     np.testing.assert_allclose(laid["depth"](x, y), deep, rtol=0, atol=1e-12)
-    assert np.array_equal(laid["outside"](x, y), of_box.outside(INTERMEDIATE, x, y))
+    outside = of_box.outside(INTERMEDIATE, x, y) - p["middle_edge_farther"]
+    assert np.array_equal(laid["outside"](x, y), outside) and p["middle_edge_farther"] > 0.1
     assert np.array_equal(laid["warp"](x, y), of_box.warp_share(x, y))
     below = of_box.barrier(DEEP, x, y)[0] <= 0.0
     below &= of_box.length(DEEP, x, y) >= p["least_length"]
     assert np.array_equal(laid["can_dive"](x, y), below) and 0 < below.mean() < 1
     assert laid["stands"](x, y).all()
+    far = np.array([0.4, 1.0, 1.49, 1.51, 3.0, 9.0])
+    for bed_in_lines in little.asked["lay"][1:]:
+        assert bed_in_lines["thins"](far, 0.0 * far).tolist() == [False] * 3 + [True] * 3
+        assert bed_in_lines["thins"](0.0 * far, -far).tolist() == [False] * 3 + [True] * 3
+    assert little.asked["lay"][0]["thins"] is None
 
 
 def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Little) -> None:
@@ -1946,7 +2027,11 @@ def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Litt
     where a line of the bed may stand: off the nerve head and outside the inner edge of its
     lines. The crowns are grown about all the feet of the box in one call, each under a hash of
     the name of its pathway, with the capillary lumen of the eye and the rule that the
-    parameters make, where a line may stand and 0.01 mm outside that edge.
+    parameters make, where a line may stand and 0.01 mm outside that edge. They are told the
+    feet of the other pathways of the eye, as far outside the box as one says what stands about
+    a foot that is asked: twice ``crown_longest`` and ``crown_clear``. In a second call the
+    crowns of those of them are grown that say something of the direction of a line that is
+    saved: they come to the lines as vessels beyond the box, on which none stands.
 
     The lines stand on the points, which say nothing of the direction of a line, and on the
     nodes of the crowns, which are veins: a foot is both. A node of a crown has the wall of its
@@ -1956,7 +2041,7 @@ def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Litt
     and an end in the open rises."""
     build = little.build
     of_box, p, laid = build.fields, build.params, little.asked["lay"][2]
-    (grown,) = little.asked["crowns"]
+    grown, grown_beyond = little.asked["crowns"]
     bed, above = build.beds[DEEP], build.beds[INTERMEDIATE].bed
     assert laid["places"] is bed.places and laid["returned"].counts == bed.bed.counts
     assert laid["rule"] == capillaries._line_rule(p, DEEP) and laid["rise"] is True
@@ -1982,6 +2067,39 @@ def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Litt
     assert np.array_equal(may[sure], (outside > CROWNS_FROM_THE_EDGE)[sure])
     assert 0.1 < may.mean() < 0.9
     np.testing.assert_allclose(laid["outside"](x, y), outside, rtol=0, atol=1e-12)
+    others = grown["others"]
+    # how far from what is saved the foot of a crown can lie that a line of it reads
+    reads = p["deep_line_sight"] + p["crown_longest"] + 6.5 * p["deep_line_smooth"]
+    names_of_others, told = places.feet_of_others(
+        *(build.plan, build.drawn, of_box, build.pathways, p),
+        lambda px, py: outside_the_deep_lines(build, px, py) > 0.0,
+        (reads - p["halo"]) + 2 * p["crown_longest"] + p["crown_clear"] + 2 * A_FOOT_BESIDE,
+    )
+    assert reads > p["halo"] and np.array_equal(told, others) and len(others) >= 3
+    assert not set(map(tuple, others.tolist())) & set(map(tuple, at.xy[of_feet].tolist()))
+    x0, x1, y0, y1 = build.saved
+    away = np.maximum(np.maximum(x0 - others[:, 0], others[:, 0] - x1), 0.0)
+    away = np.maximum(away, np.maximum(y0 - others[:, 1], others[:, 1] - y1))
+    near = away <= reads
+    assert 3 <= near.sum() < len(others)
+    asked_beyond = np.column_stack([grown_beyond["x"], grown_beyond["y"]])
+    assert np.array_equal(asked_beyond, others[near])
+    stream = tissue.STREAMS["crown"]
+    assert np.array_equal(
+        grown_beyond["names"], tissue.hash_u64(build.key, stream, names_of_others[near])
+    )
+    assert set(map(tuple, grown_beyond["others"].tolist())) == {
+        *map(tuple, at.xy[of_feet].tolist()),
+        *map(tuple, others[~near].tolist()),
+    }
+    assert (grown_beyond["lumen"], grown_beyond["rule"]) == (grown["lumen"], grown["rule"])
+    assert np.array_equal(grown_beyond["allowed"](x, y), may)
+    made_beyond, beyond = grown_beyond["returned"], laid["beyond"]
+    for name in ("x", "y", "along_x", "along_y"):
+        assert np.array_equal(getattr(beyond, name), getattr(made_beyond, name)), name
+    assert np.array_equal(beyond.radius, 0.5 * made_beyond.lumen)
+    assert (beyond.vtype == VEIN).all() and len(beyond.x) > 100
+    assert [call["beyond"] for call in little.asked["lay"][:2]] == [None, None]
     landings = [place for entry in build.pathways.values() for place in entry.landings]
     stand = at.xy[[*of_feet, *landings]]
     assert len(landings) >= 2 and (outside_the_deep_lines(build, *stand.T) > 0.0).all()
@@ -2018,6 +2136,52 @@ def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Litt
     assert not laid["can_dive"](x, y).any() and laid["stands"](x, y).all()
 
 
+def test_a_line_that_is_saved_reads_the_crowns_that_the_eye_has_there(little: Little) -> None:
+    """A line of the deep bed takes its direction from the nearest crown within
+    ``deep_line_sight``, smoothed with the directions about it over ``deep_line_smooth``. So
+    what the lines of a field are told of crowns, those of its banks and those beyond its box,
+    has to be what the eye has: at every place as near to what is saved as 6.5 widths of that
+    smoothing the nearest wall of a crown is the one that is the nearest of the crowns of all
+    feet of the eye, grown together. The halo of the little field is narrower than a line reads,
+    and without the crowns beyond its box the nearest wall is another at many of these
+    places."""
+    build, laid = little.build, little.asked["lay"][2]
+    p, banks, beyond = build.params, laid["banks"], laid["beyond"]
+    names, feet = places.feet_of_others(
+        *(build.plan, build.drawn, build.fields, {}, p),
+        lambda x, y: outside_the_deep_lines(build, x, y) > 0.0,
+        2.5,
+    )
+    of_the_eye = crowns.grow(
+        tissue.hash_u64(build.key, tissue.STREAMS["crown"], names),
+        *feet.T,
+        little.asked["crowns"][0]["allowed"],
+        build.lumen,
+        capillaries._crown_rule(p),
+    )
+    more = 6.5 * p["deep_line_smooth"]
+    x0, x1, y0, y1 = build.saved
+    draws = np.random.default_rng(12)
+    x = draws.uniform(x0 - more, x1 + more, 4_000)
+    y = draws.uniform(y0 - more, y1 + more, 4_000)
+
+    def beyond_the_walls(*of: tuple[np.ndarray, np.ndarray, np.ndarray]) -> np.ndarray:
+        """How far the places lie beyond the nearest wall of some vessels, as far as a line
+        sees: of a wider one that lies a little farther away than another it can be that."""
+        at_x, at_y, radius = (np.concatenate(column) for column in zip(*of))
+        tree = cKDTree(np.column_stack([at_x, at_y]))
+        away, node = tree.query(np.column_stack([x, y]), k=40)
+        beyond = (away - radius[node]).min(axis=1)
+        return np.asarray(np.minimum(beyond, p["deep_line_sight"]))
+
+    of_veins = banks.vtype == VEIN
+    in_the_box = (banks.x[of_veins], banks.y[of_veins], banks.radius[of_veins])
+    known = beyond_the_walls(in_the_box, (beyond.x, beyond.y, beyond.radius))
+    truth = beyond_the_walls((of_the_eye.x, of_the_eye.y, 0.5 * of_the_eye.lumen))
+    assert known == pytest.approx(truth, rel=0, abs=1e-12)
+    assert (np.abs(beyond_the_walls(in_the_box) - truth) > 1e-6).mean() > 0.05
+
+
 def test_of_two_nodes_at_one_distance_a_capillary_between_beds_takes_the_smaller_x() -> None:
     """The nodes of lines lie on a lattice, and two of a bed can lie at one distance from a node
     of the next. Which of them a search tree gives follows from all that it holds; a field takes
@@ -2048,12 +2212,12 @@ def test_a_field_with_side_trees_at_the_nerve_head_has_no_ring_and_no_line_on_it
     field: Any, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Far from the fovea a field with side trees has no terminal ring and no inner edge: the
-    lines of its superficial bed stand on the drawn vessels and on the side trees alone, and
-    those of none of its beds are told of an edge. Here the field lies half on the nerve head,
-    0.5 mm at its temporal edge. No tree node stands within 1.05 disc radii of the centre of
-    the disc and no node of a line or of a crown within 1.03, while a line may stand on a drawn
-    vessel nearer to it. The field is built on the plan of the small field, whose side trees are
-    those of the whole eye, and grows none.
+    lines of its superficial bed stand on the drawn vessels and on the side trees alone and are
+    told of no edge, and those of the two deeper beds are told that they lie far outside theirs.
+    Here the field lies half on the nerve head, 0.5 mm at its temporal edge. No tree node stands
+    within 1.05 disc radii of the centre of the disc and no node of a line or of a crown within
+    1.03, while a line may stand on a drawn vessel nearer to it. The field is built on the plan
+    of the small field, whose side trees are those of the whole eye, and grows none.
 
     It is a network of the format in which nothing ends blind or lies on no way in the field
     proper, and its description has the counts that every field with side trees has, in the
@@ -2074,7 +2238,9 @@ def test_a_field_with_side_trees_at_the_nerve_head_has_no_ring_and_no_line_on_it
     interchange.validate(nodes, segments, meta, layer_grid)
     assert not build.fields.near_fovea and forest_of(build) is forest_of(field)
     laid, intermediate, deep = calls
-    assert [call["outside"] for call in calls] == [None] * 3
+    assert laid["outside"] is None
+    for call in (intermediate, deep):
+        assert call["outside"](*(np.array([value]) for value in edge))[0] > 2.0
     assert len(laid["places"].links) == 0
     assert len(laid["banks"].x) == len(build.drawn.x) + len(build.side_trees.x)
     assert not (segments["role"] == RING).any()
@@ -2092,7 +2258,8 @@ def test_a_field_with_side_trees_at_the_nerve_head_has_no_ring_and_no_line_on_it
     ):
         radii = np.hypot(at_x - disc_x, at_y - disc_y) / radius
         assert nearest < radii.min() < nearest + 0.02
-    (made,) = of_crowns
+    # those about the feet of the box, and those about feet outside it that its lines read
+    made, _ = of_crowns
     of_a_crown = made["returned"].parent >= 0
     assert of_a_crown.sum() > 500
     for at_x, at_y in (
@@ -2171,6 +2338,174 @@ def test_side_trees_of_another_fine_mesh_are_refused(
     assert "The side trees that this plan keeps were grown on a fine mesh" in message
     assert str(LITTLE_MESH) in message and str((1.4, 1.2)) in message
     assert "state['params']['fine_axes']" in message
+
+
+def test_a_segment_on_which_a_tree_stands_is_taken_however_far_away_its_ends_lie(
+    little: Little, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The drawn vessels of a box are the segments of the drawn table whose two rows lie in it
+    or within a quarter of a mm of it. The map of the tissue can draw two rows farther apart
+    than that, and then a tree of the box can stand on a segment that is not among them. So the
+    segments on which the trees of the box stand are taken wherever their rows lie. Here the
+    quarter of a mm is made nothing: a segment that passes the border of the box is one of
+    those, and the field is built, with the port of every tree node that reads one."""
+    whole, table = little.build, capillary_eye[1]
+    asked: list[dict[str, Any]] = []
+    monkeypatch.setattr(fields, "_BEYOND_THE_BOX", 0.0)
+    monkeypatch.setattr(fields, "drawn", noted(fields.drawn, asked))
+    build = capillaries._built(little.state, table, *LITTLE_FIELD, plan=whole.plan)
+    forest, kept = forest_of(build), kept_of_the_forest(build)
+    reads = (forest.parent[kept] < 0) | (forest.along[kept] < BLEND)
+    (call,) = asked
+    drawn, also = build.drawn, call["also"]
+    ports = np.unique(ports_of(build)[reads])
+    assert ports[0] >= 0 and len(ports) > 20
+    for port in ports.tolist():
+        at_the_port = (drawn.a == port) | (drawn.b == port)
+        assert np.isin(drawn.segment[at_the_port], also).any()
+    # some of them the box would not have by their rows
+    x, y, parent = (build.plan.table[name].to_numpy() for name in ("x", "y", "parent"))
+    inside = fields.in_box(build.box, x, y)
+    assert (~(inside[also] & inside[parent[also]])).sum() >= 3
+    assert len(build.drawn.x) < len(whole.drawn.x)
+    interchange.validate(*build.result)
+
+
+def test_a_field_of_whose_beds_no_line_stands_is_a_field(
+    little: Little, capillary_eye: Eye
+) -> None:
+    """With numbers that leave out every line the three beds have none, and the intermediate one
+    not a node. That is no error of a build: the field has its side trees, its terminal ring,
+    its crowns and the vessels between what stands, and is a network of the format."""
+    plan = copy.copy(little.build.plan)
+    plan.params = {
+        **plan.params,
+        **dict(line_left_out=1.0, line_left_out_most=0.0, deep_line_left_out=1.0),
+    }
+    build = capillaries._built(little.state, capillary_eye[1], *LITTLE_FIELD, plan=plan)
+    interchange.validate(*build.result)
+    assert len(build.beds[INTERMEDIATE].bed.x) == 0 < len(build.beds[DEEP].places.xy)
+    for bed in build.beds.values():
+        assert bed.bed.counts["left_out"] > 0 and bed.bed.counts["nodes_of_lines"] == 0
+        assert bed.bed.of_place.all()
+    assert {VENULE, RING} <= set(build.result[1]["role"].tolist())
+
+
+###########################################
+# Far from the fovea                      #
+###########################################
+
+
+def test_two_fields_far_from_the_fovea_hold_the_same_crowns_and_the_same_tissue(
+    far_out: dict[tuple[float, float], FarOut],
+) -> None:
+    """Two fields that overlap hold the same pieces where both save tissue, to the last bit. A
+    crown follows from the feet about its own, so a field is told those that lie outside its
+    box: every foot that lies in the built boxes of both has one crown, node for node, those
+    whose neighbours lie in one of the two alone among them."""
+    one, other = (far_out[centre] for centre in WHERE_A_BED_ENDS)
+    found = same_tissue(one.network, other.network)
+    assert found["pieces"] > 2_000 and found["whole_strands"] > 300
+    assert not len(found["alone"]), first_alone(found["alone"])
+    assert found["whole_under_two_numbers"] == 0 and found["grid"][0]
+    both = set(one.crowns) & set(other.crowns)
+    assert len(both) > 10 and len(both) < min(len(one.crowns), len(other.crowns))
+    for name in both:
+        assert np.array_equal(one.crowns[name], other.crowns[name]), name
+    # some of them stand so near to the border of a box that a foot outside it can say what
+    # stands there, and have more than one branch
+    x0, x1 = one.box[1] - bed_params.PARAMS["crown_longest"], one.box[1]
+    near = [name for name in both if x0 < one.crowns[name][0, 0] <= x1]
+    assert len(near) > 2 and max(len(one.crowns[name]) for name in near) > 50
+
+
+def test_the_lines_of_a_deeper_bed_know_their_edge_in_a_box_that_is_far_from_the_fovea(
+    capillary_eye: Eye,
+) -> None:
+    """How far outside the inner edge of the deep bed its lines begin is said by parameters,
+    and that can be farther than the 0.75 mm within which a box applies the rules of the
+    fovea. The lines are told their edge in every box all the same: two fields that overlap,
+    of which one applies those rules and the other does not, hold the same pieces where both
+    save tissue."""
+    params = {"side_trees": 1, "deep_edge_farther": 0.5, "deep_edge_wide": 0.5}
+    plan = wiring.eye_plan(*capillary_eye, params)
+    with np.errstate(all="raise"):
+        near, beyond = (
+            capillaries._built(*capillary_eye, centre, 1.0, params=params, plan=plan)
+            for centre in ((3.72, 0.0), (3.76, 0.0))
+        )
+    assert near.fields.near_fovea and not beyond.fields.near_fovea
+    found = same_tissue(near.result, beyond.result)
+    assert found["pieces"] > 10_000
+    assert not len(found["alone"]), first_alone(found["alone"])
+
+
+def held_against_asked(field: FarOut, bed: int) -> tuple[np.ndarray, ...]:
+    """In cells of 0.05 mm of what a field saves: how much of a bed its network holds there,
+    how much is asked of the bed (mm per mm^2), and how far the cells lie from the fovea."""
+    nodes, segments = field.network[0], field.network[1]
+    half, cell = 0.5 + bed_params.PARAMS["margin"], 0.05
+    count = int(round(2 * half / cell))
+    at = nodes[["x", "y"]].to_numpy()
+    a, b = segments["a"].to_numpy(), segments["b"].to_numpy()
+    of_the_bed = segments["bed"].to_numpy() == bed
+    middle = 0.5 * (at[a] + at[b])[of_the_bed]
+    long = np.hypot(*(at[a] - at[b]).T)[of_the_bed]
+    held, _, _ = np.histogram2d(
+        *(middle - np.array(field.centre)).T,
+        bins=count,
+        range=[(-half, half)] * 2,
+        weights=long,
+    )
+    steps = -half + cell * (np.arange(count) + 0.5)
+    x, y = np.meshgrid(field.centre[0] + steps, field.centre[1] + steps, indexing="ij")
+    return held / cell**2, field.asked.length(bed, x, y), np.hypot(x, y)
+
+
+def test_a_deeper_bed_thins_out_with_what_is_asked_of_it_and_ends(
+    far_out: dict[tuple[float, float], FarOut],
+) -> None:
+    """Far from the fovea the layer model asks less and less of the intermediate bed, and where
+    it asks less than ``least_length`` the bed has ended, as in every other field: no line of
+    it stands there. Before that end it holds nearer to what is asked than to what lines hold
+    that lie as far from each other as they may, the greater of ``line_between``, which is
+    more than twice as much. The deep bed, of which more is asked, is there."""
+    p = bed_params.PARAMS
+    least, at_the_most = p["least_length"], p["middle_line_amount"] / p["line_between"][1]
+    fields_there = [far_out[centre] for centre in WHERE_A_BED_ENDS]
+    held, asked, far = (
+        np.concatenate([part.ravel() for part in parts])
+        for parts in zip(*(held_against_asked(one, INTERMEDIATE) for one in fields_there))
+    )
+    assert far.min() > 1.5 and held.sum() > 0.0
+    # a course strays from its line by some micrometres, a cell is 0.05 mm wide, and the
+    # length asked for changes by less than 3 mm per mm^2 on a mm
+    ended, thin = asked < least - 0.25, (asked >= least + 0.15) & (asked < 0.6 * at_the_most)
+    assert ended.mean() > 0.1 and thin.mean() > 0.2
+    assert not held[ended].any()
+    told, stands = asked[thin].mean(), held[thin].mean()
+    print(f"asked {told:.1f} mm per mm^2 of the intermediate bed, and it holds {stands:.1f}")
+    assert told < 0.5 * at_the_most and 0.5 * told < stands < 0.5 * (told + at_the_most)
+
+    beyond = far_out[BEYOND_THE_END]
+    held, asked, _ = held_against_asked(beyond, INTERMEDIATE)
+    assert asked.max() < least and not held.any()
+    held, asked, _ = held_against_asked(beyond, DEEP)
+    assert asked.min() > least and 0.5 < held.mean() / asked.mean() < 2.0
+
+
+@pytest.mark.parametrize("centre", (*WHERE_A_BED_ENDS, BEYOND_THE_END))
+def test_a_field_is_whole_where_a_deeper_bed_has_ended(
+    far_out: dict[tuple[float, float], FarOut], centre: tuple[float, float]
+) -> None:
+    """Where the intermediate bed ends the capillaries that would come down to it do not end in
+    the open: in the field proper no vessel but a drawn one ends blind and none lies on no way
+    from a drawn artery to a drawn vein. The network is one of the format."""
+    network = far_out[centre].network
+    interchange.validate(*network)
+    found = capillary_anatomy.without_a_way(capillary_anatomy.network(*network))
+    assert found["vessels"] > 300
+    assert found["blind_ends"] == found["on_no_way"] == found["islands"] == 0
 
 
 ###########################################
@@ -2306,6 +2641,13 @@ REFUSED: list[tuple[str, Any, str]] = [
         "9.0 mm ('side_tree_eddy_mm') in a lattice of ",
     ),
     (
+        "side_tree_away_mm",
+        (2.0, 2.002),
+        f"'side_tree_away_mm' {OF_THE_BEDS} (2.0, 2.002): a turn of "
+        f"{bed_params.PARAMS['side_tree_away']} radians ('side_tree_away') that fades between "
+        "these distances shears the tissue there by ",
+    ),
+    (
         "side_tree_bend_within",
         -0.01,
         "'side_tree_bend_within' of the rule of the side trees is 0 or more; got -0.01",
@@ -2321,8 +2663,12 @@ REFUSED: list[tuple[str, Any, str]] = [
         for name, value, what in (
             ("middle_level_um", -1.0, "a depth from 0 to 50 um"),
             ("middle_level_um", 50.1, "a depth from 0 to 50 um"),
+            ("middle_edge_farther", -0.01, "a distance from 0 to 0.5 mm"),
+            ("middle_edge_farther", 0.51, "a distance from 0 to 0.5 mm"),
             ("deep_edge_farther", -0.01, "a distance from 0 to 0.5 mm"),
             ("deep_edge_farther", 0.51, "a distance from 0 to 0.5 mm"),
+            ("deep_edge_wide", -0.01, "a distance from 0 to 0.5 mm"),
+            ("deep_edge_wide", 0.51, "a distance from 0 to 0.5 mm"),
             ("deep_edge_rough", -0.01, "a distance from 0 to 0.5 mm"),
             ("deep_edge_rough", 0.51, "a distance from 0 to 0.5 mm"),
             ("deep_patch_sd", -0.1, "a spread from 0 to 5"),
@@ -2424,7 +2770,8 @@ def test_a_field_with_side_trees_refuses_what_nothing_can_be_built_with(
     each other, and corners so wide that a halo does not hold the branches from which they
     follow; eddies that turn
     the vessels too far, that have no width or no lattice, that lie beyond the retina or that
-    shear the tissue so much that vessels of one type come to cross; an intermediate
+    shear the tissue so much that vessels of one type come to cross, and a turn about the fovea
+    that does so; an intermediate
     bed that goes up and down by more than 50 um, lines of the deep bed that begin inside its
     edge or more than 0.5 mm outside it, waves that are turned and a venule without a lumen; and
     every number that the rule of the drawn vessels, that of the trees, that of the lines of a
@@ -2793,48 +3140,48 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
 # ``test_retina_capillaries.py``. To be measured again, and said to be, when a rule or a
 # number of a field with side trees or of the beds is meant to change.
 THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
-    "whole": "654ac55dbc8dc29c87d10ac879151df2694d1d595be9ab80a79fdc8a2dde228c",
-    "nodes": 43879,
-    "pieces_by_role": [916, 279, 2128, 3147, 447, 102, 0, 34790, 182, 0, 1040, 3119],
-    "length_by_bed_mm": [12.334511, 124.032211, 137.263144, 117.954157, 40.9252223],
+    "whole": "d41a72d9fe0ce5e723b1da8af384bac296edde329bb2782313712aa4a3cf9ffc",
+    "nodes": 37344,
+    "pieces_by_role": [761, 281, 1925, 3087, 466, 97, 0, 26645, 257, 0, 1088, 4519],
+    "length_by_bed_mm": [13.0036257, 144.536842, 62.0339627, 94.9865529, 56.7663349],
     "radius_by_role_um": [
-        14.8044845,
-        6.71028249,
-        5.29337285,
-        4.83900914,
-        5.88867621,
-        5.47492605,
+        17.0936946,
+        6.9891124,
+        5.32657055,
+        5.32092544,
+        5.86480613,
+        6.03560813,
         0.0,
-        3.52391034,
-        2.79595226,
+        3.21716309,
+        3.20563911,
         0.0,
-        3.26019727,
-        3.23648713,
+        3.24973288,
+        3.22096683,
     ],
 }
 # ``sampled`` of that field: two pieces of every role, the places of their nodes to a
 # tenth of a nanometre and their lumens to a tenth of a femtometre.
 PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES = """
-+0.9970471236 -0.0623102241 +0.0317687860 +0.9908549611 -0.0697298447 +0.0245784459 0.0145818397412 0 1 2
-+1.3767957606 -0.7664628495 +0.0246352496 +1.3666396147 -0.7612193652 +0.0246352496 0.0186352495708 0 1 1
-+0.5657971026 -0.7042541663 +0.0132335245 +0.5590251238 -0.7037940407 +0.0132335245 0.0067436681638 1 1 1
-+0.9503121219 +0.1067271598 +0.0137450586 +0.9499606772 +0.1175751636 +0.0137691347 0.0038906090095 1 1 1
-+0.3753365897 +0.3452194520 +0.0205400011 +0.3819690853 +0.3473101597 +0.0205386969 0.0034811997330 2 1 1
-+0.9153799125 -0.6805859401 +0.0732241022 +0.9238241812 -0.6822880743 +0.0734095126 0.0042821693011 2 1 1
-+0.5237713854 -0.1709953405 +0.0186439138 +0.5281195916 -0.1773826366 +0.0217883811 0.0044096508865 3 1 2
-+1.0996046886 +0.4751759131 +0.1587701568 +1.1091965395 +0.4705626675 +0.1578814179 0.0033178211210 3 3 2
-+0.5866491005 +0.3105208638 +0.0866741238 +0.5888196348 +0.2978800087 +0.0841899225 0.0050928662760 4 4 1
-+1.2160682209 +0.0519991389 +0.0305182511 +1.2175841737 +0.0517736022 +0.0191557604 0.0070913327894 4 4 1
-+0.5612493860 -0.2693687517 +0.0394476428 +0.5616887132 -0.2721796869 +0.0283955333 0.0056408329007 5 4 2
-+0.7884193062 -0.0666868874 +0.0446660863 +0.7906634544 -0.0655161705 +0.0566331729 0.0056408329007 5 4 2
-+0.4212938802 -1.1356569578 +0.1133282954 +0.4273229579 -1.1334699219 +0.1136398504 0.0047072698460 7 2 3
-+1.1002872806 -1.0626529749 +0.1078682375 +1.1111333941 -1.0572483041 +0.1054826189 0.0019929916931 7 2 3
--0.1384392250 +0.3671382071 +0.0080724231 -0.1292983947 +0.3701657311 +0.0103736597 0.0028912505349 8 1 3
-+0.1587193012 -0.2938799118 +0.0093226712 +0.1623486969 -0.2838463239 +0.0068234045 0.0031566397787 8 1 3
-+1.2659193205 -0.8739107422 +0.0219251496 +1.2782465138 -0.8716462651 +0.0220308716 0.0034361611891 10 0 3
-+1.5389042484 -0.3692466634 +0.0178231889 +1.5499435387 -0.3638587837 +0.0179380573 0.0031208914591 10 0 3
-+0.3422958973 -0.5908253034 +0.0698538986 +0.3422958973 -0.5908253034 +0.0810309654 0.0027903634123 11 4 3
-+1.0588083130 +0.6905238147 +0.1467543038 +1.0588083130 +0.6905238147 +0.1591692445 0.0034063644202 11 4 3
++0.7757543916 -0.5798326899 +0.0187518243 +0.7712786817 -0.5702599155 +0.0187518243 0.0082545095444 0 1 1
++1.2392984319 -0.9329317162 +0.0294714070 +1.2307126668 -0.9335619330 +0.0215613036 0.0149495350734 0 1 1
+-0.1144151424 -1.3385428622 +0.0181483961 -0.1162987622 -1.3311622237 +0.0180185683 0.0052941027710 1 1 1
++0.4163672569 -0.6491530403 +0.0133540912 +0.4122049083 -0.6442076817 +0.0133540912 0.0069714337086 1 1 1
++0.2175999814 -0.9651022503 +0.0589719800 +0.2241677437 -0.9600510862 +0.0563157469 0.0056035997330 2 1 1
++1.1698549179 -0.6104765146 +0.0476700084 +1.1751114046 -0.6026628417 +0.0438481880 0.0083996486738 2 1 1
++0.2696150993 -1.0184659758 +0.0541699050 +0.2733573733 -1.0243600985 +0.0560713995 0.0037843997330 3 1 2
++0.8333727756 +0.5243794465 +0.0619474353 +0.8396560478 +0.5246886493 +0.0618393693 0.0063416552235 3 1 2
++0.0595060265 -0.4815743043 +0.0146570108 +0.0694301882 -0.4856606917 +0.0217153654 0.0050928662760 4 4 1
++0.9316419066 +0.0398586419 +0.1295755633 +0.9341207553 +0.0495705710 +0.1266435821 0.0050928662760 4 4 1
+-0.2170258855 -1.2050076399 +0.0933916364 -0.2150416866 -1.2054757196 +0.1044184588 0.0056408329007 5 4 2
++0.5401566352 -0.3423824381 +0.0763005290 +0.5404033548 -0.3449671365 +0.0880087641 0.0056408329007 5 4 2
++0.5037337803 +0.3975502730 +0.0775949145 +0.5142771676 +0.3914541833 +0.0783240654 0.0019608344070 7 2 3
++1.1598345208 +0.5309835040 +0.1332843262 +1.1689036110 +0.5368041277 +0.1333694485 0.0028122817020 7 2 3
+-0.1530711800 -0.3618570178 +0.0053760289 -0.1463049587 -0.3705573208 +0.0065454270 0.0033382401697 8 1 3
++0.1791792601 +0.3602632375 +0.0076109598 +0.1864203935 +0.3527290140 +0.0102931215 0.0031684507789 8 1 3
++1.3184375746 +0.4498581050 +0.0140213277 +1.3297720294 +0.4487425006 +0.0141376492 0.0036600026918 10 0 3
++1.5463476614 -0.8007064657 +0.0170797083 +1.5608700156 -0.7961298639 +0.0171588780 0.0032199920943 10 0 3
++0.5891125558 -0.7235589015 +0.1209854615 +0.5899684058 -0.7261449654 +0.1320693642 0.0028549416785 11 4 3
++1.1625653778 -1.0443553592 +0.0765375342 +1.1625653778 -1.0443553592 +0.0864686945 0.0033387429405 11 4 3
 """
 
 

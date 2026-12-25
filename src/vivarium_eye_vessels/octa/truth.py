@@ -1599,11 +1599,12 @@ def shown(scene: Scene, shot: Shot, first_cell: int, cells: int) -> dict[str, np
     the scene does not hold; a cell that the scene holds and the axis does not is not
     in the array, and :func:`shown_beyond` counts what the scan showed there. A dark
     line and a shadow that only dim a vessel change nothing, and neither do the noise,
-    the speckle, the tails, the removal, the display or the slabs. Nor do the gaps of a
-    preset that has them: a gap is what the looks of one scan found, as the speckle is,
-    and a scan with another seed has its gaps elsewhere. ``shift_px`` holds the shift of
-    every A-scan in every volume, whole fine pixels along x and along y, as the record of
-    the shot has it: of its events, its strips and the drift of the eye together.
+    the speckle, the tails, the removal, what a slab loses to it and the grey that it
+    leaves there, the display or the slabs. Nor do the gaps of a preset that has them: a
+    gap is what the looks of one scan found, as the speckle is, and a scan with another
+    seed has its gaps elsewhere. ``shift_px`` holds the shift of every A-scan in every
+    volume, whole fine pixels along x and along y, as the record of the shot has it: of
+    its events, its strips and the drift of the eye together.
 
     It is the instrument's and follows a preset: computed from the cells of the scene
     (level tubes), not from the true tubes, and 1 beside a vessel as far as the beam

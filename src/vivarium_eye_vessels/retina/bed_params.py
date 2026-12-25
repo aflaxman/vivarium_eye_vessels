@@ -70,7 +70,8 @@ PARAMS: dict[str, Any] = dict(
     # not hang on tissue beyond its halo. With 0 it is not held
     greatest_gap=0.5,
     # mm per mm^2: a bed stands where at least this is asked of it; where less is asked
-    # there is no seed and no place of the second wave
+    # there is no seed and no place of the second wave, and beyond the foveal slope no line
+    # of a deeper bed in lines
     least_length=3.0,
     # per bed: growth is driven for this times the plateau of the bed times (what is
     # asked over the plateau) to the power 1 / response
@@ -353,7 +354,9 @@ PARAMS: dict[str, Any] = dict(
     # per mm^2: capillaries between beds at nodes of the tissue, from the superficial to
     # the intermediate and from the intermediate to the deep bed
     bridges=(9.0, 1.7),
-    # per mm of the inner edge of a deeper bed: the same on that edge
+    # per mm of the inner edge of a deeper bed: the same on that edge. A bed in lines marks no
+    # node as one of its edge, so with side trees this is not read and the edge has no
+    # capillaries more than the rest of its bed
     bridges_edge=8.5,
     # capillaries from the intermediate bed down into the deep bed: per mm^2, and at
     # nodes farther than this along the bed (mm) from where the deep bed is drained
@@ -425,18 +428,23 @@ PARAMS: dict[str, Any] = dict(
     # --- side trees: the drawn vessels under them -----------------------------------------
     # side_tree_*, line_*, middle_*, crown_* and deep_line_*, deep_edge_*, deep_patch_*: the
     # numbers of a field with side trees, none of which is read while the switch is 0. While it
-    # is 1 the three beds are laid in lines, and no rule of a tip, no arm and none of a1, v1
-    # and v3 is read.
+    # is 1 the three beds are laid in lines: no arm (arms_*), no v3 and no bridges_edge is read,
+    # and of the rules of a tip three alone. least_length says where a deeper bed stands; step
+    # is the distance of the nodes of the terminal ring and enters the chance by which the
+    # capillaries between beds are chosen; and ring_depth says whether a halo is wide enough for
+    # a field beside the fovea. a1 and v1 are read as in every field: they are the lumens of the
+    # ties of bare terminals and of the ends of the capillaries of the nerve fibre layer that
+    # stand on a drawn vessel.
     # a switch: 1 builds a field with the side trees of its eye, branches of the drawn
     # vessels down to capillaries that are grown once for the eye, lays the capillaries of the
     # superficial bed in lines between them and those of the two deeper beds in lines too; 0
     # builds it without them. Side trees are built with stems only
     side_trees=0,
     # um of lumen: the knee about which the lumens of the node table are drawn apart
-    side_tree_knee_um=32.5,
+    side_tree_knee_um=1.0,
     # a lumen over the knee goes with these powers of itself, the first below the knee and
     # the second from it on: above 1, thin vessels become thinner and wide ones wider
-    side_tree_knee_powers=(1.03, 1.39),
+    side_tree_knee_powers=(1.0, 1.05),
     # um of lumen: that law makes no vessel thinner than the first and none wider than the
     # second
     side_tree_held_um=(9.0, 90.0),
@@ -453,17 +461,17 @@ PARAMS: dict[str, Any] = dict(
     # radians: the drawn vessels are turned about the fovea away from the horizontal, those
     # that lie at the angle a from it by this times sin 2a; mm from the fovea: whole out to the
     # first of the two distances and not at all from the second on; 0: they are not
-    side_tree_away=0.12,
+    side_tree_away=0.307,
     side_tree_away_mm=(2.0, 3.6),
     # radians: and they are turned about places of the tissue, one in every cell of a lattice,
     # about each by a turn that is whole at the place and falls off with the distance from it:
     # the standard deviation of these turns; 0: they are not. A device of the drawing, chosen
     # because larger vessels of published pictures run round the fovea as often as towards it
-    side_tree_eddy=0.72,
+    side_tree_eddy=0.557,
     # mm: how far from its place a turn has fallen to 0.61 of itself, the median; less where the
     # avascular zone or the nerve head is near, whose edges stay where they are but for some
     # hundredths of a mm
-    side_tree_eddy_mm=0.42,
+    side_tree_eddy_mm=0.406,
     # mm: from cell to cell of that lattice, and as far from the fovea as such places lie. Turns
     # so strong, so wide and so close together that vessels of one type would come to cross
     # are refused
@@ -471,7 +479,7 @@ PARAMS: dict[str, Any] = dict(
     side_tree_eddy_within=2.6,
     # um of lumen in an eye of average calibre, by that law: a segment of the node table is
     # kept from this lumen on, at every distance from the fovea, in the place of keep_um
-    side_tree_keep_um=19.2,
+    side_tree_keep_um=25.3,
     # mm from axis to axis: an end of a kept vessel goes where it runs into a wider vessel
     # of the other type that is nearer than this; 0: none does
     side_tree_end_apart=0.12,
@@ -483,18 +491,18 @@ PARAMS: dict[str, Any] = dict(
     side_tree_end_leave_deg=125.0,
     # mm from axis to axis: it goes where it runs beside another vessel of its own type that
     # is nearer than this; 0: none does
-    side_tree_end_twin=0.13,
+    side_tree_end_twin=0.186,
     # um of lumen per mm: where a branch went by one of these three rules a kept vessel goes
     # on with the lumen that it had and thins by this until it has that of its row; 0: it has
     # that lumen at once
     side_tree_lost_taper_um=12.0,
     # um of lumen, and um of lumen per mm: a kept vessel has at most the first at its end and
     # the second more for every mm of its longest way on to an end
-    side_tree_taper_um=(21.0, 30.3),
+    side_tree_taper_um=(23.0, 26.7),
     # um of lumen in an eye of average calibre: a kept vessel is no wider than this at the
     # avascular zone, and no wider than so much more for every mm from it
-    side_tree_zone_um=9.5,
-    side_tree_zone_rise_um=42.0,
+    side_tree_zone_um=11.7,
+    side_tree_zone_rise_um=53.1,
     # um of lumen per mm: the main stem at the end of a kept vessel begins with the lumen of
     # that end and thins by this until it has the lumen of its blood; 0: it has that lumen
     # from its beginning
@@ -503,24 +511,24 @@ PARAMS: dict[str, Any] = dict(
     # mm: a step of a branch, which is the length of a piece of a side tree
     side_tree_step=0.008,
     # mm along one side of a drawn vessel of 20 um, from branch to branch
-    side_tree_every=0.28,
+    side_tree_every=0.265,
     # mm along a branch, its two sides together, from branch to branch
-    side_tree_every_branch=0.4,
+    side_tree_every_branch=0.295,
     # standard deviation of the logarithm of these two distances
     side_tree_uneven=0.415,
     # mm: the least and the greatest length that is planned for a branch
-    side_tree_shortest=0.06,
-    side_tree_longest=0.26,
+    side_tree_shortest=0.08,
+    side_tree_longest=0.367,
     # a length is planned the less often by this power of it
-    side_tree_power=1.79,
+    side_tree_power=1.46,
     # lumens of the vessel: the longest branch that a drawn vessel sends
     side_tree_per_lumen=35.1,
     # share of what a branch has left: the longest branch that it sends
     side_tree_of_host=0.597,
     # degrees: the angle to its vessel at which a longest and at which a shortest branch
     # leaves it, and the standard deviation of that angle
-    side_tree_leave_long=38.8,
-    side_tree_leave_short=67.1,
+    side_tree_leave_long=42.3,
+    side_tree_leave_short=59.3,
     side_tree_leave_sd=9.0,
     # mm: within so much of its place along the vessel a branch leaves where the vessel turns
     # most away from the side of the branch, so on the outer side of a bend: one at the side of
@@ -550,13 +558,13 @@ PARAMS: dict[str, Any] = dict(
     side_tree_even=12,
     side_tree_even_long=24,
     # mm: a branch that is planned at least so long forks,
-    side_tree_fork_from=0.138,
+    side_tree_fork_from=0.12,
     # between these two shares of its planned length,
     side_tree_fork_low=0.45,
     side_tree_fork_high=0.80,
     # degrees: and each arm turns off by an angle between these two
-    side_tree_fork_deg_low=14.0,
-    side_tree_fork_deg_high=34.0,
+    side_tree_fork_deg_low=24.0,
+    side_tree_fork_deg_high=46.7,
     # generations of branches: the first leave drawn vessels, and the last have none
     side_tree_generations=4,
     # mm in a straight line: no node of a side tree lies farther from the node of the drawn
@@ -564,16 +572,16 @@ PARAMS: dict[str, Any] = dict(
     side_tree_farthest=1.4,
     # mm: the longest and the shortest length that is planned for a branch that fills a wide
     # free place; with 0 for the longest none does
-    side_tree_fill_long=1.76,
+    side_tree_fill_long=1.67,
     side_tree_fill_short=0.406,
     # these branches run in classes of length: the shortest of a class over its longest
     side_tree_fill_ratio=0.72,
     # share of its planned length that such a branch keeps from vessels; from those of its
     # own type so many times that, and from those of the other one over it
-    side_tree_fill_apart=0.25,
+    side_tree_fill_apart=0.235,
     side_tree_fill_same=1.39,
     # longest lengths of the class, from place to place at which one may leave a side
-    side_tree_fill_every=0.55,
+    side_tree_fill_every=0.998,
     # share of the shortest length of its class: one that ends before that is taken away
     side_tree_fill_least=0.60,
     # lumens of the vessel: the longest such branch that a drawn vessel sends
@@ -581,21 +589,21 @@ PARAMS: dict[str, Any] = dict(
     # mm: a place that is this far from every vessel after that gets a branch of the nearest
     # vessel of the type that is the farther away, in so many rounds at the most; with 0
     # none does
-    side_tree_fill_farthest=0.195,
+    side_tree_fill_farthest=0.21,
     side_tree_fill_rounds=6,
     # degrees: the farthest from its first direction that such a branch turns, and the angle
     # to its vessel at which it leaves
     side_tree_fill_turn=60.0,
-    side_tree_fill_leave=42.8,
+    side_tree_fill_leave=72.5,
     # share of these branches that does not keep from the vessels of the other type and may
     # become 1.6 times as long as planned, so that it can come up to a wall of theirs
-    side_tree_fill_reach=0.6,
+    side_tree_fill_reach=0.31,
     # mm: at its end such a branch parts into two that are planned about so long; 0: it
     # does not
     side_tree_fill_fan=0.16,
     # mm that a shortest and that a longest branch keeps from others
     side_tree_clear_short=0.0195,
-    side_tree_clear_long=0.0315,
+    side_tree_clear_long=0.0506,
     # mm: the end of a drawn vessel of 20 um goes on over a length between these two; a wider
     # one goes farther
     side_tree_run_low=0.253,
@@ -603,7 +611,7 @@ PARAMS: dict[str, Any] = dict(
     # mm: an end that is this near to the middle of the avascular zone turns towards it,
     side_tree_aim_from=2.2,
     # degrees: by so much at the most,
-    side_tree_aim_deg=40.0,
+    side_tree_aim_deg=0.0,
     # and goes on over a share of the way there between these two,
     side_tree_aim_low=0.55,
     side_tree_aim_high=0.95,
@@ -612,11 +620,11 @@ PARAMS: dict[str, Any] = dict(
     # capillary lumens: a branch at its end, and the thinnest piece of a side tree
     side_tree_end_lumen=1.08,
     # mm of side tree beyond a piece from which its lumen grows,
-    side_tree_beyond=0.0298,
+    side_tree_beyond=0.0364,
     # with one over this power of that length,
     side_tree_law=2.55,
     # capillary lumens: to this at the most
-    side_tree_widest=5.36,
+    side_tree_widest=5.54,
     # lumens of the vessel: a branch at the side of a drawn vessel at the most
     side_tree_of_wall=0.80,
     # mm over which an end that goes on comes from the lumen of its vessel to that law
@@ -636,19 +644,19 @@ PARAMS: dict[str, Any] = dict(
     side_tree_pull_mm=0.11,
     # --- side trees: the avascular zone ---------------------------------------------------
     # mm: an end of a drawn vessel that is this near to the declared outline goes on to it,
-    side_tree_rim_ends=1.4,
+    side_tree_rim_ends=0.488,
     # mm: but not to a place that is this near to one at which another arrives
     side_tree_rim_apart=0.372,
     # mm: the longest stretch of the outline to which nothing comes; a longer one gets a
     # branch
-    side_tree_rim_gap=0.564,
+    side_tree_rim_gap=0.782,
     # mm: such a branch leaves a vessel between so near and so far from its goal
     side_tree_rim_from_low=0.10,
     side_tree_rim_from_high=1.3,
     # capillary lumens: the thinnest vessel that comes to the outline, where it arrives and
     # farther out
     side_tree_rim_lumen=1.17,
-    side_tree_rim_lumen_out=1.61,
+    side_tree_rim_lumen_out=1.8,
     # mm between the two
     side_tree_rim_over=0.35,
     # mm of lumen per mm: no side tree is wider than side_tree_rim_lumen at the outline and
@@ -673,87 +681,87 @@ PARAMS: dict[str, Any] = dict(
     # at this share of the way from the outline to the chord of two arrivals,
     side_tree_rim_taut=0.2,
     # mm: and strays by this
-    side_tree_rim_wavy=0.00903,
+    side_tree_rim_wavy=0.003,
     # capillary lumens, times lumen_base: the terminal ring, in the place of ring_lumen
-    side_tree_ring_lumen=0.916,
+    side_tree_ring_lumen=1.05,
     # mm: the line at which the vessels arrive lies so far outside the declared outline
     side_tree_ring_farther=0.015,
     # share of the terminal ring that has no capillary, in stretches of about 0.1 mm away
     # from the vessels that arrive
-    side_tree_ring_broken=0.18,
+    side_tree_ring_broken=0.0542,
     # --- the superficial bed in lines between side trees ----------------------------------
     # mm: a cell of the lattice on which lines are found
     line_cell=0.005,
     # the distance between lines, times the mm of vessel per mm^2 that the bed is asked for
-    line_amount=1.16,
+    line_amount=0.977,
     # mm: the least and the greatest distance between lines
-    line_between=(0.024, 0.130),
+    line_between=(0.024, 0.2),
     # standard deviation of the logarithm of the distance from place to place, and mm: the
     # wavelengths of that
-    line_uneven=0.409,
-    line_uneven_lengths=(0.35, 0.80),
+    line_uneven=0.125,
+    line_uneven_lengths=(0.368, 0.84),
     # mm: the distance between lines at the edge of the avascular zone, whatever is asked
     # for there,
-    line_edge_between=0.13,
+    line_edge_between=0.112,
     # and mm outside the edge over which it goes over to that of the bed, and over which
     # line_steer_edge fades
-    line_edge_between_mm=0.17,
+    line_edge_between_mm=0.174,
     # share, of 0.35 of that distance, by which the lines lie closer on the sides of the
     # edge that they do not follow
     line_edge_sides=1.0,
     # relative: how sharply the lines keep to their distance
-    line_distance_sd=0.332,
+    line_distance_sd=0.287,
     # standard deviations of the filtered noise above which it is a ridge, whose middle is a
     # line
-    line_level=0.298,
+    line_level=-0.0148,
     # degrees: how sharply a filter keeps to its direction, and so many over half a turn
-    line_direction_sd_deg=18.7,
+    line_direction_sd_deg=31.1,
     line_directions=16,
     # how closely a line keeps to the direction of its place, standard deviation of the
     # logarithm of that from place to place, and mm: the wavelengths of that
-    line_steer=4.5,
-    line_steer_uneven=0.7,
+    line_steer=3.57,
+    line_steer_uneven=0.586,
     line_steer_lengths=(0.50, 1.20),
     # relative: by so much more closely at a wall, and mm beyond the wall over which that
     # fades
-    line_steer_wall=2.04,
+    line_steer_wall=1.19,
     line_steer_wall_mm=0.06,
     # how closely at the edge of the avascular zone
-    line_steer_edge=5.6,
+    line_steer_edge=5.84,
     # mm: a vessel that is farther away than this says nothing of the direction of a line,
     line_sight=0.622,
     # capillary lumens: and neither does one that is thinner than this
-    line_way_lumen=2.22,
+    line_way_lumen=2.21,
     # a line leaves a wall at a slant towards the tip of its vessel: the part along the
     # vessel over the part away from it, and mm beyond the wall over which the slant fades
-    line_lean=1.58,
+    line_lean=1.38,
     line_lean_mm=0.0788,
     # mm over which the directions are smoothed between the vessels
-    line_smooth=0.0991,
+    line_smooth=0.177,
     # degrees: standard deviation by which the directions stray over a long way and over a
     # short one, and mm: the wavelengths of the two
-    line_wander_deg=11.3,
+    line_wander_deg=8.18,
     line_wander_lengths=(0.50, 1.10),
-    line_wiggle_deg=20.0,
-    line_wiggle_lengths=(0.10, 0.22),
+    line_wiggle_deg=26.5,
+    line_wiggle_lengths=(0.106, 0.234),
     # mm outside the edge of the avascular zone within which lines run along it
-    line_edge_mm=0.105,
+    line_edge_mm=0.133,
     # they do so on some sides: their share of a side is the first number plus the second
     # times a noise of the tissue, held between 0 and 1, and mm: the wavelengths of that
-    line_edge_level=0.2,
-    line_edge_contrast=0.8,
+    line_edge_level=0.75,
+    line_edge_contrast=0.5,
     line_edge_lengths=(0.35, 0.80),
     # weight of the direction round the zone farther out, and mm over which it fades
-    line_around=0.7,
+    line_around=0.735,
     line_around_mm=0.639,
     # share of their straying, over the long way and over the short one, that the directions
     # do without at the edge of the avascular zone, and mm outside it over which it comes back
-    line_edge_calm=0.7,
-    line_edge_calm_mm=0.35,
+    line_edge_calm=0.5,
+    line_edge_calm_mm=0.278,
     # mm beyond the wall of an artery and of a vein: there a line is cut and stands on the
     # vessel,
-    line_beyond_artery=0.0176,
-    line_beyond_vein=0.0117,
+    line_beyond_artery=0.0185,
+    line_beyond_vein=0.0116,
     # standard deviation of the logarithm of that strip from place to place, and mm: the
     # wavelengths of that
     line_beyond_uneven=0.588,
@@ -762,19 +770,19 @@ PARAMS: dict[str, Any] = dict(
     line_beyond_lumens=1.0,
     # share of the lines between two junctions that are left out, and mm: none that is longer
     # than this; 0: whatever their length
-    line_left_out=0.0224,
+    line_left_out=0.00348,
     line_left_out_most=0.12,
     # mm: lines that are joined to each other and are together shorter than this go
     line_shortest=0.03,
     # mm: an end in the open goes on to a line ahead that is this near, with this chance
-    line_join_mm=0.0542,
-    line_join_share=0.482,
+    line_join_mm=0.045,
+    line_join_share=0.908,
     # mm of lines that stand on arteries alone or on veins alone to one that leaves the
     # plane for the intermediate bed; 0: none does
     line_dive_every=0.35,
     # mm: where no such bed is, they are tied to another vessel or line that is this near;
     # 0: they are not
-    line_rung_mm=0.2,
+    line_rung_mm=0.0545,
     # share of its length by which such a tie counts as longer where it is square to the line
     # on which it stands, and as much again where it is to the line at its other end; by the
     # first also the way of an end that goes on there
@@ -792,25 +800,25 @@ PARAMS: dict[str, Any] = dict(
     # mm: two pieces of a line that are together no longer than this become one
     line_piece=0.0125,
     # capillary lumens: a line in the open
-    line_lumen=1.06,
+    line_lumen=1.07,
     # relative: a line is wider by this where it stands on a vessel, and mm beyond the wall
     # over which that fades
     line_foot=0.0816,
     line_foot_mm=0.055,
     # relative: and by this at the edge of the avascular zone, and mm over which that fades
-    line_edge_lumen=0.18,
+    line_edge_lumen=0.104,
     line_edge_lumen_mm=0.20,
     # standard deviation of the logarithm of the factor by which the lumens of the lines stray
-    line_lumen_sd=0.0435,
+    line_lumen_sd=0.224,
     # mm along a line: the strands of a line, its stretches from junction to junction, share
     # that factor with those before and behind them, by the less the farther off: at this
     # distance by 0.37; 0: every strand has its own. A device of the drawing, chosen because
     # the threads of published pictures keep their brightness from junction to junction
-    line_lumen_along=0.15,
+    line_lumen_along=0.14,
     # share of its lumen that a strand has which stands on another line at both ends, a tie
-    line_lumen_tie=0.7,
+    line_lumen_tie=0.75,
     # what that factor is held within, before a tie is made thinner
-    line_lumen_held=(0.75, 1.35),
+    line_lumen_held=(0.6, 1.7),
     # mm beyond the wall over which a line comes from the depth of the vessel to that of the
     # bed
     line_sink=0.05,
@@ -822,7 +830,7 @@ PARAMS: dict[str, Any] = dict(
     # middle_line_*, and else that of the deep bed. They mean what line_* mean.
     # the intermediate bed: the distance between lines, times the mm of vessel per mm^2 that
     # the bed is asked for
-    middle_line_amount=1.16,
+    middle_line_amount=1.7,
     # share of its inner edge along which lines run
     middle_line_edge_level=0.2,
     # the slant at which a line leaves the point at which the bed is fed or drained
@@ -835,104 +843,124 @@ PARAMS: dict[str, Any] = dict(
     middle_level_um=7.0,
     # mm: the wavelengths of that
     middle_level_lengths=(0.15, 0.45),
+    # mm: its lines begin so far outside its inner edge. The bed reaches farther in than the
+    # deep one, and what a deep slab holds of it there would lie in short pieces inside the rim
+    # of the dark middle, of which published pictures have few
+    middle_edge_farther=0.13,
     # the deep bed: the distance between lines, times the mm of vessel per mm^2 that the bed is
     # asked for, and standard deviation of its logarithm from place to place
-    deep_line_amount=1.40,
-    deep_line_uneven=0.20,
+    deep_line_amount=0.92,
+    deep_line_uneven=0.12,
     # mm: the distance between lines at the inner edge of the bed, and mm outside the edge over
     # which it goes over to that of the bed
-    deep_line_edge_between=0.062,
-    deep_line_edge_between_mm=0.12,
+    deep_line_edge_between=0.105,
+    deep_line_edge_between_mm=0.45,
     # relative: how sharply the lines keep to their distance, and standard deviations of the
     # filtered noise above which it is a ridge
-    deep_line_distance_sd=0.42,
-    deep_line_level=0.12,
+    deep_line_distance_sd=0.27,
+    deep_line_level=0.376,
     # how closely a line keeps to the direction of its place, and relative: by so much more
     # closely at a wall
-    deep_line_steer=2.5,
-    deep_line_steer_wall=2.0,
+    deep_line_steer=2.78,
+    deep_line_steer_wall=1.93,
     # capillary lumens: a crown that is thinner says nothing of the direction of a line, and
     # mm: neither does one that is farther away
     deep_line_way_lumen=0.7,
     deep_line_sight=0.9,
     # the slant at which a line leaves a branch of a crown
-    deep_line_lean=1.0,
+    deep_line_lean=1.16,
     # mm over which the directions are smoothed between the crowns
-    deep_line_smooth=0.09,
+    deep_line_smooth=0.113,
     # degrees: standard deviation by which the directions stray over a long way, mm: the
     # wavelengths of that, and degrees: the same over a short way
-    deep_line_wander_deg=25.0,
-    deep_line_wander_lengths=(0.27, 0.60),
-    deep_line_wiggle_deg=23.0,
+    deep_line_wander_deg=19.2,
+    deep_line_wander_lengths=(0.292, 0.65),
+    deep_line_wiggle_deg=20.8,
     # share of the inner edge along which lines run, and weight of the direction round the
     # fovea farther out
-    deep_line_edge_level=0.3,
+    deep_line_edge_level=0.8,
     # share of their straying that the directions do without at the inner edge of the bed; it
     # stands here so that the two deeper beds do not take that of the superficial bed
     deep_line_edge_calm=0.0,
-    deep_line_around=0.25,
+    deep_line_around=0.438,
     # share of the lines between two junctions that are left out, whatever their length
-    deep_line_left_out=0.015,
+    deep_line_left_out=0.00451,
     deep_line_left_out_most=0.0,
     # mm: an end in the open goes on to a line ahead that is this near, with this chance; and
     # none is tied to what lies aside
-    deep_line_join_mm=0.065,
-    deep_line_join_share=0.85,
+    deep_line_join_mm=0.0476,
+    deep_line_join_share=0.605,
     deep_line_rung_mm=0.0,
     # mm: a capillary goes on this far at the most from the end of a branch of a crown, from an
     # arrival and from the place of a pathway
-    deep_line_tip_mm=0.08,
-    # relative: a line is wider by this at the inner edge, and mm over which that fades
-    deep_line_edge_lumen=0.26,
-    deep_line_edge_lumen_mm=0.22,
+    deep_line_tip_mm=0.0877,
+    # relative: a line is wider by this at the inner edge, or narrower where it is below 0,
+    # and mm over which that fades. Chosen by readers, AI vision models, who ordered versions of the same eyes by
+    # their likeness to four published pictures of the deep slab: there the vessels within
+    # 0.06 mm of the rim of the dark middle have 0.8 of the brightness that they have farther
+    # out, and the lines were as bright there as elsewhere with a lumen that was wider
+    deep_line_edge_lumen=-0.35,
+    deep_line_edge_lumen_mm=0.16,
     # capillary lumens: a line in the open; and standard deviation of the logarithm of the
     # factor by which the lumens of the lines stray
-    deep_line_lumen=0.98,
-    deep_line_lumen_sd=0.28,
+    deep_line_lumen=0.87,
+    deep_line_lumen_sd=0.32,
     # mm along a line over which its strands share that factor, and share of its lumen that a
     # tie has; they stand here so that the two deeper beds do not take those of the
     # superficial bed
-    deep_line_lumen_along=0.0,
+    deep_line_lumen_along=0.1,
     deep_line_lumen_tie=1.0,
     # what that factor is held within
     deep_line_lumen_held=(0.45, 1.8),
-    # mm: the lines of the deep bed begin so far outside its inner edge, more or less by the
-    # second (standard deviation), and the wavelengths of that
-    deep_edge_farther=0.06,
-    deep_edge_rough=0.035,
-    deep_edge_lengths=(0.5, 1.7),
+    # mm: the lines of the deep bed begin so far outside its inner edge, by the second farther
+    # along the horizontal through the fovea, which falls to none on the vertical with the
+    # square of the cosine between, more or less by the third (standard deviation), and the
+    # wavelengths of that. The dark middle of the deep slab is 1.46 to 1.78 mm wide and 1.13
+    # to 1.38 mm high in four published pictures; 1.01 and 0.82 mm of 30 eyes (Hussain 2016)
+    deep_edge_farther=0.045,
+    deep_edge_wide=0.13,
+    deep_edge_rough=0.055,
+    deep_edge_lengths=(0.35, 1.19),
     # standard deviation of the logarithm of the lumens of the deep bed from place to place,
     # its crowns among them, and mm: the wavelengths of that
-    deep_patch_sd=0.16,
-    deep_patch_lengths=(0.36, 0.90),
+    deep_patch_sd=0.101,
+    deep_patch_lengths=(0.448, 1.12),
     # --- the crowns of the deep bed: what gathers at the foot of a collecting venule --------
-    # how many arms leave a foot, the least and the most
-    crown_arms=(6, 10),
+    # The numbers of the arms, of their length, of a trunk and of what is wider for the crown
+    # that hangs on it are those of a crown of strength 1 (crown_unequal). A crown has each times
+    # its own strength s, or the root of it, held as is said there: none of the bounds here
+    # binds a weak or a strong one.
+    # how many arms leave a foot, the least and the most at strength 1; times the root of s, by
+    # 1.3 at the most, and never planned fewer than 3
+    crown_arms=(10, 14),
     # share of the crowns that have their arms on one side of the foot alone
-    crown_fans=0.30,
-    # mm: the usual length of an arm, and standard deviation of its logarithm
-    crown_long=0.27,
+    crown_fans=0.446,
+    # mm: the usual length of an arm at strength 1, times the root of s, by 1.4 at the most; and
+    # standard deviation of its logarithm
+    crown_long=0.32,
     crown_spread=0.35,
     # mm: no branch is longer, and none comes farther from its foot; the halo of a field is not
     # below three times this and crown_clear
     crown_longest=0.48,
     # mm: a branch that would be shorter is none
     crown_shortest=0.045,
-    # standard deviation of the logarithm of the strength of a crown: a strong one has more,
-    # longer and wider arms
-    crown_unequal=0.35,
+    # standard deviation of the logarithm of the strength of a crown, a normal number that is
+    # not held: a strong one has more, longer and wider arms
+    crown_unequal=0.1,
     # share of the crowns with a trunk, a wider vessel with arms at its side and at its end, and
-    # mm: the least and the greatest length of one
-    crown_trunks=0.60,
-    crown_trunk=(0.10, 0.32),
-    # mm that a branch keeps from other branches and from the crown of another foot, and from
-    # its beginning, as far as which it does not
-    crown_clear=0.027,
+    # mm: the least and the greatest length of one at strength 1; times s, by 1.5 at the most
+    crown_trunks=0.15,
+    crown_trunk=(0.0811, 0.26),
+    # mm that a crown keeps from that of another foot, and that a branch looks to keep from
+    # other branches of its own: where no way does it takes the farthest that it finds, and it
+    # ends below 0.8 of this. And mm from its beginning, as far as which a branch keeps nothing
+    # but crosses none
+    crown_clear=0.0302,
     crown_free=0.035,
     # degrees: standard deviation of what a branch strays in a step of 0.01 mm, and of what it
     # bends to one side over 0.3 mm
-    crown_wander_deg=8.0,
-    crown_bend_deg=28.0,
+    crown_wander_deg=6.0,
+    crown_bend_deg=18.0,
     # share of the turn away from the foot that a branch makes in a step
     crown_outward=0.12,
     # a branch forks between these two shares of its length, by an angle (degrees) between
@@ -940,17 +968,18 @@ PARAMS: dict[str, Any] = dict(
     crown_fork=(0.30, 0.70),
     crown_fork_deg=(22.0, 42.0),
     # share of the branches beyond a fork that fork again
-    crown_fork_again=0.60,
-    # capillary lumens: a branch at its end; and so much more where so many mm of its crown or
-    # more hang on it, by this power of that length
-    crown_lumen=1.02,
-    crown_more=0.55,
+    crown_fork_again=0.568,
+    # capillary lumens: a branch at its end; and so much more at strength 1, times s, by 1.6 at
+    # the most, where so many mm of its crown or more hang on it, by this power of that length
+    crown_lumen=0.92,
+    crown_more=0.9,
     crown_more_mm=0.50,
     crown_more_power=0.60,
-    # capillary lumens: a trunk, at the least
-    crown_trunk_lumen=1.75,
+    # capillary lumens: a trunk at strength 1, at the least; what is above 1 of it goes times s,
+    # by 1.4 at the most
+    crown_trunk_lumen=2.3,
     # capillary lumens: the collecting venule that goes up from a foot, in the place of v3
-    crown_venule=1.6,
+    crown_venule=2.08,
     # --- the bed of the nerve fibre layer -------------------------------------------------
     # um: its capillaries lie the first number less the second times the thickness of
     # the layer apart, across the fibres, and never nearer than the third (Yu 2015)

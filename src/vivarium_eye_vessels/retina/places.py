@@ -963,6 +963,22 @@ def _intermediate_bed_is_at(
     return fields.exists(_INTERMEDIATE, x, y, _INTERMEDIATE_MARGIN) & falls
 
 
+def _drain_the_deep_bed_instead(
+    plan: EyePlan, of_field: _Pathways, bed_is_there: np.ndarray
+) -> None:
+    """Give the venous pathways that lie beyond the end of the intermediate bed the kind that
+    they have there: one whose kind holds I, off the nerve head and farther than
+    ``foveal_reach`` (its second number, of the layer model) from the fovea, drains the deep
+    bed instead where the intermediate bed is not at its point 1 (``bed_is_there``)."""
+    foveal_reach = plan.layers.params["foveal_reach"][1]
+    far = np.hypot(of_field.x, of_field.y) > foveal_reach
+    kinds = of_field.kind
+    for k in of_field.of_type(VEIN):
+        beyond_the_bed = not of_field.on_disc[k] and not bed_is_there[k] and far[k]
+        if _I in kinds[k] and beyond_the_bed:
+            kinds[k] = (_S if _S in kinds[k] else "") + _D
+
+
 def _hubs(
     of_field: _Pathways, arterial: list[int], drains: np.ndarray, key: np.uint64, apart: float
 ) -> tuple[np.ndarray, list[np.ndarray | None]]:
@@ -1046,13 +1062,8 @@ def intermediate_places(
 
     at_x, at_y = _beside(key, of_field.x, of_field.y, _VENULE_POINT)
     bed_is_there = _intermediate_bed_is_at(plan, fields, at_x, at_y)
-    foveal_reach = plan.layers.params["foveal_reach"][1]
-    far = np.hypot(of_field.x, of_field.y) > foveal_reach
+    _drain_the_deep_bed_instead(plan, of_field, bed_is_there)
     kinds = of_field.kind
-    for k in venous:
-        beyond_the_bed = not of_field.on_disc[k] and not bed_is_there[k] and far[k]
-        if _I in kinds[k] and beyond_the_bed:
-            kinds[k] = (_S if _S in kinds[k] else "") + _D
     venule = [-1] * count
     draining = [k for k in venous if _I in kinds[k] and bed_is_there[k]]
     drains = np.column_stack([at_x[draining], at_y[draining]])
@@ -1307,6 +1318,47 @@ def deep_places(
         for k, (name, entry) in enumerate(zip(of_field.name, entries))
     }
     return listed.places(), found
+
+
+@whatever_numpy_reports
+def feet_of_others(
+    plan: EyePlan,
+    drawn: Drawn,
+    fields: BedFields,
+    pathways: dict[int, PathwayPlaces],
+    params: dict[str, Any],
+    in_lines: Mask,
+    within: float,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Where the collecting venules of other pathways of the eye have their feet in a deep bed
+    that is laid in lines: the names of these pathways, (m,), and the places of their feet,
+    (m, 2). They are those of the pathways that the field does not have (``pathways`` names
+    its own) and whose terminals lie no farther than ``within`` mm from the built box in
+    either coordinate.
+
+    Such a pathway has its foot by the rules of a field that holds it: the kind that the end
+    of the intermediate bed leaves it (:func:`intermediate_places`), and point 2 of the
+    pathway where the deep bed and its lines are (:func:`deep_places`). The arguments are
+    those of these functions; ``in_lines`` has to answer for places outside the box as well.
+    They are in the order of the rows of the terminals.
+    """
+    eye = _eye(plan, drawn, fields, params)
+    table = plan.pathways
+    x, y = (table[name].to_numpy(dtype=float) for name in ("x", "y"))
+    own = np.isin(table["name"].to_numpy(dtype=np.int64), np.array(list(pathways), np.int64))
+    venous = table["vessel"].to_numpy(dtype=np.int64) == VEIN
+    which = np.flatnonzero(venous & ~own & in_box(fields.box, x, y, within))
+    others = _pathways(plan, eye, which, table["kind"].to_numpy()[which].tolist())
+    others.kind = [_S if on else kind for kind, on in zip(others.kind, others.on_disc)]
+    at_x, at_y = _beside(eye.key, others.x, others.y, _VENULE_POINT)
+    _drain_the_deep_bed_instead(
+        plan, others, _intermediate_bed_is_at(plan, fields, at_x, at_y)
+    )
+    foot_x, foot_y = _beside(eye.key, others.x, others.y, _FOOT_POINT)
+    drains = np.array([_D in kind for kind in others.kind], dtype=bool)
+    drains &= fields.exists(_DEEP, foot_x, foot_y, _FOOT_MARGIN) & in_lines(foot_x, foot_y)
+    names = np.array(others.name, dtype=np.int64)[drains]
+    return names, np.column_stack([foot_x[drains], foot_y[drains]])
 
 
 # ----------------------------------------------------------------------------------

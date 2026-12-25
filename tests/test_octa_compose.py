@@ -1,6 +1,7 @@
 """What a scan of the OCTA instrument lays beside the flow of a slab, and how the picture
 of a slab is composed of it: the reflectance of a scan, the static noise of the tissue,
-the tails that vessels leave in the slabs below them, and their removal.
+the tails that vessels leave in the slabs below them, their removal, and what a slab
+loses of itself to that removal.
 
 Each rule is worked out a second time, with code of the tests' own: the reflectance and
 the shadows of floaters place by place, the static noise of an A-scan from the numbers of
@@ -59,6 +60,8 @@ from vivarium_eye_vessels.octa.compose import (
     Composition,
     composed,
     flow_factor,
+    grey_of_removal,
+    lost_to_removal,
     noise_gain,
     reflectance,
     static_noise,
@@ -1383,6 +1386,115 @@ def test_the_three_cases_of_the_composition_number_by_number() -> None:
     assert without.replica.tolist() == replica
     whole = composed(flow, tail, noise, removing, 1.0, 2.0)
     assert whole.replica_left.tolist() == [no, yes, yes, yes, yes, yes, yes, no, yes, yes]
+
+
+def test_what_a_slab_loses_to_the_removal_number_by_number() -> None:
+    """A, what a scan shows of the vessels above a slab, at eight places, with a unit V of
+    2: with a loss of one half the slab loses 0.5 x min(A / 2, 1) of its flow F and of its
+    noise N, nothing where A is 0 and one half from the unit on. F is then kept where what
+    is left of it is above half the tail T, with a flow gain of 1.25; the slab shows the
+    largest of 1.25 x kept, T / 2 and what is left of N; the tail loses nothing. The slab
+    before the removal and the mask of its copies are those of the slab that loses
+    nothing. Flow that was above 0.4 and, with its gain, above the noise before the
+    removal and of which nothing is kept is marked as removed; flow that lost a share and
+    is shown is not. Where the device removes nothing, and in a slab without a tail, the
+    share is not read."""
+    above = np.array([0.0, 1.0, 2.0, 3.0, 2.0, 1.0, 2.0, 0.5])
+    flow = np.array([1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.3, 2.0])
+    tail = np.array([0.0, 0.5, 1.0, 0.5, 0.0, 1.0, 0.8, 0.0])
+    noise = np.array([0.1, 0.25, 0.25, 1.5, 0.5, 0.5, 0.1, 0.0])
+    removing = SlabRule(
+        top=("IPL_INL", -9.0), bottom=("OPL_ONL", 9.0), removal=True, gain=1.25
+    )
+    keeping = dataclasses.replace(removing, removal=False)
+    yes, no = True, False
+
+    lost = lost_to_removal(above, 0.5, 2.0)
+    assert lost.tolist() == [0.0, 0.25, 0.5, 0.5, 0.5, 0.25, 0.5, 0.125]
+    assert lost_to_removal(above, 1.0, 2.0).tolist() == [0, 0.5, 1, 1, 1, 0.5, 1, 0.25]
+    assert not lost_to_removal(above, 0.0, 2.0).any()
+    assert above.tolist() == [0.0, 1.0, 2.0, 3.0, 2.0, 1.0, 2.0, 0.5]
+
+    made = composed(flow, tail, noise, removing, 0.5, 2.0, lost)
+    whole = composed(flow, tail, noise, removing, 0.5, 2.0)
+    # what is left of the flow is 1, 0.75, 0.5, 0.5, 0, 0, 0.15 and 1.75, and it is kept
+    # at the places 0, 1, 3 and 7: at place 2 it is no more than half the tail
+    kept = [1.25, 0.9375, 0.0, 0.625, 0.0, 0.0, 0.0, 2.1875]
+    left_of_noise = [0.1, 0.1875, 0.125, 0.75, 0.25, 0.375, 0.05, 0.0]
+    assert made.linear.tolist() == [1.25, 0.9375, 0.5, 0.75, 0.25, 0.5, 0.4, 2.1875]
+    assert made.linear.tolist() == [
+        max(numbers) for numbers in zip(kept, (0.5 * tail).tolist(), left_of_noise)
+    ]
+    assert whole.linear.tolist() == [1.25, 1.25, 1.25, 1.5, 0.5, 0.5, 0.4, 2.5]
+    # before the removal nothing is lost
+    assert np.array_equal(made.raw, whole.raw) and np.array_equal(made.replica, whole.replica)
+    assert made.raw.tolist() == [1.25, 1.25, 1.25, 1.5, 0.5, 1.0, 0.8, 2.5]
+    assert made.replica.tolist() == [no, no, no, no, no, yes, yes, no]
+    # what is left of a copy stands over less: at place 5 over a noise that hid it
+    assert made.replica_left.tolist() == [no, no, yes, no, no, yes, yes, no]
+    assert whole.replica_left.tolist() == [no, no, no, no, no, no, yes, no]
+    # the flow of place 2 is taken whole; that of the places 1, 3 and 7 lost a share, and
+    # that of place 6 was no flow of 0.4
+    assert made.removed_flow.tolist() == [no, no, yes, no, no, no, no, no]
+    assert not whole.removed_flow.any()
+    # a loss of 1 leaves nothing of the slab under one V, and its flow is removed
+    nothing_left = composed(flow, tail, noise, removing, 0.5, 2.0, np.ones(8))
+    assert nothing_left.linear.tolist() == (0.5 * tail).tolist()
+    assert nothing_left.removed_flow.tolist() == [yes, yes, yes, no, no, no, no, yes]
+    # nothing is lost where nothing is removed
+    for of_tail, rule in ((None, removing), (None, keeping), (tail, keeping)):
+        for one, other in zip(
+            composed(flow, of_tail, noise, rule, 0.5, 2.0, lost),
+            composed(flow, of_tail, noise, rule, 0.5, 2.0),
+        ):
+            assert np.array_equal(one, other)
+    # the arrays are each their own, and no argument is changed
+    arrays = [*made, flow, tail, noise, lost]
+    for one in range(len(arrays)):
+        for other in range(one + 1, len(arrays)):
+            assert not np.shares_memory(arrays[one], arrays[other])
+    assert flow.tolist() == [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.3, 2.0]
+    assert noise.tolist() == [0.1, 0.25, 0.25, 1.5, 0.5, 0.5, 0.1, 0.0]
+
+
+def test_the_powers_of_what_the_removal_takes_and_leaves_number_by_number() -> None:
+    """A at eight places, with a unit V of 2, so that a = min(A / 2, 1) is 0, a quarter, a
+    half, three quarters or 1. A slab loses its loss times a to the power of the loss, and
+    has the grey, in units of V, times a to the power of the grey: with the power 1 in
+    proportion, with 2 and 3 by the square and the cube, never more than the loss or the
+    grey, which stand from the unit on, and nothing where A is 0. The power 1 is what there
+    is without one, bit for bit, on numbers of every size. A grey is no share of the unit: a
+    scan with another unit has the same grey under its own plateau. A great power of a small
+    share is nothing, and no error where numpy raises on a number that is too small."""
+    above = np.array([0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 2.0, 0.5])
+    for made, expected in (
+        (
+            lost_to_removal(above, 0.5, 2.0, 2.0),
+            [0.0, 0.03125, 0.125, 0.28125, 0.5, 0.5, 0.5, 0.03125],
+        ),
+        (
+            grey_of_removal(above, 0.25, 2.0, 3.0),
+            [0.0, 0.00390625, 0.03125, 0.10546875, 0.25, 0.25, 0.25, 0.00390625],
+        ),
+        (
+            grey_of_removal(above, 0.25, 2.0),
+            [0.0, 0.0625, 0.125, 0.1875, 0.25, 0.25, 0.25, 0.0625],
+        ),
+    ):
+        np.testing.assert_allclose(made, expected, rtol=1e-12, atol=0.0)
+    assert np.array_equal(
+        grey_of_removal(2.0 * above, 0.25, 4.0, 3.0), grey_of_removal(above, 0.25, 2.0, 3.0)
+    )
+    assert not grey_of_removal(above, 0.0, 2.0, 3.0).any()
+    assert above.tolist() == [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 2.0, 0.5]
+
+    of_every_size = np.random.default_rng(5).gamma(0.4, 1.3, size=(200, 200))
+    for made in (lost_to_removal, grey_of_removal):
+        in_proportion = 0.37 * np.minimum(of_every_size / 1.7, 1.0)
+        assert np.array_equal(made(of_every_size, 0.37, 1.7), in_proportion)
+        assert np.array_equal(made(of_every_size, 0.37, 1.7, 1.0), in_proportion)
+        assert not np.array_equal(made(of_every_size, 0.37, 1.7, 1.01), in_proportion)
+        assert made(np.array([1e-40]), 1.0, 1.0, 12.0).tolist() == [0.0]
 
 
 def test_the_gain_of_a_slab_is_a_factor_on_its_own_flow_and_on_nothing_else() -> None:

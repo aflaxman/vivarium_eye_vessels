@@ -105,6 +105,22 @@ them:
   blink. A slab shows the largest of its flow times the flow gain of its rule, its tail
   and its noise; where the device removes projections, flow is kept where it stands out
   from what is left of the tail (:func:`~vivarium_eye_vessels.octa.compose.composed`).
+- *What a slab loses to the removal*, for a preset that has ``removal_loss``. A slab from
+  which the device removes projections, and which has a tail, loses a share of its flow
+  and of its noise where the scan shows a vessel above it
+  (:func:`~vivarium_eye_vessels.octa.compose.lost_to_removal`). What the scan shows there
+  is one more projection of the cells above the top of the slab (:func:`project` with
+  ``above``), with the speckle of these cells themselves, the stream ``speckle``: the
+  numbers that they have in the picture of a slab above, not those of the tail. It is
+  under the reflectance and the dark lines of its volume, merged and smoothed as a flow
+  is. The slab before the removal loses nothing, and in a scan whose tails are off, where
+  there is nothing to remove, no slab does.
+- *What the removal leaves grey*, for a preset that has ``removal_grey``. Such a slab has
+  a grey under the vessels above it, which is added once the slab is composed
+  (:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`). It goes by the same
+  projection as the loss, so that a preset with either has one projection more and not
+  two, and it lies where the loss acts and nowhere else: not on the slab before the
+  removal, and not in a scan whose tails are off.
 - *Bright lines.* Movement between the repeats of a B-scan makes tissue that does not
   move look like flow. Every value of a slab below that of free flow, one V, rises
   towards it by the share that the bright lines and the raises of the scan have at the
@@ -127,11 +143,12 @@ them:
   where it takes the offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``, the
   band of a blink is 0 before the display and grey in the exported picture.
 
-**The forms.** Four of the things above are forms of a preset that are off unless it has
+**The forms.** Six of the things above are forms of a preset that are off unless it has
 them (:mod:`~vivarium_eye_vessels.octa.presets`): the drift of the eye (``drift_um`` of
-the motion), ``gaps``, and ``background_most`` and ``background_wide`` of the display. A
-form that is off leaves every array as it is, to the last bit. ``record["forms"]`` says
-which of them the pictures of a shot were made with.
+the motion), ``gaps``, ``removal_loss``, ``removal_grey``, and ``background_most`` and
+``background_wide`` of the display. A form that is off leaves every array as it is, to
+the last bit. ``record["forms"]`` says which of them the pictures of a shot were made
+with.
 
 **Which scans.** ``acquire`` takes every scan: the nominal scan of the device,
 ``Acquisition()``, which has the motion of the preset, and every scan that the
@@ -350,9 +367,10 @@ class Shot:
     picture before the display curve, in units of V and times the display gain of the
     scan. ``clean`` is the noise-free signal of the slab, 1 for free flow: the largest
     signal over the cells of the slab that an A-scan sees, in the geometry that was
-    acquired, merged and smoothed as the picture is. Both are 32-bit numbers on the
-    grid of the exported picture; where that is not the grid of the A-scans they are
-    resized as the picture is, and what the resize makes beyond their range is cut off:
+    acquired, merged and smoothed as the picture is, and the removal of projections
+    takes nothing from it and leaves no grey in it. Both are 32-bit numbers on the grid
+    of the exported picture; where that is not the grid of the A-scans they are resized
+    as the picture is, and what the resize makes beyond their range is cut off:
     ``linear`` is nowhere below 0 and ``clean`` lies between 0 and 1. ``raw`` holds, for
     every slab from which the device removes projections, the picture of that slab
     before the removal, displayed as the picture is.
@@ -363,7 +381,8 @@ class Shot:
     (``look_law``, ``speckle_pairs``, ``looks_rule``, ``speckle_depth_um``,
     ``looks_max``, ``tail_by_calibre_um``, ``scale_per_um`` for the two noise zones,
     ``background_most``, ``background_wide``, ``gaps``, which is None for a preset
-    without them, and ``drift_um``, ``drift_even`` and ``drift_back``); the ``seed``;
+    without them, ``drift_um``, ``drift_even``, ``drift_back``, ``removal_loss``,
+    ``removal_loss_power``, ``removal_grey`` and ``removal_grey_power``); the ``seed``;
     the settings of the ``acquisition``; the width of the beam (``beam_um``), the
     ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
     description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
@@ -405,7 +424,12 @@ class Shot:
     device with one volume); and, by slab, three masks of where a tail acted:
     ``replica`` (the copy of a vessel above stands over flow and noise before the
     removal of projections), ``replica_left`` (what the removal leaves of it still
-    does) and ``removed_flow`` (the removal took flow of the slab itself away).
+    does) and ``removed_flow`` (the removal took flow of the slab itself away, all of
+    it). What a slab loses to the removal in part is in no mask: ``lost_to_removal`` has
+    the share, 0 to 1, for every slab that can lose one under a preset with
+    ``removal_loss``, and is empty in the record of any other scan. ``grey_of_removal``
+    has, in units of V and before the display gain of the scan, the grey that was added to
+    such a slab under a preset with ``removal_grey``, and is empty in any other.
     """
 
     images: dict[str, np.ndarray]
@@ -440,7 +464,8 @@ class Projection(NamedTuple):
     speckle (``clean``), the ``looks`` that are seen in the slab, and two sums over the
     A-scans and the cells of the slab: of the ``lumen`` share of the beam, and of the
     part of it that is ``unseen``. Where a volume is projected for the tails of its
-    slabs, the cells of a slab are those above its top."""
+    slabs, or for what the removal of projections takes from them and leaves in them, the
+    cells of a slab are those above its top."""
 
     flow: dict[str, np.ndarray]
     clean: dict[str, np.ndarray]
@@ -1092,9 +1117,12 @@ def project(
     as the scene says (``Slab.holds``).
 
     With ``above`` a slab takes, in the place of its own cells, the cells above its top:
-    what the vessels over a slab would show, of which their tail in the slab is made
-    (on the stream ``"tail"``, a speckle of its own under the same looks). A slab from
-    the inner surface has no cell above its top and takes nothing.
+    what the vessels over a slab would show, of which their tail in the slab is made (on
+    the stream ``"tail"``, a speckle of its own under the same looks), and what they do
+    show in the scan, by which the slab loses a share of itself to the removal of
+    projections and is left with a grey (on the stream ``"speckle"``, that of the cells
+    themselves). A slab from the inner surface has no cell above its top and takes
+    nothing.
 
     Where a slab has no cell that is seen, everything is 0. A slab that is named twice
     is one slab, and one that the preset of the scene does not have raises
@@ -1834,8 +1862,14 @@ def acquire(
         for name, of_volumes in weights.items()
         if any(np.any(weight > 0) for weight in of_volumes)
     ]
+    # A slab with a tail, from which projections are removed, loses a share of itself where
+    # the scan shows a vessel above it, or is left with a grey there, under a preset that
+    # says so: the same cells once more, with the speckle that is their own, for the two.
+    acts = preset.removal_loss > 0 or preset.removal_grey > 0
+    acted_on = [name for name in with_tail if acts and preset.slabs[name].removal]
     flows: dict[str, list[np.ndarray]] = {name: [] for name in computed}
     tails: dict[str, list[np.ndarray]] = {name: [] for name in with_tail}
+    vessels_above: dict[str, list[np.ndarray]] = {name: [] for name in acted_on}
     projections, outside = [], []
     for volume in range(preset.volumes):
         sampled = cells_at_a_scans(scene, width_um, volume, moved.shifts[volume])
@@ -1855,6 +1889,10 @@ def acquire(
             for name in with_tail:
                 weight = weights[name][volume] * acquisition.tails
                 tails[name].append(_dimmed(weight * above.flow[name] * of_flow, left))
+        if acted_on:
+            above = project(scene, sampled, seed, volume, speckle_cv, acted_on, above=True)
+            for name in acted_on:
+                vessels_above[name].append(_dimmed(above.flow[name] * of_flow, left))
         # with displaced A-scans the cells of a volume are a copy of what the scene
         # keeps: it stands neither beside that of the next volume nor beside the pictures
         del sampled
@@ -1872,14 +1910,34 @@ def acquire(
         if moved.blink.any():
             noise = {name: np.where(moved.blink, 0.0, level) for name, level in noise.items()}
 
+    lost, grey_left = {}, {}
+    for name, of_volumes in vessels_above.items():
+        shown_above = merged(of_volumes, preset.smooth_px)
+        if preset.removal_loss > 0:
+            lost[name] = compose.lost_to_removal(
+                shown_above, preset.removal_loss, unit, preset.removal_loss_power
+            )
+        if preset.removal_grey > 0:
+            grey_left[name] = compose.grey_of_removal(
+                shown_above, preset.removal_grey, unit, preset.removal_grey_power
+            )
+
     before_display, before_removal, noise_free, made = {}, {}, {}, {}
     for name in computed:
         flow = merged(flows[name], preset.smooth_px)
         tail = merged(tails[name], preset.smooth_px) if name in with_tail else None
         made[name] = compose.composed(
-            flow, tail, noise[name], preset.slabs[name], preset.removal_residue, unit
+            flow,
+            tail,
+            noise[name],
+            preset.slabs[name],
+            preset.removal_residue,
+            unit,
+            lost.get(name),
         )
         shown, unremoved = made[name].linear, made[name].raw
+        if name in grey_left:
+            shown = shown + unit * grey_left[name]
         if moved.rise is not None:
             # a bright line raises what lies below free flow, by less in a thin slab
             tissue_um = _tissue_of_slab_um(scene, name)
@@ -1953,6 +2011,10 @@ def acquire(
         "replica": {name: made[name].replica for name in names},
         "replica_left": {name: made[name].replica_left for name in names},
         "removed_flow": {name: made[name].removed_flow for name in names},
+        "lost_to_removal": {name: _in_32_bits(lost[name]) for name in names if name in lost},
+        "grey_of_removal": {
+            name: _in_32_bits(grey_left[name]) for name in names if name in grey_left
+        },
         "counts": counts,
     }
     return Shot(images=images, linear=linear, clean=clean, raw=raw, record=record)

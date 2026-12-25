@@ -183,7 +183,10 @@ _EDDY_TURNS, _EDDY_IS_WIDE = 3, 4
 # as much as half a circle. And the greatest shear of the tissue by the eddies, root mean square
 # (mm a mm). Their map is one-to-one whatever that is, but a drawn vessel is straight from row
 # to row: in eleven eyes one to three pairs of vessels of one type came to cross with numbers
-# that shear by 2.0 (three settings), and 15 and 36 with such as shear by 2.5 (two).
+# that shear by 2.0 (three settings), and 15 and 36 with such as shear by 2.5 (two). The turn
+# about the fovea is held to the same bound, together with the eddies: beside eddies that
+# shear by 0.68 it made none, three and four pairs cross where the two came to 2.04, and 18 and
+# 14 where they came to 6.4 and to 9.7.
 _GREATEST_EDDY = 1.5
 _SHEARED_APART = 2.0
 # mm: the farthest from the fovea that eddies lie, the radius of the retina of the growth
@@ -1125,8 +1128,10 @@ class Meander:
     nearer to each other than that can change sides, so that an artery and a vein come to
     cross, or cease to, where the one ends at the axis of the other. ``docs/model.md``, 12.6,
     has how often that was found in eleven eyes. The more the eddies shear the tissue the more
-    often it is, and numbers with which they would shear it by more than 2 mm a mm in the root
-    mean square are refused (:func:`side_tree_numbers`).
+    often it is, and so it is with the turn about the fovea, which shears the ring in which it
+    fades, by the more the narrower that is. Numbers with which either, or the two together,
+    would shear the tissue by more than 2 mm a mm in the root mean square are refused
+    (:func:`side_tree_numbers`).
     """
 
     def __init__(
@@ -1423,6 +1428,18 @@ def _usual_shear(turn: float, width: float, every: float) -> float:
     return turn * width / every * math.sqrt(4.0 * math.pi / math.sqrt(3.0))
 
 
+def _usual_shear_of_the_turn(away: float, whole: float, none: float) -> float:
+    """How much the turn about the fovea of a :class:`Meander` with these numbers shears the
+    tissue (mm a mm), root mean square over the places of the ring in which it fades, between
+    the distances ``whole`` and ``none``: r times the change of the turn with r, the distance
+    from the fovea, which is ``away`` sin 2a 6 t (1 - t) over the width of the ring, t being
+    the share of the way through it."""
+    over = none - whole
+    # the integrals of r^3 t^2 (1 - t)^2 and of r over t from 0 to 1, r = whole + t over
+    of_the_slope = whole**3 / 30 + whole**2 * over / 20 + whole * over**2 / 35 + over**3 / 168
+    return away / over * math.sqrt(0.5 * 36.0 * of_the_slope / (whole + 0.5 * over))
+
+
 def side_tree_numbers(params: dict[str, Any] | None = None) -> dict[str, Any]:
     """The parameters of the beds in force, for the drawn vessels of a field with side
     trees; or an error that names the parameter for those with which their rule
@@ -1561,6 +1578,17 @@ def side_tree_numbers(params: dict[str, Any] | None = None) -> dict[str, Any]:
             f"('side_tree_eddy_every') the tissue is sheared by {shear:.3g} mm a mm in the "
             f"root mean square. With more than {_SHEARED_APART:g} drawn vessels, which are "
             "straight from row to row, come to cross others of their type."
+        )
+    away, (whole, none) = p["side_tree_away"], p["side_tree_away_mm"]
+    turn = _usual_shear_of_the_turn(away, whole, none)
+    if not math.hypot(turn, shear) <= _SHEARED_APART:
+        raise ValueError(
+            f"Parameter 'side_tree_away_mm' of the capillary beds is {(whole, none)}: a turn "
+            f"of {away} radians ('side_tree_away') that fades between these distances shears "
+            f"the tissue there by {turn:.3g} mm a mm in the root mean square, and with the "
+            f"eddies ('side_tree_eddy'), which shear it by {shear:.3g}, by "
+            f"{math.hypot(turn, shear):.3g}. With more than {_SHEARED_APART:g} drawn vessels, "
+            "which are straight from row to row, come to cross others of their type."
         )
     return p
 

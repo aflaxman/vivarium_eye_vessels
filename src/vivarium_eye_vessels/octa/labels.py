@@ -151,19 +151,50 @@ flow is the factor that the composition applies for its reflectance
 record holds), the gain of the dark line of the B-scan, and nothing in a B-scan that a
 blink took.
 
-Two forms of a preset act on a label. Where a preset has ``gaps``, the signal of a cell
+Four forms of a preset act on a label. Where a preset has ``gaps``, the signal of a cell
 in c is what they leave of it in the mean of all scans, 1 - (1 - ``left``) x the share of
 all places that lie in a gap there
 (:func:`~vivarium_eye_vessels.octa.acquire.share_in_gaps`, with the looks of blood that
 the 3 x 3 A-scans about a place have in the eye), and never where the gaps of this scan
 lie. So a label goes on where the picture has a gap; and a vessel of which the gaps take
 so much that its mean lies below the level is not in the label, though it can stand
-above the level between its gaps. The other form, the drift of the eye, acts on where
-the A-scans read, as every displacement does.
+above the level between its gaps. The drift of the eye acts on where the A-scans read, as
+every displacement does.
+
+The third form is ``removal_loss``: a slab from which the device removes projections, and
+which has a tail in the scan, is expected with what is left of it
+(:func:`~vivarium_eye_vessels.octa.compose.lost_to_removal`). The expected picture value e
+and the level of the static noise below are each multiplied by
+
+    1 - ``removal_loss`` x min(a, 1)^``removal_loss_power``
+
+with a the expected value of the cells above the slab at the same place, over V, the one
+by which the clause of the removal goes as well. The level of the noise takes it at an
+A-scan as a picture reads a map of the fine grid. So a vessel is expected to be dimmer
+where it crosses under another, and its ground with it: how far its ridge stands above
+the noise is about what it is without the loss. What the loss takes out of a label are
+vessels that one grey level above the black hides then, and vessels that no longer stand
+out from what is left of a tail. The label takes the share of the expected value for the
+expected share. Scans lose less than that in the mean where the vessel above stands above
+V at some A-scans and below it at others, as the plateau of a wide vessel does, and the
+less the greater the power is.
+
+The fourth form is ``removal_grey``, the grey that the removal leaves in such a slab
+(:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`), taken of the same a. It lies
+under a vessel and beside it alike, so it changes neither how far a ridge stands above its
+ground nor how wide a vessel is at half its height: e is without it, and ``seen`` and
+``visible`` below ask for what stands on it. Two things that hang on the display it does
+change. The black of the shot hides less of a vessel that stands on a grey. And where a
+policy goes by the grey levels of the display (the unit "sd", and ``grey``), a vessel has
+that of its value and of the grey under it together. The white is asked of no vessel, on a
+grey as elsewhere: where a ground is shown at the white, no vessel can be told from it in
+the picture, and the label has the vessel.
 
 The level theta is what hides a vessel at a place: the level that the static noise of
 the slab stays below there in 97.5 of 100 scans, and not below one grey level above the
-black of the shot, before its display gain. The level of the noise is that of the
+black of the shot, before its display gain. A grey that the removal leaves takes from
+that second level as much of the black as it covers, so that one grey level of the
+display is left where it covers all of it. The level of the noise is that of the
 composition (:func:`~vivarium_eye_vessels.octa.compose.static_noise`, with a number in
 the place of each of its random fields), for the background setting and the reflectance
 of the scan as the record of the shot has them; a fine pixel has the level of its
@@ -174,7 +205,7 @@ With g the flow gain of the slab,
     seen     g x ridge >= theta, and in a slab from which the device removes
              projections also ridge > what the removal compares it with: the residue
              times the weight of the tail times the tails setting of the scan times
-             the expected value of the cells above the slab at the same place
+             the expected value a of the cells above the slab at the same place
     visible  seen and g x e >= max(theta, 0.5 x g x ridge)
 
 so a vessel is in the label if its ridge is expected to stand above the level, and as
@@ -224,17 +255,17 @@ any other record. A record is read in five steps:
    The level of a piece is g x e / theta at the fine pixel that holds its middle, and
    that of a whole vessel the mean over its pieces in the field, weighted by their
    lengths in the plane; its lumen is the median over those pieces. In the unit "sd" the
-   level is the grey level that the display of the shot gives g x e, in standard
-   deviations of the grey of the picture of the slab above its mean: two numbers of the
-   picture as it was drawn, and nothing else of it. In a scan with displaced A-scans a
-   piece is asked where the first volume shows its middle, at its own place if it is
-   shown there, and on the nearer row if the middle lies between two that the drift set
-   apart; a piece that no A-scan shows is not in the field. A policy that keeps or drops
-   whole vessels asks the whole vessel, also of what a scan took away in places: a
-   vessel that is seen along most of its course is drawn through a dark line, the band
-   of a blink or a shadow as it is drawn through the dark stretches that the speckle
-   leaves, where a policy that asks piece by piece, or pixel by pixel as the drawing
-   "expected" does, marks nothing.
+   level is the grey level that the display of the shot gives g x e, with the grey that
+   the removal of projections leaves there, in standard deviations of the grey of the
+   picture of the slab above its mean: two numbers of the picture as it was drawn, and
+   nothing else of it. In a scan with displaced A-scans a piece is asked where the first
+   volume shows its middle, at its own place if it is shown there, and on the nearer row
+   if the middle lies between two that the drift set apart; a piece that no A-scan shows
+   is not in the field. A policy that keeps or drops whole vessels asks the whole
+   vessel, also of what a scan took away in places: a vessel that is seen along most of
+   its course is drawn through a dark line, the band of a blink or a shadow as it is
+   drawn through the dark stretches that the speckle leaves, where a policy that asks
+   piece by piece, or pixel by pixel as the drawing "expected" does, marks nothing.
 4. *Drawing*: "line", the pixels of the thinned centre lines of the slab whose piece
    was chosen; "stroke", the chosen pieces as strokes, a piece of the lumen d drawn
    max(1, sqrt(w0^2 + (a d)^2) / pixel - margin) pixels wide; "expected", the pixels
@@ -511,9 +542,12 @@ LABELS: dict[str, dict[str, str]] = {
         "display, and goes on through a stretch of a vessel that the gaps, the speckle "
         "or what the display takes away leave black in the exported picture: the row of "
         "a scan has the share of its pixels that are black there (visible_black_<slab> "
-        "of scans.parquet). It is not what a grader draws of a picture, who marks less: "
-        "the labels that imitate a grader are those of the policies. Computed from the "
-        "network and the record of the scan, not from the picture.",
+        "of scans.parquet). Where the removal of projections takes a share of the slab "
+        "itself (removal_loss of a preset), vessel and noise are expected with what is "
+        "left of them; a grey that it leaves there (removal_grey) lies under a vessel and "
+        "beside it alike and is not counted. It is not what a grader draws of a picture, "
+        "who marks less: the labels that imitate a grader are those of the policies. "
+        "Computed from the network and the record of the scan, not from the picture.",
     ),
     "visible_kind_<slab>": _entry(
         "uint8",
@@ -562,7 +596,9 @@ LABELS: dict[str, dict[str, str]] = {
         _EACH_PICTURE,
         False,
         "Where the removal of projections took flow of the slab itself away, because "
-        f"it did not stand out from the copy of a vessel above it. {_OF_THE_RECORD}",
+        "it did not stand out from the copy of a vessel above it. Flow that lost a share "
+        "of itself to the removal and is still shown (removal_loss of a preset) is not "
+        f"marked. {_OF_THE_RECORD}",
     ),
     "bright_lines": _entry(
         "float32",
@@ -1063,12 +1099,15 @@ def _reaches(
     """Whether the lumen of each of some ``pieces``, by default of every piece, reaches a
     slab of a scene where a scan shows its middle, at the fine pixels of the field
     (``row``, ``column``): whether a depth cell of the lumen belongs to the slab at the
-    A-scan of that pixel."""
+    A-scan of that pixel. At an A-scan at which the slab holds no depth cell, because its two
+    bounds meet or cross there or lie nearer to each other than a cell, no lumen does."""
     scan = (row // FINE_PER_A_SCAN, column // FINE_PER_A_SCAN)
+    first, end = slab.first[scan], slab.end[scan]
     return (
         vessels.drawable[pieces]
-        & (vessels.highest[pieces] < slab.end[scan])
-        & (vessels.lowest[pieces] >= slab.first[scan])
+        & (first < end)
+        & (vessels.highest[pieces] < end)
+        & (vessels.lowest[pieces] >= first)
     )
 
 
@@ -1631,19 +1670,29 @@ class _OfSlab(NamedTuple):
 
     ``gain`` is the flow gain of the slab. ``expected`` is the picture value that its
     flow is expected to have on the fine pixels of the field, in units of V and before
-    that gain. ``level`` is the level that hides a vessel, at the A-scans of the field:
-    a fine pixel has the level of its A-scan. ``removed`` is the level that the removal
-    of projections compares a vessel with on the fine pixels, None for a slab without
-    removal. ``nearest`` holds for every fine pixel the place, in the flattened map, of
-    the nearest pixel of a centre line of the slab, lines that are not thinned; None
-    where the slab has no line.
+    that gain, less what the slab is expected to lose to the removal of projections.
+    ``level`` is the level that hides a vessel, at the A-scans of the field: a fine
+    pixel has the level of its A-scan. ``removed`` is the level that the removal of
+    projections compares a vessel with on the fine pixels, None for a slab without
+    removal, and ``grey`` the grey that the removal is expected to leave there, in units
+    of V, None where it leaves none: no vessel stands higher above its ground for it, but
+    the display shows the two together. ``nearest`` holds for every fine pixel the place,
+    in the flattened map, of the nearest pixel of a centre line of the slab, lines that
+    are not thinned; None where the slab has no line.
     """
 
     gain: float
     expected: np.ndarray
     level: np.ndarray
     removed: np.ndarray | None
+    grey: np.ndarray | None
     nearest: np.ndarray | None
+
+    def on_its_grey(self, flow: np.ndarray, place: Any = ...) -> np.ndarray:
+        """What the picture has where it has some flow of the slab, by default at every
+        fine pixel and else at a ``place`` of the map: the flow on the grey that lies
+        there."""
+        return flow if self.grey is None else flow + self.grey[place]
 
 
 class _Drawn(NamedTuple):
@@ -1901,20 +1950,34 @@ def _tail_weight(scan: _Scan, slab: str) -> np.ndarray | float:
     return np.mean(of_volumes, axis=0)
 
 
-def _level(scan: _Scan, slab: str) -> np.ndarray:
+def _level(
+    scan: _Scan, slab: str, left: np.ndarray | None, grey: np.ndarray | None
+) -> np.ndarray:
     """The level that hides a vessel of a slab at every A-scan, in units of V before
     the display gain: the level of the static noise, and not below one grey level
     above the black of the shot, nor below the floor of a thousandth of V, which keeps
-    it above 0 where the black of a shot lies below 0."""
+    it above 0 where the black of a shot lies below 0.
+
+    ``left`` is what the removal of projections is expected to leave of the slab, a share
+    on the fine pixels of the field, by which the level of the noise is multiplied: that
+    of an A-scan is what a picture reads of the map there. None where it leaves all.
+    ``grey`` is the grey that it is expected to leave there, in units of V, None where it
+    leaves none: it lifts a vessel over the black, and what it covers of the black hides
+    nothing."""
     grid, gain = scan.scene.grid, scan.acquisition.display_gain
     shape = (grid.a_scans, grid.a_scans)
     if gain == 0:
         return np.full(shape, math.inf)
     white = float(scan.shot.record["white"])
-    one_grey_level = (scan.black + (white - scan.black) / 255.0) / gain
-    level = np.full(shape, max(one_grey_level, _LEAST_LEVEL_V))
+    level = np.full(shape, (scan.black + (white - scan.black) / 255.0) / gain)
+    if grey is not None and scan.black > 0:
+        level -= np.minimum(grid.at_a_scans(grey), scan.black / gain)
+    np.maximum(level, _LEAST_LEVEL_V, out=level)
     if scan.acquisition.background > 0:
-        np.maximum(level, _static_noise_level(scan, slab), out=level)
+        of_noise = _static_noise_level(scan, slab)
+        if left is not None:
+            of_noise = of_noise * grid.at_a_scans(left)
+        np.maximum(level, of_noise, out=level)
     return level
 
 
@@ -1925,8 +1988,9 @@ def _per_fine_pixel(a_scan_map: np.ndarray) -> np.ndarray:
 
 def _expected(scan: _Scan, part: Any) -> np.ndarray:
     """The picture value that the flow of a slab is expected to have in a shot, on the
-    fine pixels of the field, in units of V and before the flow gain of the slab; with
-    ``part`` ("above", name), that of the cells above a slab.
+    fine pixels of the field, in units of V, before the flow gain of the slab and before
+    the slab loses anything to the removal of projections; with ``part`` ("above", name),
+    that of the cells above a slab.
 
     For every volume it is the largest noise-free signal over the cells that an A-scan
     sees, read where the A-scan read, times the expected largest of the looks that it
@@ -1977,22 +2041,35 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
         preset, acquisition = scan.scene.preset, scan.acquisition
         rule = preset.slabs[name]
         removal = rule.removal and rule.top[0] != _INNER_SURFACE and acquisition.tails > 0
-        removed = None
+        removed = left = grey = None
         if removal:
-            weight = _tail_weight(scan, name)
+            weight, above = _tail_weight(scan, name), _expected(scan, ("above", name))
+            # a slab without a tail has nothing to be removed: it loses nothing, and no
+            # grey is left in it
+            if preset.removal_loss > 0 and np.any(weight > 0):
+                left = 1.0 - compose.lost_to_removal(
+                    above, preset.removal_loss, 1.0, preset.removal_loss_power
+                )
+            if preset.removal_grey > 0 and np.any(weight > 0):
+                grey = compose.grey_of_removal(
+                    above, preset.removal_grey, 1.0, preset.removal_grey_power
+                )
             if isinstance(weight, np.ndarray):
                 weight = _per_fine_pixel(weight)
-            removed = (preset.removal_residue * acquisition.tails * weight) * _expected(
-                scan, ("above", name)
-            )
+            removed = (preset.removal_residue * acquisition.tails * weight) * above
+            del above
         # drawn before the slab's own cells are laid under the beam: of the drawing only
         # the nearest line of every pixel stands beside them
         nearest = _nearest_line(scan, name)
+        expected = _expected(scan, name)
+        if left is not None:
+            expected *= left
         return _OfSlab(
             gain=float(rule.gain),
-            expected=_expected(scan, name),
-            level=_level(scan, name).astype(np.float32),
+            expected=expected,
+            level=_level(scan, name, left, grey).astype(np.float32),
             removed=removed,
+            grey=grey,
             nearest=nearest,
         )
 
@@ -2481,7 +2558,8 @@ def _chosen(scan: _Scan, name: str, record: Policy) -> np.ndarray:
             mean, spread = _picture_statistics(scan, name, record.slab)
             if spread == 0:
                 return np.zeros(len(pieces), dtype=bool)
-            level = (scan.grey(of_slab.gain * before_gain) - mean) / spread
+            shown = of_slab.on_its_grey(of_slab.gain * before_gain, place)
+            level = (scan.grey(shown) - mean) / spread
 
     if not record.whole:
         chosen = candidates.copy()
@@ -2596,7 +2674,8 @@ def _policy_label(
                 _, seen = _seen_pixels(of_slab)
                 flow = of_slab.gain * of_slab.expected
                 above = _at_or_above(flow, of_slab.level)
-                marked = seen & above & (scan.grey(flow) >= record.grey)
+                shown = scan.grey(of_slab.on_its_grey(flow))
+                marked = seen & above & (shown >= record.grey)
             owner = _owner(scan, record.slab)
             label = _share(scan, marked & np.append(chosen, False)[owner]) >= 0.5
     if record.ring_um > 0:

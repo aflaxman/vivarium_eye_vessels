@@ -30,15 +30,25 @@ foot.
    crown hangs on it. A trunk has a lumen of its own at the least.
 
 A branch keeps ``clear`` of every other branch of its crown, but for a stretch at its
-beginning (``free``), and crosses none there either. Where the next step would come too near
-it turns aside, and where no turn helps it ends, as it does where no branch may stand.
+beginning (``free``), and crosses none there either; nor does it cross itself. Where the next
+step would come too near it turns aside, and where no turn leads to a place that is clear by
+0.8 of ``clear`` at the least it ends, as it does where no branch may stand.
+
+**What the strength does.** The numbers of a rule are those of a crown of strength 1. The
+strength multiplies the number of the arms by its root, by 1.3 at the most, and no crown is
+planned with fewer than 3; the length of an arm by its root, by 1.4 at the most; the length of
+a trunk by itself, by 1.5 at the most; what a trunk is wider than one capillary lumen by itself,
+by 1.4 at the most; and what a branch is wider where the crown hangs on it by itself, by 1.6 at
+the most. So a weak crown has a thinner and a shorter trunk and fewer arms than the least that
+the rule names, and a strong one can have more than the most.
 
 **One crown by itself.** What grows about a foot follows from its name, from the places of the
 feet about it, from ``allowed`` and from the numbers of the rule, and from no branch of
 another crown. A branch ends where it would come farther than ``longest`` from its foot, and
 where another foot is not farther by ``clear`` than its own. So the nodes of two crowns lie
 ``clear`` or more from each other though neither crown knows the other, and a crown is the
-same wherever its foot and the feet within twice ``longest`` and ``clear`` of it are known.
+same wherever its foot and the feet within twice ``longest`` and ``clear`` of it are known,
+whether a crown is asked of those feet too or not (``others`` of :func:`grow`).
 
 Whether a branch may stand at a place is read at the middle of the cell that holds the place,
 of a square lattice of 10 um at absolute coordinates. Every random number is a hash of the
@@ -128,6 +138,10 @@ class Rule:
     """The numbers of the crowns, with their defaults.
 
     Lengths are mm, a pair are the least and the greatest, a spread is a standard deviation.
+    ``arms``, ``long``, ``trunk``, ``more`` and ``trunk_lumen`` are those of a crown of strength
+    1: a crown has them times what its own strength makes of them (the module says how much),
+    and so do the bounds.
+
     A number with which no crown can be grown, or with which one would take memory or time
     without bound, is refused when the record is made, with a ``ValueError`` that names it:
     what is no finite number, a number below 0, one that is not above 0 where it has to be, a
@@ -139,35 +153,42 @@ class Rule:
     """
 
     # --- the arms
-    arms: tuple[int, int] = (6, 10)  # how many leave a foot, whole numbers
-    fans: float = 0.30  # share of the crowns that have them on one side alone
-    long: float = 0.27  # the length of an arm, in the middle of all
+    arms: tuple[int, int] = (10, 14)  # how many leave a foot at strength 1, whole numbers
+    fans: float = 0.446  # share of the crowns that have them on one side alone
+    long: float = 0.32  # the length of an arm, in the middle of all
     spread: float = 0.35  # of the logarithm of that length
     longest: float = 0.48  # no branch is longer, and none comes farther from its foot
     shortest: float = 0.045  # and one that would be shorter is none
-    unequal: float = 0.35  # spread of the logarithm of the strength of a crown
+    unequal: float = 0.1  # spread of the logarithm of the strength of a crown
     # --- the trunk
-    trunks: float = 0.60  # share of the crowns that have one
-    trunk: tuple[float, float] = (0.10, 0.32)  # its length
+    trunks: float = 0.15  # share of the crowns that have one
+    trunk: tuple[float, float] = (0.0811, 0.26)  # its length at strength 1
     # --- how a branch runs
-    clear: float = 0.027  # what it keeps from other branches, and from another crown
+    clear: float = 0.0302  # what it keeps from another crown, and 0.8 of it from a branch
     free: float = 0.035  # from its beginning, as far as which it does not
-    wander_deg: float = 8.0  # spread of what its direction strays in a step
-    bend_deg: float = 28.0  # spread of what it bends one way over 0.3 mm
+    wander_deg: float = 6.0  # spread of what its direction strays in a step
+    bend_deg: float = 18.0  # spread of what it bends one way over 0.3 mm
     outward: float = 0.12  # share of the turn away from the foot that a step makes
     # --- how it forks
     fork: tuple[float, float] = (0.30, 0.70)  # at this share of its length
     fork_deg: tuple[float, float] = (22.0, 42.0)  # and by this angle
-    fork_again: float = 0.60  # share of the branches beyond a fork that do
+    fork_again: float = 0.568  # share of the branches beyond a fork that do
     # --- lumens, in capillary lumens
-    lumen: float = 1.02  # a branch at its end,
-    more: float = 0.55  # and so much more where as much of the crown hangs on it
+    lumen: float = 0.92  # a branch at its end,
+    more: float = 0.9  # and so much more where as much of the crown hangs on it
     more_mm: float = 0.50  # as this, in mm;
     more_power: float = 0.60  # where less does, by this power of it
-    trunk_lumen: float = 1.75  # a trunk, at the least
+    trunk_lumen: float = 2.3  # a trunk at strength 1, at the least
 
     def __post_init__(self) -> None:
         _check_rule(self)
+
+    @property
+    def apart(self) -> float:
+        """How far (mm) from a foot another can lie at the most from which it follows what
+        stands about the first: no farther one is as near to a place as the own foot can be.
+        """
+        return 2.0 * self.longest + self.clear
 
 
 # What every number of the rule may be by itself.
@@ -353,17 +374,23 @@ class _Crown:
         begin: tuple[float, float],
         seen: np.ndarray,
         pieces: tuple[np.ndarray, np.ndarray],
+        own: tuple[np.ndarray, np.ndarray],
     ) -> np.ndarray:
         """How far the places ``to``, (2, n), to which a step from ``at`` can lead lie from
         the nodes that a branch has ``seen``, (2, m). Within ``free`` of the place at which
         the branch began nothing is too near. Below 0 is a place where no branch may stand,
-        and one within ``free`` to which the step would cross one of the ``pieces`` of the
-        crown, which are given by the places of their two ends."""
+        and one to which the step would cross a piece: one of the ``pieces`` of the crown
+        where the step begins or ends within ``free``, and one of the ``own`` of the branch
+        anywhere. Pieces are given by the places of their two ends. A step whose two ends lie
+        beyond ``free`` crosses no piece of another branch: both are farther from its nodes
+        than that takes."""
         room = np.hypot(to[0][:, None] - seen[0], to[1][:, None] - seen[1]).min(axis=1)
         free = np.hypot(to[0] - begin[0], to[1] - begin[1]) <= self.rule.free
+        begins_free = math.hypot(at[0] - begin[0], at[1] - begin[1]) <= self.rule.free
         room[free] = np.inf
-        if free.any():
-            room[free & _crosses(np.array(at), to, *pieces)] = -1.0
+        if begins_free or free.any():
+            room[(begins_free | free) & _crosses(np.array(at), to, *pieces)] = -1.0
+        room[_crosses(np.array(at), to, *own)] = -1.0
         may = [self._ground.may(*place) for place in to.T.tolist()]
         return np.where(may, room, -1.0)
 
@@ -377,6 +404,8 @@ class _Crown:
         places = np.empty((2, first + steps))
         places[:, :first] = self.x, self.y
         pieces = places[:, self.parent[1:]], places[:, 1:first].copy()
+        # where its own pieces begin: they end at its nodes
+        ways = np.empty((2, steps))
         begin = x, y = self.x[planned.node], self.y[planned.node]
         angle, turn, made = planned.angle, 0.0, 0
         for stray in strays.tolist():
@@ -388,13 +417,15 @@ class _Crown:
             turned = angle + _ASIDE
             to = np.array([x + STEP * np.cos(turned), y + STEP * np.sin(turned)])
             seen = places[:, : first + max(made - self._behind, 0)]
-            room = self._room((x, y), to, begin, seen, pieces)
+            own = ways[:, :made], places[:, first : first + made]
+            room = self._room((x, y), to, begin, seen, pieces, own)
             clear = np.flatnonzero(room >= rule.clear)
             way = int(clear[0]) if len(clear) else int(np.argmax(room))
+            before = x, y
             x, y, angle = float(to[0, way]), float(to[1, way]), float(turned[way])
             if room[way] < _LEAST_CLEAR * rule.clear or self._beyond_the_crown(x, y):
                 break
-            places[:, first + made] = x, y
+            ways[:, made], places[:, first + made] = before, (x, y)
             made += 1
         if made * STEP < rule.shortest:
             return []
@@ -516,6 +547,20 @@ def _checked_feet(names: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray
     return np.column_stack(feet)
 
 
+def _checked_others(others: np.ndarray | None) -> np.ndarray:
+    """The places of the feet of which no crown is asked, (m, 2), or an error for what is
+    none."""
+    if others is None:
+        return np.zeros((0, 2))
+    held = np.asarray(others, dtype=float)
+    if held.ndim != 2 or held.shape[1] != 2 or not np.isfinite(held).all():
+        raise ValueError(
+            "The other feet, of which no crown is asked, are given as their places (m, 2), "
+            f"finite numbers of mm; got an array of the shape {held.shape}."
+        )
+    return held
+
+
 def grow(
     names: np.ndarray,
     x: np.ndarray,
@@ -523,6 +568,7 @@ def grow(
     allowed: Mask,
     lumen: float,
     rule: Rule | None = None,
+    others: np.ndarray | None = None,
 ) -> Crowns:
     """Grow the crown of every foot.
 
@@ -530,30 +576,30 @@ def grow(
     made, no two of them alike, and ``x``, ``y`` their places (mm). ``allowed(x, y)`` says for
     arrays of places whether a branch may stand there, and ``lumen`` is the capillary lumen of
     the eye (mm, a diameter). ``rule`` are the numbers of the pattern, :class:`Rule` with its
-    defaults where None is given.
+    defaults where None is given. ``others`` are the places (m, 2) of feet that are known and
+    of which no crown is asked, as those that lie outside the box of a field.
 
     A crown is right where every foot within twice ``longest`` and ``clear`` of its own is
-    among the feet. It can be a foot alone: where no branch may stand about it, and where
-    another foot is as near as ``clear``.
+    among the feet or among the ``others``. It can be a foot alone: where no branch may stand
+    about it, and where another foot is as near as ``clear``.
     """
     rule = _DOOR.taken(rule, Rule)
     feet = _checked_feet(names, x, y)
+    known = np.vstack([feet, _checked_others(others)])
     if not 0.0 < as_float(lumen) < math.inf:
         raise ValueError(
             f"The capillary lumen of an eye is one finite number above 0 mm; got {lumen!r}."
         )
     near = []
     if len(feet):
-        near = cKDTree(feet).query_ball_point(
-            feet, 2.0 * rule.longest + rule.clear, return_sorted=True
-        )
+        near = cKDTree(known).query_ball_point(feet, rule.apart, return_sorted=True)
     count = len(feet)
     at_the_feet = np.zeros(count)
     # x, y, parent, foot and lumen of every node, crown after crown behind the feet
     beyond: list[tuple[np.ndarray, ...]] = []
     for number, about in enumerate(near):
-        others = feet[[other for other in about if other != number]]
-        crown, lumens = _grown(names[number], feet[number], others, allowed, rule)
+        beside = known[[other for other in about if other != number]]
+        crown, lumens = _grown(names[number], feet[number], beside, allowed, rule)
         at_the_feet[number] = lumens[0]
         before = np.array(crown.parent[1:], dtype=np.int64)
         beyond.append(

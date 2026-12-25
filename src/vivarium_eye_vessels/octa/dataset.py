@@ -327,6 +327,7 @@ from vivarium_eye_vessels.octa.presets import EVIDENCE as PRESET_EVIDENCE
 from vivarium_eye_vessels.octa.presets import (
     FORMS,
     NOT_CLAIMED,
+    NOT_CLAIMED_OF_ITS_CUT,
     NOTICE,
     OFF_BY_DEFAULT,
     PRESETS,
@@ -496,7 +497,9 @@ _DRAWN_BY_THE_RULE = {
     "every row": "it draws every one of them as it is",
     "stems with side trees": "it gives them lumens of its own, moves them off their course "
     "in the eye, so that they wind and some of them run round the fovea (`meander` of the "
-    "record says how far at the most), keeps the wider ones, thinner towards their ends and "
+    "record says how far at the most) and turn a corner where a branch leaves them (which "
+    "moves them by up to `corners.farthest_mm` of the entry `side_trees` more, mm), keeps "
+    "the wider ones, thinner towards their ends and "
     "without the ends that run into a vessel of the other type, turn round or run beside "
     "another vessel, and lets every thinner vessel that leaves one of them end in a short "
     "stem",
@@ -620,22 +623,20 @@ _PICTURES_READ = "`docs/validation.md`, section 7.9,"
 _READ_UNDER = "plex_3mm_matched"
 _BESIDE_PUBLISHED_PICTURES = (
     f"The numbers of `{_READ_UNDER}` and those of the side trees were chosen together so "
-    "that pictures of the superficial slab, 3 mm at the fovea, come near five published "
-    "pictures of healthy eyes, and the numbers of its deep slab so that pictures of that "
-    "slab come near those of the same five articles. That likeness is what they were chosen "
-    "for, and proves nothing about other pictures. Readers who did not know which was which "
-    "said of superficial pictures whether a picture is published or simulated; they were AI "
-    "vision models, not graders and not ophthalmologists. The simulated ones were made with "
-    "earlier states of these numbers and of the vessels, and no reader has seen one made "
-    "with the numbers as they are now. Shown alone, 3 of 6 pictures of the last of those "
-    "states (nominal scans, resized as the printed ones were) were called real, and 5 of 6 "
-    "published ones. Side by side the two kinds are told apart: all 18 readers of the last "
-    "three tests saw two kinds of picture, and 6 of the 18 took the simulated kind for the "
-    "real one. What differed, the most often named first: fine vessels as short strokes "
-    "that lie parallel; larger vessels that thin steadily towards the fovea and have rough "
-    "walls; too many branches of middle size; and a rim of the dark centre that is too "
-    "bright and angular. This says nothing of the deeper slabs, of fields away from the "
-    "fovea or of fields of 6 mm, and no human grader has seen such pictures in a blind test"
+    "that pictures of 3 mm at the fovea come near published pictures of healthy eyes, five "
+    "of the superficial and four of the deep slab, from five articles. That likeness is "
+    "what they were chosen for, and proves nothing about other pictures. Readers who did "
+    "not know which was which said of ten pictures side by side whether each is published "
+    "or simulated; they were AI vision models, not graders and not ophthalmologists. The "
+    "last two of these tests were on eyes on which no number was chosen (nominal scans, "
+    "resized as the printed pictures were). Of the superficial slab 29 of 36 simulated "
+    "pictures and 6 of 24 published ones were called real: the two kinds are still told "
+    "apart, and most readers took the simulated kind for the real one. Of the deep slab "
+    "all 60 calls were right. What readers name against a deep one, the strongest sign first: "
+    "the places where vessels gather, stars of a few straight and bright arms; a bed that "
+    "does not turn towards them; short pieces with free ends; and round specks in the "
+    "grain of the dark middle. This says nothing of fields away from the fovea or of "
+    "fields of 6 mm, and no human grader has seen such pictures in a blind test"
 )
 _SIDE_TREES_ARE = (
     "small arterioles and venules that leave the drawn vessels and branch, grown once "
@@ -2088,8 +2089,9 @@ KNOWN_MISSES: tuple[str, ...] = (
     f"rendered pictures of eight eyes, and 528 um in {_REAL_SCANS_MEASURED}. By geometry "
     "alone, that is where the top of the deep slab by the rule of the preset lies "
     "against the deep bed of the model. Which rule cut the real pictures is not "
-    "established. plex_6mm cuts its deep slab by the same rule and plex_3mm_matched begins "
-    "its own near that place, and neither was measured.",
+    "established. plex_6mm cuts its deep slab by the same rule and was not measured; what "
+    "was read of the deep pictures of plex_3mm_matched is in docs/validation.md, section "
+    "7.9.",
 )
 
 
@@ -5508,6 +5510,34 @@ def _volumes_file() -> dict[str, Any]:
     }
 
 
+def _not_claimed(settings: Mapping[str, Any]) -> list[tuple[str, list[str]]]:
+    """What the presets of a run must not be taken to claim: every line of
+    ``presets.NOT_CLAIMED`` that holds for one of them, with the presets of the run for which
+    it does. A line that is of the bounds of the two single slabs of a preset
+    (``presets.NOT_CLAIMED_OF_ITS_CUT``) does not hold for one to which the params of the run
+    gave another bound of either: the section of the README on the slabs says where that one
+    cuts them and what lies between."""
+    cut_otherwise = {
+        name
+        for name, of_device in settings["presets"].items()
+        for slab in ("superficial", "deep")
+        for bound in ("top", "bottom")
+        if tuple(of_device["fields"]["slabs"][slab][bound])
+        != tuple(getattr(PRESETS[name].slabs[slab], bound))
+    }
+    lines = []
+    for line, names in NOT_CLAIMED:
+        does_not_hold = cut_otherwise if line in NOT_CLAIMED_OF_ITS_CUT else ()
+        holds_for = [
+            name
+            for name in settings["presets"]
+            if name in names and name not in does_not_hold
+        ]
+        if holds_for:
+            lines.append((line, holds_for))
+    return lines
+
+
 def _dataset_file(closed: _Closed) -> dict[str, Any]:
     """What ``dataset.json`` holds: what the scans of a data set share, for a program
     to read."""
@@ -5541,7 +5571,9 @@ def _dataset_file(closed: _Closed) -> dict[str, Any]:
                 for place in rests_on_all_scans(name)
                 if place not in of_device["replaced"]
             ],
-            "does_not_claim": [line for line, names in NOT_CLAIMED if name in names],
+            "does_not_claim": [
+                line for line, names in _not_claimed(settings) if name in names
+            ],
             "eyes": len({row["eye"] for row in of_rows}),
             "scenes": len({(row["eye"], row["field"]) for row in of_rows}),
             "scans": len(of_rows),
@@ -6527,9 +6559,13 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
 
 
 def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
-    """The four forms that are off unless a preset has them, as far as the forms of a
+    """The six forms that are off unless a preset has them, as far as the forms of a
     preset have them on: each with its numbers, in the words of a README."""
     on = []
+    for form, unit in (("removal_loss", ""), ("removal_grey", " V")):
+        if forms[form] > 0:
+            power = _shown(forms[f"{form}_power"])
+            on.append(f"`{form}` = {_shown(forms[form])}{unit} with `{form}_power` {power}")
     if forms["background_most"] > 0:
         on.append(f"`background_most` = {_shown(forms['background_most'])} V")
     share, sigma_um = forms["background_wide"]
@@ -6622,8 +6658,10 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         *_wrapped(f"{said(of_every_preset)}."),
         "",
         *_wrapped(
-            "Four more forms are rules that are off unless a preset has them, the last of "
-            f"them, the drift of the eye, with three numbers. {said(OFF_BY_DEFAULT)}."
+            "Six more forms are rules that are off unless a preset has them, the first two "
+            "of them, what the removal of projections takes from a slab and the grey that it "
+            "leaves there, with two numbers each and the last, the drift of the eye, with "
+            f"three. {said(OFF_BY_DEFAULT)}."
             + ("" if with_more else " They are off in every preset of this data set.")
         ),
         "",
@@ -6644,6 +6682,43 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 "scan read, so it follows a drift as it follows every other displacement. "
                 "What the display takes away, the two backgrounds among it, no label "
                 "follows."
+            ),
+            "",
+        ]
+    with_a_loss, with_a_grey = (
+        [
+            name
+            for name, of_device in settings["presets"].items()
+            if of_device["forms"][form] > 0
+        ]
+        for form in ("removal_loss", "removal_grey")
+    )
+    if with_a_loss:
+        lines += [
+            *_wrapped(
+                "What a slab loses to the removal of projections (`removal_loss` of "
+                f"{_joined(with_a_loss)}) it loses where the scan shows a vessel above it: "
+                "its own vessels are dimmer there, and so is its noise. The labels go by "
+                "what is expected to be left of both: a vessel is in `visible_<slab>`, and "
+                "has its level for a policy, by its own value less that share against a "
+                "noise less that share. How much one scan lost at a place is in no file of "
+                "this data set. `removed_flow_<slab>` marks where the removal took the flow "
+                "of the slab whole, and not where it dimmed it, and the picture before the "
+                "removal (`raw/<slab>/`) has lost nothing."
+            ),
+            "",
+        ]
+    if with_a_grey:
+        lines += [
+            *_wrapped(
+                "The grey that the removal of projections leaves in a slab (`removal_grey` "
+                f"of {_joined(with_a_grey)}) lies where the scan shows a wide vessel above "
+                "it, under the vessels of the slab and between them alike, so that the gaps "
+                "between them are not dark there. It is no vessel, and no label marks it: a "
+                "vessel is in `visible_<slab>` by how far it is expected to stand above what "
+                "lies beside it, on a grey as elsewhere. Where the grey of one scan lies is "
+                "in no file of this data set, and the picture before the removal "
+                "(`raw/<slab>/`) has none."
             ),
             "",
         ]
@@ -6675,7 +6750,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "No number of a preset is fitted for this instrument: every one is "
             "published, derived, assumed or a start value, and `dataset.json` has the "
             "entry of each (`presets.<name>.evidence`), which begins with the letter of "
-            "its kind. Where one of the last four forms is off, its numbers have no entry."
+            "its kind. Where one of the last six forms is off, its numbers have no entry."
         ),
         "",
     ]
@@ -6754,11 +6829,10 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             ),
         ]
     lines += ["", "A preset of this data set does not claim", ""]
-    for line, names in NOT_CLAIMED:
-        holds_for = [name for name in settings["presets"] if name in names]
+    for line, holds_for in _not_claimed(settings):
         if len(holds_for) == len(settings["presets"]):
             lines += _wrapped(line, "- ", "  ")
-        elif holds_for:
+        else:
             lines += _wrapped(f"{line} (Of {_joined(holds_for)}.)", "- ", "  ")
     lines.append("")
     return lines
@@ -8319,8 +8393,9 @@ def _of_test_data(closed: _Closed) -> list[str]:
                 f"{_BEDS_AND_TEST_PARTS}."
                 + (
                     " That is said of the beds without side trees. The numbers of the side "
-                    "trees and of the lines between them were chosen on five published "
-                    f"pictures, none of them of a label set ({_PICTURES_READ.rstrip(',')})."
+                    "trees and of the beds in lines were chosen on published pictures of "
+                    "five eyes, none of them of a label set "
+                    f"({_PICTURES_READ.rstrip(',')})."
                     if _scenes_with_side_trees(closed)[0]
                     else ""
                 )

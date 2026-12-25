@@ -1,0 +1,122 @@
+{
+ "Y1": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "top": -42.0
+  },
+  "fill": {
+   "to": 30.0,
+   "lumen": 0.6
+  }
+ },
+ "Y2": {
+  "base": "C3",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "top": -42.0
+  },
+  "fill": {
+   "to": 30.0,
+   "lumen": 0.6
+  }
+ },
+ "Y3": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.750398858587363,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "top": -31.954935430155416,
+   "display.local_background.0": 0.8496762662420394,
+   "display.local_background.1": 13.626166389602428,
+   "display.background_wide.0": 0.0,
+   "slabs.deep.gain": 0.9332579731951132,
+   "noise.1.scale": 0.018804776719536256,
+   "noise.1.offset": -0.010054267599555636,
+   "noise.1.corr_fast_px": 0.6422308665182861,
+   "noise.1.corr_slow_px": 0.557220263586583,
+   "noise.1.scale_per_um": 0.01383491718201481,
+   "removal_loss": 0.8330725078682296,
+   "removal_grey": 0.1418163471891033,
+   "removal_residue": 0.0613832465826738
+  },
+  "fill": {
+   "to": 30.0,
+   "lumen": 0.6
+  }
+ },
+ "Y4": {
+  "base": "C3",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.750398858587363,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "top": -31.954935430155416,
+   "display.local_background.0": 0.8496762662420394,
+   "display.local_background.1": 13.626166389602428,
+   "display.background_wide.0": 0.0,
+   "slabs.deep.gain": 0.9332579731951132,
+   "noise.1.scale": 0.018804776719536256,
+   "noise.1.offset": -0.010054267599555636,
+   "noise.1.corr_fast_px": 0.6422308665182861,
+   "noise.1.corr_slow_px": 0.557220263586583,
+   "noise.1.scale_per_um": 0.01383491718201481,
+   "removal_loss": 0.8330725078682296,
+   "removal_grey": 0.1418163471891033,
+   "removal_residue": 0.0613832465826738
+  },
+  "fill": {
+   "to": 30.0,
+   "lumen": 0.6
+  }
+ },
+ "Y5": {
+  "base": "pk",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 1.0,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "top": -24.0
+  },
+  "fill": {
+   "to": 25.0,
+   "lumen": 0.6
+  }
+ },
+ "Y6": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "top": -42.0
+  },
+  "fill": {
+   "to": 30.0,
+   "lumen": 0.8
+  }
+ }
+}

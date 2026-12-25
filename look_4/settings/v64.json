@@ -1,0 +1,5 @@
+{"S2": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.85, "shape.middle": 1.0}},
+ "F1": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.85, "shape.middle": 1.0}, "camera": {"flow": [0.15, 0.6, 1.6, 1]}},
+ "F2": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.85, "shape.middle": 1.0}, "camera": {"flow": [0.25, 0.5, 1.8, 1]}},
+ "W1": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.85, "shape.middle": 1.0, "mid.wave": 450}},
+ "W2": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 1.1, "shape.middle": 0.95}}}

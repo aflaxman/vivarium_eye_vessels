@@ -1,0 +1,802 @@
+[
+ {
+  "reader": 1,
+  "tile": 1,
+  "kind": "simulated",
+  "picture": "D_168",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 1,
+  "tile": 2,
+  "kind": "simulated",
+  "picture": "D_174",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 1,
+  "tile": 3,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 1,
+  "tile": 4,
+  "kind": "simulated",
+  "picture": "D_170",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 1,
+  "tile": 5,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 1,
+  "tile": 6,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 1,
+  "tile": 7,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 1,
+  "tile": 8,
+  "kind": "simulated",
+  "picture": "D_175",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 1,
+  "tile": 9,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 1,
+  "tile": 10,
+  "kind": "simulated",
+  "picture": "D_169",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 1,
+  "tile": 11,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 1,
+  "tile": 12,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 1,
+  "tile": 13,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 1,
+  "tile": 14,
+  "kind": "simulated",
+  "picture": "D_172",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 1,
+  "tile": 15,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 1,
+  "tile": 16,
+  "kind": "simulated",
+  "picture": "D_169",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 1,
+  "tile": 17,
+  "kind": "simulated",
+  "picture": "D_171",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 1,
+  "tile": 18,
+  "kind": "real",
+  "picture": "singer",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 1,
+  "tile": 19,
+  "kind": "simulated",
+  "picture": "D_170",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 1,
+  "tile": 20,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 2,
+  "tile": 1,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 2,
+  "tile": 2,
+  "kind": "simulated",
+  "picture": "D_172",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 2,
+  "tile": 3,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 2,
+  "tile": 4,
+  "kind": "simulated",
+  "picture": "D_170",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 2,
+  "tile": 5,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 2,
+  "tile": 6,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 2,
+  "tile": 7,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 2,
+  "tile": 8,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 2,
+  "tile": 9,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 2,
+  "tile": 10,
+  "kind": "simulated",
+  "picture": "D_168",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 2,
+  "tile": 11,
+  "kind": "simulated",
+  "picture": "D_175",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 2,
+  "tile": 12,
+  "kind": "simulated",
+  "picture": "D_171",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 2,
+  "tile": 13,
+  "kind": "simulated",
+  "picture": "D_174",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 2,
+  "tile": 14,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 2,
+  "tile": 15,
+  "kind": "simulated",
+  "picture": "D_170",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 2,
+  "tile": 16,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 2,
+  "tile": 17,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 2,
+  "tile": 18,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 2,
+  "tile": 19,
+  "kind": "simulated",
+  "picture": "D_171",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 2,
+  "tile": 20,
+  "kind": "real",
+  "picture": "singer",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 3,
+  "tile": 1,
+  "kind": "simulated",
+  "picture": "D_168",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 3,
+  "tile": 2,
+  "kind": "simulated",
+  "picture": "D_174",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 3,
+  "tile": 3,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 3,
+  "tile": 4,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 3,
+  "tile": 5,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 3,
+  "tile": 6,
+  "kind": "simulated",
+  "picture": "D_175",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 3,
+  "tile": 7,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 3,
+  "tile": 8,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 3,
+  "tile": 9,
+  "kind": "simulated",
+  "picture": "D_169",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 3,
+  "tile": 10,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 3,
+  "tile": 11,
+  "kind": "simulated",
+  "picture": "D_172",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 3,
+  "tile": 12,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 3,
+  "tile": 13,
+  "kind": "simulated",
+  "picture": "D_176",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 3,
+  "tile": 14,
+  "kind": "simulated",
+  "picture": "D_168",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 3,
+  "tile": 15,
+  "kind": "simulated",
+  "picture": "D_170",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 3,
+  "tile": 16,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 3,
+  "tile": 17,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 3,
+  "tile": 18,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 3,
+  "tile": 19,
+  "kind": "real",
+  "picture": "singer",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 3,
+  "tile": 20,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 4,
+  "tile": 1,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 4,
+  "tile": 2,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 4,
+  "tile": 3,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 4,
+  "tile": 4,
+  "kind": "simulated",
+  "picture": "D_168",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 4,
+  "tile": 5,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 4,
+  "tile": 6,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 4,
+  "tile": 7,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 4,
+  "tile": 8,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 4,
+  "tile": 9,
+  "kind": "simulated",
+  "picture": "D_169",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 4,
+  "tile": 10,
+  "kind": "simulated",
+  "picture": "D_171",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 4,
+  "tile": 11,
+  "kind": "simulated",
+  "picture": "D_170",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 4,
+  "tile": 12,
+  "kind": "simulated",
+  "picture": "D_176",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 4,
+  "tile": 13,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 4,
+  "tile": 14,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 4,
+  "tile": 15,
+  "kind": "simulated",
+  "picture": "D_172",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 4,
+  "tile": 16,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 4,
+  "tile": 17,
+  "kind": "simulated",
+  "picture": "D_169",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 4,
+  "tile": 18,
+  "kind": "real",
+  "picture": "singer",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 4,
+  "tile": 19,
+  "kind": "simulated",
+  "picture": "D_168",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 4,
+  "tile": 20,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 5,
+  "tile": 1,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 5,
+  "tile": 2,
+  "kind": "simulated",
+  "picture": "D_170",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 5,
+  "tile": 3,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 5,
+  "tile": 4,
+  "kind": "simulated",
+  "picture": "D_175",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 5,
+  "tile": 5,
+  "kind": "simulated",
+  "picture": "D_169",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 5,
+  "tile": 6,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 5,
+  "tile": 7,
+  "kind": "simulated",
+  "picture": "D_168",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 5,
+  "tile": 8,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 5,
+  "tile": 9,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "outer",
+  "where": "lower right"
+ },
+ {
+  "reader": 5,
+  "tile": 10,
+  "kind": "real",
+  "picture": "singer",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 5,
+  "tile": 11,
+  "kind": "simulated",
+  "picture": "D_174",
+  "part": "outer",
+  "where": "lower left"
+ },
+ {
+  "reader": 5,
+  "tile": 12,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "outer",
+  "where": "upper right"
+ },
+ {
+  "reader": 5,
+  "tile": 13,
+  "kind": "real",
+  "picture": "sacconi",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 5,
+  "tile": 14,
+  "kind": "real",
+  "picture": "terheyden",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 5,
+  "tile": 15,
+  "kind": "real",
+  "picture": "zheng",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 5,
+  "tile": 16,
+  "kind": "simulated",
+  "picture": "D_175",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 5,
+  "tile": 17,
+  "kind": "simulated",
+  "picture": "D_171",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 5,
+  "tile": 18,
+  "kind": "real",
+  "picture": "singer",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 5,
+  "tile": 19,
+  "kind": "simulated",
+  "picture": "D_173",
+  "part": "centre",
+  "where": "centre"
+ },
+ {
+  "reader": 5,
+  "tile": 20,
+  "kind": "simulated",
+  "picture": "D_168",
+  "part": "centre",
+  "where": "centre"
+ }
+]

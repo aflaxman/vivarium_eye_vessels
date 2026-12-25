@@ -1,0 +1,3 @@
+{"G1": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.9, "feeders": 0.55, "risers": 0.7, "bend": 6.0, "bend_um": 80.0, "beads": 0.3, "beads_um": 60.0}},
+ "G2": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.9, "feeders": 0.05, "risers": 0.5, "bend": 6.0, "bend_um": 80.0, "beads": 0.3, "beads_um": 60.0}},
+ "G3": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.8, "feeders": 0.55, "risers": 0.7, "bend": 6.0, "bend_um": 80.0, "beads": 0.3, "beads_um": 60.0, "lines_bend": 3.0, "lines_beads": 0.1}}}

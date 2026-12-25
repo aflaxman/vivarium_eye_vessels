@@ -1,0 +1,1 @@
+{"dut0": {"scan_duty": 0.0}, "dut5": {"scan_duty": 0.5}, "ov0": {"overlap_b": 0.0}, "sc0": {"speckle_corr": 0.0}, "sc4": {"speckle_corr": 0.4}, "nogaps": {"gaps": null}, "nobg": {"display.local_background": [0.0, 9.61], "display.background_wide": [0.0, 82.4]}}

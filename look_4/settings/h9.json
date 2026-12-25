@@ -1,0 +1,3 @@
+{"C1": {"middle_line_amount": 0.95, "middle:steer": 0.8, "middle:steer_wall": 0.0},
+ "C2": {"middle_line_amount": 0.95, "middle:steer": 0.8, "middle:steer_wall": 0.0, "crown_unequal": 0.5, "crown_fans": 0.75},
+ "C3": {"middle_line_amount": 0.95, "crown_unequal": 0.5, "crown_fans": 0.75}}

@@ -1,0 +1,5 @@
+{"A": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.85}},
+ "B": {"to": 25.0, "lumen": 0.6, "shape": {"bend": 6.0, "bend_um": 80.0}},
+ "C": {"to": 25.0, "lumen": 0.6, "shape": {"beads": 0.3, "beads_um": 60.0}},
+ "D": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.9, "bend": 6.0, "bend_um": 80.0, "beads": 0.3, "beads_um": 60.0}},
+ "E": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.9, "bend": 6.0, "bend_um": 80.0, "beads": 0.3, "beads_um": 60.0, "lines_bend": 4.0, "lines_beads": 0.15}}}

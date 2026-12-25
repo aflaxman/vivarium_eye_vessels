@@ -1,0 +1,1 @@
+{"T1": {"removal_loss": 0.52, "removal_grey": 0.0628, "tail_by_calibre_um": 50.8, "foot_grey": [0.026, 90.0], "noise.1.scale": 0.0151, "noise.1.offset": 0.00164, "noise.1.scale_per_um": 0.0125, "noise.1.corr_fast_px": 0.76, "noise.1.corr_slow_px": 0.45, "removal_background": [0.831, 13.5], "removal_grain": [0.2, 0.8, 0.18]}}

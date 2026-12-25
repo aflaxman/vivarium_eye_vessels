@@ -1,0 +1,7 @@
+{"S2": {"mid.patch": 0.85, "shape.middle": 1.0},
+ "F1": {"mid.patch": 0.85, "shape.middle": 1.0, "flow": [0.15, 0.6, 1.6, 1]},
+ "F2": {"mid.patch": 0.85, "shape.middle": 1.0, "flow": [0.25, 0.5, 1.8, 1]},
+ "F3": {"mid.patch": 0.85, "shape.middle": 1.0, "flow": [0.25, 0.5, 1.8, 3]},
+ "D1": {"mid.patch": 0.85, "shape.middle": 1.0, "patch3": [0.3, 400, 0.6]},
+ "W1": {"mid.patch": 0.85, "shape.middle": 1.0, "mid.wave": 450},
+ "W2": {"mid.patch": 1.1, "shape.middle": 0.95}}

@@ -1,0 +1,4 @@
+{"K2": {"base": "lay1/Cg7_", "x": "/dev/shm/look2/cal6_Cg/round_2.json"},
+ "K3": {"base": "lay1/Cg7_", "x": "/dev/shm/look2/cal6_Cg/round_2.json", "set": {"mid.patch": 0.0}},
+ "K4": {"base": "lay1/Cg7_", "x": "/dev/shm/look2/cal6_Cg/round_2.json", "set": {"halo.0": 0.025, "halo.1": 40, "halo.2": 1}},
+ "K5": {"base": "lay1/Cg7_", "x": "/dev/shm/look2/cal6_Cg/round_2.json", "set": {"haze.0": 0.25, "haze.1": 35, "haze.2": 10, "removal_grey": 0.1}}}

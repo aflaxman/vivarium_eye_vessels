@@ -1,0 +1,7 @@
+{"S0": {},
+ "S1": {"crown_fork": [0.12, 0.45], "crown_fork_again": 0.85},
+ "S2": {"crown_arms": [6, 9], "crown_fork": [0.12, 0.45], "crown_fork_again": 0.85},
+ "S3": {"crown_arms": [6, 9], "crown_fork": [0.12, 0.45], "crown_fork_again": 0.85, "crown_bend_deg": 40.0, "crown_wander_deg": 12.0},
+ "S4": {"crown_arms": [6, 9], "crown_fork": [0.12, 0.45], "crown_fork_again": 0.85, "crown_fans": 0.75, "crown_unequal": 0.4},
+ "S5": {"crown_arms": [6, 9], "crown_fork": [0.12, 0.45], "crown_fork_again": 0.85, "crown_more": 0.5, "crown_venule": 1.6, "crown_trunk_lumen": 1.8},
+ "S6": {"crown_arms": [4, 6], "crown_fork": [0.10, 0.35], "crown_fork_again": 1.0, "crown_fork_deg": [28.0, 55.0]}}

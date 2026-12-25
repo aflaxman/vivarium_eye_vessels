@@ -1,0 +1,31 @@
+{
+ "seed": 20261505,
+ "readers": 4,
+ "greys": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/terheyden.png",
+ "real": {
+  "sacconi": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/sacconi.png",
+  "singer": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/singer.png",
+  "terheyden": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/terheyden.png",
+  "zheng": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/zheng.png"
+ },
+ "eyes": {
+  "2001": {
+   "W1": "/dev/shm/look2/r55/W1_2001_deep.png",
+   "W2": "/dev/shm/look2/r55/W2_2001_deep.png",
+   "W3": "/dev/shm/look2/r55/W3_2001_deep.png",
+   "W4": "/dev/shm/look2/r55/W4_2001_deep.png"
+  },
+  "2005": {
+   "W1": "/dev/shm/look2/r55/W1_2005_deep.png",
+   "W2": "/dev/shm/look2/r55/W2_2005_deep.png",
+   "W3": "/dev/shm/look2/r55/W3_2005_deep.png",
+   "W4": "/dev/shm/look2/r55/W4_2005_deep.png"
+  },
+  "6001": {
+   "W1": "/dev/shm/look2/r55/W1_6001_deep.png",
+   "W2": "/dev/shm/look2/r55/W2_6001_deep.png",
+   "W3": "/dev/shm/look2/r55/W3_6001_deep.png",
+   "W4": "/dev/shm/look2/r55/W4_6001_deep.png"
+  }
+ }
+}

@@ -1,0 +1,2 @@
+{"V7": {"along": true, "to": 25.0, "lumen": 0.7, "shape": {"arms": 0.9, "feeders": 0.6, "risers": 0.6, "bend": 6.0, "bend_um": 80.0, "beads": 0.3, "beads_um": 60.0}, "cam": {"speckle_corr": 0.6, "overlap_b": 0.6}},
+ "V8": {"along": true, "to": 25.0, "lumen": 0.7, "shape": {"arms": 0.9, "feeders": 0.6, "risers": 0.6, "bend": 4.0, "bend_um": 80.0, "beads": 0.3, "beads_um": 60.0, "lines_bend": 4.0, "lines_beads": 0.15}, "cam": {"speckle_corr": 0.6, "overlap_b": 0.6}}}

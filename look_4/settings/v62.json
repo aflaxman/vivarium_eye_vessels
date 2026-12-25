@@ -1,0 +1,4 @@
+{"T1": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json"}, "T2": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.6, "shape.middle": 1.05}},
+ "T5": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.6, "mid.top": 0.25, "shape.middle": 1.1}},
+ "T7": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.6, "mid.top": 0.25, "shape.middle": 1.1, "noise.1.scale_per_um": 0.035}},
+ "T8": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.6, "mid.top": 0.25, "shape.middle": 1.1, "removal_grey": 0.0001, "haze.0": 0.35}}}

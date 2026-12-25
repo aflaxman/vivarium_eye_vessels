@@ -1,0 +1,86 @@
+{
+ "X0": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "noise.0.scale": 0.0271,
+   "speckle_cv": 0.395
+  },
+  "up": -18.0
+ },
+ "X1": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "noise.0.scale": 0.0271,
+   "speckle_cv": 0.395
+  },
+  "up": 2.0
+ },
+ "X2": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "noise.0.scale": 0.036585,
+   "speckle_cv": 0.395
+  },
+  "up": 2.0
+ },
+ "X3": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "noise.0.scale": 0.0271,
+   "speckle_cv": 0.395
+  },
+  "up": 12.0
+ },
+ "X4": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "noise.0.scale": 0.036585,
+   "speckle_cv": 0.395
+  },
+  "up": 12.0
+ },
+ "X5": {
+  "base": "h8/I2_",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 0.65,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "shape.feeders": 0.6,
+   "cap": 1.6,
+   "noise.0.scale": 0.04607,
+   "speckle_cv": 0.395
+  },
+  "up": 2.0
+ }
+}

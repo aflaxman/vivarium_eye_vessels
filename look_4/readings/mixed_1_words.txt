@@ -1,0 +1,361 @@
+R1 simulated A_193          called simulated  63: Few long smooth bright lines (left, turning sharply at the dark edge, ending free in it) over a hair-fine, noise-like ground that does not join them; even dash-like grain.
+R1 real      terheyden      called real       76: Fir-tree confluence at right: short thick trunk, many thin capillaries bending in; concentric arcs above the dark middle; ground flows toward the gathering points; fine faint grain.
+R1 simulated A_194          called simulated  82: Spider-like stars: about six evenly spread straight spokes crossing at a point, ends free in the dark; random comma-like worms between; strong upright dashes fill the middle.
+R1 real      zheng          called real       84: Long, evenly bright capillaries run in parallel families and curve into confluences without standing out; edge of hooks and small closed loops; very dim grain, weaker near the edge.
+R1 simulated C_188          called simulated  57: Star below the middle with long bright legs, straight single lines with rung-like twigs, smooth flat grey bands without capillaries, uniform dash grain; but confluence at right looks natural.
+R1 simulated B_187          called simulated  70: Few bright straight lines make wide empty polygons at the dark edge; sparse-legged star upper right; short random worms between; strong upright dash grain, even over the whole middle.
+R1 simulated C_192          called simulated  60: Long smooth unbranched arcs bound the dark middle; lines cross X-like through the right confluence; ground does not turn toward them; flat grey bands; uniform dash grain. Rather close.
+R1 real      sacconi        called real       86: Brushes of many thin, closely spaced, nearly parallel capillaries gather from one side (top, right, bottom); hooks and dim vessels fade into the dark; grain varies from place to place.
+R1 real      singer         called real       72: Confluences below and right take in a dozen or so thin capillaries with rounded tips, uneven in length; fine blurred mesh-like grain; regular rosette and edge lines leave doubt.
+R1 simulated B_191          called simulated  66: One long bright line strings several stars together; sparse spokes; thick, short, comma-like worms between; flat sharp-edged grey band at right; even dash grain; angular dark middle.
+
+  [what_tells_the_simulated_from_the_real]
+  Sizes are by eye; 30 pixels of the enlarged picture are 0.1 mm. I saw two families: 2, 4, 8, 9 against 1, 3, 5, 6, 7, 10. I am surer of this split than of which family is the real one. Signs, strongest first.
+
+(1) THE CONFLUENCES. In the simulated pictures there are about 4 to 7 long spokes (0.25 to 0.4 mm), smooth, well apart, spread almost evenly round the point, equally bright out to the tip and clearly brighter than the ground. Lines run straight through the centre, so it reads as an asterisk or an X (plainest in 3, also 6 and 7), and the ground beside them takes no part. Missing is the brush: about 8 to 15 thin capillaries, only 40 to 70 micrometres apart, that bend into the point, mostly from one side (often the side of the fovea), no brighter than the ground at their far end and brighter only close to the centre.
+
+(2) THE GROUND BETWEEN. Simulated: short comma-like worms, 0.07 to 0.13 mm, in random directions with many free ends, like filtered noise. Missing: longer courses (0.15 to 0.3 mm) in parallel families that turn toward the nearest confluence or lie in arcs round it, and that close into loops.
+
+(3) SINGLE LONG BRIGHT LINES. Simulated: a few lines of 0.3 to 0.9 mm with hardly a branch and even brightness, standing well above everything near them. One may string several stars together (10). They bound the dark middle as chords or as wide empty polygons (6, 7), and some end free in the dark (1, 3, 6). They should be broken up, branch more often and vary in brightness.
+
+(4) THE GRAIN IN THE DARK MIDDLE. Simulated: crisp separate dashes, about 10 by 25 micrometres, mostly in one direction, of one strength over the whole middle and almost as bright as the faintest capillaries (strongest in 3 and 6). It should be finer, dimmer and uneven, weaker in a ring just inside the edge.
+
+(5) GREY GHOSTS OF THE SUPERFICIAL VESSELS (5, 7, 10). Flat even bands 0.08 to 0.1 mm wide with clear edges and no capillary inside. This is the weakest sign: what is left after a device removes projections could look like this too.
+
+
+  [what_real_ones_have]
+  The pictures I call real (2, 4, 8, 9) have: confluences like a brush, a palm or a fir tree, with many thin, close, nearly parallel capillaries of unequal length that bend in, often from one side, to a small bright knot or a short thicker trunk; a ground whose capillaries belong to these confluences, running in parallel families and concentric arcs, with little difference in brightness between them and the vessels of the confluence; an edge of the dark middle made of small hooks and closed loops of about 0.1 mm, with a few dim, half-seen capillaries that fade into the dark; a finer and fainter grain in the middle that is not the same from place to place nor from picture to picture (upright fine lines in 4 and 8, a blurred mesh in 9, small dots in 2); and only a slight grey haze where superficial vessels may pass, rather than clear bands.
+
+
+  [the_simulated_ones_that_came_closest]
+  Pictures 5 and 7. Picture 5: the confluence at the right (toward the right edge, a little above mid-height) takes in many fine capillaries from the side of the fovea, as a real one would; the dark middle fades out unevenly at its left; the grey ghosts wind and fade, and two of them seem to lead to confluences. What gave it away, weakly, were the long bright legs of the star below the middle, the straight lines with rung-like twigs and the uniform grain. Picture 7: the winding, cloudy ghost at lower right, paired lines like the two edges of a superficial vessel, and a rich confluence at right look real; against it are the long smooth arcs that bound the dark middle and the X-like crossing of lines in that confluence. If I am wrong anywhere among the six, these two, and then picture 1, are the likeliest to be real scans.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused and no call failed. I opened only the ten pictures, each at least three times, ran no program and wrote no file; so I also did not check the clock.
+
+R2 real      sacconi        called real       86: Gathering points left and right take many thin, curved, close-set vessels; several thin vessels run abreast along the left edge; dim net and soft haze between; fine, faint grain.
+R2 simulated A_190          called simulated  62: Crisp gathering points with some straight spokes; below, an even maze without common direction; angular dark middle, a lone dash inside. The dense upper-right fan looks real.
+R2 simulated B_193          called simulated  76: Flat, smooth grey bands at the right, without grain; one very bright vessel ends abruptly in the dark middle; faint smooth hairline at its upper right; even maze.
+R2 real      singer         called real       88: Gathering point at the left with a dozen curved, close-set vessels, some looped; fans elsewhere; long thin arcs along the edge; brightness varies; fine, close, faint grain in the middle.
+R2 simulated C_188          called simulated  72: Several stars of four to six bright, wide-set spokes with short side twigs, like leaf veins; grey smears that stop suddenly near the borders; even net, little common direction.
+R2 simulated B_189          called simulated  82: Smooth, even hairlines without grain cross the lower and upper dark middle; its grain is crisp separate dashes; few-spoked gathering points; same-bright short worms fill the right side.
+R2 simulated A_186          called simulated  82: Long straight lines of even width cross the net at upper right, right and below; elsewhere short worms of one brightness, random course; no real gathering point with many vessels.
+R2 real      zheng          called real       76: Many thin vessels stream from all sides into hazy gathering points at left; neighbours run parallel; vessels beaded, noisier on the right; faint fine grain; no smears or straight lines.
+R2 simulated C_194          called simulated  89: Asterisk of six nearly straight bright spokes at the dark middle's upper right, two more below; ruler-straight lines; flat grey smears lower left; crisp dashes as grain; aimless net.
+R2 real      terheyden      called real       88: Bundles of thin vessels run abreast left of and below the dark middle; gathering point at right is a trunk with many side branches; smooth oval edge; fine faint grain.
+
+  [what_tells_the_simulated_from_the_real]
+  I have no key, so these signs rest on my own sorting (simulated: 2, 3, 5, 6, 7, 9). I am least sure of 2, 5, 3 and 8. All sizes are by eye. Strongest sign first.
+
+1. GATHERING POINTS (0.2 to 0.4 mm across). In the simulated pictures they are stars: about 4 to 6 spokes at wide angles, nearly straight, clearly brighter than the net around them, meeting in one crisp point (9 above all; also 5, 6, 7). They look laid on top of the net. To mend: 10 to 20 thin curved vessels, close-set and unevenly spread around the point, no brighter than their neighbours, running on into the net without a step. They should end in a small hazy spot or a short stout trunk, not in a sharp point.
+
+2. THE NET BETWEEN THEM. In the simulated pictures it is a maze of short worm-like pieces, about 0.05 to 0.1 mm long, all of one width and one brightness, turning at random on an even black ground (right side of 6, lower half of 2, 7 and 9). What is missing is a common direction: neighbours should run side by side for 0.2 to 0.4 mm and stream towards the gathering points. Also missing are steps of brightness, that is, a dimmer second net and faint haze behind the bright vessels.
+
+3. STRAIGHT LINES that should not be there. They are 0.2 to 0.5 mm long, of even width and brightness, and cross the net without belonging to it (7 at upper right and right; 9 at the top and left of the dark middle). They should bend, vary in brightness, and break up.
+
+4. TRACES OF THE SUPERFICIAL VESSELS. In the simulated pictures they are flat, smooth grey bands or smears with clean edges and no grain, and they stop suddenly (right side of 3, borders of 5, lower left of 9). There are also smooth hairlines of even brightness inside the dark middle (6 clearly, 3 faintly). They should be soft, wide, cloudy and grainy, with fine vessels visible through them. The hairlines should be broken up by the grain or left out.
+
+5. EDGE OF THE DARK MIDDLE. In the simulated pictures it is angular or ragged, with single vessels poking in or one very bright vessel ending abruptly in the dark (lower edge of 3), or a lone dash inside (2). Missing are several thin vessels running along the edge abreast.
+
+6. GRAIN IN THE DARK MIDDLE (weakest sign). In the simulated pictures it is crisp, separate, rather bright little dashes, evenly strewn (6, 9, 5, 3). It should be finer, fainter and closer together, more a texture than single marks.
+
+
+  [what_real_ones_have]
+  Taken from the four I call real (1, 4, 10, and with less certainty 8):
+- Gathering points where many thin, curved vessels come in close together like a comb or a head of hair, some with looped ends. The centre is hazy or a short trunk with side branches.
+- A field that is ordered as a whole: bundles of neighbouring vessels run parallel over 0.2 to 0.4 mm and turn together towards the nearest gathering point.
+- Uneven brightness: vessels swell, bead and fade along their course, with a dimmer net and soft patches of haze between them. Some parts of the picture are clearer than others.
+- In 1, 4 and 10, a large, smooth, oval dark middle with thin arcs along its edge, often several abreast, and small dim loops fading inwards.
+- Fine, faint, close grain inside the dark middle, with no smooth lines crossing it.
+- Hardly any long line that is both straight and even.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 2 came closest; I call it simulated at only 62. Its gathering point at the upper right has a dense, lopsided fan of many fine converging vessels, as real ones do. It has no obvious grey smears, and dim vessels fade in at the edge of its dark middle. What spoke against it: the gathering points are crisp points, some spokes are quite straight, and the lower half is an even, aimless maze.
+
+Picture 3 came second. The gathering point at the lower middle has a hazy centre with many fine rays, and at the upper right several vessels run abreast into another. The flat grey bands at the right and the one bright vessel that ends in the dark middle gave it away.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused and no call failed. I opened only the ten pictures, each at least twice, with the reading tool; no script, no measuring, no file written. I did not check the clock, because you asked for no program, so I cannot confirm the time of return.
+
+R3 simulated A_187          called simulated  68: Long smooth lines of constant brightness with sharp kinks make a coarse web round the dark middle (upper left, right edge); between them short worms, equally crisp to corners.
+R3 real      sacconi        called real       82: Curly vessels of wavering brightness; small closed meshes; many thin arms gather at top and bottom; grainy mist at left; dim capillaries fade into the dark middle.
+R3 real      zheng          called real       82: One scale of curly vessels, none drawn brighter over the rest; soft fans at right and bottom; dim rim inside the dark edge; grain faint, weaker near the edge.
+R3 simulated A_190          called simulated  62: Nodes at right with long straight arms and a short bright trunk; upper left quarter is directionless crisp worms; isolated bright ring and hairpin at the dark edge.
+R3 simulated C_191          called simulated  66: Star nodes below the dark middle with few, thick, tree-like arms; smooth grey bands without grain, as if laid over; ground of separate worms; grain even to the edge.
+R3 simulated B_186          called real       52: Nearly a guess. Against: straight, kinked lines of constant brightness. For: dense fine ground flowing in common directions, patchy grainy mist, a dim rim at the dark edge.
+R3 real      terheyden      called real       85: Long curved vessels run side by side and lean into feathered gathering points (bottom, right); brightness wavers along them; uneven sharpness; grain fades toward the dark edge.
+R3 real      singer         called real       60: Gathering points with some ten thin, curved arms (left, upper left); mesh paler and finer toward bottom; grain strongest at centre. Against: long bright arcs at the edge.
+R3 simulated C_189          called simulated  75: Thin smooth grey line crosses the dark middle, no grain on it; angular bright polyline at its edge; directionless worms fill the ground; coarse grain equally strong throughout.
+R3 simulated B_192          called simulated  68: Long bright V and triangles of constant brightness (upper left, right of the dark middle); nodes with few long arms; faint smooth grey line inside; ground mostly directionless worms.
+
+  [what_tells_the_simulated_from_the_real]
+  Sizes are by eye, not measured. Strongest sign first.
+
+1. Two scales of vessel where the real ones have one. In 1, 4, 5, 9 and 10 a sparse set of lines about 0.3 to 0.8 mm long stands out from everything around it. Each is smooth and equally bright from end to end, runs nearly straight with a few sharp kinks, and ends in a bright node. Together they make a coarse web of polygons, V shapes and triangles, mostly in the ring round the dark middle. To act on it: bring these lines down to the brightness of their neighbours, let brightness waver along each one, bend them at every 0.05 to 0.1 mm, and let them dissolve into the mesh instead of running from node to node.
+
+2. The ground between them. It is filled with short separate worms, about 0.05 to 0.1 mm long, with no common direction, seldom joined to the bright lines, and equally crisp and dense right into the corners. It reads as filtered noise. Missing: neighbouring capillaries that run side by side for 0.1 to 0.3 mm and lean together toward a gathering point.
+
+3. The gathering points. They have about four to seven long, bright, fairly straight arms, 0.2 to 0.6 mm, which branch like a tree, sometimes with a short thick trunk. The real ones have more arms, and these are thinner, shorter and curved, often on one or two sides only.
+
+4. Missing unevenness over 0.3 to 0.7 mm: patches of grey, grainy mist in which the mesh is paler and finer.
+
+5. Traces of the overlying vessels are too clean: smooth grey bands in 5, a thin smooth grey line across the dark middle in 9 and more faintly in 10, with no grain on them. In the pictures I call real such traces are patchy and grainy.
+
+6. The edge of the dark middle. A bright line lies right on the border and grain begins directly inside it, with single loose dashes and small closed rings or hairpins of 0.05 to 0.1 mm. Missing: a rim 0.1 to 0.25 mm wide in which dim capillaries fade out.
+
+7. The grain. In 9, and less so in 5, it is equally strong up to the edge. In the pictures I call real it is strongest at the centre and weaker in a dark ring near the edge.
+
+A caution: I am surer of the grouping than of the labels. 2, 3 and 7 clearly look alike, and 1, 4, 5, 9 and 10 look alike; 6 and 8 lie between. That the curly, one-scale group is the real one is my judgement of what a deep layer should look like. If that is wrong, most calls turn over together.
+
+
+  [what_real_ones_have]
+  Seen most clearly in 7, 2 and 3. Vessels of one width and similar brightness, so that no separate set of long lines stands out, with a brightness that wavers along each vessel. A curly course with many small bends, and small closed meshes with rounded corners. Neighbouring capillaries that run side by side like a comb and lean together into feathered or fan-like gathering points with many thin arms (7 at the bottom and right, 2 at the top and bottom edges, 3 at the right). Black gaps of uneven size between the vessels. Patches where the mesh turns paler, finer and misty with grain. A soft edge of the dark middle, where dim capillaries reach a little way in and fade. Fine grain inside, stronger at the centre and weaker toward the edge.
+
+
+  [the_simulated_ones_that_came_closest]
+  Among those I call simulated, picture 4 came closest: at its right side many fine vessels run side by side like a feather into the lower right gathering point, which looks natural; the directionless worms at upper left and the straight arms gave it away. Picture 1 came next, for its combs of parallel vessels at lower left and the gathering point at upper left with capillaries hanging from it; its long lines of constant brightness gave it away. Pictures 6 and 8 are my least certain calls. If either is simulated, it is better than 4 and 1: picture 8 for its many-armed gathering point at left and its uneven sharpness, picture 6 for its dense ground that flows in common directions and its patchy mist.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused and no call failed. I opened only the ten pictures, each at least three times, with the file reading tool; no script, no measuring, no file written.
+
+R4 real      sacconi        called real       84: Many-armed hubs at left and right edges, arms curved, fading outward; patchy soft haze at top without band shape; fine dense grain; dim capillaries fade into dark middle.
+R4 simulated C_191          called simulated  84: Smooth grey bands of even width, clean-edged, without capillaries; angular hubs with few arms over a carpet of equal short crumbs; diamond-shaped dark middle; separate, elongated specks inside.
+R4 real      zheng          called real       74: Long curved parallel capillaries fan into soft hubs (left edge, bottom edge); closed loops at the rim; dim vessels fade inward; fine faint grain. Rather uniform brightness leaves doubt.
+R4 simulated C_186          called simulated  80: Long straight lines at top cross each other without joining; smooth grey bands at right; crisp short crumbs everywhere; separate, elongated, same-way specks in the dark middle.
+R4 simulated B_188          called simulated  66: Good many-armed hubs, but long lines of constant brightness run from hub to hub and along the rim; between them short crisp crumbs; rim angular. Least sure of these.
+R4 simulated A_189          called simulated  84: A faint unbroken hairline crosses the top of the dark middle; strong, even, separate specks inside; periphery is equal short worms and whorls without direction; few true hubs.
+R4 real      singer         called real       85: Flower-like hub at left with about ten curved petals; closed loops at right; ground softens to grey haze in patches; fine, dense, faint grain; smooth oval dark middle.
+R4 real      terheyden      called real       83: Hub at right with thicker trunk and fanned, tapering arms; parallel arcs above the dark middle run into one point; dim in-between vessels; soft hazy periphery; fine round grain.
+R4 simulated A_192          called simulated  81: Isolated bright lines of constant brightness end abruptly, lying over unconnected crumbs; faint hairlines inside the dark middle's top and left; coarse, separate, elongated specks; evenly crisp to corners.
+R4 simulated B_190          called simulated  75: Hub at lower left is convincing, but its arms are straight and run very far; elsewhere equal short crumbs, crisp to the corners; pentagon-shaped dark middle; separate, elongated specks.
+
+  [what_tells_the_simulated_from_the_real]
+  Caveat first: the ten pictures fall clearly into two looks (1, 3, 7, 8 against 2, 4, 5, 6, 9, 10). I am surer of that split than of which look is the real one, so if I am wrong I am probably wrong on most of them together. The main argument against me: grey bands and faint lines left by superficial vessels can also occur in real scans. All sizes below are estimates by eye from the 3 mm frame, not measured.
+
+Strongest sign first:
+
+1. TWO SEPARATE KINDS OF VESSEL INSTEAD OF ONE NETWORK. The simulated pictures show a few long lines (about 0.3 to 0.9 mm), equally bright from end to end and often ending abruptly. They lie over a carpet of short crumbs (about 0.05 to 0.1 mm long), all of one width and one brightness, joined neither to the long lines nor to each other. The levels in between are missing: lines that start bright at a hub, fade gradually and pass into the mesh. Make brightness a continuum that falls along each arm, and let the arms branch into the mesh.
+
+2. THE GROUND IS TOO EVENLY CRISP. In the simulated pictures the crumbs are equally sharp, with equally black gaps, right out to the corners. Away from the hubs they have no direction, or curl into small closed whorls like a fingerprint (6 most of all). What is missing is softening away from the fovea: patches of about 0.2 to 0.5 mm where the bed turns greyer and blurred, and dimmer lines seen between the bright ones, as if from a second depth.
+
+3. THE HUBS. Most simulated hubs have about 3 to 6 arms that are long, straight or zigzag, meet at angles and run on to the next hub. The bed between hubs ignores them. The real-looking ones have about 7 to 12 shorter arms (about 0.15 to 0.35 mm), evenly spaced, gently curved and side by side like combed hair, often as a fan from one side. The whole bed between hubs leans towards one hub or another.
+
+4. TRACES OF THE SUPERFICIAL VESSELS LOOK DRAWN. In 2 and 4 they are smooth grey bands (about 0.08 to 0.1 mm wide) of constant grey with clean edges and no capillaries or lumps in them. In 6 and 9 they are thin faint hairlines running unbroken for up to about 0.7 mm through the dark middle. Break them up with the same grain as everything else, make their edges ragged, let their strength vary along the course, and drop the hairlines in the dark middle almost wholly into the noise.
+
+5. STRAIGHT LINES THAT CROSS WITHOUT JOINING, best seen at the top of 4 (about 0.4 to 0.6 mm long). I saw none in the pictures I call real.
+
+6. THE GRAIN IN THE DARK MIDDLE. Simulated: separate specks on pure black, rather large and drawn out (about 0.015 by 0.03 mm), much alike and mostly lying one way. Real-looking: finer, denser, rounder and fainter, closer to a texture than to single specks.
+
+7. THE EDGE OF THE DARK MIDDLE. Simulated: angular outlines (a diamond in 2, a pentagon in 10), with bright lines that stop dead or one bright line serving as the rim. The zone of dim, fading capillaries about 0.1 to 0.2 mm wide is missing or thin.
+
+
+  [what_real_ones_have]
+  The pictures I call real (1, 3, 7, 8) share these things:
+- One connected network with every level of brightness; arms are brightest at the hub and fade outward.
+- Many hubs, roughly every 0.4 to 0.9 mm, with many short curved arms like a flower or a fan (left in 7, right in 8, left and right edges in 1). Sometimes there is one thicker trunk leading away (8).
+- Neighbouring capillaries that run parallel for a while and bend together, including long arcs that follow the edge of the dark middle and then turn into a hub (top of 8).
+- Many closed loops, especially near the dark middle and at the right of 7.
+- A dark middle with a smooth oval or round outline, bordered by loops and arcs, with dim broken capillaries fading into it.
+- Clear, widely spaced vessels next to the dark middle, becoming denser, finer, softer and hazier outward, unevenly from place to place. The haze is patchy and has no edges (upper left of 1).
+- Fine, dense, faint grain in the dark middle.
+Picture 3 is the least typical of the four: its lines are more uniform in width and brightness and its hubs are weak.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 5 came closest. Its hubs have about eight to ten arms, some with a thicker vessel leading away. Its lines are soft and vary more in weight, its ground is uneven with darker and hazier patches, and the dark streaks edged by bright lines look like the place of a removed superficial vessel. Against it: long lines of constant brightness from hub to hub and along the lower rim of the dark middle, and short crisp crumbs between them. I would not be surprised if it were real.
+
+Picture 10 is second. The hub at the lower left has many arms, with a group of parallel ones coming in from the upper left, which is close to the real fans. Against it: arms that are too straight and too long, a carpet of equal crisp crumbs over the right half, the pentagon outline of the dark middle, and the separate elongated specks inside it.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused, and no call failed. I opened only the ten pictures, each at least three times, and used no script, measurement or program. I wrote no file.
+
+R5 simulated A_191          called real       66: Few bright, beaded, nearly straight lines meet in stars; ground of short broken bits without common direction; flat gray patch top left; dark middle well off centre.
+R5 simulated A_192          called real       67: Long uneven bright lines stand out from mottled, broken ground; faint smooth thread crosses the top of the dark middle; grain drawn out one way; middle off centre.
+R5 real      terheyden      called simulated  68: Long, evenly spaced, parallel lines of equal brightness, four or five side by side left of the dark middle; soft hazes where lines gather; no trace of superficial vessels.
+R5 simulated C_189          called real       73: Faint smooth line of a superficial vessel runs down inside the right edge of the dark middle, continuing a flat gray strip above; uneven bright beaded edge lines.
+R5 simulated B_193          called real       75: Flat gray strips without capillaries at upper right, where large superficial vessels ran; faint thread within the dark middle's rim; thick bright vessel below; mottled, broken ground.
+R5 simulated B_194          called real       61: Ground of short broken streaks leaning with the grain, patchy; dim flat strip top left; middle far off centre. Against it: the straight-armed star at right looks drawn.
+R5 simulated C_187          called real       74: Smoky gray strip of a large superficial vessel in the upper right corner, with a stem running from it to a star; bright lines of unequal strength; broken ground.
+R5 real      singer         called simulated  58: Combed, curling lines keep even distance to the corners; many-armed regular rosette at left, one-sided fan below; hazes at gathering points. Unequal brightness near the middle speaks for real.
+R5 real      zheng          called simulated  63: All lines of one width and brightness, evenly packed over the whole field, flowing into fans; no vessel traces; grain weak, fading to a black rim round the centre.
+R5 real      sacconi        called simulated  65: Several concentric arcs above the dark middle, brush-like fans of parallel lines at right and bottom, continuous clean lines; hazy band at lower right leaves capillaries visible through it.
+
+  [what_tells_the_simulated_from_the_real]
+  How far to trust this: the ten fall clearly into two kinds, 1 2 4 5 6 7 and 3 8 9 10. I am fairly sure of that split, but only about 70 % sure which kind is the real one. If I have it the wrong way round, all ten calls turn over together. My first feeling was in fact the opposite, because 3, 9 and 10 look more like the textbook deep layer. What turned me was the traces of superficial vessels, the broken ground and the off-centre dark middles in the other six.
+
+All sizes below are judged by eye. Strongest sign first:
+
+(1) THE GROUND IS TOO ORDERLY. In the simulated ones the fine lines run on without a break for about 0.3 to 0.5 mm. They lie side by side at an even distance of about 0.06 mm like combed hair and bend together into the gathering points, right out to the corners. In the real ones the ground between the few clear vessels is broken into bits of about 0.05 to 0.12 mm, about 0.04 mm apart, with little common direction except close to a gathering point. To do: break the lines up (gaps where superficial capillaries cross above, speckle that multiplies the vessel signal instead of being added to it), vary spacing and direction, and let the order fade away from the gathering points.
+
+(2) TRACES OF THE SUPERFICIAL VESSELS ARE MISSING OR OF THE WRONG KIND. Real: flat gray strips about 0.07 to 0.12 mm wide near the border in which the capillary pattern vanishes (5, 7, short in 4), and one faint, thin, smooth line crossing the dark middle (4, 5, 2). Simulated: at most a soft haze through which the capillaries are still seen (10, lower right), and nothing inside the dark middle.
+
+(3) BRIGHTNESS IS TOO EQUAL. Real: a small number of long lines, mostly within about 0.5 mm of the dark middle, are clearly brighter and beaded, and the rest is much dimmer. Simulated: nearly every line has the same width and strength, plainest in 9.
+
+(4) TOO MANY LONG LINES RUN ROUND THE DARK MIDDLE IN PARALLEL: 3 to 5 side by side (3 left, 10 top, 8 bottom). The real ones have mostly one or two, interrupted, with irregular loops.
+
+(5) GATHERING POINTS: soft hazy blobs with many evenly spread arms, or one-sided fans whose arms all leave to one side (8 and 10, near the lower border). The real ones more often have a sharp point with about 5 to 8 unequal arms.
+
+(6) THE DARK MIDDLE sits within about 0.1 mm of the centre in all four simulated ones and differs little in size. In the real ones it is up to about 0.25 mm off centre and differs more in size.
+
+(7) GRAIN (weak sign): in 8 and 9 it is fine and faint, stronger in the centre than at the rim. In the real ones it is drawn out in one direction and keeps its strength up to the edge or grows towards it.
+
+
+  [what_real_ones_have]
+  Provided I have the two kinds the right way round (about 70 %): 
+- a few long, bright, beaded, sometimes nearly straight lines that stand out from a much dimmer ground and meet in sharp stars about 0.7 to 1.2 mm from the centre of the dark middle; 
+- a ground of short, broken, curly bits, mottled with darker patches of about 0.15 to 0.25 mm; 
+- remains of superficial vessels: flat gray strips without capillaries towards the border, a stem from such a strip to a star (7), faint smooth threads inside the dark middle; 
+- grain drawn out in one direction (probably the scan direction), with the bits of the ground leaning the same way (clearest in 6, also 2 and 4); 
+- a dark middle that is off centre, of differing size, with a ragged rim: bright single lines on one side, dim crumbs on the other.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 8 came closest. It has a few long bright lines of unequal strength next to the dark middle, believable loops and gathering points, and an outer ground that grows dimmer and more broken towards the corners, as in the real ones. What gives it away is the too regular rosette at the left, the one-sided fan at the lower left, and no clear trace of a superficial vessel. 
+
+Picture 9 is second. Its ragged rim, with dim lines hanging into the dark, and its fans at believable distances look like the textbook deep layer. What gives it away is that all lines are equally bright and evenly packed over the whole field.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the ten pictures, each of them several times, and measured nothing by program. The only command I ran was the clock, to keep to the time. For the record: the session's reminder showed me a list of tasks several times. It says nothing about any picture, but one line speaks of a distance limit for seed candidates, which could hint at evenly spaced lines in the simulation. I tried to judge by the pictures alone, but I cannot rule out that it influenced which of the two kinds I called simulated.
+
+R6 real      zheng          called real       76: Fine lines run in parallel fans into hazy gathering points (left edge, lower left, bottom); brightness wanders along each vessel; edge has irregular loops fading into dim grain.
+R6 real      singer         called real       88: Right-hand vortex has a dozen wavy, unequal rays; another fan at top; soft grey patches; grain and ground streaked in one direction, like scan lines.
+R6 simulated C_190          called real       66: Upper-left vortex is lopsided, with long branching, near-parallel rays; faint grey ghost at top, dark bands; angular middle with faint scattered segments. Smooth star at top gives doubt.
+R6 simulated A_187          called simulated  66: Star at lower right: few clean, evenly bright, compass-like arcs from one sharp point; long straight chords along the middle's edge; even, worm-like ground; coarse bright grain.
+R6 simulated C_193          called real       57: Nearly a guess. Broken grey ghosts of superficial vessels and hazy many-rayed gathers at left look real; smooth floating arcs at the edge, even ground and coarse grain look simulated.
+R6 simulated B_188          called real       58: Many gathers with forked, paired, tapering rays; ground fans in line at left and lower right; dark shadow bands; irregular middle. Clean stars joined point to point give doubt.
+R6 real      sacconi        called real       88: Vortices at left and right edges with many wavy, beaded, unequal rays; hazy gathers and faint grey band below; scalloped, looped edge; brightness varies along vessels.
+R6 simulated B_186          called real       66: Cloudy grey patches at left, uneven brightness, scalloped mesh at the middle's left edge, dim fine grain. Some long straight lines and weak gathers leave doubt.
+R6 simulated A_194          called simulated  82: Three stars round the middle with five to seven clean, near-equal spokes that stop abruptly, one reaching into the dark; random worm ground ignores them; coarse bright grain.
+R6 real      terheyden      called real       82: Tree-like gather at top: thick short trunk, tapering side branches; hazy small vortices; long neighbouring capillaries bundled along the left edge of an irregular, elongated middle.
+
+  [what_tells_the_simulated_from_the_real]
+  I called only two pictures simulated (9 with confidence, 4 less so), so this rests mostly on those two. All sizes are guesses by eye, taking the picture width as 3 mm.
+
+Strongest sign first:
+
+1. The stars where capillaries gather are too clean. There are about 5 to 7 spokes, of even width and even brightness, straight or bent like compass arcs, spread fairly evenly in angle and of nearly equal length (about 0.2 to 0.35 mm). They meet in one sharp bright point and stop abruptly, sometimes with a bright end, and in picture 9 one spoke ends inside the dark middle. To act on: more rays (8 to 14), unequal in length and brightness, wavy, forking and paired, fading out or joining a neighbour instead of stopping.
+
+2. The ground does not know about the stars. Right up to the spokes it is made of short worms (about 0.05 to 0.12 mm) lying in any direction. To act on: within about 0.3 to 0.4 mm of a gather, the ground capillaries should run alongside the rays as a fan until they meet the next fan, and many should be traceable for 0.15 to 0.3 mm.
+
+3. There are two separate classes of brightness: a few bright drawn lines on top of a uniformly faint, noise-like ground, with little in between. To act on: a continuous range from bright to barely visible, and brightness that changes along one and the same vessel.
+
+4. The edge of the dark middle is too simple: a nearly round outline, with long smooth chords or arcs (about 0.2 to 0.35 mm) lying along it that join little. To act on: an irregular outline with small closed loops and scallops, and vessels thinning out gradually.
+
+5. Unevenness at the scale of 0.1 to 0.3 mm is missing: no soft grey haze at the gathers, no cloudy patches or dark shadow bands. Sharpness and density are the same everywhere.
+
+6. Weak sign: the grain in the dark middle is coarser and brighter, its dots nearly as strong as the faintest vessels. Picture 5, which I called real with little confidence, has this too, so do not rely on it alone.
+
+
+  [what_real_ones_have]
+  Judged mainly from pictures 2, 7 and 10, and then 1, where I was surest:
+
+- Vortices with many wavy, unequal rays. The centre is either a short thick trunk with tapering side branches (10, top) or a hazy grey patch (7, lower right; 2, bottom right), and seldom a single sharp point.
+- Vortices that differ from one another in the same picture: some lopsided, some one-sided fans, some barely visible.
+- Ground capillaries that run in parallel bundles and fans towards the gathers, so that the whole field looks combed or swirled.
+- Vessels that are beaded and change in brightness along their course, with every step between bright and barely visible.
+- An irregular dark middle, with loops, scallops and small meshes at its edge, and faint broken segments fading into it.
+- Soft unevenness: hazy patches, dark patches, and in some pictures faint grey remains of the larger superficial vessels (5 clearly, 3 and 7 faintly), broken and only in part of the field.
+- Fine, dim grain in the middle, sometimes streaked in one direction like scan lines (2 clearly, 1 slightly).
+
+
+  [the_simulated_ones_that_came_closest]
+  Of the two I called simulated, picture 4 came closest. Its lower-right star runs on into a longer trunk that meets further branches, its other gathers differ from each other, and part of its ground does line up with them (bottom, right side). What gave it away was the few smooth, evenly bright arcs of that star, the straight chords along the edge of the middle, and the even worm-like ground. Picture 9 did not come close.
+
+Pictures 5 and 6 are my least certain real calls (57 and 58). If either is simulated, it passed better than 4: picture 5 because of its broken grey ghosts of superficial vessels and its hazy gathers at the left, picture 6 because of its forked, paired rays, its ground lined up in fans and its dark shadow bands.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the ten pictures, each at least three times, and judged them by eye. The only command I ran was the clock (date), twice, to keep to the deadline; no file was written.
+
+R7 real      terheyden      called real       88: Many-armed gathers (right, top, left) whose curved, forking arms melt into soft nodes; uneven ground with faint grey haze; brightness varies along vessels; closed meshes at dark middle's edge.
+R7 real      sacconi        called real       87: Fans of fine arms converge at top, left and bottom; beaded, winding vessels join into closed loops; soft haze where larger vessels lie above; frayed, lacy edge; dotted grain.
+R7 simulated B_187          called simulated  81: Long thin chains of straight pieces with sharp corners (left edge, bottom, upper right) lie over an even carpet of short loose worm-like strokes; few true many-armed gathers.
+R7 simulated C_194          called simulated  85: Star below the dark middle: six or seven thin, nearly straight spokes meeting in one point, like an asterisk, standing alone; two similar stars; uniform carpet of short strokes.
+R7 simulated A_189          called simulated  84: Fingerprint-like whorls of parallel strokes (upper right, lower left); angular, kinked chains of even width; faint hair-thin arc crossing upper dark middle; even carpet with no flow towards nodes.
+R7 simulated C_193          called simulated  84: Flat grey ribbon of constant width and tone, clean borders, no grain inside, like an overlay; one bright kinked vessel at lower edge; even carpet of loose short strokes.
+R7 simulated B_190          called simulated  71: Star at upper right has convincing combed arms, but most of the field is a uniform carpet of thin short strokes; long lone kinked chains; little change of ground.
+R7 simulated A_186          called simulated  82: Long, nearly straight lines right of the dark middle and below it cross the bed without joining it; angular corners; elsewhere a maze of equal short strokes, no gathers.
+R7 real      singer         called real       78: Many-armed gather at right: about ten wavy, forking, looping arms; further gathers all round, each with own territory; smooth arcs along edge; soft, uneven periphery; fine even grain.
+R7 real      zheng          called real       71: Closed small meshes border the dark middle, fading gradually into it; vessels all similar brightness, flowing into soft gathers (lower left, bottom, left edge); no long lone chains.
+
+  [what_tells_the_simulated_from_the_real]
+  These statements rest on my own calls (3 to 8 simulated; 1, 2, 9, 10 real), not on any key. All sizes are estimates by eye. Strongest sign first.
+
+1. THE CARPET (should not be there). Outside a ring of about 0.3 mm round the dark middle, the simulated field is filled evenly with short worm-like strokes. They are roughly 0.05 to 0.15 mm long, all of one width and one sharpness, about 0.04 mm apart, with free ends. They lie like a maze or like fingerprint whorls (picture 5 upper right and lower left, picture 8 right and bottom, the lower half of picture 7). They do not join one another and do not run towards anything, so they read as filtered noise and not as vessels. To act on it: make the fine bed a joined net with closed meshes, let its direction turn towards the nearest gathering point, make it slightly coarser and less regular in spacing, and give the noise a smaller share of the brightness.
+
+2. TWO SEPARATE KINDS OF LINE (should not be there). On top of the carpet lie a few long, brighter lines of 0.4 to 0.9 mm. They are built of straight pieces with sharp kinks every 0.1 to 0.2 mm, have constant width, and cross the bed without taking up side twigs (picture 8 right of and below the dark middle; picture 3 left edge and bottom; picture 5 lower left and right; picture 6 lower edge). Real pictures show one continuous range from faint to bright. To act on it: bend the long vessels smoothly, let twigs join them every 0.05 to 0.1 mm, let their brightness rise and fall along the way, and fill the gap between bright and faint vessels.
+
+3. THE GATHERS ARE TOO FEW, TOO POOR AND TOO SHARP. The simulated ones number about two to four per picture, with four to seven thin, nearly straight, evenly spread spokes that meet in one sharp point and stop abruptly, like an asterisk (picture 4 below the dark middle is the clearest). Missing are eight to twelve wavy, forking arms that lie side by side like a comb or fan, unevenly spread in angle, and run into a slightly wide, soft node.
+
+4. THE REMAINS OF THE LARGE UPPER VESSELS. In picture 6 (and in the corners of picture 4) they are flat grey ribbons of constant width and tone, with clean borders and no grain inside, like a transparent overlay. They should be a weak, patchy haze without a clear border, through which the capillaries carry on.
+
+5. THE DARK MIDDLE AND ITS EDGE. In the simulated pictures the edge is marked by single bright lines or loose fragments with open gaps between them, and faint hair-thin lone lines run inside the dark middle (pictures 5, 6, 7). Missing is a lace of small closed loops that gets dimmer over the last 0.1 mm. Weak sign: the grain inside looks like tiny dashes, a small copy of the carpet, more than like dots.
+
+6. EVENNESS (weak sign). The simulated pictures are equally sharp and equally dense everywhere. Changes of density, brightness and focus at a scale of 0.3 to 1 mm are missing.
+
+
+  [what_real_ones_have]
+  Judged from the pictures I called real (1, 2, 9, 10):
+- Many gathers, about six or more per picture, spread over the whole field, each draining its own patch of roughly 0.4 to 0.6 mm, so that the patches tile the field. Each has many wavy, forking arms that end in a soft, slightly hazy node.
+- Fine vessels that visibly belong to a net: they join into small closed meshes, and their direction changes smoothly from one gather to the next.
+- Vessels that are gently winding and beaded, whose brightness rises and falls along their course, with no sharp split between bright long lines and a faint background.
+- A dark middle bordered by small loops and some long smooth arcs that follow the edge, irregular in outline, with the last vessels dimming gradually inwards; inside it a fine, dot-like grain.
+- An uneven ground: patches of soft grey haze, patches that are a little out of focus, and thinner and denser areas at a scale of some tenths of a millimetre.
+Picture 10 is the odd one of the four: its lines are thicker and more alike in brightness, and its gathers are less striking, which is why I am less sure of it.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 7 came closest. Its star at the upper right has many fine arms running side by side like a comb on one side and unevenly spread, as real gathers do; a second gather at the top and one at the right edge support it, and the edge of the dark middle is irregular and partly lacy. What gave it away is the lower half and the left side: a uniform carpet of thin, short, loose strokes, and long lone kinked chains.
+
+Picture 8 came second. The left and upper left border of its dark middle is a believable lace of closed meshes. The long, nearly straight lines to the right of and below the dark middle, which cross the bed without joining it, gave it away.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. All ten pictures opened at the first call and no call failed. I opened only the ten pictures, ran no script or program and wrote no file. A session reminder showed a list of tasks; I left it alone, and it said nothing about which pictures are real. I did not check the clock.
+
+R8 real      singer         called real       90: Many thin winding capillaries, side by side, gather fan-like on hubs above and right of the dark middle; same brightness from hub to ground; hazy grainy patches at left.
+R8 real      zheng          called real       88: One population of evenly bright, winding, long capillaries with hairpins and small bulb-like loops at a frayed edge; a dozen curved ones gather at right; no standing-out arms or streaks.
+R8 simulated B_194          called simulated  96: Asterisk of six or seven straight, smooth, bare arms upper left of the dark middle, three more stars like it; they lie on a ground of short broken worms.
+R8 simulated A_193          called simulated  86: Smooth bright arms from a hub below left, one ending abruptly as a stub in the dark middle; ground of very short, close, directionless worms; bright dash at border.
+R8 simulated C_187          called simulated  91: Long single bright strands run tangent to the dark middle and join at angles like polygons; star at upper left; smooth grey ribbon without grain lower left; short beady ground.
+R8 real      sacconi        called real       93: Fans of many thin winding capillaries gather at bottom, top and left, each fading into the ground; closed loops, hairpins; frayed edge; wide grainy haze at upper left.
+R8 simulated B_191          called simulated  82: Stars joined by a long, nearly straight bright line above right of the dark middle; smooth grey ribbons right and lower left; bright arms stand out from dim worms.
+R8 simulated A_188          called simulated  69: Bright long arms run from hub to hub, standing out from dimmer short filler; black gap at top cut sharply. But winding ground and well-branched hubs look nearly real.
+R8 real      terheyden      called real       93: Long winding capillaries in parallel bundles, small whorls and closed loops; comb-like gathering along short stems below; all equally bright; soft hazy patches right; edge frayed, capillaries thinning out.
+R8 simulated C_192          called simulated  90: Smooth bright arcs edge the dark middle above and at left, closing into large cells; broken smooth grey ribbon across upper right; thick-armed star lower right; short-worm ground.
+
+  [what_tells_the_simulated_from_the_real]
+  All by eye; sizes are estimates from the picture side of 3 mm. Strongest sign first.
+
+1. TWO KINDS OF VESSEL INSTEAD OF ONE (should not be there). The simulated pictures have a set of bright, smooth, nearly straight or once-bent strands, about 0.2 to 0.6 mm long, that stand out from a dimmer, finer ground of another character. They look laid over the ground, not grown out of it. In the real ones the capillaries that gather at a hub are the same ones that make the ground: same width, same brightness, same winding. To do: take away most of the extra brightness and width of the hub arms, let brightness vary along each one at about 30 to 60 micrometres, and let each arm run on into the ground without a visible change.
+
+2. HUBS ARE STARS, NOT FANS OR COMBS. Simulated: about 5 to 8 arms leave one point at fairly even angles, each bare of side branches for 0.2 to 0.4 mm (worst in 3; also 5, 10, lower left of 4). Real: about 10 to 20 thin capillaries, winding, run beside each other some 40 to 70 micrometres apart and join one after another, often along a short stem of 0.1 to 0.2 mm and often from one or two sides only. Real hubs also differ much in strength; many are faint and seen only by the way the capillaries turn towards them.
+
+3. THE GROUND IS TOO BROKEN AND HAS NO COURSE. Simulated: short separate dashes and dots, about 30 to 100 micrometres, neighbours pointing anyhow, like filtered noise. Missing: capillaries that the eye can follow for 0.15 to 0.4 mm, neighbours running parallel in bundles, direction turning slowly over 0.2 to 0.3 mm towards the nearest hub, hairpins, small whorls, and closed loops of about 60 to 120 micrometres.
+
+4. BRIGHT ARCS AND STUBS AT THE EDGE OF THE DARK MIDDLE. Simulated: long smooth strands run along the edge for 0.2 to 0.4 mm and meet at angles, so that the outline and the cells beside it look like polygons (5, 10), or an arm ends abruptly at full brightness inside the dark (4, below left; 3, upper left). Real edges have a few longer strands too, but beaded and winding, among hairpins and loops, and the capillaries grow sparser and dimmer over 0.1 to 0.2 mm.
+
+5. SMOOTH GREY RIBBONS. In 5, 7 and 10, and faintly in 4 at the right, the trace of a superficial vessel is an even grey ribbon some 50 to 80 micrometres wide, with a clear border and no grain or capillary in it. None of the pictures that I call real has this; they have broad weak haze, 0.15 to 0.4 mm, with grain and capillaries showing through. I give this less weight, since a real scan could keep such a remnant.
+
+6. SHARPNESS IS THE SAME EVERYWHERE in the simulated ones; in most of the real ones (1, 6, 9) some regions are softer than others. Weak sign.
+
+7. GRAIN IN THE DARK MIDDLE: simulated a little coarser, as separate dots and dashes; real a little finer and fainter. The weakest sign; by itself I could not decide a picture on it.
+
+
+  [what_real_ones_have]
+  One continuous population of thin, evenly bright, winding capillaries that can be followed for a long way; neighbours running in parallel and turning together towards hubs; hubs as fans or combs of ten or more capillaries, unequal in strength, some hardly visible; hairpins, small whorls and closed loops, above all in the wider-meshed ring about the dark middle; a frayed edge where capillaries become sparser and dimmer step by step; in 1, 6 and 9 broad, weak, grainy haze and regions that are softer than others; faint fine grain in the dark middle. Picture 2 lacks the haze and is even in sharpness, but its long winding ground, its loops at the edge and its fan at the right are of the same kind.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 8 came closest (I am only about 69 sure that it is simulated). Its hubs are well branched, with side twigs and arms of uneven brightness; its ground winds and in places runs in parallel, notably at the lower right and the upper right; there is no grey ribbon; and the upper and right edges of the dark middle are frayed as in real ones. What gives it away is that long bright arms still run from hub to hub and stand out from a dimmer, shorter filler, and that a sharply cut black gap lies at the top. Picture 7 is second: its upper left ground has long winding capillaries, and the hub at the upper left has loops and side branches; the long, nearly straight bright line above right of the dark middle and the smooth grey ribbons betray it. The upper right hub of picture 4 is also good, but its lower left star with the abrupt bright stub is not.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. All ten pictures opened at the first call; every one was looked at at least twice. Nothing else was opened, no program was run and no file was written.
+

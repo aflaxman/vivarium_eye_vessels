@@ -1,0 +1,3 @@
+import sys; sys.path[:0]=["/dev/shm/look2"]
+import es; from es import *; from fast import _a, scene_of, pickle, as_print, Acquisition
+x=json.load(open("/dev/shm/look2/final4_x.json")); x["top"]=json.load(open("/dev/shm/look2/tw1_ans.json"))["x:top"]; cam=camera_of({**BASE,**places(x)}); K=load('kept3',['142'])['142']; mine=deep_picture(K,x,cam,K["unit"],K["pitch"]); _a.LOSS=x["loss"]; _a.LOSS_POW=x["loss_pow"]; _a.VEIL=(x["veil"],0.0,0.0,x["veil_pow"]); s=scene_of(pickle.load(open('fin3/fin3_142.pkl','rb')),cam); theirs=as_print(_a.acquire(s,7142,Acquisition(),slabs=("deep",)).images["deep"]); print("largest difference",int(np.abs(mine.astype(int)-theirs.astype(int)).max()),"pixels",int((mine!=theirs).sum()))

@@ -1,0 +1,2 @@
+{"V1": {"base": "lay1/Na_", "x": "/dev/shm/look2/x60.json"}, "V2": {"base": "lay1/Na_", "x": "/dev/shm/look2/x60.json", "set": {"haze.0": 0.3, "haze.1": 70, "haze.2": 8}},
+ "V3": {"base": "lay1/Na_", "x": "/dev/shm/look2/x60.json", "set": {"haze.0": 0.3, "haze.1": 60, "haze.2": 8, "veil": 1.0}}, "V4": {"base": "lay1/Na_", "x": "/dev/shm/look2/x60.json", "set": {"halo.0": 0.02, "halo.1": 40}}, "V5": {"base": "lay1/Na_", "x": "/dev/shm/look2/x60.json", "set": {"mid.patch": 0.6, "shape.middle": 1.05, "haze.0": 0.3, "haze.1": 60, "haze.2": 8}}}

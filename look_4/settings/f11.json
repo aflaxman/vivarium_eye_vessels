@@ -1,0 +1,4 @@
+{"L1": {"along": true, "to": 25.0, "lumen": 0.7, "shape": {"arms": 0.8, "feeders": 0.6, "risers": 0.6}},
+ "L2": {"along": true, "to": 25.0, "lumen": 0.7, "shape": {"arms": 0.8, "feeders": 0.6, "risers": 0.6, "bend": 3.0, "bend_um": 80.0, "lines_bend": 3.0, "beads": 0.2, "beads_um": 60.0, "lines_beads": 0.1}},
+ "L3": {"along": true, "to": 22.0, "lumen": 0.7, "shape": {"arms": 0.7, "feeders": 0.6, "risers": 0.6}},
+ "P1": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.8, "feeders": 0.6, "risers": 0.6}}}

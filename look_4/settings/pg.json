@@ -1,0 +1,1 @@
+{"round": {"loss": 0.52, "grey": 0.063, "grey_rise": 51.0, "background": [0.831, 13.5], "corr": [0.73, 0.55], "feet": [0.0, 91.0], "feet_noise": [6.0, 75.0], "noise": [0.018, -0.002, 0.0125]}, "flat": {"loss": 0.52, "grey": 0.063, "grey_rise": 51.0, "background": [0.831, 13.5], "corr": [0.73, 0.55], "feet": [0.0, 91.0], "feet_noise": [6.0, 75.0], "noise": [0.024, -0.002, 0.0]}}

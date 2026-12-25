@@ -1,0 +1,47 @@
+{
+ "seed": 20261601,
+ "readers": 8,
+ "of_each": 2,
+ "greys": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/terheyden.png",
+ "real": {
+  "sacconi": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/sacconi.png",
+  "singer": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/singer.png",
+  "terheyden": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/terheyden.png",
+  "zheng": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/zheng.png"
+ },
+ "versions": {
+  "A": {
+   "186": "/dev/shm/look2/pk5p/pk_186_deep.png",
+   "187": "/dev/shm/look2/pk5p/pk_187_deep.png",
+   "188": "/dev/shm/look2/pk5p/pk_188_deep.png",
+   "189": "/dev/shm/look2/pk5p/pk_189_deep.png",
+   "190": "/dev/shm/look2/pk5p/pk_190_deep.png",
+   "191": "/dev/shm/look2/pk5p/pk_191_deep.png",
+   "192": "/dev/shm/look2/pk5p/pk_192_deep.png",
+   "193": "/dev/shm/look2/pk5p/pk_193_deep.png",
+   "194": "/dev/shm/look2/pk5p/pk_194_deep.png"
+  },
+  "B": {
+   "186": "/dev/shm/look2/hz_q88/pk_186_deep.png",
+   "187": "/dev/shm/look2/hz_q88/pk_187_deep.png",
+   "188": "/dev/shm/look2/hz_q88/pk_188_deep.png",
+   "189": "/dev/shm/look2/hz_q88/pk_189_deep.png",
+   "190": "/dev/shm/look2/hz_q88/pk_190_deep.png",
+   "191": "/dev/shm/look2/hz_q88/pk_191_deep.png",
+   "192": "/dev/shm/look2/hz_q88/pk_192_deep.png",
+   "193": "/dev/shm/look2/hz_q88/pk_193_deep.png",
+   "194": "/dev/shm/look2/hz_q88/pk_194_deep.png"
+  },
+  "C": {
+   "186": "/dev/shm/look2/pk5o/pk_186_deep.png",
+   "187": "/dev/shm/look2/pk5o/pk_187_deep.png",
+   "188": "/dev/shm/look2/pk5o/pk_188_deep.png",
+   "189": "/dev/shm/look2/pk5o/pk_189_deep.png",
+   "190": "/dev/shm/look2/pk5o/pk_190_deep.png",
+   "191": "/dev/shm/look2/pk5o/pk_191_deep.png",
+   "192": "/dev/shm/look2/pk5o/pk_192_deep.png",
+   "193": "/dev/shm/look2/pk5o/pk_193_deep.png",
+   "194": "/dev/shm/look2/pk5o/pk_194_deep.png"
+  }
+ }
+}

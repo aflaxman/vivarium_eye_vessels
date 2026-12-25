@@ -1,0 +1,1 @@
+{"T5": {"mid.patch": 0.6, "mid.top": 0.25, "shape.middle": 1.1}, "n15": {"mid.patch": 0.6, "mid.top": 0.25, "shape.middle": 1.1, "noise.1.scale_per_um": 0.03}, "n20": {"mid.patch": 0.6, "mid.top": 0.25, "shape.middle": 1.1, "noise.1.scale_per_um": 0.04}, "g0": {"mid.patch": 0.6, "mid.top": 0.25, "shape.middle": 1.1, "removal_grey": 0.0001, "haze.0": 0.35}}

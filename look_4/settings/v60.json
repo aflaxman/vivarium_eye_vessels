@@ -1,0 +1,2 @@
+{"P1": {"base": "lay1/Na_", "x": "/dev/shm/look2/x60.json"}, "P2": {"base": "lay1/Oa_", "x": "/dev/shm/look2/x60.json"}, "P3": {"base": "lay1/Ob_", "x": "/dev/shm/look2/x60.json"},
+ "P4": {"base": "lay1/Na_", "x": "/dev/shm/look2/x60.json", "set": {"arm.sd": 0.4}}, "P5": {"base": "lay1/Na_", "x": "/dev/shm/look2/x60.json", "set": {"arm.sd": 0.4, "arm.clot": 0.5}}}

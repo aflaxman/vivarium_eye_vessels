@@ -1,0 +1,4 @@
+{"K0": {"base": "C3", "x": "/dev/shm/look2/cal_C3/round_2.json"},
+ "K1": {"base": "C3", "x": "/dev/shm/look2/cal_C3/round_2.json", "set": {"shape.bend": 0.0, "shape.beads": 0.0, "shape.clot": 0.0, "shape.feeders": 1.0, "shape.risers": 1.0}},
+ "Km": {"base": "C1", "x": "/dev/shm/look2/cal_C3/round_2.json"},
+ "Kv": {"base": "pk", "x": "/dev/shm/look2/cal_C3/round_2.json", "set": {"shape.middle": 1.0, "shape.clot": 0.0, "shape.risers": 0.6, "shape.feeders": 0.6, "top": -24.0}, "fill": {"to": 25.0, "lumen": 0.6}}}

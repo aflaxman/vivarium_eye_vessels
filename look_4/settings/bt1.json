@@ -1,0 +1,7 @@
+{"C100": {"net": "/dev/shm/look2/c1/C1_*.pkl"},
+ "C108": {"net": "/dev/shm/look2/c1/C1_*.pkl", "f": 1.08},
+ "C116": {"net": "/dev/shm/look2/c1/C1_*.pkl", "f": 1.16},
+ "C124": {"net": "/dev/shm/look2/c1/C1_*.pkl", "f": 1.24},
+ "Cg15": {"net": "/dev/shm/look2/c1/C1_*.pkl", "looks": 1.5},
+ "Cg22": {"net": "/dev/shm/look2/c1/C1_*.pkl", "looks": 2.2},
+ "Cs7": {"net": "/dev/shm/look2/c1/C1_*.pkl", "speckle": 0.7}}

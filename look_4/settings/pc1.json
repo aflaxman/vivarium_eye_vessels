@@ -1,0 +1,1 @@
+{"S46": {"smooth": [0.4, 0.6], "noise.1.corr_fast_px": 0.65, "noise.1.corr_slow_px": 0.45, "noise.0.corr_fast_px": 0.65, "noise.0.corr_slow_px": 0.45}, "S465": {"smooth": [0.45, 0.65], "noise.1.corr_fast_px": 0.65, "noise.1.corr_slow_px": 0.45, "noise.0.corr_fast_px": 0.7, "noise.0.corr_slow_px": 0.5}}

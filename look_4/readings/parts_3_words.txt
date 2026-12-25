@@ -1,0 +1,258 @@
+centre real      sacconi   centre       reader 1 right  54  Rim fades through faint broken pieces; beaded lines; even grain.
+centre real      sacconi   centre       reader 2 right  55  Dim capillary pieces fade into the centre; sides unequally dense, nested arcs.
+centre real      sacconi   centre       reader 3 right  70  Wavy faint ground; thin arcs along rim; whorl lower right.
+centre real      sacconi   centre       reader 4 right  55  Rim thins gradually into faint beads; sparse uneven vessels; streaky uneven noise.
+centre real      sacconi   centre       reader 5 right  57  Ragged margin fading unevenly at left; thicker branching vessel at top.
+centre real      singer    centre       reader 1 WRONG  55  Long smooth paired lines along rim; dark middle runs out below.
+centre real      singer    centre       reader 2 WRONG  53  Comb of evenly spaced lines; long unbranched straight vessels beside the hole.
+centre real      singer    centre       reader 3 right  83  Fingerprint-like ground; long parallel vessels and feathered fan lower left.
+centre real      singer    centre       reader 4 right  65  Feathered vessels joining one venule, varied loops, thin scan-line streak, banded noise.
+centre real      singer    centre       reader 5 WRONG  58  Several neat combed fans; long smooth parallel strands; wavy fingerprint-like grain inside.
+centre real      terheyden centre       reader 1 WRONG  59  Long parallel lines sweep along rim into one point; middle too long.
+centre real      terheyden centre       reader 2 WRONG  58  Long smooth parallel lines, hardly branching, into hubs; hole too long.
+centre real      terheyden centre       reader 3 right  82  Ground streaked one way; long parallel arcs sweep along lower rim.
+centre real      terheyden centre       reader 4 right  60  Long curved vessels gather along rim; noise drawn sideways, stronger in middle.
+centre real      terheyden centre       reader 5 WRONG  59  Combed, parallel, smooth strands converge hourglass-like; no cross-links; strong even grain.
+centre real      zheng     centre       reader 1 WRONG  52  Smooth loops of one width; grain dims beside vessels; rim open.
+centre real      zheng     centre       reader 2 right  60  Edge frays gradually; vessel stepped into dashes at left; irregular open loops.
+centre real      zheng     centre       reader 3 right  57  Soft dim ground, gradual ragged rim, irregular sparse loops of varying brightness.
+centre real      zheng     centre       reader 4 right  55  Irregular capillary loops at rim, fading fragments, faint upright-drawn noise.
+centre real      zheng     centre       reader 5 WRONG  54  Soft curly strands ending blind at margin; none follows the rim.
+centre simulated D_168     centre       reader 3 right  64  Uniform round dots fill the middle; boxy short pieces, loose ends.
+centre simulated D_168     centre       reader 4 right  55  Noise even and directionless, sharp rim, blocky short segments; trunk looks good.
+centre simulated D_168     centre       reader 5 WRONG  67  Thick paired vessel upper right, stepped broken strands, irregular off-centre outline.
+centre simulated D_169     centre       reader 1 right  52  Star with long legs, nested parallel lines; sparse bed between; guess.
+centre simulated D_169     centre       reader 4 WRONG  57  Family of curved parallel vessels, beads fading at rim, noise drawn upright.
+centre simulated D_170     centre       reader 1 WRONG  56  Two compact bright nodes, thick crooked pieces, round closed rim.
+centre simulated D_170     centre       reader 2 right  57  Round hole with abrupt edge; mesh equally dense, equally bright all round.
+centre simulated D_170     centre       reader 3 right  62  Clean round rim; dense mesh stops dead; stars sit on rim.
+centre simulated D_171     centre       reader 1 WRONG  55  Closed dense mesh of short crooked pieces right up to the rim.
+centre simulated D_171     centre       reader 2 right  55  Mesh evenly bright up to the edge; straight vessel ends abruptly there.
+centre simulated D_171     centre       reader 5 WRONG  60  Closed angular mesh lower right; strands run along the rim; irregular outline.
+centre simulated D_172     centre       reader 1 WRONG  62  Dense short jagged pieces to the rim; bright star; even grain.
+centre simulated D_172     centre       reader 4 right  52  Textbook star with straight rays; short random segments and corners; abrupt rim.
+centre simulated D_173     centre       reader 2 WRONG  53  Unequal vessels, scan-line dashes, fuzzy edge; but mesh looks like noise curls.
+centre simulated D_173     centre       reader 3 right  61  Star exactly on the rim; curly mesh; dotted directionless ground.
+centre simulated D_173     centre       reader 4 right  58  Half star sits on the rim; dense net to edge; even noise.
+centre simulated D_173     centre       reader 5 WRONG  69  Thick kinked vessel with irregular side branches; faint scan-line row across top.
+centre simulated D_174     centre       reader 2 WRONG  58  Uneven dense mesh, broken scan-line dashes, dim pieces along an irregular edge.
+centre simulated D_175     centre       reader 5 WRONG  54  Angular beaded mesh, uneven knots and bright dots; star at left suspicious.
+centre simulated D_176     centre       reader 3 right  60  Crisp round dots in dark middle; sharp rim; straight crossing line below.
+outer  real      sacconi   lower left   reader 1 right  60  Thick lopsided junction, uneven widths, hazy patches, streaks along one axis.
+outer  real      sacconi   lower left   reader 3 right  72  Thick tapering vessels converge; smeared grey patches; grain runs one way.
+outer  real      sacconi   lower right  reader 3 right  55  Uneven clarity: long wavy vessels above, hazy dotted centre, empty corner.
+outer  real      sacconi   lower right  reader 4 right  65  Dark corner, hazy middle, ragged vessels fading out; grain runs sideways.
+outer  real      sacconi   lower right  reader 5 right  72  Dark hole lower left, lone scan-line dash, strands of differing width.
+outer  real      sacconi   upper right  reader 1 WRONG  52  Even filling, broad fine cross-hatching, no node or larger vessel; guess.
+outer  real      sacconi   upper right  reader 2 right  77  Broad diagonal grey band with fine streaks, like a removed superficial vessel.
+outer  real      sacconi   upper right  reader 5 WRONG  59  Fine uniform texture everywhere, one strand width, small rings, no larger vessel.
+outer  real      singer    lower left   reader 1 WRONG  52  Comb of equal parallel strokes, hazy hatching; lower vessels look natural.
+outer  real      singer    lower left   reader 2 right  73  Soft grey patches at left; packed smooth strokes; larger vessel fades unevenly.
+outer  real      singer    lower left   reader 4 right  52  Texture changes across square: sparse vessels, dense fine middle, hazy lower right.
+outer  real      singer    lower left   reader 5 WRONG  55  Thin equal strands in parallel sets; hub without thicker vessel; smooth arcs.
+outer  real      singer    lower right  reader 3 right  62  Faint hazy convergence, long arcs upper right, beaded one-way grain between.
+outer  real      singer    upper right  reader 1 WRONG  58  Too even a fan, about ten equal legs, centre without bright core.
+outer  real      singer    upper right  reader 2 WRONG  60  Two fans of long, evenly spaced, beaded spokes; empty dark corner between.
+outer  real      singer    upper right  reader 3 right  61  Long curved fan of many thin lines into one point; patchy clarity.
+outer  real      singer    upper right  reader 5 WRONG  56  Neat fan: evenly spaced, same-width strands meet in a point without cross-links.
+outer  real      terheyden lower left   reader 2 right  76  Grey low-contrast patches; ragged knot upper left; strokes change direction in patches.
+outer  real      terheyden lower left   reader 4 right  67  Grey haze in patches, uneven focus, sideways-drawn grain, broken vessels.
+outer  real      terheyden lower left   reader 5 WRONG  54  Locally parallel, evenly spaced thin strands; hub has no thickening; hazy patches.
+outer  real      terheyden lower right  reader 1 WRONG  55  Nested smooth hairpins like wood grain; constant width; no bright core.
+outer  real      terheyden lower right  reader 4 right  59  Irregular hooks and curves, near-empty patch, locally blurred patch at right.
+outer  real      terheyden upper right  reader 2 right  78  Hazy streaked band across; smooth curved parallel loops; ragged unequal knot below.
+outer  real      terheyden upper right  reader 3 right  66  Long smooth arcs and whorls; several convergences; contrast fades in patches.
+outer  real      zheng     lower left   reader 2 right  58  Packed smooth strokes fill everything; but contrast suspiciously even, no grey patches.
+outer  real      zheng     lower left   reader 3 right  59  Fine vessels flow in parallel bundles, bending together towards convergence points.
+outer  real      zheng     lower left   reader 5 WRONG  64  Even carpet of equal, evenly spaced short strands; curls; no patchiness.
+outer  real      zheng     lower right  reader 1 WRONG  62  Long smooth lines side by side, even gap, one width, no core.
+outer  real      zheng     lower right  reader 4 WRONG  53  Long straight parallel lines of even brightness; neat star; round dots between.
+outer  real      zheng     upper right  reader 4 right  54  Wavy ragged vessels of uneven brightness, sideways grain; spacing slightly too even.
+outer  simulated D_168     lower left   reader 5 WRONG  60  Strands differ in width, merge into a thick kinked vessel; dark gaps.
+outer  simulated D_168     lower right  reader 3 WRONG  64  Many-spoked convergence, uneven brightness, smeared grey patches; fine vessels share courses.
+outer  simulated D_168     upper right  reader 1 WRONG  53  Thin crooked branching tree, uneven dots; ladder-like rungs make me doubt.
+outer  simulated D_168     upper right  reader 2 right  62  Thin connected lines make large cells, nested arcs; noise-like curls fill them.
+outer  simulated D_168     upper right  reader 4 right  62  Thin angular lines, isolated dots, grain without direction, no haze.
+outer  simulated D_169     lower left   reader 5 WRONG  66  Axis-aligned dashes both ways, uneven strand brightness, irregular half-fan at bottom.
+outer  simulated D_169     upper right  reader 1 WRONG  52  Crooked joined pieces, changing thickness, smeared spots; nearly a guess.
+outer  simulated D_169     upper right  reader 3 right  64  Short random pieces and dots evenly everywhere; larger vessel kinks like polygon.
+outer  simulated D_169     upper right  reader 4 WRONG  57  Strokes drawn sideways, upright vessels broken into beads, trunks ragged and fading.
+outer  simulated D_170     lower right  reader 1 WRONG  76  Lopsided bright blob, legs mostly one way; smooth grey patches, uneven density.
+outer  simulated D_170     upper right  reader 2 WRONG  52  Scan-line dashes at top, jagged strokes; but gaps too black, no haze.
+outer  simulated D_170     upper right  reader 4 WRONG  56  All strokes drawn upright like scan lines; bright beaded bar at top.
+outer  simulated D_170     upper right  reader 5 WRONG  70  Strands of unequal brightness, dark holes, hard bright horizontal dashes at top.
+outer  simulated D_171     lower right  reader 4 right  56  One perfect star; everything around turns to it; even brightness, no haze.
+outer  simulated D_171     upper right  reader 2 right  60  Star of crossing straight lines; upper right grain lies on a grid.
+outer  simulated D_172     lower left   reader 2 WRONG  71  Blotchy uneven knot with short spokes; ladder of scan-line bars below it.
+outer  simulated D_172     upper right  reader 3 right  55  Compact star with thick spokes, small closed rings around it, even mesh.
+outer  simulated D_173     lower left   reader 2 right  53  One bright clean tree over dim curls; wide black gaps with dots.
+outer  simulated D_173     lower left   reader 3 right  57  Equal-armed Y with bright node; even curly mesh without common course.
+outer  simulated D_173     lower left   reader 4 right  62  Smooth bright trunk with clean Y-junction, brightest at the join; directionless grain.
+outer  simulated D_173     lower right  reader 1 WRONG  64  Elongated bright double core, uneven crooked legs, disorderly short pieces around.
+outer  simulated D_173     lower right  reader 5 WRONG  58  Thick bright knot where strands converge; coarse beaded strands, broken radial order.
+outer  simulated D_174     lower left   reader 1 WRONG  78  Thick broken bright vessel with fading side branches; blank grey patch.
+outer  simulated D_174     lower left   reader 5 WRONG  77  Thick hazy trunk tapers and splits irregularly; grid-like dashes, blurred patches.
+outer  simulated D_174     lower right  reader 3 WRONG  56  Side-by-side dashes in one main direction; beaded larger vessel with dark flank.
+outer  simulated D_175     lower left   reader 3 WRONG  54  Fine vessels join larger ones comb-like; grey smears; boxes cause doubt.
+outer  simulated D_175     lower left   reader 5 WRONG  72  Broken scan-line dashes, angular strands, uneven density, small irregular tree lower right.
+outer  simulated D_175     lower right  reader 1 WRONG  60  Long crooked vessel through bright node, branches dim outward, cloudy corner.
+outer  simulated D_175     lower right  reader 2 right  64  Thin star with straight arms; same beaded grain and contrast everywhere.
+outer  simulated D_176     lower left   reader 4 WRONG  66  Dark voids beside bright clumps, sideways strokes, vessels fading in and out.
+
+===== READER 3
+[what_tells_the_simulated_from_the_real]
+These signs rest on my own calls, most of which are only a little better than a guess, above all on sheet 1. Where a call is wrong, the sign taken from it is wrong too. All sizes are estimates by eye.
+
+SHEET 1 (outer field), strongest sign first.
+(1) Missing: a common course of neighbouring fine vessels. In the squares I call simulated (9, 4, 11) the fine vessels are short curly pieces of about 50 to 120 micrometres, each with its own direction, except within about 100 micrometres of a star. In those I call real, 4 to 8 neighbours run side by side, about 40 to 60 micrometres apart, for 150 to 400 micrometres, and bend together.
+(2) Should not be there: sameness over the whole square. Sharpness, brightness and number of dots are nearly equal everywhere in the simulated squares (9 most). Real squares are patchy at about 150 to 300 micrometres: a clear bundle lies next to a dotted, dim or grey smeared patch.
+(3) Should not be there: larger vessels drawn like the sides of a polygon, with straight stretches, sharp corners, three equal arms at a join and a bright knot of about 25 to 30 micrometres on it (4, 9). Real larger vessels taper, are beaded, and fade out.
+(4) Stars are too compact: a few thick straight spokes of about 100 micrometres, with closed rings of about 80 to 100 micrometres next to them (11). Real convergences are fed by many thin lines, often from one side, 250 to 600 micrometres long and curved, and the centre is often faint or hazy.
+(5) Missing: a slight preference of the fine grain for one axis of the square.
+
+SHEET 2 (dark middle), strongest sign first.
+(1) The ground of the dark middle. In the simulated squares (13 to 16) it is crisp, nearly round dots of about 15 micrometres, equally dense and equally bright up to the rim, with little or no direction. In the real ones it is softer and drawn out into short streaks or wavy lines, about 15 by 30 to 50 micrometres, lying along one axis of the square, with a strength that changes slowly and rises towards the rim.
+(2) The rim is too clean. The mesh stops at nearly full density and brightness within about 30 to 50 micrometres, with loose ends pointing into the dark (15 most). In the real ones it thins out over about 100 to 200 micrometres through faint broken pieces.
+(3) Missing: long vessels that follow the rim or sweep away from it in parallel sets of 3 to 6, 200 to 500 micrometres long. Instead there are small boxes and rings of about 80 to 130 micrometres with near right-angled corners right up to the rim (13, 14, 15).
+(4) Stars sit exactly on the rim, with short thick spokes on the side away from the dark (15, 16).
+(5) Single oddities: a compact bright clump at the right rim and a dead straight line crossing other vessels at the bottom left (both in 13).
+
+[what_real_ones_have]
+SHEET 1: Fine vessels in bundles that share a course and curve together into a convergence point, like a fan or a horse's tail (3, 10, 12). Long smooth arcs and whorls (7, 12). Larger vessels that taper, are beaded and fade out (1, 5). Clarity that changes from patch to patch, with some grey smeared spots where single vessels cannot be followed (1, 5, 7, 12). Often a grain that favours one axis of the square (2, 5, 7).
+
+SHEET 2: A dark middle whose faint ground is streaked or wavy like a fingerprint and lies along one axis (18 and 19 clearly, 20 weaker, 17 only just). A ragged rim that thins out gradually. Thin arcs of 200 to 400 micrometres that run along the rim (20). Parallel sets of long vessels that sweep past the rim or gather like a feather into a larger vessel (18 at the bottom, 19 at the left and lower left, 20 at the lower right). The real squares also differ more from one another in their ground than 13 to 16 do, which all share one kind of ground.
+
+[the_simulated_ones_that_came_closest]
+Square 11: many lines do gather into the star at the lower left, and long arcs at the upper right form a whorl with a slightly hazy middle, as in real squares. Only the compact star, the small closed rings beside it and the even mesh elsewhere speak against it.
+
+Square 4: nested arcs and parallel lines at the upper left run together as in real tissue, and the larger vessel is beaded. The equal-armed Y with its bright knot and the even curly mesh on the right give it away.
+
+Square 15 on sheet 2: the fan at the lower right and the paired lines beside the rim look real. The clean round rim, the stars sitting on it and the dotted ground speak against it.
+
+Of the squares I called real, I would be least surprised to be wrong about 6, 8, 2 and 17.
+
+[refused_by_a_safeguard]
+Nothing was refused. I looked at each sheet four times, opened nothing else, used no script or measurement, and wrote no file.
+
+===== READER 5
+[what_tells_the_simulated_from_the_real]
+CAUTION: the two kinds are close. Only 2, 4, 6, 11, 19 and 20 felt fairly clear; most other calls are little better than a guess. The signs below rest on my own calls, so if those are wrong the signs are wrong too. All sizes are rough, by eye.
+
+SHEET 1 (outer field; squares I call simulated: 1, 3, 8, 10, 12), strongest sign first.
+1. Too even. Strands fill the square at one density, with nearly one spacing (about 40-50 micrometres) and one brightness. Missing is unevenness at 0.1-0.3 mm: dark holes, thinned areas, places where the strands are clearly stronger than next door. Worst in 1 and 12.
+2. Too well ordered. Neighbouring strands lie parallel in sets about 0.15-0.3 mm across, and their direction turns smoothly from one set to the next, like a fingerprint. There should be more abrupt changes of direction, more crossings and more short cross-links between neighbours. Seen in 1, 8, 10 and 12.
+3. The points of convergence are only a meeting of equal thin strands (3, 8, 10). Missing is a thicker, brighter piece of vessel at the centre, about 25-40 micrometres wide and 0.1-0.3 mm long, that tapers and takes in the strands unevenly. In 3 the fan is also too regular, with similar angles between strands and few cross-links.
+4. One strand width throughout. Missing are a few strands clearly thicker or brighter than the rest.
+5. Missing marks of the scan: single hard dashes about 75-100 micrometres long, lined up in a row along one axis of the picture, and a grain that follows that axis. The simulated texture flows diagonally as easily as along the axes.
+6. Small rings and curls about 0.1-0.15 mm wide are a little too frequent (1, 12). This is a weak sign.
+
+SHEET 2 (fovea; squares I call simulated: 14, 15, 18), strongest sign first.
+1. Combed strands. Four or five smooth, unbroken strands run parallel for about 0.4-0.6 mm at a spacing of 50-65 micrometres, then converge neatly on a point (14 on the right, 18 at upper right and lower left). They have almost no cross-links and too little beading. They should be broken, kinked and tied together every 50-100 micrometres.
+2. The grain inside the dark middle is too strong and too regular compared with the clean black gaps between the strands. In 18 it forms long wavy lines of about 70-130 micrometres, in 14 a dense even stipple. It should be shorter, sparser and dimmer than the texture between the vessels outside.
+3. The margin. In 15 the strands stop blind at the edge or point into the dark middle, and hardly any runs along the rim. Pieces of rim vessel and half-closed loops are missing.
+4. In 15 the strands are soft and curly with one width all round, and no thicker vessel reaches the margin.
+
+[what_real_ones_have]
+SHEET 1 (squares I call real: 2, 4, 5, 6, 7, 9, 11). Uneven density at 0.1-0.3 mm, with dark holes (6 lower left, 2, 4) and some blurred grey patches (6, 11). Strands of unequal width and brightness, beaded and angular, changing direction abruptly. Where strands converge there is a thicker bright knot or trunk that tapers and splits unevenly (11 upper left, 9 lower centre, 7 lower right). Isolated hard dashes lie along the picture axes, sometimes in a row, as a scan line would leave them (4, 6, 2, 5).
+
+SHEET 2 (squares I call real: 13, 16, 17, 19, 20). An irregular, ragged outline of the dark middle that does not fade equally on all sides (13, 20). Pieces of vessel run along the rim (17, 19, 20, 13). One or two thicker, kinked vessels reach the margin with uneven side branches (19 at the bottom, 20 upper right, 13 at the top). Outside the rim there is an angular mesh with some closed cells (17, 19). The grain inside the dark middle is short, sparse and dim, clearly weaker than the texture between the vessels outside. In 19 there is a faint row of dashes across the top of the dark middle, like a scan line.
+
+[the_simulated_ones_that_came_closest]
+These are among my own simulated calls, and I hold all three only weakly. Square 8 came closest: it has hazy patches, a row of horizontal dashes at left and a believable short trunk at upper right. Only the evenly spaced parallel strands and the lack of thickening at the hub spoke against it. Square 10 was next: its contrast is patchy, and it has a plausible branching point at lower right with arcs leaving it, but the strands are all of one width and lie in parallel sets. On sheet 2 it was square 18: it has a thicker trunk at upper right, long vessels along the rim and a believable outline. The several neat combed fans and the long wavy grain inside the dark middle gave it away, as far as anything did.
+
+[refused_by_a_safeguard]
+Nothing was refused and no call failed. Each sheet was opened four times, the most allowed. Nothing else was opened, no script or program was used, and no file was written.
+
+===== READER 4
+[what_tells_the_simulated_from_the_real]
+Caution first: no square was beyond doubt. Most calls are only a little better than a guess, and the signs below are only as good as the calls they rest on. Sizes are estimates by eye.
+
+SHEET 1 (outer field), strongest sign first.
+(1) Grain without a direction. In 4 and 8 the finest strokes and dots lie equally in all directions. In the squares I hold for real (clearest in 9, 11, 12, partly in 2 and 3) the short strokes, about 0.05-0.07 mm long and 0.015-0.02 mm wide, are drawn out along one side of the square, as a scan line would do it, and vessels running across that direction are broken into beads. To act on: let the scan direction shape the vessels too, not only the background noise.
+(2) Too clean and too even. Lines of one brightness on black, with lone round dots of about 0.02 mm in the gaps, much the same over the whole square (4, 8, 10, less so 1). Missing are patches of 0.1-0.25 mm in which the vessels go soft and grey, and other patches that are nearly empty.
+(3) Larger vessels too well drawn. In 8 a smooth trunk about 0.3-0.5 mm long is brightest exactly at a clean Y-shaped join; in 1 there are nearly straight parallel lines of 0.4-0.6 mm. They should be more ragged, change in brightness every 0.05-0.1 mm, and get lost in the net.
+(4) The star is too perfect. In 10 nearly everything within about 0.4 mm turns to one centre, and thick arms meet in one point.
+(5) In 4 the thin vessels look angular: straight pieces of about 0.05-0.1 mm with corners instead of curves.
+
+SHEET 2 (fovea), strongest sign first.
+(1) Noise in the dark middle. In 19 and 20 it is even from rim to rim and has no clear direction. In 13, 14, 16, 17 and 18 it is drawn out in one direction (strokes of about 0.03-0.07 mm), and in 13 and 18 it is stronger in the middle and weaker in a belt of about 0.1-0.2 mm inside the rim. Square 15 has directed noise as well, which speaks against my call there.
+(2) The rim. In 15 and 19 (lower sides) and in 20 the net runs at full strength up to a sharp edge. In the others it thins out over 0.1-0.2 mm, with faint beads and fragments inside the edge.
+(3) Stars in the wrong place or too regular. In 20 the centre of a star lies on the rim itself and the rays towards the dark middle are missing, as if the dark zone had been cut out of a finished net. In 15 there is a textbook star with about seven straight rays.
+(4) The net outside the rim. In 15 (lower side) and 19 (lower left) it is made of short segments of 0.05-0.1 mm with random directions and near right-angled corners, where 13, 17 and 18 have families of long, gently curved vessels running together.
+
+[what_real_ones_have]
+SHEET 1: unevenness within one square. Sharp vessels stand next to hazy grey patches and nearly empty patches of 0.1-0.25 mm (2, 3, 5, 12). Vessels fade in and out, change width and brightness along their course, and often cannot be followed for more than 0.1-0.2 mm. The fine strokes share one direction along a side of the square, and vessels across it look beaded (9, 11, 12). Curves are irregular: hooks, loops, bends (5). Larger vessels are there but ragged, without a bright knot at the join. Now and then something looks like an artefact of the scan, such as the bright beaded bar at the top of 11.
+
+SHEET 2: families of about four to six long, gently curved vessels, 0.05-0.07 mm apart and 0.25-0.45 mm long, that run side by side and gather at one small venule 0.2-0.3 mm away from the rim (17, 18, and along the rim in 13). Capillary loops of different sizes at the edge (16, 18). A rim that thins out gradually, with beads and faint fragments. An irregular outline of the dark zone. Noise in the dark middle that has a direction and is not the same everywhere. In 18 there is also a very thin level streak at the left, one picture line thick, where an upright vessel ends; I took it for a trace of the scan, though it may be chance.
+
+[the_simulated_ones_that_came_closest]
+Among the squares I called simulated:
+- 1: long vessels with fine ones running beside them and joining low down, and a texture that changes somewhat across the square. Only the evenness of the lines and the dots between them made me lean to simulated; it is nearly a coin toss.
+- 15: its noise has a direction and is stronger in the middle, as in the squares I hold for real, and its left side has believable parallel vessels. The too regular star, the short random segments and the abrupt lower rim spoke against it; also nearly a coin toss.
+- 19: the soft, uneven trunk at the upper left, the beaded vessel at the left and the dimmer upper right corner look very real. The even, directionless noise and the sharp rim gave it away, if it is simulated.
+
+[refused_by_a_safeguard]
+Nothing was refused and no call failed. Each of the two sheets was looked at four times, the most allowed. Nothing else was opened, nothing was measured and no file was written.
+
+===== READER 2
+[what_tells_the_simulated_from_the_real]
+All sizes are estimates by eye. CAUTION: these signs are only as good as my calls. On sheet 1 nearly the whole division rests on one difference of texture (soft and hazy against crisp and beaded), so if I have it the wrong way round, most squares are wrong together. On sheet 2 the signs are weak and several calls are close to a guess.
+
+SHEET 1 (outer field), strongest first.
+1. MISSING: soft patches or bands, about 0.15 to 0.3 mm wide, where the texture turns mid-grey, finer and lower in contrast (seen in 1, 3, 5, 6). In 9, 10, 11 and 12 contrast and grain are the same from corner to corner. To act on: let the contrast of the capillaries vary smoothly over 0.15 to 0.3 mm, lowest in bands such as a superficial vessel would leave, with faint streaks along the band.
+2. THERE AND SHOULD NOT BE: beading. Fine lines break into round dots of about 20 to 25 microns at regular intervals, and loose dots of the same size lie in the black gaps (8, 9, 11, 12). In the squares I take as real, a stroke changes brightness slowly along its length. To act on: speckle less independent from pixel to pixel, fewer loose dots.
+3. THERE AND SHOULD NOT BE: black gaps of 0.1 to 0.15 mm (nearly 0.25 mm in the upper right of 9), and thin connected lines that enclose cells of that size (10, 11). The fine bed should fill the square, with strokes about 35 to 40 microns apart.
+4. HUBS too regular: stars or fans with long, straight, evenly spaced, equally bright spokes of 0.25 to 0.4 mm that meet in one point (9, 11, 12).
+5. LARGER VESSELS in 8: one clean bright tree over a dim mesh, with no vessels of middling brightness between the two.
+
+SHEET 2 (fovea), strongest first.
+1. EDGE OF THE HOLE too abrupt (15, 19): the mesh keeps full density and brightness up to the edge and stops within about one capillary spacing. Missing is a frayed margin of 0.1 to 0.2 mm with short dim pieces, open loops and lines that fade out.
+2. LINES TOO LONG AND SMOOTH (18, 20): vessels run about 0.45 to 0.7 mm beside the hole with hardly a branch, in bundles or combs at an even spacing of about 50 microns, into a hub or trunk at or near the edge. To act on: more junctions and cross links, unequal spacing, more bends.
+3. TOO EVEN ROUND THE HOLE (15, 19): the same density and brightness on all sides, where I expect one side dense and another sparse.
+4. MISSING: traces of scanning, that is, vessels broken into small steps or short bars all lying in one direction (seen in 13, 14, 16).
+5. SHAPE: in 18 the hole runs through the full 1.5 mm of the square, which seems too long for a healthy eye; in 15 it is rather too round.
+
+[what_real_ones_have]
+SHEET 1: smooth, worm-like strokes about 20 to 30 microns wide, packed about 35 to 40 microns apart, that fill the whole square. They lie in small patches of roughly parallel strokes, and the direction turns within 0.1 to 0.2 mm. Contrast is uneven: crisp areas beside soft grey ones, sometimes as a broad band with fine streaks along it (clearest in 5 and 6). Knots are blotchy and lopsided, with a few crooked spokes of unequal brightness that are lost in the texture after 0.1 to 0.15 mm (2, 3, 6). Larger vessels fade in and out. Now and then there is a trace of the scan, such as the ladder of short bars in 2.
+
+SHEET 2: a dark centre of irregular outline whose edge frays, with dim broken pieces of capillary reaching into it. The surroundings are unequal, dense on one side and sparse on another. Vessels have many grades of brightness, there are open, irregular loops, and there are short bars or steps lying in one direction, as from scan lines (13, 14, 16).
+
+[the_simulated_ones_that_came_closest]
+Square 8 (sheet 1): its brighter vessels swell, taper and fork at natural, unequal angles, and the knot at the left is lopsided. Only the black gaps with loose dots and the jump from bright tree to dim mesh spoke against it; I was close to calling it real.
+
+Square 20 (sheet 2): the hole has an uneven outline, partly fuzzy at the top, and the surroundings differ from side to side, with a fern-like group of vessels joining a trunk at the right as in a true deep layer. The even comb and the long unbranched vessels at the left and lower right gave it away, and only just.
+
+Square 19 (sheet 2): smooth strokes, a believable size of hole and an irregular outline. It was the evenness of the mesh right up to the edge, and the straight vessel that stops dead at the top of the hole, that tipped it.
+
+[refused_by_a_safeguard]
+Nothing was refused. I opened only the two sheets, each four times, judged by eye, ran no program and wrote no file. The picture tool shows a sheet only as a whole, so I could not enlarge single squares.
+
+===== READER 1
+[what_tells_the_simulated_from_the_real]
+These are the signs I went by. I cannot check them, and most of my calls are close to a guess: only 2 and 4 (real) do I hold with some confidence, then 12 and 14 (real) and 3 (simulated). All sizes are estimates by eye.
+
+SHEET 1 (outer field), strongest sign first.
+(1) There and should not be: combed bundles. Four to eight fine vessels lie side by side at a nearly constant gap of about 35-50 micrometres for 0.15-0.5 mm, smooth as if drawn with one pen (3, 5, 6; shorter combs in 7 and 11). In the squares I call real, mostly two or three neighbours stay parallel, for about 0.1 mm, and then bend, break or fork.
+(2) Missing: a bright core where vessels meet. In the simulated squares the legs run together into a thin crossing or a hazy hatching (6, 5, 7), and in 6 the legs are many (about ten), equally strong and at even angles. The real meeting places have a saturated, elongated, lopsided blob about 30-50 micrometres wide and 50-90 long, with fewer legs, most of them to one side, which grow dimmer and thinner within 0.1-0.2 mm.
+(3) Missing: differences in width and strength. The simulated lines (about 15-20 micrometres wide) keep one width and one brightness from end to end. Short overexposed strokes are lacking, and so is the occasional larger, crooked, broken collecting vessel (about 25-40 micrometres) that crosses half of the square.
+(4) Background: missing are blank grey spots without any grain (about 50-80 micrometres, clear in 2 and 4), smears, and faint streaks along one axis of the scan. Present instead in 11, and in part of 7, is a field of 0.2-0.4 mm of cross-hatching finer than the vessels. This is my weakest sign, since 9, which I call real, has some haze too.
+
+SHEET 2 (fovea), strongest sign first.
+(1) There and should not be: long smooth vessels, two to five abreast, that follow the rim of the dark middle for 0.3-0.6 mm and sweep into one point (20, 18). The rims I take for real are made of short crooked pieces of 50-150 micrometres, small closed meshes of 60-100 micrometres and loose ends.
+(2) The dark middle is not closed: it is about 1 mm wide but 1.4-1.5 mm or more long and runs out of the square on one or two sides (20, 18, less so 15). In 17 and 19 a dense bed closes around it at about 1 mm.
+(3) Missing: the fine bed just behind the rim. Between the bright lines there are gaps of 0.1-0.2 mm with only dots in them (16, 18, 20), where 14, 17 and 19 have a short piece every 40-60 micrometres.
+(4) Grain in the dark middle: in 15, 18 and 20 it is dimmer in a band of about 0.1 mm beside the vessels and strongest in the centre; in 13, 14 and 17 it goes on evenly up to the first vessels. (16, which I call simulated, also has even grain, so this sign is not clean.)
+
+[what_real_ones_have]
+SHEET 1: disorder at small scale. The direction of the fine vessels changes every 50-100 micrometres; the pieces are beaded and broken; neighbours differ in strength. There are often one or two bright, lopsided nodes in the square with short thick tributaries (2, 4, 8, 9, 12), and now and then a larger crooked vessel whose branches fade into the fine bed (2, 8). There are blank grey spots (2, 4), smears, uneven density with real gaps, and some streaks along one axis (9, a row in 2).
+
+SHEET 2: a dense bed of short crooked pieces right up to the rim (14, 17, 19), a scalloped rim of small loops and loose ends, in 13 also faint broken pieces that reach a little into the dark; compact bright nodes about 0.6-0.8 mm from the centre of the dark area (19, 14); a dark middle of about 1 mm that is closed or nearly closed; and mostly fine even grain throughout it.
+
+[the_simulated_ones_that_came_closest]
+16 (sheet 2): the legs of its star are wavy and branch, its lines are beaded, and the grain runs evenly up to the rim, all as I expect of a real scan. Only the length of the legs, the nested thick parallel lines at lower right and the sparse, merely dotted bed between them spoke against it.
+11 (sheet 1): rough, beaded, uneven in haze, and without clean long lines. Only the even filling, the fine cross-hatching at left and the lack of any node or larger vessel spoke against it.
+7 (sheet 1): the vessels in its lower half bend, join and change in strength, and there is a grey smear at upper right. Only the comb of equal strokes in the upper half and the hatching beside it spoke against it.
+All three calls are almost guesses (52), so any of them may in fact be real.
+
+[refused_by_a_safeguard]
+Nothing was refused. Each sheet was opened four times; no other file was opened, no script was run and nothing was written.

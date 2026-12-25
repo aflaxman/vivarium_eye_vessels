@@ -1,0 +1,369 @@
+R1 real      sacconi        called real       88: Long winding capillaries join into irregular meshes; lines run side by side along the left rim; gatherings have many curved arms; hazy bands below; dim vessels fade into the dark.
+R1 real      zheng          called real       82: Dense, evenly bright worm-like capillaries flowing side by side; no brighter trunks; gatherings at right made of many fine arms; dim loops thin out gradually at the rim; few dots.
+R1 simulated P1_193         called real       80: Angular, uneven dark middle; tight gathering at its lower right with closely packed curved arms; aligned capillary fields; soft dim patches at top; faint line crossing the rim.
+R1 simulated T2p_190        called real       87: Fields of parallel, gently waving capillaries whose direction turns slowly; many-armed gathering lower right with soft bright centre; hazy spots; a short scan-like streak inside the dark middle.
+R1 simulated T1_188         called simulated  90: Bright straight trunks with few arms and side twigs, at near-regular spacing, stand above a bed of short unjoined pieces and isolated dots; vessels end freely at the rim.
+R1 simulated T2p_192        called simulated  89: Fern-like bright trunks (lower left, below and right of the middle) with twigs at wide angles; bed of short crooked pieces and dots, little parallel flow; no broad haze bands.
+R1 real      terheyden      called real       88: Long, smooth, unbroken capillaries with loops and parallel runs; lines follow the right rim; gathering below has many curved arms; bed looks hazier and finer at the sides; few dots.
+R1 simulated Q2_191         called real       70: Gatherings at left and right edge have many hair-fine parallel arms and hazy centres; level streaks like scan lines; grain fades towards the centre. Against: broken bed, some trunk-like lines.
+R1 real      singer         called real       88: Flower-like gathering at right with about a dozen curved equal arms; long arcs along the rim and closed loops; dense fine flow at top; fine worm-like grain inside.
+R1 simulated P1_186         called real       87: Wide fans of fine parallel capillaries converge on soft, hazy centres; long smooth lines below right; soft dim patch above the rim; uneven brightness; dim vessels reach into the dark.
+R1 simulated Q2_189         called real       76: Curls and nested loops above the rim; fine-haired gathering at upper right with a streaked centre; soft band with altered texture at right. Against: trunk-like gatherings at the left rim.
+R1 simulated T1_194         called simulated  85: Many isolated dots in small round or polygonal cells; bright joined-up trunks run between nodes below the middle; directions change abruptly between neighbours; bed even, without broad dim bands.
+
+  [what_tells_the_simulated_from_the_real]
+  All sizes are estimates by eye (picture width = 3 mm); nothing was measured. I called 5, 6 and 12 simulated, so this rests on three pictures. Strongest sign first.
+
+1. TRUNKS THAT SHOULD NOT BE THERE. The simulated pictures have a second, brighter layer of lines: fairly straight trunks of about 0.2 to 0.5 mm, clearly brighter than the bed, meeting in nodes of only 3 to 5 arms, with side twigs leaving at wide angles, like a fern or fishbone. They often run on from node to node across the field (picture 5 left side; picture 6 lower left, below and right of the middle; picture 12 below the dark middle). In the real pictures a gathering is mostly made of the bed's own capillaries. To act on: lower the brightness of the trunks almost to that of the bed, shorten them, take off the side twigs, and do not join nodes to each other. Give each node 8 to 15 thin, gently curved arms that come in close together, nearly parallel, and end in a small soft bright centre.
+
+2. ISOLATED DOTS AND STUBS. Single bright points of about 20 to 35 microns lie alone inside dark meshes, with many blunt pieces of only about 30 to 60 microns that join nothing. This is all over 5, 6 and 12 and rare in the real ones. To act on: remove or strongly dim the points (vessels that pass straight through the layer?), and let pieces continue and join.
+
+3. NO COMMON FLOW. In the simulated bed the direction changes abruptly from one short piece to the next, over about 50 to 100 microns, which gives small round or polygonal cells. In the real bed neighbours run side by side with even spacing for about 0.1 to 0.3 mm, and the common direction turns slowly over about 0.3 to 0.5 mm. This is what is missing most.
+
+4. BED TOO EVEN OVER THE FIELD. The simulated bed has much the same density and sharpness everywhere, apart from an odd round haze patch (picture 5, right of the middle). Missing are broad, soft-edged dim or washed-out bands and patches of about 0.2 to 0.4 mm, as from larger vessels above, and small scan faults such as short level streaks.
+
+5. RIM OF THE DARK MIDDLE. In the simulated pictures, most clearly in 5, vessels stop with free ends or a trunk node sits right at the rim. The real rim has more thin arcs and loops that run along it, and dimmer capillaries that fade step by step into the dark.
+
+6. GRAIN IN THE DARK MIDDLE (weak sign). In the simulated ones it looks like slightly coarser dashes of one length and one direction, equally strong everywhere. In the real ones it is finer or more worm-like and its strength varies from place to place. I would not have decided any picture on this alone.
+
+
+  [what_real_ones_have]
+  Long, winding, mostly unbroken capillaries of nearly equal brightness and calibre, which can be followed for about 0.15 to 0.3 mm and join into irregular meshes. Neighbours run side by side in combs and slow whorls (4, 7, 10). Gatherings have many fine, curved, closely packed arms that converge on a small soft or hazy centre (9 at right, 10 below, 1 at left and right). Loops, curls and long arcs lie along the rim of the dark middle (1, 7, 9, 11), and dim capillaries reach a little way into it, so that the rim is uneven and graded. The field is patchy: some areas are crisp, others hazy or dim in broad soft bands (1 below, 3 at top, 11 at right). There are occasional short level streaks that look like scan or eye-movement faults (4, 8, 11). Isolated bright dots are few.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 12 came closest. Its trunks stand out less than in 5 and 6, many pieces in its bed are longer and winding, there is a believable comb of parallel capillaries to the right of the dark middle, and lines follow part of the rim. The many isolated dots, the small ring-like cells around its nodes and the joined-up trunk below the middle gave it away. Picture 6 is second: it has long lines along the left and right rim and some parallel flow at upper left, but its fern-like trunks betray it at once. A caution: 8 (70) and 11 (76) are my least certain calls of real. Both have some trunk-like lines and a rather broken bed; if either is in fact simulated, it is the one that passed, because of its many-armed hazy gatherings and scan-like streaks.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. All 12 pictures opened, and each was looked at at least twice, the uncertain ones more often. Nothing else in the folder was opened, no script or measuring was used, and no file was written.
+
+R2 simulated T2p_194        called simulated  60: Spiders of thin straight spokes meet at single points; ground of broken dashes and dots; parallel lanes skirt the lower left edge; bright and faint lines, two classes.
+R2 real      zheng          called real       62: Winding vessels join into closed small polygons and hairpins at full brightness on the dark edge; soft fans lead away from the fovea; gaps clean. Carpet rather even, hence doubt.
+R2 simulated T1_187         called simulated  72: Three spiders at right with even, thin spokes from all sides; between them only short level dashes; faint ghost lines fade into the dark middle at left; few joined loops.
+R2 simulated P1_191         called simulated  73: Sunbursts of many fine spokes (left, upper left); a lone bright S-shaped line and a lone straight one joined to nothing; dashed ground; edge at left fades in ghost lines.
+R2 simulated T2p_186        called real       62: Thick short trunks with side branches on one side, leading outward (right, upper left); combed, gently curved neighbours; uneven dark patches; loops at edge. Star upper right too regular.
+R2 simulated Q2_192         called real       82: Dark strips with bright rims at upper left, as left by large superficial vessels; patches of differing texture; irregular junctions with thick stubs, no perfect star; full-brightness edge vessels.
+R2 simulated Q2_188         called simulated  56: Some ten evenly spaced stars, spokes running straight through a point; dashes between them. Yet uneven dark patches, hairpin bends and a hazy streak at top look real.
+R2 real      singer         called real       78: Long, smooth, curved tributaries join one by one at a short thick trunk (left); hairpin petals below; unbroken vessel along right edge; short dark strip at right margin; gaps clean.
+R2 real      sacconi        called real       79: Unbroken winding vessels of even brightness close into loops round the dark middle; curved combs gather left and right from the foveal side; hazy patches at upper left.
+R2 simulated T1_193         called simulated  62: Even carpet of short dashes everywhere; fans open away from the fovea; loose hooks and fragments end in the dark edge; beaded spokes. Branched node upper left looks natural.
+R2 simulated P1_189         called simulated  60: Blurred dashes that seldom join; edge fades in ghost lines at left and below; long unbranched line skirts the right edge. Fans from thick bars, top and bottom, look real.
+R2 real      terheyden      called real       79: Fern at left: a thick trunk with alternating tributaries; tapering bright stub at top; unequal arcs over the dark middle; unbroken vessels, clean gaps. Dark middle unusually wide.
+
+  [what_tells_the_simulated_from_the_real]
+  All sizes are by eye (300 px of the enlarged picture = 1 mm). Strongest sign first.
+
+1. THE POINTS WHERE VESSELS GATHER. Should not be there: spiders in which about 6 to 12 thin spokes of equal width and brightness come from all round into one point, some running straight through it to the other side, each about 0.2 to 0.3 mm long before it dissolves into dashes (1, 3, 4, 7, partly 10). In 4 they are sunbursts with more spokes than one small vein could take. Missing: a short thick stub or trunk, about 0.1 to 0.4 mm long, clearly wider and brighter than a capillary, tapering and leading AWAY from the fovea. To act on: make the sink a short outward line instead of a point; let curved tributaries (4 to 8) join it one after another at acute angles, merging in pairs first and coming mostly from the foveal side; let no line pass straight through; vary the size and shape from one to the next and avoid even spacing.
+
+2. THE GROUND BETWEEN. Should not be there: a carpet of broken dashes about 0.05 to 0.1 mm long with free ends, the same everywhere (3, 4, 10, 11). Missing: unbroken winding capillaries that keep their signal from junction to junction for about 0.15 to 0.4 mm and close meshes about 0.06 to 0.15 mm wide. In 4, 7 and 10 the gaps between vessels are dirtier than the dark middle itself; added noise alone would not do that. The gaps should be about as dark and quiet as the dark middle.
+
+3. TWO CLASSES OF BRIGHTNESS. A few bright, long (0.3 to 0.5 mm), unbranched lines lie over a faint carpet, for example the lone S-shaped line below the dark middle in 4 and the line along the right edge in 11. In the ones I call real the brightness is graded, and the brighter vessels are those that collect others.
+
+4. THE EDGE OF THE DARK MIDDLE. Simulated: it fades over about 0.1 to 0.2 mm, with faint ghost lines, loose hooks and ends pointing into the dark (3, 4, 10, 11). Missing: innermost capillaries at full brightness that turn back as closed arcs, hairpins and small polygons about 0.1 to 0.2 mm across.
+
+5. LARGE-SCALE UNEVENNESS. Missing: traces of the overlying superficial vessels, such as dark strips about 0.03 to 0.05 mm wide and 0.2 to 0.4 mm long with bright rims (6 at upper left, a short one in 8 at the right margin), and hazy patches 0.2 to 0.4 mm wide (9 at upper left). Dark patches do occur in 1 and 7, but roundish and not along a vessel.
+
+6. THE GRAIN INSIDE THE DARK MIDDLE. I found no dependable difference. It is drawn out sideways in 3 and 10 and upright in 4, but 5, which I call real, shows it too. I would leave it as it is.
+
+A caution: signs 2 to 4 could also separate good scans from poor ones rather than real from simulated. My calls on 1, 2, 5, 7, 10 and 11 are therefore weak; 6, 8, 9 and 12 on the real side and 3 and 4 on the simulated side are the firmer ones.
+
+
+  [what_real_ones_have]
+  Taken from the pictures I call real (6, 8, 9 and 12 with more confidence, 2 and 5 with less).
+- Capillaries that stay unbroken and gently winding from one junction to the next, of graded brightness, with clean dark gaps.
+- Collecting places shaped like a fern, a comb or a fan: a short thick trunk leading outward, tributaries curved and joining one by one, neighbours roughly parallel but at unequal distances (12 left and top, 9 left and right, 8 left, 5 right).
+- Hairpins and closed loops where tributaries end, both at the collecting places (8 below the dark middle) and on the edge of the dark middle (2, 9).
+- An edge drawn by vessels at full brightness, scalloped and irregular, not faded.
+- Unevenness on a scale of 0.2 to 0.4 mm: dark strips with bright rims from large superficial vessels (6), hazy patches (9), regions of differing texture (6), dark voids (5).
+- No two gathering places alike, and some regions with none.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 7 came closest: it has uneven dark patches, bright hairpin bends at the upper right, thick lines at the right margin and a hazy streak at the top edge, like a trace of an overlying vessel. What gave it away for me was the number of evenly spaced stars with spokes running straight through a point, and the dashes between them; it is close to a guess (56). Picture 11 is second: its fans at the top right and at the bottom hang from thick bright bars and open toward the dark middle, as a real collecting vein would, and it has small closed loops at the left. The blurred, unjoined dashes and the edge fading into ghost lines spoke against it.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the twelve pictures, each at least four times, and wrote no file. The one command I ran was to read the clock (20:37 UTC), for the time limit; nothing was measured.
+
+R3 simulated P1_190         called real       57: Ragged, lopsided dark middle with dim ends trailing in; thin, wavy vessels closing into small uneven loops; only two or three clear gathering points, not evenly placed.
+R3 simulated T1_189         called simulated  64: Short, separate, equally wide worms that rarely join; small bright stars with stub spokes sit on them as if pasted; woven, even grain right up to the edge.
+R3 simulated T2p_188        called real       53: Small, irregular dark middle; long spokes differing in length; hair-fine hatching and hazy patches between vessels, one beneath a larger vessel's trace. Against it: many very clear stars.
+R3 real      terheyden      called real       56: Side vessels of unequal length join a short trunk at right; closed uneven meshes lower left; faint remnants inside the edge. Against it: very large, clean, oval dark middle.
+R3 simulated Q2_186         called real       58: Irregular dark middle with dim ragged right side; long wavy near-parallel vessels; one odd bright tangle at the edge, a dark-cored double line below; gathering points few and dissimilar.
+R3 simulated P1_192         called simulated  54: Round dark middle with even grain to its edge; very bright short-spoked star on the rim. The black track ending at a gathering point speaks for real.
+R3 simulated T1_191         called simulated  56: Broken, soft, equally wide worms; bright stars at regular distances whose spokes soon dissolve; coarse grain to the edge. The dimmer, finer grain at the very centre speaks for real.
+R3 simulated Q2_193         called simulated  52: Straight short pieces near the edge end blind, unjoined; patchwork of small parallel bundles, bright clumps and dark blotches; even coarse grain. Could also be a noisy real scan.
+R3 simulated T2p_187        called simulated  57: Many equally bright, crisp stars, near and far from the middle alike; angular vessels, three parallel equal bars at the edge; regular dashed grain up to the vessels.
+R3 real      zheng          called real       62: Dense, even, curly net of closed loops; vessels dim gradually over a wide rim before the dark; gathering points fade at their centres instead of flaring; fine, faint, uneven grain.
+R3 real      singer         called real       54: Fine, uneven grain, darker ring before the vessels; nested loops and hair-thin vessels among stronger ones; hazy outer gathering points. Against it: one firework star, almost too perfect, at right.
+R3 real      sacconi        called real       61: One-sided fans, curly thick pieces above, ladder-like run at left: every side different; hazy hatched track along the bottom like a larger vessel's remnant; faint arcs inside the edge.
+
+  [what_tells_the_simulated_from_the_real]
+  CAUTION FIRST: these calls are weak. No single sign split the twelve cleanly, my split changed several times while I looked, and most calls are little better than a guess. What follows is what separates the pictures I CALLED simulated (2, 6, 7, 8, 9) from those I called real; it is not known truth. Sizes are estimates by eye (picture of 900 px = 3 mm), not measurements.
+
+1. Gathering points (strongest). In the ones I call simulated they are small, very bright knots (about 10-15 px, 35-50 micrometres) with short stub spokes (about 20-50 px, 0.07-0.17 mm). They look the same at the rim of the dark middle and in the far corners, and the vessels around them take little notice of them, as if stars were laid on a finished bed. To act on: let spokes run 0.2-0.3 mm, with unequal lengths; let them merge in pairs or onto a short trunk before the centre; make some one-sided fans; make some points weak, hazy or dim at the centre, above all away from the fovea.
+
+2. The vessels between. Too many separate worms of one width, 20-50 px long, that end blind and seldom join; near the edge even straight isolated dashes (8, 9). Missing: closed, uneven meshes of about 0.1-0.2 mm, and a second level of hair-thin faint vessels between the stronger ones.
+
+3. Grain in the dark middle. Too coarse and too regular: dashes of about 12-15 by 4 px (40-50 by 13 micrometres), roughly 11 px apart, of one strength right up to the first vessel, like a weave. The others have finer, more irregular grain (about 8-9 px apart), uneven across the middle and weaker in a ring of about 0.1-0.2 mm before the vessels.
+
+4. Edge of the dark middle. Bright vessels and bright stars sit directly on the rim and stop dead; the outline is rather round. Missing: a gradual dimming over about 0.15-0.25 mm, with faint arcs left inside.
+
+5. Patches. Roundish dark blotches and bright clumps of 0.2-0.3 mm that follow no vessel. In the others the disturbances run more as tracks or hazy hatched bands.
+
+THE OTHER READING: pictures 3, 4, 11 and 12 (crisp lines, very clear stars) could be the better simulated eyes. If so, the faults are the opposite ones: stars too textbook-like (about ten evenly spaced spokes meeting in one point, as in 11 at right), lines too clean and too equal in brightness, and a dark middle too large, too oval and too clean (4, 12).
+
+
+  [what_real_ones_have]
+  In the pictures I called real (1, 3, 4, 5, 10, 11, 12; none of them with high certainty): every side of the picture looks different. Vessels are wavy and of unequal length and join into closed, uneven meshes. Two levels of brightness are present: clear vessels over a faint, hair-fine web. Gathering points are unlike each other: some one-sided fans, some on a short trunk with side vessels, the outer ones often hazy or dim at the centre. The edge of the dark middle is ragged or lopsided in several (1, 3, 5), dims gradually, and leaves faint arcs or stubs inside. The grain is fine and irregular, not equally strong everywhere, and often weaker just before the vessels (clearest in 4, 10, 11, 12; not in 5). Hazy, finely hatched patches or tracks appear as if a larger vessel above had been taken away (3, 12), and there are odd single things that nobody would plan, such as the bright tangle at the rim in 5.
+
+
+  [the_simulated_ones_that_came_closest]
+  Of those I called simulated, 6 and 8 came closest, and I would not be surprised if either were real. Picture 6: a black track comes in from the top edge and ends exactly at a gathering point, as a superficial vein over a deep drain would; its left half has natural ladder-like meshes, and its left and right halves differ in texture. What gave it away for me was the round middle with even grain up to the rim and the over-bright short star sitting on the rim. Picture 8: its disorder is convincing, with one-sided fans, a hazy band at the right edge, and dim and bright regions; what spoke against it were the isolated straight pieces near the edge that join nothing, and the even coarse grain.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the twelve pictures, each several times, and judged them by eye. The only other thing I ran was the clock command (date), to keep to the time.
+
+R4 simulated T2p_189        called real       68: Separate short grain dashes along one axis on clean black; loose bright pieces inside a ragged edge; dark gaps at top; unequal arms on a short thick stub.
+R4 simulated T2p_193        called real       67: Unequal, broken vessels with bright knots; irregular dark gaps left of the middle; thick stub with uneven arms upper left; dash-like grain; ragged, notched edge.
+R4 simulated P1_194         called real       60: Short beaded pieces with bright dots; paired lines of a covered superficial vessel at left; fuzzy edge; coarse dash grain. But the bed is rather even.
+R4 real      sacconi        called simulated  64: Pen-like wavy vessels of even width; evenly spaced fans at both sides; long parallel arcs along right edge; dense fine grain with darker rim; very large smooth middle.
+R4 simulated Q2_187         called real       68: Vertical dash grain on black; clumps and gaps unevenly strewn; gathering points of unequal strength; ticks along a horizontal line at left; loose pieces within the edge.
+R4 real      terheyden      called simulated  65: Smooth wide oval with dense, even, directionless grain; long parallel arcs sweeping into the top gathering point; tidy root-like fan at right; unbroken lines of equal brightness.
+R4 simulated Q2_190         called real       78: No tidy fans; thin irregular meshes, hollow double lines, paired tracks of superficial vessels; loose dashes inside a ragged edge; faint grain, weakest in the centre.
+R4 simulated P1_188         called real       63: Vertical dash grain, faintest in the centre; straight vertical seam at top left; bright blobs and beaded pieces; frayed edge. Many gathering points make me hesitate.
+R4 real      singer         called simulated  58: Flower-like gathering point with evenly spaced, looping arms; long smooth lines beside the middle; dense curly grain brightest in the centre, dark rim; no beads or dots.
+R4 simulated T1_186         called real       53: Dash grain on black and notched outline look real; but the bed is very even, a closed thin ring borders the middle and nothing lies inside it.
+R4 real      zheng          called simulated  54: Fingerprint-like bed: smooth wavy lines, even spacing and brightness right up to the edge, no dots or gaps. Faint grain and paired lines upper right could be real.
+R4 simulated T1_191         called real       64: Grain fine and weak in the centre, coarser and stronger outward; thick stubs with unequal arms; a dashed line lower right; loose faint pieces at the right edge.
+
+  [what_tells_the_simulated_from_the_real]
+  HOW FAR TO TRUST THIS. My calls are not independent. I saw two families of look and decided which one is real. Family one is 1, 2, 3, 5, 8, 10, 12: grain of separate dashes, broken vessels. Family two is 4, 6, 9: dense curly grain, smooth unbroken vessels. Picture 7 stands apart and looks real by itself. Picture 11 fits neither family well. If I have the two families the wrong way round, most calls flip together. All sizes below are by eye.
+
+Signs of the simulated pictures, strongest first:
+
+1. GRAIN IN THE DARK MIDDLE. In 4, 6 and 9 it is a dense, fine, curly texture with no clear direction. It fills the middle evenly, is strongest in the centre, and leaves a darker rim about 0.1-0.15 mm wide along the edge. In the pictures I call real it is separate short dashes, about 0.03-0.045 mm long and 0.01-0.015 mm thick. Nearly all lie along one side of the picture (the scan direction), on clean black. In several (7, 8, 12, less clearly 1) it is weakest in the very centre and grows towards the edge. To do: tie the noise together over 3-4 samples along the scan line and make it independent between lines; cut it off at a black level; lower it towards the centre of the fovea.
+
+2. VESSELS TOO SMOOTH AND UNBROKEN. Lines run 0.3-0.8 mm with the same width and brightness, as if drawn with a pen, and stop abruptly where they end. Missing: beads, breaks every 0.06-0.15 mm, changes of brightness within 0.03-0.05 mm, and bright dots of 0.02-0.04 mm where a vessel runs up or down through the layer.
+
+3. GATHERING POINTS TOO TIDY. The fans have about 6-10 arms at even spacing (about 0.05-0.06 mm), equally bright, side by side for 0.25-0.4 mm. Long parallel arcs of 0.6-0.8 mm also sweep along the edge of the dark middle (right of 4, top of 6, left of 9). Needed: fewer and unequal arms, uneven spacing, arms that fade into the bed after 0.1-0.2 mm.
+
+4. EDGE OF THE DARK MIDDLE TOO CLEAN, AND THE MIDDLE TOO LARGE. It is a smooth oval, about 1.1-1.75 mm across, closed by neat loops that stay bright to the last. Missing: notches, a belt of 0.1-0.2 mm where vessels thin out, and loose faint pieces of 0.05-0.13 mm lying just inside.
+
+5. THE BED BETWEEN. 4, 6 and 9 have soft grey hazy patches of about 0.15-0.25 mm in the outer field. In the pictures I call real, such bright patches are broken up by fine ticks along the scan direction. Mostly missing in the simulated ones: irregular dark gaps of 0.1-0.25 mm, and the remains of superficial vessels, seen as a pair of thin lines about 0.07-0.1 mm apart with a dark track. 11 does have such pairs, but its bed is as even as a fingerprint.
+
+
+  [what_real_ones_have]
+  Taking my calls as right, the real ones have:
+- Grain of separate short dashes along one axis on clean black, often weakest at the centre of the fovea.
+- Vessels that are beaded, broken and unequal: a few bright, many faint, with scattered bright dots and small blobs.
+- Fine ticks along the scan direction where a brighter vessel crosses it, and now and then a straight seam (top left of 8).
+- Gathering points of very different strength, often with one short, thick, bright stub (about 0.2-0.3 mm) and a few uneven arms. In 7 there is hardly a clear fan at all.
+- A ragged, notched edge of the dark middle, with loose pieces just inside it and a belt where the bed thins out.
+- An uneven bed with clumps and dark gaps, and paired lines or dark tracks where superficial vessels lie above (clearest in 7, also in 1, 3 and 8).
+
+Exceptions: 10 has a clean closed edge and a very even bed, and 3 is rather even too. That is why I am less sure of them.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 9 and picture 11.
+
+Picture 9: its gathering points look natural. The arms curve, branch and join their neighbours, they fade outward, and the points lie around the dark middle at believable distances. The grain also turns a little coarser near the lower edge. What gave it away for me was the dense curly grain that is brightest in the centre, and the long, smooth, evenly bright lines beside the dark middle.
+
+Picture 11: its grain is faint and sparse, the meshes at the edge are irregular, the gathering points are not overdone, and the paired long lines at upper right look like the remains of a superficial vessel. Only the fingerprint-like evenness of the bed and the smooth, unbroken lines made me call it simulated. It is close to a guess.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I judged by eye only, looked at every picture at least three times, opened nothing but the twelve pictures and wrote no file.
+
+R5 simulated Q2_186         called simulated  56: Grain in the dark middle is even dashes, all one way, up to the edge; outer net as crisp as inner; but dim patches look natural.
+R5 simulated T1_193         called simulated  62: Short broken segments equally crisp to the borders; grain of evenly spaced dashes; edge made of loose pieces; smooth grey band at left without grain of its own.
+R5 real      sacconi        called real       72: Long thin lines run along the edge and close into polygons; gathering points have curved, forking arms; net grows dimmer and denser outward; fine dense grain, stronger centrally.
+R5 simulated P1_187         called simulated  62: Gathering points are bright spots with short stiff dashes; a straight stem with comb-like teeth at right angles; worm-like net equally strong everywhere; even, coarse grain.
+R5 real      terheyden      called real       75: Smooth unbroken lines with hooks and a spiral; a winding collecting stem takes side branches below; several parallel lines follow the edge; hazy, finer-grained outer ground.
+R5 simulated Q2_194         called simulated  67: Two star points with straight rays from all sides; bright beads at line ends, also at the edge; short pieces between; sparse even dashes in the dark middle.
+R5 simulated T2p_192        called simulated  59: Eight or so bright gathering points at nearly equal spacing, much brighter than the broken net between; branches stop at the edge; even grain. Some stems look natural.
+R5 simulated P1_188         called simulated  73: Asterisk-like stars, one just below the dark middle, with a dozen straight rays of equal length; rays enter the dark middle and stop; uniform worm-like net; even grain.
+R5 simulated T2p_191        called real       58: Grain changes across the dark middle: fine and faint at its heart, coarser outside; edge fades through a dim zone; small bright ring; but gathering points very bright.
+R5 simulated T1_190         called simulated  58: Dark middle cut out sharply, with corners and loose arcs; grain of equal slanting dashes throughout; labyrinth of parallel worms equally strong everywhere. Long stem at left is convincing.
+R5 real      singer         called real       70: Long smooth lines border the dark middle on both sides; nested arcs join one stem at upper left; hooks, loops; outer net dim, hazy; dense fine grain.
+R5 real      zheng          called real       60: Small closed loops and hooks hang into the dark middle; lines join without free ends; grain very fine and faint, with darker rim; but outer net equally strong.
+
+  [what_tells_the_simulated_from_the_real]
+  How firm this is: the two kinds are close. By eye the pictures fell into two groups, 3, 5, 9, 11, 12 and 1, 2, 4, 6, 7, 8, 10. That the first group is the real one is my inference, not something I could check. If I have the direction wrong, most calls turn over together. Sizes below are estimates by eye (300 pixels of the enlarged picture = 1 mm).
+
+Strongest sign first:
+1. HOW THE VESSELS GATHER. Simulated: a gathering point is a star. Eight to twelve nearly straight rays of about equal length (0.3 to 0.4 mm) meet in one point from all sides, with a bright blob where they meet. The stars are of similar strength and stand at rather equal distances (about 0.6 to 0.7 mm). Clearest in 8 and 6, then 4 and 7. To change: let the capillaries run into a short winding stem (0.2 to 0.5 mm), from its sides and at different places, with curved arms that fork outward. Make many gathering points faint or one-sided, and let their spacing vary more. Take away the bright blob.
+2. THE GRAIN IN THE DARK MIDDLE. Simulated: the same short dashes, one size, one direction and one strength from edge to edge, rather coarse and sparse (one about every 0.04 mm). Missing: a finer and denser grain that changes across the dark middle, for example finer and fainter, or stronger, at its heart, coarser dots towards the edge, and here and there a darker rim.
+3. THE NET IS EQUALLY STRONG EVERYWHERE. Simulated: from the edge of the dark middle to the border of the picture there are the same crisp worm-like pieces, 0.1 to 0.2 mm long, like a labyrinth. Missing: the change outward, from clear, well separated long lines on black ground in the first 0.3 to 0.5 mm, to a dimmer, denser, hazier net further out.
+4. THE EDGE OF THE DARK MIDDLE. Simulated: loose short pieces, or rays that run straight inward and stop, sometimes with a bright bead at the end; in 10 the outline is cut sharply. Missing: long thin lines that follow the edge for 0.3 to 0.6 mm, closed loops and polygons on it, and a few dim lines just inside.
+5. ENDS AND BEADS. Simulated: too many free ends and single bright dots along or at the end of lines. Missing: lines that go on from junction to junction with even brightness, with hooks and U-turns.
+6. THE HAZE UNDER LARGER VESSELS (weak sign). Simulated: a smooth grey band or blur. In the pictures I take for real the hazy patches carry a fine grain of their own.
+
+
+  [what_real_ones_have]
+  In the pictures I take for real (3, 5, 11, with less certainty 12 and 9):
+- Near the dark middle, thin, smooth, unbroken lines on clean black ground, each to be followed for 0.3 mm or more. Several run along the edge (left and lower left in 3, left in 5, both sides in 11).
+- Closed polygons and loops at the edge, with hooks, U-turns and a spiral among them (3 below, 5 upper left and top, 11 top, 12 top).
+- Gathering by a winding stem that takes branches from its sides (5 below), or by nested arcs that run into one stem (11 upper left). There are stars too (3 far left, 11 below), but their arms curve and fork and differ in length.
+- A net that becomes dimmer, denser and hazier outward, unevenly, in patches (3, 5, 11; not clear in 12).
+- A fine, dense grain in the dark middle that is not the same everywhere (plainest in 9, where the heart is finer and fainter than the ring around it).
+- An edge that fades in places, with faint lines inside it.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 1, then picture 10 (if they are simulated, which I hold only a little more likely than not).
+Picture 1: its lines differ in brightness, there are dim patches in the net, the gathering points are unequal and partly one-sided, with lines fanning down from the one at the top, and a pair of close parallel lines at the top right of the dark middle looks like the two borders of a larger vessel above. Only the even one-way dashes in the dark middle and the equally crisp outer net spoke against it.
+Picture 10: a long winding stem at the left with side branches looks like a true collecting vessel, there are few star shapes, and small loops sit on the upper left edge. The sharply cut, cornered outline, the uniform grain and the even labyrinth outside spoke against it.
+Picture 7 is next: some of its stems and branches are convincing, but the bright gathering points are too many and too evenly spaced.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the twelve pictures, each several times, and judged by eye without any script or measuring. The only other thing I ran was the clock command, twice, to keep the time limit. No file was written and nothing else in the folder was opened.
+
+R6 simulated T2p_186        called simulated  60: Short, equally spaced strokes fill the field; over them lie a few smooth, white, thick stems (right, lower left) with nothing of middle calibre between.
+R6 simulated Q2_187         called simulated  60: Compact spiders with white centres and short straight spokes, comb-like at left; fine vessels broken into beads; rim of the dark middle frays out instead of closing in loops.
+R6 real      zheng          called real       72: Long wavy capillaries of even brightness join into closed loops along the dark edge; gatherings are faint, without white centres; grain is strongest mid-fovea and fades before the rim.
+R6 simulated T2p_188        called real       58: Long spokes run from star to star and form the scalloped dark edge; hairpins, small rings, many calibres. Against it: very white stems and a crisp, even outer field.
+R6 simulated Q2_194         called simulated  55: Asterisk-like stars (upper left, upper right) with white centre and short straight spokes; beaded strokes, same everywhere; coarse flat grain. Loops and uneven haze at right edge speak for real.
+R6 real      terheyden      called real       75: Feathered stem at left, side branches merging stepwise; several arcs crossing above the dark middle; closed loops and hanging twigs at its rim; outer field uneven, hazy in patches.
+R6 simulated P1_193         called simulated  67: Fingerprint of short, evenly spaced strokes to the borders; smooth faint line (upper left of dark middle) unbroken by grain; ruler-straight double line at upper right; angular, loopless rim.
+R6 simulated T1_192         called simulated  66: Smooth white stems, thick and isolated, around the dark middle; one turns abruptly into a hard black strip (lower left); between them uniform short strokes without connection or middle calibres.
+R6 simulated P1_189         called simulated  64: Compact stars with white centre; the upper-left one fringed with hair-fine, too closely packed spokes; uniform labyrinth in the outer field; thin smooth ghost line at lower right rim.
+R6 real      singer         called real       68: Fern-like stars whose long wavy spokes merge in pairs before the centre; rings and a long spoke close the dark edge; outer left side dimmer and hazy, unevenly lit.
+R6 real      sacconi        called real       76: Closed wide meshes around the dark middle, finer and hazier farther out; stacked, crossing arcs above it; long connected vessels of many brightnesses; most gatherings lack a white centre.
+R6 simulated T1_190         called simulated  62: Evenly spaced, beaded short strokes streaming in parallel like a fingerprint, same density everywhere; smooth black wedge beside the right-hand stem; interrupted smooth arc at left rim; few closed meshes.
+
+  [what_tells_the_simulated_from_the_real]
+  All sizes are estimates by eye (one picture = 3 mm). Strongest sign first.
+
+1) The outer field is a uniform labyrinth. From about 0.3 mm outside the dark middle to the borders it consists of strokes about 70 to 200 micrometres long, all about equally bright, evenly spaced at about 40 to 55 micrometres, running parallel in small bundles and ending blind, with the same density and contrast everywhere (clearest in 7, 12, 8, 1, 9). It should instead hold vessels that can be followed for 300 to 500 micrometres and that join others at both ends, in a field whose density, sharpness and brightness change from region to region.
+
+2) There are two kinds of vessel and nothing between them. A few smooth, nearly white stems, about 25 to 35 micrometres wide and 0.3 to 0.8 mm long, lie on top of the labyrinth and begin and end abruptly (8, 1, less in 9 and 12). In 8 one stem goes straight over into a hard black strip. Better: fine vessels that merge two by two into slightly brighter ones, a continuous range of brightness, and stems that are shorter, dimmer and fewer.
+
+3) The stars are asterisks. About 8 to 12 straight spokes, 130 to 230 micrometres long and at even angles, all reach one white point (2, 5, 9, 7), sometimes packed as close as 25 to 30 micrometres near it (upper left of 9); beyond that length they are lost in the labyrinth. Better: wavy spokes of 300 to 500 micrometres that merge before the centre and run on to the next star or to the rim, with a centre that is often no brighter than its spokes, or only a hazy patch.
+
+4) Missing at the rim of the dark middle: closed end loops and wide meshes of about 100 to 200 micrometres at full brightness. The simulated rim frays out in dim dashes, with here and there one smooth arc that has gaps.
+
+5) Faint smooth lines inside or along the dark middle (7, 9, 12) are weaker than the grain and yet not broken by it, as if laid in without noise. A faint remnant in the pictures I call real is broken up by the grain.
+
+6) The grain in the dark middle is equally strong right up to the rim. In 3 and 11 it is stronger in the middle and fades before the rim.
+
+7) Smooth, almost empty dark patches or wedges of about 100 to 150 micrometres in the outer field (12, 7).
+
+How far to trust this: the twelve fall for my eye into two families, 3, 4, 6, 10, 11 against 1, 2, 5, 7, 8, 9, 12, and the difference is small. That the first family is the real one is a judgement, not something I could check; if it is wrong, it is probably wrong for a whole family at once. Dark bands with a faint line continuing them (7) and beaded, broken capillaries could also be found in real scans, and they are the main argument against my reading. The pictures I doubt most are 5 and 4.
+
+
+  [what_real_ones_have]
+  In the pictures I call real (3, 4, 6, 10, 11): capillaries that are wavy and can be followed for about 300 to 500 micrometres, each fairly constant in brightness along its course, while neighbours differ a lot from each other. They join into closed meshes: wide ones (about 100 to 200 micrometres) in the first 0.3 to 0.4 mm around the dark middle, finer, dimmer and hazier ones farther out. The rim of the dark middle is made of closed loops, scallops and a few hanging twigs at full brightness; on one side several arcs run parallel to the rim and cross one another (6, 11, less in 3), as if two layers were seen together. Gatherings are fern-like: spokes bend, merge in pairs and run on to the next gathering; many centres are not brighter than their spokes (3, 6, 11) or are only a hazy patch of fine grain about 150 micrometres wide (left in 10, lower left in 11). The field is uneven: one side or some patches are dimmer or hazier (10, 11, 6). The ground between the vessels carries a dim fine grain and is not clean black.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 5 came closest: its fine vessels vary in brightness, there are small rings and elongated loops, the upper rim of the dark middle is a continuous scalloped line that runs into a star, and there is an irregular haze and a bright hook at the right rim. Only the asterisk-like stars, the beading that is the same everywhere and the flat coarse grain made me call it simulated, and only just.
+
+Picture 1 is second: its stems carry fern-like side branches, some vessels at lower left and right form wide meshes near the dark middle, and the density is not quite the same everywhere. The gap between the smooth white stems and the short strokes around them gave it away.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the twelve pictures, each several times, with the file reader, and asked the clock once; no script, no measuring, no file written.
+
+R7 simulated Q2_186         called simulated  57: Fine, closely packed, equally spaced ridges like a fingerprint; upper right parallel pieces lead to no star; double-edged black track starts at the rim; sparse rice-like grain, even throughout.
+R7 simulated T2p_187        called simulated  65: Seven or more small bright knots with few short straight arms; loose worm-like pieces between them; black track with bright edges begins abruptly at one knot; even, sideways-drawn grain.
+R7 real      zheng          called real       68: Weak stars without a bright knot, but long fans of many beaded arms; closed loops line the rim; grain fine, fainter at the centre; right side softer than left.
+R7 real      sacconi        called real       80: Comb-like fans of fine arms at top, bottom and left; long joined lines follow the rim; broad soft grey veils at left, tied to no star; fine dense grain.
+R7 simulated Q2_190         called simulated  55: Even fingerprint of thin ridges running around the centre; only two blurred stars; stray straight dashes inside the rim; yet the small cells beside the dark middle look natural.
+R7 simulated T1_188         called simulated  72: Asterisk-like stars, four to six straight arms from a bright point, unrelated worm-like pieces between the arms; long straight bright lines; ragged rim; sparse even grain drawn sideways.
+R7 simulated P1_192         called simulated  66: Compact bright stars sit right on the rim; crisp black band with two bright edges ends at a star; elsewhere short, even, unconnected pieces; coarse even grain.
+R7 simulated T1_189         called simulated  76: Upper left holds only short, loose, equally bright worms without any star; elsewhere small glowing knots, two on the rim; coarse sideways grain, equal everywhere.
+R7 real      singer         called real       81: Stars with a dozen fine curved arms, filling their whole neighbourhood and meeting the next star; long smooth lines along the rim; soft uneven right side; dense fine grain.
+R7 simulated P1_194         called simulated  74: Four or five spark-like stars with short arms; all else is uniform, equally thick, unjoined pieces, lying parallel in patches that lead nowhere; same density from rim to border.
+R7 simulated T2p_191        called real       62: Many-armed fans of unequal brightness, patchy dim and veiled regions, a small ring-shaped loop; grain nearly vanishes at the centre and grows toward the rim. Bright knots make me doubt.
+R7 real      terheyden      called real       80: Tree-like star whose thick stem runs to the next star; ten or more branching arms; long arcs converge above the dark middle; every region belongs to some star.
+
+  [what_tells_the_simulated_from_the_real]
+  All sizes are estimates by eye (picture width = 3 mm). Places are as the pictures lie.
+
+A caution first: the pictures fall into families (3, 4, 9, 11, 12 against 2, 6, 7, 8, 10, with 1 and 5 apart but nearer the second). I am surer of that split than of which family is the real one. I had no known real picture beside me, so that choice rests on what I know of the deep layer. If it is wrong, most calls turn over together.
+
+Strongest sign first:
+
+1. HOW THE FINE VESSELS GATHER (0.15 to 0.4 mm). In the simulated pictures a star looks like an object placed into a field that ignores it. It is a bright, slightly glowing knot about 0.03 to 0.05 mm across, with 4 to 8 rather straight arms only about 0.15 to 0.25 mm long. Unrelated loose pieces lie between the arms, and beyond about 0.25 mm nothing points to the star (clearest in 6, 8, 10). To change: let the lines of the whole field run to the stars, so that each place belongs to one star and neighbouring fans meet. Give a star 8 to 15 arms, 0.25 to 0.4 mm long, curved, forking at sharp angles, about 0.05 mm apart. Take brightness off the knot.
+
+2. THE FILLING BETWEEN THE STARS (0.1 to 0.2 mm). There are too many short worm-like pieces with free ends, all of one thickness and one brightness, evenly spaced like a fingerprint. They lie parallel in patches that lead to no star (upper left of 8, upper right of 10 and 1, upper left of 5). Missing are long joined lines of 0.3 to 0.6 mm and differences in brightness from line to line.
+
+3. TOO EVEN OVER THE FIELD (0.5 to 1 mm). Sharpness, density and line width are nearly the same from the rim to the border, most of all in 8 and 10. Missing are the change from a sparse, clear net near the dark middle to a denser, softer one farther out, and a side or patch that is dimmer, softer or veiled.
+
+4. THE RIM OF THE DARK MIDDLE. Stars sit directly on the rim, within about 0.1 mm (7, 8, 10). The rim is ragged with loose ends, and stray bright straight dashes of about 0.1 mm lie just inside it (5, 1, 2). Missing are long vessels and closed loops that run along the rim.
+
+5. BLACK TRACKS WITH TWO CRISP BRIGHT EDGES, about 0.05 mm wide, that begin abruptly at a star or at the rim (7, 2, 1). A weaker sign: 11, which I call real, has a similar double line.
+
+6. THE GRAIN IN THE DARK MIDDLE. It is sparse and rather coarse, like rice grains of about 0.03 by 0.013 mm drawn along one direction, with the same strength from centre to rim and much the same in every simulated picture. Also a weaker sign: the grain of 10 and that of 4 are not far apart.
+
+
+  [what_real_ones_have]
+  This describes the ones I call real (3, 4, 9, 11, 12).
+
+- Stars that are places where a whole neighbourhood gathers: many fine, curved, forking arms, hardly brighter at the meeting point, often spread to one side like a fan or comb. Neighbouring fans touch, so that nearly every line can be followed toward some star (best in 9 and 12). In 12 a thick stem joins two stars.
+- Long joined lines of 0.3 to 0.6 mm near the dark middle, several of them following its rim, with closed loops of unequal size and shape, and some dim vessels fading into the dark.
+- A clear, sparse net close to the dark middle, and a denser, softer, partly blurred one farther out.
+- Unevenness that has nothing to do with the stars: broad soft grey veils (left side of 4), a softer side (right side of 3 and 9), patchy dim regions (11).
+- Lines that are slightly beaded and differ in brightness from one to the next.
+- Fine, dense grain whose look differs from picture to picture: a close maze in 9, round dots in 12, short upright strokes in 3 and 4. In 11, and less so in 3, it is much weaker at the centre and grows toward the rim.
+- The dark middle looked on average somewhat larger in these than in the ones I call simulated. I do not lean on this: 12 is so large for a healthy eye that it speaks a little against my own call.
+
+
+  [the_simulated_ones_that_came_closest]
+  Pictures 5 and 1; I am only a little better than guessing on both.
+
+Picture 5: beside the dark middle it has a believable net of small closed cells of unequal size, lines of differing brightness, and stars that are blurred gatherings, not hard bright knots. What gave it away for me is the even fingerprint of thin ridges farther out, running around the centre, and the stray straight dashes inside the rim.
+
+Picture 1: the star at the lower middle gathers properly, with long, nearly parallel arms of about 0.3 mm coming from two sides, and there is a soft grey band at the lower left. What gave it away is the large region at the upper right filled with short parallel pieces that lead to no star, and the crisp double-edged track that starts at the rim.
+
+After these comes picture 2, for the comb of fine parallel arms at its left border.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. All twelve pictures opened at the first try, and I opened each of them several times. I opened no other file or folder and wrote nothing. The only command I ran was one reading of the clock (date), to keep to the time limit.
+
+R8 simulated P1_186         called real       53: Threads fade gradually into the dark middle; grain weakest at its centre; stars unequal, one bright knotted patch at its lower right. Ground of short broken threads argues against.
+R8 real      terheyden      called real       58: Long smooth threads, parallel arcs above the dark middle, meshes wider near it, fine low-contrast fuzz farther out; but the grain inside is even dots, as in the simulated.
+R8 simulated Q2_193         called real       54: Patchy brightness, uneven bundles, double strokes and a blurred grey band at the top, irregular dark middle; but threads are short and broken and the inner grain is even.
+R8 simulated T1_192         called simulated  68: Nearly every star has the same thick bright stub; between them evenly spaced, equally bright short worms right up to the dark middle; even round grain inside; no hazy bands.
+R8 simulated T2p_190        called simulated  57: Two or three over-bright stars, elsewhere an even wormy ground without haze or frizz; grain inside uniform to the edge. The bright little ring above the dark middle looks real.
+R8 simulated T1_194         called simulated  53: Two stars sit side by side on the rim of the dark middle, hubs bright, grain inside uniform; yet long wavy rim threads and the dark vessel trail look natural.
+R8 simulated Q2_191         called real       60: Grain inside changes: very fine and weak at the centre, coarser dots toward the rim; threads of very different length, faint hazy patches, a gradual, irregular rim.
+R8 real      singer         called real       68: Long, gently curved threads closing into meshes, widest near the dark middle; stars all different; hazy, fuzzy bands in the upper corners; weave-like fine grain inside.
+R8 simulated T2p_189        called simulated  64: Hubs white with straight, equally long rays; loose bright dashes hang unconnected at the rim; grain inside is round dots of equal strength everywhere; no haze between the threads.
+R8 simulated P1_187         called simulated  57: White blobs as hubs with comb-like straight rays (upper right); the ground is evenly spaced, equally wide worms everywhere; no haze. The soft rim and streaky grain speak for real.
+R8 real      sacconi        called real       70: Smooth threads joined into closed, elongated meshes along the rim, faint threads inside it; blurred grey trail of a larger vessel upper left; fuzz between threads farther out.
+R8 real      zheng          called real       62: Closed loops of different size around the rim, threads fading step by step into the dark middle, grain weakest at its centre; stars faint, without white hubs.
+
+  [what_tells_the_simulated_from_the_real]
+  Judged by eye only; all sizes are estimates. No single sign was decisive. I am surer that there are two families (8, 11, 12 on one side; 4, 9 and, less clearly, 5 and 10 on the other) than I am about which family is the real one. If I have them the wrong way round, most of my calls flip together. The signs conflict in 1, 2, 3, 6 and 7.
+
+Strongest sign first:
+
+(1) The ground is too even. In the pictures I call simulated, the field between the stars is filled with short worm-like strokes, about 100-200 micrometres long, all about 20 wide and about equally bright. They keep one spacing of about 60 micrometres, the same at the rim of the dark middle as 1 mm away. To change: let spacing and brightness vary with place. Next to the dark middle, make meshes 120-200 micrometres wide with clean black inside; farther out, make them closer and lower in contrast. Let more threads run on for 300-600 micrometres and close into loops instead of ending free.
+
+(2) The stars are too alike and too bright. Many hubs are a white blob of about 35-50 micrometres or a thick bright stub 200-400 long, with straight rays of nearly the same length (about 200), so one stamp seems to be repeated. To change: make most hubs no brighter than their threads, vary the number, length and bend of the arms, and leave some stars only hinted at.
+
+(3) The grain in the dark middle is too uniform. It is separate round dots of about 15-20 micrometres, about 40 apart, equally strong from the centre to the first vessel. To change: make it finer and weaker in the central half millimetre, coarser and stronger toward the rim, and let faint threads show in the outermost 150-250 micrometres so that the rim fades.
+
+(4) Missing: traces of the larger vessels lying above, seen as blurred grey bands about 130-250 micrometres wide in which the threads lose contrast. Also missing is a fine low-contrast fuzz between the threads in the outer field.
+
+(5) There should be fewer loose bright dashes (about 100 micrometres) at or inside the rim that join nothing; I saw them in 9, 10 and 5. This sign is weak, because 7 and 3, which I call real, have some too.
+
+
+  [what_real_ones_have]
+  This describes the pictures I call real, most clearly 8, 11 and 12. They have long, gently curved threads (often 300-600 micrometres) whose brightness changes along the way, meeting in three-way joints and closing into meshes of unequal size. The meshes are large and clear, often drawn out along the rim of the dark middle, then denser and hazier farther out. The stars are of unequal strength, few with a white hub, and some are only just visible. In 8 and 11 (also 2 and 3) there are blurred grey bands where a larger vessel seems to pass above, and in 2, 8 and 11 a fine low-contrast fuzz between the threads of the outer field. In 1, 7, 11 and 12 the rim fades over 150-250 micrometres with faint threads inside it, and the grain of the dark middle is finest and weakest at the centre.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 6 came closest; my call there is little better than a guess. Long wavy threads run around the rim of the dark middle, the meshes near it are wider and unequal, and at the lower left there is a believable dark trail of a larger vessel with bright edges. Only the bright hubs, two of them close together on the rim, and the uniform grain spoke against it. Picture 10 is second. Its rim is soft with faint threads inside, and its grain is streaky in one direction and weaker at the centre, as in the pictures I call real. The white hubs with comb-like rays at the upper right and the evenly spaced wormy ground gave it away. Picture 5 is close behind because of the small bright ring at the upper edge of its dark middle and the loops at its left rim.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the twelve pictures with the file-reading tool, each of them several times, ran no program and wrote no file.
+

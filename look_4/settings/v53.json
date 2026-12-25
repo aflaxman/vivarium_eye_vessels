@@ -1,0 +1,3 @@
+{"c4": {"base": "p2/P4_", "x": "/dev/shm/look2/cal5_start0.json"},
+ "c4p": {"base": "p2/P4_", "x": "/dev/shm/look2/cal5_start0.json", "set": {"patch.0": 0.10, "patch.2": 30}},
+ "c4q": {"base": "p2/P4_", "x": "/dev/shm/look2/cal5_start0.json", "set": {"patch.0": 0.10, "patch.2": 55}}}

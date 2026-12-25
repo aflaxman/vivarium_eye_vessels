@@ -1,0 +1,58 @@
+{
+ "seed": 20261602,
+ "readers": 8,
+ "of_each": 2,
+ "greys": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/terheyden.png",
+ "real": {
+  "sacconi": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/sacconi.png",
+  "singer": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/singer.png",
+  "terheyden": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/terheyden.png",
+  "zheng": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_deep/zheng.png"
+ },
+ "versions": {
+  "foot": {
+   "186": "/dev/shm/look2/t1_foot/pk_186_deep.png",
+   "187": "/dev/shm/look2/t1_foot/pk_187_deep.png",
+   "188": "/dev/shm/look2/t1_foot/pk_188_deep.png",
+   "189": "/dev/shm/look2/t1_foot/pk_189_deep.png",
+   "190": "/dev/shm/look2/t1_foot/pk_190_deep.png",
+   "191": "/dev/shm/look2/t1_foot/pk_191_deep.png",
+   "192": "/dev/shm/look2/t1_foot/pk_192_deep.png",
+   "193": "/dev/shm/look2/t1_foot/pk_193_deep.png",
+   "194": "/dev/shm/look2/t1_foot/pk_194_deep.png"
+  },
+  "nomid": {
+   "186": "/dev/shm/look2/t1_nomid/pk_186_deep.png",
+   "187": "/dev/shm/look2/t1_nomid/pk_187_deep.png",
+   "188": "/dev/shm/look2/t1_nomid/pk_188_deep.png",
+   "189": "/dev/shm/look2/t1_nomid/pk_189_deep.png",
+   "190": "/dev/shm/look2/t1_nomid/pk_190_deep.png",
+   "191": "/dev/shm/look2/t1_nomid/pk_191_deep.png",
+   "192": "/dev/shm/look2/t1_nomid/pk_192_deep.png",
+   "193": "/dev/shm/look2/t1_nomid/pk_193_deep.png",
+   "194": "/dev/shm/look2/t1_nomid/pk_194_deep.png"
+  },
+  "even": {
+   "186": "/dev/shm/look2/t1_even/pk_186_deep.png",
+   "187": "/dev/shm/look2/t1_even/pk_187_deep.png",
+   "188": "/dev/shm/look2/t1_even/pk_188_deep.png",
+   "189": "/dev/shm/look2/t1_even/pk_189_deep.png",
+   "190": "/dev/shm/look2/t1_even/pk_190_deep.png",
+   "191": "/dev/shm/look2/t1_even/pk_191_deep.png",
+   "192": "/dev/shm/look2/t1_even/pk_192_deep.png",
+   "193": "/dev/shm/look2/t1_even/pk_193_deep.png",
+   "194": "/dev/shm/look2/t1_even/pk_194_deep.png"
+  },
+  "both": {
+   "186": "/dev/shm/look2/t1_both/pk_186_deep.png",
+   "187": "/dev/shm/look2/t1_both/pk_187_deep.png",
+   "188": "/dev/shm/look2/t1_both/pk_188_deep.png",
+   "189": "/dev/shm/look2/t1_both/pk_189_deep.png",
+   "190": "/dev/shm/look2/t1_both/pk_190_deep.png",
+   "191": "/dev/shm/look2/t1_both/pk_191_deep.png",
+   "192": "/dev/shm/look2/t1_both/pk_192_deep.png",
+   "193": "/dev/shm/look2/t1_both/pk_193_deep.png",
+   "194": "/dev/shm/look2/t1_both/pk_194_deep.png"
+  }
+ }
+}

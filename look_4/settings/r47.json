@@ -1,0 +1,57 @@
+{
+ "S0": {
+  "base": "C3",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.bend": 0.0,
+   "shape.beads": 0.0,
+   "shape.clot": 0.0,
+   "shape.feeders": 1.0,
+   "shape.risers": 1.0
+  }
+ },
+ "S1": {
+  "base": "C3",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.bend": 6.0,
+   "shape.beads": 0.3,
+   "shape.clot": 0.0,
+   "shape.feeders": 1.0,
+   "shape.risers": 1.0
+  }
+ },
+ "S2": {
+  "base": "C3",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.clot": 0.0
+  }
+ },
+ "S3": {
+  "base": "C3",
+  "x": "/dev/shm/look2/x47.json"
+ },
+ "S4": {
+  "base": "C3",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "cap": 3.0
+  }
+ },
+ "S5": {
+  "base": "pk",
+  "x": "/dev/shm/look2/x47.json",
+  "set": {
+   "shape.middle": 1.0,
+   "shape.clot": 0.0,
+   "shape.risers": 0.6,
+   "top": -24.0,
+   "cap": 3.0
+  },
+  "fill": {
+   "to": 25.0,
+   "lumen": 0.6
+  }
+ }
+}

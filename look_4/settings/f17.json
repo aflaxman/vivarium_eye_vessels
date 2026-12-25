@@ -1,0 +1,2 @@
+{"R3": {"even": {"rounds": 80, "far": 45.0, "crowns": 0.3, "reach": 60.0}, "shape": {"arms": 0.9, "feeders": 0.6, "risers": 0.6}, "cam": {"speckle_corr": 0.6, "overlap_b": 0.6}},
+ "R4": {"even": {"rounds": 80, "far": 45.0, "crowns": 0.3, "reach": 60.0}, "to": 27.0, "lumen": 0.65, "shape": {"arms": 0.9, "feeders": 0.6, "risers": 0.6}, "cam": {"speckle_corr": 0.6, "overlap_b": 0.6}}}

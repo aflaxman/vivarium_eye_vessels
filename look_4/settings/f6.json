@@ -1,0 +1,3 @@
+{"F1": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.85, "bend": 5.5, "bend_um": 80.0, "beads": 0.25, "beads_um": 60.0, "lines_bend": 5.5, "lines_beads": 0.25}},
+ "F2": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.75, "bend": 5.5, "bend_um": 80.0, "beads": 0.25, "beads_um": 60.0, "lines_bend": 5.5, "lines_beads": 0.25}},
+ "F3": {"to": 22.0, "lumen": 0.6, "shape": {"arms": 0.85, "bend": 5.5, "bend_um": 80.0, "beads": 0.25, "beads_um": 60.0, "lines_bend": 5.5, "lines_beads": 0.25}}}

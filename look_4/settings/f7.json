@@ -1,0 +1,2 @@
+{"F5": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.95, "bend": 6.0, "bend_um": 80.0, "beads": 0.3, "beads_um": 60.0}},
+ "F6": {"to": 25.0, "lumen": 0.6, "shape": {"arms": 0.95, "bend": 5.5, "bend_um": 80.0, "beads": 0.25, "beads_um": 60.0, "lines_bend": 5.5, "lines_beads": 0.25}}}

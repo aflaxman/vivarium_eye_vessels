@@ -1,0 +1,1 @@
+{"p1": {}, "r15": {"grey_rise": 15.0}, "r30": {"grey_rise": 30.0}, "r60": {"grey_rise": 60.0}, "r30b": {"grey_rise": 30.0, "grey": 0.12}, "r60b": {"grey_rise": 60.0, "grey": 0.13}, "none": {"grey": 0.0}, "both30": {"grey_rise": 30.0, "loss_rise": 30.0, "grey": 0.12, "loss": 0.7}}

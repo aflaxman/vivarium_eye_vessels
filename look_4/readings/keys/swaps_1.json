@@ -1,0 +1,434 @@
+[
+ {
+  "reader": 1,
+  "tile": 1,
+  "kind": "simulated",
+  "picture": "R3_6001",
+  "grain": "zheng",
+  "part": "swapped",
+  "where": "zheng"
+ },
+ {
+  "reader": 1,
+  "tile": 2,
+  "kind": "simulated",
+  "picture": "P2_6001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 1,
+  "tile": 3,
+  "kind": "simulated",
+  "picture": "P2_2001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 1,
+  "tile": 4,
+  "kind": "real",
+  "picture": "terheyden",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 1,
+  "tile": 5,
+  "kind": "real",
+  "picture": "singer",
+  "grain": "R3_6001",
+  "part": "swapped",
+  "where": "R3_6001"
+ },
+ {
+  "reader": 1,
+  "tile": 6,
+  "kind": "real",
+  "picture": "sacconi",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 1,
+  "tile": 7,
+  "kind": "real",
+  "picture": "zheng",
+  "grain": "R3_6001",
+  "part": "swapped",
+  "where": "R3_6001"
+ },
+ {
+  "reader": 1,
+  "tile": 8,
+  "kind": "simulated",
+  "picture": "P2_2005",
+  "grain": "terheyden",
+  "part": "swapped",
+  "where": "terheyden"
+ },
+ {
+  "reader": 2,
+  "tile": 1,
+  "kind": "simulated",
+  "picture": "R3_6001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 2,
+  "tile": 2,
+  "kind": "real",
+  "picture": "singer",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 2,
+  "tile": 3,
+  "kind": "real",
+  "picture": "sacconi",
+  "grain": "P2_2005",
+  "part": "swapped",
+  "where": "P2_2005"
+ },
+ {
+  "reader": 2,
+  "tile": 4,
+  "kind": "real",
+  "picture": "zheng",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 2,
+  "tile": 5,
+  "kind": "simulated",
+  "picture": "P2_2001",
+  "grain": "zheng",
+  "part": "swapped",
+  "where": "zheng"
+ },
+ {
+  "reader": 2,
+  "tile": 6,
+  "kind": "simulated",
+  "picture": "P2_6001",
+  "grain": "singer",
+  "part": "swapped",
+  "where": "singer"
+ },
+ {
+  "reader": 2,
+  "tile": 7,
+  "kind": "real",
+  "picture": "terheyden",
+  "grain": "P2_2001",
+  "part": "swapped",
+  "where": "P2_2001"
+ },
+ {
+  "reader": 2,
+  "tile": 8,
+  "kind": "simulated",
+  "picture": "P2_2005",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 3,
+  "tile": 1,
+  "kind": "simulated",
+  "picture": "P2_6001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 3,
+  "tile": 2,
+  "kind": "real",
+  "picture": "terheyden",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 3,
+  "tile": 3,
+  "kind": "simulated",
+  "picture": "P2_2001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 3,
+  "tile": 4,
+  "kind": "real",
+  "picture": "sacconi",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 3,
+  "tile": 5,
+  "kind": "simulated",
+  "picture": "R3_6001",
+  "grain": "sacconi",
+  "part": "swapped",
+  "where": "sacconi"
+ },
+ {
+  "reader": 3,
+  "tile": 6,
+  "kind": "real",
+  "picture": "singer",
+  "grain": "R3_6001",
+  "part": "swapped",
+  "where": "R3_6001"
+ },
+ {
+  "reader": 3,
+  "tile": 7,
+  "kind": "simulated",
+  "picture": "P2_2005",
+  "grain": "terheyden",
+  "part": "swapped",
+  "where": "terheyden"
+ },
+ {
+  "reader": 3,
+  "tile": 8,
+  "kind": "real",
+  "picture": "zheng",
+  "grain": "P2_2001",
+  "part": "swapped",
+  "where": "P2_2001"
+ },
+ {
+  "reader": 4,
+  "tile": 1,
+  "kind": "simulated",
+  "picture": "P2_6001",
+  "grain": "zheng",
+  "part": "swapped",
+  "where": "zheng"
+ },
+ {
+  "reader": 4,
+  "tile": 2,
+  "kind": "real",
+  "picture": "zheng",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 4,
+  "tile": 3,
+  "kind": "real",
+  "picture": "sacconi",
+  "grain": "R3_6001",
+  "part": "swapped",
+  "where": "R3_6001"
+ },
+ {
+  "reader": 4,
+  "tile": 4,
+  "kind": "simulated",
+  "picture": "R3_6001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 4,
+  "tile": 5,
+  "kind": "simulated",
+  "picture": "P2_2005",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 4,
+  "tile": 6,
+  "kind": "real",
+  "picture": "singer",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 4,
+  "tile": 7,
+  "kind": "simulated",
+  "picture": "P2_2001",
+  "grain": "singer",
+  "part": "swapped",
+  "where": "singer"
+ },
+ {
+  "reader": 4,
+  "tile": 8,
+  "kind": "real",
+  "picture": "terheyden",
+  "grain": "R3_6001",
+  "part": "swapped",
+  "where": "R3_6001"
+ },
+ {
+  "reader": 5,
+  "tile": 1,
+  "kind": "real",
+  "picture": "terheyden",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 5,
+  "tile": 2,
+  "kind": "real",
+  "picture": "zheng",
+  "grain": "P2_6001",
+  "part": "swapped",
+  "where": "P2_6001"
+ },
+ {
+  "reader": 5,
+  "tile": 3,
+  "kind": "simulated",
+  "picture": "R3_6001",
+  "grain": "sacconi",
+  "part": "swapped",
+  "where": "sacconi"
+ },
+ {
+  "reader": 5,
+  "tile": 4,
+  "kind": "simulated",
+  "picture": "P2_6001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 5,
+  "tile": 5,
+  "kind": "simulated",
+  "picture": "P2_2001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 5,
+  "tile": 6,
+  "kind": "real",
+  "picture": "singer",
+  "grain": "P2_2005",
+  "part": "swapped",
+  "where": "P2_2005"
+ },
+ {
+  "reader": 5,
+  "tile": 7,
+  "kind": "simulated",
+  "picture": "P2_2005",
+  "grain": "terheyden",
+  "part": "swapped",
+  "where": "terheyden"
+ },
+ {
+  "reader": 5,
+  "tile": 8,
+  "kind": "real",
+  "picture": "sacconi",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 6,
+  "tile": 1,
+  "kind": "simulated",
+  "picture": "R3_6001",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 6,
+  "tile": 2,
+  "kind": "simulated",
+  "picture": "P2_2005",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 6,
+  "tile": 3,
+  "kind": "simulated",
+  "picture": "P2_2001",
+  "grain": "terheyden",
+  "part": "swapped",
+  "where": "terheyden"
+ },
+ {
+  "reader": 6,
+  "tile": 4,
+  "kind": "real",
+  "picture": "zheng",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 6,
+  "tile": 5,
+  "kind": "simulated",
+  "picture": "P2_6001",
+  "grain": "zheng",
+  "part": "swapped",
+  "where": "zheng"
+ },
+ {
+  "reader": 6,
+  "tile": 6,
+  "kind": "real",
+  "picture": "singer",
+  "grain": "its own",
+  "part": "as it is",
+  "where": "own"
+ },
+ {
+  "reader": 6,
+  "tile": 7,
+  "kind": "real",
+  "picture": "terheyden",
+  "grain": "R3_6001",
+  "part": "swapped",
+  "where": "R3_6001"
+ },
+ {
+  "reader": 6,
+  "tile": 8,
+  "kind": "real",
+  "picture": "sacconi",
+  "grain": "P2_6001",
+  "part": "swapped",
+  "where": "P2_6001"
+ }
+]

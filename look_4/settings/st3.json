@@ -1,0 +1,1 @@
+{"A0": {}, "A1": {"noise.0.scale": 0.00932, "noise.0.scale_per_um": 0.0954}, "B4": {"noise.0.scale": 0.001, "noise.0.scale_per_um": 0.75, "noise.0.offset": 0.040}, "B5": {"noise.0.scale": 0.004, "noise.0.scale_per_um": 0.19, "noise.0.offset": 0.042}, "P0": {"slabs.superficial.bottom": ["IPL_INL", -18.0], "noise.0.bottom": ["IPL_INL", -18.0]}}

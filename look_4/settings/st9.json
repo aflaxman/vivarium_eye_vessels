@@ -1,0 +1,1 @@
+{"E1": {"removal_veil": 0.05, "removal_loss": 0.75}, "E2": {"removal_veil": 0.0, "removal_loss": 0.75, "removal_grey": 0.12}, "E3": {"removal_veil": 0.05, "removal_loss": 0.65, "removal_grey": 0.08}, "E4": {"removal_veil": 0.05, "removal_loss": 0.60, "removal_grey": 0.10}, "E5": {"removal_veil": 0.07, "removal_loss": 0.50, "removal_grey": 0.06}}

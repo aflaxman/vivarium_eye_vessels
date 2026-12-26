@@ -65,8 +65,10 @@ as the deep slab of ``plex_3mm_matched`` does, the cells between them belong to 
 and only a slab that reaches over both has them; where it begins above that bottom, both
 have the cells between. Where a rule would put the bottom of a slab above its top, as in
 the middle of a fovea, whose inner layers are thin or missing, the slab has no thickness:
-no cell belongs to it but, for a slab from ``ILM``, those above its top. For the two
-noise zones of the preset a scene has top and bottom (:class:`Zone`).
+no cell belongs to it but, for a slab from ``ILM``, those above its top. ``Slab.feet`` are
+the places at which venules rise from the slab: the deep ends of the venules between beds,
+of the whole network, that lie between its bounds. For the two noise zones of the preset a
+scene has top and bottom (:class:`Zone`).
 
 **The pieces and their flow** (:class:`Pieces`). A scene has the pieces of the network
 that can reach its fine grid, with their ends in fine pixels, their depths, radii, kinds
@@ -569,7 +571,11 @@ class Slab:
     k < ``end``, which is where the centre of the cell lies at or below the top and
     above the bottom, and for a slab from the ILM in every cell above its top as well.
     ``lumen`` is the share of every fine pixel of the field that lies over lumen in a
-    cell of the slab, times 255: the largest cover over its cells.
+    cell of the slab, times 255: the largest cover over its cells. ``feet`` has a row for
+    every foot in the slab, as (column, row) on the fine grid, also one beside it: a foot is
+    a node at which a venule between beds ends and from which it rises, and it is in the slab
+    where its depth lies at or below the top and above the bottom at its place, or at the
+    nearest place of the fine grid.
     """
 
     top_um: np.ndarray
@@ -577,6 +583,7 @@ class Slab:
     first: np.ndarray
     end: np.ndarray
     lumen: np.ndarray
+    feet: np.ndarray
 
     @property
     def thickness_um(self) -> np.ndarray:
@@ -1399,6 +1406,8 @@ def build_scene(
             for name, (top, bottom) in bounds.items()
         }
         held, lumen = _draw(pieces, grid, in_slab, preset.looks_rule)
+        feet = nodes.iloc[_feet(nodes, segments)]
+        in_the_plane = np.column_stack([plane.column(feet["x"]), plane.row(feet["y"])])
         too_long = _length_um(pieces, grid) > _LONGEST_PIECE_UM + _LENGTH_SLACK_UM
 
     without_speed = int(np.isnan(pieces.speed_mm_s).sum())
@@ -1424,6 +1433,7 @@ def build_scene(
             first=_locked(in_slab[name][0]),
             end=_locked(in_slab[name][1]),
             lumen=_locked(lumen[name]),
+            feet=_locked(in_the_plane[_between(surfaces, preset.slabs[name], plane, feet)]),
         )
         for name, (top, bottom) in bounds.items()
     }
@@ -1556,6 +1566,34 @@ def _pieces_on(
         arrays[name] = segments[name].to_numpy()[rows].astype(np.int64)
     arrays["nodes"] = np.column_stack([a, b]).astype(np.int64)
     return Pieces(**{name: _locked(array) for name, array in arrays.items()})
+
+
+def _feet(nodes: pd.DataFrame, segments: pd.DataFrame) -> np.ndarray:
+    """The nodes of a network at which a venule between beds ends and from which it rises:
+    the deeper end of such a piece at which no other of them ends or begins."""
+    rising = segments["kind"].to_numpy() == interchange.VEIN
+    rising &= segments["bed"].to_numpy() == interchange.CONNECTING
+    a, b = segments["a"].to_numpy()[rising], segments["b"].to_numpy()[rising]
+    depth = nodes["depth"].to_numpy(dtype=np.float64)
+    pieces_at = np.bincount(np.concatenate([a, b]), minlength=len(nodes))
+    deeper = np.where(depth[a] > depth[b], a, b)
+    return np.unique(deeper[pieces_at[deeper] == 1])
+
+
+def _between(
+    surfaces: Surfaces, rule: SlabRule, plane: Grid, nodes: pd.DataFrame
+) -> np.ndarray:
+    """Which nodes lie in a slab: at or below its top and above its bottom at their place,
+    or for a node beside the A-scans of field and margin at the nearest of these."""
+    x, y = plane.x_mm(A_SCANS_BEYOND), plane.y_mm(A_SCANS_BEYOND)
+    top_um, bottom_um = slab_bounds(
+        surfaces,
+        rule,
+        np.clip(nodes["x"].to_numpy(dtype=np.float64), x[0], x[-1]),
+        np.clip(nodes["y"].to_numpy(dtype=np.float64), y[-1], y[0]),
+    )
+    depth_um = nodes["depth"].to_numpy(dtype=np.float64) * 1000.0
+    return (top_um <= depth_um) & (depth_um < bottom_um)
 
 
 def _cuts(

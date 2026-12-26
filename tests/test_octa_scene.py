@@ -1638,7 +1638,7 @@ def test_a_vessel_added_far_below_changes_no_cell_and_no_slab_above(eye: Tables)
         for one, other in zip(shallow.cell(k), deeper.cell(k)):
             assert np.array_equal(one, other), k
     for name, slab in shallow.slabs.items():
-        for array in ("top_um", "bottom_um", "first", "end", "lumen"):
+        for array in ("top_um", "bottom_um", "first", "end", "lumen", "feet"):
             assert np.array_equal(getattr(slab, array), getattr(deeper.slabs[name], array))
     assert dict(deeper.counts["lumen_fraction"]) == dict(shallow.counts["lumen_fraction"])
     assert deeper.cell(84).cover.any()

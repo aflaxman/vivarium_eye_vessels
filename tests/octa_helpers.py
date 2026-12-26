@@ -4,7 +4,8 @@ shots.
 
 The networks are made here: straight level vessels as the tables and the description
 that the instrument reads, in a field of 1 mm that a small pattern of 100 A-scans a side
-takes; a little eye with two capillary beds; the synthetic network on which the core of
+takes; a little eye with two capillary beds; vessels that run from bed to bed for either
+(``with_risers``); the synthetic network on which the core of
 the instrument is first checked; and a dense network for what a scan costs. The roles of
 their pieces are read from the tables of the exchange format as they stand when a
 network is made, and two tables of roles are held here for the tests that put one of
@@ -26,7 +27,7 @@ made from the lists of its events and its blinks (``planted``), as the labels ne
 or from its arrays alone (``plan_of``), which the acquisition takes and the labels
 refuse.
 
-A preset with the six forms that are off by default all on is made here too, with a scan
+A preset with the eight forms that are off by default all on is made here too, with a scan
 of it (``with_every_form``, ``a_scan_with_every_form``), one with a drift of the eye alone
 (``with_drift``), with the walk of a drift worked out a second time, step by step
 (``walk_of_a_drift``), and what the record of a shot says of these forms where a preset
@@ -286,6 +287,55 @@ def network(
     return nodes, pd.concat(pieces, ignore_index=True), meta
 
 
+def with_risers(
+    tables: Tables, risers: Sequence[tuple[tuple[float, float], tuple[float, float], int]]
+) -> Tables:
+    """A network with vessels between its beds that run straight up: for each its place (mm),
+    the depths of its deep and of its upper end (um) and its kind. They have pieces of 10 um,
+    of which every other one names its upper end first, no speed, and nodes and a strand of
+    their own; and the role whose only bed is that of the vessels between beds and whose only
+    kind is theirs."""
+    nodes, segments, meta = tables
+    places, pieces, count = [], [], len(nodes)
+    strand = int(segments["strand"].max())
+    for (x, y), (deep_um, upper_um), kind in risers:
+        depths = np.linspace(deep_um, upper_um, round((deep_um - upper_um) / 10.0) + 1)
+        places.append(
+            np.column_stack(
+                [np.full(len(depths), x), np.full(len(depths), y), depths / 1000.0]
+            )
+        )
+        between = (interchange.CONNECTING,)
+        roles_of = zip(interchange.ROLE_KINDS, interchange.ROLE_BEDS)
+        (number,) = (n for n, of in enumerate(roles_of) if of == ((kind,), between))
+        strand += 1
+        a = count + np.arange(len(depths) - 1)
+        turned = np.arange(len(a)) % 2 == 1
+        pieces.append(
+            pd.DataFrame(
+                {
+                    "a": np.where(turned, a + 1, a),
+                    "b": np.where(turned, a, a + 1),
+                    "radius": 0.004,
+                    "kind": np.int8(kind),
+                    "bed": np.int8(interchange.CONNECTING),
+                    "role": np.int8(number),
+                    "flow": np.nan,
+                    "speed": np.nan,
+                    "strand": np.int64(strand),
+                    "pathway": np.int64(-1),
+                    "tree_segment": np.int64(-1),
+                }
+            )
+        )
+        count += len(depths)
+    more = pd.DataFrame(np.concatenate(places), columns=["x", "y", "depth"])
+    more["pressure"] = np.nan
+    joined = pd.concat([nodes, more], ignore_index=True)
+    joined.index.name = "node"
+    return joined, pd.concat([segments, *pieces], ignore_index=True), meta
+
+
 def mesh(
     spacing: float, lumen_um: float, depth_um: float, speed: float = math.nan, bed: int = 1
 ) -> list[dict[str, Any]]:
@@ -534,8 +584,8 @@ def digests(shot: Shot, record: bool = False) -> dict[str, str]:
     """A digest of every array of a shot, by its place in the shot. With ``record``
     also of the maps of its record that the composition of a picture makes: the
     reflectance of the scan with its parts, for every slab the three masks of where a
-    tail acted, and for one that loses a share of itself to the removal of projections,
-    or is left with a grey, that share and that grey."""
+    tail acted, and for one that loses a share of its flow to the removal of projections,
+    or is left with a copy, that share and that copy."""
     found = {}
     for part in ("images", "linear", "clean", "raw"):
         for slab, array in getattr(shot, part).items():
@@ -584,10 +634,11 @@ def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
 
 
 def with_every_form(device: Preset) -> Preset:
-    """A preset with the six forms that are off by default all on, each strong enough
-    to be seen: a slab that loses a share of itself to the removal of projections and one
-    that this removal leaves grey, a local background and a wide one of the picture held at
-    a level, the gaps of thin vessels and a drift of the eye."""
+    """A preset with the eight forms that are off by default all on, each strong enough
+    to be seen: a slab that loses a share of its flow to the removal of projections, one that
+    this removal leaves grey, one that loses a background of its own and one with a soft grey
+    about the feet of rising venules, a local background and a wide one of the picture held
+    at a level, the gaps of thin vessels and a drift of the eye."""
     display = dataclasses.replace(
         device.display,
         local_background=(0.5, 40.0),
@@ -599,9 +650,9 @@ def with_every_form(device: Preset) -> Preset:
         display=display,
         gaps=MANY_GAPS,
         removal_loss=0.4,
-        removal_loss_power=1.5,
         removal_grey=0.2,
-        removal_grey_power=6.0,
+        removal_background=(0.6, 25.0),
+        foot_grey=(0.15, 45.0),
     )
     return with_drift(formed, 2.5, 0.8, 0.05)
 
@@ -665,14 +716,13 @@ def walk_of_a_drift(
 
 
 def forms_that_are_off() -> dict[str, Any]:
-    """The six forms as the record of a shot and a data set name them, of a preset that
-    has none of them on: the drift by its three numbers, what the removal takes and the
-    grey that it leaves each with its power."""
+    """The eight forms as the record of a shot and a data set name them, of a preset that
+    has none of them on, the drift by its three numbers."""
     return {
         "removal_loss": 0.0,
-        "removal_loss_power": 1.0,
         "removal_grey": 0.0,
-        "removal_grey_power": 1.0,
+        "removal_background": (0.0, 0.0),
+        "foot_grey": (0.0, 0.0),
         "background_most": 0.0,
         "background_wide": (0.0, 0.0),
         "gaps": None,
@@ -683,9 +733,12 @@ def forms_that_are_off() -> dict[str, Any]:
 
 
 def a_scan_with_every_form(name: str = "plex_3mm") -> tuple[Scene, Shot]:
-    """The little eye as a preset with every form on finds it, and one scan of it with
-    static noise, tails, a shadow and more motion than the device has."""
-    made = build_scene(*little_eye(), FLAT, with_every_form(preset(name, **PATTERN)))
+    """The little eye, with two venules that rise from its deep mesh, as a preset with every
+    form on finds it, and one scan of it with static noise, tails, a shadow and more motion
+    than the device has."""
+    rising = [((x, y), (150.0, 55.0), VEIN) for x, y in ((0.2, 0.1), (-0.3, -0.2))]
+    eye = with_risers(little_eye(), rising)
+    made = build_scene(*eye, FLAT, with_every_form(preset(name, **PATTERN)))
     return made, acquire(made, 21, Acquisition(motion=3.0, floaters=1))
 
 

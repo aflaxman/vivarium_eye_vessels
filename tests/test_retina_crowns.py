@@ -84,6 +84,7 @@ THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
     more_mm=0.45,
     more_power=0.65,
     trunk_lumen=1.8,
+    widest=3.0,
 )
 # With these beside them a branch runs straight, and nothing is too near to it as long as it
 # crosses nothing; and with those of the second no crown is stronger than another, all arms are
@@ -467,7 +468,7 @@ def test_a_share_of_the_crowns_has_a_trunk() -> None:
     """A crown has a trunk where the draw of its name for it lies below the share: with the
     share 0 none has one, with 1 all, and with 0.5 the crowns that the draw says. Seen in the
     lumens, since a trunk alone is as wide as this."""
-    rule = {**PLAIN, "trunk_lumen": 5.0}
+    rule = {**PLAIN, "trunk_lumen": 5.0, "widest": 9.0}
     for trunks in (0.0, 0.5, 1.0):
         has = [
             bool((alone(number, **{**rule, "trunks": trunks}).lumen > 4.9 * LUMEN).any())
@@ -590,6 +591,24 @@ def test_a_piece_is_the_wider_the_more_of_the_crown_hangs_on_it() -> None:
         assert (grown.lumen[hangs] <= grown.lumen[grown.parent[hangs]] + 1e-15).all()
         widest_of_all = max(widest_of_all, float(grown.lumen.max()))
     assert 10 < of_trunks < 16 and widest_of_all == pytest.approx(LUMEN * (1.0 + 0.8 * 1.4))
+
+
+def test_no_piece_is_wider_than_the_bound_whatever_the_strength() -> None:
+    """With ``widest`` every piece, of an arm as of a trunk, and the foot have the lesser of
+    that bound and of the lumen that they have without it. The bound moves no node."""
+    places = ("x", "y", "parent", "foot", "along_x", "along_y")
+    bound = {1.7: 0, 1.2: 0, 0.8: 0}
+    for number in range(8):
+        free = alone(number, unequal=0.8, trunks=1.0, widest=9.0)
+        for widest in bound:
+            held = alone(number, unequal=0.8, trunks=1.0, widest=widest)
+            for column in places:
+                np.testing.assert_array_equal(getattr(held, column), getattr(free, column))
+            least = np.minimum(free.lumen, widest * LUMEN)
+            np.testing.assert_allclose(held.lumen, least, rtol=1e-12)
+            bound[widest] += int((held.lumen < free.lumen).sum())
+    # the last is below the lumen of an end, so that it binds everywhere
+    assert 0 < bound[1.7] < bound[1.2] < bound[0.8]
 
 
 @pytest.mark.parametrize("longest", (0.152, 0.302))
@@ -1068,7 +1087,7 @@ def test_crowns_draw_no_number_and_leave_what_they_are_given(grown: crowns.Crown
 # What a number of the rule may be, stated a second time: numbers that have to be above 0,
 # shares from 0 to 1, angles from 0 to 180 degrees, spreads and a power up to 5. A pair is two
 # numbers above 0 of which the first is not above the second; every other number is 0 or more.
-ABOVE_0 = "long longest shortest clear lumen more_mm trunk_lumen".split()
+ABOVE_0 = "long longest shortest clear lumen more_mm trunk_lumen widest".split()
 SHARES = "fans trunks outward fork_again".split()
 DEGREES = "wander_deg bend_deg".split()
 UP_TO_5 = "spread unequal more_power".split()

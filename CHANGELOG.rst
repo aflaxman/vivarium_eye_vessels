@@ -1,7 +1,7 @@
 **Unreleased**
 
  - Side trees by one rule for every size, three beds in lines between them,
-   six forms of the OCTA instrument, and a preset, ``plex_3mm_matched``,
+   eight forms of the OCTA instrument, and a preset, ``plex_3mm_matched``,
    whose numbers were chosen together with those of the vessels on published
    pictures. ``octa_dataset`` makes all of it unless it is told otherwise:
    ``octa_dataset OUT --eyes 0-9`` is a whole command
@@ -16,16 +16,15 @@
      was two. ``side_trees.lumens``, ``cut`` and ``crossing``,
      ``places.SideTrees`` and ``places.superficial_pathways`` are gone.
      Plans and fields of the two states do not go together
-   - **The side trees** (``retina/side_trees.py``, written anew). The
-     drawn vessels branch on down to capillaries by one rule: vessels go
-     on to the avascular zone, the other ends of drawn vessels go on,
-     branches of up to 1.76 mm fill the wide free places and part at
-     their ends, places that are still far from a vessel get a branch,
-     and small branches of 0.06 to 0.26 mm leave at uneven distances.
-     They run on curves, keep from each other and thin from fork to
-     fork, and no vessel thins towards its end in one step. A branch
-     leaves on the outer side of a bend of its vessel, where there is one
-     near its place (``side_tree_bend_within``)
+   - **The side trees** (``retina/side_trees.py``, written anew). The drawn
+     vessels branch on down to capillaries by one rule: vessels go on to the
+     avascular zone, the other ends of drawn vessels go on, branches of up to
+     1.67 mm fill the wide free places and part at their ends, places that are
+     still far from a vessel get a branch, and small branches of 0.08 to 0.37
+     mm leave at uneven distances. They run on curves, keep from each other
+     and thin from fork to fork, and no vessel thins towards its end in one
+     step. A branch leaves on the outer side of a bend of its vessel, where
+     there is one near its place (``side_tree_bend_within``)
    - **Corners at the branches** (``side_tree_pull_um``,
      ``side_tree_pull_mm``). Where a branch leaves a drawn vessel or a side
      tree the vessel does not run straight on but bends away from it: the
@@ -67,7 +66,13 @@
      pictures, and those of the intermediate bed outside its inner edge (``middle_edge_farther``),
      so that less of it lies inside the rim of that middle. And the lines of both are narrower
      towards their inner edge (``deep_line_edge_lumen`` is below 0), as the vessels at the rim of
-     that middle are dimmer than those farther out
+     that middle are dimmer than those farther out. The strands of a line of the deep bed share
+     their lumens over 0.3 mm, and its ties are thinner (``deep_line_lumen_along``,
+     ``deep_line_lumen_tie``), so that a line can be followed in a picture about as far as in
+     published ones. A round gap between the lines of the deep bed is crossed by a fine capillary
+     (``deep_line_gap``, ``line_gap_lumen``). And the lines of the intermediate bed are wider and
+     thinner from place to place (``middle_patch_*``), so that it comes to the front in some places
+     of a deep picture and is lost in others
    - **Crowns** (``retina/crowns.py``, new): small venule trees of the deep
      bed about the feet of the collecting venules, by which it drains. Their
      pieces are venules of the bed (role 3) and belong to the pathway of
@@ -80,7 +85,7 @@
      four published pictures of the deep slab of one device, and then by
      readers, AI vision models, that put versions of three eyes in the
      order of their likeness to these. Such readers still tell a deep
-     picture of the model from a published one: in the last test all 60
+     picture of the model from a published one: in the last test 56 of 60
      calls were right (``docs/validation.md``, 7.9). A crown follows from the
      feet about its own, those outside the box of a field among them, and a
      line of the deep bed reads the crowns about such feet as well, so that
@@ -102,14 +107,15 @@
      belong to side trees (``layers.SIDE_TREE_LAYERS``), which a field
      takes where none is given. The terminal ring lies on the line at
      which the vessels arrive and has gaps (``ring_lumen`` is new)
-   - **Parameters.** The beds have 405 (520 numbers), 107 of them
-     ``side_tree_*``, 64 ``line_*``, 44 of the two deeper beds in lines
-     (``middle_*``, ``deep_line_*``, ``deep_edge_*``, ``deep_patch_*``)
-     and 23 ``crown_*``, the layers 78, and a model specification can set
-     648. ``tissue.STREAMS`` has 54 uses, seventeen of them of side trees,
-     crowns, lines and the vessels drawn with them (52040 to 52057); 52020
-     to 52024 and 52041 are not given out again. What the numbers of a rule
-     may be one by one stands in a table (``retina/doors.py``). A field with
+   - **Parameters.** The beds have 417 (534 numbers), 107 of them
+     ``side_tree_*``, 68 ``line_*``, 50 of the two deeper beds in lines
+     (``middle_*``, ``deep_line_*``, ``deep_edge_*``, ``deep_patch_*``),
+     24 ``crown_*`` and ``pathway_lumen``, the layers 78, and a model
+     specification can set 660. ``tissue.STREAMS`` has 57 uses, twenty of
+     them of side trees, crowns, lines and the vessels drawn with them
+     (52040 to 52060); 52020 to 52024 and 52041 are not given out again.
+     What the numbers of a rule may be one by one stands in a table
+     (``retina/doors.py``). A field with
      side trees refuses ``stems`` 0, a ``tree_piece`` above 0.017 mm, a
      ``halo`` below ``side_tree_farthest``, below what a crown reads (three
      times ``crown_longest``, ``crown_clear`` and 0.014 mm), below what a
@@ -129,27 +135,31 @@
      and a specification without that entry build what they built, and
      ``vnv_capillary_report`` builds without side trees whatever a default
      is
-   - **Six forms of a preset**, each off by default (``octa/presets.py``,
-     ``motion.py``, ``compose.py``, ``acquire.py``). ``Motion.drift_um``,
-     ``drift_even`` and ``drift_back``: every B-scan lies a little aside of
-     the one before it. ``Display.background_most`` and
-     ``Display.background_wide``: the level at which a background holds the
-     picture, and a second background over a wider reach. ``Preset.gaps`` (a
-     record ``Gaps``): a thin vessel shows no flow where no red cell passed
-     in any of its looks. ``Preset.removal_loss``: a slab from which the
-     device removes projections loses a share of itself, of its flow and of
-     its static noise, where the scan shows a vessel above it, by a power of
-     what it shows (``removal_loss_power``). ``Preset.removal_grey``, with
-     ``removal_grey_power``: at the same places the removal leaves a grey in
-     that slab, under its vessels and between them alike.
+   - **Eight forms of a preset**, each off by default
+     (``octa/presets.py``, ``motion.py``, ``compose.py``, ``acquire.py``).
+     ``Motion.drift_um``, ``drift_even`` and ``drift_back``: every B-scan
+     lies a little aside of the one before it. ``Display.background_most``
+     and ``Display.background_wide``: the level at which a background
+     holds the picture, and a second background over a wider reach.
+     ``Preset.gaps`` (a record ``Gaps``): a thin vessel shows no flow
+     where no red cell passed in any of its looks. Four are of a slab from
+     which the device removes projections. ``Preset.removal_loss``: it
+     loses a share of its flow where the scan shows a vessel above it.
+     ``Preset.removal_grey``: at the same places it has a faint copy of
+     what lies above, with the grain of that and, where
+     ``tail_by_calibre_um`` is above 0, fainter for a thinner vessel.
+     ``Preset.removal_background``: it loses a background of its own in
+     the place of those of the display. ``Preset.foot_grey``: it has a
+     soft grey where the venules that drain a bed rise from it.
      ``lost_to_removal`` and ``grey_of_removal`` of the record of a shot
-     have the share and the grey. That record, ``run.json`` and
+     have the share and the copy. That record, ``run.json`` and
      ``dataset.json`` name the forms, the labels follow them as far as
      ``docs/model.md``, 13.7, says, and each number is refused by its name
      where nothing can be computed with it
    - **The preset** ``plex_3mm_matched``, the seventh, is ``plex_3mm`` with
-     39 numbers set anew, all six forms on and a static noise whose scale
-     can grow with the tissue in either zone (``scale_per_um``). It was set
+     40 numbers set anew, all eight forms on, tails that go by the calibre
+     (``tail_by_calibre_um``) and a static noise whose scale grows with the
+     tissue in both zones (``scale_per_um``). It was set
      together with the vessels on published pictures of a PLEX Elite 9000 at
      3 x 3 mm, five of the superficial and four of the deep slab, from five
      articles (Sacconi et al. 2020, Singer et al. 2020, Terheyden et al.
@@ -159,38 +169,42 @@
      ``EVIDENCE`` has 98 entries for it and 586 in all, ``NOT_CLAIMED`` 25
      lines
    - **What the removal of projections takes from its deep slab and leaves
-     there** (``removal_loss``, ``removal_grey`` and their powers) was
-     looked for on four published pairs of pictures of the one device, the
-     superficial and the deep one of one scan each, of four of those
-     articles, together with the numbers of the deep slab: where the
-     superficial picture is bright the vessels of the deep one are dimmer,
-     and the gaps between them grey. That is no finding on what in the
-     device makes either (``docs/model.md``, 13.3 and 13.5)
+     there**, and the grey about the feet of the venules, were set by a
+     comparison with four published pairs of pictures of the one device,
+     the superficial and the deep one of one scan each, of four of those
+     articles: where the superficial picture is bright the vessels of the
+     deep one are dimmer, and the gaps between them grey; in the dark
+     centre of the deep one nothing of the superficial capillaries stands;
+     and where venules gather the bed the ground is grey. That is no
+     finding on what in the device makes any of it (``docs/model.md``,
+     13.3 and 13.5)
    - **Two slabs without one border.** The superficial slab of that preset
-     ends above the border of the inner plexiform and the inner nuclear
-     layer, so that next to nothing of the intermediate bed is in the slab:
-     the published pictures ask for that under the layer model of the
-     package, where the published rule of the device cuts far deeper. Its
-     deep slab begins beside that rule. At the fovea the tissue between the
-     two is in neither, and with it 43 to 56 % of the length of the
-     intermediate bed and 0 to 1 % of that of the deep one in fields of 3 mm
-     at the fovea of eleven eyes (``docs/model.md``, 13.10). On and about
-     the nerve head the two overlap, and both show what lies in both. The
-     two noise zones are the two slabs, as in every preset, so tissue
-     between them has no noise of its own in ``all`` and ``retina``, which
-     show it. The README of a data set says of such a preset where either
-     slab is cut and what lies between, and has the lines of ``NOT_CLAIMED``
-     on that cut (``NOT_CLAIMED_OF_ITS_CUT``) where the params of the run
-     left both bounds as they are. A noise zone without thickness goes to a
-     slab by the depths at the place where no rule says which of two
-     surfaces is the inner one (13.5)
+     ends 2 um below the border of the inner plexiform and the inner
+     nuclear layer, so that it holds the superficial bed and a part of the
+     intermediate one: the published pictures ask for that under the layer
+     model of the package, where the published rule of the device cuts far
+     deeper. Its deep slab begins 45 um above that rule. Within some 0.8
+     mm of the fovea tissue lies between the two that neither shows;
+     farther out they overlap, on and about the nerve head by most, and
+     both show what lies in both (``docs/model.md``, 13.10, has how much
+     of each bed either holds). The two noise zones are the two slabs, as
+     in every preset, so tissue between them has no noise of its own in
+     ``all`` and ``retina``, which show it. The README of a data set says
+     of such a preset where either slab is cut and what lies between, and
+     has the lines of ``NOT_CLAIMED`` on that cut
+     (``NOT_CLAIMED_OF_ITS_CUT``) where the params of the run left both
+     bounds as they are. A noise zone without thickness goes to a slab by
+     the depths at the place where no rule says which of two surfaces is
+     the inner one (13.5)
    - **What was read on the pictures**, outside the package
-     (``docs/validation.md``, 7.9), by readers that were AI vision models:
-     in the last blind tests, on eyes on which no number was chosen, 29 of
-     36 superficial pictures of the model and 6 of 24 published ones were
-     called real, so two kinds are still seen, and of the deep slab all 60
-     calls were right. What differs is listed there, with the numbers of
-     the pictures. No human grader has seen them in a blind test
+     (``docs/validation.md``, 7.9), by readers that were AI vision models: in
+     the last blind tests, on eyes on which no number was chosen and whose
+     dark middle is as large in the deep slab as in those pictures, as about
+     one eye in five has it, 24 of 36 superficial pictures of the model and 7
+     of 24 published ones were called real, so two kinds are still seen, and
+     of the deep slab 56 of 60 calls were right. What differs is listed there,
+     with the numbers of the pictures. No human grader has seen them in a
+     blind test
    - **Mended in such a field**: a line stands on the wall at which it was
      cut, and what goes on from an end or ties a line is laid only where it
      crosses no piece that stands. The zone beside an artery that a grown
@@ -263,7 +277,7 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 5749 tests, 2193 of them of the
+   - **Tests and documents.** 5783 tests, 2204 of them of the
      instrument and its measures. ``tests/test_retina_side_trees.py`` is
      written anew, ``tests/test_retina_lines.py``,
      ``tests/test_retina_crowns.py`` and ``tests/test_octa_forms.py`` are

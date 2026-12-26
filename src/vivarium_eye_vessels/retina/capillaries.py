@@ -357,11 +357,11 @@ _CROWNS_FROM_THE_EDGE = 0.01
 _SMOOTHED_FROM = 6.5
 # The noises of the two deeper beds in lines, by their numbers in a stream that holds others:
 # in ``edge`` that of the inner edge of the lines of the deep bed, behind those of the two
-# deeper beds that are grown; in ``patch`` that of the lumens of the deep bed, behind those of
-# the lengths that are asked of the three beds; in ``levels`` that of the depth of the
-# intermediate bed.
+# deeper beds that are grown; in ``patch`` those of the lumens of the deep and of the
+# intermediate bed, behind those of the lengths that are asked of the three beds; in
+# ``levels`` that of the depth of the intermediate bed.
 _EDGE_OF_THE_DEEP_LINES = 2
-_LUMENS_OF_THE_DEEP_LINES = 3
+_LUMENS_OF_THE_DEEP_LINES, _LUMENS_OF_THE_MIDDLE_LINES = 3, 4
 _LEVELS_OF_THE_LINES = 0
 # A branch draws the vessel that it leaves to its side (``side_tree_pull_um``): whole from the
 # first of these shares of the lumen of that vessel on, and by the less from the second on,
@@ -837,6 +837,17 @@ def _numbers_of_the_beds_in_lines(p: dict[str, Any]) -> None:
         ),
         two_lengths("middle_level_lengths"),
         (
+            "middle_patch_sd",
+            0.0 <= p["middle_patch_sd"] <= most,
+            f"a spread from 0 to {most:g}",
+        ),
+        two_lengths("middle_patch_lengths"),
+        (
+            "middle_patch_lumens",
+            0.0 < p["middle_patch_lumens"][0] <= 1.0 <= p["middle_patch_lumens"][1] < np.inf,
+            "a number above 0 and of at most 1, and one from 1 up",
+        ),
+        (
             "middle_edge_farther",
             0.0 <= p["middle_edge_farther"] <= farthest,
             f"a distance from 0 to {farthest} mm",
@@ -864,6 +875,7 @@ def _numbers_of_the_beds_in_lines(p: dict[str, Any]) -> None:
         ),
         two_lengths("deep_patch_lengths"),
         ("crown_venule", p["crown_venule"] > 0.0, "a number above 0"),
+        ("pathway_lumen", p["pathway_lumen"] > 0.0, "a number above 0"),
     ):
         if not holds:
             raise ValueError(
@@ -877,7 +889,7 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
     such a field is none: every row of the node table drawn (``stems`` 0) and a number of the
     drawn vessels with which their rule says nothing, drawn pieces of more than 0.017 mm
     (``tree_piece``), a halo below ``side_tree_farthest`` or below what a crown of the deep
-    bed (:func:`_reach_of_the_crowns`), a corner of a vessel (:func:`_reach_of_the_corners`)
+    bed (:func:`_reach_of_the_crowns`), a corner of a vessel (:func:`_reach_of_the_corners`),
     or the lumen of a line reads, and a number of the trees, of their corners, of the lines of
     a bed, of the crowns or of the terminal ring with which nothing can be laid. What the
     meander of the drawn vessels does in one eye is for the plan of that eye to say."""
@@ -1542,14 +1554,15 @@ def _side_trees_of_the_box(build: _Build) -> _Build:
 
 def _stands(build: _Build, bed: int) -> beds.Mask:
     """Where a bed stands, as the bed above it asks: outside the margin of what the
-    bed may not enter, and where at least ``least_length`` is asked of it. In a field with
-    side trees the lines of a deeper bed begin a little farther out than that
-    (:func:`_outside_the_edge`), so an end that leaves the bed above in the strip between can
-    find no line there; it is removed with what is dead."""
+    bed may not enter, and where at least ``least_length`` is asked of it; and in a field with
+    side trees outside the inner edge of its lines (:func:`_outside_the_edge`), which begin
+    farther out than the bed."""
     of_box, least = _made(build.fields), build.params["least_length"]
+    edge = None if build.side_trees is None else _outside_the_edge(build, bed)
 
     def there(x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        return (of_box.barrier(bed, x, y)[0] <= 0.0) & (of_box.length(bed, x, y) >= least)
+        stands = (of_box.barrier(bed, x, y)[0] <= 0.0) & (of_box.length(bed, x, y) >= least)
+        return stands if edge is None else stands & (edge(x, y) > 0.0)
 
     return there
 
@@ -1912,7 +1925,7 @@ def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
         at,
         build.lumen,
         _line_rule(build.params),
-        outside=_edge_of_the_lines(build, _SUPERFICIAL),
+        outside=_outside_the_edge(build, _SUPERFICIAL),
         can_dive=_stands(build, _INTERMEDIATE),
         warp=of_box.warp_share,
     )
@@ -2007,7 +2020,9 @@ def _where_lines_stand(build: _Build, label: int) -> beds.Mask:
 
 def _outside_the_edge(build: _Build, label: int) -> beds.Field:
     """How far places lie outside the inner edge of the lines of a bed, mm, below 0 inside
-    it, whatever the box.
+    it, whatever the box. The lines of every bed are told it in every box: they lean round
+    the fovea far outside the edge (``line_around_mm``), and those of a deeper bed can begin
+    farther outside the edge of their bed than the rules of the fovea reach (``fields``).
 
     Of the superficial bed it is the inner edge of the bed as the fields have it. The lines of
     the intermediate bed begin ``middle_edge_farther`` outside the edge of theirs. Those of the
@@ -2029,17 +2044,6 @@ def _outside_the_edge(build: _Build, label: int) -> beds.Field:
         return outside(x, y) - (begins + p["deep_edge_rough"] * ragged(x, y))
 
     return beyond
-
-
-def _edge_of_the_lines(build: _Build, label: int) -> beds.Field | None:
-    """How far places lie outside the inner edge of the lines of a bed
-    (:func:`_outside_the_edge`), as its lines are told it. The lines of a deeper bed are told
-    it in every box: the parameters say how far outside the edge of their bed they begin, and
-    that can be farther than the rules of the fovea reach (``fields``). Those of the
-    superficial bed are not (None) in a box that does not apply these rules."""
-    if label == _SUPERFICIAL and not _made(build.fields).near_fovea:
-        return None
-    return _outside_the_edge(build, label)
 
 
 def _beyond_the_slope(build: _Build) -> beds.Mask:
@@ -2117,7 +2121,7 @@ def _deeper_bed_in_lines(
         standing,
         build.lumen,
         _line_rule(build.params, label),
-        outside=_edge_of_the_lines(build, label),
+        outside=_outside_the_edge(build, label),
         can_dive=below,
         warp=of_box.warp_share,
         rise=True,
@@ -2136,17 +2140,33 @@ def _intermediate_bed_in_lines(build: _Build, standing: beds.Places) -> None:
     """The intermediate bed of a field with side trees. Its lines run between the points at
     which it is fed, the hubs of the arterial pathways, and those at which it is drained; its
     arrivals say nothing of their direction. The bed goes up and down in its thickness by a
-    noise of the tissue of ``middle_level_um``."""
+    noise of the tissue of ``middle_level_um``, and its vessels are wider and narrower from
+    place to place by a factor whose logarithm is one of ``middle_patch_sd``, held between the
+    two ``middle_patch_lumens``."""
     p, kind_of = build.params, np.array([0, VEIN, ARTERY])
     level = _wave(build, "levels", p["middle_level_lengths"], _LEVELS_OF_THE_LINES)
+    patch = _wave(build, "patch", p["middle_patch_lengths"], _LUMENS_OF_THE_MIDDLE_LINES)
 
     def depth(x: np.ndarray, y: np.ndarray) -> np.ndarray:
         """The depth of the bed at places, with its ups and downs."""
         off = _UM * p["middle_level_um"] * level(x, y)
         return _made(build.fields).intermediate_depth_in_lines(x, y, off)
 
+    def wider(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """How many times as wide the vessels at places are."""
+        factor = np.exp(p["middle_patch_sd"] * patch(x, y))
+        return np.clip(factor, *p["middle_patch_lumens"])
+
     banks = _points_of_a_bed(build, _INTERMEDIATE, standing, kind_of[standing.what])
-    _deeper_bed_in_lines(build, _INTERMEDIATE, banks, standing, depth, _stands(build, _DEEP))
+    _deeper_bed_in_lines(
+        build,
+        _INTERMEDIATE,
+        banks,
+        standing,
+        depth,
+        _stands(build, _DEEP),
+        wider,
+    )
 
 
 def _intermediate_bed(build: _Build) -> _Build:
@@ -2371,12 +2391,15 @@ def _vessels_of_pathways(build: _Build) -> None:
     from the foot of the collecting venule to that place, or to the terminal where
     there is none, of ``v3`` capillary lumens, or of ``crown_venule`` in a field with side
     trees. Arterial: an arteriole from the terminal to the hub, and one from the hub, or from
-    the terminal where there is none, to every landing. A vessel is made only to a place to
+    the terminal where there is none, to every landing. In a field with side trees every one
+    of them has the share ``pathway_lumen`` of its lumen. A vessel is made only to a place to
     which a piece of its bed came; each has the pathway of its terminal and runs as its blood
     does.
     """
     p, half = build.params, 0.5 * build.lumen
-    up_from_the_foot = p["v3"] if build.side_trees is None else p["crown_venule"]
+    up_from_the_foot = p["v3"]
+    if build.side_trees is not None:
+        half, up_from_the_foot = half * p["pathway_lumen"], p["crown_venule"]
     of_row = _node_of_row(build)
     in_bed = {label: _made(build.beds[label]).place_node for label in (_INTERMEDIATE, _DEEP)}
 

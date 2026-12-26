@@ -13,7 +13,7 @@ and names. It holds no array and reads no file.
 
 ``PRESETS`` holds seven: AngioVue at 3 mm and at 6 mm (the HD pattern), Triton at 3 and
 6 mm, PLEX Elite at 3 and 6 mm, and PLEX Elite at 3 mm a second time, with numbers that
-were matched to published pictures and with six forms that the six others do not hold
+were matched to published pictures and with eight forms that the six others do not hold
 (``plex_3mm_matched``, below). Their order is fixed: the number of a preset is its place
 in ``PRESETS``.
 
@@ -69,18 +69,24 @@ rule is off: the law of one look (``look_law``, one of ``LOOK_LAWS``, with
 ``LOOKS_RULES``), a weight of the tail that rises with the calibre of the vessel
 (``tail_by_calibre_um``) and a scale of the static noise that grows with the tissue
 (``scale_per_um`` of a zone). Every preset holds the form with which its numbers were
-set: the log-normal law, one look more than the height of a lumen gives and one weight,
-and one scale at every thickness of a zone, but for ``plex_3mm_matched``: the scale of its
-outer zone grows, and that of its inner zone where ``noise.0.scale_per_um`` is above 0.
+set: the log-normal law, one look more than the height of a lumen gives, one weight, and
+one scale at every thickness of a zone, but for ``plex_3mm_matched``: the weight of its
+tails rises with the calibre, and the scale of its static noise grows with the tissue in
+both zones.
 
-Six more forms are fields with a default at which their rule is off. No preset holds
-one of them but ``plex_3mm_matched``, which has all six on:
+Eight more forms are fields with a default at which their rule is off. No preset holds
+one of them but ``plex_3mm_matched``, which has all eight on:
 
-- ``removal_loss``, a share, with ``removal_loss_power``: where a scan shows a vessel
-  above a slab from which the device removes projections, that slab loses so much of
-  itself with them, of its flow and of its static noise;
-- ``removal_grey``, a level in V, with ``removal_grey_power``: at the same places the
-  removal leaves so much of a grey, under the vessels of the slab and between them alike;
+- ``removal_loss``, a share: where a scan shows a vessel above a slab from which the
+  device removes projections, that slab loses so much of its own flow with them;
+- ``removal_grey``, a level in V: at the same places the removal leaves a grey, a faint
+  copy of what lies above, under the vessels of the slab and between them alike, by the
+  calibre of the vessel above where the weight of a tail goes by it;
+- ``removal_background``, a share and a length in um: the local background that a slab
+  from which the device removes projections loses in the place of those that the display
+  takes from every slab;
+- ``foot_grey``, a level in V and a length in um: where the venules that drain a bed rise
+  from a slab from which the device removes projections, that slab has a soft grey;
 - ``background_most`` of the display, a level in V: the local background is the mean of
   the picture held at that level;
 - ``background_wide`` of the display, a share and a length in um: beside its local
@@ -96,38 +102,39 @@ were set with. ``preset()`` takes another form without a word; the numbers besid
 then were not set for it. ``digest(preset)`` is one text for the state of a preset,
 forms and numbers, by which what was made for its pictures knows them again.
 
-**A preset that was matched to published pictures.** ``plex_3mm_matched`` is
-``plex_3mm`` with some of its numbers set anew and with the six forms above. The
-numbers were looked for outside this package, by searches over the settings of capillary
-beds and of a camera together: one on five published pictures of the superficial slab of
-the device, and one on four of its deep slab, all from the same five articles. The second
-set numbers of the two deeper beds and of the crowns, those of the deep slab (its gain, the
-outer noise zone, all of what the removal of projections does to it) and the looks that an
-A-scan sees; readers, AI vision models, chose the top of the deep slab after it, and more
-of the numbers of the beds. The beds are those that this package builds with side trees. So
-the numbers belong to these vessels as much as to the device, and are no measurement of
-it, which ``NOT_CLAIMED`` says of the preset. What the removal takes from the deep slab
-and what it leaves there was looked for on both pictures of one scan, the superficial and
-the deep one, in four of the articles: where the superficial one is bright the vessels of
-the deep one are dimmer, and the gaps between them are grey. The drift of the eye was read
-on the superficial pictures, on their rows against each other. What pictures of the
+**A preset that was matched to published pictures.** ``plex_3mm_matched`` is ``plex_3mm``
+with some of its numbers set anew and with the eight forms above. The numbers were looked
+for outside this package, by searches over the settings of capillary beds and of a camera
+together: one on five published pictures of the superficial slab of the device, and one on
+four of its deep slab, all from the same five articles. The second set the looks that an
+A-scan sees and, of the deep slab, its gain, the background that it loses and how its
+noise grows with the tissue and is alike between neighbouring A-scans. Readers, AI vision
+models, chose in rounds in which they put versions of the same eyes in the order of their
+likeness to the published pictures: where the two slabs are cut, how alike the speckle of
+neighbouring A-scans is and the noise of the inner zone, and some of the numbers of the
+beds. A comparison of both pictures of one scan, the superficial and the deep one, in four
+of the articles set what the removal of projections takes from the deep slab and what it
+leaves there, the grey about the feet of the venules, and how strong the noise of the
+outer zone is: where the superficial picture is bright the vessels of the deep one are
+dimmer, and the gaps between them are grey. The beds are those that this package builds
+with side trees. So the numbers belong to these vessels as much as to the device, and are
+no measurement of it, which ``NOT_CLAIMED`` says of the preset. The drift of the eye was
+read on the superficial pictures, on their rows against each other. What pictures of the
 preset measure beside the published ones, and what readers made of them, is in
 ``docs/validation.md``, section 7.9. The numbers of the preset stand in one table
 (``_SET_ANEW``), and every other number of it is that of ``plex_3mm`` and says so.
 
 **Two slabs without one border.** In the six other presets the deep slab begins where the
 superficial one ends. In ``plex_3mm_matched`` it does not. Its superficial slab ends by a
-border of the layers, so far above ``IPL_INL`` that next to nothing of the intermediate
-bed is in it, and its inner noise zone ends there as well. Its deep slab begins beside the
-published rule of the device, a little above ``ZEISS_IPL``, and with it its outer noise
-zone. At the fovea that lies deeper in the layer model of this package: the tissue between
-is in neither slab, with about half of the intermediate bed, and in neither zone. On and about
-the nerve head it lies less deep, because ``IPL_INL`` goes down with the whole of the thick
-nerve fibre layer there and ``ZEISS_IPL`` with 0.7 of it: the two slabs overlap, both show
-what lies in both, and so do the two zones. ``docs/model.md``, section 13.10, has how much
-lies between them and how far they overlap. ``all`` and ``retina`` are cut as those of
-``plex_3mm`` are and hold it all; tissue that is in neither zone brings them no noise of its
-own.
+border of the layers, a little below ``IPL_INL``, so that it holds more than half of the
+length of the intermediate bed beside the superficial one, and its inner noise zone ends
+there as well. Its deep slab begins above the published rule of the device, 45 um above
+``ZEISS_IPL``, and with it its outer noise zone, so that it holds nearly all of the
+intermediate bed beside the deep one. Within about 0.8 mm of the fovea tissue lies between
+the two that neither shows; farther out they overlap, and both show about half of the
+intermediate bed. ``docs/model.md``, section 13.10, has how much of each bed either holds.
+``all`` and ``retina`` are cut as those of ``plex_3mm`` are and hold it all; tissue that is in
+neither zone brings them no noise of its own.
 
 **What a preset brings to the randomiser.** The scans of a preset are drawn by
 :mod:`~vivarium_eye_vessels.octa.randomise` with the numbers of that module. A preset
@@ -185,6 +192,8 @@ _NOT_BELOW_0 = (
     "scale_per_um",
     "background_most",
     "background_wide",
+    "removal_background",
+    "foot_grey",
     "drift_um",
 )
 # No Gaussian filter of the instrument has a sigma of more pixels of its grid than this:
@@ -201,9 +210,8 @@ _RANGES: dict[str, tuple[float, float]] = {
     "drift_even": (0.0, _MOST_SIGMA_PX),
     "drift_back": (0.0, 1.0),
 }
-# The numbers of the forms by which something is divided or raised: those of the gaps of
-# thin vessels, and the powers of what the removal of projections takes and leaves.
-_ABOVE_0 = ("looks", "power", "soft", "removal_loss_power", "removal_grey_power")
+# The numbers of the gaps of thin vessels by which something is divided or raised.
+_ABOVE_0 = ("looks", "power", "soft")
 # The most pairs of repeats whose mean one look of the Weibull law can be.
 _MOST_PAIRS = 3
 # The overlap constant of Su 2016, Table 2: its value up to a sampling step (um), its
@@ -440,18 +448,24 @@ class Preset:
     between scans of a gain before the display, as the standard deviation of its
     logarithm.
 
-    Three forms stand last, each off unless it is given. ``gaps`` says where a thin
+    Five forms stand last, each off unless it is given. ``gaps`` says where a thin
     vessel shows no flow because no red cell passed in any of its looks (:class:`Gaps`;
-    None, the default: nowhere). ``removal_loss`` is the share of itself, of its flow
-    and of its static noise, that a slab from which the device removes projections loses
-    to that removal where the scan shows the plateau of a wide vessel above it (0, the
-    default: none). Where the scan shows a share a of that plateau, the slab loses the
-    loss times a to the power ``removal_loss_power`` (1, the default: in proportion).
-    ``removal_grey`` is the level, in V, of the grey that the removal leaves in such a
-    slab under the plateau of a wide vessel, under the vessels of the slab and between
-    them alike (0, the default: none), and ``removal_grey_power`` the power of a with
-    which it goes. A loss and a grey outside 0 to 1 and a power that is not above 0 are
-    refused; a power beside a 0 is not read. Three more forms are fields of the records
+    None, the default: nowhere). ``removal_loss`` is the share of its own flow that a slab
+    from which the device removes projections loses to that removal where the scan shows
+    the plateau of a wide vessel above it, and of a dimmer one in proportion (0, the
+    default: none). ``removal_grey`` is the level, in V, of the grey that the removal
+    leaves in such a slab under the plateau of a wide vessel, and elsewhere in proportion
+    to what the scan shows of the vessels above, each times the weight of its tail over
+    that of a vessel of 35 um where ``tail_by_calibre_um`` is above 0 (0, the default:
+    none). A loss and a grey
+    outside 0 to 1 are refused. ``removal_background`` is a share and a sigma
+    in um: with a share above 0 a slab from which the device removes projections loses,
+    once they are removed, that share of its mean over that reach, and neither the
+    ``local_background`` nor the ``background_wide`` of the display (0 and 0, the default:
+    it loses those two, as every slab does). ``foot_grey`` is a level in V and a sigma in um:
+    with a level above 0, which takes a sigma above 0, such a slab has a grey of that level
+    about the foot of every venule that rises from it, under a Gaussian of that sigma (0 and
+    0, the default: none). Three more forms are fields of the records
     inside a preset: the drift of the eye of the :class:`Motion` (``drift_um``,
     ``drift_even``, ``drift_back``), and ``background_most`` and ``background_wide`` of
     the :class:`Display`.
@@ -493,12 +507,17 @@ class Preset:
     display_gain_sd: float
     gaps: Gaps | None = None
     removal_loss: float = 0.0
-    removal_loss_power: float = 1.0
     removal_grey: float = 0.0
-    removal_grey_power: float = 1.0
+    removal_background: tuple[float, float] = (0.0, 0.0)
+    foot_grey: tuple[float, float] = (0.0, 0.0)
 
     def __post_init__(self) -> None:
         _settle(self)
+        if self.foot_grey[0] > 0 and self.foot_grey[1] == 0:
+            raise ValueError(
+                "Field 'foot_grey' of a Preset takes a sigma above 0 beside a level above "
+                f"0; got {self.foot_grey!r}."
+            )
 
 
 class _Slabs(dict[str, SlabRule]):
@@ -569,28 +588,30 @@ FORMS: dict[str, Form] = {
     ),
     "removal_loss": Form(
         "removal_loss",
-        "is the share of itself, of its flow and of its static noise, that a slab loses to "
-        "the removal of projections where the scan shows a wide vessel above it, and less "
-        "under a dimmer one",
+        "is the share of its own flow that a slab loses to the removal of projections where "
+        "the scan shows a wide vessel above it, and less under a dimmer one",
         0.0,
-    ),
-    "removal_loss_power": Form(
-        "removal_loss_power",
-        "is the power with which that loss goes by the brightness of the vessel above (1: "
-        "in proportion)",
-        1.0,
     ),
     "removal_grey": Form(
         "removal_grey",
         "is the level in V of a grey that the removal of projections leaves in a slab where "
-        "the scan shows a wide vessel above it, under the vessels of the slab and between "
-        "them alike, and less under a dimmer one",
+        "the scan shows a wide vessel above it, a faint copy of what lies above, under the "
+        "vessels of the slab and between them alike, and fainter for a thinner vessel where "
+        "the weight of a tail goes by the calibre",
         0.0,
     ),
-    "removal_grey_power": Form(
-        "removal_grey_power",
-        "is the power with which that grey goes by the brightness of the vessel above",
-        1.0,
+    "removal_background": Form(
+        "removal_background",
+        "is a share of its mean over a reach that a slab from which the device removes "
+        "projections loses in the place of the backgrounds that the display takes from "
+        "every slab",
+        (0.0, 0.0),
+    ),
+    "foot_grey": Form(
+        "foot_grey",
+        "is the level in V, and the sigma in um, of a soft grey that a slab from which the "
+        "device removes projections has about the foot of every venule that rises from it",
+        (0.0, 0.0),
     ),
     "background_most": Form(
         "display.background_most",
@@ -664,9 +685,10 @@ def _settle(record: Any) -> None:
     family, of a law of a look, of a rule of the looks), a number of pairs of a look
     other than 1, 2 or 3, a number below 0 for the inset of a lumen, for the length by
     which the weight of a tail rises, for the growth of a noise scale, for the level at
-    which a local background holds its picture, for the wide background and for the step
-    of a drift, and a number of the other forms that lies outside its range (``_RANGES``,
-    ``_ABOVE_0``).
+    which a local background holds its picture, for the wide background, for that of a slab
+    without its projections, for the grey about a foot and for the step of a drift, and a
+    number of the other forms
+    that lies outside its range (``_RANGES``, ``_ABOVE_0``).
     """
     owner = type(record).__name__
     for name, kind in _kinds(type(record)).items():
@@ -1949,37 +1971,41 @@ _row(
 # holds and plex_3mm does not, by their places. This is the one table of its numbers:
 # every other number of it is that of plex_3mm. They are numbers of the two searches that
 # the entries below name, to three digits, but for those that no search looked for (the soft
-# edge of the gaps and the offsets of rows), for the cut of the superficial slab, for the
-# top of the deep one, which readers chose, and for the drift of the eye. Two of its places
-# are one number each time: where the superficial slab ends the inner noise zone does, and
-# where the deep slab begins the outer one does.
+# edge of the gaps and the offsets of rows), for those that readers chose (the cut of either
+# slab, the likeness of the speckle of neighbouring A-scans, the noise of the inner zone), for
+# those that a comparison of pairs of pictures set (what the removal takes from the deep slab
+# and what it leaves there, the grey about the feet of the venules, how strong the noise of
+# the outer zone is), and for the drift of the eye. Two of its places are one number each
+# time: where the superficial slab ends the inner noise zone does, and where the deep slab
+# begins the outer one does.
 _SET_ANEW: dict[str, Any] = {
     "beam_fwhm_um": 12.3,
-    "overlap_b": 0.511,
+    "overlap_b": 0.7,
     "speckle_cv": 0.395,
-    "speckle_corr": 0.857,
+    "speckle_corr": 0.7,
     "looks_max": 12.0,
-    "removal_residue": 0.064,
-    "removal_loss": 0.701,
-    "removal_loss_power": 2.06,
-    "removal_grey": 0.141,
-    "removal_grey_power": 8.7,
+    "tail_by_calibre_um": 80.0,
+    "removal_residue": 0.0,
+    "removal_loss": 0.47,
+    "removal_grey": 0.065,
+    "removal_background": (0.831, 14.0),
+    "foot_grey": (0.021, 90.0),
     "smooth_px": 0.571,
-    "slabs.superficial.bottom": ("IPL_INL", -18.0),
-    "slabs.deep.top": ("ZEISS_IPL", -24.0),
-    "slabs.deep.gain": 0.923,
-    "noise.0.bottom": ("IPL_INL", -18.0),
-    "noise.0.scale": 0.0271,
-    "noise.0.offset": 0.0345,
+    "slabs.superficial.bottom": ("IPL_INL", 2.0),
+    "slabs.deep.top": ("ZEISS_IPL", -45.0),
+    "slabs.deep.gain": 0.893,
+    "noise.0.bottom": ("IPL_INL", 2.0),
+    "noise.0.scale": 0.004,
+    "noise.0.offset": 0.042,
     "noise.0.corr_fast_px": 0.803,
     "noise.0.corr_slow_px": 0.619,
-    "noise.0.scale_per_um": 0.0328,
-    "noise.1.top": ("ZEISS_IPL", -24.0),
-    "noise.1.scale": 0.0212,
-    "noise.1.offset": -0.0018,
-    "noise.1.corr_fast_px": 0.711,
-    "noise.1.corr_slow_px": 0.532,
-    "noise.1.scale_per_um": 0.0157,
+    "noise.0.scale_per_um": 0.19,
+    "noise.1.top": ("ZEISS_IPL", -45.0),
+    "noise.1.scale": 0.0105,
+    "noise.1.offset": 0.00344,
+    "noise.1.corr_fast_px": 0.798,
+    "noise.1.corr_slow_px": 0.603,
+    "noise.1.scale_per_um": 0.02,
     "motion.drift_um": 1.7,
     "motion.drift_even": 0.0,
     "motion.drift_back": 0.02,
@@ -2014,130 +2040,249 @@ _BY_THE_SEARCH = (
 )
 _BY_THE_DEEP_SEARCH = (
     "Experiment: a search over the settings of bed and camera together, on pictures of the "
-    f"deep slab. Data: {_PUBLISHED}: {_NUMBERS_ALONE}. Statistic: the greys, the grain of "
-    "the dark centre, the lines and the small trees, the patches of 0.06 to 0.24 mm, and "
-    "what the deep picture shows where the superficial one is bright, of four published "
-    "pairs of pictures of PLEX Elite 9000 at 3 x 3 mm, the superficial and the deep one of "
-    "one scan each, from these articles but that of Kawai et al."
+    f"deep slab. Data: {_PUBLISHED}: {_NUMBERS_ALONE}. Statistic: some 250 numbers of the "
+    "greys, of the texture between 0.026 and 0.16 mm, of the grain of the dark centre and "
+    "its directions, of the brightness and the lines by their distance from the rim of that "
+    "centre and of the ground between the vessels, also against the superficial picture, of "
+    "four published pairs of pictures of PLEX Elite 9000 at 3 x 3 mm, the superficial and "
+    "the deep one of one scan each, from these articles but that of Kawai et al."
 )
+# What readers did who chose a number: the words before and behind what they were shown.
+_READERS = (
+    "Experiment: four AI vision models put versions of the {slab} picture of each of three "
+    "eyes of the model, which differ in {what}, in the order of their likeness to published "
+    f"pictures of that slab, made outside this package. Data: {_PUBLISHED}: {_NUMBERS_ALONE}. "
+    "Statistic: {found}."
+)
+
+
+def _by_readers(slab: str, what: str, found: str) -> str:
+    """The end of an entry of a number that readers chose: what they put in order, beside
+    which pictures, and what they put before what."""
+    return _READERS.format(slab=slab, what=what, found=found)
+
+
 # The places of the table whose numbers are of the search on deep pictures, by the
 # beginnings of their names.
 _OF_THE_DEEP_SEARCH = ("looks_max", "removal_", "slabs.deep.", "noise.1.")
-# What was read on the pairs before what the removal of projections takes from a deep slab
-# and what it leaves there were looked for, and what pictures of the model gave beside it.
-# The numbers of the preset stand in the table alone: those that are given here are of the
-# pictures that were made, and stay what they are when the table is set anew.
+# The numbers of the speckle that readers chose. The two were found apart: along a row the
+# speckle was much more alike than across the rows.
+_ALIKE = _by_readers(
+    "superficial",
+    "how alike the speckle of neighbouring A-scans is, along the rows and across them",
+    "0.7 for both came before the numbers of the search, 0.857 and 0.511, in ten of twelve "
+    "orders and, in a second round, in nine of twelve. What asked for it was counted on deep "
+    "pictures: stretches of 0.06 mm that are brighter than 2.2 times the mean of the picture, "
+    "a mm^2, are 1.31 times as many along the rows as in the other directions in four "
+    "published pictures, 1.7 times with the numbers of the search and 1.38 with 0.6 for both",
+)
+_OF_THE_SPECKLE = {
+    "speckle_corr": (
+        "E: start value. How alike the speckle of neighbouring A-scans of a row is, set anew "
+        "together with the constant by which it is alike across the rows (overlap_b), so "
+        f"that a picture has fewer bright bars along its rows. {_ALIKE}"
+    ),
+    "overlap_b": (
+        "E: start value. The constant of the overlap law, by which the speckle of "
+        "neighbouring rows is alike, set anew together with its likeness along a row "
+        f"(speckle_corr), so that a picture has fewer bright bars along its rows. {_ALIKE}"
+    ),
+}
+# The static noise of the inner zone, which readers chose once the superficial slab ended
+# deeper than it did in the search.
+_GRAINS = (
+    "What asks for it was counted on the dark centre of superficial pictures: the spread of "
+    "its greys over the mean grey of the tissue is 0.147 to 0.169 in four published pictures, "
+    "0.193 to 0.264 in nine eyes of the model with the noise of the search, whose slab had "
+    "ended 20 um less deep and was so much thinner there, and 0.147 in the mean of the same "
+    "eyes with this noise (0.096 to 0.244). "
+    + _by_readers(
+        "superficial",
+        "the static noise, as squares of 1.5 mm about the dark centre",
+        "this noise came first in 23 of 24 orders of two rounds, before the noise of the search "
+        "with either cut and before six others that were stronger, among them one that is alike "
+        "at every thickness, or weaker. Of those that were tried the grain came the later the "
+        "stronger it was, but for the weakest, which came behind this one in eleven of twelve",
+    )
+)
+_OF_THE_GRAIN = {
+    "noise.0.scale": (
+        "E: start value. The scale of the static noise of the inner zone, in V, where a slab "
+        f"holds next to nothing of the zone. {_GRAINS}"
+    ),
+    "noise.0.offset": (
+        f"E: start value. The offset of the static noise of the inner zone, in V. {_GRAINS}"
+    ),
+    "noise.0.scale_per_um": (
+        "E: start value. With it above 0 the noise of the inner zone grows with the tissue of "
+        "the zone that a slab holds; 0 is one scale at every thickness. That is an option of "
+        f"the record, and no law of the instrument. {_GRAINS}"
+    ),
+}
+# What was counted on the pairs of published pictures, the superficial and the deep one of one
+# scan each, for what the removal of projections takes from the deep slab and what it leaves
+# there, and what nine eyes of the model give beside it. The numbers of the preset stand in
+# the table alone: those that are given here are of the pictures that were made, and stay
+# what they are when the table is set anew.
+_PAIRS = (
+    "the pairs of pictures, the superficial and the deep one of one scan each, of Sacconi et "
+    "al. 2020, Singer et al. 2020, Terheyden et al. 2020 and Zheng et al. 2026"
+)
+_BY_THE_PAIRS = (
+    "Experiment: a comparison of the deep picture, and of the pair, by 45 numbers: the grey "
+    "between the vessels and its spread, the same beside gathering places, the greys at seven "
+    "steps of the brightness of the superficial picture and inside its wide vessels, how "
+    "alike the fine structure of the two pictures is, and the grain of the dark centre; on "
+    f"nine eyes of the model with side trees. Data: {_PUBLISHED}, of which {_PAIRS}: "
+    f"{_NUMBERS_ALONE}. Statistic: the difference of the means over the spread of the four "
+    "pairs, taken as 0.05 of their mean and 0.01 more at the least, which with the numbers of "
+    "this preset is below 1.7 for every one of the 45."
+)
 _ON_THE_PAIRS = {
     "removal_loss": (
-        "The share of itself that the deep slab loses where the superficial one shows the "
-        "plateau of a wide vessel, its vessels and its ground alike. What asks for it was "
-        "read on both pictures of one scan, for a scan of each of the articles below but "
-        "that of Kawai et al.: the 97th percentile of the deep picture over its mean, at the "
-        "places at which the superficial one has one of seven steps of its brightness, from "
-        "below 0.05 of its 99.5th percentile to above 0.8 of it: 4.42, 4.17, 3.97, 3.78, "
-        "3.58, 3.29 and 2.54 in the mean of the pairs of Sacconi et al., Singer et al. and "
-        "Terheyden et al., which differ by 0.1 to 0.2 at a step; 3.7 to 3.8 at every step in "
-        "pictures of four eyes of the model without a loss, and 4.17, 4.06, 3.85, 3.63, "
-        "3.42, 3.12 and 2.55 in those with a loss of 0.5 in proportion to that brightness. "
-        "In the fourth pair, that of Zheng et al., the fall is another: from the first step "
-        "to the last the 90th percentile falls to 0.88 of itself, where it falls to 0.56, "
-        "0.57 and 0.62 in the three. And the grain of the dark centre of the deep picture "
-        "over the white of the picture: 0.064 at the rim of that centre and 0.082 in its "
-        "middle in the published pictures (medians of the four), 0.072 and 0.059 without a "
-        "loss, and 0.068 and 0.076 with that of 0.5. So it is what pictures of one device "
-        "show, and no finding on what the device does: that it subtracts a share of the slab "
-        "above, that a vessel shades what lies under it or that its removal rejects what it "
-        "cannot tell from a tail would each look so, and which of them it is has not been "
-        "measured. "
-    ),
-    "removal_loss_power": (
-        "The power with which that loss goes by the brightness of the vessel above: 1 is a "
-        "loss in proportion, and with a greater one the deep slab keeps more of itself "
-        "under a vessel that is less bright than a wide one. With a loss in proportion the "
-        "search came less near to the published numbers. "
+        "The share of its flow that the deep slab loses where the superficial one shows the "
+        "plateau of a wide vessel, and in proportion to what that one shows elsewhere. What "
+        "asks for it is the 97th percentile of the deep picture over its mean, at the places "
+        "at which the superficial one has one of seven steps of its brightness, from below "
+        "0.05 of its 99.5th percentile to above 0.8 of it: 4.13, 3.93, 3.75, 3.60, 3.46, "
+        "3.24 and 2.65 in the mean of the four pairs, 4.19, 4.04, 3.83, 3.67, 3.61, 3.51 and "
+        "3.01 in that of the nine eyes, and 3.74, 3.80, 3.82, 3.87, 3.96, 4.16 and 4.29 "
+        "without the loss. The static noise of the slab loses nothing: with "
+        "a noise that is lost as well, a smooth band without grain stands in the deep "
+        "picture where a wide vessel lies above. It is what pictures of one device show, and "
+        "no finding on what the device does: that it subtracts a share of the slab above, "
+        "that a vessel shades what lies under it or that its removal rejects what it cannot "
+        "tell from a tail would each look so, and which of them it is has not been measured. "
     ),
     "removal_grey": (
-        "The level, in V, of the grey that the removal leaves in the deep slab where the "
-        "superficial one shows the plateau of a wide vessel, under the vessels of the deep "
-        "slab and between them alike. What asks for it was read on the same four pairs: at "
-        "five steps of the brightness of the superficial picture under a Gaussian of 18 um, "
-        "over its 99.5th percentile (below 0.15, 0.3, 0.5 and 0.75, and above), the 40th "
-        "percentile of the deep picture over its mean is 0.20, 0.16, 0.29, 0.43 and 0.54 "
-        "(Sacconi et al.), 0.11, 0.17, 0.25, 0.37 and 0.48 (Singer et al.), 0.13, 0.18, "
-        "0.29, 0.43 and 0.56 (Terheyden et al.) and 0.29, 0.30, 0.37, 0.43 and 0.44 (Zheng "
-        "et al.), and the share of its pixels that are black falls from about 0.3 to 0.1. "
-        "Pictures of nine eyes of the model with a loss and without a grey go the other way: "
-        "0.27, 0.30, 0.29, 0.27 and 0.18, and black from 0.21 to 0.25. Without a grey the "
-        "search came less near to the published numbers. What in the device leaves a grey "
-        "there has not been measured. "
+        "How bright a faint copy of the vessels above the removal leaves in the deep slab, in "
+        "V, where the superficial one shows a vessel of 35 um with V: with the grain that "
+        "these vessels have there, in proportion to what they show and fainter for a thinner "
+        "one, as the tails are (tail_by_calibre_um). What asks for it is the 40th percentile "
+        "of the deep picture over its mean at the seven steps of the entry of the loss: 0.20, "
+        "0.31, 0.35, 0.37, 0.39, 0.39 and 0.39 in the mean of the four pairs, 0.28, 0.32, "
+        "0.35, 0.34, 0.32, 0.30 and 0.35 in that of the nine eyes, and 0.18 at the last step "
+        "without the copy. A search had returned a grey of 0.28 V by the power 5.77 of that "
+        "brightness, held at the plateau: such a grey is a flat band, and eight of eight "
+        "readers of two blind tests named flat bands of the vessels above as a mark of the "
+        "simulated pictures. What in the device leaves a copy there has not been measured. "
     ),
-    "removal_grey_power": (
-        "The power with which that grey goes by the brightness of the vessel above: with a "
-        "great one it stands only where that vessel is at its plateau. What asks for it was "
-        "read where the superficial picture shows the inside of a wide vessel (above 0.62 "
-        "under a Gaussian of 15 um): there the deep pictures of Sacconi et al., Singer et "
-        "al. and Terheyden et al. have 0.19, 0.52, 0.90, 1.38 and 2.07 times their mean at "
-        "the 20th, 40th, 60th, 80th and 95th percentile, and 0.57 of the fine structure that "
-        "they have elsewhere; pictures of nine eyes of the model with a loss of 0.70 by the "
-        "power 2.2 and a grey of 0.149 V by the power 10.8 have 0.19, 0.45, 0.90, 1.40 and "
-        "2.00, and 0.62 of the fine structure. A smooth grey that begins at a threshold "
-        "gives such percentiles as well, so they do not decide between the two. "
+    "tail_by_calibre_um": (
+        "How fast the weight of the tail of a vessel, and with it the copy that the removal "
+        "leaves of the vessel, rises with its calibre, um. What asks for it is how alike the "
+        "fine structure of the two pictures is in the dark centre of the deep one, as the "
+        "correlation of their greys between two blurs, where the superficial one shows "
+        "vessels: 0.05 (-0.02 to 0.09) in the four pairs, 0.08 (0.05 to 0.14) in the nine "
+        "eyes, and 0.30 (0.26 to 0.36) with one weight for every vessel, with which the "
+        "capillaries of the superficial picture stand in that dark centre. So a thin vessel "
+        "leaves less behind than a wide one; by which law, and with which length, these "
+        "pictures do not tell. "
     ),
+    "removal_residue": (
+        "Nothing is left of the tails of the vessels above. A search had returned 0.112. What "
+        "is left of a tail where it lies above the noise has no speckle beside it, and stands "
+        "in the dark centre as thin smooth lines, which readers of two blind tests named as a "
+        "mark of the simulated pictures; the published ones have grain alone there. "
+    ),
+    "noise.1.scale": (
+        "The scale of the static noise of the outer zone, V, 0.7 of what a search had "
+        "returned, since this noise loses nothing any more to the removal of projections. "
+        "What asks for it is the grain of the dark centre of the deep picture over its mean "
+        "grey: 0.124 (0.102 to 0.138) in the four pairs and 0.111 in the mean of the nine "
+        "eyes. "
+    ),
+    "noise.1.offset": (
+        "The offset of the static noise of the outer zone, V, 0.7 of what a search had "
+        "returned, as its scale. What asks for it is the grey of the dark centre of the deep "
+        "picture over its mean: 0.187 (0.153 to 0.231) in the four pairs and 0.173 in the "
+        "mean of the nine eyes. "
+    ),
+    "foot_grey": (
+        "The level, V, and the sigma, um, of a soft grey about every place at which a venule "
+        "between the beds comes down into the deep slab, which stands for the haze of the "
+        "capillaries that gather there and are finer than an A-scan. What asks for it is the "
+        "grey between the vessels at the ten places of a deep picture at which lines gather "
+        "most, over that of the field: 1.57, 1.36 and 1.11 within 40 um, at 40 to 80 and at "
+        "80 to 120 um in the mean of the four pairs, 1.59, 1.40 and 1.20 in that of the nine "
+        "eyes, and 1.31, 1.18 and 1.05 without this grey. "
+    ),
+}
+_CHOSEN_BY_THE_PAIRS = {
+    place: f"E: start value. {found}{_BY_THE_PAIRS}" for place, found in _ON_THE_PAIRS.items()
 }
 # What is to be said of a number of the table beside its search.
 _HELD_IN_THE_SEARCH = "The search held this number where it is and did not look for another. "
 _BESIDE_THE_SEARCH = {
-    **_ON_THE_PAIRS,
     "display.row_offset_removal": (
         "The search held this number at 0 and did not look for another: its camera took no "
         "offsets of rows away. "
     ),
     "gaps.soft": _HELD_IN_THE_SEARCH,
-    **{
-        f"noise.{number}.scale_per_um": (
-            f"With it above 0 the noise of the {zone} zone grows with the tissue of the zone "
-            "that a slab holds; 0 is one scale at every thickness. That is an option of the "
-            "record, and no law of the instrument. "
-        )
-        for number, zone in enumerate(("inner", "outer"))
-    },
+    "removal_background": (
+        "The share of its mean under a Gaussian that the deep slab loses once the projections "
+        "are removed, and the sigma of that, um, in the place of the two backgrounds that the "
+        "display takes from every slab. With those the search did not come near to the grain "
+        "of the dark centre and to the ground between the vessels at once. That a device "
+        "treats its slabs differently is assumed. "
+    ),
+    "slabs.deep.gain": (
+        "The search returned 0.968. Since then the lines of the deep bed are 1.08 times as "
+        "wide, and the gain is lower by as much, so that the slab shows its vessels as bright "
+        "as it did. "
+    ),
+    "noise.1.scale_per_um": (
+        "With it above 0 the noise of the outer zone grows with the tissue of the zone that a "
+        "slab holds; 0 is one scale at every thickness. That is an option of the record, and "
+        "no law of the instrument. "
+    ),
 }
 # The cut of the superficial slab, the top of the deep one, and the bounds of the noise zones
 # that follow from the two.
 _OF_THE_CUT = {
     "slabs.superficial.bottom": (
-        "E: start value. The superficial slab ends above the border of the inner plexiform "
-        "and the inner nuclear layer, by an offset at which it holds all of the superficial "
-        "bed of an eye with side trees and next to nothing of the intermediate one "
+        "E: start value. The superficial slab ends a little below the border of the inner "
+        "plexiform and the inner nuclear layer, by an offset at which it holds all of the "
+        "superficial bed of an eye with side trees and more than half of the intermediate one "
         "(docs/model.md, section 13.10, has how much it holds with other offsets). "
         "By the published rule of the device (ZEISS_IPL), by which plex_3mm cuts, it would "
         "end far below that border in the layer model of this package, with the "
-        "intermediate bed and, beside the dark centre, the deep one in it. Experiment: "
-        "pictures of nine eyes with side trees, cut by that rule, and of two such eyes with "
-        f"the superficial bed alone, made outside this package. Data: {_PUBLISHED}: "
-        f"{_NUMBERS_ALONE}. Statistic: closed dark cells beside the edge of the dark centre, "
-        "a mm of that edge, in the three strips of 0.1 mm outside it: 5.9, 7.8 and 10.7 in "
-        "four of the published pictures of the superficial slab, 11.8, 16.7 and 18.2 in the "
-        "nine eyes, and 8.6, 9.9 and 8.8 in the two with the superficial bed alone. So the "
-        "cut is what the published pictures ask for under the layer model of this package, "
+        "intermediate bed and, beside the dark centre, the deep one in it. Closed dark cells "
+        "beside the edge of the dark centre, a mm of that edge, in the three strips of 0.1 mm "
+        "outside it: 5.9, 7.8 and 10.7 in four of the published pictures of the superficial "
+        "slab, 11.8, 16.7 and 18.2 in nine eyes with side trees cut by that rule, and 8.6, "
+        "9.9 and 8.8 in two such eyes with the superficial bed alone. So a cut near that "
+        "border is what the published pictures ask for under the layer model of this package, "
         "and no finding on the software of the device. Whether the model has its layers too "
-        "thin or the device cuts otherwise than by the published rule is not known."
+        "thin or the device cuts otherwise than by the published rule is not known. "
+        + _by_readers(
+            "superficial",
+            "where the slab ends",
+            "2 um below that border came before 18 um above it, where this preset had ended "
+            "it, in eleven of twelve orders in each of two rounds, before 8 um above it in "
+            "eleven of twelve and before 12 um below it in seven of twelve",
+        )
     ),
     "slabs.deep.top": (
-        "E: start value. The deep slab begins beside the published rule of the device "
-        "(ZEISS_IPL), by an offset that was chosen after a search, which had returned 19.6 "
-        "um. Experiment: four AI vision models put six versions of the dark centre of each "
-        "of three eyes of the model in the order of their likeness to published pictures of "
-        f"the deep slab, made outside this package. Data: {_PUBLISHED}: {_NUMBERS_ALONE}. "
-        "Statistic: 24 um came before 19.6 um in twelve of twelve orders, before 28 and "
-        "before 36 um in nine, beside four published pictures of the deep slab, from these "
-        "articles but that of Kawai et al. That was on the dark centre alone; on the whole "
-        "picture 19.6 um had come before 24 um in two rounds of three. The gain, the noise "
-        "and the removal of this slab are those that were found with 19.6 um. Two other tops "
-        "were seen to be wrong: at the border of the inner plexiform and the inner nuclear "
-        "layer the intermediate bed crossed the deep one in the picture and hid its small "
-        "trees, and from 14 to 26 um below that border the rim of the dark centre was a hard "
-        "step."
+        "E: start value. The deep slab begins above the published rule of the device "
+        "(ZEISS_IPL), by an offset at which it holds nearly all of the intermediate bed "
+        "farther than 0.8 mm from the fovea. A search had returned 29.9 um. With that the "
+        "slab held more of the intermediate bed the farther from the fovea, and its picture "
+        "grew brighter towards the corners: the mean grey at 1.5 to 1.75 mm from the fovea, "
+        "over that at 0.9 to 1.2 mm, is 0.87 to 1.12 in the four published pictures of the "
+        "deep slab, 1.12 to 1.22 in three eyes of the model cut 29.9 um above that rule and "
+        "1.05 to 1.16 with 45 um. "
+        + _by_readers(
+            "deep",
+            "where the slab begins",
+            "45 um above the rule, with an intermediate bed of 0.9 of the lumen, came before "
+            "29.9 um in eight of twelve orders",
+        )
+        + " What the preset has of that search, the background of this slab, its gain, how its "
+        "noise grows with the tissue and is alike between neighbouring A-scans and the most "
+        "looks of an A-scan, was found with 29.9 um. At the "
+        "border of the inner plexiform and the inner nuclear layer itself, in an earlier trial "
+        "with an intermediate bed of full lumen, that bed crossed the deep one in the picture "
+        "and hid its small trees."
     ),
     "noise.0.bottom": (
         "D: the end of the superficial slab of this preset: static noise is drawn once for "
@@ -2170,12 +2315,13 @@ _OF_THE_DRIFT = {
         "last search over the settings of the camera. The pictures were read as they stand, "
         "at 300 x 300 pixels, the size of a printed figure. Pictures of this preset come "
         "nearer to those numbers when they are sent through that size, resized to 1,024, "
-        "then to 333 and then to 300 pixels, but for the second along the rows: 0.073 and "
-        "0.095, and 0.103, 0.147, 0.135, 0.124 and 0.120. "
-        "As they are exported they give 0.112 and 0.083, and 0.147, 0.172, 0.160, 0.148 and "
-        "0.147 (16 nominal scans without an event, of four eyes with side trees; without "
-        "the drift such scans give 0.03 to 0.06). So across the rows they lie farther aside "
-        "than the published ones in either way. The fifth picture, that of Kawai et al. "
+        "then to 333 and then to 300 pixels, but for the second along the rows: 0.074 and "
+        "0.097, and 0.101, 0.142, 0.125, 0.115 and 0.114. "
+        "As they are exported they give 0.112 and 0.083, and 0.143, 0.168, 0.151, 0.141 and "
+        "0.143 (16 nominal scans without an event, of four eyes with side trees; without "
+        "the drift such scans give 0.03 to 0.05). So across the rows they lie as far aside as "
+        "the published ones in the one way, to 0.021 pixels, and farther in the other. The "
+        "fifth picture, that of Kawai et al. "
         "2021, stands in its article at 234 x 234 pixels of 12.8 um, and its rows lie about "
         "three times as far aside in um: 0.16 and 0.18 of its pixels along them, and 0.24, "
         "0.30, 0.27, 0.25 and 0.23 across them. So scans differ in their drift, and the "
@@ -2186,7 +2332,7 @@ _OF_THE_DRIFT = {
         "camera returned an evening over 0.28 B-scans, which evens nothing: the "
         "weights of that Gaussian are 0.9966 for a step and 0.0017 for the one before it and "
         "for the one after it, and by the measure of drift_um pictures with either number "
-        "are alike to 0.007 pixels."
+        "are alike to 0.008 pixels."
     ),
     "motion.drift_back": (
         "A: assumed, so that a drift does not lead ever further away over the lines of a "
@@ -2199,12 +2345,12 @@ _OF_THE_DRIFT = {
 # What the drift does to a number that the preset carries.
 _UNDER_THE_DRIFT = {
     "motion.event_rate": (
-        " Under the drift of this preset the line detector finds few of these events: on "
+        " Under the drift of this preset the line detector finds a third of these events: on "
         "fields of 3 mm at the fovea with side trees (the eyes 11, 12, 2001 and 6001, 12 "
-        "nominal scans of each with 48 events in all) 0.25 breaks per picture along rows, "
-        "where the same events without the drift give 1.19 and the drift without them none. "
-        "So most of the breaks for which the rate was set are not in the pictures of this "
-        "preset."
+        "nominal scans of each with 48 events in all) 0.40 breaks per picture along rows, "
+        "where the same events without the drift give 1.25 and the drift without them none. "
+        "So the pictures of this preset have fewer breaks than those for which the rate was "
+        "set."
     )
 }
 
@@ -2228,10 +2374,10 @@ _BESIDE_WHAT_IS_CARRIED = {
 
 def _matched_evidence(place: str) -> str:
     """Where a number of ``plex_3mm_matched`` comes from: from one of the two searches, from
-    what was counted for the cut of its superficial slab, from the rows of the pictures, or
-    from the preset that it was made from, whose entry it then has with the words that say
-    so."""
-    for of_its_own in (_OF_THE_DRIFT, _OF_THE_CUT):
+    readers, from the pairs of pictures, from the rows of the pictures, or from the preset
+    that it was made from, whose entry it then has with the words that say so."""
+    chosen = (_OF_THE_SPECKLE, _OF_THE_GRAIN, _CHOSEN_BY_THE_PAIRS)
+    for of_its_own in (_OF_THE_DRIFT, _OF_THE_CUT, *chosen):
         if place in of_its_own:
             return of_its_own[place]
     if place in _SET_ANEW:
@@ -2432,21 +2578,20 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that its slabs are the published ones of its device: the superficial slab ends by "
         "a border of the layers, far above the place that the published rule gives it in "
-        "the layer model of this package, because that is what the published pictures ask "
-        "for under that model. Whether the model has its layers too thin or the device cuts "
-        "otherwise is not known.",
+        "the layer model of this package, and the deep one begins above that place, because "
+        "that is what the published pictures ask for under that model. Whether the model has "
+        "its layers too thin or the device cuts otherwise is not known.",
         (_MATCHED,),
     ),
     (
-        "that its two single slabs together show every vessel, or that a vessel is in one "
-        "of them alone. At the fovea tissue lies between them that neither shows, with "
-        "about half of the intermediate bed in it. In fields of 3 mm at the fovea of eleven "
-        "eyes with side trees 43 to 56 % of the length of the intermediate bed is in "
-        "neither slab, 43 to 57 % in the deep one and 0 to 1 % in the superficial one, and "
-        "of the deep bed 0 to 1 % in neither, all of it within 0.8 mm of the fovea. On and "
-        "about the nerve head the two overlap, by up to 135 um and over 92 to 100 % of a "
-        "field of 3 mm about it, and both show what lies in both (docs/model.md, section "
-        "13.10). The slabs all and retina hold both beds.",
+        "that its two single slabs show different vessels, or together every vessel. In "
+        "fields of 3 mm at the fovea of eleven eyes with side trees 49 to 54 % of the length "
+        "of the intermediate bed is in both slabs, 59 to 61 % in the superficial one and 88 "
+        "to 93 % in the deep one, and 1 to 3 % in neither; the deep bed is in the deep one "
+        "alone. The two overlap over 92 to 94 % of the area within 3 mm of the fovea, by up to "
+        "45 um, and over 100 % of a field of 3 mm about the nerve head, by up to 176 um, and "
+        "both show what lies in both (docs/model.md, section 13.10). The slabs all and retina "
+        "hold all beds.",
         (_MATCHED,),
     ),
     (
@@ -2466,14 +2611,15 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "that the breaks of its events of motion can be told in its pictures, or are as many "
-        "as in real ones: under its drift the line detector finds few of its events, whose "
-        "rate was set for plex_3mm (docs/model.md, section 13.10).",
+        "as in real ones: under its drift the line detector finds a third of its events, "
+        "whose rate was set for plex_3mm (docs/model.md, section 13.10).",
         (_MATCHED,),
     ),
     (
         "that what is said here of every form of the chain, or in the README of a data set "
-        "of what its pictures do not show, was found with the six forms that this preset "
-        "alone has on or with a noise that grows with the tissue: it was found without them.",
+        "of what its pictures do not show, was found with the eight forms that this preset "
+        "alone has on, with tails that go by the calibre or with a noise that grows with the "
+        "tissue: it was found without them.",
         (_MATCHED,),
     ),
 )

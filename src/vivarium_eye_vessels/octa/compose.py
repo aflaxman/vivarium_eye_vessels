@@ -16,10 +16,10 @@ leave a grey in its place.
     noise = static_noise(scene, fields, "deep", unit, noise_gain(log_r), acquisition.background)
     weight = tail_weights(scene, "deep")
     loss, grey = preset.removal_loss, preset.removal_grey
-    lost = lost_to_removal(flow_above, loss, unit, preset.removal_loss_power)
+    lost = lost_to_removal(flow_above, loss, unit)
     rule, residue = preset.slabs["deep"], preset.removal_residue
     made = composed(flow, tail, noise, rule, residue, unit, lost)
-    made.linear + unit * grey_of_removal(flow_above, grey, unit, preset.removal_grey_power)
+    made.linear + unit * grey_of_removal(flow_above, grey, unit)
     made.raw, made.replica
 
 Every array is on the grid of the A-scans of a picture, rows from the superior edge down
@@ -64,17 +64,18 @@ slab:
 
 and shows the largest noise of its zones. In every preset the inner zone is that of the
 superficial slab and the outer one that of the deep slab. So the slab of both complexes
-shows the noise of the two single slabs where each is the larger. A slab that holds a part
-of a zone shows a weaker form of the same field, and one that holds less than one value of
-it, psi K below 1, no noise at many places. Tissue in no zone has no noise: that between
-the two zones of ``plex_3mm_matched``, which do not meet at the fovea, as its two slabs do
-not, adds nothing to a slab that holds it. On and about the nerve head these two zones
-overlap, as the two slabs do, and either slab shows of the other zone the share that it
-holds. With ``scale_per_um`` of a zone above 0
-its scale grows with the tissue of the zone that the slab holds, t um of it: ``scale`` x
-(1 + ``scale_per_um`` x t). Thicknesses are counted from the inner surface down: where
-the rule of a zone or of a slab puts a bound above that surface, as the rule of the deep
-slab of an AngioVue does in the foveal pit, the part above it is no tissue.
+shows the noise of the two single slabs where each is the larger. A slab that holds a
+part of a zone shows a weaker form of the same field, and one that holds less than one
+value of it, psi K below 1, no noise at many places. Tissue in no zone has no noise:
+that between the two zones of ``plex_3mm_matched``, which do not meet within some 0.8 mm
+of the fovea, as its two slabs do not, adds nothing to a slab that holds it. Farther out
+these two zones overlap, on and about the nerve head by most, as the two slabs do, and
+either slab shows of the other zone the share that it holds. With ``scale_per_um`` of a
+zone above 0 its scale grows with the tissue of the zone that the slab holds, t um of
+it: ``scale`` x (1 + ``scale_per_um`` x t). Thicknesses are counted from the inner
+surface down: where the rule of a zone or of a slab puts a bound above that surface, as
+the rule of the deep slab of an AngioVue does in the foveal pit, the part above it is no
+tissue.
 
 Where a zone has no thickness, as the inner zone of an AngioVue has none in the pit,
 no share of it can be measured, and the rules decide: all of the zone, which is its
@@ -104,8 +105,7 @@ calibre d of the widest vessel that has lumen above the slab under the A-scan,
     tail_weight x (1 - exp(-d / tail_by_calibre_um)) / (1 - exp(-35 / tail_by_calibre_um))
 
 which is ``tail_weight`` at 35 um, less under a thinner vessel and more under a wider
-one, and nothing beside a vessel. No picture has set the length of that rise: every
-preset holds 0.
+one, and nothing beside a vessel. ``plex_3mm_matched`` alone holds a length above 0.
 
 **Composition and removal** (:func:`composed`). With F the flow of a slab and T its tail,
 both merged and smoothed, and N its noise, a slab from the inner surface shows the larger
@@ -117,34 +117,52 @@ say where a tail acted.
 
 **What a slab loses to the removal** (:func:`lost_to_removal`). Under a preset with
 ``removal_loss`` above 0 a slab from which the device removes projections, and which has
-a tail, loses a share of everything that is its own before it is composed: its flow and
-its static noise are multiplied at every A-scan by
+a tail, loses a share of its own flow before it is composed: that is multiplied at every
+A-scan by
 
-    1 - removal_loss x a^removal_loss_power        with a = min(A / V, 1)
+    1 - removal_loss x min(a, 1)        with a = A / V
 
 A is what the scan shows of the vessels above the slab, the projection of the cells above
 its top, merged and smoothed as a flow is, and with the speckle of these cells
-themselves: that of their own picture, not that of the tail. So a deep picture is dimmer
-where the picture above it is bright, its vessels and its ground alike, and by the whole
+themselves: that of their own picture, not that of the tail. So the vessels of a deep
+picture are dimmer where the picture above it is bright, and by the whole
 ``removal_loss`` where that shows the plateau of a wide vessel, one V, or more. Under a
-dimmer vessel it loses less: in proportion with ``removal_loss_power`` 1, the default,
-and less than that with a greater power. The tail loses nothing, nor does the picture
-before the removal, and a slab from which nothing is removed is what it is without the
-rule.
+dimmer vessel it loses less, in proportion. The static noise loses nothing, so that the
+ground under a vessel has the grain that it has elsewhere; nor does the tail, nor the
+picture before the removal, and a slab from which nothing is removed is what it is without
+the rule.
 
 **What the removal leaves grey** (:func:`grey_of_removal`). Under a preset with
 ``removal_grey`` above 0 such a slab has a grey under the vessels above it. Once it is
 composed, at every A-scan
 
-    V x removal_grey x a^removal_grey_power
+    V x removal_grey x a
 
-is added to it, with the same a. The grey lies under the vessels of the slab and between
-them alike, so that the gaps between them are no longer dark there, and it is no flow and
-no noise: it loses nothing, has no gain and is in no mask. With a great power it stands
-only where the vessel above is at its plateau, and has the grain with which the scan shows
-that plateau. The picture before the removal has none.
+is added to it, with the same a: a faint copy of what the scan shows of the vessels
+above. Where the tails go by the calibre (``tail_by_calibre_um`` above 0) A is first
+multiplied, volume by volume, by the weight of the tail over ``tail_weight``, so that a
+thin vessel leaves a fainter copy and there is none beside a vessel; the loss takes A as
+it is. It lies under the vessels of the slab and between them alike, so that the gaps
+between them are no longer dark there, and it is no flow and no noise: it loses nothing,
+has no gain and is in no mask. It has the grain with which the scan shows the vessels
+above, and is not held where these are brighter than V, so that it is no smooth band.
+What is left of a tail (``removal_residue``) is another thing: that has the grain of the
+tail, and is shown where it is the largest of what a slab has. The picture before the
+removal has none of this grey.
 
-The two rules say what a picture shows, and not why. A device that subtracts a share of
+**The grey about the feet of rising venules** (:func:`grey_at_feet`). Under a preset with a
+``foot_grey`` such a slab has a soft grey where the venules that drain the bed rise from it
+(``Slab.feet`` of a scene): with a level g and a reach s, at every A-scan
+
+    V x g x sum of exp(-d^2 / (2 s^2))
+
+over the feet in the slab, with d the distance in the plane from the foot to the place that
+the A-scan reads. A local background would take most of it away again, and what published
+pictures show at the places where their capillaries gather lies on slabs that have lost
+theirs: so whoever composes a picture lays it on when the background is taken. The gaps
+between the capillaries are brighter there, and as rough as the noise is.
+
+These rules say what a picture shows, and not why. A device that subtracts a share of
 the slab above, a vessel that shades what lies under it and a removal that rejects what it
 cannot tell from a tail would each look like the loss. And as a thought alone: what a scan
 measures at a cell does not go above its most, so what a vessel above adds to the light
@@ -220,6 +238,9 @@ _LEAST_QUANTILE, _MOST_QUANTILE = 1e-300, 1.0 - 1e-16
 # The calibre at which a weight of the tail that rises with the calibre is the tail
 # weight of the preset, um.
 _CALIBRE_OF_TAIL_WEIGHT_UM = 35.0
+# A foot of a venule farther off than this many sigmas of its grey adds nothing: the part
+# is below 1 in 1e21 there.
+_SIGMAS_OF_A_FOOT = 10.0
 # Flow that the removal of projections took away is marked where it was above this level,
 # in units of V.
 _LEAST_REMOVED_FLOW = 0.2
@@ -541,7 +562,9 @@ def _calibre_above(scene: Scene, slab: str) -> np.ndarray:
 
     A piece has lumen above the slab when the upper end of its lumen, the lesser depth
     of its two ends less the radius that is drawn, lies above the top of the slab at
-    the A-scan that holds its middle. Its diameter is twice the radius that is drawn.
+    the A-scan that holds its middle. Its diameter is twice the radius that is drawn. A
+    slab from the inner surface takes the cells above its top as well: no lumen lies above
+    it, not even that of a vessel that bulges out of the retina.
     """
     grid, pieces = scene.grid, scene.pieces
     x, y = np.meshgrid(grid.x_mm(A_SCANS_BEYOND), grid.y_mm(A_SCANS_BEYOND))
@@ -552,6 +575,8 @@ def _calibre_above(scene: Scene, slab: str) -> np.ndarray:
     row = np.clip(np.floor(middle[:, 1] / FINE_PER_A_SCAN), 0, last).astype(np.intp)
     upper_end = pieces.depth_um.min(axis=1) - pieces.drawn_um
     above = (pieces.drawn_um > raster.THINNEST_UM) & (upper_end < top_um[row, column])
+    if scene.preset.slabs[slab].top[0] == "ILM":
+        above[:] = False
     diameter_um = 2.0 * pieces.drawn_um[above]
     holder = raster.strokes(
         pieces.start[above],
@@ -651,47 +676,65 @@ class Composition(NamedTuple):
     removed_flow: np.ndarray
 
 
-def _by_the_vessels_above(above: np.ndarray, unit: float, power: float) -> np.ndarray:
-    """min(``above`` / ``unit``, 1) to the power ``power``: 0 where a scan shows no vessel
-    above a slab, and 1 from the plateau of a wide vessel on. The power 1 changes no bit
-    of what it is taken of."""
-    shown = np.minimum(above / unit, 1.0)
-    if power == 1.0:
-        return shown
-    # in 64 bits, in which every power of a preset is a number, for a map of 32 as well
-    return np.power(shown, np.float64(power)).astype(shown.dtype, copy=False)
-
-
-def lost_to_removal(
-    above: np.ndarray, loss: float, unit: float, power: float = 1.0
-) -> np.ndarray:
-    """The share of everything of a slab itself, its flow and its static noise, that the
-    slab loses at every A-scan where the device removes projections from it: ``loss`` x
-    min(``above`` / ``unit``, 1)^``power``.
+def lost_to_removal(above: np.ndarray, loss: float, unit: float) -> np.ndarray:
+    """The share of its own flow that a slab loses at every A-scan where the device removes
+    projections from it: ``loss`` x min(``above`` / ``unit``, 1).
 
     ``above`` is what a scan shows of the vessels above the slab at every A-scan, merged
-    and smoothed as a flow is, ``loss`` the ``removal_loss`` of the preset, 0 to 1,
-    ``unit`` the unit V of the scan and ``power`` the ``removal_loss_power``, above 0. The
-    share is 0 where no vessel lies above, and never more than ``loss``, which it is from
-    the plateau of a wide vessel on.
+    and smoothed as a flow is, ``loss`` the ``removal_loss`` of the preset, 0 to 1, and
+    ``unit`` the unit V of the scan. The share is 0 where no vessel lies above, and never
+    more than ``loss``, which it is from the plateau of a wide vessel on.
     """
     with np.errstate(under="ignore"):
-        return loss * _by_the_vessels_above(above, unit, power)
+        return loss * np.minimum(above / unit, 1.0)
 
 
-def grey_of_removal(
-    above: np.ndarray, grey: float, unit: float, power: float = 1.0
-) -> np.ndarray:
+def grey_of_removal(above: np.ndarray, grey: float, unit: float) -> np.ndarray:
     """The grey that the removal of projections leaves in a slab at every A-scan, in units
-    of V: ``grey`` x min(``above`` / ``unit``, 1)^``power``.
+    of V: ``grey`` x ``above`` / ``unit``.
 
-    ``above`` and ``unit`` are those of :func:`lost_to_removal`, ``grey`` is the
-    ``removal_grey`` of the preset, 0 to 1, and ``power`` its ``removal_grey_power``, above
-    0. Whoever composes a picture adds the grey, times the unit, to the slab that
-    :func:`composed` gives, and to nothing else: the slab before the removal has none.
+    ``above`` and ``unit`` are those of :func:`lost_to_removal`, but that ``above`` has
+    been multiplied, before it was merged, by the weight of the tail over
+    ``tail_weight`` where a preset lets its tails go by the calibre; and ``grey`` is the
+    ``removal_grey`` of the preset, 0 to 1. Whoever composes a picture adds the grey,
+    times the unit, to the slab that :func:`composed` gives, and to nothing else: the
+    slab before the removal has none.
     """
     with np.errstate(under="ignore"):
-        return grey * _by_the_vessels_above(above, unit, power)
+        return grey * (above / unit)
+
+
+def grey_at_feet(scene: Scene, slab: str, shifts: np.ndarray | None = None) -> np.ndarray:
+    """The soft grey of a slab about the feet of the venules that rise from it, at every
+    A-scan, in units of V: the level of ``foot_grey`` of the preset times the sum, over the
+    feet of the slab, of a Gaussian of the distance from the foot, with the second number of
+    ``foot_grey`` for its sigma (um).
+
+    A foot beside the field counts as one in it does. ``shifts`` gives, for a volume whose
+    B-scans are displaced, the place at which every A-scan reads, as for
+    :func:`tail_weights`. Whoever composes a picture adds the grey, times the unit, to a slab
+    without its projections once the display has taken its backgrounds, and gives it to
+    nothing else: the slab before the removal has none. ``ValueError`` is raised for a slab
+    that the preset does not have.
+    """
+    level, sigma_um = scene.preset.foot_grey
+    grid, feet = scene.grid, _slab(scene, slab).feet
+    grey = np.zeros((grid.a_scans, grid.a_scans))
+    if level == 0:
+        return grey
+    centres = grid.margin_px + FINE_PER_A_SCAN * (np.arange(grid.a_scans) + 0.5)
+    column, row = np.meshgrid(centres, centres)
+    if shifts is not None:
+        column, row = column + shifts[..., 0], row - shifts[..., 1]
+    # in sigmas, so that no sigma is too small or too great for the squares; and nothing
+    # from so far off that a product with it could be too small for a number
+    per_sigma = grid.fine_um / sigma_um
+    with np.errstate(under="ignore", over="ignore"):
+        for foot_column, foot_row in feet:
+            across, along = (column - foot_column) * per_sigma, (row - foot_row) * per_sigma
+            apart = across**2 + along**2
+            grey += np.where(apart < _SIGMAS_OF_A_FOOT**2, np.exp(-0.5 * apart), 0.0)
+    return level * grey
 
 
 def composed(
@@ -710,18 +753,16 @@ def composed(
     ``residue`` the share of a tail that the removal leaves and ``unit`` the unit V of
     the scan. ``tail`` is None for a slab without one: a slab from the inner surface,
     above which there is no vessel, and every slab of a scan whose tails are off.
-    ``lost`` is the share of its own flow and of its own noise that the slab loses to the
-    removal at every A-scan (:func:`lost_to_removal`), None for a preset without such a
-    loss. There are three cases:
+    ``lost`` is the share of its own flow that the slab loses to the removal at every A-scan
+    (:func:`lost_to_removal`), None for a preset without such a loss. There are three cases:
 
     - without a tail the slab is the larger of gain x flow and noise;
     - with a tail, where the device removes nothing, the largest of gain x flow, tail
       and noise;
-    - where it removes projections, the flow and the noise first lose their share, and
-      are 1 - lost of themselves. What is left of the flow is kept where it is above
-      residue x tail and is nothing elsewhere, and the slab is the largest of gain x
-      kept, residue x tail and what is left of the noise. Before the removal it was the
-      slab of the case above, which has lost nothing.
+    - where it removes projections, the flow first loses its share, and is 1 - lost of
+      itself. What is left of it is kept where it is above residue x tail and is nothing
+      elsewhere, and the slab is the largest of gain x kept, residue x tail and noise.
+      Before the removal it was the slab of the case above, which has lost nothing.
 
     ``lost`` is read in the third case alone: nothing is lost where nothing is removed.
     The grey that a removal can leave (:func:`grey_of_removal`) is not in the slab that is
@@ -729,10 +770,10 @@ def composed(
 
     ``replica`` is where the tail is above 0 and above gain x flow and noise, before the
     removal and so before any loss. ``replica_left`` is where residue x tail is above
-    gain x kept and what is left of the noise; in a slab without removal all of a replica
-    is left. ``removed_flow`` is where nothing of the flow was kept though before the
-    removal gain x flow was above the noise and the flow above 0.2 V. Flow that lost a
-    share of itself and is kept is in no mask: ``lost`` says where that is, and how much.
+    gain x kept and noise; in a slab without removal all of a replica is left.
+    ``removed_flow`` is where nothing of the flow was kept though before the removal
+    gain x flow was above the noise and the flow above 0.2 V. Flow that lost a share and
+    is kept is in no mask: ``lost`` says where that is, and how much.
     """
     in_situ = rule.gain * flow
     nowhere = np.zeros(np.shape(flow), dtype=bool)
@@ -744,12 +785,10 @@ def composed(
     if not rule.removal:
         return Composition(before.copy(), before, replica, replica.copy(), nowhere)
     left = residue * tail
-    own_flow, own_noise = flow, noise
-    if lost is not None:
-        own_flow, own_noise = (1.0 - lost) * flow, (1.0 - lost) * noise
+    own_flow = flow if lost is None else (1.0 - lost) * flow
     stands_out = own_flow > left
     of_kept = np.where(stands_out, rule.gain * own_flow, 0.0)
-    shown = np.maximum(np.maximum(of_kept, left), own_noise)
-    replica_left = (left > np.maximum(of_kept, own_noise)) & (tail > 0)
+    shown = np.maximum(np.maximum(of_kept, left), noise)
+    replica_left = (left > np.maximum(of_kept, noise)) & (tail > 0)
     removed_flow = (in_situ > noise) & ~stands_out & (flow > _LEAST_REMOVED_FLOW * unit)
     return Composition(shown, before, replica, replica_left, removed_flow)

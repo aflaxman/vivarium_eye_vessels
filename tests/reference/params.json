@@ -546,6 +546,10 @@
  "line_rung_aside": 0.0,
  "line_tip_mm": 0.0,
  "line_tip_aside": 2.0,
+ "line_gap": 0.0,
+ "line_gap_bow": 0.004,
+ "line_gap_lumen": 0.52,
+ "line_gap_lumen_sd": 0.25,
  "line_ease_rounds": 30,
  "line_ease": 0.2,
  "line_piece": 0.0125,
@@ -567,10 +571,21 @@
  "middle_line_edge_level": 0.2,
  "middle_line_lean": 1.0,
  "middle_line_dive_every": 0.0,
+ "middle_line_gap": 0.0,
+ "middle_line_lumen": 0.585,
  "middle_level_um": 7.0,
  "middle_level_lengths": [
   0.15,
   0.45
+ ],
+ "middle_patch_sd": 0.85,
+ "middle_patch_lengths": [
+  0.4,
+  1.6
+ ],
+ "middle_patch_lumens": [
+  0.22,
+  1.5
  ],
  "middle_edge_farther": 0.0,
  "deep_line_amount": 1.4,
@@ -596,6 +611,7 @@
  "deep_line_around": 0.25,
  "deep_line_left_out": 0.015,
  "deep_line_left_out_most": 0.0,
+ "deep_line_gap": 0.7,
  "deep_line_join_mm": 0.065,
  "deep_line_join_share": 0.85,
  "deep_line_rung_mm": 0.0,
@@ -651,12 +667,14 @@
   42.0
  ],
  "crown_fork_again": 0.6,
+ "crown_widest": 1.75,
  "crown_lumen": 1.02,
  "crown_more": 0.55,
  "crown_more_mm": 0.5,
  "crown_more_power": 0.6,
  "crown_trunk_lumen": 1.75,
  "crown_venule": 1.6,
+ "pathway_lumen": 0.6,
  "rpc_spacing_um": [
   46.0,
   0.065,

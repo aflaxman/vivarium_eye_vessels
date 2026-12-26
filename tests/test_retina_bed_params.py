@@ -331,8 +331,8 @@ THE_TABLE = """
     line_edge_level 0.75
     line_edge_contrast 0.5
     line_edge_lengths 0.35 0.8
-    line_around 0.735
-    line_around_mm 0.639
+    line_around 1.5
+    line_around_mm 2.0
     line_edge_calm 0.5
     line_edge_calm_mm 0.278
     line_beyond_artery 0.0185
@@ -350,6 +350,10 @@ THE_TABLE = """
     line_rung_aside 2.5
     line_tip_mm 0.09
     line_tip_aside 2.0
+    line_gap 0.0
+    line_gap_bow 0.004
+    line_gap_lumen 0.52
+    line_gap_lumen_sd 0.25
     line_ease_rounds 30
     line_ease 0.2
     line_piece 0.0125
@@ -365,12 +369,17 @@ THE_TABLE = """
     line_sink 0.05
     line_waviness 0.21
 
-    middle_line_amount 1.7
+    middle_line_amount 0.95
     middle_line_edge_level 0.2
     middle_line_lean 1.0
     middle_line_dive_every 0.0
+    middle_line_gap 0.0
+    middle_line_lumen 0.475
     middle_level_um 7.0
     middle_level_lengths 0.15 0.45
+    middle_patch_sd 0.85
+    middle_patch_lengths 0.4 1.6
+    middle_patch_lumens 0.22 1.5
     middle_edge_farther 0.13
 
     deep_line_amount 0.92
@@ -387,23 +396,24 @@ THE_TABLE = """
     deep_line_smooth 0.113
     deep_line_wander_deg 19.2
     deep_line_wander_lengths 0.292 0.65
-    deep_line_wiggle_deg 20.8
+    deep_line_wiggle_deg 17.5
     deep_line_edge_level 0.8
     deep_line_edge_calm 0.0
-    deep_line_around 0.438
+    deep_line_around 0.6
     deep_line_left_out 0.00451
     deep_line_left_out_most 0.0
+    deep_line_gap 0.7
     deep_line_join_mm 0.0476
     deep_line_join_share 0.605
     deep_line_rung_mm 0.0
     deep_line_tip_mm 0.0877
     deep_line_edge_lumen -0.35
-    deep_line_edge_lumen_mm 0.16
-    deep_line_lumen 0.87
+    deep_line_edge_lumen_mm 0.085
+    deep_line_lumen 0.94
     deep_line_lumen_sd 0.32
     deep_line_lumen_held 0.45 1.8
-    deep_line_lumen_along 0.1
-    deep_line_lumen_tie 1.0
+    deep_line_lumen_along 0.3
+    deep_line_lumen_tie 0.7
     deep_edge_farther 0.045
     deep_edge_wide 0.13
     deep_edge_rough 0.055
@@ -411,29 +421,31 @@ THE_TABLE = """
     deep_patch_sd 0.101
     deep_patch_lengths 0.448 1.12
 
-    crown_arms 10 14
-    crown_fans 0.446
+    crown_arms 7 10
+    crown_fans 0.9
     crown_long 0.32
     crown_spread 0.35
     crown_longest 0.48
     crown_shortest 0.045
-    crown_unequal 0.1
-    crown_trunks 0.15
+    crown_unequal 0.45
+    crown_trunks 0.3
     crown_trunk 0.0811 0.26
-    crown_clear 0.0302
-    crown_free 0.035
-    crown_wander_deg 6.0
-    crown_bend_deg 18.0
+    crown_clear 0.024
+    crown_free 0.05
+    crown_wander_deg 10.0
+    crown_bend_deg 45.0
     crown_outward 0.12
-    crown_fork 0.3 0.7
-    crown_fork_deg 22.0 42.0
-    crown_fork_again 0.568
-    crown_lumen 0.92
-    crown_more 0.9
+    crown_fork 0.12 0.45
+    crown_fork_deg 18.0 34.0
+    crown_fork_again 0.85
+    crown_widest 1.46
+    crown_lumen 0.86
+    crown_more 0.38
     crown_more_mm 0.5
     crown_more_power 0.6
-    crown_trunk_lumen 2.3
+    crown_trunk_lumen 1.62
     crown_venule 2.08
+    pathway_lumen 0.6
 
     rpc_spacing_um 46.0 0.065 30.0
     rpc_full_um 38.0
@@ -461,7 +473,8 @@ SWITCHES = ("dive", "stems", "side_trees")
 # The numbers of a field with side trees that are of none of the three rules: those of its
 # drawn vessels, the share of the waviness that a node of a tree takes, how far a branch draws
 # its vessel and three of its terminal ring; what the depth of the intermediate bed, the inner
-# edge and the lumens of the deep bed do; and the lumen of a venule that goes up from a crown.
+# edge and the lumens of the deep bed do; and the lumen of a venule that goes up from a crown
+# and the share of their lumens that the vessels between the beds have.
 OF_THE_VESSELS_BETWEEN_SIDE_TREES = """
     side_tree_knee_um side_tree_knee_powers side_tree_held_um side_tree_meander_um
     side_tree_meander_lengths side_tree_meander_fade side_tree_away side_tree_away_mm
@@ -475,8 +488,9 @@ OF_THE_FIELD_WITH_SIDE_TREES = """
     side_tree_ring_farther side_tree_ring_broken
 """.split()
 OF_THE_DEEPER_BEDS_IN_LINES = """
-    middle_level_um middle_level_lengths middle_edge_farther deep_edge_farther deep_edge_wide
-    deep_edge_rough deep_edge_lengths deep_patch_sd deep_patch_lengths
+    middle_level_um middle_level_lengths middle_patch_sd middle_patch_lengths
+    middle_patch_lumens middle_edge_farther deep_edge_farther deep_edge_wide deep_edge_rough
+    deep_edge_lengths deep_patch_sd deep_patch_lengths
 """.split()
 # The entries that are given in micrometres, where every other length is in mm.
 IN_MICROMETRES = """
@@ -555,7 +569,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 405
+    assert len(defaults) == 417
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -627,8 +641,9 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     """Entries between the plan of an eye and the bed of the nerve fibre layer, in one
     run: the switch, the 22 numbers of the drawn vessels under side trees, those of the
     rule of the trees, those of the superficial bed in lines, those in which the
-    intermediate and the deep bed in lines differ from it, and those of the crowns. The
-    three rules know no parameters, and their numbers stand here a second time: every
+    intermediate and the deep bed in lines differ from it, those of the crowns, and the
+    share of their lumens that the vessels between the beds have. The three rules know no
+    parameters, and their numbers stand here a second time: every
     number of ``side_trees.Rule`` under ``side_tree_`` and its name, every number of
     ``lines.Rule`` under ``line_`` and its name and every number of ``crowns.Rule`` under
     ``crown_`` and its name, with the defaults of the rules and in their kinds."""
@@ -637,14 +652,15 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     part = names[first:last]
     assert names[first - 1] == "collecting_from_terminal"
     prefixes = ("side_tree", "line_", "middle_", "deep_line_", "deep_edge_", "deep_patch_")
-    assert [name for name in names if name.startswith((*prefixes, "crown_"))] == part
+    prefixes += ("crown_", "pathway_lumen")
+    assert [name for name in names if name.startswith(prefixes)] == part
     assert part[1:23] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
     apart = {*OF_THE_VESSELS_BETWEEN_SIDE_TREES, *OF_THE_FIELD_WITH_SIDE_TREES}
-    apart |= {"crown_venule"}
+    apart |= {"crown_venule", "pathway_lumen"}
     for rule, prefix, count in (
         (side_trees.Rule(), "side_tree_", 79),
-        (lines.Rule(), "line_", 64),
-        (crowns.Rule(), "crown_", 22),
+        (lines.Rule(), "line_", 68),
+        (crowns.Rule(), "crown_", 23),
     ):
         of_the_rule = {prefix + n: v for n, v in dataclasses.asdict(rule).items()}
         assert len(of_the_rule) == count, prefix
@@ -654,7 +670,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
             assert bed_params.PARAMS[name] == value, name
             assert type(bed_params.PARAMS[name]) is type(value), name
     of_the_deeper_beds = [n for n in part if n.startswith(("middle_", "deep_"))]
-    assert len(part) == 1 + 22 + 6 + 79 + 64 + len(of_the_deeper_beds) + 22 + 1
+    assert len(part) == 1 + 22 + 6 + 79 + 68 + len(of_the_deeper_beds) + 23 + 2
 
 
 def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_again() -> None:

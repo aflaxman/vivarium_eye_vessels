@@ -319,6 +319,7 @@ PUBLIC = {
         "Composition",
         "lost_to_removal",
         "grey_of_removal",
+        "grey_at_feet",
         "composed",
     ),
     "motion": (
@@ -1405,7 +1406,12 @@ def test_the_scene_of_a_bench_network_lies_on_the_grid_of_these_tests(name: str)
     lumen = made.slabs[om.SUPERFICIAL].lumen
     assert np.array_equal(lumen, drawn.cover.max(axis=0)[32:-32, 32:-32])
     assert np.array_equal(grid.blocks(lumen), of_the_field(drawn.cover.max(axis=0), device))
-    assert not made.slabs["deep"].lumen.any()
+    # the deep slab has none of them, but where it begins above the lowest cells of the widest
+    centres_um = raster.DZ_UM * (np.arange(first, last + 1) + 0.5)
+    deep = made.slabs["deep"]
+    reach = drawn.cover[centres_um >= deep.top_um.min()]
+    assert np.array_equal(deep.lumen, reach.max(axis=0, initial=0)[32:-32, 32:-32])
+    assert deep.lumen.any() == (name == "plex_3mm_matched")
     covered = sum(lumens) / math.cos(math.radians(10.0)) / (1000.0 * device.field_mm)
     assert made.counts["lumen_fraction"][om.SUPERFICIAL] == pytest.approx(covered, rel=0.01)
 
@@ -2271,7 +2277,14 @@ def test_a_slab_has_a_tail_unless_it_begins_at_the_inner_surface() -> None:
             assert made.slabs[slab].holds(made.grid.k_top).all() == (slab in from_inner)
             assert record["replica"][slab].any() == (slab in below), (name, slab)
             weight = compose.tail_weights(made, slab)
-            assert weight == of_list.tail_weight == device.tail_weight
+            if device.tail_by_calibre_um == 0:
+                assert weight == of_list.tail_weight == device.tail_weight
+                continue
+            # by the calibre a slab from the inner surface has no vessel above it, and in
+            # the slab below the wide vessel weighs more than the capillary
+            assert name == "plex_3mm_matched" and weight.min() == 0.0
+            weights = np.unique(weight.round(9))
+            assert len(weights) == (1 if slab in from_inner else 3)
         # the picture before the removal is there for the slabs from which the device
         # removes projections, which are slabs with a tail
         removing = [slab for slab, rule in device.slabs.items() if rule.removal]
@@ -2854,7 +2867,7 @@ def test_the_labels_drop_a_vessel_where_the_removal_takes_its_flow(
     20 um and another alone, along rows of A-scans, in a preset that does not smooth and
     in scans without speckle, so that a picture is what the labels expect. The tails
     setting up to which the flow of the capillary stands out is read from two pictures:
-    of the flow alone, and of the tail alone. Where the slab loses a share of itself to the
+    of the flow alone, and of the tail alone. Where the slab loses a share of its flow to the
     removal, that is the flow less the share, by the picture of the vessel above, and the
     capillary goes at weaker tails. Just below that setting the record marks no flow as
     removed and the capillary is in the label of the deep slab; just above it the
@@ -2924,27 +2937,25 @@ def test_the_labels_drop_a_vessel_where_the_removal_takes_its_flow(
 
 
 @pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
-@pytest.mark.parametrize("flow, power", [(1.0, 1.0), (0.6, 1.0), (0.6, 3.0)])
+@pytest.mark.parametrize("flow", [1.0, 0.6])
 def test_the_labels_expect_of_a_slab_what_the_removal_leaves_of_it(
-    name: str, flow: float, power: float
+    name: str, flow: float
 ) -> None:
-    """Where a slab loses a share of itself to the removal of projections, the labels ask
-    the composition how much, by the value that they expect of the vessels above and by the
-    power of the preset. A deep vessel runs along a column under a wider one that lies along
-    a row, in a preset that sees both and does not smooth, and in scans without speckle and
-    without noise, so that a picture is what the labels expect. Read from the pictures, what
-    is left of the deep vessel where the two cross is 1 - 0.5 x a^power of what it shows
-    elsewhere, a the value of the vessel above: half of it under one with its full flow, some
-    0.7 of it under one whose blood is so slow that it shows about 0.6 of that, and some 0.9
-    there with a power of 3. In a scan whose black lies so that one grey level above it is 3 %
-    below that value, the crossing is in the label of the slab, and where it is 3 % above it
-    the crossing is not; the rest of the vessel is in both."""
+    """Where a slab loses a share of its flow to the removal of projections, the labels ask
+    the composition how much, by the value that they expect of the vessels above. A deep
+    vessel runs along a column under a wider one that lies along a row, in a preset that sees
+    both and does not smooth, and in scans without speckle and without noise, so that a
+    picture is what the labels expect. Read from the pictures, what is left of the deep
+    vessel where the two cross is 1 - 0.5 x a of what it shows elsewhere, a the value of the
+    vessel above: half of it under one with its full flow, and some 0.7 of it under one whose
+    blood is so slow that it shows about 0.6 of that. In a scan whose black lies so that one
+    grey level above it is 3 % below that value, the crossing is in the label of the slab,
+    and where it is 3 % above it the crossing is not; the rest of the vessel is in both."""
     device = dataclasses.replace(
         small_pattern(name),
         smooth_px=0.0,
         looks_max=40.0,
         removal_loss=0.5,
-        removal_loss_power=power,
     )
     assert device.slabs["deep"].removal
     speed = math.nan
@@ -2965,7 +2976,7 @@ def test_the_labels_expect_of_a_slab_what_the_removal_leaves_of_it(
     at_the_crossing = float(picture[row, column])
     share_left = at_the_crossing / float(picture[elsewhere, column])
     assert above == pytest.approx(flow, abs=0.05)
-    assert share_left == pytest.approx(1.0 - 0.5 * above**power, abs=0.005)
+    assert share_left == pytest.approx(1.0 - 0.5 * above, abs=0.005)
     for share, shows in ((0.97, True), (1.03, False)):
         black = (255.0 * share * at_the_crossing - device.display.white) / 254.0
         settings = dataclasses.replace(scan, black_shift=black - device.display.black)

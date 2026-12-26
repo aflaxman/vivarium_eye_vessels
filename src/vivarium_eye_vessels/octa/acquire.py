@@ -107,7 +107,7 @@ them:
   from what is left of the tail (:func:`~vivarium_eye_vessels.octa.compose.composed`).
 - *What a slab loses to the removal*, for a preset that has ``removal_loss``. A slab from
   which the device removes projections, and which has a tail, loses a share of its flow
-  and of its noise where the scan shows a vessel above it
+  where the scan shows a vessel above it
   (:func:`~vivarium_eye_vessels.octa.compose.lost_to_removal`). What the scan shows there
   is one more projection of the cells above the top of the slab (:func:`project` with
   ``above``), with the speckle of these cells themselves, the stream ``speckle``: the
@@ -115,12 +115,20 @@ them:
   under the reflectance and the dark lines of its volume, merged and smoothed as a flow
   is. The slab before the removal loses nothing, and in a scan whose tails are off, where
   there is nothing to remove, no slab does.
-- *What the removal leaves grey*, for a preset that has ``removal_grey``. Such a slab has
-  a grey under the vessels above it, which is added once the slab is composed
-  (:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`). It goes by the same
-  projection as the loss, so that a preset with either has one projection more and not
-  two, and it lies where the loss acts and nowhere else: not on the slab before the
-  removal, and not in a scan whose tails are off.
+- *What the removal leaves grey*, for a preset that has ``removal_grey``. Such a slab
+  has a grey under the vessels above it, a faint copy of them, which is added once the
+  slab is composed (:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`). Where
+  the tails of the preset go by the calibre it is fainter for a thinner vessel, by the
+  weight of the tail there. It goes by the same projection as the loss, so that a preset
+  with either has one projection more and not two, and it lies where the loss acts and
+  nowhere else: not on the slab before the removal, and not in a scan whose tails are
+  off.
+- *A soft grey about the feet of rising venules*, for a preset that has a ``foot_grey``. A
+  slab from which the device removes projections has it where the venules that drain a bed
+  rise from it (:func:`~vivarium_eye_vessels.octa.compose.grey_at_feet`), in every scan. A
+  volume has it where its A-scans read, under the reflectance and the dark lines as a flow
+  is, and it is merged and smoothed as a flow. It is laid on in the last step but one, when
+  the display has taken its backgrounds, before what is left below 0 becomes 0.
 - *Bright lines.* Movement between the repeats of a B-scan makes tissue that does not
   move look like flow. Every value of a slab below that of free flow, one V, rises
   towards it by the share that the bright lines and the raises of the scan have at the
@@ -131,34 +139,37 @@ them:
   a line is one pixel sharp, and on the slab before the removal of projections as on
   the slab after it.
 - *Display and export* (:func:`processed`, :func:`white_of_shot`, :func:`grey_levels`,
-  :func:`exported`). The picture in units of V, times the display gain of the scan,
-  loses the offsets of its rows and a local background where the software of the device
-  takes them away (with ``background_most`` of the display above 0 the background of the
-  picture held at so many V, and with ``background_wide`` a second one over a wider
-  reach), is mapped from black to white, bent by a gamma, cut to the grey levels of the
-  device, resized to the export grid and, where the device writes JPEG files, taken
-  through one. The white is a level of the preset, or on a device that sets it for every
-  picture the level that puts a percentile of the superficial picture at a grey level.
-  To the software a row that is darker than the rows about it is a row with an offset:
-  where it takes the offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``, the
-  band of a blink is 0 before the display and grey in the exported picture.
+  :func:`exported`). The picture in units of V, times the display gain of the scan, loses
+  the offsets of its rows and a local background where the software of the device takes
+  them away (with ``background_most`` of the display above 0 the background of the picture
+  held at so many V, and with ``background_wide`` a second one over a wider reach; a slab
+  without its projections loses, under a preset that has a ``removal_background``, that in
+  the place of the two), is mapped from black to white, bent by a gamma, cut to the grey
+  levels of the device, resized to the export grid and, where the device writes JPEG
+  files, taken through one. The white is a level of the preset, or on a device that sets
+  it for every picture the level that puts a percentile of the superficial picture at a
+  grey level. To the software a row that is darker than the rows about it is a row with an
+  offset: where it takes the offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``,
+  the band of a blink is 0 before the display and grey in the exported picture.
 
-**The forms.** Six of the things above are forms of a preset that are off unless it has
+**The forms.** Eight of the things above are forms of a preset that are off unless it has
 them (:mod:`~vivarium_eye_vessels.octa.presets`): the drift of the eye (``drift_um`` of
-the motion), ``gaps``, ``removal_loss``, ``removal_grey``, and ``background_most`` and
-``background_wide`` of the display. A form that is off leaves every array as it is, to
-the last bit. ``record["forms"]`` says which of them the pictures of a shot were made
-with.
+the motion), ``gaps``, ``removal_loss``, ``removal_grey``, ``removal_background``,
+``foot_grey``, and ``background_most`` and ``background_wide`` of the display. A form that
+is off leaves every array as it is, to the last bit. ``record["forms"]`` says which of them
+the pictures of a shot were made with.
 
 **Which scans.** ``acquire`` takes every scan: the nominal scan of the device,
 ``Acquisition()``, which has the motion of the preset, and every scan that the
 randomiser draws. ``Acquisition(motion=0)`` is the nominal scan without motion, and
-without a drift where the preset has one,
-``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing else,
-and ``QUIET`` the scan that shows the noise-free signal. The gaps of thin vessels are
-the preset's and no setting of a scan: every scan of a preset with ``gaps`` has them,
-and so has its noise-free signal. What moved is in the record of a shot: the events and
-blinks of every volume, the strips, the displacement of every B-scan, the shift of every
+without a drift where the preset has one, ``Acquisition(background=0, tails=0,
+motion=0)`` the scan with speckle and nothing else, and ``QUIET`` the scan that shows
+the noise-free signal, but for two things that are the preset's and no setting of a
+scan: the gaps of thin vessels, which every scan of a preset with ``gaps`` has, and its
+noise-free signal as well, and the soft grey about the feet of venules, which every
+picture under a preset with a ``foot_grey`` has, where no blood flows too (``clean`` and
+``linear`` do not have it). What moved is in the record of a shot: the events and blinks
+of every volume, the strips, the displacement of every B-scan, the shift of every
 A-scan, and maps of where a line was raised, dimmed or lost.
 
 **What a step checks.** ``acquire`` is the door: it refuses what is no scene, no seed
@@ -382,19 +393,20 @@ class Shot:
     ``looks_max``, ``tail_by_calibre_um``, ``scale_per_um`` for the two noise zones,
     ``background_most``, ``background_wide``, ``gaps``, which is None for a preset
     without them, ``drift_um``, ``drift_even``, ``drift_back``, ``removal_loss``,
-    ``removal_loss_power``, ``removal_grey`` and ``removal_grey_power``); the ``seed``;
-    the settings of the ``acquisition``; the width of the beam (``beam_um``), the
+    ``removal_grey``, ``removal_background`` and ``foot_grey``); the ``seed``; the
+    settings of the ``acquisition``; the width of the beam (``beam_um``), the
     ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
     description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
     the ``field`` that was scanned (``centre_mm``: x and y, ``field_mm``, ``a_scans``)
-    and ``scene_sha256``, one text for the vessels that can reach it and for the depths
-    of its slabs and noise zones, by which and by the preset :func:`check_shot` knows
-    the scene again; the motion of the scan; maps of what acted where; and ``counts``.
-    The counts are the ``lumen_fraction`` of each slab (the share of the field that lies
-    over lumen in it), ``lumen_outside_slabs`` (the share of the lumen under the beam
-    that lies in none of the slabs asked for), ``lumen_unseen`` (the share of the lumen
-    of each slab that no A-scan sees, because it lies under ``looks_max`` looks of
-    blood), ``segments_without_speed`` and ``segments_with_speed_0``.
+    and ``scene_sha256``, one text for the vessels that can reach it, for the depths of
+    its slabs and noise zones and for the feet of its soft grey, by which and by the
+    preset :func:`check_shot` knows the scene again; the motion of the scan; maps of
+    what acted where; and ``counts``. The counts are the ``lumen_fraction`` of each slab
+    (the share of the field that lies over lumen in it), ``lumen_outside_slabs`` (the
+    share of the lumen under the beam that lies in none of the slabs asked for),
+    ``lumen_unseen`` (the share of the lumen of each slab that no A-scan sees, because
+    it lies under ``looks_max`` looks of blood), ``segments_without_speed`` and
+    ``segments_with_speed_0``.
 
     Of the motion the record has, for each of the ``volumes``: its ``fast_axis``; its
     ``events`` and its ``blinks`` as they were drawn
@@ -429,7 +441,9 @@ class Shot:
     the share, 0 to 1, for every slab that can lose one under a preset with
     ``removal_loss``, and is empty in the record of any other scan. ``grey_of_removal``
     has, in units of V and before the display gain of the scan, the grey that was added to
-    such a slab under a preset with ``removal_grey``, and is empty in any other.
+    such a slab under a preset with ``removal_grey``, and is empty in any other. The grey
+    about the feet of rising venules is laid on after the backgrounds of the display: it is
+    in ``images`` and in no other map of a shot.
     """
 
     images: dict[str, np.ndarray]
@@ -1119,8 +1133,8 @@ def project(
     With ``above`` a slab takes, in the place of its own cells, the cells above its top:
     what the vessels over a slab would show, of which their tail in the slab is made (on
     the stream ``"tail"``, a speckle of its own under the same looks), and what they do
-    show in the scan, by which the slab loses a share of itself to the removal of
-    projections and is left with a grey (on the stream ``"speckle"``, that of the cells
+    show in the scan, by which the slab loses a share of its flow to the removal of
+    projections and is left with a copy (on the stream ``"speckle"``, that of the cells
     themselves). A slab from the inner surface has no cell above its top and takes
     nothing.
 
@@ -1291,7 +1305,11 @@ def _raised(level: np.ndarray, share: np.ndarray, free_flow: float) -> np.ndarra
 # ----------------------------------------------------------------------------
 @_underflow_is_zero
 def processed(
-    picture_v: np.ndarray, display: Display, processing: float, pitch_um: float
+    picture_v: np.ndarray,
+    display: Display,
+    processing: float,
+    pitch_um: float,
+    grey_v: np.ndarray | None = None,
 ) -> np.ndarray:
     """A picture in units of V as the software of a device leaves it before the display
     curve: without a share of the offset of each of its rows, and without a share of
@@ -1305,8 +1323,10 @@ def processed(
     picture under a Gaussian of the sigma of ``background_wide`` is subtracted as well.
     With ``background_most`` above 0 both are Gaussians of the picture held at so many V,
     so that a wide vessel that is brighter takes less of its own brightness away.
-    Nothing falls below 0, when both are taken. ``pitch_um`` is the size of a pixel. A
-    background over more than 256 pixels raises ``ValueError``.
+    ``grey_v`` is a grey in units of V that is laid on when both are taken. Nothing falls
+    below 0 then, so that where a grey lies more is left of the ground between vessels.
+    ``pitch_um`` is the size of a pixel. A background over more than 256 pixels raises
+    ``ValueError``.
     """
     backgrounds = [
         (amount * processing, sigma_um / pitch_um, f"The {what} background of a display")
@@ -1330,8 +1350,26 @@ def processed(
         for share, sigma_px, _ in backgrounds:
             around = ndimage.gaussian_filter(held, sigma_px, mode="nearest")
             picture = picture - share * around
+    if grey_v is not None:
+        picture = picture + grey_v
+    if backgrounds:
         picture = np.maximum(picture, 0.0)
     return picture
+
+
+def _display_of_slab(preset: Preset, name: str) -> Display:
+    """The display of a slab as it is shown, without the projections that the device removes
+    from it: that of the preset, and for such a slab under a preset with a
+    ``removal_background`` one that has this in the place of its ``local_background`` and
+    of its ``background_wide``. A slab before the removal has the display of the preset.
+    """
+    if not preset.slabs[name].removal or preset.removal_background[0] == 0:
+        return preset.display
+    return dataclasses.replace(
+        preset.display,
+        local_background=preset.removal_background,
+        background_wide=(0.0, 0.0),
+    )
 
 
 def white_of_shot(
@@ -1475,11 +1513,14 @@ def _check_preset(preset: Preset) -> None:
             "0 or more",
         ),
     ]
-    for name in ("local_background", "background_wide"):
-        background = getattr(display, name)
+    for place, background in (
+        ("display.local_background", display.local_background),
+        ("display.background_wide", display.background_wide),
+        ("removal_background", preset.removal_background),
+    ):
         fits = background[0] >= 0 and 0 <= background[1] <= _MOST_SIGMA_PX * pitch_um
         takes = f"an amount of 0 or more and a sigma of {widest} of the picture"
-        fields.append((f"display.{name}", background, fits, takes))
+        fields.append((place, background, fits, takes))
     fields += [
         (f"slabs.{name}.gain", rule.gain, rule.gain >= 0, "0 or more")
         for name, rule in preset.slabs.items()
@@ -1571,14 +1612,18 @@ def _preset_changes(preset: Preset) -> dict[str, Any]:
 
 def _digest_of_scene(scene: Scene) -> str:
     """One text for the vessels of a scene and for the depths of its layers as far as its
-    pictures follow them: SHA-256 of the arrays of its pieces and of the bounds of its
-    slabs and of its noise zones. The scene keeps it."""
+    pictures follow them: SHA-256 of the arrays of its pieces, of the bounds of its slabs
+    and of its noise zones and, under a preset with a ``foot_grey``, of the feet in the
+    slabs that have it, those beside the field among them. The scene keeps it."""
 
     def made() -> str:
         text = hashlib.sha256()
         arrays = [getattr(scene.pieces, name) for name in _OF_A_PIECE]
         for part in (*scene.slabs.values(), *scene.zones):
             arrays += [part.top_um, part.bottom_um]
+        if scene.preset.foot_grey[0] > 0:
+            rules = scene.preset.slabs
+            arrays += [slab.feet for name, slab in scene.slabs.items() if rules[name].removal]
         for array in arrays:
             text.update(np.ascontiguousarray(array).tobytes())
         return text.hexdigest()
@@ -1862,14 +1907,22 @@ def acquire(
         for name, of_volumes in weights.items()
         if any(np.any(weight > 0) for weight in of_volumes)
     ]
-    # A slab with a tail, from which projections are removed, loses a share of itself where
-    # the scan shows a vessel above it, or is left with a grey there, under a preset that
+    # A slab with a tail, from which projections are removed, loses a share of its flow where
+    # the scan shows a vessel above it, or is left with a copy there, under a preset that
     # says so: the same cells once more, with the speckle that is their own, for the two.
     acts = preset.removal_loss > 0 or preset.removal_grey > 0
     acted_on = [name for name in with_tail if acts and preset.slabs[name].removal]
+    of_feet: dict[str, list[np.ndarray]] = {
+        name: []
+        for name in computed
+        if preset.foot_grey[0] > 0 and preset.slabs[name].removal
+    }
     flows: dict[str, list[np.ndarray]] = {name: [] for name in computed}
     tails: dict[str, list[np.ndarray]] = {name: [] for name in with_tail}
     vessels_above: dict[str, list[np.ndarray]] = {name: [] for name in acted_on}
+    # what is left of them as a grey, where the tail of a vessel goes by its calibre
+    by_calibre = preset.removal_grey > 0 and preset.tail_by_calibre_um > 0
+    copies: dict[str, list[np.ndarray]] = {name: [] for name in acted_on if by_calibre}
     projections, outside = [], []
     for volume in range(preset.volumes):
         sampled = cells_at_a_scans(scene, width_um, volume, moved.shifts[volume])
@@ -1882,6 +1935,9 @@ def acquire(
         left = _left_of_lines(moved.plans[volume], volume)
         for name in computed:
             flows[name].append(_dimmed(of_volume.flow[name] * of_flow, left))
+        for name, of_volumes in of_feet.items():
+            at_feet = compose.grey_at_feet(scene, name, moved.shifts[volume])
+            of_volumes.append(_dimmed(at_feet * of_flow, left))
         if with_tail:
             above = project(
                 scene, sampled, seed, volume, speckle_cv, with_tail, stream="tail", above=True
@@ -1893,6 +1949,9 @@ def acquire(
             above = project(scene, sampled, seed, volume, speckle_cv, acted_on, above=True)
             for name in acted_on:
                 vessels_above[name].append(_dimmed(above.flow[name] * of_flow, left))
+            for name in copies:
+                share = weights[name][volume] / preset.tail_weight
+                copies[name].append(share * vessels_above[name][-1])
         # with displaced A-scans the cells of a volume are a copy of what the scene
         # keeps: it stands neither beside that of the next volume nor beside the pictures
         del sampled
@@ -1914,13 +1973,16 @@ def acquire(
     for name, of_volumes in vessels_above.items():
         shown_above = merged(of_volumes, preset.smooth_px)
         if preset.removal_loss > 0:
-            lost[name] = compose.lost_to_removal(
-                shown_above, preset.removal_loss, unit, preset.removal_loss_power
-            )
+            lost[name] = compose.lost_to_removal(shown_above, preset.removal_loss, unit)
         if preset.removal_grey > 0:
-            grey_left[name] = compose.grey_of_removal(
-                shown_above, preset.removal_grey, unit, preset.removal_grey_power
-            )
+            if name in copies:
+                shown_above = merged(copies[name], preset.smooth_px)
+            grey_left[name] = compose.grey_of_removal(shown_above, preset.removal_grey, unit)
+
+    laid_on = {
+        name: merged(of_volumes, preset.smooth_px) * acquisition.display_gain
+        for name, of_volumes in of_feet.items()
+    }
 
     before_display, before_removal, noise_free, made = {}, {}, {}, {}
     for name in computed:
@@ -1951,7 +2013,13 @@ def acquire(
             if preset.slabs[name].removal:
                 before_removal[name] = unremoved / unit * acquisition.display_gain
     ready = {
-        name: processed(picture, display, acquisition.processing, grid.pitch_um)
+        name: processed(
+            picture,
+            _display_of_slab(preset, name),
+            acquisition.processing,
+            grid.pitch_um,
+            laid_on.get(name),
+        )
         for name, picture in before_display.items()
     }
     black = display.black + acquisition.black_shift

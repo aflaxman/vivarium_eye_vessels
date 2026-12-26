@@ -1374,7 +1374,7 @@ def line_wander(
     pictures of 3 mm of eyes of the model, as they are exported, a single such scan lay
     within 0.11 pixels of it, and the mean over four scans of a field within 0.07 for rows
     one and two apart and within 0.1 for rows up to five apart: the number of one picture
-    says nothing below 0.12. A walk of the eye by steps of s pixels, root mean square along
+    says nothing below 0.13. A walk of the eye by steps of s pixels, root mean square along
     an axis, gives for rows next to each other about 0.7 s along the rows and up to 1.1 s
     across them, where the slopes are those of a picture smoothed over 0.7 pixels, less
     what the beam evens out from row to row. For rows further apart the number stays

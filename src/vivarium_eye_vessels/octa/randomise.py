@@ -241,8 +241,10 @@ def _as_setting(name: str, value: Any) -> float | int:
     return number
 
 
-# The scan that shows the noise-free signal and nothing else: no speckle, no static
-# noise, no motion, no copies of vessels in deeper slabs and no trace of processing.
+# The scan that shows the noise-free signal: no speckle, no static noise, no motion, no
+# copies of vessels in deeper slabs and no trace of processing. What a preset has and no
+# setting switches off is in it: the gaps of thin vessels, and the soft grey about the feet
+# of venules.
 QUIET = Acquisition(speckle=0.0, background=0.0, motion=0.0, tails=0.0, processing=0.0)
 
 

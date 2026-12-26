@@ -39,9 +39,9 @@ may be touched by the weak end of one of them: the pull of the deep bed round th
 ends 0.70 mm outside the edge of that bed, 0.05 mm short of the 0.75. In a field with
 side trees the first of the three lines is the one that the vessels make which arrive
 at the zone (``BedFields.set_rim``), and the superficial bed has no dip. There the lines of
-the two deeper beds are told the place where they begin in every box, near or far:
-parameters say how far outside the edge of their bed that is, and it can be more than those
-0.75 mm.
+the three beds are told the place where they begin in every box, near or far: they lean
+round the fovea over a way that is longer than those 0.75 mm, and parameters say how far
+outside the edge of its bed the lines of a deeper one begin, which can be more as well.
 
 **The lattice.** The length that is asked of a bed and the axis of a bed are read on a
 square lattice of ``axis_pitch`` at absolute coordinates: the value at a place is that

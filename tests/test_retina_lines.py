@@ -126,6 +126,10 @@ THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
     rung_aside=2.5,
     tip_mm=0.09,
     tip_aside=2.0,
+    gap=0.0,
+    gap_bow=0.004,
+    gap_lumen=0.6,
+    gap_lumen_sd=0.25,
     ease_rounds=30,
     ease=0.2,
     piece=0.0125,
@@ -339,10 +343,10 @@ def direction(found: Lines, some: np.ndarray) -> tuple[float, float]:
 
 
 def test_the_numbers_of_the_tests_are_all_numbers_of_the_pattern() -> None:
-    """The record has the 64 numbers that are stated here, in their order: two of them whole
+    """The record has the 68 numbers that are stated here, in their order: two of them whole
     numbers, eight of them pairs. The defaults of a rule are of the same kinds."""
     names = [entry.name for entry in dataclasses.fields(lines.Rule)]
-    assert names == list(THE_NUMBERS_OF_THE_TESTS) and len(names) == 64
+    assert names == list(THE_NUMBERS_OF_THE_TESTS) and len(names) == 68
     assert dataclasses.asdict(numbers()) == THE_NUMBERS_OF_THE_TESTS
     kinds = {name: type(value) for name, value in THE_NUMBERS_OF_THE_TESTS.items()}
     assert [name for name, kind in kinds.items() if kind is int] == [
@@ -2726,7 +2730,7 @@ def test_a_bed_in_lines_holds_what_a_grown_bed_holds(tissue_bed: beds.Bed) -> No
     assert set(counts) == {
         *("nodes_of_lines", "strands", "feet", "left_out", "joined_ahead", "pieces_kept"),
         *("ends_in_the_open", "left_the_plane", "left_from_one_sided_lines", "rose"),
-        *("tied_to_others", "from_ends_to_lines", "from_ends_to_vessels"),
+        *("tied_to_others", "across_gaps", "from_ends_to_lines", "from_ends_to_vessels"),
         "kept_from_crossing",
     }
 
@@ -3048,6 +3052,206 @@ def test_an_end_above_no_bed_rises_where_one_lies_above(tissue_bed: beds.Bed) ->
 
 
 ##############################################
+# The gaps between the vessels of a bed      #
+##############################################
+
+# With these the gaps of a bed are crossed.
+ACROSS: dict[str, Any] = dict(gap=0.7, gap_bow=0.004, gap_lumen=0.5, gap_lumen_sd=0.25)
+
+
+@pytest.fixture(scope="module")
+def crossed_bed() -> beds.Bed:
+    """The bed of the planted tissue, its gaps crossed by fine capillaries, laid once."""
+    with np.errstate(all="raise"):
+        return bed_of_the_tissue(rule=numbers(**ACROSS))
+
+
+@dataclasses.dataclass(frozen=True)
+class Across:
+    """The fine capillaries of a bed whose lines are those of another: the number of its nodes
+    that are the other's too, which come first, its own pieces, by their numbers in the bed,
+    and the capillary of each, by the least of its nodes."""
+
+    known: int
+    pieces: np.ndarray
+    capillary: np.ndarray
+
+
+def across_in(bed: beds.Bed, without: beds.Bed) -> Across:
+    """The fine capillaries of ``bed``. Two of their own nodes that are joined belong to one."""
+    known = len(without.x)
+    own = np.flatnonzero((bed.a >= known) | (bed.b >= known))
+    both = own[(bed.a[own] >= known) & (bed.b[own] >= known)]
+    # a capillary that ends on another one is joined to a node of it that has two pieces of
+    # the other: the numbers of its own nodes follow each other, those of the two do not
+    next_to = both[np.abs(bed.a[both] - bed.b[both]) == 1]
+    part = parts_of(len(bed.x), bed.a[next_to], bed.b[next_to])
+    return Across(known, own, part[np.maximum(bed.a[own], bed.b[own])])
+
+
+def way_to_the_nearest(bed: beds.Bed, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """How far places lie from the nearest piece of a bed, to within 0.5 um, mm."""
+    begin = np.column_stack([bed.x[bed.a], bed.y[bed.a]])
+    way = np.column_stack([bed.x[bed.b], bed.y[bed.b]]) - begin
+    parts = np.ceil(np.hypot(*way.T) / 0.001).astype(int) + 1
+    piece = np.repeat(np.arange(len(parts)), parts)
+    share = (np.arange(len(piece)) - (np.cumsum(parts) - parts)[piece]) / (parts - 1)[piece]
+    tree = cKDTree(begin[piece] + share[:, None] * way[piece])
+    return tree.query(np.column_stack([x, y]))[0]
+
+
+def test_with_its_gaps_crossed_a_bed_has_the_lines_that_it_had(
+    tissue_bed: beds.Bed, crossed_bed: beds.Bed
+) -> None:
+    """The lines of a bed do not see the capillaries across its gaps: every node and every
+    piece that the bed has without them stands in it, with its lumen, its name, its kind and
+    its depth. What is new are chains of nodes behind those of the lines, one for every
+    capillary that the bed counts, each of three pieces or more of about 0.012 mm."""
+    known = len(tissue_bed.x)
+    for column in ("x", "y", "of_place", "warp"):
+        np.testing.assert_array_equal(
+            getattr(crossed_bed, column)[:known], getattr(tissue_bed, column)
+        )
+
+    def rows(bed: beds.Bed, some: np.ndarray) -> set[tuple[Any, ...]]:
+        a, b = np.sort(np.stack([bed.a, bed.b]), axis=0)
+        columns = (a, b, bed.radius, bed.kind, bed.role, bed.pathway, bed.name)
+        return set(zip(*(column[some].tolist() for column in columns)))
+
+    across = across_in(crossed_bed, tissue_bed)
+    of_the_lines = np.setdiff1d(np.arange(len(crossed_bed.a)), across.pieces)
+    assert rows(crossed_bed, of_the_lines) == rows(tissue_bed, np.arange(len(tissue_bed.a)))
+    assert tissue_bed.counts["across_gaps"] == 0
+    many = np.unique(across.capillary, return_counts=True)[1]
+    assert len(many) == crossed_bed.counts["across_gaps"] > 60 and many.min() >= 3
+    a, b = crossed_bed.a[across.pieces], crossed_bed.b[across.pieces]
+    long = np.hypot(crossed_bed.x[a] - crossed_bed.x[b], crossed_bed.y[a] - crossed_bed.y[b])
+    assert 0.008 < np.median(long) < 0.016 and long.max() < 0.04
+
+
+def test_the_ways_that_a_bed_asks_for_are_held_against_what_stands_in_portions(
+    monkeypatch: pytest.MonkeyPatch, crossed_bed: beds.Bed
+) -> None:
+    """The gaps of a bed ask for many ways at once, thousands in the planted tissue and tens
+    of thousands in a field. They are held against what stands so many at a time and no more,
+    here 50, so that they take no more memory than that many; and the bed is the same."""
+    whole, one_by_one = lines._Standing._crossed, lines._cross
+    asked, held = [], []
+
+    def all_of_them(self: Any, begin: np.ndarray, end: np.ndarray) -> np.ndarray:
+        asked.append(len(begin))
+        return whole(self, begin, end)
+
+    def a_portion(begin: np.ndarray, *others: np.ndarray) -> np.ndarray:
+        held.append(len(np.unique(begin.reshape(-1, 2), axis=0)))
+        return one_by_one(begin, *others)
+
+    monkeypatch.setattr(lines, "_WAYS_AT_ONCE", 50)
+    monkeypatch.setattr(lines._Standing, "_crossed", all_of_them)
+    monkeypatch.setattr(lines, "_cross", a_portion)
+    bed = bed_of_the_tissue(rule=numbers(**ACROSS))
+    assert max(asked) > 1000 and max(held) <= 50
+    for column in ("x", "y", "a", "b", "radius", "name"):
+        np.testing.assert_array_equal(getattr(bed, column), getattr(crossed_bed, column))
+
+
+def test_the_gaps_that_are_wide_for_their_place_are_crossed() -> None:
+    """Where the lines of the planted tissue lie at the distance that is asked for, a round gap
+    outside the inner edge of more than 0.7 of that distance is crossed: of the places that lie
+    farther than that from every vessel hardly one is left, and with a share of 0.9 hardly one
+    farther than 0.9 of it, but more of the others."""
+    at = np.arange(0.1025, 1.5, 0.005)
+    x, y = (axis.ravel() for axis in np.meshgrid(at, at, indexing="ij"))
+    asked = 1.19 / asked_there(x, y)
+    free = outside_a_circle(x, y)
+    far = {}
+    for gap in (0.0, 0.7, 0.9):
+        bed = bed_of_the_tissue(rule=numbers(**{**ACROSS, "gap": gap}, uneven=0.0))
+        far[gap] = way_to_the_nearest(bed, x, y) / asked
+    # a gap that reaches over the inner edge is none
+    clear = free > far[0.0] * asked + 0.005
+    beyond = {
+        (gap, share): int((clear & (far[gap] > share + 0.05)).sum())
+        for gap in far
+        for share in (0.7, 0.9)
+    }
+    assert beyond[0.0, 0.7] > 1000 and beyond[0.0, 0.9] > 100
+    assert beyond[0.7, 0.7] < 0.04 * beyond[0.0, 0.7]
+    assert beyond[0.9, 0.9] < 0.04 * beyond[0.0, 0.9]
+    assert beyond[0.9, 0.7] > 5 * beyond[0.7, 0.7]
+
+
+def test_a_capillary_across_a_gap_ends_on_two_vessels_and_crosses_none(
+    tissue_bed: beds.Bed, crossed_bed: beds.Bed
+) -> None:
+    """Every capillary across a gap runs from a node of the bed to another one, neither of
+    them its own, so that no end is left in the open that was not; its nodes lie outside the
+    inner edge; and none of its pieces crosses a piece of the bed or of a vessel."""
+    bed, across = crossed_bed, across_in(crossed_bed, tissue_bed)
+    a, b = bed.a[across.pieces], bed.b[across.pieces]
+    pieces_at = np.bincount(np.r_[bed.a, bed.b], minlength=len(bed.x))
+    assert pieces_at[across.known :].min() == 2
+    for capillary in np.unique(across.capillary)[:200]:
+        some = across.capillary == capillary
+        nodes, many = np.unique(np.r_[a[some], b[some]], return_counts=True)
+        ends = nodes[many == 1]
+        assert len(ends) == 2 and len(nodes) == some.sum() + 1
+    assert outside_a_circle(bed.x[across.known :], bed.y[across.known :]).min() > 0.0
+    standing = standing_in(bed, planted()[0])
+    ends = np.column_stack([bed.x[a], bed.y[a], bed.x[b], bed.y[b]])
+    for one in ends:
+        low, high = np.minimum(one[:2], one[2:]), np.maximum(one[:2], one[2:])
+        near = (np.minimum(standing[:, :2], standing[:, 2:]) <= high).all(axis=1)
+        near &= (np.maximum(standing[:, :2], standing[:, 2:]) >= low).all(axis=1)
+        same = (standing == one).all(axis=1) | (standing == one[[2, 3, 0, 1]]).all(axis=1)
+        assert not crosses(one[:2], one[2:], standing[near & ~same])
+
+
+def test_the_lumen_of_a_capillary_across_a_gap(
+    tissue_bed: beds.Bed, crossed_bed: beds.Bed
+) -> None:
+    """A capillary across a gap has ``gap_lumen`` capillary lumens times a number of its own,
+    one between two junctions, whose logarithm has the spread ``gap_lumen_sd`` and lies within
+    two of it; and it is wider near a wall and at the inner edge as a line is there."""
+    bed, across = crossed_bed, across_in(crossed_bed, tissue_bed)
+    a, b = bed.a[across.pieces], bed.b[across.pieces]
+    x, y = 0.5 * (bed.x[a] + bed.x[b]), 0.5 * (bed.y[a] + bed.y[b])
+    off, _ = beyond_the_walls(planted()[0], x, y)
+    of_a_foot = 1.0 + 0.0816 * np.exp(-off / 0.055)
+    near_the_edge = outside_a_circle(x, y) / 0.20
+    wide = np.maximum(of_a_foot, 1.0 + 0.18 * np.exp(-(near_the_edge**2)))
+    own = bed.radius[across.pieces] / (0.5 * LUMEN * 0.5 * wide)
+    # the way to a wall is not read beyond four times ``foot_mm``
+    middle = off < 0.2
+    assert middle.sum() > 300
+    numbers_of = np.log(own[middle])
+    # the wall is taken from the nodes of the vessels here, and from their pieces there
+    assert np.abs(numbers_of).max() < 2 * 0.25 + 0.02
+    one = {
+        strand: np.ptp(numbers_of[bed.strand[across.pieces][middle] == strand])
+        for strand in np.unique(bed.strand[across.pieces][middle])
+    }
+    assert max(one.values()) < 0.03 and len(one) > 60
+    first = np.unique(bed.strand[across.pieces][middle], return_index=True)[1]
+    assert np.std(numbers_of[first]) == pytest.approx(0.25, rel=0.25)
+    assert abs(np.mean(numbers_of[first])) < 0.08
+    # all alike without a spread
+    alike = bed_of_the_tissue(rule=numbers(**{**ACROSS, "gap_lumen_sd": 0.0}))
+    own = alike.radius[across.pieces] / (0.5 * LUMEN * 0.5 * wide)
+    np.testing.assert_allclose(own[middle], 1.0, rtol=0.02)
+
+
+def test_two_boxes_cross_the_same_gaps(crossed_bed: beds.Bed) -> None:
+    """The planted tissue in a box that is larger by 0.8 mm on every side has the same fine
+    capillaries as the smaller one from 0.45 mm inside this on: what crosses a gap follows
+    from what stands about it, and from what crosses the next."""
+    larger = bed_of_the_tissue(box=(-0.8, 2.4, -0.8, 2.4), rule=numbers(**ACROSS))
+    inside = (0.45, 1.15, 0.45, 1.15)
+    ours, theirs = held_in(crossed_bed, inside), held_in(larger, inside)
+    assert ours["lines"] == theirs["lines"] and len(ours["lines"]) > 400
+
+
+##############################################
 # One bed, however it is asked for           #
 ##############################################
 
@@ -3129,8 +3333,8 @@ def test_two_boxes_hold_the_same_lumens_of_whole_lines() -> None:
     """Where the strands of a line share their numbers a lumen follows from what stands
     farther off: from the strands that begin within three times ``lumen_along`` along the
     line, each as long as it is. With 0.06 mm the planted tissue in two boxes, the one larger
-    by 0.8 mm on every side, has the same lumens about the inner edge, 0.44 mm and more inside
-    the smaller, to the last digit; at the border of the smaller they are others."""
+    by 0.8 mm on every side, has the same lumens about the inner edge, 0.44 mm and more
+    inside the smaller, to the last digit; at the border of the smaller they are others."""
     rule = numbers(lumen_sd=0.2, lumen_along=0.06, lumen_tie=0.7)
     assert rule.shared_within == pytest.approx(0.18)
     found = [
@@ -3269,7 +3473,7 @@ def how_numbers_are_computed_here() -> str:
 # and in four in which every number was off by about a hundred-thousandth of itself none was
 # either; the first are where they are off by a ten-thousandth.
 THE_BED_OF_THE_TISSUE: dict[str, Any] = dict(
-    sha256="4830c3e73cc215962c499831f41476526840094470e9020d9af131253b379fcf",
+    sha256="ca728523bb085512130fdf13b256984a195aba9fb462df409d39862217cddd25",
     computed="32f807c7772058e449feab66ea20bf60948eeab4ac48ad98d8b3d7897f1eb27e",
     lines_mm=42.38414149219666,
     counts=dict(
@@ -3287,6 +3491,7 @@ THE_BED_OF_THE_TISSUE: dict[str, Any] = dict(
         rose=0,
         strands=594,
         tied_to_others=2,
+        across_gaps=0,
     ),
 )
 
@@ -3480,6 +3685,10 @@ OTHERWISE: dict[str, Any] = dict(
     rung_aside=0.0,
     tip_mm=0.03,
     tip_aside=0.0,
+    gap=1.1,
+    gap_bow=0.008,
+    gap_lumen=0.8,
+    gap_lumen_sd=0.1,
     ease_rounds=20,
     ease=0.3,
     piece=0.010,
@@ -3501,9 +3710,10 @@ def test_every_number_of_the_pattern_acts() -> None:
     """Whatever number of the pattern is another one, one of two tiles of the planted tissue
     has another bed: no number is read by nothing. More lines are left out here, so that the
     longest of them is seen, the directions stray less at the inner edge, so that it is seen
-    over which distance they do, and in half of the tissue no bed lies below."""
+    over which distance they do, the gaps of the bed are crossed, and in half of the tissue no
+    bed lies below."""
     assert list(OTHERWISE) == list(THE_NUMBERS_OF_THE_TESTS)
-    of_the_test = {**THE_NUMBERS_OF_THE_TESTS, "left_out": 0.2, "edge_calm": 0.5}
+    of_the_test = {**THE_NUMBERS_OF_THE_TESTS, "left_out": 0.2, "edge_calm": 0.5, "gap": 0.7}
     tiles: tuple[Box, ...] = ((0.0, 0.8, 0.0, 0.8), (0.0, 0.8, 0.8, 1.6))
 
     def below(x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -3533,7 +3743,7 @@ WHOLE_NUMBERS = dict(directions=(1, 64), ease_rounds=(0, 1000))
 ABOVE_0 = """
     cell amount edge_between edge_between_mm distance_sd direction_sd_deg steer_wall_mm
     sight lean_mm edge_mm around_mm edge_calm_mm piece lumen foot_mm edge_lumen_mm lumen_tie
-    sink
+    gap_lumen sink
 """.split()
 SHARES = "uneven edge_level edge_sides edge_calm left_out join_share ease waviness".split()
 AT_MOST = dict(
@@ -3546,6 +3756,9 @@ AT_MOST = dict(
     tip_mm=0.5,
     lumen_along=0.5,
     lumen_tie=5.0,
+    gap=5.0,
+    gap_bow=0.012,
+    gap_lumen_sd=5.0,
 )
 PAIRS = [name for name, value in THE_NUMBERS_OF_THE_TESTS.items() if type(value) is tuple]
 NO_NUMBER = ("1", None, True, [1.0], np.nan, np.inf, -np.inf, 10**400, -(10**400))

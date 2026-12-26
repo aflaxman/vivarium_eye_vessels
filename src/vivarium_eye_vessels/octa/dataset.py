@@ -450,7 +450,7 @@ _SECTIONS = (*_OF_THE_EYE, "presets", "randomise", "labels")
 # key and by nothing else, and the key counts only as what that model writes under it, a
 # mapping that is not empty. The parameters of the capillary model whose names begin so
 # are the numbers of the side trees, with those of the drawn vessels under them, of the
-# three beds in lines and of the crowns of the deep one.
+# three beds in lines, of the crowns of the deep one and of the vessels between the beds.
 _SIDE_TREES = "side_trees"
 _NUMBERS_OF_SIDE_TREES = (
     "side_tree_",
@@ -460,6 +460,7 @@ _NUMBERS_OF_SIDE_TREES = (
     "deep_edge_",
     "deep_patch_",
     "crown_",
+    "pathway_lumen",
 )
 # What a run makes where its arguments do not say: this preset, this field, and of an eye
 # that it grows a field with side trees. This is the one place of the three. They belong
@@ -559,11 +560,14 @@ _REAL_SETS = (
 )
 # The words by which an entry of evidence says that a number is one of a search that set
 # the numbers of a preset together with those of the capillary beds, those by which it
-# says on pictures of which slab, and those by which it says that the search held the
-# number where it is.
+# says on pictures of which slab, those by which it says that the search held the number
+# where it is, those by which it says that the number was set by a comparison of pairs of
+# pictures, and those by which it says that readers chose the number.
 _A_SEARCH = "a search over the settings of bed and camera together"
 _SEARCHED = ("on pictures of the superficial slab", "on pictures of the deep slab")
 _HELD_BY_IT = "did not look for another"
+_OF_PAIRS = "a comparison of the deep picture, and of the pair, by "
+_OF_READERS = "four AI vision models put versions of the "
 # The words by which an entry says that a measure of the package read its number on
 # pictures, and in no form of the chain.
 _A_READING = "line_wander of vnv/octa_measures.py"
@@ -629,13 +633,15 @@ _BESIDE_PUBLISHED_PICTURES = (
     "not know which was which said of ten pictures side by side whether each is published "
     "or simulated; they were AI vision models, not graders and not ophthalmologists. The "
     "last two of these tests were on eyes on which no number was chosen (nominal scans, "
-    "resized as the printed pictures were). Of the superficial slab 29 of 36 simulated "
-    "pictures and 6 of 24 published ones were called real: the two kinds are still told "
-    "apart, and most readers took the simulated kind for the real one. Of the deep slab "
-    "all 60 calls were right. What readers name against a deep one, the strongest sign first: "
-    "the places where vessels gather, stars of a few straight and bright arms; a bed that "
-    "does not turn towards them; short pieces with free ends; and round specks in the "
-    "grain of the dark middle. This says nothing of fields away from the fovea or of "
+    "resized as the printed pictures were), picked so that the dark middle of their deep "
+    "slab is as large as in those pictures, as about one eye in five has it. Of the "
+    "superficial slab 24 of 36 simulated pictures and 7 of 24 published ones were called "
+    "real: the two kinds are still told apart, and most readers took the simulated kind for "
+    "the real one. Of the deep slab 56 of 60 calls were right. What readers name against a "
+    "deep one, the strongest sign "
+    "first: the grain of the dark middle, of one strength up to its rim; fine vessels that "
+    "run side by side in waves and seldom join; hazy knots at the places where vessels "
+    "gather; and loose pieces at the rim. This says nothing of fields away from the fovea or of "
     "fields of 6 mm, and no human grader has seen such pictures in a blind test"
 )
 _SIDE_TREES_ARE = (
@@ -5773,7 +5779,11 @@ def _known_of_side_trees(closed: _Closed) -> list[str]:
     lines = []
     known = (
         f"{_IN_THE_REPOSITORY.capitalize()}, {_SIDE_TREES_KNOWN} says how a field with side "
-        "trees is built, what its numbers rest on and what is not known of it."
+        "trees is built, what its numbers rest on and what is not known of it. With the "
+        "numbers of the model the capillaries of its intermediate bed are thinner than those "
+        "of a retina, half of their length below 3 um: that was chosen for the pictures. "
+        "Their calibres are no truth of an eye, and the truth in depth misses the lumen of "
+        "the thinnest (`pieces_without_a_line` of `scenes.parquet` counts them)."
     )
     if any(row["preset"] == _READ_UNDER for row in of_scenes):
         where = f"({_IN_THE_REPOSITORY}, {_PICTURES_READ} has the pictures and the numbers)"
@@ -6558,14 +6568,35 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
     return lines + _known_of_side_trees(closed)
 
 
+# The forms that act on a slab from which the device removes projections, and on no other.
+_OF_A_REMOVAL = ("removal_loss", "removal_grey", "removal_background", "foot_grey")
+
+
+def _removes(of_device: Mapping[str, Any]) -> bool:
+    """Whether projections are removed from a slab of a preset, without which the forms of
+    ``_OF_A_REMOVAL`` change none of its pictures."""
+    return any(rule["removal"] for rule in of_device["fields"]["slabs"].values())
+
+
+def _on(of_device: Mapping[str, Any], form: str) -> bool:
+    """Whether a preset has one of the forms of ``_OF_A_REMOVAL`` on: with a level or a
+    share above 0."""
+    return bool(np.ravel(of_device["forms"][form])[0] > 0)
+
+
 def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
-    """The six forms that are off unless a preset has them, as far as the forms of a
+    """The eight forms that are off unless a preset has them, as far as the forms of a
     preset have them on: each with its numbers, in the words of a README."""
     on = []
     for form, unit in (("removal_loss", ""), ("removal_grey", " V")):
         if forms[form] > 0:
-            power = _shown(forms[f"{form}_power"])
-            on.append(f"`{form}` = {_shown(forms[form])}{unit} with `{form}_power` {power}")
+            on.append(f"`{form}` = {_shown(forms[form])}{unit}")
+    share, sigma_um = forms["removal_background"]
+    if share > 0:
+        on.append(f"`removal_background` = {_shown(share)} over {_shown(sigma_um)} um")
+    level, sigma_um = forms["foot_grey"]
+    if level > 0:
+        on.append(f"`foot_grey` = {_shown(level)} V over {_shown(sigma_um)} um")
     if forms["background_most"] > 0:
         on.append(f"`background_most` = {_shown(forms['background_most'])} V")
     share, sigma_um = forms["background_wide"]
@@ -6658,10 +6689,8 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         *_wrapped(f"{said(of_every_preset)}."),
         "",
         *_wrapped(
-            "Six more forms are rules that are off unless a preset has them, the first two "
-            "of them, what the removal of projections takes from a slab and the grey that it "
-            "leaves there, with two numbers each and the last, the drift of the eye, with "
-            f"three. {said(OFF_BY_DEFAULT)}."
+            "Eight more forms are rules that are off unless a preset has them, the last of "
+            f"them, the drift of the eye, with three numbers. {said(OFF_BY_DEFAULT)}."
             + ("" if with_more else " They are off in every preset of this data set.")
         ),
         "",
@@ -6685,23 +6714,34 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             ),
             "",
         ]
-    with_a_loss, with_a_grey = (
+    with_a_loss, with_a_grey, with_feet = (
         [
             name
             for name, of_device in settings["presets"].items()
-            if of_device["forms"][form] > 0
+            if _on(of_device, form) and _removes(of_device)
         ]
-        for form in ("removal_loss", "removal_grey")
+        for form in ("removal_loss", "removal_grey", "foot_grey")
     )
+    for name, of_device in settings["presets"].items():
+        idle = [form for form in _OF_A_REMOVAL if _on(of_device, form)]
+        if idle and not _removes(of_device):
+            lines += [
+                *_wrapped(
+                    f"No slab of `{name}` has its projections removed, so {_joined(idle)} "
+                    f"{'changes' if len(idle) == 1 else 'change'} nothing in its pictures "
+                    "and in its labels."
+                ),
+                "",
+            ]
     if with_a_loss:
         lines += [
             *_wrapped(
                 "What a slab loses to the removal of projections (`removal_loss` of "
                 f"{_joined(with_a_loss)}) it loses where the scan shows a vessel above it: "
-                "its own vessels are dimmer there, and so is its noise. The labels go by "
-                "what is expected to be left of both: a vessel is in `visible_<slab>`, and "
-                "has its level for a policy, by its own value less that share against a "
-                "noise less that share. How much one scan lost at a place is in no file of "
+                "its own vessels are dimmer there, and its noise is not. The labels go by "
+                "what is expected to be left of them: a vessel is in `visible_<slab>`, and "
+                "has its level for a policy, by its own value less that share against the "
+                "whole of the noise. How much one scan lost at a place is in no file of "
                 "this data set. `removed_flow_<slab>` marks where the removal took the flow "
                 "of the slab whole, and not where it dimmed it, and the picture before the "
                 "removal (`raw/<slab>/`) has lost nothing."
@@ -6713,12 +6753,26 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             *_wrapped(
                 "The grey that the removal of projections leaves in a slab (`removal_grey` "
                 f"of {_joined(with_a_grey)}) lies where the scan shows a wide vessel above "
-                "it, under the vessels of the slab and between them alike, so that the gaps "
-                "between them are not dark there. It is no vessel, and no label marks it: a "
-                "vessel is in `visible_<slab>` by how far it is expected to stand above what "
-                "lies beside it, on a grey as elsewhere. Where the grey of one scan lies is "
-                "in no file of this data set, and the picture before the removal "
-                "(`raw/<slab>/`) has none."
+                "it, and fainter under a thinner one, under the vessels of the slab and "
+                "between them alike, so that the gaps between them are not dark there. It is "
+                "no vessel, and no label marks it: a vessel is in `visible_<slab>` by how far "
+                "it is expected to stand above what lies beside it, on a grey as elsewhere. "
+                "Where the grey of one scan lies is in no file of this data set, and the "
+                "picture before the removal (`raw/<slab>/`) has none."
+            ),
+            "",
+        ]
+    if with_feet:
+        lines += [
+            *_wrapped(
+                "The soft grey of a slab without its projections about the feet of its "
+                f"venules (`foot_grey` of {_joined(with_feet)}) lies where the venules that "
+                "drain a bed rise from it, under its vessels and between them alike. It "
+                "stands for the haze that published pictures show where deep capillaries "
+                "gather, and says nothing of its cause. A venule that drains the "
+                "intermediate bed alone has it as well where its end lies in the slab, "
+                "though few capillaries gather there. It is no vessel, and no label marks "
+                "it. The picture before the removal (`raw/<slab>/`) has none."
             ),
             "",
         ]
@@ -6750,7 +6804,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "No number of a preset is fitted for this instrument: every one is "
             "published, derived, assumed or a start value, and `dataset.json` has the "
             "entry of each (`presets.<name>.evidence`), which begins with the letter of "
-            "its kind. Where one of the last six forms is off, its numbers have no entry."
+            "its kind. Where one of the last eight forms is off, its numbers have no entry."
         ),
         "",
     ]
@@ -6765,7 +6819,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             if kinds.get(letter)
         ]
         text = f"`{name}`: of {sum(kinds.values())} numbers, {', '.join(counted)}."
-        of_searches: list[str] = []
+        found: list[str] = []
         for on_pictures in _SEARCHED:
             of_it = {
                 place: _HELD_BY_IT in entry
@@ -6775,17 +6829,33 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             }
             if of_it:
                 held = [place for place, is_held in of_it.items() if is_held]
-                a_search = "another such search" if of_searches else _A_SEARCH
-                of_searches.append(
+                a_search = "another such search" if found else _A_SEARCH
+                found.append(
                     f"{len(of_it) - len(held)} are of {a_search}, {on_pictures}"
                     + (f", which held {_joined(held)} where they are" if held else "")
                 )
-        if of_searches:
+        of_pairs, of_readers = (
+            [
+                place
+                for place, entry in PRESET_EVIDENCE[name].items()
+                if place not in of_device["replaced"] and words in entry
+            ]
+            for words in (_OF_PAIRS, _OF_READERS)
+        )
+        if of_pairs:
+            found.append(
+                f"{len(of_pairs)} are of a comparison of its deep pictures, and of pairs of a "
+                "superficial and a deep one, with four published pairs"
+            )
+        if of_readers:
+            found.append(
+                f"{len(of_readers)} are of readers, AI vision models that put versions of "
+                "its pictures in the order of their likeness to published ones"
+            )
+        if found:
             text += (
-                f" Of its start values {', and '.join(of_searches)}. "
-                + ("Both were" if len(of_searches) > 1 else "It was")
-                + " made outside the package, on numbers of published pictures and on "
-                "vessels that the package builds with side trees "
+                f" Of its start values {', and '.join(found)}. All of this was done outside "
+                "the package, on vessels that the package builds with side trees "
                 f"({_PICTURES_READ.rstrip(',')}). So the numbers belong to those vessels, "
                 "and are no measurement of the device."
             )
@@ -6840,11 +6910,16 @@ def _of_the_forms(closed: _Closed) -> list[str]:
 
 def _subtracting(settings: Mapping[str, Any]) -> list[str]:
     """The presets of a run whose display takes the offsets of rows, a local background
-    or a wide one away from a picture, which the labels do not follow."""
+    or a wide one away from a picture, or from a slab without its projections a background
+    of its own, which the labels do not follow."""
     found = []
     for name, of_device in settings["presets"].items():
         display = of_device["fields"]["display"]
-        backgrounds = [display["local_background"][0], display["background_wide"][0]]
+        backgrounds = [
+            display["local_background"][0],
+            display["background_wide"][0],
+            of_device["fields"]["removal_background"][0] if _removes(of_device) else 0,
+        ]
         if max(display["row_offset_removal"], *backgrounds) > 0:
             found.append(name)
     return found
@@ -6961,8 +7036,9 @@ def _of_the_labels(closed: _Closed) -> list[str]:
                 "picture before it shows it: the offsets of its rows, a local "
                 "background, a wide one, or several of the three "
                 "(`display.row_offset_removal`, `display.local_background` and "
-                "`display.background_wide` of the preset in `dataset.json`). The labels "
-                "do not follow these subtractions. In the pictures of "
+                "`display.background_wide` of the preset in `dataset.json`; a slab without "
+                "its projections may lose `removal_background` in the place of the last "
+                "two). The labels do not follow these subtractions. In the pictures of "
                 + ("this preset" if one else "these presets")
                 + " `visible_<slab>` is therefore wider than what stands above the "
                 "noise of the exported picture."

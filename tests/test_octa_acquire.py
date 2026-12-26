@@ -2129,8 +2129,8 @@ def test_the_brightness_of_a_capillary_does_not_step_with_its_depth() -> None:
 # had its forms (the law of a look and its pairs, the rule of the looks, a tail by
 # calibre, a noise that grows with the tissue, a unit V with a correlation along depth)
 # and are held so that a form which no preset asks for changes no picture; and so are
-# the six forms that came later, which are off in these six. The seventh preset, which
-# has all of the six on, is younger than this table, and no picture of it is held here.
+# the seven forms that came later, which are off in these six. The seventh preset, which
+# has all of the seven on, is younger than this table, and no picture of it is held here.
 #
 # A digest of a picture is carried from machine to machine here, as the one of the
 # reference scan of the measures is (REFERENCE_SCAN_SHA256 of
@@ -2461,11 +2461,11 @@ SHOTS_BEFORE_THE_FORMS = {
 PIXELS_HELD = [((37 * number + 11) % 100, (53 * number + 29) % 100) for number in range(20)]
 
 
-def test_every_preset_without_the_five_forms_has_its_picture_held() -> None:
-    """Six presets have the five later forms off, and the shot of each stands in the table
+def test_every_preset_without_the_later_forms_has_its_picture_held() -> None:
+    """Six presets have the later forms off, and the shot of each stands in the table
     above: a preset that is added with these forms off needs its shot there, and one that
     has a form on is no preset whose picture was the same before there was that form."""
-    of_the_five = {
+    of_the_later = {
         name: {
             form: value
             for form, value in forms_of(device).items()
@@ -2474,7 +2474,7 @@ def test_every_preset_without_the_five_forms_has_its_picture_held() -> None:
         for name, device in PRESETS.items()
     }
     assert list(SHOTS_BEFORE_THE_FORMS) == [
-        name for name in PRESETS if of_the_five[name] == forms_that_are_off()
+        name for name in PRESETS if of_the_later[name] == forms_that_are_off()
     ]
     assert len(SHOTS_BEFORE_THE_FORMS) == 6
 
@@ -4723,7 +4723,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
             mask.dtype == np.bool_ and mask.shape == (100, 100) and not mask.any()
             for mask in record[name].values()
         )
-    # no slab of a preset without these forms loses a share of itself to the removal, or
+    # no slab of a preset without these forms loses a share of its flow to the removal, or
     # is left with a grey
     assert record["forms"]["removal_loss"] == 0.0 and record["lost_to_removal"] == {}
     assert record["forms"]["removal_grey"] == 0.0 and record["grey_of_removal"] == {}
@@ -4770,7 +4770,10 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     written = json.loads(json.dumps(plain))
     assert written["counts"] == counts and written["seed"] == 2**70 + 3
     assert written["preset_changes"]["slabs"]["deep"]["top"] == ["IPL_INL", -9.0]
-    as_lists = {"scale_per_um": [0.0, 0.0], "background_wide": [0.0, 0.0]}
+    nothing = [0.0, 0.0]
+    as_lists = dict.fromkeys(
+        ("scale_per_um", "background_wide", "removal_background", "foot_grey"), nothing
+    )
     assert written["forms"] == {**record["forms"], **as_lists}
     # a preset with other forms says so in both places
     noise = device.noise

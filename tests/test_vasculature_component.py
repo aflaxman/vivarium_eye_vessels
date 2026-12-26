@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 405
+    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 417
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -1668,6 +1668,7 @@ def test_the_side_trees_of_an_eye_serve_all_of_its_fields(tmp_path: Path) -> Non
     fields_listed = [0.1, 0.0, 0.4, 0.9, 0.5, 0.3]
     of_beds = {"side_trees": 1, "margin": 0.1, "halo": 0.6, "side_tree_farthest": 0.6}
     of_beds.update(crown_longest=0.18, side_tree_pull_mm=0.1, line_lumen_along=0.1)
+    of_beds.update(deep_line_lumen_along=0.1)
     sim, vasculature = build(
         plexus_parameters={**COARSE_PLEXUS, "fine_axes": [1.8, 1.6]},
         observer={"output_directory": str(tmp_path), "capillary_fields": fields_listed},

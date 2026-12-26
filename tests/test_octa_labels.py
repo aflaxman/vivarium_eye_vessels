@@ -4629,7 +4629,7 @@ def test_a_vessel_is_seen_from_the_level_that_hides_it_and_not_from_below() -> N
     def under(where: np.ndarray) -> dict[str, np.ndarray]:
         planted = np.where(where, ridge / 1.4, ridge / 0.7)
         with pytest.MonkeyPatch.context() as patch:
-            patch.setattr(lb, "_level", lambda scan, slab, left, grey: planted.copy())
+            patch.setattr(lb, "_level", lambda scan, slab, grey: planted.copy())
             asked = {**records, "as_expected": as_expected}
             return labels(made, shot, ["superficial"], fine=True, policies=asked)
 

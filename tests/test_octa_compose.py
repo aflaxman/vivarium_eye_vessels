@@ -1126,13 +1126,14 @@ def by_calibre(device: Preset, **changes: Any) -> tuple[Scene, Preset]:
 
 
 def test_the_weight_of_a_tail_is_one_number_or_follows_the_calibre() -> None:
-    """Every preset has one weight for every vessel. With a rise over 37.5 um the
-    weight is that of the calibre of the widest vessel with lumen above the slab under
-    the A-scan: the tail weight at 35 um, less under a thinner vessel, more under a
-    wider one, and nothing beside a vessel."""
+    """Every preset but ``plex_3mm_matched`` has one weight for every vessel. With a rise
+    over 37.5 um the weight is that of the calibre of the widest vessel with lumen above the
+    slab under the A-scan: the tail weight at 35 um, less under a thinner vessel, more under
+    a wider one, and nothing beside a vessel."""
     made, device = by_calibre(A3)
     plain = build_scene(*level_vessels(A3, [60.0], [40.0], [100]), FLAT, A3)
-    assert {one.tail_by_calibre_um for one in PRESETS.values()} == {0.0}
+    rises = {name: one.tail_by_calibre_um for name, one in PRESETS.items()}
+    assert rises.pop("plex_3mm_matched") > 0.0 and set(rises.values()) == {0.0}
 
     for slab in A3.slabs:
         weight = tail_weights(plain, slab)
@@ -1390,10 +1391,10 @@ def test_the_three_cases_of_the_composition_number_by_number() -> None:
 
 def test_what_a_slab_loses_to_the_removal_number_by_number() -> None:
     """A, what a scan shows of the vessels above a slab, at eight places, with a unit V of
-    2: with a loss of one half the slab loses 0.5 x min(A / 2, 1) of its flow F and of its
-    noise N, nothing where A is 0 and one half from the unit on. F is then kept where what
-    is left of it is above half the tail T, with a flow gain of 1.25; the slab shows the
-    largest of 1.25 x kept, T / 2 and what is left of N; the tail loses nothing. The slab
+    2: with a loss of one half the slab loses 0.5 x min(A / 2, 1) of its flow F, nothing
+    where A is 0 and one half from the unit on. F is then kept where what is left of it is
+    above half the tail T, with a flow gain of 1.25; the slab shows the largest of 1.25 x
+    kept, T / 2 and its noise N, of which nothing is lost, as of the tail. The slab
     before the removal and the mask of its copies are those of the slab that loses
     nothing. Flow that was above 0.4 and, with its gain, above the noise before the
     removal and of which nothing is kept is marked as removed; flow that lost a share and
@@ -1420,26 +1421,25 @@ def test_what_a_slab_loses_to_the_removal_number_by_number() -> None:
     # what is left of the flow is 1, 0.75, 0.5, 0.5, 0, 0, 0.15 and 1.75, and it is kept
     # at the places 0, 1, 3 and 7: at place 2 it is no more than half the tail
     kept = [1.25, 0.9375, 0.0, 0.625, 0.0, 0.0, 0.0, 2.1875]
-    left_of_noise = [0.1, 0.1875, 0.125, 0.75, 0.25, 0.375, 0.05, 0.0]
-    assert made.linear.tolist() == [1.25, 0.9375, 0.5, 0.75, 0.25, 0.5, 0.4, 2.1875]
+    assert made.linear.tolist() == [1.25, 0.9375, 0.5, 1.5, 0.5, 0.5, 0.4, 2.1875]
     assert made.linear.tolist() == [
-        max(numbers) for numbers in zip(kept, (0.5 * tail).tolist(), left_of_noise)
+        max(numbers) for numbers in zip(kept, (0.5 * tail).tolist(), noise.tolist())
     ]
     assert whole.linear.tolist() == [1.25, 1.25, 1.25, 1.5, 0.5, 0.5, 0.4, 2.5]
     # before the removal nothing is lost
     assert np.array_equal(made.raw, whole.raw) and np.array_equal(made.replica, whole.replica)
     assert made.raw.tolist() == [1.25, 1.25, 1.25, 1.5, 0.5, 1.0, 0.8, 2.5]
     assert made.replica.tolist() == [no, no, no, no, no, yes, yes, no]
-    # what is left of a copy stands over less: at place 5 over a noise that hid it
-    assert made.replica_left.tolist() == [no, no, yes, no, no, yes, yes, no]
+    # what is left of a copy stands over less: at place 2 over a flow that hid it
+    assert made.replica_left.tolist() == [no, no, yes, no, no, no, yes, no]
     assert whole.replica_left.tolist() == [no, no, no, no, no, no, yes, no]
     # the flow of place 2 is taken whole; that of the places 1, 3 and 7 lost a share, and
     # that of place 6 was no flow of 0.4
     assert made.removed_flow.tolist() == [no, no, yes, no, no, no, no, no]
     assert not whole.removed_flow.any()
-    # a loss of 1 leaves nothing of the slab under one V, and its flow is removed
+    # a loss of 1 leaves nothing of the flow under one V, and it counts as removed
     nothing_left = composed(flow, tail, noise, removing, 0.5, 2.0, np.ones(8))
-    assert nothing_left.linear.tolist() == (0.5 * tail).tolist()
+    assert nothing_left.linear.tolist() == np.maximum(0.5 * tail, noise).tolist()
     assert nothing_left.removed_flow.tolist() == [yes, yes, yes, no, no, no, no, yes]
     # nothing is lost where nothing is removed
     for of_tail, rule in ((None, removing), (None, keeping), (tail, keeping)):
@@ -1457,44 +1457,32 @@ def test_what_a_slab_loses_to_the_removal_number_by_number() -> None:
     assert noise.tolist() == [0.1, 0.25, 0.25, 1.5, 0.5, 0.5, 0.1, 0.0]
 
 
-def test_the_powers_of_what_the_removal_takes_and_leaves_number_by_number() -> None:
-    """A at eight places, with a unit V of 2, so that a = min(A / 2, 1) is 0, a quarter, a
-    half, three quarters or 1. A slab loses its loss times a to the power of the loss, and
-    has the grey, in units of V, times a to the power of the grey: with the power 1 in
-    proportion, with 2 and 3 by the square and the cube, never more than the loss or the
-    grey, which stand from the unit on, and nothing where A is 0. The power 1 is what there
-    is without one, bit for bit, on numbers of every size. A grey is no share of the unit: a
-    scan with another unit has the same grey under its own plateau. A great power of a small
-    share is nothing, and no error where numpy raises on a number that is too small."""
+def test_what_the_removal_takes_and_leaves_goes_in_proportion_number_by_number() -> None:
+    """A at eight places, with a unit V of 2. A slab loses its loss times min(A / 2, 1),
+    never more than the loss, which stands from the unit on, and nothing where A is 0. It
+    has the grey, in units of V, times A / 2, which is held at nothing: where a vessel above
+    is brighter than the unit its copy is so as well. Neither is a share of the unit: a scan
+    with another unit has the same of both under its own plateau. On numbers of every size
+    they are these products bit for bit, and a number that is too small for the machine is
+    nothing, and no error where numpy raises on it."""
     above = np.array([0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 2.0, 0.5])
-    for made, expected in (
-        (
-            lost_to_removal(above, 0.5, 2.0, 2.0),
-            [0.0, 0.03125, 0.125, 0.28125, 0.5, 0.5, 0.5, 0.03125],
-        ),
-        (
-            grey_of_removal(above, 0.25, 2.0, 3.0),
-            [0.0, 0.00390625, 0.03125, 0.10546875, 0.25, 0.25, 0.25, 0.00390625],
-        ),
-        (
-            grey_of_removal(above, 0.25, 2.0),
-            [0.0, 0.0625, 0.125, 0.1875, 0.25, 0.25, 0.25, 0.0625],
-        ),
-    ):
-        np.testing.assert_allclose(made, expected, rtol=1e-12, atol=0.0)
-    assert np.array_equal(
-        grey_of_removal(2.0 * above, 0.25, 4.0, 3.0), grey_of_removal(above, 0.25, 2.0, 3.0)
-    )
-    assert not grey_of_removal(above, 0.0, 2.0, 3.0).any()
+    lost = [0.0, 0.125, 0.25, 0.375, 0.5, 0.5, 0.5, 0.125]
+    grey = [0.0, 0.0625, 0.125, 0.1875, 0.25, 0.375, 0.25, 0.0625]
+    assert lost_to_removal(above, 0.5, 2.0).tolist() == lost
+    assert grey_of_removal(above, 0.25, 2.0).tolist() == grey
+    assert lost_to_removal(2.0 * above, 0.5, 4.0).tolist() == lost
+    assert grey_of_removal(2.0 * above, 0.25, 4.0).tolist() == grey
+    assert not grey_of_removal(above, 0.0, 2.0).any()
     assert above.tolist() == [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 2.0, 0.5]
 
     of_every_size = np.random.default_rng(5).gamma(0.4, 1.3, size=(200, 200))
+    over_the_unit = of_every_size / 1.7
+    assert np.array_equal(
+        lost_to_removal(of_every_size, 0.37, 1.7), 0.37 * np.minimum(over_the_unit, 1.0)
+    )
+    assert np.array_equal(grey_of_removal(of_every_size, 0.37, 1.7), 0.37 * over_the_unit)
     for made in (lost_to_removal, grey_of_removal):
-        in_proportion = 0.37 * np.minimum(of_every_size / 1.7, 1.0)
-        assert np.array_equal(made(of_every_size, 0.37, 1.7), in_proportion)
-        assert np.array_equal(made(of_every_size, 0.37, 1.7, 1.0), in_proportion)
-        assert not np.array_equal(made(of_every_size, 0.37, 1.7, 1.01), in_proportion)
-        assert made(np.array([1e-40]), 1.0, 1.0, 12.0).tolist() == [0.0]
+        assert made(np.array([1e-300]), 1e-30, 1.0).tolist() == [0.0]
 
 
 def test_the_gain_of_a_slab_is_a_factor_on_its_own_flow_and_on_nothing_else() -> None:

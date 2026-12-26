@@ -27,7 +27,8 @@ foot.
 4. *Forks.* An arm of 0.09 mm and more forks on its way. The branch that leaves it there and
    the rest of the arm fork once more in a share of the cases, and so does what leaves these.
 5. *Lumens.* A branch has the lumen of an end where it ends and is the wider the more of the
-   crown hangs on it. A trunk has a lumen of its own at the least.
+   crown hangs on it. A trunk has a lumen of its own at the least. No piece is wider than a
+   bound for all crowns.
 
 A branch keeps ``clear`` of every other branch of its crown, but for a stretch at its
 beginning (``free``), and crosses none there either; nor does it cross itself. Where the next
@@ -40,7 +41,8 @@ planned with fewer than 3; the length of an arm by its root, by 1.4 at the most;
 a trunk by itself, by 1.5 at the most; what a trunk is wider than one capillary lumen by itself,
 by 1.4 at the most; and what a branch is wider where the crown hangs on it by itself, by 1.6 at
 the most. So a weak crown has a thinner and a shorter trunk and fewer arms than the least that
-the rule names, and a strong one can have more than the most.
+the rule names, and a strong one can have more than the most. The bound on the lumens is no
+number of a crown of strength 1: it holds whatever the strength.
 
 **One crown by itself.** What grows about a foot follows from its name, from the places of the
 feet about it, from ``allowed`` and from the numbers of the rule, and from no branch of
@@ -140,7 +142,7 @@ class Rule:
     Lengths are mm, a pair are the least and the greatest, a spread is a standard deviation.
     ``arms``, ``long``, ``trunk``, ``more`` and ``trunk_lumen`` are those of a crown of strength
     1: a crown has them times what its own strength makes of them (the module says how much),
-    and so do the bounds.
+    and so do the bounds of a pair. ``widest`` holds for every crown.
 
     A number with which no crown can be grown, or with which one would take memory or time
     without bound, is refused when the record is made, with a ``ValueError`` that names it:
@@ -153,32 +155,33 @@ class Rule:
     """
 
     # --- the arms
-    arms: tuple[int, int] = (10, 14)  # how many leave a foot at strength 1, whole numbers
-    fans: float = 0.446  # share of the crowns that have them on one side alone
+    arms: tuple[int, int] = (7, 10)  # how many leave a foot at strength 1, whole numbers
+    fans: float = 0.9  # share of the crowns that have them on one side alone
     long: float = 0.32  # the length of an arm, in the middle of all
     spread: float = 0.35  # of the logarithm of that length
     longest: float = 0.48  # no branch is longer, and none comes farther from its foot
     shortest: float = 0.045  # and one that would be shorter is none
-    unequal: float = 0.1  # spread of the logarithm of the strength of a crown
+    unequal: float = 0.45  # spread of the logarithm of the strength of a crown
     # --- the trunk
-    trunks: float = 0.15  # share of the crowns that have one
+    trunks: float = 0.3  # share of the crowns that have one
     trunk: tuple[float, float] = (0.0811, 0.26)  # its length at strength 1
     # --- how a branch runs
-    clear: float = 0.0302  # what it keeps from another crown, and 0.8 of it from a branch
-    free: float = 0.035  # from its beginning, as far as which it does not
-    wander_deg: float = 6.0  # spread of what its direction strays in a step
-    bend_deg: float = 18.0  # spread of what it bends one way over 0.3 mm
+    clear: float = 0.024  # what it keeps from another crown, and 0.8 of it from a branch
+    free: float = 0.05  # from its beginning, as far as which it does not
+    wander_deg: float = 10.0  # spread of what its direction strays in a step
+    bend_deg: float = 45.0  # spread of what it bends one way over 0.3 mm
     outward: float = 0.12  # share of the turn away from the foot that a step makes
     # --- how it forks
-    fork: tuple[float, float] = (0.30, 0.70)  # at this share of its length
-    fork_deg: tuple[float, float] = (22.0, 42.0)  # and by this angle
-    fork_again: float = 0.568  # share of the branches beyond a fork that do
+    fork: tuple[float, float] = (0.12, 0.45)  # at this share of its length
+    fork_deg: tuple[float, float] = (18.0, 34.0)  # and by this angle
+    fork_again: float = 0.85  # share of the branches beyond a fork that do
     # --- lumens, in capillary lumens
-    lumen: float = 0.92  # a branch at its end,
-    more: float = 0.9  # and so much more where as much of the crown hangs on it
+    lumen: float = 0.86  # a branch at its end,
+    more: float = 0.38  # and so much more where as much of the crown hangs on it
     more_mm: float = 0.50  # as this, in mm;
     more_power: float = 0.60  # where less does, by this power of it
-    trunk_lumen: float = 2.3  # a trunk at strength 1, at the least
+    trunk_lumen: float = 1.62  # a trunk at strength 1, at the least
+    widest: float = 1.46  # and no piece of any crown is wider
 
     def __post_init__(self) -> None:
         _check_rule(self)
@@ -195,7 +198,16 @@ class Rule:
 _DOOR = Door(
     of="the crowns of the deep bed",
     whole={},
-    above_0=("long", "longest", "shortest", "clear", "lumen", "more_mm", "trunk_lumen"),
+    above_0=(
+        "long",
+        "longest",
+        "shortest",
+        "clear",
+        "lumen",
+        "more_mm",
+        "trunk_lumen",
+        "widest",
+    ),
     within={
         **{name: (0.0, 1.0, "a share from 0 to 1") for name in _SHARES},
         **{name: (0.0, 180.0, "an angle from 0 to 180 degrees") for name in _ANGLES},
@@ -446,8 +458,9 @@ class _Crown:
         out = rule.lumen + rule.more * min(_WIDEST_OF_THE_STRONG, strong) * share
         wide = 1.0 + (rule.trunk_lumen - 1.0) * min(_WIDEST_TRUNK_OF_THE_STRONG, strong)
         out[trunk] = np.maximum(out[trunk], wide)
+        out = np.minimum(out, rule.widest)
         at_the_foot = [node for node in range(1, count) if self.parent[node] == 0]
-        out[0] = out[at_the_foot].max(initial=rule.lumen)
+        out[0] = out[at_the_foot].max(initial=min(rule.lumen, rule.widest))
         return out
 
 

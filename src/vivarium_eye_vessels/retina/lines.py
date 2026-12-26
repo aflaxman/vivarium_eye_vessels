@@ -49,7 +49,15 @@ A bed is made in this order:
    whose net runs on beyond it is laid without them. The way on of an end, a capillary from
    the end of a branch and a tie are straight, and none of them crosses a piece that stands:
    the next of its ways is taken, or none.
-7. *Lumens.* A line is widest where it stands on a vessel and thinner from point to point as
+7. *Gaps.* Where the rule has it so (``gap`` above 0), a fine capillary crosses every round
+   gap between the vessels of the bed whose radius is above a share of the distance that the
+   lines would have there but for the inner edge, near which they lie farther apart. It runs
+   through the middle of the gap, from a node beside it to one on the other side, with a bow
+   and a swing of its own, and crosses nothing that stands. The gaps that are left, those on
+   the two sides of such a capillary among them, are looked at again a few times. A fine
+   capillary has a lumen of its own, and the lumens of the lines are what they are without
+   it.
+8. *Lumens.* A line is widest where it stands on a vessel and thinner from point to point as
    it goes away from it. Its strands, the stretches between two junctions, are wider and
    narrower by numbers of their own, which those near each other on one line share: at a
    junction a line goes on in the strand that leaves it the straightest. A strand that stands
@@ -63,10 +71,11 @@ place is a cell of a lattice at absolute coordinates, every random number is a h
 numbers that name such a cell, the noise is filtered on tiles that lie at fixed places, and
 the lines stand in the order of the cells. What a place holds follows from the banks within
 ``sight``, from the directions about it, which the diffusion smooths over ``smooth``, from
-the filtered noise within 0.24 mm and from the lines that are joined to those about it, as
-far as they run. How much room that is together is measured on fields and is not proven. A
-vessel that says a direction and that the box does not hold can be told beside the banks
-(``beyond`` of :func:`lay`).
+the filtered noise within 0.24 mm, from the lines that are joined to those about it, as far
+as they run, and from the gaps about it, each of which can follow from what crosses the
+next. How much room that is together is measured on fields and is not proven. A vessel that
+says a direction and that the box does not hold can be told beside the banks (``beyond`` of
+:func:`lay`).
 
 **The last digit.** The pattern computes with Fourier transforms, exponentials, logarithms
 and arc tangents, whose last digits can differ between numerical libraries and processors. A
@@ -142,8 +151,8 @@ _FAR_FROM_WALLS = 0.2
 # and for so many squares at one time the banks about them are looked up.
 _SQUARE, _SQUARES_AT_ONCE = 0.08, 1024
 # mm: a standing piece is looked up by parts that are no longer than this, and a place that
-# lies as near to a line as this lies on it.
-_PART, _ON_IT = 0.02, 1e-9
+# lies as near to a line as this lies on it. So many ways are held against them at a time.
+_PART, _ON_IT, _WAYS_AT_ONCE = 0.02, 1e-9, 8192
 
 # At a junction a line goes on in the strand that leaves it the straightest, if it turns by
 # less than the first of these; the way in which a strand leaves is that to its first node
@@ -152,6 +161,21 @@ _TURNS_LESS_THAN, _WAY_IS_READ = math.radians(40.0), 0.03
 # A strand shares the numbers of the strands of its line that begin within so many times
 # ``lumen_along`` of its middle; mm that a strand is long at the least, as a weight.
 _SHARED_WITHIN, _LEAST_LONG = 3.0, 1e-6
+
+# The gaps of a bed are looked for so many times at the most. Of two gaps whose middles are
+# nearer to each other than the first number times the radius of the wider one, the wider one
+# comes first and the other has to wait. A capillary across a gap ends on a node within the
+# second number of radii and 0.01 mm of its middle; it begins at the nearest, where one counts
+# as farther by up to the third number (mm) by a hash, and ends at the nearest of those that
+# lie on the other side, by the fourth number for the cosine between the two ways, or else of
+# those that do not lie on the same side.
+_ROUNDS_OF_GAPS = 8
+_GAPS_APART, _ENDS_WITHIN, _END_AT_RANDOM, _ON_THE_OTHER_SIDE = 2.2, 3.2, 0.006, -0.5
+_BESIDE_A_GAP = 0.01
+# mm: the pieces of a capillary across a gap are about so long.
+_FINE_PIECE = 0.012
+# A smaller share would fill the bed without bound.
+_LEAST_GAP, _GREATEST_GAP = 0.4, 5.0
 
 _MOST_CELLS = 1 << 24  # of the fine lattice of a box
 _MOST_DIFFUSION = 10_000  # steps of the diffusion of the directions
@@ -182,7 +206,8 @@ class Rule:
     of the strip before a vessel above 5; a filter so narrow that it lets next to nothing
     through, or wider than anything it can tell apart (``distance_sd`` from 0.01 to 5,
     ``direction_sd_deg`` from 0.1 to 180); directions that are not from 1 to 64; a line that
-    keeps so closely to its direction that none of the filters answers it; a smoothing of more
+    keeps so closely to its direction that none of the filters answers it; gaps that are
+    crossed from less than 0.4 of the distance of the lines on; a smoothing of more
     than 10,000 steps of diffusion; more than 1,000 rounds of easing; ends or ties that reach
     farther than 0.5 mm, and lumens that are shared over more than that along a line; ties of
     more than five times the lumen of a line; and lines that leave the plane more than once in
@@ -223,8 +248,8 @@ class Rule:
     edge_level: float = 0.75  # share of the edge that has such lines
     edge_contrast: float = 0.5  # how sharply its sides are parted
     edge_lengths: tuple[float, float] = (0.35, 0.80)  # the wavelengths of the sides
-    around: float = 0.735  # weight of the way round the edge farther out, against 1
-    around_mm: float = 0.639  # outside the edge, over which that weight fades
+    around: float = 1.5  # weight of the way round the edge farther out, against 1
+    around_mm: float = 2.0  # outside the edge, over which that weight fades
     edge_calm: float = 0.5  # share of the two strayings that is missing at the edge
     edge_calm_mm: float = 0.278  # outside the edge, over which it comes back
     # --- where a line is cut before a vessel
@@ -245,6 +270,12 @@ class Rule:
     rung_aside: float = 2.5  # by so much of its length a tie square to its line counts more
     tip_mm: float = 0.09  # the end of a branch goes on to what lies ahead within this
     tip_aside: float = 2.0  # by so much of its length a way square to the branch counts more
+    # --- the gaps between them
+    gap: float = 0.0  # a round gap whose radius is above this share of their distance is
+    # crossed by a fine capillary; 0: none is
+    gap_bow: float = 0.004  # mm, spread of the bow and of the swing of such a capillary
+    gap_lumen: float = 0.52  # capillary lumens: it is so wide,
+    gap_lumen_sd: float = 0.25  # and the spread of the logarithm of that
     # --- their course
     ease_rounds: int = 30  # rounds that draw a line towards the middle of its neighbours
     ease: float = 0.2  # share of that way, in a round
@@ -307,6 +338,7 @@ _DOOR = Door(
         "foot_mm",
         "edge_lumen_mm",
         "lumen_tie",
+        "gap_lumen",
         "sink",
     ),
     any_sign=("level", "edge_lumen"),
@@ -318,6 +350,9 @@ _DOOR = Door(
             for name, (least, most) in _WIDTHS.items()
         },
         "lumen_tie": (0.0, _WIDEST_TIE, f"at most {_WIDEST_TIE:g} times that of a line"),
+        "gap": (0.0, _GREATEST_GAP, f"at most {_GREATEST_GAP:g} times their distance"),
+        "gap_bow": (0.0, _FINE_PIECE, f"at most {_FINE_PIECE} mm"),
+        "gap_lumen_sd": (0.0, 5.0, "at most 5"),
     },
 )
 
@@ -365,6 +400,10 @@ def _check_rule(rule: Rule) -> None:
             "dive_every",
             f"0 or at least one cell ('cell', {rule.cell!r} mm)",
             rule.dive_every,
+        )
+    if 0.0 < as_float(rule.gap) < _LEAST_GAP:
+        raise _DOOR.refused(
+            "gap", f"0 or at least {_LEAST_GAP:g} of the distance of the lines", rule.gap
         )
     closest = max(closest * math.exp(2.0 * rule.steer_uneven), as_float(rule.steer_edge))
     if closest * off > 600.0:
@@ -1340,16 +1379,20 @@ class _Standing:
         )
 
     def _crossed(self, begin: np.ndarray, end: np.ndarray) -> np.ndarray:
-        """Which of the ways from ``begin`` to ``end`` (n, 2) cross a piece."""
-        reach = 0.5 * (np.hypot(*(end - begin).T) + _PART) + 2.0 * _ON_IT
-        found = self._tree.query_ball_point(0.5 * (begin + end), reach)
-        way = np.repeat(np.arange(len(begin)), [len(one) for one in found])
-        piece = self._piece[
-            np.fromiter((k for one in found for k in one), np.int64, len(way))
-        ]
+        """Which of the ways from ``begin`` to ``end`` (n, 2) cross a piece. No way asks for
+        another: they are looked at ``_WAYS_AT_ONCE`` at a time, so that the many that the
+        gaps of a bed ask for take no more memory than that number."""
         crosses = np.zeros(len(begin), dtype=bool)
-        hit = _cross(begin[way], end[way], self._begin[piece], self._end[piece])
-        crosses[way[hit]] = True
+        for at in range(0, len(begin), _WAYS_AT_ONCE):
+            one, other = begin[at : at + _WAYS_AT_ONCE], end[at : at + _WAYS_AT_ONCE]
+            reach = 0.5 * (np.hypot(*(other - one).T) + _PART) + 2.0 * _ON_IT
+            found = self._tree.query_ball_point(0.5 * (one + other), reach)
+            way = np.repeat(np.arange(len(one)), [len(some) for some in found])
+            piece = self._piece[
+                np.fromiter((k for some in found for k in some), np.int64, len(way))
+            ]
+            hit = _cross(one[way], other[way], self._begin[piece], self._end[piece])
+            crosses[at + way[hit]] = True
         return crosses
 
     def _first_free(self, ways: list[_Ways], order: list[np.ndarray]) -> list[int]:
@@ -1475,6 +1518,22 @@ def _ends_go_on(
     return len(went)
 
 
+@dataclass(frozen=True, eq=False)
+class _Ground:
+    """What a bed is told of its lattice: how far the lines are to lie from each other in
+    every cell (mm) but for what the inner edge of the bed makes of that, and how far a cell
+    lies outside that edge (mm, infinite in a bed without one), 0 where no line may stand."""
+
+    lattice: _Lattice
+    between: np.ndarray
+    outside: np.ndarray
+
+
+def _everywhere(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """True at every place."""
+    return np.ones(len(x), dtype=bool)
+
+
 def _found_lines(
     key: np.uint64,
     coarse: _Lattice,
@@ -1486,9 +1545,10 @@ def _found_lines(
     guides: Banks,
     outside: Field | None,
     rule: Rule,
-) -> _Lines:
+) -> tuple[_Lines, _Ground]:
     """The lines of a bed as they are found on its lattice, cut before the vessels:
-    directions, distances, filtered noise, ridges and their middles."""
+    directions, distances, filtered noise, ridges and their middles. With them the ground on
+    which they were found."""
     edge = _edge_of(outside, fine, rule)
     angle = _angles(key, guides, coarse, fine, outside, edge, rule)
     between = _distances(key, fine, length, edge, rule)
@@ -1500,7 +1560,10 @@ def _found_lines(
         allowed = allowed & (edge.outside > 0.0)
     line = skeletonize((height > rule.level) & allowed)
     open_, stands_on = _cut_before_the_vessels(key, line, fine, banks, walls, rule)
-    return _traced(line, open_, stands_on, banks, fine)
+    far_in = np.full(fine.shape, np.inf) if edge is None else edge.outside
+    usual = between if edge is None else _distances(key, fine, length, None, rule)
+    ground = _Ground(fine, usual, np.where(allowed, far_in, 0.0))
+    return _traced(line, open_, stands_on, banks, fine), ground
 
 
 # ----------------------------------------------------------------------------------
@@ -1740,7 +1803,236 @@ def _leaving_one_kind(
 
 
 # ----------------------------------------------------------------------------------
-# the bed
+# the gaps between the vessels of a bed
+# ----------------------------------------------------------------------------------
+def _marked(stands: np.ndarray, grid: _Lattice, begin: np.ndarray, end: np.ndarray) -> None:
+    """Mark the cells of a lattice through which straight pieces run from ``begin`` to ``end``
+    (n, 2), read at places no farther apart than half a cell."""
+    long = np.hypot(*(end - begin).T)
+    parts = np.ceil(2.0 * long / grid.side).astype(np.int64) + 1
+    piece = np.repeat(np.arange(len(parts)), parts)
+    number = np.arange(len(piece)) - (np.cumsum(parts) - parts)[piece]
+    share = (number / np.maximum(parts - 1, 1)[piece])[:, None]
+    at = (1.0 - share) * begin[piece] + share * end[piece]
+    i, j = np.floor(at / grid.side).astype(np.int64).T - np.array([[grid.i0], [grid.j0]])
+    inside = (i >= 0) & (j >= 0) & (i < grid.shape[0]) & (j < grid.shape[1])
+    stands[i[inside], j[inside]] = True
+
+
+def _gaps(
+    key: np.uint64, stands: np.ndarray, tried: np.ndarray, ground: _Ground, rule: Rule
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The round gaps of a bed that are to be crossed now, in the order of their cells: the
+    places of their middles (n, 2), their radii (mm) and their names.
+
+    The middle of a gap is a cell as far as any within two cells from every cell that
+    ``stands``. It counts where that is farther than ``gap`` times the distance that the lines
+    have there, where the whole of it lies outside the inner edge and on the lattice, and
+    where it was not ``tried`` before. Of two gaps near each other the wider one comes first,
+    of two as wide the one whose name is the smaller."""
+    grid = ground.lattice
+    none = np.zeros((0, 2)), np.zeros(0), np.zeros(0, dtype=np.uint64)
+    if not stands.any():
+        return none
+    far = grid.side * ndimage.distance_transform_edt(~stands)
+    i, j = np.ogrid[: grid.shape[0], : grid.shape[1]]
+    n, m = grid.shape
+    to_the_end = grid.side * np.minimum(np.minimum(i, n - 1 - i), np.minimum(j, m - 1 - j))
+    is_one = (far > rule.gap * ground.between) & (far == ndimage.maximum_filter(far, 5))
+    is_one &= (far <= ground.outside) & (far < to_the_end) & ~tried
+    i, j = np.nonzero(is_one)
+    if not len(i):
+        return none
+    at = grid.side * np.column_stack([i + grid.i0 + 0.5, j + grid.j0 + 0.5])
+    wide = far[i, j]
+    name = tissue.hash_u64(
+        key, tissue.STREAMS["line_gap"], *(np.int64(v) for v in (i + grid.i0, j + grid.j0))
+    )
+    one, other = (
+        cKDTree(at).query_pairs(_GAPS_APART * float(wide.max()), output_type="ndarray").T
+    )
+    first = (wide[one] > wide[other]) | (
+        (wide[one] == wide[other]) & (name[one] < name[other])
+    )
+    one, other = np.where(first, one, other), np.where(first, other, one)
+    near = np.hypot(*(at[one] - at[other]).T) < _GAPS_APART * wide[one]
+    waits = np.zeros(len(at), dtype=bool)
+    waits[other[near]] = True
+    return at[~waits], wide[~waits], name[~waits]
+
+
+def _two_ends(
+    standing: _Standing,
+    middle: np.ndarray,
+    wide: np.ndarray,
+    name: np.ndarray,
+    nodes: np.ndarray,
+) -> np.ndarray:
+    """The two of the ``nodes`` (n, 2) between which a capillary crosses every gap, as their
+    numbers (gaps, 2), -1 where it finds none.
+
+    Asked are the nodes within 3.2 radii and 0.01 mm of the middle of a gap to which the
+    straight way from there crosses nothing that stands. The first is the nearest, the second
+    the nearest of those on the other side; each counts as farther by up to 0.006 mm, by a
+    hash of the gap and the cell of the node."""
+    reach = _ENDS_WITHIN * wide + _BESIDE_A_GAP
+    found = cKDTree(nodes).query_ball_point(middle, reach, return_sorted=True)
+    gap = np.repeat(np.arange(len(middle)), [len(some) for some in found])
+    node = np.fromiter((k for some in found for k in some), np.int64, len(gap))
+    free = ~standing._crossed(middle[gap], nodes[node])
+    gap, node = gap[free], node[free]
+    way = nodes[node] - middle[gap]
+    long = np.maximum(np.hypot(*way.T), 1e-9)
+    way = way / long[:, None]
+    cells = tissue.cell_names(*nodes[node].T)
+    chance = tissue.hash01(name[gap], tissue.STREAMS["line_gap_end"], *cells)
+    cost = long + _END_AT_RANDOM * chance
+    ends = np.full((len(middle), 2), _NONE, dtype=np.int64)
+    by = np.lexsort((cost, gap))
+    first = by[np.r_[True, gap[by][1:] != gap[by][:-1]]] if len(by) else by
+    ends[gap[first], 0] = node[first]
+    begins = np.zeros((len(middle), 2))
+    begins[gap[first]] = way[first]
+    turn = (way * begins[gap]).sum(axis=1)
+    # those that lie on the other side come before all that lie aside
+    by = np.lexsort((cost, turn >= _ON_THE_OTHER_SIDE, gap))
+    by = by[turn[by] < 0.0]
+    second = by[np.r_[True, gap[by][1:] != gap[by][:-1]]] if len(by) else by
+    ends[gap[second], 1] = node[second]
+    return ends
+
+
+def _course(
+    name: np.uint64, begin: np.ndarray, middle: np.ndarray, end: np.ndarray, bow: float
+) -> np.ndarray:
+    """The places (n, 2) between the two ends of a capillary that crosses a gap: those of a
+    curve through a place near its ``middle``, with a swing to one side and to the other."""
+    pieces = max(int(round(math.dist(begin, end) / _FINE_PIECE)), 3)
+    at = np.arange(1, pieces)[:, None] / pieces
+    off_x, off_y, swing = bow * tissue.normal_of(
+        tissue.hash_u64(name, tissue.STREAMS["line_gap_way"], np.arange(3))
+    )
+    through = middle + (off_x, off_y)
+    curve = (1.0 - at) ** 2 * begin + at**2 * end
+    curve = curve + 2.0 * at * (1.0 - at) * (2.0 * through - 0.5 * (begin + end))
+    side = np.array([begin[1] - end[1], end[0] - begin[0]]) / max(math.dist(begin, end), 1e-9)
+    return curve + swing * np.sin(2.0 * math.pi * at) * side
+
+
+def _along_two_ways(begin: np.ndarray, middle: np.ndarray, end: np.ndarray) -> np.ndarray:
+    """The places between the two ends of a capillary that goes straight to the ``middle`` of
+    a gap and straight on from there."""
+    places = []
+    for one, other in ((begin, middle), (middle, end)):
+        pieces = max(int(round(math.dist(one, other) / _FINE_PIECE)), 1)
+        share = np.arange(1, pieces + 1)[:, None] / pieces
+        places.append((1.0 - share) * one + share * other)
+    return np.vstack(places)[:-1]
+
+
+@dataclass(frozen=True, eq=False)
+class _Fine:
+    """The fine capillaries across the gaps of a bed: the places of their own nodes, their
+    pieces from ``a`` to ``b`` by numbers of the nodes of the bed, behind which their own
+    stand, and how many they are."""
+
+    places: np.ndarray
+    a: np.ndarray
+    b: np.ndarray
+    count: int
+
+
+def _across_the_gaps(
+    key: np.uint64, whole: "_Whole", standing: _Standing, ground: _Ground, rule: Rule
+) -> _Fine:
+    """Let a fine capillary cross every round gap between the vessels of a bed.
+
+    A capillary runs in a curve from the one end of :func:`_two_ends` to the other through a
+    place near the middle of its gap. Where that crosses a piece that stands it goes straight
+    to the middle and straight on. The capillaries of one round are laid in the order of their
+    cells; one that would cross another waits for the next round."""
+    nodes = np.column_stack([whole.x, whole.y])
+    count = len(nodes)
+    pieces = np.column_stack([whole.a, whole.b])
+    stands = np.zeros(ground.lattice.shape, dtype=bool)
+    _marked(stands, ground.lattice, nodes[whole.a], nodes[whole.b])
+    may = whole.pieces_at() > 0
+    tried, made = np.zeros(stands.shape, dtype=bool), 0
+    for _ in range(_ROUNDS_OF_GAPS):
+        middle, wide, name = _gaps(key, stands, tried, ground, rule)
+        if not len(middle):
+            break
+        ids = np.flatnonzero(may)
+        ends = _two_ends(standing, middle, wide, name, nodes[ids])
+        none = (ends < 0).any(axis=1)
+        i, j = np.floor(middle[none] / ground.lattice.side).astype(np.int64).T
+        tried[i - ground.lattice.i0, j - ground.lattice.j0] = True
+        middle, name, ends = middle[~none], name[~none], ids[ends[~none]]
+        curves = [
+            _course(of, nodes[one], at, nodes[other], rule.gap_bow)
+            for of, at, (one, other) in zip(name, middle, ends)
+        ]
+        ways = [
+            np.vstack([nodes[one], curve, nodes[other]])
+            for curve, (one, other) in zip(curves, ends)
+        ]
+        begins = np.cumsum([0] + [len(way) - 1 for way in ways])
+        crossed = np.zeros(begins[-1], dtype=bool)
+        if len(crossed):
+            crossed = standing._crossed(
+                np.vstack([way[:-1] for way in ways]), np.vstack([way[1:] for way in ways])
+            )
+        new, laid = _NewWays(4.0 * _FINE_PIECE), []
+        for k, (one, other) in enumerate(ends.tolist()):
+            way = ways[k]
+            if crossed[begins[k] : begins[k + 1]].any():
+                straight = _along_two_ways(nodes[one], middle[k], nodes[other])
+                way = np.vstack([nodes[one], straight, nodes[other]])
+            if any(new.crossed_by(*step) for step in zip(way[:-1], way[1:])):
+                continue
+            for step in zip(way[:-1], way[1:]):
+                new.add(*step)
+            laid.append((one, other, way[1:-1]))
+        if not laid:
+            break
+        first = len(nodes) + np.cumsum([0] + [len(own) for _, _, own in laid])
+        for (one, other, own), at in zip(laid, first):
+            chain = np.r_[one, np.arange(at, at + len(own)), other]
+            pieces = np.vstack([pieces, np.column_stack([chain[:-1], chain[1:]])])
+        nodes = np.vstack([nodes, *(own for _, _, own in laid)])
+        may = np.r_[may, np.ones(len(nodes) - len(may), dtype=bool)]
+        begin, end = new.ends()
+        standing._add(begin, end)
+        _marked(stands, ground.lattice, begin, end)
+        made += len(laid)
+    own = pieces[len(whole.a) :]
+    return _Fine(places=nodes[count:], a=own[:, 0], b=own[:, 1], count=made)
+
+
+def _taken_in(
+    lines: _Lines,
+    fine: _Fine,
+    feet: np.ndarray,
+    on_bank: np.ndarray,
+    banks: int,
+    known: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Make the fine capillaries lines like the others: their nodes stand behind those of the
+    lines, and where one ends on a bank it stands there with a foot. ``banks`` is how many
+    nodes of the bed are banks and ``known`` how many it had before. Returned are the feet and
+    the banks on which they stand."""
+    lines.x = np.r_[lines.x, fine.places[:, 0]]
+    lines.y = np.r_[lines.y, fine.places[:, 1]]
+    lines.foot = np.r_[lines.foot, np.full(len(fine.places), _NONE, dtype=np.int64)]
+    own = np.where(fine.a >= known, fine.a, fine.b)
+    other = np.where(fine.a >= known, fine.b, fine.a)
+    stands = other < banks
+    lines.add(own[~stands] - banks, other[~stands] - banks)
+    return np.r_[feet, own[stands] - banks], np.r_[on_bank, other[stands]]
+
+
+# ----------------------------------------------------------------------------------
+# the bed as one graph
 # ----------------------------------------------------------------------------------
 @dataclass(frozen=True, eq=False)
 class _Whole:
@@ -1946,7 +2238,9 @@ def _straight_on(
 def _pieces(
     key: np.uint64,
     whole: _Whole,
+    of_lines: int,
     walls: _Walls,
+    banks: Banks,
     lumen: float,
     outside: Field | None,
     rule: Rule,
@@ -1960,23 +2254,46 @@ def _pieces(
     The logarithm of the number of a strand is ``lumen_sd`` times a standard normal one, which
     is a hash of its name and which it shares with the strands of its line within
     ``lumen_along`` (:meth:`_Strands.shared`); the number is held within ``lumen_held``. A tie
-    (:meth:`_Strands.ties`) has ``lumen_tie`` of the lumen that follows."""
+    (:meth:`_Strands.ties`) has ``lumen_tie`` of the lumen that follows.
+
+    The nodes behind the first ``of_lines`` are those of the fine capillaries across gaps. Such
+    a capillary has ``gap_lumen`` times a number of its own, whose logarithm has the spread
+    ``gap_lumen_sd`` and is held within two of it, and the lines are read as they lie without
+    them. The strands that are named are those of the whole bed."""
     a, b = whole.a, whole.b
     held = np.zeros(len(whole.x), dtype=bool)
     held[: len(whole.places.xy)] = True
-    strand, strands = beds.chains(len(whole.x), a, b, held)[:2]
     x, y = 0.5 * (whole.x[a] + whole.x[b]), 0.5 * (whole.y[a] + whole.y[b])
     name = tissue.hash_u64(key, tissue.STREAMS["lumen"], *tissue.cell_names(x, y))
-    least = np.full(strands, np.iinfo(np.uint64).max, np.uint64)
-    np.minimum.at(least, strand, name)
+
+    def in_strands(some: np.ndarray, held: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """The strand of each of ``some`` pieces, and the least name of the pieces of every
+        strand."""
+        strand, strands = beds.chains(len(whole.x), a[some], b[some], held)[:2]
+        least = np.full(strands, np.iinfo(np.uint64).max, np.uint64)
+        np.minimum.at(least, strand, name[some])
+        return strand, least
+
+    is_fine = np.maximum(a, b) >= of_lines
+    some = np.flatnonzero(~is_fine)
+    strand, least = in_strands(some, held)
     number = tissue.normal_of(tissue.rehash(least))
+    ties = np.zeros(len(least), dtype=bool)
     if rule.lumen_along > 0.0 or rule.lumen_tie != 1.0:
-        lines = _Strands.of(whole, held, strand, strands)
+        without = dataclasses.replace(whole, a=a[some], b=b[some])
+        lines = _Strands.of(without, held, strand, len(least))
         number, ties = lines.shared(number, rule.lumen_along), lines.ties()
-    else:
-        ties = np.zeros(strands, dtype=bool)
-    own = np.clip(np.exp(rule.lumen_sd * number[strand]), *rule.lumen_held)
-    own = own * np.where(ties[strand], rule.lumen_tie, 1.0)
+    own = np.empty(len(a))
+    own[some] = np.clip(np.exp(rule.lumen_sd * number[strand]), *rule.lumen_held)
+    own[some] = own[some] * np.where(ties[strand], rule.lumen_tie, 1.0)
+    usual = np.where(is_fine, 0.5 * lumen * rule.gap_lumen, 0.5 * lumen * rule.lumen)
+    if is_fine.any():
+        across = np.flatnonzero(is_fine)
+        strand, least = in_strands(across, np.arange(len(whole.x)) < of_lines)
+        number = np.clip(tissue.normal_of(tissue.rehash(least)), -2.0, 2.0)
+        own[across] = np.exp(rule.gap_lumen_sd * number[strand])
+        some = np.arange(len(a))
+        strand, least = in_strands(some, held)
     from_wall, _ = walls.nearest(x, y, 4 * rule.foot_mm)
     wide = 1.0 + rule.foot * np.exp(-from_wall / rule.foot_mm)
     if outside is not None:
@@ -1984,7 +2301,7 @@ def _pieces(
         at_the_edge = 1.0 + rule.edge_lumen * np.exp(-(near_edge**2))
         wide = np.maximum(wide, at_the_edge) if rule.edge_lumen >= 0.0 else wide * at_the_edge
     found = dict(
-        radius=0.5 * lumen * rule.lumen * own * wide,
+        radius=usual * own * wide,
         kind=np.full(len(a), _CAPILLARY, np.int64),
         role=np.full(len(a), _CAPILLARY_OF_A_BED, np.int64),
         pathway=np.full(len(a), _NONE, np.int64),
@@ -1992,7 +2309,7 @@ def _pieces(
     links = whole.places.links
     for column, values in found.items():
         values[: len(links)] = links[column].to_numpy(values.dtype)
-    return _Pieces(**found, name=name, strand=least[strand], strands=int(strands))
+    return _Pieces(**found, name=name, strand=least[strand], strands=len(least))
 
 
 def _depths(
@@ -2179,7 +2496,8 @@ def lay(
     the banks and links among them), ``feet`` (the ties to a vessel and the capillaries from
     the end of a branch to a line among them), ``left_out``, ``joined_ahead``,
     ``ends_in_the_open``, ``left_the_plane`` with ``left_from_one_sided_lines`` among
-    them, ``rose`` (the rows of ``rises``), ``tied_to_others``, ``from_ends_to_lines`` and
+    them, ``rose`` (the rows of ``rises``), ``tied_to_others``, ``across_gaps`` (the fine
+    capillaries that cross a gap), ``from_ends_to_lines`` and
     ``from_ends_to_vessels`` (the capillaries that go on from the end of a branch),
     ``kept_from_crossing`` (how many ends of lines, ends of branches and lines to be tied did
     not get the way that costs least, because it crosses a piece that stands) and
@@ -2213,7 +2531,7 @@ def lay(
     depth = _checked_function(depth, "depth", False, False)
     stands = _checked_function(stands, "stands", True, False)
     outside = _checked_function(outside, "outside", False, True)
-    can_dive = _checked_function(can_dive, "can_dive", True, True)
+    lies_below = _checked_function(can_dive, "can_dive", True, True) or _everywhere
     warp = _checked_function(warp, "warp", False, True)
     thins = _checked_function(thins, "thins", True, True)
     places = _checked_places(places, banks)
@@ -2225,7 +2543,7 @@ def lay(
         guides = guides.taken(
             (guides.vtype > 0) & (guides.radius >= 0.5 * lumen * rule.way_lumen)
         )
-        lines = _found_lines(
+        lines, ground = _found_lines(
             bed_key, coarse, fine, length, stands, banks, walls, guides, outside, rule
         )
         _without_the_short(lines, rule.shortest)
@@ -2235,9 +2553,7 @@ def lay(
         )
         _eased(lines, rule.ease_rounds, rule.ease)
         _thinned(lines, bed_key, rule.piece)
-        below = np.ones(len(lines.x), dtype=bool)
-        if can_dive is not None:
-            below = can_dive(lines.x, lines.y)
+        below = lies_below(lines.x, lines.y)
         standing = _Standing.of(lines, banks, places.links)
         joined = _ends_go_on(lines, standing, bed_key, below, rule)
 
@@ -2257,17 +2573,23 @@ def lay(
         lines.add(tied[by_line], to_line[by_line])
         feet = np.r_[feet, tied[~by_line]]
         on_bank = np.r_[on_bank, to_bank[~by_line]]
+        whole, count = _Whole.of(places, lines, feet, on_bank, tips), len(places.xy)
+        across, of_lines = 0, len(whole.x)
+        if rule.gap > 0.0:
+            fine_ones = _across_the_gaps(bed_key, whole, standing, ground, rule)
+            across = fine_ones.count
+            feet, on_bank = _taken_in(lines, fine_ones, feet, on_bank, count, of_lines)
+            whole = _Whole.of(places, lines, feet, on_bank, tips)
+            below = lies_below(lines.x, lines.y)
         kind = np.zeros(len(lines.x), dtype=np.int64)
         kind[feet] = banks.vtype[on_bank]
-
-        whole = _Whole.of(places, lines, feet, on_bank, tips)
-        pieces_at, count = whole.pieces_at(), len(places.xy)
+        pieces_at = whole.pieces_at()
         used = pieces_at > 0
         in_the_open = pieces_at[count:] == 1
         leaves = _leaving(bed_key, lines, in_the_open, kind, below, walls, rule)
         rising = np.flatnonzero(in_the_open & ~below) if rise else np.zeros(0, np.int64)
         first, last, lean, way_out = _directed(whole)
-        pieces = _pieces(bed_key, whole, walls, lumen, outside, rule)
+        pieces = _pieces(bed_key, whole, of_lines, walls, banks, lumen, outside, rule)
         new = used.copy()
         new[:count] &= np.asarray(places.node) < 0
         deep, wavy = _depths(whole, new, banks, bears, depth, warp, rule)
@@ -2315,6 +2637,7 @@ def lay(
             left_from_one_sided_lines=leaves.inside_lines,
             rose=len(rising),
             tied_to_others=len(tied),
+            across_gaps=across,
             from_ends_to_lines=len(tips.node),
             from_ends_to_vessels=len(tips.bank),
             kept_from_crossing=int(standing.kept_from_crossing),

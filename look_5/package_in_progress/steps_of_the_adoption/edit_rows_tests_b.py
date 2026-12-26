@@ -1,0 +1,20 @@
+def edit(path, pairs):
+    s=open(path).read()
+    for a,b in pairs:
+        assert s.count(a)==1,(path,s.count(a),a[:110]); s=s.replace(a,b)
+    open(path,"w").write(s)
+s=open("tests/test_octa_forms.py").read()
+def r(a,b):
+    global s; assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
+r('        "clusters": ((0.2, 60.0), (0.1, 90.0)),\n','        "clusters": ((0.2, 60.0), (0.1, 90.0)),\n        "rows": (0.1, 0.25),\n')
+r('        ("noise", "clusters", (1.1, 60.0), "takes a share from 0 to 1"),\n','        ("noise", "clusters", (1.1, 60.0), "take shares from 0 to 1, and no more than 1"),\n        ("noise", "rows", 1.1, "take shares from 0 to 1, and no more than 1"),\n        ("noise", "rows", -0.1, "takes a number of 0 or more"),\n        ("noise", "rows", math.nan, "finite"),\n')
+r("            dataclasses.replace(zone, clusters=(0, 0), thin_power=0) for zone in plain.noise","            dataclasses.replace(zone, clusters=(0, 0), rows=0, thin_power=0)\n            for zone in plain.noise")
+r('    assert not {"clusters", "thin_power"} & {\n        name for zone in fields["noise"] for name in zone\n    }\n','    of_zones = {name for zone in fields["noise"] for name in zone}\n    assert not {"clusters", "rows", "thin_power"} & of_zones\n')
+r("    assert len(off) == 14 and {name:","    assert len(off) == 15 and {name:")
+r("== len(presets.FORMS) == 21 and set(table)","== len(presets.FORMS) == 22 and set(table)")
+r('    assert read["clusters"] == ((0.2, 60.0), (0.1, 90.0)) and read["thin_power"] == (0.3, 0.5)','    assert read["clusters"] == ((0.2, 60.0), (0.1, 90.0))\n    assert read["rows"] == (0.1, 0.25) and read["thin_power"] == (0.3, 0.5)')
+open("tests/test_octa_forms.py","w").write(s)
+s=open("tests/octa_helpers.py").read()
+r("            dataclasses.replace(device.noise[0], clusters=(0.2, 60.0), thin_power=0.3),\n            dataclasses.replace(device.noise[1], clusters=(0.1, 90.0), thin_power=0.5),\n","            dataclasses.replace(\n                device.noise[0], clusters=(0.2, 60.0), rows=0.1, thin_power=0.3\n            ),\n            dataclasses.replace(\n                device.noise[1], clusters=(0.1, 90.0), rows=0.25, thin_power=0.5\n            ),\n")
+r('        "clusters": ((0.0, 0.0), (0.0, 0.0)),\n','        "clusters": ((0.0, 0.0), (0.0, 0.0)),\n        "rows": (0.0, 0.0),\n')
+open("tests/octa_helpers.py","w").write(s)

@@ -1,0 +1,21 @@
+"""The second copy of the parameters in the tests, and the pinned parameters of the prototype (run once, from the tree)"""
+import re, json
+p="tests/test_retina_bed_params.py"; s=open(p).read()
+def r(a,b):
+    global s; assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r("    side_tree_knee_powers 1.0 1.05\n","    side_tree_knee_powers 1.0 1.07\n")
+r("    side_tree_away 0.307\n    side_tree_away_mm 2.0 3.6\n","    side_tree_away 0.12\n    side_tree_away_mm 2.0 3.6\n    side_tree_arch 0.6\n    side_tree_arch_mm 0.5 1.6\n")
+r("    side_tree_keep_um 25.3\n","    side_tree_keep_um 18.0\n")
+r("    side_tree_every 0.265\n","    side_tree_every 0.42\n")
+r("    side_tree_every_branch 0.295\n","    side_tree_every_branch 0.50\n")
+r("    side_tree_rim_slope 0.042\n","    side_tree_rim_slope 0.03\n")
+r("    line_lumen 1.07\n","    line_lumen 1.05\n")
+r("    line_lumen_sd 0.224\n","    line_lumen_sd 0.06\n")
+r("    line_lumen_tie 0.75\n","    line_lumen_tie 0.92\n")
+r("    middle_line_lumen 0.75\n","    middle_line_lumen 0.84\n")
+r("    deep_line_wander_deg 19.2\n","    deep_line_wander_deg 26.0\n")
+r("    deep_line_wander_lengths 0.292 0.65\n","    deep_line_wander_lengths 0.20 0.45\n")
+r("    deep_line_wiggle_deg 17.5\n","    deep_line_wiggle_deg 10.0\n")
+r("    deep_line_lumen_sd 0.32\n","    deep_line_lumen_sd 0.25\n")
+r("    assert len(defaults) == 419","    assert len(defaults) == 421")
+open(p,"w").write(s)

@@ -1,0 +1,25 @@
+{
+ "seed": 20261634,
+ "readers": 8,
+ "greys": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_19/terheyden.png",
+ "of_each": 1,
+ "real": {
+  "sacconi": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/look10_reader_kit/real/real_1.png",
+  "singer": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/look10_reader_kit/real/real_2.png",
+  "terheyden": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_19/terheyden.png",
+  "zheng": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/capillary_look/controls_19/zheng.png"
+ },
+ "versions": {
+  "U": {
+   "197": "/dev/shm/look2/pkK2/pk_197.png",
+   "198": "/dev/shm/look2/pkK2/pk_198.png",
+   "201": "/dev/shm/look2/pkK2/pk_201.png",
+   "203": "/dev/shm/look2/pkK2/pk_203.png",
+   "205": "/dev/shm/look2/pkK2/pk_205.png",
+   "206": "/dev/shm/look2/pkK2/pk_206.png",
+   "207": "/dev/shm/look2/pkK2/pk_207.png",
+   "212": "/dev/shm/look2/pkK2/pk_212.png",
+   "215": "/dev/shm/look2/pkK2/pk_215.png"
+  }
+ }
+}

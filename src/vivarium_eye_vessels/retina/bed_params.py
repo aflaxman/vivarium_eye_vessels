@@ -1008,7 +1008,8 @@ PARAMS: dict[str, Any] = dict(
     crown_fork_deg=(18.0, 34.0),
     # share of the branches beyond a fork that fork again
     crown_fork_again=0.85,
-    # capillary lumens: no piece of a crown is wider, whatever the strength of the crown
+    # capillary lumens: no piece of a crown is grown wider, whatever the strength of the crown;
+    # in a field ``deep_patch_sd`` moves the lumens of crowns and lines from place to place
     crown_widest=1.46,
     # capillary lumens: a branch at its end; and so much more at strength 1, times s, by 1.6 at
     # the most, where so many mm of its crown or more hang on it, by this power of that length

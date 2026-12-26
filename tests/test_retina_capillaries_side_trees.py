@@ -2417,15 +2417,17 @@ def test_the_lumens_of_the_intermediate_bed_change_from_place_to_place(
 def test_a_field_of_whose_beds_no_line_stands_is_a_field(
     little: Little, capillary_eye: Eye
 ) -> None:
-    """With numbers that leave out every line and cross no gap the three beds have none, and the
-    intermediate one not a node. That is no error of a build: the field has its side trees, its terminal ring,
-    its crowns and the vessels between what stands, and is a network of the format."""
+    """With numbers that leave out every line the three beds have none, and the intermediate one
+    not a node; nor does a fine capillary cross what a bed without a line leaves open, though
+    the gaps of the deep bed are crossed by default. That is no error of a build: the field
+    has its side trees, its terminal ring, its crowns and the vessels between what stands, and
+    is a network of the format."""
     plan = copy.copy(little.build.plan)
     plan.params = {
         **plan.params,
         **dict(line_left_out=1.0, line_left_out_most=0.0, deep_line_left_out=1.0),
-        "deep_line_gap": 0.0,
     }
+    assert plan.params["deep_line_gap"] > 0.0
     build = capillaries._built(little.state, capillary_eye[1], *LITTLE_FIELD, plan=plan)
     interchange.validate(*build.result)
     assert len(build.beds[INTERMEDIATE].bed.x) == 0 < len(build.beds[DEEP].places.xy)

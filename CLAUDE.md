@@ -20,11 +20,11 @@ The model that the package held before is in the git history (last complete at 0
 ### Tests
 ```bash
 pip install -e ".[dev]"  # the package in place, with pytest, black and isort
-pytest  # all tests (5783): about an hour on four cores that other jobs share
+pytest  # all tests (5787): about an hour on four cores that other jobs share
 pytest tests/test_retina_engine.py  # one file
 pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2204): half an hour
 ```
-- As one process the suite holds up to 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3130 tests). `tests/test_documents.py` collects the three as they stand here.
+- As one process the suite holds up to 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3134 tests). `tests/test_documents.py` collects the three as they stand here.
 - After a change run the file of the module (`tests/test_<package>_<module>.py`), the seams (`tests/test_retina_bed_modules.py`, `tests/test_octa_package.py`) and `tests/test_documents.py`; before it is handed on, all.
 - No test downloads anything, opens a window or writes into the data directory (`~/.cache/vivarium_eye_vessels`, or `VEV_DATA_DIR`). About 140 tests need data that is not distributed (the HRF masks, the networks of `octa_gate/` and `capillary_networks/`, the reference of the beds in `capillary_reference/`) and are skipped without it, each with its reason; those that run the prototype also need `networkx`, which the package does not require. The build runs the suite with an empty data directory.
 - Vivarium sets numpy to raise for the whole process when it is imported, underflow included, and pytest imports every test file first. Code that means 0 or NaN there wraps that arithmetic in `np.errstate`. The test files of the instrument, the side trees, the crowns and the lines set numpy to raise for themselves (`numpy_raises`); another file that passes alone can fail in a run of all.

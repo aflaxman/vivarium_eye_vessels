@@ -2751,7 +2751,7 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 5783) that need the data are skipped
+`anatomy.write_hrf_reference` store them. The 17 tests (of 5787) that need the data are skipped
 where it is not cached, as on the continuous integration of the repository. Fourteen need the
 masks and labels and, where these are cached, compare three of the 15 eyes with the packaged
 values. Three compare the analytic field with the dataset's own masks of the field, which no
@@ -3196,7 +3196,7 @@ is in [model.md](model.md), section 13.11.
 
 ### 7.5 The tests of the modules, and of what one hands another
 
-Of the 5783 tests of the package 2204 are of the instrument and its measures.
+Of the 5787 tests of the package 2204 are of the instrument and its measures.
 
 | File | Tests | What it holds |
 |---|---|---|

@@ -1533,7 +1533,7 @@ in a process of its own.
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (5,783 tests) takes about an hour, run as the three processes that the README
+The test suite (5,787 tests) takes about an hour, run as the three processes that the README
 names, one after the other on four cores that other jobs share. It has not been timed whole
 since it got the tests of the side trees, crowns and lines of 12.15 as they are now and those of
 the forms of a preset (13.5). Before, with 4,843 tests and the data of every test cached, the
@@ -2543,7 +2543,7 @@ The ones a user is most likely to change:
 | `deep_line_edge_lumen`, `deep_line_edge_lumen_mm` | -0.35; 0.085 mm | Of the two deeper beds in lines: by how much, relative, the lumen of a line is wider at the inner edge of its bed, or narrower where the number is below 0, and how far outside the edge that has fallen to 0.37 of itself (12.15). |
 | `middle_patch_sd`, `middle_patch_lengths`, `middle_patch_lumens` | 0.85; (0.4, 1.6) mm; (0.22, 1.5) | Of the same bed: how its lumens go up and down from place to place, the standard deviation of their logarithm, the wavelengths of that, and the least and the most times that it makes a lumen what it was (12.15); with 0 they do not. |
 | `deep_line_gap`, `line_gap_lumen` | 0.7; 0.52 | A round gap between the lines of the deep bed whose radius is above this share of the distance of its lines is crossed by a fine capillary, and the lumen of one, in capillary lumens (12.15). With 0 none is, as in the two other beds. |
-| `pathway_lumen` | 0.6 | The share of their lumens that the vessels between the beds have in a field with side trees. |
+| `pathway_lumen` | 0.6 | The share of their lumens that the arterioles and venules of the pathways have between the beds in a field with side trees; the capillaries between beds keep theirs. |
 | `deep_edge_farther`, `deep_edge_wide`, `deep_edge_rough` | 0.045 mm; 0.13 mm; 0.055 mm | How far outside the inner edge of the bed its lines begin, how much farther beside the fovea than above and below it (12.15), and how uneven that is. |
 | `crown_arms`, `crown_long`, `crown_trunks` | (7, 10); 0.32 mm; 0.3 | How many arms leave the foot of a collecting venule and how long one usually is, both in a crown of strength 1 (12.15), and the share of the crowns that have a trunk. |
 | `crown_fans`, `crown_unequal`, `crown_bend_deg`, `crown_widest` | 0.9; 0.45; 45 degrees; 1.46 | The share of the crowns that have their arms on one side of the foot alone, how unlike their strengths are, by how much an arm bends one way over 0.3 mm (standard deviation), and the most that a piece of a crown is wide, in capillary lumens. |
@@ -3822,6 +3822,8 @@ up from the deep bed. Its branches are ways in steps of 10 um as well.
    more of the crown hangs on it (`crown_more`). A trunk of a crown of strength 1 has
    `crown_trunk_lumen` at the least, and one of a weaker crown less. No piece of a crown is wider
    than `crown_widest`, whatever its strength: with the defaults that holds three of four trunks.
+   (So a crown is grown. In a field the lumens of the deep bed go up and down from place to place by
+   `deep_patch_sd`, those of the crowns among them, up to 1.22 times.)
 
 A branch looks to keep `crown_clear` from every other branch of its crown but for the first
 `crown_free` of its way. In every step it takes the first of five turns that does; where none does
@@ -3890,8 +3892,10 @@ a bed lies below.
    the other side, with a bow and a swing of its own (`line_gap_bow`). It crosses nothing that
    stands. What is left on its two sides is looked at again, a few times. It has `line_gap_lumen`
    capillary lumens, times a number of its own (`line_gap_lumen_sd`), and the lines keep the lumens
-   that they would have without it. With 0 no gap is crossed: so it is in the superficial and in the
-   intermediate bed.
+   that they would have without it. A gap is measured to the vessels on which the lines stand as
+   well, and stays open where an artery keeps the bed away (step 3), where lines were left out
+   because little is asked of the bed (step 2), and in a bed all of whose lines are left out. With 0
+   no gap is crossed: so it is in the superficial and in the intermediate bed.
 7. *Lumens.* A line has `line_lumen` capillary lumens in the open and is wider where it stands on
    a vessel and at the inner edge (`line_foot`, `line_edge_lumen`), by the greater of the two. A
    number of the inner edge that is below 0 makes the line narrower there, by that share of the
@@ -4023,23 +4027,24 @@ the most, where a line behind a gap of the ring did.
   that lie inside the innermost pieces of the deep bed (2.3 to 4.5 in eleven eyes) 0.19 mm, and 0.91
   mm in the eye with the most.
 - *The deep bed* has the ends of the lines that left the intermediate bed, the feet of the
-  collecting venules and the landings of the arterial pathways. A venous pathway that drains the
-  bed has its foot 14 um beside its terminal and no vessel in the plane of the bed: no piece of
-  such a network is a collecting venule of the deep bed (role 6). About every foot grows its
-  crown, and the lines stand on the crowns. A piece of a crown is a venule of the bed (role 3) and
-  belongs to the pathway of its foot. The venule that goes up from the foot has `crown_venule`
-  capillary lumens, times `pathway_lumen`, as every vessel between two beds has that share of the
-  lumen that it has in a field without side trees: a vessel that goes down steeply is a bright
-  spot in a picture, and published pictures of the deep slab have few of them. The lines begin
-  `deep_edge_farther` outside the inner edge of the bed, and farther along the horizontal through
-  the fovea, by `deep_edge_wide` times the square of the cosine of the angle from it, more or less
-  from place to place (`deep_edge_rough`); neither a foot nor a landing lies inside of that, and
-  crowns keep 0.01 mm more. The dark middle of the deep slab is wider than high in real eyes: 1.46
-  to 1.78 mm by 1.13 to 1.38 mm in the four published pictures of 7.9
-  ([validation.md](validation.md)), 1.01 by 0.82 mm in 30 eyes of Hussain and Hussain 2016, whose
-  superficial zone was round (0.66 by 0.66 mm). The lumens of the bed, those of its crowns among
-  them, go up and down from place to place by a smooth noise (`deep_patch_sd`). The length of the
-  crowns is not taken off what the bed is asked, so it holds more than the layer model asks of it.
+  collecting venules and the landings of the arterial pathways. A venous pathway that drains the bed
+  has its foot 14 um beside its terminal and no vessel in the plane of the bed: no piece of such a
+  network is a collecting venule of the deep bed (role 6). About every foot grows its crown, and the
+  lines stand on the crowns. A piece of a crown is a venule of the bed (role 3) and belongs to the
+  pathway of its foot. The venule that goes up from the foot has `crown_venule` capillary lumens,
+  times `pathway_lumen`, as every arteriole and every venule of a pathway has between two beds that
+  share of the lumen that it has in a field without side trees: a wide vessel that goes down steeply
+  is a bright spot in a picture, and published pictures of the deep slab have few of them. The
+  capillaries between beds keep their lumen. The lines begin `deep_edge_farther` outside the inner
+  edge of the bed, and farther along the horizontal through the fovea, by `deep_edge_wide` times the
+  square of the cosine of the angle from it, more or less from place to place (`deep_edge_rough`);
+  neither a foot nor a landing lies inside of that, and crowns keep 0.01 mm more. The dark middle of
+  the deep slab is wider than high in real eyes: 1.46 to 1.78 mm by 1.13 to 1.38 mm in the four
+  published pictures of 7.9 ([validation.md](validation.md)), 1.01 by 0.82 mm in 30 eyes of Hussain
+  and Hussain 2016, whose superficial zone was round (0.66 by 0.66 mm). The lumens of the bed, those
+  of its crowns among them, go up and down from place to place by a smooth noise (`deep_patch_sd`).
+  The length of the crowns is not taken off what the bed is asked, so it holds more than the layer
+  model asks of it.
 - *What leaves a deeper bed.* An end in the open of a line of the intermediate bed leaves the
   plane where the deep bed stands. For an end of the superficial or of the intermediate bed the
   bed below stands from where its lines begin, which is farther out than its inner edge: an end
@@ -4205,21 +4210,27 @@ of 2.0 mm each saves what it saves with 1.5 mm. Six pairs of overlapping fields 
 had corners and the strands of a line shared their lumens; since then the two halos were tried again
 on four of the fields (of eye 12 the small field of the tests and 1 mm at (-9.4, 0), of eye 2003 2
 mm on the nerve head and 1.5 mm at (-2.4, 1.7)) and one overlap, that of the small field, with the
-same outcome. That is a measurement and no proof. How far what is laid reads has these parts: the
-drawn vessels with their eddies and the trees with the bends from which they leave are made for the
-whole eye, and no box enters them; a crown follows from the feet within twice `crown_longest` and
-`crown_clear`, those outside the box among them; a vessel is moved by the branches that leave
-vessels within `side_tree_pull_mm` of it, by as much as the branches within twice that of these
-allow; a line reads its direction from the nearest wall within `line_sight`, and one of the deep bed
-from that of a crown within `deep_line_sight`, whose foot can lie `crown_longest` farther off,
-outside the box as well (12.11), either smoothed with the directions about it; a strand of a line
-shares the lumens of those that begin within three times `line_lumen_along` of its middle, and which
-strands those are follows from the lines at their junctions; a piece runs as its blood does by ways
-of at most 0.6 mm; and parts of the superficial lines that hang together leave the plane by what the
-whole part stands on, and such a part can be longer than the halo is wide.
+same outcome; and on the same four fields and the same overlap once more when a capillary crossed
+every gap of the deep bed. That is a measurement and no proof. How far what is laid reads has these
+parts: the drawn vessels with their eddies and the trees with the bends from which they leave are
+made for the whole eye, and no box enters them; a crown follows from the feet within twice
+`crown_longest` and `crown_clear`, those outside the box among them; a vessel is moved by the
+branches that leave vessels within `side_tree_pull_mm` of it, by as much as the branches within
+twice that of these allow; a line reads its direction from the nearest wall within `line_sight`, and
+one of the deep bed from that of a crown within `deep_line_sight`, whose foot can lie
+`crown_longest` farther off, outside the box as well (12.11), either smoothed with the directions
+about it; a strand of a line shares the lumens of those that begin within three times
+`line_lumen_along` of its middle, and which strands those are follows from the lines at their
+junctions; a piece runs as its blood does by ways of at most 0.6 mm; parts of the superficial lines
+that hang together leave the plane by what the whole part stands on, and such a part can be longer
+than the halo is wide; and which gaps are crossed, and between which places, follows from all that
+stands about them, the capillaries across the gaps beside them among it, which are laid in turn, so
+that one gap can depend on the next. The deep bed of a field of 1 mm of eye 12, laid in boxes that
+end nearer to it, differed from itself no farther than 0.38 mm inside the border by its places and
+0.64 mm by its lumens.
 
 **Tests.** `tests/test_retina_side_trees.py` (232 tests), `tests/test_retina_crowns.py` (72 tests)
-and `tests/test_retina_lines.py` (240 tests) hold the three modules on vessels and feet that are
+and `tests/test_retina_lines.py` (244 tests) hold the three modules on vessels and feet that are
 placed by hand: what every step promises, the doors, that the order of rows changes nothing, and
 one forest, one tissue with crowns and one bed as they are, to be measured again when a rule is
 meant to change (`THE_FOREST_OF_THE_TESTS`, `THE_CROWNS_OF_THE_TESTS`, `THE_BED_OF_THE_TISSUE`).

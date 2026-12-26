@@ -49,14 +49,16 @@ A bed is made in this order:
    whose net runs on beyond it is laid without them. The way on of an end, a capillary from
    the end of a branch and a tie are straight, and none of them crosses a piece that stands:
    the next of its ways is taken, or none.
-7. *Gaps.* Where the rule has it so (``gap`` above 0), a fine capillary crosses every round
-   gap between the vessels of the bed whose radius is above a share of the distance that the
-   lines would have there but for the inner edge, near which they lie farther apart. It runs
-   through the middle of the gap, from a node beside it to one on the other side, with a bow
-   and a swing of its own, and crosses nothing that stands. The gaps that are left, those on
-   the two sides of such a capillary among them, are looked at again a few times. A fine
-   capillary has a lumen of its own, and the lumens of the lines are what they are without
-   it.
+7. *Gaps.* Where the rule has it so (``gap`` above 0), a fine capillary crosses every
+   round gap between the vessels of the bed, the lines and those on which they stand,
+   whose radius is above a share of the distance that the lines would have there but for
+   the inner edge, near which they lie farther apart. A gap in the zone that an artery
+   keeps free stays open, and so does one where lines are left out because less is asked
+   for than they hold at their greatest distance. It runs through the middle of the gap,
+   from a node beside it to one on the other side, with a bow and a swing of its own,
+   and crosses nothing that stands. The gaps that are left, those on the two sides of
+   such a capillary among them, are looked at again a few times. A fine capillary has a
+   lumen of its own, and the lumens of the lines are what they are without it.
 8. *Lumens.* A line is widest where it stands on a vessel and thinner from point to point as
    it goes away from it. Its strands, the stretches between two junctions, are wider and
    narrower by numbers of their own, which those near each other on one line share: at a
@@ -67,15 +69,15 @@ A bed is made in this order:
    capillaries in a retina is of one width all along was not measured.
 
 **The same tissue comes out of every box** that holds a place with room to spare. Every
-place is a cell of a lattice at absolute coordinates, every random number is a hash of whole
-numbers that name such a cell, the noise is filtered on tiles that lie at fixed places, and
-the lines stand in the order of the cells. What a place holds follows from the banks within
-``sight``, from the directions about it, which the diffusion smooths over ``smooth``, from
-the filtered noise within 0.24 mm, from the lines that are joined to those about it, as far
-as they run, and from the gaps about it, each of which can follow from what crosses the
-next. How much room that is together is measured on fields and is not proven. A vessel that
-says a direction and that the box does not hold can be told beside the banks (``beyond`` of
-:func:`lay`).
+place is a cell of a lattice at absolute coordinates, every random number is a hash of
+whole numbers that name such a cell, the noise is filtered on tiles that lie at fixed
+places, and the lines stand in the order of the cells. What a place holds follows from
+the banks within ``sight``, from the directions about it, which the diffusion smooths
+over ``smooth``, from the filtered noise within 0.24 mm, from the lines that are joined
+to those about it, as far as they run, and from the gaps about it, each of which can
+follow from what crosses the one beside it. How much room that is together is measured
+on fields and is not proven. A vessel that says a direction and that the box does not
+hold can be told beside the banks (``beyond`` of :func:`lay`).
 
 **The last digit.** The pattern computes with Fourier transforms, exponentials, logarithms
 and arc tangents, whose last digits can differ between numerical libraries and processors. A
@@ -151,8 +153,8 @@ _FAR_FROM_WALLS = 0.2
 # and for so many squares at one time the banks about them are looked up.
 _SQUARE, _SQUARES_AT_ONCE = 0.08, 1024
 # mm: a standing piece is looked up by parts that are no longer than this, and a place that
-# lies as near to a line as this lies on it. So many ways are held against them at a time.
-_PART, _ON_IT, _WAYS_AT_ONCE = 0.02, 1e-9, 8192
+# lies as near to a line as this lies on it. Ways are held against so many parts at a time.
+_PART, _ON_IT, _PARTS_AT_ONCE = 0.02, 1e-9, 2**18
 
 # At a junction a line goes on in the strand that leaves it the straightest, if it turns by
 # less than the first of these; the way in which a strand leaves is that to its first node
@@ -1161,11 +1163,24 @@ def _too_close(
     key: np.uint64, lines: _Lines, length: Field, thins: Field | None, rule: Rule
 ) -> np.ndarray:
     """The share of the lines at the middle of every piece that stands beyond what is asked
-    for, because lines lie no farther from each other than the greater of ``between``: 1 less
-    that distance over the one at which they would hold what is asked; 0 where they lie as
-    far apart as they have to, and where the bed does not thin out (``thins``)."""
+    for (:func:`_beyond_what_is_asked`)."""
     x = 0.5 * (lines.x[lines.a] + lines.x[lines.b])
     y = 0.5 * (lines.y[lines.a] + lines.y[lines.b])
+    return _beyond_what_is_asked(key, x, y, length, thins, rule)
+
+
+def _beyond_what_is_asked(
+    key: np.uint64,
+    x: np.ndarray,
+    y: np.ndarray,
+    length: Field,
+    thins: Field | None,
+    rule: Rule,
+) -> np.ndarray:
+    """The share of the lines at places that stands beyond what is asked for, because lines
+    lie no farther from each other than the greater of ``between``: 1 less that distance over
+    the one at which they would hold what is asked; 0 where they lie as far apart as they
+    have to, and where the bed does not thin out (``thins``)."""
     share = np.zeros(len(x))
     if thins is None or not len(x):
         return share
@@ -1380,19 +1395,25 @@ class _Standing:
 
     def _crossed(self, begin: np.ndarray, end: np.ndarray) -> np.ndarray:
         """Which of the ways from ``begin`` to ``end`` (n, 2) cross a piece. No way asks for
-        another: they are looked at ``_WAYS_AT_ONCE`` at a time, so that the many that the
-        gaps of a bed ask for take no more memory than that number."""
+        another. They are looked at in lots that have ``_PARTS_AT_ONCE`` parts of pieces near
+        them, but for those of the last way of a lot: so the many ways, and the long ones, that
+        the gaps of a bed ask for take no more memory than that number of parts."""
+        middle = 0.5 * (begin + end)
+        reach = 0.5 * (np.hypot(*(end - begin).T) + _PART) + 2.0 * _ON_IT
+        first = np.zeros(1, dtype=np.int64)
+        if len(begin) > 1:
+            many = self._tree.query_ball_point(middle, reach, return_length=True)
+            lot = (np.cumsum(many) - many) // _PARTS_AT_ONCE
+            first = np.flatnonzero(np.r_[True, lot[1:] != lot[:-1]])
         crosses = np.zeros(len(begin), dtype=bool)
-        for at in range(0, len(begin), _WAYS_AT_ONCE):
-            one, other = begin[at : at + _WAYS_AT_ONCE], end[at : at + _WAYS_AT_ONCE]
-            reach = 0.5 * (np.hypot(*(other - one).T) + _PART) + 2.0 * _ON_IT
-            found = self._tree.query_ball_point(0.5 * (one + other), reach)
-            way = np.repeat(np.arange(len(one)), [len(some) for some in found])
+        for at, up_to in zip(first, np.r_[first[1:], len(begin)]):
+            found = self._tree.query_ball_point(middle[at:up_to], reach[at:up_to])
+            way = at + np.repeat(np.arange(up_to - at), [len(one) for one in found])
             piece = self._piece[
-                np.fromiter((k for some in found for k in some), np.int64, len(way))
+                np.fromiter((k for one in found for k in one), np.int64, len(way))
             ]
-            hit = _cross(one[way], other[way], self._begin[piece], self._end[piece])
-            crosses[at + way[hit]] = True
+            hit = _cross(begin[way], end[way], self._begin[piece], self._end[piece])
+            crosses[way[hit]] = True
         return crosses
 
     def _first_free(self, ways: list[_Ways], order: list[np.ndarray]) -> list[int]:
@@ -1819,8 +1840,38 @@ def _marked(stands: np.ndarray, grid: _Lattice, begin: np.ndarray, end: np.ndarr
     stands[i[inside], j[inside]] = True
 
 
+def _stays_open(
+    key: np.uint64, banks: Banks, length: Field, thins: Field | None, rule: Rule
+) -> Callable[[np.ndarray], np.ndarray]:
+    """A function that says of places (n, 2) whether a gap about them stays open, however wide
+    it is: within the zone that a vessel keeps free of the bed (``Banks.free``), and where
+    lines are left out because little is asked of the bed."""
+    keeps = np.flatnonzero(banks.free > 0.0)
+    clear = (banks.radius + banks.free)[keeps]
+    nodes = np.column_stack([banks.x, banks.y])[keeps]
+    tree = cKDTree(nodes) if len(keeps) else None
+
+    def stays_open(at: np.ndarray) -> np.ndarray:
+        """Whether a gap about each of these places stays open."""
+        open_ = _beyond_what_is_asked(key, *at.T, length, thins, rule) > 0.0
+        if tree is not None and len(at):
+            found = tree.query_ball_point(at, float(clear.max()))
+            place = np.repeat(np.arange(len(at)), [len(some) for some in found])
+            node = np.fromiter((k for some in found for k in some), np.int64, len(place))
+            within = np.hypot(*(at[place] - nodes[node]).T) < clear[node]
+            open_[place[within]] = True
+        return open_
+
+    return stays_open
+
+
 def _gaps(
-    key: np.uint64, stands: np.ndarray, tried: np.ndarray, ground: _Ground, rule: Rule
+    key: np.uint64,
+    stands: np.ndarray,
+    tried: np.ndarray,
+    ground: _Ground,
+    stays_open: Callable[[np.ndarray], np.ndarray],
+    rule: Rule,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """The round gaps of a bed that are to be crossed now, in the order of their cells: the
     places of their middles (n, 2), their radii (mm) and their names.
@@ -1828,8 +1879,8 @@ def _gaps(
     The middle of a gap is a cell as far as any within two cells from every cell that
     ``stands``. It counts where that is farther than ``gap`` times the distance that the lines
     have there, where the whole of it lies outside the inner edge and on the lattice, and
-    where it was not ``tried`` before. Of two gaps near each other the wider one comes first,
-    of two as wide the one whose name is the smaller."""
+    where it was not ``tried`` before and is none that ``stays_open``. Of two gaps near each
+    other the wider one comes first, of two as wide the one whose name is the smaller."""
     grid = ground.lattice
     none = np.zeros((0, 2)), np.zeros(0), np.zeros(0, dtype=np.uint64)
     if not stands.any():
@@ -1844,6 +1895,10 @@ def _gaps(
     if not len(i):
         return none
     at = grid.side * np.column_stack([i + grid.i0 + 0.5, j + grid.j0 + 0.5])
+    asks = ~stays_open(at)
+    if not asks.any():
+        return none
+    i, j, at = i[asks], j[asks], at[asks]
     wide = far[i, j]
     name = tissue.hash_u64(
         key, tissue.STREAMS["line_gap"], *(np.int64(v) for v in (i + grid.i0, j + grid.j0))
@@ -1943,9 +1998,16 @@ class _Fine:
 
 
 def _across_the_gaps(
-    key: np.uint64, whole: "_Whole", standing: _Standing, ground: _Ground, rule: Rule
+    key: np.uint64,
+    whole: "_Whole",
+    banks: Banks,
+    standing: _Standing,
+    ground: _Ground,
+    stays_open: Callable[[np.ndarray], np.ndarray],
+    rule: Rule,
 ) -> _Fine:
-    """Let a fine capillary cross every round gap between the vessels of a bed.
+    """Let a fine capillary cross every round gap between the vessels of a bed, those among
+    them on which its lines stand, but for the gaps that stay open (:func:`_stays_open`).
 
     A capillary runs in a curve from the one end of :func:`_two_ends` to the other through a
     place near the middle of its gap. Where that crosses a piece that stands it goes straight
@@ -1956,10 +2018,12 @@ def _across_the_gaps(
     pieces = np.column_stack([whole.a, whole.b])
     stands = np.zeros(ground.lattice.shape, dtype=bool)
     _marked(stands, ground.lattice, nodes[whole.a], nodes[whole.b])
+    bank, vessel = np.column_stack([banks.x, banks.y]), np.flatnonzero(banks.parent >= 0)
+    _marked(stands, ground.lattice, bank[vessel], bank[banks.parent[vessel]])
     may = whole.pieces_at() > 0
     tried, made = np.zeros(stands.shape, dtype=bool), 0
     for _ in range(_ROUNDS_OF_GAPS):
-        middle, wide, name = _gaps(key, stands, tried, ground, rule)
+        middle, wide, name = _gaps(key, stands, tried, ground, stays_open, rule)
         if not len(middle):
             break
         ids = np.flatnonzero(may)
@@ -1994,7 +2058,8 @@ def _across_the_gaps(
                 new.add(*step)
             laid.append((one, other, way[1:-1]))
         if not laid:
-            break
+            # none of these gaps has two ends; others that waited for them can have
+            continue
         first = len(nodes) + np.cumsum([0] + [len(own) for _, _, own in laid])
         for (one, other, own), at in zip(laid, first):
             chain = np.r_[one, np.arange(at, at + len(own)), other]
@@ -2551,6 +2616,8 @@ def lay(
         left_out = _without_the_left_out(
             lines, bed_key, rule.left_out, rule.left_out_most, too_close
         )
+        # a bed all of whose lines are left out is a bed without one, and not one gap
+        has_lines = len(lines.a) > 0
         _eased(lines, rule.ease_rounds, rule.ease)
         _thinned(lines, bed_key, rule.piece)
         below = lies_below(lines.x, lines.y)
@@ -2575,8 +2642,11 @@ def lay(
         on_bank = np.r_[on_bank, to_bank[~by_line]]
         whole, count = _Whole.of(places, lines, feet, on_bank, tips), len(places.xy)
         across, of_lines = 0, len(whole.x)
-        if rule.gap > 0.0:
-            fine_ones = _across_the_gaps(bed_key, whole, standing, ground, rule)
+        if rule.gap > 0.0 and has_lines:
+            stays_open = _stays_open(bed_key, banks, length, thins, rule)
+            fine_ones = _across_the_gaps(
+                bed_key, whole, banks, standing, ground, stays_open, rule
+            )
             across = fine_ones.count
             feet, on_bank = _taken_in(lines, fine_ones, feet, on_bank, count, of_lines)
             whole = _Whole.of(places, lines, feet, on_bank, tips)

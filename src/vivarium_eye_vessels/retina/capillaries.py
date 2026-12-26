@@ -88,27 +88,30 @@ in such a field:
   and some nodes of lines that stand on vessels of one kind alone, leave the plane where the
   intermediate bed stands, as the tips of a grown bed do.
 - *Step 4.* The two deeper beds have the places of a grown bed but for the collecting
-  venules, and no place sends an arm. A place is a point on which a line stands that meets
-  it; from one that no line meets a capillary goes on, from the arrival of a line ahead and
-  from the hub, the draining place or the landing of a pathway to the nearest line. An end of
-  a line in the open leaves the intermediate bed where the deep bed stands, and elsewhere
-  rises to the nearest node of the beds above within ``rise_reach``, or ends blind; from
-  inside a line none leaves that bed (``middle_line_dive_every``), whose net is one with that
-  of the tissue beyond the box. The intermediate bed goes up and down in its thickness
-  (``middle_level_um``), and its lines begin ``middle_edge_farther`` outside its inner edge.
-  In the deep bed a collecting venule is its foot alone, beside the
-  terminal of its pathway, and about every foot grows a crown. The crowns are venules of that
-  bed, belong to the pathway of their foot and stand in the bed before its lines, which stand
-  on them; the venule that goes up from the foot has ``crown_venule`` capillary lumens in the
-  place of ``v3``. The lines of the deep bed begin ``deep_edge_farther`` outside its inner
-  edge, ``deep_edge_wide`` farther beside the fovea than above and below it, and neither a
-  foot nor a landing lies inside of that. A field grows the crowns of its
-  built box for itself, and nothing of them is kept with the plan: a crown follows from the
-  feet about its own, and the field is told those that lie outside its box. It grows the
-  crowns about such feet as well, as far away as a line that it saves can take its direction
-  from them; no line stands on these and they are no part of the field. Farther from the fovea
-  than the rules of the foveal slope reach either bed ends where less than ``least_length`` is
-  asked of it, and thins out with what is asked before that (``thins`` of ``lines.lay``).
+  venules, and no place sends an arm. A place is a point on which a line stands that
+  meets it; from one that no line meets a capillary goes on, from the arrival of a line
+  ahead and from the hub, the draining place or the landing of a pathway to the nearest
+  line. An end of a line in the open leaves the intermediate bed where the deep bed
+  stands, and elsewhere rises to the nearest node of the beds above within
+  ``rise_reach``, or ends blind; from inside a line none leaves that bed
+  (``middle_line_dive_every``), whose net is one with that of the tissue beyond the box.
+  The intermediate bed goes up and down in its thickness (``middle_level_um``), and its
+  lines begin ``middle_edge_farther`` outside its inner edge. In the deep bed a
+  collecting venule is its foot alone, beside the terminal of its pathway, and about
+  every foot grows a crown. The crowns are venules of that bed, belong to the pathway of
+  their foot and stand in the bed before its lines, which stand on them; the venule that
+  goes up from the foot has ``crown_venule`` capillary lumens in the place of ``v3``,
+  times ``pathway_lumen`` as every vessel of a pathway between the beds. The lines of
+  the deep bed begin ``deep_edge_farther`` outside its inner edge, ``deep_edge_wide``
+  farther beside the fovea than above and below it, and neither a foot nor a landing
+  lies inside of that. A field grows the crowns of its built box for itself, and nothing
+  of them is kept with the plan: a crown follows from the feet about its own, and the
+  field is told those that lie outside its box. It grows the crowns about such feet as
+  well, as far away as a line that it saves can take its direction from them; no line
+  stands on these and they are no part of the field. Farther from the fovea than the
+  rules of the foveal slope reach either bed ends where less than ``least_length`` is
+  asked of it, and thins out with what is asked before that (``thins`` of
+  ``lines.lay``).
 - *Step 9.* Last, the vessels get *corners*: where a branch leaves a drawn vessel or a side
   tree, the vessel does not run straight on but bends away from the branch, as if the place
   were drawn a little to the side of the branch (``side_tree_pull_um``). Whatever lies within

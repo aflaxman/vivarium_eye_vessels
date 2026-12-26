@@ -2305,7 +2305,6 @@ def _pieces(
     whole: _Whole,
     of_lines: int,
     walls: _Walls,
-    banks: Banks,
     lumen: float,
     outside: Field | None,
     rule: Rule,
@@ -2555,23 +2554,26 @@ def lay(
     lines reads no tips and no arms of a place.
 
     The bed that is returned holds what a grown bed holds. Its nodes are the banks on
-    which a piece stands, in their order, and the nodes of the lines in the order of
-    their cells; ``rises`` has no row without ``rise``, ``on_edge`` marks no node,
-    ``factor`` is 1 for every piece. Its counts are ``nodes_of_lines``, ``strands`` (those of
-    the banks and links among them), ``feet`` (the ties to a vessel and the capillaries from
-    the end of a branch to a line among them), ``left_out``, ``joined_ahead``,
-    ``ends_in_the_open``, ``left_the_plane`` with ``left_from_one_sided_lines`` among
-    them, ``rose`` (the rows of ``rises``), ``tied_to_others``, ``across_gaps`` (the fine
-    capillaries that cross a gap), ``from_ends_to_lines`` and
-    ``from_ends_to_vessels`` (the capillaries that go on from the end of a branch),
-    ``kept_from_crossing`` (how many ends of lines, ends of branches and lines to be tied did
-    not get the way that costs least, because it crosses a piece that stands) and
-    ``pieces_kept``. Two pieces can join one node of a line to one bank: the foot with which
-    the line stands on the end of a branch, not ahead of it, and the capillary that goes on
-    from that end; a field lets the first of the two stand. The piece with which an end goes
-    on, a tie and a capillary from the end of a branch are straight. None is laid across a
-    piece that stands, those of the vessels among them (``Banks.parent`` and the ``links``),
-    but they can cut a corner of the inner edge.
+    which a piece stands, in their order, the nodes of the lines in the order of their
+    cells, and behind them those of the fine capillaries across gaps, in the order in
+    which these were laid; ``rises`` has no row without ``rise``, ``on_edge`` marks no
+    node, ``factor`` is 1 for every piece. Its counts are ``nodes_of_lines`` (with those
+    of the capillaries across gaps), ``strands`` (those of the banks and links among
+    them), ``feet`` (the ties to a vessel, the capillaries from the end of a branch to a
+    line and the ends on a bank of the capillaries across gaps among them),
+    ``left_out``, ``joined_ahead``, ``ends_in_the_open``, ``left_the_plane`` with
+    ``left_from_one_sided_lines`` among them, ``rose`` (the rows of ``rises``),
+    ``tied_to_others``, ``across_gaps`` (the fine capillaries that cross a gap),
+    ``from_ends_to_lines`` and ``from_ends_to_vessels`` (the capillaries that go on from
+    the end of a branch), ``kept_from_crossing`` (how many ends of lines, ends of
+    branches and lines to be tied did not get the way that costs least, because it
+    crosses a piece that stands) and ``pieces_kept``. Two pieces can join one node of a
+    line to one bank: the foot with which the line stands on the end of a branch, not
+    ahead of it, and the capillary that goes on from that end; a field lets the first of
+    the two stand. The piece with which an end goes on, a tie and a capillary from the
+    end of a branch are straight. None is laid across a piece that stands, those of the
+    vessels among them (``Banks.parent`` and the ``links``), but they can cut a corner
+    of the inner edge.
 
     What cannot be used is refused with a ``ValueError`` that names it, and a key that is no
     key with a ``TypeError``; so is a ``cell`` so small that the lattice of the box has more
@@ -2616,8 +2618,6 @@ def lay(
         left_out = _without_the_left_out(
             lines, bed_key, rule.left_out, rule.left_out_most, too_close
         )
-        # a bed all of whose lines are left out is a bed without one, and not one gap
-        has_lines = len(lines.a) > 0
         _eased(lines, rule.ease_rounds, rule.ease)
         _thinned(lines, bed_key, rule.piece)
         below = lies_below(lines.x, lines.y)
@@ -2642,7 +2642,8 @@ def lay(
         on_bank = np.r_[on_bank, to_bank[~by_line]]
         whole, count = _Whole.of(places, lines, feet, on_bank, tips), len(places.xy)
         across, of_lines = 0, len(whole.x)
-        if rule.gap > 0.0 and has_lines:
+        # a rule that leaves out every line makes a bed without one, and not one gap
+        if rule.gap > 0.0 and (rule.left_out < 1.0 or rule.left_out_most > 0.0):
             stays_open = _stays_open(bed_key, banks, length, thins, rule)
             fine_ones = _across_the_gaps(
                 bed_key, whole, banks, standing, ground, stays_open, rule
@@ -2659,7 +2660,7 @@ def lay(
         leaves = _leaving(bed_key, lines, in_the_open, kind, below, walls, rule)
         rising = np.flatnonzero(in_the_open & ~below) if rise else np.zeros(0, np.int64)
         first, last, lean, way_out = _directed(whole)
-        pieces = _pieces(bed_key, whole, of_lines, walls, banks, lumen, outside, rule)
+        pieces = _pieces(bed_key, whole, of_lines, walls, lumen, outside, rule)
         new = used.copy()
         new[:count] &= np.asarray(places.node) < 0
         deep, wavy = _depths(whole, new, banks, bears, depth, warp, rule)

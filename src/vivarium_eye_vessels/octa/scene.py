@@ -60,8 +60,8 @@ it there: cell k belongs to a slab at an A-scan when its centre lies at or below
 and above the bottom. A slab whose top is counted from ``ILM`` takes every cell above
 its top as well, so that no lumen lies above every slab. ``Slab.lumen`` is the lumen of
 the slab on the fine pixels of the field: the largest cover over its cells. Every slab is
-cut by its own two bounds. Where one slab of a preset begins below the bottom of another,
-as the deep slab of ``plex_3mm_matched`` does, the cells between them belong to neither,
+cut by its own two bounds. Where one slab of a preset begins below the bottom of another
+the cells between them belong to neither,
 and only a slab that reaches over both has them; where it begins above that bottom, both
 have the cells between. Where a rule would put the bottom of a slab above its top, as in
 the middle of a fovea, whose inner layers are thin or missing, the slab has no thickness:

@@ -202,6 +202,8 @@ THE_TABLE = """
     side_tree_eddy_mm 0.406
     side_tree_eddy_every 0.9
     side_tree_eddy_within 2.6
+    side_tree_course_mm 0.12
+    side_tree_course_um 32.0
     side_tree_keep_um 25.3
     side_tree_end_apart 0.12
     side_tree_end_turn_deg 48.0
@@ -301,11 +303,11 @@ THE_TABLE = """
     side_tree_ring_broken 0.0542
 
     line_cell 0.005
-    line_amount 0.977
+    line_amount 1.04
     line_between 0.024 0.2
     line_uneven 0.125
     line_uneven_lengths 0.368 0.84
-    line_edge_between 0.112
+    line_edge_between 0.09
     line_edge_between_mm 0.174
     line_edge_sides 1.0
     line_distance_sd 0.287
@@ -317,7 +319,7 @@ THE_TABLE = """
     line_steer_lengths 0.5 1.2
     line_steer_wall 1.19
     line_steer_wall_mm 0.06
-    line_steer_edge 5.84
+    line_steer_edge 8.0
     line_sight 0.622
     line_way_lumen 2.21
     line_lean 1.38
@@ -333,8 +335,8 @@ THE_TABLE = """
     line_edge_lengths 0.35 0.8
     line_around 1.5
     line_around_mm 2.0
-    line_edge_calm 0.5
-    line_edge_calm_mm 0.278
+    line_edge_calm 0.9
+    line_edge_calm_mm 0.3
     line_beyond_artery 0.0185
     line_beyond_vein 0.0116
     line_beyond_uneven 0.588
@@ -374,10 +376,10 @@ THE_TABLE = """
     middle_line_lean 1.0
     middle_line_dive_every 0.0
     middle_line_gap 0.0
-    middle_line_lumen 0.475
+    middle_line_lumen 0.75
     middle_level_um 7.0
     middle_level_lengths 0.15 0.45
-    middle_patch_sd 0.85
+    middle_patch_sd 0.1
     middle_patch_lengths 0.4 1.6
     middle_patch_lumens 0.22 1.5
     middle_edge_farther 0.13
@@ -407,14 +409,14 @@ THE_TABLE = """
     deep_line_join_share 0.605
     deep_line_rung_mm 0.0
     deep_line_tip_mm 0.0877
-    deep_line_edge_lumen -0.35
+    deep_line_edge_lumen 0.0
     deep_line_edge_lumen_mm 0.085
     deep_line_lumen 0.94
     deep_line_lumen_sd 0.32
     deep_line_lumen_held 0.45 1.8
     deep_line_lumen_along 0.3
     deep_line_lumen_tie 0.7
-    deep_edge_farther 0.045
+    deep_edge_farther 0.0
     deep_edge_wide 0.13
     deep_edge_rough 0.055
     deep_edge_lengths 0.35 1.19
@@ -479,9 +481,9 @@ OF_THE_VESSELS_BETWEEN_SIDE_TREES = """
     side_tree_knee_um side_tree_knee_powers side_tree_held_um side_tree_meander_um
     side_tree_meander_lengths side_tree_meander_fade side_tree_away side_tree_away_mm
     side_tree_eddy side_tree_eddy_mm side_tree_eddy_every side_tree_eddy_within
-    side_tree_keep_um side_tree_end_apart side_tree_end_turn_deg side_tree_end_leave_deg
-    side_tree_end_twin side_tree_lost_taper_um side_tree_taper_um side_tree_zone_um
-    side_tree_zone_rise_um side_tree_stem_taper_um
+    side_tree_course_mm side_tree_course_um side_tree_keep_um side_tree_end_apart
+    side_tree_end_turn_deg side_tree_end_leave_deg side_tree_end_twin side_tree_lost_taper_um
+    side_tree_taper_um side_tree_zone_um side_tree_zone_rise_um side_tree_stem_taper_um
 """.split()
 OF_THE_FIELD_WITH_SIDE_TREES = """
     side_tree_waviness side_tree_pull_um side_tree_pull_mm side_tree_ring_lumen
@@ -496,10 +498,10 @@ OF_THE_DEEPER_BEDS_IN_LINES = """
 IN_MICROMETRES = """
     under_gap_um under_reach_um icp_keep_um sleeve_kept_um sleeve_twig_um sleeve_least_um
     crossing_gap_um warp_um vein_strip_from_um twig_ports_under_um keep_um label_um
-    side_tree_knee_um side_tree_held_um side_tree_meander_um side_tree_keep_um
-    side_tree_lost_taper_um side_tree_taper_um side_tree_zone_um side_tree_zone_rise_um
-    side_tree_stem_taper_um side_tree_pull_um middle_level_um rpc_spacing_um rpc_full_um
-    cell_free_layer
+    side_tree_knee_um side_tree_held_um side_tree_meander_um side_tree_course_um
+    side_tree_keep_um side_tree_lost_taper_um side_tree_taper_um side_tree_zone_um
+    side_tree_zone_rise_um side_tree_stem_taper_um side_tree_pull_um middle_level_um
+    rpc_spacing_um rpc_full_um cell_free_layer
 """.split()
 # Names that an earlier generator of the beds had and that nothing of the pattern reads,
 # or that the rules never open with the values in force: they are not carried.
@@ -569,7 +571,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 417
+    assert len(defaults) == 419
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -639,7 +641,7 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
 
 def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     """Entries between the plan of an eye and the bed of the nerve fibre layer, in one
-    run: the switch, the 22 numbers of the drawn vessels under side trees, those of the
+    run: the switch, the 24 numbers of the drawn vessels under side trees, those of the
     rule of the trees, those of the superficial bed in lines, those in which the
     intermediate and the deep bed in lines differ from it, those of the crowns, and the
     share of their lumens that the vessels between the beds have. The three rules know no
@@ -654,7 +656,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     prefixes = ("side_tree", "line_", "middle_", "deep_line_", "deep_edge_", "deep_patch_")
     prefixes += ("crown_", "pathway_lumen")
     assert [name for name in names if name.startswith(prefixes)] == part
-    assert part[1:23] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
+    assert part[1:25] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
     apart = {*OF_THE_VESSELS_BETWEEN_SIDE_TREES, *OF_THE_FIELD_WITH_SIDE_TREES}
     apart |= {"crown_venule", "pathway_lumen"}
     for rule, prefix, count in (
@@ -670,7 +672,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
             assert bed_params.PARAMS[name] == value, name
             assert type(bed_params.PARAMS[name]) is type(value), name
     of_the_deeper_beds = [n for n in part if n.startswith(("middle_", "deep_"))]
-    assert len(part) == 1 + 22 + 6 + 79 + 68 + len(of_the_deeper_beds) + 23 + 2
+    assert len(part) == 1 + 24 + 6 + 79 + 68 + len(of_the_deeper_beds) + 23 + 2
 
 
 def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_again() -> None:
@@ -712,7 +714,7 @@ def test_what_is_in_micrometres_says_so_in_its_name_but_for_one_entry() -> None:
     without that ending, and the module says which where it says its units: a number
     read as mm that is in micrometres is wrong a thousand times over."""
     by_name = {name for name in bed_params.PARAMS if name.endswith("_um")}
-    assert len(by_name) == 25
+    assert len(by_name) == 26
     without_the_ending = set(IN_MICROMETRES) - by_name
     assert by_name <= set(IN_MICROMETRES) and without_the_ending == {"cell_free_layer"}
     units = " ".join(bed_params.__doc__.split())
@@ -720,7 +722,7 @@ def test_what_is_in_micrometres_says_so_in_its_name_but_for_one_entry() -> None:
     for name in without_the_ending:
         assert f"``{name}`` is in micrometres too" in units, name
 
-    # The comment above an entry gives its unit first: micrometres above these 25 and
+    # The comment above an entry gives its unit first: micrometres above these 27 and
     # above no other entry. (A line that goes on with "um)" closes a bracket.)
     comments = the_comments()
     assert list(comments) == list(bed_params.PARAMS)

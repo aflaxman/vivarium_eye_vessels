@@ -66,11 +66,10 @@ and shows the largest noise of its zones. In every preset the inner zone is that
 superficial slab and the outer one that of the deep slab. So the slab of both complexes
 shows the noise of the two single slabs where each is the larger. A slab that holds a
 part of a zone shows a weaker form of the same field, and one that holds less than one
-value of it, psi K below 1, no noise at many places. Tissue in no zone has no noise:
-that between the two zones of ``plex_3mm_matched``, which do not meet within some 0.8 mm
-of the fovea, as its two slabs do not, adds nothing to a slab that holds it. Farther out
-these two zones overlap, on and about the nerve head by most, as the two slabs do, and
-either slab shows of the other zone the share that it holds. With ``scale_per_um`` of a
+value of it, psi K below 1, no noise at many places. Tissue in no zone has no noise.
+The two zones of a preset meet as its two slabs do; a preset can give either bounds of its
+own, and tissue that then lies between the two zones adds nothing to a slab that holds it,
+while a slab that holds a part of both shows the larger. With ``scale_per_um`` of a
 zone above 0 its scale grows with the tissue of the zone that the slab holds, t um of
 it: ``scale`` x (1 + ``scale_per_um`` x t). Thicknesses are counted from the inner
 surface down: where the rule of a zone or of a slab puts a bound above that surface, as
@@ -127,10 +126,20 @@ its top, merged and smoothed as a flow is, and with the speckle of these cells
 themselves: that of their own picture, not that of the tail. So the vessels of a deep
 picture are dimmer where the picture above it is bright, and by the whole
 ``removal_loss`` where that shows the plateau of a wide vessel, one V, or more. Under a
-dimmer vessel it loses less, in proportion. The static noise loses nothing, so that the
-ground under a vessel has the grain that it has elsewhere; nor does the tail, nor the
+dimmer vessel it loses less, in proportion. The tail loses nothing, nor does the
 picture before the removal, and a slab from which nothing is removed is what it is without
-the rule.
+the rule. The static noise has a rule of its own.
+
+**What the removal does to the noise** (:func:`noise_after_removal`). Under a preset with a
+``removal_noise`` of the level g and the share r above 0 the static noise N of such a slab
+becomes, with the same a and before the slab is composed,
+
+    max(N x (1 + r x min(a, 1)) - V x g x min(a, 1), 0)
+
+so that less noise is left under a vessel above, and what is left is rougher: what is
+taken is a level, as a device takes one that subtracts what it expects of the vessel above,
+and what it takes it from varies the more. Without it the ground under a vessel has the
+grain that it has elsewhere.
 
 **What the removal leaves grey** (:func:`grey_of_removal`). Under a preset with
 ``removal_grey`` above 0 such a slab has a grey under the vessels above it. Once it is
@@ -149,6 +158,16 @@ above, and is not held where these are brighter than V, so that it is no smooth 
 What is left of a tail (``removal_residue``) is another thing: that has the grain of the
 tail, and is shown where it is the largest of what a slab has. The picture before the
 removal has none of this grey.
+
+Under a preset with a ``removal_near`` of the level m and the reach s, m above 0, that grey is
+multiplied at every A-scan by the share (:func:`share_of_own_flow`)
+
+    min(G / (V x m), 1)
+
+G being the mean of the slab's own flow about the A-scan, under a Gaussian of the sigma s. So
+it is whole where the slab shows vessels and goes to nothing in the dark middle of a deep
+slab, over which the vessels of the slab above reach farther in: there published pictures
+show no copy of them.
 
 **The grey about the feet of rising venules** (:func:`grey_at_feet`). Under a preset with a
 ``foot_grey`` such a slab has a soft grey where the venules that drain the bed rise from it
@@ -704,6 +723,53 @@ def grey_of_removal(above: np.ndarray, grey: float, unit: float) -> np.ndarray:
         return grey * (above / unit)
 
 
+def share_of_own_flow(
+    flow: np.ndarray, near: tuple[float, float], unit: float, pitch_um: float
+) -> np.ndarray:
+    """The share of the grey of :func:`grey_of_removal` that a slab has at every A-scan by
+    what it shows of its own flow about the place, 0 to 1.
+
+    ``flow`` is the flow of the slab, merged and smoothed, ``near`` the ``removal_near`` of
+    the preset, a level in V and a sigma in um, ``unit`` the unit V of the scan and
+    ``pitch_um`` the distance between two A-scans. The share is that of the mean of the flow
+    under a Gaussian of that sigma, which repeats the value at the edge, over the level, and
+    1 where the mean is above it. A level of 0 gives 1 everywhere. A sigma over more than 256
+    A-scans raises ``ValueError``.
+    """
+    level, sigma_um = near
+    if level == 0:
+        return np.ones(np.shape(flow))
+    sigma_px = sigma_um / pitch_um
+    if not sigma_px <= _MOST_SIGMA_PX:
+        raise ValueError(
+            f"The reach over which a slab is asked for its own flow (removal_near) is "
+            f"{sigma_px:.4g} A-scans; the instrument filters over {_MOST_SIGMA_PX:g} at the "
+            "most."
+        )
+    with np.errstate(under="ignore"):
+        about = ndimage.gaussian_filter(
+            np.asarray(flow, dtype=np.float64), sigma_px, mode="nearest"
+        )
+        return np.minimum(about / (level * unit), 1.0)
+
+
+def noise_after_removal(
+    noise: np.ndarray, above: np.ndarray, taken: tuple[float, float], unit: float
+) -> np.ndarray:
+    """The static noise of a slab from which the device removes projections, at every A-scan,
+    once they are removed: ``noise`` x (1 + share x a) - ``unit`` x level x a, and not below
+    0, with a = min(``above`` / ``unit``, 1).
+
+    ``above`` and ``unit`` are those of :func:`lost_to_removal`, ``taken`` the
+    ``removal_noise`` of the preset, the level in V and the share. With 0 for both it is the
+    noise as it is.
+    """
+    level, share = taken
+    with np.errstate(under="ignore"):
+        under = np.minimum(above / unit, 1.0)
+        return np.maximum(noise * (1.0 + share * under) - unit * level * under, 0.0)
+
+
 def grey_at_feet(scene: Scene, slab: str, shifts: np.ndarray | None = None) -> np.ndarray:
     """The soft grey of a slab about the feet of the venules that rise from it, at every
     A-scan, in units of V: the level of ``foot_grey`` of the preset times the sum, over the
@@ -745,6 +811,7 @@ def composed(
     residue: float,
     unit: float,
     lost: np.ndarray | None = None,
+    noise_left: np.ndarray | None = None,
 ) -> Composition:
     """The picture of a slab before its display, composed of its ``flow``, the ``tail``
     of the vessels above it and its static ``noise``.
@@ -754,23 +821,28 @@ def composed(
     the scan. ``tail`` is None for a slab without one: a slab from the inner surface,
     above which there is no vessel, and every slab of a scan whose tails are off.
     ``lost`` is the share of its own flow that the slab loses to the removal at every A-scan
-    (:func:`lost_to_removal`), None for a preset without such a loss. There are three cases:
+    (:func:`lost_to_removal`), None for a preset without such a loss, and ``noise_left`` what
+    the removal leaves of its noise (:func:`noise_after_removal`), None for a preset whose
+    removal leaves the noise as it is. There are three cases:
 
     - without a tail the slab is the larger of gain x flow and noise;
     - with a tail, where the device removes nothing, the largest of gain x flow, tail
       and noise;
     - where it removes projections, the flow first loses its share, and is 1 - lost of
       itself. What is left of it is kept where it is above residue x tail and is nothing
-      elsewhere, and the slab is the largest of gain x kept, residue x tail and noise.
-      Before the removal it was the slab of the case above, which has lost nothing.
+      elsewhere, and the slab is the largest of gain x kept, residue x tail and the noise
+      that is left. Before the removal it was the slab of the case above, which has lost
+      nothing.
 
-    ``lost`` is read in the third case alone: nothing is lost where nothing is removed.
+    ``lost`` and ``noise_left`` are read in the third case alone: nothing is lost where
+    nothing is removed.
     The grey that a removal can leave (:func:`grey_of_removal`) is not in the slab that is
     returned here: it is added to it.
 
     ``replica`` is where the tail is above 0 and above gain x flow and noise, before the
     removal and so before any loss. ``replica_left`` is where residue x tail is above
-    gain x kept and noise; in a slab without removal all of a replica is left.
+    gain x kept and the noise that is left; in a slab without removal all of a replica is
+    left.
     ``removed_flow`` is where nothing of the flow was kept though before the removal
     gain x flow was above the noise and the flow above 0.2 V. Flow that lost a share and
     is kept is in no mask: ``lost`` says where that is, and how much.
@@ -788,7 +860,8 @@ def composed(
     own_flow = flow if lost is None else (1.0 - lost) * flow
     stands_out = own_flow > left
     of_kept = np.where(stands_out, rule.gain * own_flow, 0.0)
-    shown = np.maximum(np.maximum(of_kept, left), noise)
-    replica_left = (left > np.maximum(of_kept, noise)) & (tail > 0)
+    after = noise if noise_left is None else noise_left
+    shown = np.maximum(np.maximum(of_kept, left), after)
+    replica_left = (left > np.maximum(of_kept, after)) & (tail > 0)
     removed_flow = (in_situ > noise) & ~stands_out & (flow > _LEAST_REMOVED_FLOW * unit)
     return Composition(shown, before, replica, replica_left, removed_flow)

@@ -3550,6 +3550,7 @@ THE_BED_OF_THE_TISSUE: dict[str, Any] = dict(
     computed="32f807c7772058e449feab66ea20bf60948eeab4ac48ad98d8b3d7897f1eb27e",
     lines_mm=42.38414149219666,
     counts=dict(
+        across_gaps=0,
         ends_in_the_open=112,
         feet=114,
         from_ends_to_lines=3,
@@ -3564,7 +3565,6 @@ THE_BED_OF_THE_TISSUE: dict[str, Any] = dict(
         rose=0,
         strands=594,
         tied_to_others=2,
-        across_gaps=0,
     ),
 )
 

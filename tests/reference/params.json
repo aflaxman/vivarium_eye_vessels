@@ -377,6 +377,8 @@
  "side_tree_eddy_mm": 0.42,
  "side_tree_eddy_every": 0.9,
  "side_tree_eddy_within": 2.6,
+ "side_tree_course_mm": 0.0,
+ "side_tree_course_um": 32.0,
  "side_tree_keep_um": 21.2,
  "side_tree_end_apart": 0.12,
  "side_tree_end_turn_deg": 48.0,

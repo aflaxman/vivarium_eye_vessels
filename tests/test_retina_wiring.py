@@ -1332,19 +1332,19 @@ def test_a_plan_is_made_of_the_layers_and_the_landmarks_of_its_eye(
 def test_the_layers_of_an_eye_follow_what_is_asked_of_its_beds(
     grown: list[tuple[dict[str, Any], pd.DataFrame]], plans: list[wiring.EyePlan]
 ) -> None:
-    """The numbers of the side trees belong to layers of their own, five overrides of the
+    """The numbers of the side trees belong to layers of their own, six overrides of the
     layer model (``layers.SIDE_TREE_LAYERS``). Where the parameters of the beds ask for side
     trees the layers of an eye have them without a word, those of ``eye_layers`` as those of
     a plan; overrides that are given stand over them name by name, also one that says the
     default of the layer model. Where the parameters do not ask for side trees, or nothing is
-    said of the beds, the overrides that are given are all and none of the five is taken. A
+    said of the beds, the overrides that are given are all and none of the six is taken. A
     layer model that a plan is given is taken as it is. What overrides may be is for the
     layer model to say, in its own words, with side trees as without."""
     state, nodes = grown[0]
     asked = {"side_trees": 1}
     own = {"sheet_level": LAYER_PARAMS["sheet_level"], "cover": 7.0}
     over_them = {**SIDE_TREE_LAYERS, **own}
-    assert len(over_them) == 6 and SIDE_TREE_LAYERS["sheet_level"] == 1.0
+    assert len(over_them) == 7 and SIDE_TREE_LAYERS["sheet_level"] == 1.0
     before = copy.deepcopy(SIDE_TREE_LAYERS), dict(own)
 
     def described(overrides: dict[str, Any] | None) -> dict[str, Any]:
@@ -1930,6 +1930,7 @@ def test_the_module_reads_the_tissue_the_layers_and_the_parameters_and_makes_no_
         "drawn_with_side_trees",
         "steepened",
         "Meander",
+        "ironed",
         "shortened",
         "without_steps",
         "tapered",

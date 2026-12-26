@@ -373,9 +373,9 @@ class RetinalVasculature(Component):
     written: **an entry that stands at its default counts as not given**. Without side
     trees that makes no difference. With ``capillaries.side_trees`` 1 the layer model of the
     fields has the parameters that belong to the side trees (``layers.SIDE_TREE_LAYERS``,
-    five of them), and an entry of the section that is not at its default stands over the
+    six of them), and an entry of the section that is not at its default stands over the
     one of its name there; :attr:`layer_params` is what comes of the two. So one of these
-    five cannot be set to the default of the layer model for fields with side trees. The
+    six cannot be set to the default of the layer model for fields with side trees. The
     configuration does not say it either: the section keeps its defaults, and so does the
     specification that Vivarium writes beside a run (``model_specification.yaml``). The
     component therefore writes the numbers that the side trees put in force into the log

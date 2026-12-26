@@ -441,13 +441,18 @@ def said_in(document: str, heading: str) -> str:
 
 
 def the_forms_that_are_on(device: presets.Preset) -> str:
-    """The numbers of the eight forms that are off unless a preset has them, as far as a
+    """The numbers of the ten forms that are off unless a preset has them, as far as a
     preset has them on, as the README of a data set says them, and what is off not at
     all."""
     display, gaps, moves = device.display, device.gaps, device.motion
     share, sigma_um = display.background_wide
     loss, grey = device.removal_loss, device.removal_grey
     said = [(loss, f"`removal_loss` = {loss:g}"), (grey, f"`removal_grey` = {grey:g} V")]
+    near, near_um = device.removal_near
+    said.append((near, f"`removal_near` = {near:g} V over {near_um:g} um"))
+    taken, rougher = device.removal_noise
+    of_noise = f"`removal_noise` = {taken:g} V and the share {rougher:g}"
+    said.append((max(taken, rougher), of_noise))
     own, own_um = device.removal_background
     said.append((own, f"`removal_background` = {own:g} over {own_um:g} um"))
     at_feet, near_um = device.foot_grey
@@ -472,7 +477,7 @@ def the_forms_that_are_on(device: presets.Preset) -> str:
     return "; ".join(on)
 
 
-# What the README of a data set says of its labels where a preset has one of the eight
+# What the README of a data set says of its labels where a preset has one of the ten
 # forms on.
 OF_THE_LABELS_AND_THE_FORMS = (
     "What a label expects a vessel to show is what the gaps leave of it in the mean of all "
@@ -490,27 +495,47 @@ def of_the_loss(*names: str) -> str:
     projections, of the presets of the run whose slabs do."""
     return (
         f"What a slab loses to the removal of projections (`removal_loss` of {joined(names)}) "
-        "it loses where the scan shows a vessel above it: its own vessels are dimmer there, "
-        "and its noise is not. The labels go by what is expected to be left of them: a vessel "
+        "it loses where the scan shows a vessel above it: its own vessels are dimmer there. "
+        "The labels go by what is expected to be left of them: a vessel "
         "is in `visible_<slab>`, and has its level for a policy, by its own value less that "
-        "share against the whole of the noise. How much one scan lost at a place is in no "
+        "share against the noise that is expected there. How much one scan lost at a place is "
+        "in no "
         "file of this data set. `removed_flow_<slab>` marks where the removal took the flow "
         "of the slab whole, and not where it dimmed it, and the picture before the removal "
         "(`raw/<slab>/`) has lost nothing."
     )
 
 
-def of_the_grey(*names: str) -> str:
+def of_the_noise(*names: str) -> str:
+    """What the README of a data set says of what the removal of projections does to the
+    noise of a slab, of the presets of the run whose slabs have that rule."""
+    return (
+        "The removal of projections acts on the noise of a slab as well (`removal_noise` of "
+        f"{joined(names)}): where the scan shows a vessel above it the noise loses a level, "
+        "and what is left of it varies the more. The labels go by the noise that is expected "
+        "to be left. The picture before the removal (`raw/<slab>/`) has the whole of it."
+    )
+
+
+def of_the_grey(*names: str, near: tuple[str, ...] = ()) -> str:
     """What the README of a data set says of the grey that the removal of projections
-    leaves in a slab, of the presets of the run whose slabs have one."""
+    leaves in a slab, of the presets of the run whose slabs have one, and of those among
+    them whose grey goes by what the slab shows of its own (``near``)."""
+    by_its_own = (
+        f"In a picture of {joined(near)} it is fainter where the slab shows little flow of "
+        "its own, as in the dark middle of a deep slab (`removal_near`). "
+        if near
+        else ""
+    )
     return (
         "The grey that the removal of projections leaves in a slab (`removal_grey` of "
         f"{joined(names)}) lies where the scan shows a wide vessel above it, and fainter "
         "under a thinner one, under the vessels of the slab and between them alike, so that "
         "the gaps between them are not dark there. It is no vessel, and no label marks it: a "
         "vessel is in `visible_<slab>` by how far it is expected to stand above what lies "
-        "beside it, on a grey as elsewhere. Where the grey of one scan lies is in no file of "
-        "this data set, and the picture before the removal (`raw/<slab>/`) has none."
+        f"beside it, on a grey as elsewhere. {by_its_own}Where the grey of one scan lies is in "
+        "no file of this data set, and the picture before the removal (`raw/<slab>/`) has "
+        "none."
     )
 
 
@@ -2005,7 +2030,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert "No number of a preset is fitted for this instrument" in sentences(forms)
     # every number of a preset has its entry of evidence in dataset.json, but for those of
     # a form that is off
-    of_what_is_off = "Where one of the last eight forms is off, its numbers have no entry."
+    of_what_is_off = "Where one of the last ten forms is off, its numbers have no entry."
     assert of_what_is_off in sentences(forms)
     assert "`angiovue_3mm`: of 76 numbers, 12 published (P), 7 derived (D)," in sentences(
         forms
@@ -2025,59 +2050,68 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     # what every form is, in the words of the one table of the forms, in its order
     for of_device in settings["presets"].values():
         assert sorted(of_device["forms"]) == sorted(presets.FORMS)
-    assert len(presets.FORMS) == 17
+    assert len(presets.FORMS) == 19
     of_every_preset = [form for form in presets.FORMS if form not in presets.OFF_BY_DEFAULT]
-    assert len(of_every_preset) == 7 and len(presets.OFF_BY_DEFAULT) == 10
+    assert len(of_every_preset) == 7 and len(presets.OFF_BY_DEFAULT) == 12
     head = f"| Preset | {' | '.join(f'`{form}`' for form in of_every_preset)} |"
     assert head in forms
     for of_some in (of_every_preset, presets.OFF_BY_DEFAULT):
         said = "; ".join(f"`{form}` {presets.FORMS[form].words}" for form in of_some)
         assert f"{said}." in sentences(forms)
-    # the eight forms that are off unless a preset has them, with the numbers of the one
+    # the ten forms that are off unless a preset has them, with the numbers of the one
     # preset that has them on, and how many of its numbers are of the two searches that its
     # evidence names
     assert (
-        "Eight more forms are rules that are off unless a preset has them, the last of them, "
+        "Ten more forms are rules that are off unless a preset has them, the last of them, "
         "the drift of the eye, with three numbers. `removal_loss` is the share of its own "
         "flow" in sentences(forms)
     )
     assert "They are off in every preset of this data set." not in sentences(forms)
-    of_the_eight = [line for line in forms.split("\n- ") if " has `" in sentences(line)]
-    assert len(of_the_eight) == 1
-    assert sentences(of_the_eight[0]).startswith(
+    of_the_ten = [line for line in forms.split("\n- ") if " has `" in sentences(line)]
+    assert len(of_the_ten) == 1
+    assert sentences(of_the_ten[0]).startswith(
         f"`plex_3mm_matched` has {the_forms_that_are_on(PRESETS['plex_3mm_matched'])}."
     )
     assert OF_THE_LABELS_AND_THE_FORMS in sentences(forms)
     assert of_the_loss("plex_3mm_matched") in sentences(forms)
-    assert of_the_grey("plex_3mm_matched") in sentences(forms)
+    assert of_the_noise("plex_3mm_matched") in sentences(forms)
+    near = ("plex_3mm_matched",)
+    assert of_the_grey("plex_3mm_matched", near=near) in sentences(forms)
     assert of_the_feet("plex_3mm_matched") in sentences(forms)
     searched = [
         place
         for place, entry in presets.EVIDENCE["plex_3mm_matched"].items()
         if "Experiment: a search over the settings of bed and camera together" in entry
     ]
-    assert len(searched) == 21 and not set(searched) & set(PATTERN)
+    assert len(searched) == 11 and not set(searched) & set(PATTERN)
     of_the_deep = [
         place
         for place in searched
         if "together, on pictures of the deep slab. Data:"
         in presets.EVIDENCE["plex_3mm_matched"][place]
     ]
-    assert len(of_the_deep) == 6 and {"looks_max", "slabs.deep.gain"} < set(of_the_deep)
-    of_pairs = [
+    assert of_the_deep == ["looks_max"]
+    of_the_noise_above = [
         place
         for place, entry in presets.EVIDENCE["plex_3mm_matched"].items()
-        if "Experiment: a comparison of the deep picture, and of the pair, by" in entry
+        if "Experiment: a search over the noise of the inner zone and the display" in entry
     ]
-    assert len(of_pairs) == 7 and not set(of_pairs) & set(searched)
-    assert {"removal_loss", "removal_grey", "foot_grey"} < set(of_pairs)
+    assert len(of_the_noise_above) == 7 and "display.white" in of_the_noise_above
+    of_the_deep_camera = [
+        place
+        for place, entry in presets.EVIDENCE["plex_3mm_matched"].items()
+        if "Experiment: a search over what the removal of projections does to the" in entry
+    ]
+    assert len(of_the_deep_camera) == 13
+    assert {"removal_loss", "removal_grey", "foot_grey"} < set(of_the_deep_camera)
+    assert not {*of_the_noise_above, *of_the_deep_camera} & set(searched)
     of_readers = [
         place
         for place, entry in presets.EVIDENCE["plex_3mm_matched"].items()
         if "Experiment: four AI vision models put versions of the" in entry
     ]
-    assert len(of_readers) == 7 and not set(of_readers) & {*searched, *of_pairs}
-    assert {"slabs.deep.top", "slabs.superficial.bottom"} < set(of_readers)
+    assert sorted(of_readers) == ["overlap_b", "speckle_corr"]
+    assert not set(of_readers) & {*searched, *of_the_noise_above, *of_the_deep_camera}
     # two of them the first search held where they are, by their own entries: they are no
     # numbers that it found
     held = ["display.row_offset_removal", "gaps.soft"]
@@ -2087,14 +2121,16 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         if "did not look for another" in presets.EVIDENCE["plex_3mm_matched"][place]
     )
     assert (
-        "Of its start values 13 are of a search over the settings of bed and camera "
+        "Of its start values 8 are of a search over the settings of bed and camera "
         "together, on pictures of the superficial slab, which held "
-        "`display.row_offset_removal` and `gaps.soft` where they are, and 6 "
-        "are of another such search, on pictures of the deep slab, and 7 are of a comparison "
-        "of its deep pictures, and of pairs of a superficial and a deep one, with four "
-        "published pairs, and 7 are of readers, AI "
-        "vision models that put versions of its pictures in the order of their likeness to "
-        "published ones. All of this was done outside the package, on vessels that the "
+        "`display.row_offset_removal` and `gaps.soft` where they are, and 1 "
+        "is of another such search, on pictures of the deep slab, and 7 are of a search over "
+        "the camera alone, over the noise and the display of the superficial slab, and 13 "
+        "are of a search over the camera alone, over the deep slab: what the removal of "
+        "projections does to it, its noise, its background and its gain, and 2 are of "
+        "readers, AI vision models that put versions of its pictures in the order of their "
+        "likeness to published ones. All of this was done outside the package, on vessels "
+        "that the "
         "package builds with side trees (`docs/validation.md`, section 7.9). So the numbers "
         "belong to those vessels, and are no measurement of the device." in sentences(forms)
     )
@@ -2245,18 +2281,13 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert "`all` for `octa500_3m` (`harness/<preset>__inner_retina`)" in slabs
     assert "`deep` for `rose1_dvc` (`harness/<preset>__dvc`)" in slabs
     assert "This data set has no folder of the harness." in slabs
-    # the one preset whose deep slab does not begin where its superficial one ends: the
-    # README names it, and says once what is between the two
-    apart = [
-        name
-        for name, record in PRESETS.items()
-        if record.slabs["superficial"].bottom != record.slabs["deep"].top
-    ]
-    assert apart == ["plex_3mm_matched"]
-    assert "Under `plex_3mm_matched` the deep slab does not begin where the superf" in slabs
-    assert slabs.count("does not begin where the superficial one ends") == 1
-    assert "- `plex_3mm_matched`: the superficial slab ends " in slabs
-    assert slabs.count("The deep slab begins ") == 2  # and its own entry says it once
+    # the deep slab of every preset of the package begins where its superficial one ends, so
+    # the README gives one entry for the two bounds and says nothing of tissue between them
+    for record in PRESETS.values():
+        assert record.slabs["superficial"].bottom == record.slabs["deep"].top
+    assert "does not begin where the superficial one ends" not in slabs
+    assert "- `plex_3mm_matched`: start value. The superficial slab ends, and the" in slabs
+    assert "The deep slab begins " not in slabs
     # a sentence that follows from the slab rules: three slabs of a PLEX Elite begin at
     # the inner surface and differ in their bottoms alone, and the README says when two
     # such slabs have one picture. The tree of this run has no lumen below the cut of
@@ -4241,11 +4272,13 @@ def test_a_policy_of_ones_own_gives_a_label_under_its_name(
     assert "`looks_rule`" in readme.split("The params of the run replaced")[1].split(":")[0]
 
 
-# The eight forms that are off unless a preset has them, as a params file turns them on
+# The ten forms that are off unless a preset has them, as a params file turns them on
 # in a preset that has none: of the gaps and of the drift every number.
-EIGHT_FORMS: dict[str, Any] = {
+TEN_FORMS: dict[str, Any] = {
     "removal_loss": 0.35,
     "removal_grey": 0.25,
+    "removal_near": [0.2, 80],
+    "removal_noise": [0.05, 0.6],
     "removal_background": [0.5, 15],
     "foot_grey": [0.3, 40],
     "gaps": {"looks": 1.2, "power": 2.0, "left": 0.25, "soft": 0.5, "width_px": 1.5},
@@ -4260,10 +4293,10 @@ A_NEW_SLAB: dict[str, Any] = {
 }
 
 
-def test_the_params_of_a_run_turn_the_eight_forms_of_a_preset_on_and_change_them(
+def test_the_params_of_a_run_turn_the_ten_forms_of_a_preset_on_and_change_them(
     two_eyes: Path, networks: Path, tmp_path: Path
 ) -> None:
-    """The params of a run turn all eight forms on in a preset that has none. Of the preset
+    """The params of a run turn all ten forms on in a preset that has none. Of the preset
     that has them they change one number of the gaps and switch the drift, the loss of a
     slab and the grey in it off, and they add a slab to it. The run has the presets that
     are made by hand: by their digests, and by the pictures of their scans, which are
@@ -4283,7 +4316,7 @@ def test_the_params_of_a_run_turn_the_eight_forms_of_a_preset_on_and_change_them
     }
     params = {
         "presets": {
-            "plex_3mm": {**PATTERN, **EIGHT_FORMS},
+            "plex_3mm": {**PATTERN, **TEN_FORMS},
             "plex_3mm_matched": {**PATTERN, **matched},
         }
     }
@@ -4303,6 +4336,8 @@ def test_the_params_of_a_run_turn_the_eight_forms_of_a_preset_on_and_change_them
             ),
             removal_loss=0.35,
             removal_grey=0.25,
+            removal_near=(0.2, 80.0),
+            removal_noise=(0.05, 0.6),
             removal_background=(0.5, 15.0),
             foot_grey=(0.3, 40.0),
         ),
@@ -4339,6 +4374,8 @@ def test_the_params_of_a_run_turn_the_eight_forms_of_a_preset_on_and_change_them
             "display.background_wide",
             "removal_loss",
             "removal_grey",
+            "removal_near",
+            "removal_noise",
             "removal_background",
             "foot_grey",
         ]
@@ -4361,13 +4398,16 @@ def test_the_params_of_a_run_turn_the_eight_forms_of_a_preset_on_and_change_them
     assert f"- `plex_3mm_matched` has {on}." in sentences(forms)
     assert OF_THE_LABELS_AND_THE_FORMS in sentences(forms)
     assert of_the_loss("plex_3mm") in sentences(forms)
-    assert of_the_grey("plex_3mm") in sentences(forms)
+    assert of_the_noise("plex_3mm", "plex_3mm_matched") in sentences(forms)
+    near = ("plex_3mm", "plex_3mm_matched")
+    assert of_the_grey("plex_3mm", near=near) in sentences(forms)
     assert of_the_feet("plex_3mm", "plex_3mm_matched") in sentences(forms)
     assert "They are off in every preset of this data set." not in sentences(forms)
     otherwise = "with which its numbers were set.** No number of it was fitted so"
     assert (
         "**The preset `plex_3mm` of this data set holds other values of `removal_loss`, "
-        "`removal_grey`, `removal_background`, `foot_grey`, `background_most`, "
+        "`removal_grey`, `removal_near`, `removal_noise`, "
+        "`removal_background`, `foot_grey`, `background_most`, "
         "`background_wide`, `gaps`, `drift_um`, `drift_even` and "
         f"`drift_back` than those {otherwise}" in sentences(forms)
     )
@@ -4392,24 +4432,32 @@ def test_the_params_of_a_run_turn_the_eight_forms_of_a_preset_on_and_change_them
         for place, entry in presets.EVIDENCE["plex_3mm_matched"].items()
         if "four AI vision models put versions of the" in entry
     ]
-    of_pairs = [
-        place
-        for place, entry in presets.EVIDENCE["plex_3mm_matched"].items()
-        if "a comparison of the deep picture, and of the pair, by" in entry
-    ]
-    # one of those that the first search looked for is replaced, none of the other, two of
-    # those that the pairs gave and none that readers chose; the two that the first held are as
-    # they were
-    assert not {*of_the_deep, *of_readers} & set(of_the_removal)
-    left_of_pairs = [place for place in of_pairs if place not in of_the_removal]
-    assert len(left_of_pairs) == len(of_pairs) - 2
+    of_the_noise_above, of_the_deep_camera = (
+        [
+            place
+            for place, entry in presets.EVIDENCE["plex_3mm_matched"].items()
+            if words in entry
+        ]
+        for words in (
+            "a search over the noise of the inner zone and the display alone",
+            "a search over what the removal of projections does to the deep slab",
+        )
+    )
+    # one of those that the first search looked for is replaced, none of the second and the
+    # third, two of the fourth and none that readers chose; the two that the first held are
+    # as they were
+    assert not {*of_the_deep, *of_readers, *of_the_noise_above} & set(of_the_removal)
+    left_of_it = [place for place in of_the_deep_camera if place not in of_the_removal]
+    assert len(left_of_it) == len(of_the_deep_camera) - 2 > 0
     assert (
         f"Of its start values {len(searched) - len(of_the_deep) - 3} are of a search over "
         "the settings of bed and camera together, on pictures of the superficial slab, "
         "which held `display.row_offset_removal` and `gaps.soft` where they are, and "
-        f"{len(of_the_deep)} are of another such search, on pictures of the deep slab, and "
-        f"{len(left_of_pairs)} are of a comparison of its deep pictures, and of pairs of a "
-        "superficial and a deep one, with four published pairs, and "
+        "1 is of another such search, on pictures of the deep slab, and "
+        f"{len(of_the_noise_above)} are of a search over the camera alone, over the noise "
+        f"and the display of the superficial slab, and {len(left_of_it)} are of a search over "
+        "the camera alone, over the deep slab: what the removal of projections does to it, "
+        "its noise, its background and its gain, and "
         f"{len(of_readers)} are of readers, AI vision models that put versions of its "
         "pictures in the order of their likeness to published ones. All of this was done "
         "outside the package" in sentences(forms)
@@ -4420,18 +4468,18 @@ def test_the_params_of_a_run_turn_the_eight_forms_of_a_preset_on_and_change_them
     assert the_steps_as_read("plex_3mm", 6.0, 2.5) in sentences(forms)
     assert "`gaps.left`" in sentences(forms).split("The params of the run replaced")[2]
 
-    # and a data set whose presets have none of the seven
+    # and a data set whose presets have none of them
     off = sentences(
         section((two_eyes / "README.md").read_text("utf-8"), "The forms of the presets")
     )
     assert (
-        "Eight more forms are rules that are off unless a preset has them, the last of "
-        in off
+        "Ten more forms are rules that are off unless a preset has them, the last of " in off
     )
     assert "takes at every B-scan. They are off in every preset of this data set." in off
     assert "displaced by whole fine pixels" not in off
     assert OF_THE_LABELS_AND_THE_FORMS not in off and "`angiovue_3mm` has " not in off
     assert "What a slab loses to the removal of projections (" not in off
+    assert "The removal of projections acts on the noise of a slab" not in off
     assert "The grey that the removal of projections leaves in a slab (" not in off
     assert "The soft grey of a slab without its projections about the feet" not in off
     assert "`angiovue_3mm` of this data set holds" not in off
@@ -4441,15 +4489,18 @@ def test_the_params_of_a_run_turn_the_eight_forms_of_a_preset_on_and_change_them
 def test_the_forms_of_the_removal_change_nothing_where_no_slab_has_its_projections_removed(
     networks: Path, tmp_path: Path
 ) -> None:
-    """Four of the eight forms act on a slab from which the device removes projections. Where
+    """Six of the ten forms act on a slab from which the device removes projections. Where
     the params turn them on in a preset that has no such slab, the pictures and the labels
     are those that it has without them. The README says so in one sentence, and says nothing
     of what a slab loses, of a grey in it or of a background that is taken away."""
     name = "angiovue_6mm_hd"
-    of_a_removal = ("removal_loss", "removal_grey", "removal_background", "foot_grey")
-    four = {form: EIGHT_FORMS[form] for form in of_a_removal}
+    of_a_removal = [
+        *("removal_loss", "removal_grey", "removal_near", "removal_noise"),
+        *("removal_background", "foot_grey"),
+    ]
+    all_six = {form: TEN_FORMS[form] for form in of_a_removal}
     made, read = [], []
-    for folder, more in (("with", four), ("without", {})):
+    for folder, more in (("with", all_six), ("without", {})):
         params = {"presets": {name: {**PATTERN, **more}}}
         out = written(tmp_path / folder, [3], networks, presets=[name], params=params)
         made.append(
@@ -4467,7 +4518,12 @@ def test_the_forms_of_the_removal_change_nothing_where_no_slab_has_its_projectio
         "nothing in its pictures and in its labels."
     )
     assert idle in read[0] and "No slab of" not in read[1]
-    for words in (of_the_loss(name), of_the_grey(name), of_the_feet(name)):
+    for words in (
+        "What a slab loses to the removal",
+        "The removal of projections acts on the noise",
+        "The grey that the removal of projections leaves",
+        "The soft grey of a slab",
+    ):
         assert words not in read[0]
     assert f"The display of `{name}` takes something away" not in read[0]
     assert "`removal_loss` = 0.35" in read[0]
@@ -4479,9 +4535,9 @@ def test_a_readme_says_where_two_slabs_without_one_border_are_cut_and_what_is_be
     """Where the deep slab of a preset begins as its superficial one ends, a README gives
     one entry of evidence for the cut. Where it does not, it says of either bound where it
     lies and where it comes from, and that the tissue between the two is in neither slab,
-    or in both. So it does of a preset of the package, and of one with a bound that the
-    params of a run replaced, for which there is no evidence. It names the arrays with the
-    depth cells of a slab in a data set that has them."""
+    or in both. No preset of the package has two such bounds; one of which the params of a
+    run replaced a bound has them, and for that bound there is no evidence. It names the
+    arrays with the depth cells of a slab in a data set that has them."""
     no_evidence = "replaced by the params of the run: there is no evidence for it."
 
     def said_of(name: str, changes: dict[str, Any], in_depth: bool = True) -> tuple[str, str]:
@@ -4520,36 +4576,32 @@ def test_a_readme_says_where_two_slabs_without_one_border_are_cut_and_what_is_be
         "between the two slabs among them. `slab_first_<slab>` and `slab_end_<slab>` of "
         "`cells/` have the depth cells of each slab at every A-scan."
     )
-    # the preset of the package that has two, in a data set without volumes: the one lies
-    # below its surface and the other above
+    # the preset whose slabs meet above the published rule has one border as well, and with
+    # another top of its deep slab it has two, in a data set without volumes: the slabs share
+    # what lies between them there
     slabs = PRESETS["plex_3mm_matched"].slabs
-    bounds = (slabs["superficial"].bottom, slabs["deep"].top)
-    assert bounds[0][1] > 0 > bounds[1][1]
-    places = [
-        f"{abs(offset):g} um {'above' if offset < 0 else 'below'} `{surface}`"
-        for surface, offset in bounds
-    ]
-    of_cut, between = said_of("plex_3mm_matched", {}, in_depth=False)
+    surface, offset = slabs["superficial"].bottom
+    assert (surface, offset) == slabs["deep"].top and offset < 0
+    assert said_of("plex_3mm_matched", {}) == (entry("plex_3mm_matched", end), "")
+    assert entry("plex_3mm_matched", end) == entry("plex_3mm_matched", beginning)
+    higher = {"slabs": {"deep": {"top": [surface, offset - 29.0]}}}
+    of_cut, between = said_of("plex_3mm_matched", higher, in_depth=False)
     assert of_cut == (
-        f"the superficial slab ends {places[0]}: {entry('plex_3mm_matched', end)} The deep "
-        f"slab begins {places[1]}: {entry('plex_3mm_matched', beginning)}"
+        f"the superficial slab ends {-offset:g} um above `{surface}`: "
+        f"{entry('plex_3mm_matched', end)} The deep slab begins {29.0 - offset:g} um above "
+        f"`{surface}`: {no_evidence}"
     )
     assert between.startswith("Under `plex_3mm_matched` the deep slab does not begin where")
     assert between.endswith("those between the two slabs among them.")
-    # and that preset with one border for the two, of which the entries say two things
-    as_the_end = {"slabs": {"deep": {"top": list(slabs["superficial"].bottom)}}}
-    of_cut, between = said_of("plex_3mm_matched", as_the_end)
-    assert of_cut.endswith(f"The deep slab begins {places[0]}: {no_evidence}")
-    assert between == ""
 
 
 def test_a_line_on_the_cut_of_a_preset_is_of_the_bounds_that_it_has() -> None:
     """What a preset must not be taken to claim of where it cuts its two single slabs, and of
     what lies between them, is said of the bounds that the package gives it. A data set asks the
-    bounds in force: to a preset of which the params of its run gave the two slabs one border,
-    or either of them another bound, it does not give these lines, in the README or in
-    ``dataset.json``, and gives it every other. Bounds that the params give once more are those
-    of the preset, and so are they with another gain of a slab."""
+    bounds in force: to a preset of which the params of its run gave either of the two slabs
+    another bound, or both of them another border, it does not give these lines, in the README
+    or in ``dataset.json``, and gives it every other. Bounds that the params give once more are
+    those of the preset, and so are they with another gain of a slab."""
     matched, triton = "plex_3mm_matched", "triton_3mm"
     end = list(PRESETS[matched].slabs["superficial"].bottom)
     beginning = list(PRESETS[matched].slabs["deep"].top)
@@ -4578,8 +4630,8 @@ def test_a_line_on_the_cut_of_a_preset_is_of_the_bounds_that_it_has() -> None:
         "plex_3mm": 0,
     }
     for slabs in (
-        {"deep": {"top": end}},
-        {"superficial": {"bottom": beginning}},
+        {"deep": {"top": [beginning[0], beginning[1] - 29.0]}},
+        {"superficial": {"bottom": [end[0], end[1] + 5.0]}},
         {"superficial": {"bottom": ["ZEISS_IPL", 0]}, "deep": {"top": ["ZEISS_IPL", 0]}},
         {"deep": {"top": [beginning[0], beginning[1] + 1.0]}},
         {"deep": {"bottom": ["OPL_ONL", 0]}},
@@ -4619,7 +4671,7 @@ def test_the_gaps_and_the_slabs_of_a_params_file_are_taken_whole_or_in_part() ->
         sorted(of_gaps),
     )
     assert dataset._device("plex_3mm", {"gaps": None}) == (none, ["gaps"])
-    whole = EIGHT_FORMS["gaps"]
+    whole = TEN_FORMS["gaps"]
     assert dataset._device("plex_3mm", {"gaps": whole}) == (
         dataclasses.replace(none, gaps=presets.Gaps(**whole)),
         sorted(of_gaps),
@@ -4711,11 +4763,12 @@ def as_other_code_left_it(
             "it lacks `forms` and holds `notes`, which this code does not record",
         ),
         (None, {"notes": []}, "it holds `notes`, which this code does not record"),
-        # code of before the eight forms that are off by default
+        # code of before the ten forms that are off by default
         (
             None,
             {"forms": FORMS["angiovue_3mm"]},
-            "it lacks `forms.removal_loss`, `forms.removal_grey`, "
+            "it lacks `forms.removal_loss`, `forms.removal_grey`, `forms.removal_near`, "
+            "`forms.removal_noise`, "
             "`forms.removal_background`, `forms.foot_grey`, `forms.background_most`, "
             "`forms.background_wide`, `forms.gaps`, `forms.drift_um`, `forms.drift_even` "
             "and `forms.drift_back`",
@@ -6452,10 +6505,10 @@ IN_SCANS_AND_DESCRIPTIONS = (
 KNOWN_OF_SIDE_TREES = (
     "In the repository of the package, `docs/model.md`, section 12.15, says how a field "
     "with side trees is built, what its numbers rest on and what is not known of it. With "
-    "the numbers of the model the capillaries of its intermediate bed are thinner than those "
-    "of a retina, half of their length below 3 um: that was chosen for the pictures. Their "
-    "calibres are no truth of an eye, and the truth in depth misses the lumen of the thinnest "
-    "(`pieces_without_a_line` of `scenes.parquet` counts them)."
+    "the numbers of the model the lines of its intermediate bed are thinner than those of the "
+    "two other beds: that was chosen for the pictures and measured in no retina. A lumen that "
+    "is thinner than the distance of the sample lines of the truth in depth can pass between "
+    "them (`pieces_without_a_line` of `scenes.parquet` counts the pieces that no line meets)."
 )
 READ_UNDER_ANOTHER_PRESET = (
     "How pictures of such networks stand beside published ones was looked at under another "
@@ -6466,21 +6519,25 @@ BESIDE_PUBLISHED_PICTURES = (
     "that pictures of 3 mm at the fovea come near published pictures of healthy eyes, five "
     "of the superficial and four of the deep slab, from five articles. That likeness is "
     "what they were chosen for, and proves nothing about other pictures. Readers who did "
-    "not know which was which said of ten pictures side by side whether each is published "
-    "or simulated; they were AI vision models, not graders and not ophthalmologists. The "
-    "last two of these tests were on eyes on which no number was chosen (nominal scans, "
-    "resized as the printed pictures were), picked so that the dark middle of their deep "
-    "slab is as large as in those pictures, as about one eye in five has it. Of the "
-    "superficial slab 24 of 36 simulated pictures and 7 of 24 published ones were called "
-    "real: the two kinds are still told apart, and most readers took the simulated kind for "
-    "the real one. Of the deep slab 56 of 60 calls were right. What readers name against a "
-    "deep one, the strongest sign "
-    "first: the grain of the dark middle, of one strength up to its rim; fine vessels that "
-    "run side by side in waves and seldom join; hazy knots at the places where vessels "
-    "gather; and loose pieces at the rim. This says nothing of fields away from the fovea or of "
-    "fields of 6 mm, and no human grader has seen such pictures in a blind test "
-    "(in the repository of the package, `docs/validation.md`, section 7.9, has the pictures "
-    "and the numbers)."
+    "not know which was which said of ten to thirteen pictures side by side whether each is "
+    "published or simulated; they were AI vision models, not graders and not "
+    "ophthalmologists. The last of these tests were of nine eyes (nominal scans, resized as "
+    "the printed pictures were), picked so that the dark middle of their deep slab is as "
+    "large as in those pictures, as about one eye in five has it; the camera was set on "
+    "scans of the same eyes. Eight pictures of the model beside the four published ones "
+    "they told from them nearly every time, and in the deep slab every time. A single one "
+    "among the four was held the least real by two of eight readers in the superficial "
+    "slab, where chance gives 1.6, and by seven of eight in the deep one. What readers name "
+    "against a superficial one: vessels of middle width that keep one width, run from one "
+    "larger vessel to the next and close rings; a fine net of short pieces that does not "
+    "follow from the vessels beside it; a round smooth rim of the dark middle; a grain in "
+    "that middle which lies evenly up to the rim; and wide vessels in flat white. Against a "
+    "deep one: the grain of the dark middle, which lies evenly up to its rim; fine vessels "
+    "that run side by side at one distance and seldom join; places where vessels gather "
+    "that are all alike; lines of one width and one brightness; and bright pieces that end "
+    "bluntly at the rim. This says nothing of fields away from the fovea or of fields of 6 "
+    "mm, and no human grader has seen such pictures in a blind test (in the repository of "
+    "the package, `docs/validation.md`, section 7.9, has the pictures and the numbers)."
 )
 # Words by which that paragraph is known where it stands and missed where it does not.
 OF_THE_PUBLISHED_PICTURES = "come near published pictures of healthy eyes"
@@ -6534,8 +6591,8 @@ def with_side_trees_in(readme: str) -> list[str]:
     """The paragraphs of a README that name side trees, each as one line, but for four
     that stand in other READMEs as well: the known misses, of which the last says that it
     was found on eyes without them; the numbers of the preset that was chosen with them;
-    where the superficial slab of that preset ends, which was counted on eyes with them;
-    and what a preset does not claim, where three lines of that preset name them."""
+    where the two slabs of that preset meet, which was counted on eyes with them; and what
+    a preset does not claim, where three lines of that preset name them."""
     paragraphs = [sentences(paragraph) for paragraph in readme.split("\n\n")]
     return [
         said
@@ -6543,7 +6600,7 @@ def with_side_trees_in(readme: str) -> list[str]:
         if ("side tree" in said or "side_trees" in said)
         and dataset.KNOWN_MISSES[0] not in said
         and "are of a search over the settings" not in said
-        and "`plex_3mm_matched`: the superficial slab ends" not in said
+        and "`plex_3mm_matched`: start value. The superficial slab ends" not in said
         and not said.startswith(f"- {presets.NOT_CLAIMED[0][0]}")
     ]
 
@@ -6561,19 +6618,18 @@ def test_the_readme_names_a_section_on_side_trees_that_the_document_has() -> Non
     assert "**A field with side trees.**" in known
     assert "**Not built, and not known.**" in known
     assert "small arterioles and venules that leave the drawn vessels" in known
+    assert "Its lines are thinner than those of the two other beds" in known
     assert (
-        "half of the length of the capillaries of this bed (46 to 56 %) has a lumen below 3 um"
-        in known
+        "Both are chosen for the pictures, and neither is a measurement of the bed." in known
     )
-    assert "half of their length below 3 um" in KNOWN_OF_SIDE_TREES
 
 
 def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_reports() -> None:
     """Where a scene with side trees was scanned under the preset whose numbers were
     chosen with them, the README says how that was done, what readers made of the
-    pictures and what still gives a deep one away, each as the document of the validation
-    reports it: its numbers, who the readers were, the four signs that they gave for the
-    strongest in their order, and what nobody has looked at."""
+    pictures and what still gives one of either slab away, each as the document of the
+    validation reports it: its numbers, who the readers were, the signs that they named in the order of
+    the document, and what nobody has looked at."""
     said = dataset._BESIDE_PUBLISHED_PICTURES
     assert BESIDE_PUBLISHED_PICTURES.startswith(f"{said} (in the repository of the package")
     assert dataset._PICTURES_READ == "`docs/validation.md`, section 7.9,"
@@ -6597,15 +6653,14 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
         "Readers who did not know which was which": (
             "what readers said who did not know which picture was which"
         ),
-        "of ten pictures side by side": (
-            "each saw ten, four real ones and six simulated ones"
-        ),
+        "of ten to thirteen pictures side by side": "Every reader saw ten to thirteen pictures",
         "they were AI vision models, not graders and not ophthalmologists": (
             "The readers were AI vision models, a new one for every reading, not graders and "
             "not ophthalmologists."
         ),
-        "eyes on which no number was chosen": (
-            "on the nine eyes of the tables, which no reader had seen and no number was chosen on"
+        "of nine eyes": (
+            "are of nine eyes (the seeds 197, 198, 201, 203, 205, 206, 207, 212 and 215), built "
+            "and scanned by the package"
         ),
         "nominal scans": "both slabs of one nominal scan for an eye",
         "resized as the printed pictures were": (
@@ -6613,24 +6668,30 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
             "it the fall of power of the printed ones"
         ),
         "picked so that the dark middle of their deep slab is as large as in those pictures": (
-            "whose dark middle of the deep slab has 1.07 to 1.34 mm^2, as those of the four "
+            "whose dark middle of the deep slab had 1.07 to 1.34 mm^2, as those of the four "
             "published pictures have"
         ),
         "as about one eye in five has it": (
-            "Of the eyes 0 to 199 the same traits foretell such a size for 44"
+            "Of the eyes 0 to 199 the same traits foretold such a size for 44"
         ),
-        "24 of 36 simulated pictures and 7 of 24 published ones were called real": (
-            "24 of 36 simulated pictures were called real and 7 of 24 published ones"
+        "the camera was set on scans of the same eyes": (
+            "the settings of the camera were searched on scans of these nine"
         ),
-        "the two kinds are still told apart": (
-            "So side by side the two kinds are still told apart"
+        "Eight pictures of the model beside the four published ones they told from them nearly "
+        "every time": (
+            "So eight superficial pictures of the model beside four published ones are told "
+            "from them nearly every time"
         ),
-        "most readers took the simulated kind for the real one": (
-            "four of the last six readers took the simulated kind for the real one"
+        "and in the deep slab every time": (
+            "A deep picture of the model beside published ones is told from them every time"
         ),
-        "Of the deep slab 56 of 60 calls were right": (
-            "The last test was made in this form with the nine eyes of the tables, and 56 of 60 "
-            "calls were right"
+        "A single one among the four was held the least real by two of eight readers in the "
+        "superficial slab, where chance gives 1.6": (
+            "In the superficial slab the simulated picture was held the least real of the five "
+            "by two of the eight readers, where chance gives 1.6"
+        ),
+        "and by seven of eight in the deep one": (
+            "In the deep slab it was held the least real by seven of the eight"
         ),
         "This says nothing of fields away from the fovea": (
             "nothing about fields away from the fovea"
@@ -6642,32 +6703,45 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
     }.items():
         assert in_the_readme in said, in_the_readme
         assert in_the_document in reported, in_the_document
-    assert (
-        "nine eyes (the seeds 197, 198, 201, 203, 205, 206, 207, 212 and 215) that no reader "
-        "had seen and no number was chosen on"
-    ) in reported
-    # what gives a deep picture away: the four that readers gave for the strongest signs,
-    # in the order in which the document numbers them
+    # what gives a picture away: the first five signs of the document for either slab, in the
+    # order in which it numbers them
+    of_the_document = reported[reported.index("**What still differs**") :]
+    of_the_superficial, of_the_deep = of_the_document.split("*In the deep slab*:")
     named = {
-        "the grain of the dark middle, of one strength up to its rim": (
-            "the grain of the dark middle: of one strength from its centre to its rim"
+        "vessels of middle width that keep one width": "vessels of middle width, some 15 to 30",
+        "a fine net of short pieces": "the fine net, which all eight named",
+        "a round smooth rim of the dark middle": "the rim of the dark middle (all eight): round",
+        "a grain in that middle which lies evenly up to the rim": (
+            "the grain of the dark middle (all eight): it lies evenly up to the ring"
         ),
-        "fine vessels that run side by side in waves and seldom join": (
-            "fine vessels that run side by side in waves, like a fingerprint, and seldom join"
+        "wide vessels in flat white": "the widest vessels (all eight): flat white",
+    }
+    for number, in_the_document in enumerate(named.values(), start=1):
+        assert f"{number}. {in_the_document}" in of_the_superficial, in_the_document
+    against = said[said.index("against a superficial one: ") :]
+    places = [against.index(in_the_readme) for in_the_readme in named]
+    assert places == sorted(places) and places[-1] < against.index("Against a deep one: ")
+    named = {
+        "the grain of the dark middle, which lies evenly up to its rim": (
+            "the grain of the dark middle, which all eight readers named"
         ),
-        "hazy knots at the places where vessels gather": (
-            "places where vessels gather that are hazy knots"
+        "fine vessels that run side by side at one distance and seldom join": (
+            "fine vessels that run side by side at one distance, like a fingerprint, and seldom "
+            "join"
         ),
-        "loose pieces at the rim": (
-            "a frayed rim of the dark middle, with loose bright pieces"
+        "places where vessels gather that are all alike": (
+            "places where vessels gather that are all alike"
+        ),
+        "lines of one width and one brightness": "one width and one brightness of the lines",
+        "bright pieces that end bluntly at the rim": (
+            "a rim with bright pieces that end bluntly"
         ),
     }
-    of_the_document = reported[reported.index("**What still differs**") :]
     for number, in_the_document in enumerate(named.values(), start=1):
-        assert f"{number}. {in_the_document}" in of_the_document, in_the_document
+        assert f"{number}. {in_the_document}" in of_the_deep, in_the_document
+    assert "It lies evenly up to the first vessel, in separate round dots;" in of_the_deep
     places = [said.index(in_the_readme) for in_the_readme in named]
-    assert places == sorted(places) and "the strongest sign first" in said
-    assert "In the deep slab, the strongest sign first:" in of_the_document
+    assert places == sorted(places)
 
 
 def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_so(

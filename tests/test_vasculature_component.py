@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 417
+    assert len(defaults["layers"]) == 78 and len(defaults["capillaries"]) == 419
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -723,16 +723,16 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
 
 
 def test_fields_with_side_trees_have_the_layers_that_belong_to_them() -> None:
-    """The numbers of the side trees belong to layers of their own, five parameters of the
+    """The numbers of the side trees belong to layers of their own, six parameters of the
     layer model that are others than its defaults (``layers.SIDE_TREE_LAYERS``). A
     simulation whose section of the capillary beds asks for side trees has them in force
     without a word in its section of the layers. That section always holds every name, so an
     entry that stands at its default counts as not given, whether a specification writes it
-    or not: one of the five that is written at its default is that of the side trees. What
+    or not: one of the six that is written at its default is that of the side trees. What
     the section holds that is no default stands over them, name by name. Without side trees
     the section is in force as it is written."""
     of_side_trees = layers.SIDE_TREE_LAYERS
-    assert len(of_side_trees) == 5
+    assert len(of_side_trees) == 6
     assert not any(of_side_trees[name] == layers.LAYER_PARAMS[name] for name in of_side_trees)
     every_default = configuration_defaults_of(layers.LAYER_PARAMS)
     another = {"sheet_level": 0.4, "rise_dcp": [0, 80, 40]}
@@ -756,7 +756,7 @@ def test_fields_with_side_trees_have_the_layers_that_belong_to_them() -> None:
 
 
 def test_the_log_says_which_layers_the_side_trees_put_in_force() -> None:
-    """The section of the layers keeps its defaults where side trees put five other numbers in
+    """The section of the layers keeps its defaults where side trees put six other numbers in
     force, and so does the specification that Vivarium writes beside a run, which is made of
     the configuration. So the component writes into the log, when it is set up, the names and
     the values of those that are in force beside what the section says: one line, and none

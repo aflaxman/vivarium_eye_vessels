@@ -477,6 +477,16 @@ PARAMS: dict[str, Any] = dict(
     # are refused
     side_tree_eddy_every=0.9,
     side_tree_eddy_within=2.6,
+    # mm: and where all that brings them the courses of the thinner drawn vessels are ironed:
+    # each is an elastic rod of this bending length, which the tissue holds, so that a zigzag
+    # of the wavelength w keeps the share 1 / (1 + (2 pi x this / w)^4) of its height; 0: they
+    # keep the corners that the edges of the tissue mesh give them
+    side_tree_course_mm=0.12,
+    # um of lumen: the widest vessels that are ironed. Both were set on pictures: between two
+    # branches a larger vessel turns by more than 80 degrees within 0.12 mm as seldom as in
+    # published pictures of 3 mm, where without this it did so two to three times as often; and
+    # with wider ones ironed as well the widest of a picture turn less than those do
+    side_tree_course_um=32.0,
     # um of lumen in an eye of average calibre, by that law: a segment of the node table is
     # kept from this lumen on, at every distance from the fovea, in the place of keep_um
     side_tree_keep_um=25.3,
@@ -693,7 +703,7 @@ PARAMS: dict[str, Any] = dict(
     # mm: a cell of the lattice on which lines are found
     line_cell=0.005,
     # the distance between lines, times the mm of vessel per mm^2 that the bed is asked for
-    line_amount=0.977,
+    line_amount=1.04,
     # mm: the least and the greatest distance between lines
     line_between=(0.024, 0.2),
     # standard deviation of the logarithm of the distance from place to place, and mm: the
@@ -702,7 +712,7 @@ PARAMS: dict[str, Any] = dict(
     line_uneven_lengths=(0.368, 0.84),
     # mm: the distance between lines at the edge of the avascular zone, whatever is asked
     # for there,
-    line_edge_between=0.112,
+    line_edge_between=0.09,
     # and mm outside the edge over which it goes over to that of the bed, and over which
     # line_steer_edge fades
     line_edge_between_mm=0.174,
@@ -727,7 +737,7 @@ PARAMS: dict[str, Any] = dict(
     line_steer_wall=1.19,
     line_steer_wall_mm=0.06,
     # how closely at the edge of the avascular zone
-    line_steer_edge=5.84,
+    line_steer_edge=8.0,
     # mm: a vessel that is farther away than this says nothing of the direction of a line,
     line_sight=0.622,
     # capillary lumens: and neither does one that is thinner than this
@@ -760,9 +770,12 @@ PARAMS: dict[str, Any] = dict(
     line_around=1.5,
     line_around_mm=2.0,
     # share of their straying, over the long way and over the short one, that the directions
-    # do without at the edge of the avascular zone, and mm outside it over which it comes back
-    line_edge_calm=0.5,
-    line_edge_calm_mm=0.278,
+    # do without at the edge of the avascular zone, and mm outside it over which it comes back.
+    # In published pictures of the superficial slab two to four long threads run side by side
+    # along the rim of the dark middle: of the length of the fine lines within 0.2 mm of it
+    # 0.62 to 0.64 lies within 30 degrees of the rim
+    line_edge_calm=0.9,
+    line_edge_calm_mm=0.3,
     # mm beyond the wall of an artery and of a vein: there a line is cut and stands on the
     # vessel,
     line_beyond_artery=0.0185,
@@ -854,19 +867,19 @@ PARAMS: dict[str, Any] = dict(
     middle_line_dive_every=0.0,
     # no fine capillary crosses a gap of this bed
     middle_line_gap=0.0,
-    # capillary lumens: a line of this bed in the open. It says how faintly the bed shows in a
-    # picture of the deep slab, and is no measurement of its capillaries
-    middle_line_lumen=0.475,
+    # capillary lumens: a line of this bed in the open. Thinner than those of the two other
+    # beds, so that the bed shows more faintly in a picture of the deep slab; it is no
+    # measurement of its capillaries
+    middle_line_lumen=0.75,
     # um: the bed goes up and down about its depth by this (standard deviation)
     middle_level_um=7.0,
     # mm: the wavelengths of that
     middle_level_lengths=(0.15, 0.45),
     # standard deviation of the logarithm of the lumens of its lines from place to place, mm:
     # the wavelengths of that, and the least and the most times that it makes a lumen what it
-    # was. A deep slab in which the bed shows in patches has a ground that is grey in one place
-    # and dark in the next, as that of published pictures is; the spread was chosen by readers,
-    # AI vision models, on such pictures
-    middle_patch_sd=0.85,
+    # was. A deep slab that begins at the deep bed holds little of this one, and what it shows
+    # does not ask for more than this
+    middle_patch_sd=0.1,
     middle_patch_lengths=(0.4, 1.6),
     middle_patch_lumens=(0.22, 1.5),
     # mm: its lines begin so far outside its inner edge. The bed reaches farther in than the
@@ -926,8 +939,9 @@ PARAMS: dict[str, Any] = dict(
     # relative: a line is wider by this at the inner edge, or narrower where it is below 0,
     # and mm over which that fades. Four published pictures of the deep slab have, in the mean,
     # 0.66, 0.81, 0.87 and 0.92 of the brightness that they have farther out 0 to 0.06, to
-    # 0.12, to 0.2 and to 0.3 mm outside the rim of the dark middle
-    deep_line_edge_lumen=-0.35,
+    # 0.12, to 0.2 and to 0.3 mm outside the rim of the dark middle, and those of a slab whose
+    # upper bound cuts the bed there fade so by themselves
+    deep_line_edge_lumen=0.0,
     deep_line_edge_lumen_mm=0.085,
     # capillary lumens: a line in the open. With wider ones, 1.13, a line of a picture of the
     # deep slab goes on as far as in published pictures, but every line is as bright as the
@@ -950,7 +964,7 @@ PARAMS: dict[str, Any] = dict(
     # square of the cosine between, more or less by the third (standard deviation), and the
     # wavelengths of that. The dark middle of the deep slab is 1.46 to 1.78 mm wide and 1.13
     # to 1.38 mm high in four published pictures; 1.01 and 0.82 mm of 30 eyes (Hussain 2016)
-    deep_edge_farther=0.045,
+    deep_edge_farther=0.0,
     deep_edge_wide=0.13,
     deep_edge_rough=0.055,
     deep_edge_lengths=(0.35, 1.19),

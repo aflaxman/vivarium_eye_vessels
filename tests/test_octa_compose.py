@@ -710,35 +710,33 @@ def test_which_slab_takes_a_zone_that_has_no_thickness() -> None:
     and of these tests the answer is the one that is written down beside them. No rule
     says of a surface of the Zeiss rule where it lies among the borders of the layers:
     there the answer is what the depths at the place say, and without them it is no. So it
-    is for the slab of both complexes of the preset whose inner zone ends at a border of
-    the layers, for a deep slab by the Zeiss rule whose outer zone begins at such a border,
-    and for a slab between two borders and a zone of the Zeiss rule."""
+    is for the slab of both complexes of a device that cuts by the Zeiss rule where its
+    inner zone ends at a border of the layers, for its deep slab where the outer zone begins
+    at such a border, and for a slab between two borders and a zone of the Zeiss rule. No
+    preset has such a zone."""
     holds = compose._holds_the_rule
     for name, device in PRESETS.items():
         slabs = {**device.slabs, **PARTS_OF_ZONES}
         for slab, rule in slabs.items():
-            expected = HOLDS_THE_ZONES[slab]
-            if (name, slab) == ("plex_3mm_matched", "all"):
-                expected = (False, True)
             found = tuple(holds(rule, zone) for zone in device.noise)
-            assert found == expected, (name, slab)
-            if slab in device.slabs and name != "plex_3mm_matched":
+            assert found == HOLDS_THE_ZONES[slab], (name, slab)
+            if slab in device.slabs:
                 # the depths say nothing where the rules do
                 assert found == tuple(holds(rule, zone, True, True) for zone in device.noise)
         # a zone is held by the slab that it is the zone of, and by no other single slab
         assert device.noise[0].top == device.slabs["superficial"].top
         assert device.noise[1].bottom == device.slabs["deep"].bottom
-    matched = PRESETS["plex_3mm_matched"]
-    inner, outer = matched.noise
-    end = matched.slabs["superficial"].bottom
-    _, from_the_border = with_tissue_between(matched, end, outer_zone_from=end).noise
+    end = ("IPL_INL", 2.0)
+    apart = with_tissue_between(PRESETS["plex_3mm"], end)
+    inner, outer = apart.noise
+    _, from_the_border = with_tissue_between(apart, end, outer_zone_from=end).noise
     for there in (True, False):
-        assert holds(matched.slabs["all"], inner, False, there) is there
-        assert not holds(matched.slabs["superficial"], outer, True, False)
-        assert not holds(matched.slabs["deep"], inner, True, there)
-        assert holds(matched.slabs["deep"], from_the_border, there, False) is there
+        assert holds(apart.slabs["all"], inner, False, there) is there
+        assert not holds(apart.slabs["superficial"], outer, True, False)
+        assert not holds(apart.slabs["deep"], inner, True, there)
+        assert holds(apart.slabs["deep"], from_the_border, there, False) is there
     here = np.array([True, False])
-    assert holds(matched.slabs["all"], inner, ~here, here).tolist() == [True, False]
+    assert holds(apart.slabs["all"], inner, ~here, here).tolist() == [True, False]
     # every surface has its place in an order from the inside, the borders of the
     # layers as the surfaces list them
     orders = compose._FROM_THE_INSIDE

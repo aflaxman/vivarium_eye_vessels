@@ -27,7 +27,7 @@ made from the lists of its events and its blinks (``planted``), as the labels ne
 or from its arrays alone (``plan_of``), which the acquisition takes and the labels
 refuse.
 
-A preset with the eight forms that are off by default all on is made here too, with a scan
+A preset with the ten forms that are off by default all on is made here too, with a scan
 of it (``with_every_form``, ``a_scan_with_every_form``), one with a drift of the eye alone
 (``with_drift``), with the walk of a drift worked out a second time, step by step
 (``walk_of_a_drift``), and what the record of a shot says of these forms where a preset
@@ -634,9 +634,11 @@ def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
 
 
 def with_every_form(device: Preset) -> Preset:
-    """A preset with the eight forms that are off by default all on, each strong enough
+    """A preset with the ten forms that are off by default all on, each strong enough
     to be seen: a slab that loses a share of its flow to the removal of projections, one that
-    this removal leaves grey, one that loses a background of its own and one with a soft grey
+    this removal leaves grey, by what the slab shows of its own, one whose noise it takes a
+    level from, one that loses a background of its own and one
+    with a soft grey
     about the feet of rising venules, a local background and a wide one of the picture held
     at a level, the gaps of thin vessels and a drift of the eye."""
     display = dataclasses.replace(
@@ -651,6 +653,8 @@ def with_every_form(device: Preset) -> Preset:
         gaps=MANY_GAPS,
         removal_loss=0.4,
         removal_grey=0.2,
+        removal_near=(0.3, 60.0),
+        removal_noise=(0.04, 0.8),
         removal_background=(0.6, 25.0),
         foot_grey=(0.15, 45.0),
     )
@@ -716,11 +720,13 @@ def walk_of_a_drift(
 
 
 def forms_that_are_off() -> dict[str, Any]:
-    """The eight forms as the record of a shot and a data set name them, of a preset that
+    """The ten forms as the record of a shot and a data set name them, of a preset that
     has none of them on, the drift by its three numbers."""
     return {
         "removal_loss": 0.0,
         "removal_grey": 0.0,
+        "removal_near": (0.0, 0.0),
+        "removal_noise": (0.0, 0.0),
         "removal_background": (0.0, 0.0),
         "foot_grey": (0.0, 0.0),
         "background_most": 0.0,

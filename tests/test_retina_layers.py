@@ -2485,20 +2485,34 @@ def test_the_single_sheet_lies_as_far_from_its_layer_as_sheet_level_says() -> No
 
 
 def test_the_layers_that_belong_to_side_trees_change_the_beds_on_the_foveal_slope() -> None:
-    """``SIDE_TREE_LAYERS`` are five parameters that belong to fields with side trees. The
+    """``SIDE_TREE_LAYERS`` are six parameters that belong to fields with side trees. The
     model never takes them by itself: an eye that is given nothing has the defaults. With
-    them the superficial bed keeps its own depth in the ganglion cell layer up to the edge of
-    the avascular zone and is asked more on the foveal slope; the intermediate and the deep
-    bed begin farther from the fovea, where they have filled in to next to nothing and by
-    default have to a quarter, and are asked more nowhere. The surfaces of the retina, the
-    avascular zone, where the superficial bed is and, beyond the foveal slope, the length of
-    every bed are those of the defaults."""
+    them the outline of the avascular zone strays half as far from its smooth contour, which
+    is that of the defaults. The superficial bed keeps its own depth in the ganglion cell
+    layer up to the edge of the zone and is asked more on the foveal slope; the intermediate
+    and the deep bed begin farther from the fovea, where they have filled in to next to
+    nothing and by default have to a quarter, and are asked more nowhere. The surfaces of the
+    retina and, beyond the foveal slope, the length of every bed are those of the defaults,
+    and the avascular zone and where the superficial bed is those of the defaults with that
+    outline."""
     of_side_trees = layers.SIDE_TREE_LAYERS
-    assert len(of_side_trees) == 5 and set(of_side_trees) < set(layers.LAYER_PARAMS)
+    assert len(of_side_trees) == 6 and set(of_side_trees) < set(layers.LAYER_PARAMS)
+    outline = {"ring_wobble": of_side_trees["ring_wobble"]}
     for seed in (SEED, 3, 2**63):
-        plain, model = layers_of(seed), layers_of(seed, of_side_trees)
-        assert plain.params == layers.parameters()
-        assert model.params == {**plain.params, **of_side_trees}
+        ragged = layers_of(seed)
+        assert ragged.params == layers.parameters()
+        plain, model = layers_of(seed, outline), layers_of(seed, of_side_trees)
+        assert model.params == {**ragged.params, **of_side_trees}
+        smooth = model.zone_radius(np.linspace(-np.pi, np.pi, 500))
+        assert (
+            smooth.tobytes() == ragged.zone_radius(np.linspace(-np.pi, np.pi, 500)).tobytes()
+        )
+        strays = []
+        for one in (ragged, model):
+            edge_x, edge_y = one.inner_edge().T
+            contour = one.zone_radius(np.arctan2(edge_y, edge_x))
+            strays.append(np.std(np.hypot(edge_x, edge_y) - contour))
+        assert 0.4 < strays[1] / strays[0] < 0.6
         x, y = places_of(plain, 4000)
         surfaces = [np.stack(list(one.boundaries(x, y).values())) for one in (plain, model)]
         assert surfaces[0].tobytes() == surfaces[1].tobytes()

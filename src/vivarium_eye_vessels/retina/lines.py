@@ -218,11 +218,11 @@ class Rule:
 
     cell: float = 0.005  # a cell of the lattice on which lines are found
     # --- how far the lines lie from each other
-    amount: float = 0.977  # their distance, times the mm per mm^2 that are asked for
+    amount: float = 1.04  # their distance, times the mm per mm^2 that are asked for
     between: tuple[float, float] = (0.024, 0.2)  # the least and the greatest distance
     uneven: float = 0.125  # spread of the logarithm of the distance from place to place
     uneven_lengths: tuple[float, float] = (0.368, 0.84)  # the wavelengths of that
-    edge_between: float = 0.112  # the distance at the inner edge, whatever is asked there
+    edge_between: float = 0.09  # the distance at the inner edge, whatever is asked there
     edge_between_mm: float = 0.174  # outside it, over which it goes over to that of the bed
     edge_sides: float = 1.0  # share of 0.35 of it by which they lie closer on bare sides
     distance_sd: float = 0.287  # width of a filter, relative to its distance
@@ -235,7 +235,7 @@ class Rule:
     steer_lengths: tuple[float, float] = (0.50, 1.20)  # the wavelengths of that
     steer_wall: float = 1.19  # so much more closely at a wall, relative
     steer_wall_mm: float = 0.06  # beyond the wall, over which that fades
-    steer_edge: float = 5.84  # how closely at the inner edge, within edge_between_mm
+    steer_edge: float = 8.0  # how closely at the inner edge, within edge_between_mm
     # --- the direction of a place
     sight: float = 0.622  # a vessel farther away says nothing of a direction
     way_lumen: float = 2.21  # capillary lumens: neither does a thinner one
@@ -252,8 +252,8 @@ class Rule:
     edge_lengths: tuple[float, float] = (0.35, 0.80)  # the wavelengths of the sides
     around: float = 1.5  # weight of the way round the edge farther out, against 1
     around_mm: float = 2.0  # outside the edge, over which that weight fades
-    edge_calm: float = 0.5  # share of the two strayings that is missing at the edge
-    edge_calm_mm: float = 0.278  # outside the edge, over which it comes back
+    edge_calm: float = 0.9  # share of the two strayings that is missing at the edge
+    edge_calm_mm: float = 0.3  # outside the edge, over which it comes back
     # --- where a line is cut before a vessel
     beyond_artery: float = 0.0185  # beyond the wall of an artery
     beyond_vein: float = 0.0116  # beyond that of a vein, or of a vessel that is neither

@@ -319,6 +319,8 @@ PUBLIC = {
         "Composition",
         "lost_to_removal",
         "grey_of_removal",
+        "share_of_own_flow",
+        "noise_after_removal",
         "grey_at_feet",
         "composed",
     ),
@@ -1406,12 +1408,12 @@ def test_the_scene_of_a_bench_network_lies_on_the_grid_of_these_tests(name: str)
     lumen = made.slabs[om.SUPERFICIAL].lumen
     assert np.array_equal(lumen, drawn.cover.max(axis=0)[32:-32, 32:-32])
     assert np.array_equal(grid.blocks(lumen), of_the_field(drawn.cover.max(axis=0), device))
-    # the deep slab has none of them, but where it begins above the lowest cells of the widest
+    # the deep slab has none of them, in any preset
     centres_um = raster.DZ_UM * (np.arange(first, last + 1) + 0.5)
     deep = made.slabs["deep"]
     reach = drawn.cover[centres_um >= deep.top_um.min()]
     assert np.array_equal(deep.lumen, reach.max(axis=0, initial=0)[32:-32, 32:-32])
-    assert deep.lumen.any() == (name == "plex_3mm_matched")
+    assert not deep.lumen.any()
     covered = sum(lumens) / math.cos(math.radians(10.0)) / (1000.0 * device.field_mm)
     assert made.counts["lumen_fraction"][om.SUPERFICIAL] == pytest.approx(covered, rel=0.01)
 

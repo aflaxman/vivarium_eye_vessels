@@ -63,7 +63,7 @@ from vivarium_eye_vessels.retina import interchange
 
 # The digest of every preset (``presets.digest``: SHA-256 of its fields): of six as it was
 # before three of them were moved into a module of their own and before a preset could
-# have the eight forms that are off in these six, and of the seventh as its numbers were
+# have the ten forms that are off in these six, and of the seventh as its numbers were
 # set. A digest changes with any number or form of its preset: whoever means such a change
 # writes the new digest here, and a move of the presets between modules never does.
 DIGESTS = {
@@ -73,7 +73,7 @@ DIGESTS = {
     "triton_6mm": "42576c6a52e79320ee59b4850ab6bd54fb50424a4ba6baf909244c32469e71b1",
     "plex_3mm": "4a4b47effd8f9f0b6101778901b75846707735133e09100ba422d296f787e254",
     "plex_6mm": "56754f220d410f66f1e7219b9644398e7638b586b910afa39421251ce5fbc5dd",
-    "plex_3mm_matched": "9bb53354a386da636b4a5357146de0f2df4aa5adfeb0a2f20e89488c7a012211",
+    "plex_3mm_matched": "21588d7baefd10495a3c609e81f394602808603c856875cb90865a33d1449f86",
 }
 # The presets that carry the notice, and the others.
 UNDER_THE_NOTICE = ("angiovue_3mm", "triton_3mm", "triton_6mm")

@@ -114,7 +114,10 @@ them:
   numbers that they have in the picture of a slab above, not those of the tail. It is
   under the reflectance and the dark lines of its volume, merged and smoothed as a flow
   is. The slab before the removal loses nothing, and in a scan whose tails are off, where
-  there is nothing to remove, no slab does.
+  there is nothing to remove, no slab does. Under a preset with a ``removal_noise`` the
+  static noise of the slab loses a level there as well, and is rougher
+  (:func:`~vivarium_eye_vessels.octa.compose.noise_after_removal`), by the same projection
+  and under the same conditions.
 - *What the removal leaves grey*, for a preset that has ``removal_grey``. Such a slab
   has a grey under the vessels above it, a faint copy of them, which is added once the
   slab is composed (:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`). Where
@@ -122,7 +125,9 @@ them:
   weight of the tail there. It goes by the same projection as the loss, so that a preset
   with either has one projection more and not two, and it lies where the loss acts and
   nowhere else: not on the slab before the removal, and not in a scan whose tails are
-  off.
+  off. Under a preset with a ``removal_near`` it is fainter where the slab shows little flow
+  of its own about the place
+  (:func:`~vivarium_eye_vessels.octa.compose.share_of_own_flow`).
 - *A soft grey about the feet of rising venules*, for a preset that has a ``foot_grey``. A
   slab from which the device removes projections has it where the venules that drain a bed
   rise from it (:func:`~vivarium_eye_vessels.octa.compose.grey_at_feet`), in every scan. A
@@ -152,9 +157,10 @@ them:
   offset: where it takes the offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``,
   the band of a blink is 0 before the display and grey in the exported picture.
 
-**The forms.** Eight of the things above are forms of a preset that are off unless it has
+**The forms.** Ten of the things above are forms of a preset that are off unless it has
 them (:mod:`~vivarium_eye_vessels.octa.presets`): the drift of the eye (``drift_um`` of
-the motion), ``gaps``, ``removal_loss``, ``removal_grey``, ``removal_background``,
+the motion), ``gaps``, ``removal_loss``, ``removal_grey``, ``removal_near``,
+``removal_noise``, ``removal_background``,
 ``foot_grey``, and ``background_most`` and ``background_wide`` of the display. A form that
 is off leaves every array as it is, to the last bit. ``record["forms"]`` says which of them
 the pictures of a shot were made with.
@@ -393,8 +399,9 @@ class Shot:
     ``looks_max``, ``tail_by_calibre_um``, ``scale_per_um`` for the two noise zones,
     ``background_most``, ``background_wide``, ``gaps``, which is None for a preset
     without them, ``drift_um``, ``drift_even``, ``drift_back``, ``removal_loss``,
-    ``removal_grey``, ``removal_background`` and ``foot_grey``); the ``seed``; the
-    settings of the ``acquisition``; the width of the beam (``beam_um``), the
+    ``removal_grey``, ``removal_near``, ``removal_noise``, ``removal_background`` and
+    ``foot_grey``); the ``seed``; the settings of the ``acquisition``; the width of the beam
+    (``beam_um``), the
     ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
     description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
     the ``field`` that was scanned (``centre_mm``: x and y, ``field_mm``, ``a_scans``)
@@ -441,7 +448,8 @@ class Shot:
     the share, 0 to 1, for every slab that can lose one under a preset with
     ``removal_loss``, and is empty in the record of any other scan. ``grey_of_removal``
     has, in units of V and before the display gain of the scan, the grey that was added to
-    such a slab under a preset with ``removal_grey``, and is empty in any other. The grey
+    such a slab under a preset with ``removal_grey``, by what the slab shows of its own flow
+    where the preset has a ``removal_near``, and is empty in any other. The grey
     about the feet of rising venules is laid on after the backgrounds of the display: it is
     in ``images`` and in no other map of a shot.
     """
@@ -1517,6 +1525,7 @@ def _check_preset(preset: Preset) -> None:
         ("display.local_background", display.local_background),
         ("display.background_wide", display.background_wide),
         ("removal_background", preset.removal_background),
+        ("removal_near", preset.removal_near),
     ):
         fits = background[0] >= 0 and 0 <= background[1] <= _MOST_SIGMA_PX * pitch_um
         takes = f"an amount of 0 or more and a sigma of {widest} of the picture"
@@ -1910,7 +1919,8 @@ def acquire(
     # A slab with a tail, from which projections are removed, loses a share of its flow where
     # the scan shows a vessel above it, or is left with a copy there, under a preset that
     # says so: the same cells once more, with the speckle that is their own, for the two.
-    acts = preset.removal_loss > 0 or preset.removal_grey > 0
+    of_noise_taken = max(preset.removal_noise) > 0
+    acts = preset.removal_loss > 0 or preset.removal_grey > 0 or of_noise_taken
     acted_on = [name for name in with_tail if acts and preset.slabs[name].removal]
     of_feet: dict[str, list[np.ndarray]] = {
         name: []
@@ -1969,11 +1979,15 @@ def acquire(
         if moved.blink.any():
             noise = {name: np.where(moved.blink, 0.0, level) for name, level in noise.items()}
 
-    lost, grey_left = {}, {}
+    lost, grey_left, noise_left = {}, {}, {}
     for name, of_volumes in vessels_above.items():
         shown_above = merged(of_volumes, preset.smooth_px)
         if preset.removal_loss > 0:
             lost[name] = compose.lost_to_removal(shown_above, preset.removal_loss, unit)
+        if of_noise_taken:
+            noise_left[name] = compose.noise_after_removal(
+                noise[name], shown_above, preset.removal_noise, unit
+            )
         if preset.removal_grey > 0:
             if name in copies:
                 shown_above = merged(copies[name], preset.smooth_px)
@@ -1987,6 +2001,10 @@ def acquire(
     before_display, before_removal, noise_free, made = {}, {}, {}, {}
     for name in computed:
         flow = merged(flows[name], preset.smooth_px)
+        if name in grey_left and preset.removal_near[0] > 0:
+            grey_left[name] = grey_left[name] * compose.share_of_own_flow(
+                flow, preset.removal_near, unit, grid.pitch_um
+            )
         tail = merged(tails[name], preset.smooth_px) if name in with_tail else None
         made[name] = compose.composed(
             flow,
@@ -1996,6 +2014,7 @@ def acquire(
             preset.removal_residue,
             unit,
             lost.get(name),
+            noise_left.get(name),
         )
         shown, unremoved = made[name].linear, made[name].raw
         if name in grey_left:

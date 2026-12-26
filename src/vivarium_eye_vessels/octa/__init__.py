@@ -21,18 +21,20 @@ that retina. The package has no Vivarium dependency.
   which a lumen has its looks (``LOOKS_RULES``), a speckle that is correlated along
   depth, a tail whose weight rises with the calibre and a static noise that grows with
   the tissue. Every preset keeps the forms with which its numbers were set, and no form
-  is changed alone. Eight more forms are off unless a preset has them, and only
+  is changed alone. Ten more forms are off unless a preset has them, and only
   ``plex_3mm_matched`` has: a share of its flow that a slab loses to the removal of
   projections where a vessel lies above it (``removal_loss``), a faint copy of that
-  vessel that the removal leaves there (``removal_grey``), a background of its own that
-  such a slab loses in the place of those of the display (``removal_background``), a
+  vessel that the removal leaves there (``removal_grey``), and a fainter one where the slab
+  shows little flow of its own (``removal_near``), a level that the removal takes from the
+  noise of the slab, which it leaves the rougher (``removal_noise``), a background of its
+  own that such a slab loses in the place of those of the display (``removal_background``), a
   soft grey of such a slab about the feet of the venules that rise from it
   (``foot_grey``), a local background of the picture held at a level
   (``background_most`` of a ``Display``), a second background over a wider reach
   (``background_wide``), the gaps of thin vessels in which no red cell passed (a record
   ``Gaps``) and a drift of the eye, which lays every B-scan a little aside of the one
   before it (``drift_um``, ``drift_even`` and ``drift_back`` of a ``Motion``). A form of
-  these eight that is off leaves every array as it is, and has no evidence. ``FORMS`` is
+  these ten that is off leaves every array as it is, and has no evidence. ``FORMS`` is
   the one list of the forms, with what each is and the value with which it is off, and
   ``forms_of(preset)`` gives those of a preset. ``looks_gain`` is the expected largest
   of some looks and ``plateau_gain(preset, speckle)`` the unit V of a picture.
@@ -60,11 +62,8 @@ that retina. The package has no Vivarium dependency.
   the Zeiss software, by which the PLEX Elite presets cut: ``ZEISS_OPL`` lies 110 um
   above the surface fitted to the pigment epithelium (``RPE``), and ``ZEISS_IPL`` below
   the inner surface by 0.7 of the thickness from ``ILM`` to ``ZEISS_OPL``, which is 0.7
-  of the depth of ``ZEISS_OPL`` where the inner surface lies at depth 0. One slab of one
-  preset is cut otherwise: the superficial slab of ``plex_3mm_matched`` ends by a border
-  of the layers (``IPL_INL``). Its deep slab begins some way above ``ZEISS_IPL``. Within
-  some 0.8 mm of the fovea tissue lies between the two which neither shows; farther out
-  they overlap, on and about the nerve head by most.
+  of the depth of ``ZEISS_OPL`` where the inner surface lies at depth 0. The superficial
+  and the deep slab of ``plex_3mm_matched`` meet some way above ``ZEISS_IPL``.
 - :mod:`~vivarium_eye_vessels.octa.raster` draws the straight pieces of a network on a
   grid, with numpy alone: how much of every pixel lies over lumen in every depth cell of
   5 um, how much of that is moving blood, and the looks that the lumen has there by one
@@ -140,8 +139,9 @@ that retina. The package has no Vivarium dependency.
   every cell the speckle of the largest of its looks (``speckle_normals``,
   ``largest_look``), projects every slab (``project``) and, a second time, the cells
   above a slab for the tail that the vessels above leave in it (and once more, under a
-  preset with ``removal_loss`` or ``removal_grey``, for what the slab loses with that
-  tail and for the grey that is left there), dims the B-scans of dark lines and takes
+  preset with ``removal_loss``, ``removal_grey`` or ``removal_noise``, for what the slab
+  loses with that tail, for the grey that is left there and for what is left of its noise),
+  dims the B-scans of dark lines and takes
   those of a blink away, merges the volumes and smooths them (``merged``), composes
   every slab of its flow, its tail and its static noise, raises the bright lines, and
   displays and exports the pictures (``processed``, which lays the grey of a
@@ -183,8 +183,10 @@ that retina. The package has no Vivarium dependency.
   (``Composition``, with the slab before the removal and three masks).
   ``lost_to_removal`` is the share of its own flow that such a slab loses
   under a preset with ``removal_loss``, by what the scan shows of the vessels above it,
-  and ``grey_of_removal`` the grey that is added to the slab under a preset with
-  ``removal_grey``, by the same. ``grey_at_feet`` is the soft grey of a preset with
+  ``grey_of_removal`` the grey that is added to the slab under a preset with
+  ``removal_grey``, by the same, times ``share_of_own_flow`` under one with
+  ``removal_near``, and ``noise_after_removal`` what one with ``removal_noise`` leaves of the
+  static noise. ``grey_at_feet`` is the soft grey of a preset with
   ``foot_grey`` about the places at which venules rise from the slab (``Slab.feet``).
 - :mod:`~vivarium_eye_vessels.octa.labels` gives a shot its truth. ``labels(scene, shot,
   slabs, fine, policies)`` returns arrays on the grid of the exported picture, each

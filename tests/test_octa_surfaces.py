@@ -653,8 +653,7 @@ def test_the_cuts_of_the_six_presets_in_a_flat_retina() -> None:
 @pytest.mark.parametrize("name", list(PRESETS))
 def test_a_noise_zone_has_the_bounds_of_its_slab(name: str) -> None:
     """The inner zone lies where the superficial slab does and the outer one where the deep
-    slab does, also in the preset whose deep slab begins elsewhere than the superficial one
-    ends: there the outer zone begins at another depth than the inner one ends."""
+    slab does, and in every preset the one begins where the other ends."""
     grid = hand_made_grid()
     made = from_layer_grid(grid)
     x, y = places_inside(grid, 100)
@@ -668,7 +667,7 @@ def test_a_noise_zone_has_the_bounds_of_its_slab(name: str) -> None:
             assert np.array_equal(of_zone, of_slab)
     # a zone that would end above its beginning ends there
     (top, end), (begins, _) = bounds
-    assert np.array_equal(end, np.maximum(begins, top)) == (name != "plex_3mm_matched")
+    assert np.array_equal(end, np.maximum(begins, top))
 
 
 def test_two_slabs_with_a_border_each_leave_the_tissue_between_them() -> None:

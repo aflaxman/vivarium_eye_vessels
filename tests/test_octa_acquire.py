@@ -4771,9 +4771,8 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     assert written["counts"] == counts and written["seed"] == 2**70 + 3
     assert written["preset_changes"]["slabs"]["deep"]["top"] == ["IPL_INL", -9.0]
     nothing = [0.0, 0.0]
-    as_lists = dict.fromkeys(
-        ("scale_per_um", "background_wide", "removal_background", "foot_grey"), nothing
-    )
+    pairs = ("scale_per_um", "background_wide", "removal_near", "removal_noise")
+    as_lists = dict.fromkeys((*pairs, "removal_background", "foot_grey"), nothing)
     assert written["forms"] == {**record["forms"], **as_lists}
     # a preset with other forms says so in both places
     noise = device.noise
@@ -4812,8 +4811,8 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     )
     renamed = dataclasses.replace(small(), name="bench")
     of_renamed = acquire(build_scene(*eye, FLAT, renamed), 1, QUIET, ["deep"]).record
-    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 37
-    assert len(dataclasses.fields(Preset)) == 37
+    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 39
+    assert len(dataclasses.fields(Preset)) == 39
     # one volume, one entry
     assert (
         len(acquire(build_scene(*eye, FLAT, small("triton_3mm")), 1, QUIET).record["volumes"])

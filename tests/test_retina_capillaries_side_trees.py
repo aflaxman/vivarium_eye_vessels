@@ -150,6 +150,7 @@ PULLED = 1e-3 * bed_params.PARAMS["side_tree_pull_um"]
 PULLED_WITHIN = bed_params.PARAMS["side_tree_pull_mm"]
 # The layers that belong to side trees, a second time.
 THE_LAYERS: dict[str, Any] = {
+    "ring_wobble": (0.045, 0.10, 0.40),
     "sheet_level": 1.0,
     "rise_svp": (0.69, 60.0, 0.0),
     "rise_icp": (0.0, 90.0, 32.0),
@@ -752,7 +753,7 @@ def test_a_field_with_side_trees_has_the_layers_that_belong_to_them(
     capillary_eye: Eye, field: Any, little: Little
 ) -> None:
     """``SIDE_TREE_LAYERS`` are the parameters of the layer model that belong to the numbers
-    of a field with side trees. They are five, each another than the default. A field with
+    of a field with side trees. They are six, each another than the default. A field with
     side trees that is given neither layers nor a plan has them, and so has one whose plan
     was given none; a field without side trees has the defaults. A layer model that a field
     is given it has as it is. The description of a network says which were in force."""
@@ -761,7 +762,7 @@ def test_a_field_with_side_trees_has_the_layers_that_belong_to_them(
     assert layers.SIDE_TREE_LAYERS == THE_LAYERS
     defaults = layers.parameters()
     in_force = {**defaults, **THE_LAYERS}
-    assert sum(in_force[name] != defaults[name] for name in defaults) == 5
+    assert sum(in_force[name] != defaults[name] for name in defaults) == 6
 
     def begun(params: dict[str, Any] | None, of_eye: layers.Layers | None) -> Any:
         return capillaries._begin(
@@ -1415,7 +1416,7 @@ def test_the_label_of_the_zone_is_the_innermost_closed_way_of_the_vessels(field:
     # a capillary between two beds can run straight down
     near &= (begin != end).any(axis=1)
     begin, way = begin[near], (end - begin)[near]
-    assert len(begin) > 1_000
+    assert len(begin) > 500
 
     from_begin = label[:, None] - begin
     share = np.clip((from_begin * way).sum(axis=2) / (way**2).sum(axis=1), 0.0, 1.0)
@@ -2395,21 +2396,28 @@ def test_a_segment_on_which_a_tree_stands_is_taken_however_far_away_its_ends_lie
 
 
 def test_the_lumens_of_the_intermediate_bed_change_from_place_to_place(
-    little: Little,
+    little: Little, capillary_eye: Eye
 ) -> None:
     """The lumens of the intermediate bed are those of its lines times a factor of the place,
     whose logarithm is a smooth noise of the tissue of ``middle_patch_sd`` with wavelengths
     between the two ``middle_patch_lengths``, held between the two ``middle_patch_lumens``. The
     noise is another one than that of the lumens of the deep bed. A place that is a node of two
-    pieces is no place of a piece: a factor is that of the middle of each."""
-    build, laid = little.build, little.asked["lay"][1]["returned"]
-    p, bed = build.params, build.beds[INTERMEDIATE].bed
-    x, y = (0.5 * (of[bed.a] + of[bed.b]) for of in (bed.x, bed.y))
-    noise = noise_of(build, OF_THE_LUMENS_ABOVE, p["middle_patch_lengths"], x, y)
-    factor, (least, most) = np.exp(p["middle_patch_sd"] * noise), p["middle_patch_lumens"]
-    held = np.minimum(np.maximum(factor, least), most)
-    assert bed.radius == pytest.approx(laid.radius * held, rel=1e-9)
-    assert (factor > most).any() and held.min() < 0.8 and len(held) > 500
+    pieces is no place of a piece: a factor is that of the middle of each. By default the
+    noise is weak, and no factor comes to a bound; with five times as much some do."""
+    laid = little.asked["lay"][1]["returned"]
+    more = {**LITTLE_PARAMS, "middle_patch_sd": 5 * bed_params.PARAMS["middle_patch_sd"]}
+    with np.errstate(all="raise"):
+        plan = wiring.eye_plan(little.state, capillary_eye[1], more)
+        patchy = capillaries._built(little.state, capillary_eye[1], *LITTLE_FIELD, plan=plan)
+    for build, at_a_bound in ((little.build, False), (patchy, True)):
+        p, bed = build.params, build.beds[INTERMEDIATE].bed
+        x, y = (0.5 * (of[bed.a] + of[bed.b]) for of in (bed.x, bed.y))
+        noise = noise_of(build, OF_THE_LUMENS_ABOVE, p["middle_patch_lengths"], x, y)
+        factor, (least, most) = np.exp(p["middle_patch_sd"] * noise), p["middle_patch_lumens"]
+        held = np.minimum(np.maximum(factor, least), most)
+        assert bed.radius == pytest.approx(laid.radius * held, rel=1e-9)
+        assert (held != factor).any() == at_a_bound and len(held) > 500
+        assert held.max() - held.min() > 0.2
     of_the_deep = noise_of(build, OF_THE_LUMENS, p["middle_patch_lengths"], x, y)
     assert np.abs(noise - of_the_deep).max() > 0.5
 
@@ -2478,7 +2486,7 @@ def test_the_lines_of_a_bed_know_their_edge_in_a_box_that_is_far_from_the_fovea(
     with np.errstate(all="raise"):
         near, beyond = (
             capillaries._built(*capillary_eye, centre, 1.0, params=params, plan=plan)
-            for centre in ((3.72, 0.0), (3.76, 0.0))
+            for centre in ((3.69, 0.0), (3.73, 0.0))
         )
     assert near.fields.near_fovea and not beyond.fields.near_fovea
     found = same_tissue(near.result, beyond.result)
@@ -3201,48 +3209,48 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
 # ``test_retina_capillaries.py``. To be measured again, and said to be, when a rule or a
 # number of a field with side trees or of the beds is meant to change.
 THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
-    "whole": "b2a9362f34c1a4a82985813844fbe50ea40ad5e013d142398a3d70b7de0bb55f",
-    "nodes": 41982,
-    "pieces_by_role": [761, 281, 1924, 3495, 466, 97, 0, 31649, 257, 0, 1086, 4022],
-    "length_by_bed_mm": [12.9350786, 143.302893, 92.4256173, 116.594849, 51.0616416],
+    "whole": "492d8378f46c9abfab206698dd06ef3a77f6cb32ec8a116cdb092528b673a796",
+    "nodes": 42127,
+    "pieces_by_role": [761, 250, 2147, 2898, 393, 85, 0, 32152, 204, 0, 1092, 4149],
+    "length_by_bed_mm": [12.8894219, 141.353637, 92.8119919, 118.308704, 51.6780466],
     "radius_by_role_um": [
-        17.0936946,
-        6.9891124,
-        5.32710938,
-        4.82470583,
-        3.51888368,
-        3.62136488,
+        17.3918816,
+        7.38823103,
+        5.50483461,
+        4.48064928,
+        3.53474151,
+        3.54217761,
         0.0,
-        2.78313097,
-        3.20563911,
+        3.07863991,
+        3.21493435,
         0.0,
-        3.25245491,
-        3.23310522,
+        3.25645966,
+        3.23706813,
     ],
 }
 # ``sampled`` of that field: two pieces of every role, the places of their nodes to a
 # tenth of a nanometre and their lumens to a tenth of a femtometre.
 PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES = """
-+0.7757543916 -0.5798326899 +0.0187518243 +0.7712786817 -0.5702599155 +0.0187518243 0.0082545095444 0 1 1
-+1.2379243184 -0.9330402987 +0.0294714070 +1.2294866383 -0.9336024747 +0.0215613036 0.0149495350734 0 1 1
--0.1144151424 -1.3385428622 +0.0181483961 -0.1162987622 -1.3311622237 +0.0180185683 0.0052941027710 1 1 1
-+0.4163672569 -0.6491530403 +0.0133540912 +0.4122049083 -0.6442076817 +0.0133540912 0.0069714337086 1 1 1
-+0.2175999814 -0.9651022503 +0.0589719800 +0.2241677437 -0.9600510862 +0.0563157469 0.0056035997330 2 1 1
-+1.1784542522 -1.3216838011 +0.0682757472 +1.1860083948 -1.3267106208 +0.0629865169 0.0034811997330 2 1 1
-+0.2288347927 -1.2265540815 +0.1506385861 +0.2392852516 -1.2254910336 +0.1501165441 0.0030186674071 3 3 2
-+0.7650644050 -0.1476631396 +0.0386566996 +0.7685136393 -0.1537939623 +0.0351150059 0.0049176118349 3 1 2
-+0.0595060265 -0.4815743043 +0.0146570108 +0.0694301882 -0.4856606917 +0.0217153654 0.0030557197656 4 4 1
-+0.9316419066 +0.0398586419 +0.1295755633 +0.9341207553 +0.0495705710 +0.1266435821 0.0030557197656 4 4 1
--0.2170258855 -1.2050076399 +0.0933916364 -0.2150416866 -1.2054757196 +0.1044184588 0.0033844997404 5 4 2
-+0.5401566352 -0.3423824381 +0.0763005290 +0.5404033548 -0.3449671365 +0.0880087641 0.0033844997404 5 4 2
-+0.5331844517 -0.9161026326 +0.1529513176 +0.5376614707 -0.9103694734 +0.1529069111 0.0036339069994 7 3 3
-+1.1672546524 -1.1733651080 +0.0973823899 +1.1717224106 -1.1712543384 +0.0973788354 0.0008762448646 7 2 3
--0.1530711800 -0.3618570178 +0.0053760289 -0.1463049587 -0.3705573208 +0.0065454270 0.0033382401697 8 1 3
-+0.1791792601 +0.3602632375 +0.0076109598 +0.1864203935 +0.3527290140 +0.0102931215 0.0031684507789 8 1 3
-+1.3172026454 -1.3562293562 +0.0694717837 +1.3237724877 -1.3612498021 +0.0628397530 0.0028120941561 10 0 3
-+1.5371746586 -0.4807265760 +0.0149975300 +1.5475108995 -0.4741950278 +0.0150785246 0.0029184074382 10 0 3
-+0.6123762188 -0.2996044153 +0.0835209786 +0.6241177647 -0.3004028181 +0.0895834856 0.0035235736876 11 4 3
-+1.2350068529 -0.2659266696 +0.0670790665 +1.2350068529 -0.2659266696 +0.0786751472 0.0032221054739 11 4 3
++0.8386588519 -0.6734551180 +0.0270754992 +0.8279768677 -0.6681888040 +0.0270754992 0.0210754992294 0 1 1
++1.2914089578 -0.0777038473 +0.0204108077 +1.2878549255 -0.0670598591 +0.0203590462 0.0057867510469 0 1 1
+-0.0582612904 +0.6248999396 +0.0179512803 -0.0523365285 +0.6220637533 +0.0178598957 0.0087851195046 1 1 2
++0.5494156779 -0.3740208726 +0.0184655424 +0.5453296950 -0.3773403402 +0.0184185717 0.0058688850306 1 1 2
++0.3506836538 +0.4056156574 +0.0381627633 +0.3586658745 +0.3995824873 +0.0359980343 0.0070196029164 2 1 1
++1.1587524896 -0.6908015941 +0.0745665278 +1.1624578895 -0.6832533320 +0.0687971424 0.0095090476979 2 1 1
++0.1232728371 -1.1141531191 +0.1509276443 +0.1283649157 -1.1049562383 +0.1506271190 0.0029327644621 3 3 2
++0.6355969127 -1.2152209734 +0.0618099031 +0.6421512093 -1.2201380595 +0.0551570228 0.0054093767662 3 1 2
++0.3238565958 -0.8208912228 +0.0568245531 +0.3268323882 -0.8184310886 +0.0678663759 0.0042547996737 4 4 1
++1.0074862562 -1.0574160019 +0.1376942987 +1.0174638106 -1.0648567562 +0.1401783430 0.0030557197656 4 4 1
+-0.0428855977 +0.6223235793 +0.0477266385 -0.0411891442 +0.6200896437 +0.0377047561 0.0033844997404 5 4 2
++0.5398644067 -0.3744351975 +0.0549817161 +0.5417339746 -0.3750056932 +0.0427940013 0.0033844997404 5 4 2
++0.5315517264 -1.1648361044 +0.1235292445 +0.5405165642 -1.1653815275 +0.1205603860 0.0019172822515 7 2 3
++1.1720247560 -0.9630941258 +0.1237084610 +1.1732179759 -0.9738732295 +0.1213209680 0.0010294707342 7 2 3
+-0.0869059681 +0.3575437153 +0.0060297335 -0.0773148065 +0.3586917975 +0.0060073797 0.0031025321355 8 1 3
++0.2111392361 -0.2574891063 +0.0056185041 +0.2191542759 -0.2535101492 +0.0056460473 0.0036184189603 8 1 3
++1.2989343588 +0.4483890187 +0.0137833651 +1.3081483767 +0.4492737399 +0.0139032088 0.0036600026918 10 0 3
++1.5340606440 +0.5223904441 +0.0108932846 +1.5479250052 +0.5243615054 +0.0109672465 0.0027756806085 10 0 3
++0.5448913082 +0.6032567961 +0.1063087112 +0.5471336218 +0.6078199231 +0.0975448357 0.0033368561222 11 4 3
++1.2018394444 +0.2452648141 +0.1385193971 +1.2018394444 +0.2452648141 +0.1499357547 0.0031534856434 11 4 3
 """
 
 

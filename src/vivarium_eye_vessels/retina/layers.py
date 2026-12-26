@@ -428,8 +428,11 @@ LAYER_PARAMS: dict[str, Any] = dict(
 # itself never takes them: ``wiring.eye_layers`` does, for fields that are built with side
 # trees. With them the superficial bed stays in the ganglion cell layer to the edge of the
 # avascular zone, and the two deeper beds begin farther out, the intermediate one at its own
-# depth and not on the sheet of the superficial one.
+# depth and not on the sheet of the superficial one; and the outline of the zone is half as
+# ragged: along it the vessels of published pictures of the superficial slab run in long
+# threads.
 SIDE_TREE_LAYERS: dict[str, Any] = {
+    "ring_wobble": (0.045, 0.10, 0.40),
     "sheet_level": 1.0,
     "rise_svp": (0.69, 60.0, 0.0),
     "rise_icp": (0.0, 90.0, 32.0),

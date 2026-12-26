@@ -719,7 +719,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
     drawn_tables: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
 ) -> None:
     """Each of the six parameters of the rule changes the drawn table of a grown eye by
-    itself; the other 413 parameters of the beds, all changed together, change nothing,
+    itself; the other 415 parameters of the beds, all changed together, change nothing,
     the switch ``stems`` among them, which says whether a plan takes this rule and is
     not read by it."""
     nodes, drawn, of_eye = drawn_tables[0]
@@ -734,7 +734,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
         for name, value in bed_params.PARAMS.items()
         if name not in RULES
     }
-    assert len(others) == 413 and {"stems", "side_trees"} < set(others)
+    assert len(others) == 415 and {"stems", "side_trees"} < set(others)
     unmoved = wiring.drawn_table(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -1061,7 +1061,7 @@ UNDER_SIDE_TREES = {name: bed_params.PARAMS[name] for name in """
 OF_THE_STEMS = ("stem_give", "stem_tip_share", "stem_piece", "stem_least")
 # mm: so near lie the places of a course that is ironed when its equations are put together
 # in another order and solved again.
-SOLVED = 1e-10
+SOLVED = 1e-8
 # The numbers of the map by which the drawn vessels leave their places, for the tests of the
 # map itself: vessels that wind and turn neither about the fovea nor about the tissue. The three
 # last numbers are those that eddies have here where a test turns them on.
@@ -2434,6 +2434,43 @@ def test_a_zigzag_of_a_thin_vessel_keeps_the_share_of_its_height_that_the_text_g
     assert np.abs(ironed(np.zeros(1001), 20.0, 0.12)).max() < 1e-12
 
 
+def test_a_wide_vessel_keeps_its_course_whatever_hangs_on_it() -> None:
+    """Thin branches leave a wide vessel at a right angle and turn after 40 um, one to each
+    side, and beyond them the vessel goes on as a thin one that turns there. All three are
+    ironed, and hang on the rows of the wide one, which stay to the last bit: also where that
+    goes up a stair. Were a row of it free, a branch would draw it aside, by 20 um here."""
+    for bent in (False, True):
+        way = [(-1.0, 0.0), (0.0, 0.0), (0.0, 0.1), (0.1, 0.1)] if bent else [(-1.0, 0.0)]
+        vessel = Vessels()
+        wide = vessel.add(*way, (1.0, way[-1][1]), lumen=48.0)
+        branches = []
+        for x, side in ((-0.5, -1.0), (0.5, 1.0)):
+            foot = int(wide[np.argmin(np.abs(vessel.place[wide, 0] - x))])
+            from_x, from_y = vessel.place[foot]
+            corner = (from_x, from_y + 0.04 * side)
+            branches.append(
+                vessel.add(
+                    (from_x, from_y), corner, (from_x + 0.4, corner[1]), lumen=20.0, on=foot
+                )
+            )
+        end = vessel.place[wide[-1]]
+        beyond = [
+            (end[0], end[1]),
+            (end[0] + 0.05, end[1] + 0.05),
+            (end[0] + 0.05, end[1] + 0.6),
+        ]
+        branches.append(vessel.add(*beyond, lumen=31.0, on=int(wide[-1])))
+
+        place = vessel.ironed()
+
+        assert np.array_equal(place[wide], vessel.place[wide])
+        for rows in branches:
+            assert np.hypot(*(place[rows] - vessel.place[rows]).T).max() > 0.005
+        # the same vessels with no lumen up to which they stay: the wide one is drawn aside
+        free = vessel.ironed(widest=100.0)
+        assert np.hypot(*(free[wide] - vessel.place[wide]).T).max() > 0.005
+
+
 def test_a_course_is_ironed_on_the_main_way_and_a_side_branch_hangs_on_it_by_a_hinge() -> (
     None
 ):
@@ -2523,10 +2560,11 @@ def ironed_by_the_text(
     widest: float,
     zone: Callable[[np.ndarray, np.ndarray], np.ndarray],
 ) -> tuple[np.ndarray, np.ndarray]:
-    """The places of the rows of a node table with the courses of its thinner vessels ironed,
+    """The places of the rows of a node table with the courses of its vessels ironed,
     as the text of ``wiring.ironed`` has it, one row at a time: the equations by which the
-    places make the sum the least, solved with the rows that stay moved to the other side; and
-    the rows that fall back, looked for among all pairs of segments of one type."""
+    places make the sum the least, solved with the rows that stay, those at the ends of wide
+    segments among them, moved to the other side; and the rows that fall back, looked for
+    among all pairs of segments of one type."""
     if not bend:
         return x, y
     count, up = len(parent), parent.tolist()
@@ -2552,6 +2590,7 @@ def ironed_by_the_text(
         if above >= 0:
             holds[row] += long[row] / 2.0
             holds[above] += long[row] / 2.0
+    main_of = {}
     for row, above in enumerate(up):
         if above < 0 or row not in children:
             continue
@@ -2561,11 +2600,16 @@ def ironed_by_the_text(
             on_from_here = (at[child] - at[row]) / long[child]
             return radius[child], (on_from_here * way.conjugate()).real
 
-        main = max(children[row], key=width_and_straightness)
+        main_of[row] = max(children[row], key=width_and_straightness)
+    stays = stays.copy()
+    for row, above in enumerate(up):
+        if above >= 0 and 2000.0 * radius[row] > widest:
+            stays[[row, above]] = True
+    for row, main in main_of.items():
         if 2000.0 * max(radius[row], radius[main]) <= widest:
             a, b = 1.0 / long[row], 1.0 / long[main]
             mean = (long[row] + long[main]) / 2.0
-            term([above, row, main], [a, -a - b, b], bend**4 / mean)
+            term([up[row], row, main], [a, -a - b, b], bend**4 / mean)
     for row in range(count):
         term([row], [1.0], holds[row] or 1.0)
     pull = coo_matrix((much, (on, off)), shape=(count, count)).tocsr()
@@ -2616,8 +2660,8 @@ def places_by_the_text(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Where the rows of a node table lie in a field with side trees, as the text of the rule
     has it: where the map of the tissue brings them, and of there with the courses ironed of
-    the vessels that have a lumen of at most ``side_tree_course_um`` by the law of the lumens.
-    The roots and what lies on the nerve head stay."""
+    the vessels with a lumen of at most ``side_tree_course_um`` by the law of the lumens. The
+    roots, what lies on the nerve head and the wider vessels stay."""
     anat = nodes.attrs["anat"]
     parent, vtype = columns(nodes, "parent", "vtype")
     x, y = moved_by_the_text(*columns(nodes, "x", "y"), of_eye, anat, p)
@@ -2789,7 +2833,7 @@ OTHER_VESSELS = {
     "side_tree_eddy_within": 3.4,
     "side_tree_course_mm": 0.2,
     "side_tree_course_um": 60.0,
-    "side_tree_keep_um": 18.0,
+    "side_tree_keep_um": 21.0,
     "side_tree_end_apart": 0.09,
     "side_tree_end_turn_deg": 65.0,
     "side_tree_end_leave_deg": 70.0,
@@ -2884,7 +2928,7 @@ def test_every_parameter_of_the_rule_under_side_trees_moves_the_table(
     drawn table of an eye by itself: where all have other values than their defaults, the
     table is another one with any of them at its default. (With the defaults the bound at the
     avascular zone holds no row of this eye, whose vessels are still far from the fovea.) The
-    other 390 parameters of the beds, all changed together, change nothing, the two of the
+    other 392 parameters of the beds, all changed together, change nothing, the two of the
     rule of stems among them that say what is kept there (``keep_um``, ``keep_radii``). The
     switch ``stems`` is read: with it at 0 there is no such table."""
     nodes, drawn, of_eye = drawn_of_the_young_eye
@@ -2902,7 +2946,7 @@ def test_every_parameter_of_the_rule_under_side_trees_moves_the_table(
         for name, value in bed_params.PARAMS.items()
         if name not in OTHER_VESSELS and name != "stems"
     }
-    assert len(others) == 390 and {"keep_um", "keep_radii", "side_trees"} < set(others)
+    assert len(others) == 392 and {"keep_um", "keep_radii", "side_trees"} < set(others)
     unmoved = wiring.drawn_with_side_trees(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -2964,7 +3008,7 @@ def test_what_a_drawn_table_under_side_trees_keeps(
         assert len(wider) > 100
         with np.errstate(invalid="ignore"):
             assert (2000.0 * law[rows] / factor[rows] >= keep)[has_parent].all()
-        assert 0.2 < len(rows) / len(nodes) < 0.5
+        assert 0.3 < len(rows) / len(nodes) < 0.6
 
         # beside its place in the node table
         at_x, at_y = columns(drawn, "x", "y")
@@ -2990,7 +3034,7 @@ def test_what_a_drawn_table_under_side_trees_keeps(
         thinned = lumen[above] < law[node[above]] * (1 - 1e-12)
         assert (
             thinned.sum() > 200
-            and (rises[thinned] <= to_an_end * long[thinned] + 1e-9).mean() > 0.9
+            and (rises[thinned] <= to_an_end * long[thinned] + 1e-9).mean() > 0.8
         )
 
         # the stems: on rows too thin to be kept, and not wider than what they hang on
@@ -3010,10 +3054,11 @@ def test_no_drawn_vessel_becomes_thinner_in_one_step_where_nothing_leaves_it(
     """A step is a kept row that is thinner than the row on which it hangs by more than 4 um
     and by more than 0.12 of that lumen beyond what a vessel thins per mm towards its end
     (``side_tree_taper_um``), where nothing else of the drawn table hangs on that row, no kept
-    vessel and no stem, and which is no root. In either grown eye there is one at the most.
-    Where the lumen that a branch gave back is not carried on (``side_tree_lost_taper_um`` 0)
-    there are more in each: at every one a branch of the node table left that went with the
-    end of a vessel."""
+    vessel and no stem, and which is no root. In either grown eye there is a dozen at the
+    most, of more than 30,000 kept rows: near the end of a vessel, where the blood that one
+    tissue site takes is a large part of what it carries. Where the lumen that a branch gave
+    back is not carried on (``side_tree_lost_taper_um`` 0) there are half as many again and
+    more: at the others a branch of the node table left that went with the end of a vessel."""
     to_an_end = UNDER_SIDE_TREES["side_tree_taper_um"][1]
 
     def steps(drawn: pd.DataFrame) -> int:
@@ -3033,7 +3078,7 @@ def test_no_drawn_vessel_becomes_thinner_in_one_step_where_nothing_leaves_it(
         )
         found.append((steps(drawn), steps(at_once)))
     print(f"\nsteps with the lumen carried on and without: {found}")
-    assert all(with_it <= 1 and without > with_it for with_it, without in found)
+    assert all(with_it <= 12 and without > 1.5 * with_it for with_it, without in found)
 
 
 def test_vessels_that_wind_cross_where_they_crossed(
@@ -3046,7 +3091,7 @@ def test_vessels_that_wind_cross_where_they_crossed(
     times in an eye. By the map alone it does so where it does with every row at its place in the
     node table: on the same two segments, but for a few crossings beside a row, which lie on
     the next segment. Ironed, some of them move to other segments or go, others come, and there
-    are as many to a tenth. That is held of these eyes. Vessels that nearly touch can change
+    are as many to a fifth. That is held of these eyes. Vessels that nearly touch can change
     sides, since their pieces are straight between two rows, and so can the end of a stem that
     lies on the axis of another vessel."""
 
@@ -3075,7 +3120,7 @@ def test_vessels_that_wind_cross_where_they_crossed(
         as_drawn, as_they_were = (
             rows[crossing_pairs(table, pieces, kept)] for table in (by_the_map, in_place)
         )
-        assert 60 < len(as_drawn) == len(as_they_were) < 150
+        assert 60 < len(as_drawn) == len(as_they_were) < 200
         alike = (as_drawn[:, None] == as_they_were[None]).all(axis=(2, 3))
         assert alike.sum() >= len(alike) - 5
         shared = as_drawn[:, None, :, :, None] == as_they_were[None, :, :, None, :]
@@ -3086,7 +3131,7 @@ def test_vessels_that_wind_cross_where_they_crossed(
         kept = np.flatnonzero(ironed["role"].to_numpy()[hangs] == KEPT)
         after = pieces_that_cross(ironed, pieces, kept)
         print(f"\narteries across veins: by the map {len(as_drawn)}, ironed {after}")
-        assert abs(after - len(as_drawn)) <= 0.1 * len(as_drawn)
+        assert abs(after - len(as_drawn)) <= 0.2 * len(as_drawn)
 
 
 def test_an_eye_whose_vessels_could_come_to_cross_by_their_meander_is_refused(

@@ -64,6 +64,7 @@ from vivarium_eye_vessels.octa.compose import (
     lost_to_removal,
     noise_gain,
     reflectance,
+    rise_beside_flow,
     static_noise,
     tail_weights,
     zone_fields,
@@ -486,6 +487,157 @@ def test_the_field_of_a_zone_is_correlated_as_the_zone_says(name: str) -> None:
         assert abs(np.corrcoef(fields[number].ravel(), other[number].ravel())[0, 1]) < 0.02
 
 
+def test_a_part_of_the_field_of_a_noise_zone_lies_in_clusters() -> None:
+    """With ``clusters`` of a share c the field of a zone is, before it is taken through the
+    normal distribution, the root of 1 - c times the field that it is without them and the
+    root of c times normal numbers that are evened over the reach of the clusters, those of
+    the key (1, zone) of the noise. The variance is 1 over the scans, so that the law of the
+    noise at an A-scan is what it was; and what lies near to each other is alike by c."""
+    plain = small("plex_3mm")
+    device = with_zones(plain, clusters=((0.1, 80.0), (0.3, 50.0)))
+    made, without = (build_scene(*om.empty_field(1.0), FLAT, one) for one in (device, plain))
+    seed = 77
+
+    fields, before = zone_fields(made, seed), zone_fields(without, seed)
+
+    pitch_um = 1000.0 * device.field_mm / device.a_scans
+    for number, (field, old, zone) in enumerate(zip(fields, before, device.noise)):
+        share, reach_um = zone.clusters
+        drawn = generator(seed, "noise", 1, number).standard_normal((100, 100))
+        evened = ndimage.gaussian_filter(drawn, reach_um / pitch_um, mode="wrap")
+        expected = math.sqrt(1.0 - share) * ndtri(old)
+        expected = expected + math.sqrt(share) * evened / evened.std()
+        assert ndtri(field) == pytest.approx(expected, abs=1e-6)
+    # the law over many scans, and what a neighbourhood has in common
+    many = [ndtri(np.array(zone_fields(made, of_scan))) for of_scan in range(40)]
+    of_all = np.array(many)
+    for number, zone in enumerate(device.noise):
+        numbers = of_all[:, number]
+        assert numbers.mean() == pytest.approx(0.0, abs=0.03)
+        assert numbers.var() == pytest.approx(1.0, abs=0.03)
+        apart = np.mean([(one[:, :-40] * one[:, 40:]).mean() for one in numbers])
+        assert apart == pytest.approx(0.0, abs=0.02)
+        aside = np.mean([(one[:, :-4] * one[:, 4:]).mean() for one in numbers])
+        share, reach_um = zone.clusters
+        alike = math.exp(-((4.0 * pitch_um / reach_um) ** 2) / 4.0)
+        assert aside == pytest.approx(share * alike, abs=0.03)
+
+
+@pytest.mark.parametrize("share, of_rows", [(0.07, 0.93), (0.3, 0.7), (0.55, 0.45)])
+def test_a_field_of_clusters_and_rows_alone_is_a_field(share: float, of_rows: float) -> None:
+    """The two shares may make 1 together, and the last digit of what they leave can lie
+    below 0: the field is then that of the clusters and the rows, a number at every place."""
+    device = with_zones(
+        small("plex_3mm"), clusters=((share, 60.0), (0.0, 0.0)), rows=(of_rows, 0.0)
+    )
+
+    field, _ = zone_fields(build_scene(*om.empty_field(1.0), FLAT, device), 79)
+
+    drawn = generator(79, "noise", 1, 0).standard_normal((100, 100))
+    evened = ndimage.gaussian_filter(drawn, 6.0, mode="wrap")
+    lines = generator(79, "noise", 2, 0).standard_normal((100, 1))
+    expected = math.sqrt(share) * evened / evened.std() + math.sqrt(of_rows) * lines
+    assert ndtri(field) == pytest.approx(expected, abs=1e-6)
+
+
+def test_a_part_of_the_field_of_a_noise_zone_is_common_to_a_row() -> None:
+    """With ``rows`` of a share d every row of the field has the root of d times one normal
+    number, of the key (2, zone) of the noise, in the place of that share of the variance of
+    the rest. So the law of the noise at an A-scan is what it was, two places of one row are
+    alike by d however far apart they lie, and two of one column are not."""
+    plain = small("plex_3mm")
+    device = with_zones(plain, clusters=((0.1, 80.0), (0.0, 0.0)), rows=(0.2, 0.3))
+    made, without = (build_scene(*om.empty_field(1.0), FLAT, one) for one in (device, plain))
+    seed = 78
+
+    fields, before = zone_fields(made, seed), zone_fields(without, seed)
+
+    pitch_um = 1000.0 * device.field_mm / device.a_scans
+    for number, (field, old, zone) in enumerate(zip(fields, before, device.noise)):
+        share, reach_um = zone.clusters
+        expected = math.sqrt(1.0 - share - zone.rows) * ndtri(old)
+        if share:
+            drawn = generator(seed, "noise", 1, number).standard_normal((100, 100))
+            evened = ndimage.gaussian_filter(drawn, reach_um / pitch_um, mode="wrap")
+            expected = expected + math.sqrt(share) * evened / evened.std()
+        of_rows = generator(seed, "noise", 2, number).standard_normal(100)
+        expected = expected + math.sqrt(zone.rows) * of_rows[:, None]
+        assert ndtri(field) == pytest.approx(expected, abs=1e-6)
+    of_all = np.array([ndtri(np.array(zone_fields(made, scan))) for scan in range(60)])
+    for number, zone in enumerate(device.noise):
+        numbers = of_all[:, number]
+        assert numbers.mean() == pytest.approx(0.0, abs=0.03)
+        assert numbers.var() == pytest.approx(1.0, abs=0.03)
+        along = np.mean([(one[:, :-40] * one[:, 40:]).mean() for one in numbers])
+        across = np.mean([(one[:-40] * one[40:]).mean() for one in numbers])
+        assert along == pytest.approx(zone.rows, abs=0.03)
+        assert across == pytest.approx(0.0, abs=0.03)
+
+
+def test_the_field_of_a_noise_zone_is_drawn_out_into_strokes() -> None:
+    """With ``strokes_px`` the field of a zone, after its clusters and its rows, is at every
+    A-scan the largest of twelve means: under a Gaussian of the one sigma along a line and the
+    other across it, the line turned by 15 degrees from one to the next and the field going on
+    at the other edge. Here each mean is a sum over the places about the A-scan. The result has
+    the mean 0 and the spread 1, and the other zone is what it was. Which of the two sigmas
+    stands first makes no difference, as the line turns through half a turn."""
+    mixed = dict(clusters=((0.2, 50.0), (0.0, 0.0)), rows=(0.1, 0.0))
+    device = with_zones(small("plex_3mm"), **mixed)
+    drawn_out = with_zones(device, strokes_px=((3.0, 1.8), (0.0, 0.0)))
+    turned = with_zones(device, strokes_px=((1.8, 3.0), (0.0, 0.0)))
+
+    before, found, other = (
+        zone_fields(build_scene(*om.empty_field(1.0), FLAT, one), 80)
+        for one in (device, drawn_out, turned)
+    )
+
+    field = ndtri(before[0])
+    rows, columns = np.mgrid[-18:19, -18:19].reshape(2, -1)
+    means = []
+    for step in range(12):
+        turn = math.radians(15.0 * step)
+        along = columns * math.cos(turn) + rows * math.sin(turn)
+        across = rows * math.cos(turn) - columns * math.sin(turn)
+        weight = np.exp(-0.5 * ((along / 3.0) ** 2 + (across / 1.8) ** 2))
+        total = np.zeros_like(field)
+        for down, right, share in zip(rows, columns, weight / weight.sum()):
+            total += share * np.roll(field, (-down, -right), axis=(0, 1))
+        means.append(total)
+    largest = np.max(means, axis=0)
+    expected = (largest - largest.mean()) / largest.std()
+    assert ndtri(found[0]) == pytest.approx(expected, abs=1e-6)
+    assert np.array_equal(found[1], before[1])
+    assert ndtri(other[0]) == pytest.approx(ndtri(found[0]), abs=1e-9)
+
+
+def test_strokes_leave_the_law_of_the_noise_nearly_what_it_was() -> None:
+    """The largest of twelve means that are so much alike is nearly a normal number: with
+    the sigmas of ``plex_3mm_matched`` it lies below 1.96 as often as such a number to a third
+    of a per cent, and its pieces above the brightest fifth are longer than those of the same
+    noise without strokes."""
+    device = PRESETS["plex_3mm_matched"]
+    little = preset(
+        "plex_3mm_matched", field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100
+    )
+    plain = with_zones(little, strokes_px=((0.0, 0.0), (0.0, 0.0)))
+    assert device.noise[1].strokes_px == little.noise[1].strokes_px != (0.0, 0.0)
+    made, without = (build_scene(*om.empty_field(1.0), FLAT, one) for one in (little, plain))
+    long, before = (
+        np.array([ndtri(zone_fields(scene, seed)[1]) for seed in range(200)])
+        for scene in (made, without)
+    )
+    assert (long < 1.96).mean() == pytest.approx(0.974, abs=0.003)
+    assert long.mean() == pytest.approx(0.0, abs=1e-3) and long.std() == pytest.approx(1.0)
+
+    def of_the_pieces(numbers: np.ndarray) -> float:
+        """The mean number of A-scans in a piece of the brightest fifth."""
+        bright = numbers > np.quantile(numbers, 0.8)
+        pieces = sum(ndimage.label(one, np.ones((3, 3)))[1] for one in bright)
+        return float(bright.sum() / pieces)
+
+    assert of_the_pieces(long) > 1.5 * of_the_pieces(before)
+
+
 def test_a_noise_that_is_correlated_over_too_many_pixels_is_refused() -> None:
     """The kernel of a filter is as long as its sigma: a correlation over more than 256
     pixels is refused before an array is made, by the name of its number."""
@@ -501,6 +653,15 @@ def test_a_noise_that_is_correlated_over_too_many_pixels_is_refused() -> None:
             r"'angiovue_3mm' has 1000000000000\.0",
         ):
             zone_fields(made, 1)
+    device = with_zones(small(), clusters=((0.0, 0.0), (0.1, 1e12)))
+    with pytest.raises(
+        ValueError, match=r"no more than 256 pixels \(the reach of clusters\)"
+    ):
+        zone_fields(build_scene(*tables, FLAT, device), 1)
+    for sigmas in ((257.0, 0.0), (0.0, 1e12)):
+        device = with_zones(small(), strokes_px=((0.0, 0.0), sigmas))
+        with pytest.raises(ValueError, match=r"no more than 256 pixels \(strokes_px\)"):
+            zone_fields(build_scene(*tables, FLAT, device), 1)
     # 256 pixels are taken, and so is a zone that is not correlated at all
     at_most = with_zones(small(), corr_fast_px=(256.0, 0.0), corr_slow_px=(0.5, 0.0))
     inner, outer = zone_fields(build_scene(*tables, FLAT, at_most), 1)
@@ -545,8 +706,14 @@ def noise_of_a_place(
             quantile = -math.log(2.0 * (1.0 - of_largest))
         else:
             quantile = math.log(2.0 * of_largest)
+        if rule.skew > 0:
+            assert rule.family == "normal"
+            middle = math.exp(rule.skew**2 / 2.0)
+            spread = math.sqrt(math.exp(2.0 * rule.skew**2) - math.exp(rule.skew**2))
+            quantile = (math.exp(rule.skew * quantile) - middle) / spread
         scale = rule.scale * (1.0 + rule.scale_per_um * held)
-        largest = max(largest, rule.offset + scale * quantile)
+        of_thin_tissue = (100.0 / max(held, 10.0)) ** rule.thin_power
+        largest = max(largest, (rule.offset + scale * quantile) * of_thin_tissue)
     return largest
 
 
@@ -594,7 +761,11 @@ def test_the_static_noise_of_a_place_by_the_rule(
     the largest of psi K values, K a straight line in the thickness of the zone and psi
     the share of the zone that lies in the slab; the values have the scale of the zone,
     which with ``scale_per_um`` grows with the tissue of the zone that the slab holds,
-    about its offset; and the slab shows the largest over its zones. Also for a slab
+    about its offset, with a ``skew`` those of a normal zone lean to large ones, as the
+    exponential of a normal number does that is brought to the mean 0 and the spread 1 again,
+    and with a ``thin_power`` they are multiplied by that power of 100 um
+    over that tissue, which counts as 10 um at the least; and the slab shows the largest over
+    its zones. Also for a slab
     that holds a part of a zone, and for one across the bound of the two. Where a zone
     has no thickness, as the inner zone of an AngioVue and of a Triton in the pit, the
     slabs whose rule holds its rule take all of it, its least number of cells, and the
@@ -622,6 +793,8 @@ def test_the_static_noise_of_a_place_by_the_rule(
         dataclasses.replace(device, slabs={**device.slabs, **slabs}),
         scale_per_um=per_um,
         offset=offsets,
+        thin_power=(0.3, 0.6) if per_um[0] > 0 else (0.0, 0.0),
+        skew=(0.35, 0.9) if per_um[0] > 0 and name == "plex_3mm" else (0.0, 0.0),
     )
     if not apart:
         assert tuple(zone.offset for zone in PRESETS[name].noise) == (
@@ -1481,6 +1654,42 @@ def test_what_the_removal_takes_and_leaves_goes_in_proportion_number_by_number()
     assert np.array_equal(grey_of_removal(of_every_size, 0.37, 1.7), 0.37 * over_the_unit)
     for made in (lost_to_removal, grey_of_removal):
         assert made(np.array([1e-300]), 1e-30, 1.0).tolist() == [0.0]
+
+
+def test_by_what_the_noise_beside_flow_is_the_stronger_number_by_number() -> None:
+    """The factor on what the removal leaves of a noise is 1 and a number times the mean of
+    the slab's own flow about the place, in units of V: over an even flow of half a unit 1.75
+    with the number 1.5; about one A-scan with a flow the Gaussian of the reach about it; 1
+    where nothing flows; and 1 everywhere with the number 0. The value at the edge goes on
+    beyond it. A reach over more than 256 A-scans is refused by its name."""
+    even = np.full((30, 40), 1.0)
+    assert rise_beside_flow(even, (1.5, 40.0), 2.0, 10.0) == pytest.approx(
+        np.full((30, 40), 1.75)
+    )
+    one = np.zeros((41, 41))
+    one[20, 20] = 3.0
+    found = rise_beside_flow(one, (2.0, 30.0), 1.5, 10.0)
+    away = np.exp(-0.5 * (np.arange(-20, 21) / 3.0) ** 2) * (np.abs(np.arange(-20, 21)) <= 12)
+    bell = away / away.sum()
+    assert found == pytest.approx(1.0 + 2.0 * 3.0 / 1.5 * np.outer(bell, bell), rel=1e-12)
+    assert found[0, 0] == 1.0 and one.sum() == 3.0
+    assert (rise_beside_flow(one, (0.0, 0.0), 1.5, 10.0) == 1.0).all()
+    with pytest.raises(ValueError, match=r"own flow \(noise_beside_flow\) is 300 A-scans"):
+        rise_beside_flow(one, (1.0, 3000.0), 1.0, 10.0)
+    # a skew is of the normal family alone, whose tail is short enough for it
+    with pytest.raises(ValueError, match="'skew' of a Noise is for the family 'normal'"):
+        dataclasses.replace(PRESETS["triton_3mm"].noise[0], skew=0.2)
+    # a skew that is next to nothing is none
+    device = with_zones(small("plex_3mm"), skew=(1e-300, 1e-9))
+    made, plain = (
+        build_scene(*om.empty_field(1.0), FLAT, one) for one in (device, small("plex_3mm"))
+    )
+    fields = zone_fields(plain, 3)
+    for slab in ("superficial", "deep"):
+        found, expected = (
+            static_noise(one, fields, slab, 1.0, 1.0, 1.0) for one in (made, plain)
+        )
+        assert found == pytest.approx(expected, rel=1e-6)
 
 
 def test_the_gain_of_a_slab_is_a_factor_on_its_own_flow_and_on_nothing_else() -> None:

@@ -176,7 +176,10 @@ The label takes the share of the expected value for the
 expected share. Scans lose less than that in the mean where the vessel above stands above
 V at some A-scans and below it at others, as the plateau of a wide vessel does. Under a
 preset with a ``removal_noise`` the level of the noise there is what the removal leaves of
-it (:func:`~vivarium_eye_vessels.octa.compose.noise_after_removal`), by the same a.
+it (:func:`~vivarium_eye_vessels.octa.compose.noise_after_removal`), by the same a, and
+under one with a ``noise_beside_flow`` that level is multiplied as the noise is
+(:func:`~vivarium_eye_vessels.octa.compose.rise_beside_flow`), by the expected flow of the
+slab about the place before it loses any.
 
 The fourth form is ``removal_grey``, the grey that the removal leaves in such a slab
 (:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`), taken of the same a, times
@@ -1959,7 +1962,11 @@ def _tail_weight(scan: _Scan, slab: str) -> np.ndarray | float:
 
 
 def _level(
-    scan: _Scan, slab: str, grey: np.ndarray | None, above: np.ndarray | None
+    scan: _Scan,
+    slab: str,
+    grey: np.ndarray | None,
+    above: np.ndarray | None,
+    rise: np.ndarray | None,
 ) -> np.ndarray:
     """The level that hides a vessel of a slab at every A-scan, in units of V before
     the display gain: the level of the static noise, and not below one grey level
@@ -1970,7 +1977,8 @@ def _level(
     pixels of the field, None where it stands on none: it lifts a vessel over the black, and
     what it covers of the black hides nothing. ``above`` is the expected value of the cells
     above the slab on the same pixels, where the removal of projections acts on its noise,
-    and else None."""
+    and else None. ``rise`` is by what the flow that the slab is expected to show about a
+    place multiplies the noise there, on the same pixels, and None where it does not."""
     grid, gain = scan.scene.grid, scan.acquisition.display_gain
     shape = (grid.a_scans, grid.a_scans)
     if gain == 0:
@@ -1985,6 +1993,8 @@ def _level(
         if above is not None:
             taken = scan.scene.preset.removal_noise
             noise = compose.noise_after_removal(noise, grid.at_a_scans(above), taken, 1.0)
+        if rise is not None:
+            noise = noise * grid.at_a_scans(rise)
         np.maximum(level, noise, out=level)
     return level
 
@@ -2065,7 +2075,8 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
         preset, acquisition = scan.scene.preset, scan.acquisition
         rule = preset.slabs[name]
         removal = rule.removal and rule.top[0] != _INNER_SURFACE and acquisition.tails > 0
-        removed = left = grey = above_noise = None
+        removed = left = grey = above_noise = rise = None
+        has_tail = False
         if removal:
             weight, above = _tail_weight(scan, name), _expected(scan, ("above", name))
             # a slab without a tail has nothing to be removed: it loses nothing, and no
@@ -2095,12 +2106,16 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
         if rule.removal and preset.foot_grey[0] > 0:
             at_feet = _expected_at_feet(scan, name)
             grey = at_feet if grey is None else grey + at_feet
+        if has_tail and preset.noise_beside_flow[0] > 0:
+            rise = compose.rise_beside_flow(
+                expected, preset.noise_beside_flow, 1.0, scan.scene.grid.fine_um
+            ).astype(np.float32)
         if left is not None:
             expected *= left
         return _OfSlab(
             gain=float(rule.gain),
             expected=expected,
-            level=_level(scan, name, grey, above_noise).astype(np.float32),
+            level=_level(scan, name, grey, above_noise, rise).astype(np.float32),
             removed=removed,
             grey=grey,
             nearest=nearest,

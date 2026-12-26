@@ -426,7 +426,7 @@ PARAMS: dict[str, Any] = dict(
     # mm: a collecting venule begins within this distance of the terminal of its pathway
     collecting_from_terminal=0.26,
     # --- side trees: the drawn vessels under them -----------------------------------------
-    # side_tree_*, line_*, middle_*, crown_* and deep_line_*, deep_edge_*, deep_patch_*: the
+    # side_tree_*, line_*, middle_*, crown_* and deep_line_*, deep_edge_*, *_patch_*: the
     # numbers of a field with side trees, none of which is read while the switch is 0. While it
     # is 1 the three beds are laid in lines: no arm (arms_*), no v3 and no bridges_edge is read,
     # and of the rules of a tip three alone. least_length says where a deeper bed stands; step
@@ -482,14 +482,16 @@ PARAMS: dict[str, Any] = dict(
     # of the wavelength w keeps the share 1 / (1 + (2 pi x this / w)^4) of its height; 0: they
     # keep the corners that the edges of the tissue mesh give them
     side_tree_course_mm=0.12,
-    # um of lumen: the widest vessels that are ironed. Both were set on pictures: between two
-    # branches a larger vessel turns by more than 80 degrees within 0.12 mm as seldom as in
-    # published pictures of 3 mm, where without this it did so two to three times as often; and
-    # with wider ones ironed as well the widest of a picture turn less than those do
+    # um of lumen: the widest vessels that are ironed. A wider one keeps its course, and the
+    # thinner ones that leave it hang on it. Both were set on pictures: between two branches a
+    # larger vessel turns by more than 80 degrees within 0.12 mm as seldom as in published
+    # pictures of 3 mm, where without this it did so two to three times as often; and with
+    # wider ones ironed as well a picture is less like those in the statistics of its
+    # structures of 0.1 to 0.3 mm
     side_tree_course_um=32.0,
     # um of lumen in an eye of average calibre, by that law: a segment of the node table is
     # kept from this lumen on, at every distance from the fovea, in the place of keep_um
-    side_tree_keep_um=25.3,
+    side_tree_keep_um=18.0,
     # mm from axis to axis: an end of a kept vessel goes where it runs into a wider vessel
     # of the other type that is nearer than this; 0: none does
     side_tree_end_apart=0.12,
@@ -750,9 +752,9 @@ PARAMS: dict[str, Any] = dict(
     line_smooth=0.177,
     # degrees: standard deviation by which the directions stray over a long way and over a
     # short one, and mm: the wavelengths of the two
-    line_wander_deg=8.18,
-    line_wander_lengths=(0.50, 1.10),
-    line_wiggle_deg=26.5,
+    line_wander_deg=26.0,
+    line_wander_lengths=(0.25, 0.60),
+    line_wiggle_deg=20.0,
     line_wiggle_lengths=(0.106, 0.234),
     # mm outside the edge of the avascular zone within which lines run along it
     line_edge_mm=0.133,
@@ -826,7 +828,7 @@ PARAMS: dict[str, Any] = dict(
     # mm: two pieces of a line that are together no longer than this become one
     line_piece=0.0125,
     # capillary lumens: a line in the open
-    line_lumen=1.07,
+    line_lumen=1.06,
     # relative: a line is wider by this where it stands on a vessel, and mm beyond the wall
     # over which that fades
     line_foot=0.0816,
@@ -835,14 +837,14 @@ PARAMS: dict[str, Any] = dict(
     line_edge_lumen=0.104,
     line_edge_lumen_mm=0.20,
     # standard deviation of the logarithm of the factor by which the lumens of the lines stray
-    line_lumen_sd=0.224,
+    line_lumen_sd=0.14,
     # mm along a line: the strands of a line, its stretches from junction to junction, share
     # that factor with those before and behind them, by the less the farther off: at this
     # distance by 0.37; 0: every strand has its own. A device of the drawing, chosen because
     # the threads of published pictures keep their brightness from junction to junction
     line_lumen_along=0.14,
     # share of its lumen that a strand has which stands on another line at both ends, a tie
-    line_lumen_tie=0.75,
+    line_lumen_tie=0.85,
     # what that factor is held within, before a tie is made thinner
     line_lumen_held=(0.6, 1.7),
     # mm beyond the wall over which a line comes from the depth of the vessel to that of the
@@ -850,6 +852,13 @@ PARAMS: dict[str, Any] = dict(
     line_sink=0.05,
     # share of the waviness of the tissue that a node of a line takes
     line_waviness=0.21,
+    # standard deviation of the logarithm of the lumens of the superficial bed from place to
+    # place, its lines and its ring among them, and mm: the wavelengths of that. Smoothed over
+    # 0.2 and 0.3 mm the net between the larger vessels of four published pictures of the
+    # superficial slab goes up and down over the field by 0.070 and 0.057 of its mean grey; it
+    # did so by 0.041 and 0.029 in pictures of a model with even lumens
+    superficial_patch_sd=0.12,
+    superficial_patch_lengths=(0.8, 2.0),
     # --- the intermediate and the deep bed in lines ----------------------------------------
     # A number of the lines of the deep bed is deep_line_*, and where there is none of that name
     # it is the line_* of the superficial bed. A number of the lines of the intermediate bed is
@@ -870,7 +879,7 @@ PARAMS: dict[str, Any] = dict(
     # capillary lumens: a line of this bed in the open. Thinner than those of the two other
     # beds, so that the bed shows more faintly in a picture of the deep slab; it is no
     # measurement of its capillaries
-    middle_line_lumen=0.75,
+    middle_line_lumen=0.84,
     # um: the bed goes up and down about its depth by this (standard deviation)
     middle_level_um=7.0,
     # mm: the wavelengths of that
@@ -912,9 +921,9 @@ PARAMS: dict[str, Any] = dict(
     deep_line_smooth=0.113,
     # degrees: standard deviation by which the directions stray over a long way, mm: the
     # wavelengths of that, and degrees: the same over a short way
-    deep_line_wander_deg=19.2,
-    deep_line_wander_lengths=(0.292, 0.65),
-    deep_line_wiggle_deg=17.5,
+    deep_line_wander_deg=26.0,
+    deep_line_wander_lengths=(0.20, 0.45),
+    deep_line_wiggle_deg=10.0,
     # share of the inner edge along which lines run, and weight of the direction round the
     # fovea farther out
     deep_line_edge_level=0.8,
@@ -950,7 +959,7 @@ PARAMS: dict[str, Any] = dict(
     # and in 0.33 to 0.41 in four published pictures
     deep_line_lumen=0.94,
     # standard deviation of the logarithm of the factor by which the lumens of the lines stray
-    deep_line_lumen_sd=0.32,
+    deep_line_lumen_sd=0.25,
     # mm along a line over which its strands share that factor, and share of its lumen that a
     # tie has: in a picture a line that keeps its lumen, with thinner ties, keeps its direction
     # farther along itself, as those of published pictures do. They stand here so that the two

@@ -49,8 +49,8 @@ again on the 30 scans of the training folder.
 number in the place of the randomiser's, and ``parameters(params, preset)`` gives the
 numbers of a scan of a preset. Three presets bring the shape of the motion,
 ``motion_shape``, and ``plex_3mm_matched`` the spread of the black, ``black_shift_sd``: as
-many grey levels under its low white as the spread of the randomiser is under that of
-``plex_3mm``. ``presets.RANDOMISER_EVIDENCE`` says where these numbers come from.
+large a share of its low white as the spread of the randomiser is of that of ``plex_3mm``.
+``presets.RANDOMISER_EVIDENCE`` says where these numbers come from.
 
 **Streams.** ``STREAMS`` numbers the streams of random numbers of the whole instrument,
 and ``generator(seed, stream, *key)`` gives the generator of one. The randomiser has a
@@ -135,7 +135,8 @@ def generator(seed: Any, stream: str, *key: int) -> np.random.Generator:
     It is ``numpy.random.default_rng(numpy.random.SeedSequence([seed, STREAMS[stream],
     *key]))``. ``key`` tells the generators of one stream apart: a random field of the
     acquisition gives the number of its volume and an index (the number of its depth
-    cell plus 1000, the number of its noise zone, or 0), the randomiser gives nothing.
+    cell plus 1000, or 0), one of the static noise 0, 1 (its clusters) or 2 (its rows) and
+    the number of its zone, the randomiser gives nothing.
     A scene (:mod:`~vivarium_eye_vessels.octa.scene`) numbers its depth cells from the
     inner limiting membrane, and a cell above it has a number below 0: with the 1000,
     every cell that can hold a lumen has a key, and none a key that reaches the number

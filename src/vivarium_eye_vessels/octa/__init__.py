@@ -21,20 +21,25 @@ that retina. The package has no Vivarium dependency.
   which a lumen has its looks (``LOOKS_RULES``), a speckle that is correlated along
   depth, a tail whose weight rises with the calibre and a static noise that grows with
   the tissue. Every preset keeps the forms with which its numbers were set, and no form
-  is changed alone. Ten more forms are off unless a preset has them, and only
-  ``plex_3mm_matched`` has: a share of its flow that a slab loses to the removal of
-  projections where a vessel lies above it (``removal_loss``), a faint copy of that
-  vessel that the removal leaves there (``removal_grey``), and a fainter one where the slab
-  shows little flow of its own (``removal_near``), a level that the removal takes from the
-  noise of the slab, which it leaves the rougher (``removal_noise``), a background of its
-  own that such a slab loses in the place of those of the display (``removal_background``), a
+  is changed alone. Sixteen more forms are off unless a preset has them, and only
+  ``plex_3mm_matched`` has: a static noise that comes in clusters (``clusters`` of a zone of
+  the noise), one that a row has in part in common (``rows``), one that is fainter where
+  the zone holds more tissue (``thin_power``), one whose grain is drawn out into short
+  strokes (``strokes_px``) and one that leans to bright values (``skew``), a share of its
+  flow that a slab loses to the removal of projections where a vessel lies above it
+  (``removal_loss``), a faint copy of that vessel that the removal leaves there
+  (``removal_grey``), and a fainter one where the slab shows little flow of its own
+  (``removal_near``), a level that the removal takes from the noise of the slab, which it
+  leaves the rougher (``removal_noise``), a noise that is the stronger where the slab shows
+  more flow about the place (``noise_beside_flow``), a background of its own that such a
+  slab loses in the place of the local one of the display (``removal_background``), a
   soft grey of such a slab about the feet of the venules that rise from it
   (``foot_grey``), a local background of the picture held at a level
   (``background_most`` of a ``Display``), a second background over a wider reach
   (``background_wide``), the gaps of thin vessels in which no red cell passed (a record
   ``Gaps``) and a drift of the eye, which lays every B-scan a little aside of the one
   before it (``drift_um``, ``drift_even`` and ``drift_back`` of a ``Motion``). A form of
-  these ten that is off leaves every array as it is, and has no evidence. ``FORMS`` is
+  these sixteen that is off leaves every array as it is, and has no evidence. ``FORMS`` is
   the one list of the forms, with what each is and the value with which it is off, and
   ``forms_of(preset)`` gives those of a preset. ``looks_gain`` is the expected largest
   of some looks and ``plateau_gain(preset, speckle)`` the unit V of a picture.
@@ -185,8 +190,9 @@ that retina. The package has no Vivarium dependency.
   under a preset with ``removal_loss``, by what the scan shows of the vessels above it,
   ``grey_of_removal`` the grey that is added to the slab under a preset with
   ``removal_grey``, by the same, times ``share_of_own_flow`` under one with
-  ``removal_near``, and ``noise_after_removal`` what one with ``removal_noise`` leaves of the
-  static noise. ``grey_at_feet`` is the soft grey of a preset with
+  ``removal_near``, ``noise_after_removal`` what one with ``removal_noise`` leaves of the
+  static noise, and ``rise_beside_flow`` by what one with ``noise_beside_flow`` multiplies
+  that. ``grey_at_feet`` is the soft grey of a preset with
   ``foot_grey`` about the places at which venules rise from the slab (``Slab.feet``).
 - :mod:`~vivarium_eye_vessels.octa.labels` gives a shot its truth. ``labels(scene, shot,
   slabs, fine, policies)`` returns arrays on the grid of the exported picture, each

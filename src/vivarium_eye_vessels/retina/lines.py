@@ -242,9 +242,9 @@ class Rule:
     lean: float = 1.38  # at a wall, the part along the vessel over the part away from it
     lean_mm: float = 0.0788  # beyond the wall, over which that slant fades
     smooth: float = 0.177  # width of the smoothing of the directions between the vessels
-    wander_deg: float = 8.18  # spread by which the directions stray over a long way
-    wander_lengths: tuple[float, float] = (0.50, 1.10)  # the wavelengths of that
-    wiggle_deg: float = 26.5  # and over a short one
+    wander_deg: float = 26.0  # spread by which the directions stray over a long way
+    wander_lengths: tuple[float, float] = (0.25, 0.60)  # the wavelengths of that
+    wiggle_deg: float = 20.0  # and over a short one
     wiggle_lengths: tuple[float, float] = (0.106, 0.234)  # the wavelengths of that
     edge_mm: float = 0.133  # outside the inner edge, within which lines follow it
     edge_level: float = 0.75  # share of the edge that has such lines
@@ -283,15 +283,15 @@ class Rule:
     ease: float = 0.2  # share of that way, in a round
     piece: float = 0.0125  # two pieces that are together no longer than this become one
     # --- lumens, depth and waviness
-    lumen: float = 1.07  # capillary lumens: a line in the open
+    lumen: float = 1.06  # capillary lumens: a line in the open
     foot: float = 0.0816  # so much more where it stands on a vessel, relative
     foot_mm: float = 0.055  # beyond the wall, over which that fades
     edge_lumen: float = 0.104  # so much more at the inner edge, relative; below 0 less
     edge_lumen_mm: float = 0.20  # outside the edge, over which that fades
-    lumen_sd: float = 0.224  # spread of the logarithm of the lumen from line to line
+    lumen_sd: float = 0.14  # spread of the logarithm of the lumen from line to line
     lumen_held: tuple[float, float] = (0.6, 1.7)  # that factor is held between these
     lumen_along: float = 0.14  # mm along a line over which its strands share that factor
-    lumen_tie: float = 0.75  # of its lumen has a strand that stands on a line at both ends
+    lumen_tie: float = 0.85  # of its lumen has a strand that stands on a line at both ends
     sink: float = 0.05  # beyond a wall, from the axis of the vessel to the depth of the bed
     waviness: float = 0.21  # share of the waviness of the tissue that a node takes
 

@@ -191,9 +191,9 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
 - **Calibers and courses of the vessels**: the section ``retinal_vasculature.geometry``, with 42
   parameters, for example ``twig`` (flow and lumen diameter of the thinnest vessel that a fundus
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
-- **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (78
+- **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (79
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (419 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (421 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table, and the side trees, the
   crowns and the lines of the other kind of field). The growth of the eye reads neither; they take
   effect where ``vessel_network_observer.capillary_fields`` lists a field.
@@ -295,7 +295,7 @@ the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avas
 capillaries, where each bed lies and how much of it is asked for, and the depth of a drawn
 vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the pressures of
 a network), ``interchange`` (the files of a network and the rules that make a network of them),
-``bed_params`` (the 419 parameters of the beds), ``wiring`` (what a field draws of the node table,
+``bed_params`` (the 421 parameters of the beds), ``wiring`` (what a field draws of the node table,
 and which beds the end of a tree feeds or drains), ``fields`` (what the beds read of an eye in one
 box), ``beds`` (the growth of one bed), ``side_trees`` (the side trees of the drawn vessels of an
 eye), ``crowns`` (the small venule trees by which a deep bed in lines drains), ``lines`` (a bed in
@@ -340,12 +340,13 @@ the truth in depth, in the directory ``scans``. The numbers of that preset and t
 side trees were chosen together, outside the package, so that pictures of the superficial and
 of the deep slab come near to published ones of a PLEX Elite 9000, five of the superficial and
 four of the deep slab. Readers that were AI vision models, not graders and not
-ophthalmologists, said of ten to thirteen pictures side by side which are real, in the last
+ophthalmologists, said of pictures side by side which are real, in the last
 tests of nine eyes whose dark middle is as large in the deep slab as in those pictures, as
-about one eye in five has it. Eight pictures of the model beside four published ones they told
-from them nearly every time, and in the deep slab every time. A single one among the four was
-picked out by two of eight readers in the superficial slab, where chance gives 1.6, and by seven
-of eight in the deep one. No reader has seen other fields (`docs/validation.md
+about one eye in five has it. A single picture of the model among the four published ones was
+held the least real by 3 of 16 readers in the superficial slab, one of them in a tie, and by 4 of
+16 in the deep one, where chance gives 3.2; eight pictures of an earlier version beside the four
+were told from them nearly every time, and nobody has seen several of the present numbers beside
+such pictures. No reader has seen other fields (`docs/validation.md
 <docs/validation.md>`__, section 7.9). Of the other presets, one was measured against the
 scans of a public set as it stands (section 7.8 there), and none is fitted; no rule of a label
 is calibrated. No command and no test of the package repeats either comparison. What is there,
@@ -353,9 +354,9 @@ in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
 
 - ``octa.presets``: seven presets, each a device as numbers with the source of every number
   (``EVIDENCE``): AngioVue, Triton and PLEX Elite, each at 3 and at 6 mm, and
-  ``plex_3mm_matched``, the PLEX Elite at 3 mm with 40 numbers set anew outside the package,
-  most of them by searches against published pictures, and with ten rules of the chain on that
-  are off in the others, among them a drift of the eye from one line of a scan to the next and
+  ``plex_3mm_matched``, the PLEX Elite at 3 mm with 48 numbers set anew outside the package,
+  most of them by searches against published pictures, and with sixteen rules of the chain on
+  that are off in the others, among them a drift of the eye from one line of a scan to the next and
   a deep slab whose vessels are dimmer where the scan shows a vessel above them
   (`docs/model.md <docs/model.md>`__, sections 13.3 and 13.5). **No preset is fitted on a set
   of scans**: the numbers are published values, assumptions and start values. Three of the
@@ -457,8 +458,8 @@ An eye that the command grows is scanned without a solved flow, so that every ve
 full signal, and ``--flow`` is for networks that are given. The data set says which of its
 scenes have a network with side trees, in the column ``side_trees`` of its scans and in its
 README, with what is known of such networks and of pictures of them. One eye (``octa_dataset
-scans --eyes 12``) took 146 seconds, 114 of them for its network, and 0.8 GB on a four-core
-machine that other jobs shared, and wrote 18.2 MB.
+scans --eyes 12``) took 150 seconds, 119 of them for its network, and 0.7 GB on a four-core
+machine that other jobs shared, and wrote 18.3 MB.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
 what it assumes, and `docs/validation.md <docs/validation.md>`__, section 7, how it is tested.
@@ -547,13 +548,11 @@ number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 No human grader has judged the capillary beds. The beds **with side trees** were chosen
 against published OCT angiograms, five of the superficial and four of the deep slab, and what
 AI vision models said of their pictures is told above (`An OCTA instrument: what is there`_).
-What readers name against a deep picture is the grain of its dark middle, which lies evenly up
-to the rim, fine vessels that run side by side at one distance and seldom join, places where
-vessels gather that are all alike, and bright pieces that end bluntly at the rim. Against a
-superficial one they name vessels of middle width that keep their width, run from one larger
-vessel to the next and close rings, a fine net of short pieces that does not follow from the
-vessels beside it, a round smooth rim of the dark middle with an even grain up to it, and wide
-vessels in flat white. The capillaries of one bed, the intermediate one, are thinner than those of the
+What readers name against a deep picture is that its lines have one width and one brightness out
+to the corners, the grain of its dark middle, which lies evenly up to the rim, a black ground
+between the lines, and places where vessels gather like a star. Against a superficial one they
+name a nearly round, smooth rim of the dark middle, a fine net that is equally fine and bright
+everywhere, and vessels of middle width that keep one width and close loops. The capillaries of one bed, the intermediate one, are thinner than those of the
 others, for the sake of the pictures. Beds **without side trees** were measured on networks:
 fields of eight eyes, row by row, and some rows read outside their tolerance. A field draws
 fewer arterioles and venules than graders label on angiograms (2.7 mm of labelled vessel per
@@ -671,7 +670,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5812
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5861
 tests are skipped and the others pass. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field

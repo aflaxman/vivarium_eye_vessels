@@ -204,7 +204,7 @@ THE_TABLE = """
     side_tree_eddy_within 2.6
     side_tree_course_mm 0.12
     side_tree_course_um 32.0
-    side_tree_keep_um 25.3
+    side_tree_keep_um 18.0
     side_tree_end_apart 0.12
     side_tree_end_turn_deg 48.0
     side_tree_end_leave_deg 125.0
@@ -325,9 +325,9 @@ THE_TABLE = """
     line_lean 1.38
     line_lean_mm 0.0788
     line_smooth 0.177
-    line_wander_deg 8.18
-    line_wander_lengths 0.5 1.1
-    line_wiggle_deg 26.5
+    line_wander_deg 26.0
+    line_wander_lengths 0.25 0.6
+    line_wiggle_deg 20.0
     line_wiggle_lengths 0.106 0.234
     line_edge_mm 0.133
     line_edge_level 0.75
@@ -359,24 +359,26 @@ THE_TABLE = """
     line_ease_rounds 30
     line_ease 0.2
     line_piece 0.0125
-    line_lumen 1.07
+    line_lumen 1.06
     line_foot 0.0816
     line_foot_mm 0.055
     line_edge_lumen 0.104
     line_edge_lumen_mm 0.2
-    line_lumen_sd 0.224
+    line_lumen_sd 0.14
     line_lumen_held 0.6 1.7
     line_lumen_along 0.14
-    line_lumen_tie 0.75
+    line_lumen_tie 0.85
     line_sink 0.05
     line_waviness 0.21
+    superficial_patch_sd 0.12
+    superficial_patch_lengths 0.8 2.0
 
     middle_line_amount 0.95
     middle_line_edge_level 0.2
     middle_line_lean 1.0
     middle_line_dive_every 0.0
     middle_line_gap 0.0
-    middle_line_lumen 0.75
+    middle_line_lumen 0.84
     middle_level_um 7.0
     middle_level_lengths 0.15 0.45
     middle_patch_sd 0.1
@@ -396,9 +398,9 @@ THE_TABLE = """
     deep_line_sight 0.9
     deep_line_lean 1.16
     deep_line_smooth 0.113
-    deep_line_wander_deg 19.2
-    deep_line_wander_lengths 0.292 0.65
-    deep_line_wiggle_deg 17.5
+    deep_line_wander_deg 26.0
+    deep_line_wander_lengths 0.20 0.45
+    deep_line_wiggle_deg 10.0
     deep_line_edge_level 0.8
     deep_line_edge_calm 0.0
     deep_line_around 0.6
@@ -412,7 +414,7 @@ THE_TABLE = """
     deep_line_edge_lumen 0.0
     deep_line_edge_lumen_mm 0.085
     deep_line_lumen 0.94
-    deep_line_lumen_sd 0.32
+    deep_line_lumen_sd 0.25
     deep_line_lumen_held 0.45 1.8
     deep_line_lumen_along 0.3
     deep_line_lumen_tie 0.7
@@ -489,6 +491,7 @@ OF_THE_FIELD_WITH_SIDE_TREES = """
     side_tree_waviness side_tree_pull_um side_tree_pull_mm side_tree_ring_lumen
     side_tree_ring_farther side_tree_ring_broken
 """.split()
+OF_THE_SUPERFICIAL_BED_IN_LINES = ["superficial_patch_sd", "superficial_patch_lengths"]
 OF_THE_DEEPER_BEDS_IN_LINES = """
     middle_level_um middle_level_lengths middle_patch_sd middle_patch_lengths
     middle_patch_lumens middle_edge_farther deep_edge_farther deep_edge_wide deep_edge_rough
@@ -571,7 +574,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 419
+    assert len(defaults) == 421
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -642,7 +645,8 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
 def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     """Entries between the plan of an eye and the bed of the nerve fibre layer, in one
     run: the switch, the 24 numbers of the drawn vessels under side trees, those of the
-    rule of the trees, those of the superficial bed in lines, those in which the
+    rule of the trees, those of the superficial bed in lines with the two by which its lumens
+    go up and down from place to place, those in which the
     intermediate and the deep bed in lines differ from it, those of the crowns, and the
     share of their lumens that the vessels between the beds have. The three rules know no
     parameters, and their numbers stand here a second time: every
@@ -654,7 +658,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     part = names[first:last]
     assert names[first - 1] == "collecting_from_terminal"
     prefixes = ("side_tree", "line_", "middle_", "deep_line_", "deep_edge_", "deep_patch_")
-    prefixes += ("crown_", "pathway_lumen")
+    prefixes += ("superficial_patch_", "crown_", "pathway_lumen")
     assert [name for name in names if name.startswith(prefixes)] == part
     assert part[1:25] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
     apart = {*OF_THE_VESSELS_BETWEEN_SIDE_TREES, *OF_THE_FIELD_WITH_SIDE_TREES}
@@ -672,7 +676,10 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
             assert bed_params.PARAMS[name] == value, name
             assert type(bed_params.PARAMS[name]) is type(value), name
     of_the_deeper_beds = [n for n in part if n.startswith(("middle_", "deep_"))]
-    assert len(part) == 1 + 24 + 6 + 79 + 68 + len(of_the_deeper_beds) + 23 + 2
+    assert [
+        n for n in part if n.startswith("superficial_")
+    ] == OF_THE_SUPERFICIAL_BED_IN_LINES
+    assert len(part) == 1 + 24 + 6 + 79 + 68 + 2 + len(of_the_deeper_beds) + 23 + 2
 
 
 def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_again() -> None:
@@ -926,6 +933,7 @@ def test_a_pair_of_a_count_and_a_length_is_checked_entry_by_entry() -> None:
         ("side_tree_meander_lengths", 0.28),
         ("line_lumen_held", 1.35),
         ("deep_patch_lengths", 0.36),
+        ("superficial_patch_lengths", 0.8),
         ("crown_arms", 8),
         ("crown_fork", (0.3, 0.5, 0.7)),
     ],

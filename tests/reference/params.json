@@ -569,6 +569,11 @@
  ],
  "line_sink": 0.05,
  "line_waviness": 0.435,
+ "superficial_patch_sd": 0.0,
+ "superficial_patch_lengths": [
+  0.8,
+  2.0
+ ],
  "middle_line_amount": 1.16,
  "middle_line_edge_level": 0.2,
  "middle_line_lean": 1.0,

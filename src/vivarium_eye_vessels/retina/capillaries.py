@@ -204,7 +204,7 @@ follows, or below three times ``side_tree_pull_mm`` and 0.067 mm, from as far as
 branch can say where a vessel lies; and a number of the drawn vessels, of the trees, of their
 corners, of the lines of a bed, of the crowns or of the terminal ring with which nothing can
 be laid (``side_tree_*``, ``line_*``, ``middle_*``, ``deep_line_*``, ``deep_edge_*``,
-``deep_patch_*``, ``crown_*``). Two things are refused only where the plan or the field is
+``*_patch_*``, ``crown_*``). Two things are refused only where the plan or the field is
 made, which :func:`check_field` cannot do: a meander by which the drawn vessels of this eye
 could come to cross (``side_tree_meander_um``), and a plan that keeps the side trees of
 another fine mesh than the growth state has. What a field refuses of its parameters alone,
@@ -358,13 +358,14 @@ _CROWNS_FROM_THE_EDGE = 0.01
 # The directions of the lines of a bed are smoothed over a width (``line_smooth``): what lies
 # farther from a line than so many of them has less than a billionth of a say in its direction.
 _SMOOTHED_FROM = 6.5
-# The noises of the two deeper beds in lines, by their numbers in a stream that holds others:
+# The noises of the beds in lines, by their numbers in a stream that holds others:
 # in ``edge`` that of the inner edge of the lines of the deep bed, behind those of the two
-# deeper beds that are grown; in ``patch`` those of the lumens of the deep and of the
-# intermediate bed, behind those of the lengths that are asked of the three beds; in
-# ``levels`` that of the depth of the intermediate bed.
+# deeper beds that are grown; in ``patch`` those of the lumens of the deep, of the
+# intermediate and of the superficial bed, behind those of the lengths that are asked of the
+# three beds; in ``levels`` that of the depth of the intermediate bed.
 _EDGE_OF_THE_DEEP_LINES = 2
 _LUMENS_OF_THE_DEEP_LINES, _LUMENS_OF_THE_MIDDLE_LINES = 3, 4
+_LUMENS_OF_THE_SUPERFICIAL_LINES = 5
 _LEVELS_OF_THE_LINES = 0
 # A branch draws the vessel that it leaves to its side (``side_tree_pull_um``): whole from the
 # first of these shares of the lumen of that vessel on, and by the less from the second on,
@@ -840,6 +841,12 @@ def _numbers_of_the_beds_in_lines(p: dict[str, Any]) -> None:
         ),
         two_lengths("middle_level_lengths"),
         (
+            "superficial_patch_sd",
+            0.0 <= p["superficial_patch_sd"] <= most,
+            f"a spread from 0 to {most:g}",
+        ),
+        two_lengths("superficial_patch_lengths"),
+        (
             "middle_patch_sd",
             0.0 <= p["middle_patch_sd"] <= most,
             f"a spread from 0 to {most:g}",
@@ -981,7 +988,7 @@ def check_parameters(params: dict[str, Any] | None) -> None:
     what a corner of a vessel or the lumen of a line reads, and a number of the drawn vessels,
     of the trees, of their corners, of the lines of a bed, of the crowns or of the terminal
     ring with which nothing can be laid (``side_tree_*``, ``line_*``, ``middle_*``,
-    ``deep_line_*``, ``deep_edge_*``, ``deep_patch_*``, ``crown_*``).
+    ``deep_line_*``, ``deep_edge_*``, ``*_patch_*``, ``crown_*``).
 
     What only a build finds is not known here, because it takes the eye or the field
     to find it: a field that does not lie on the fine mesh of its eye, which
@@ -1907,6 +1914,13 @@ def _banks_of_the_lines(
     )
 
 
+def _wider_from_place_to_place(bed: beds.Bed, wider: beds.Field) -> beds.Bed:
+    """A bed in lines with the lumen of every piece multiplied by the number that ``wider``
+    gives its middle."""
+    middle = (0.5 * (of[bed.a] + of[bed.b]) for of in (bed.x, bed.y))
+    return dataclasses.replace(bed, radius=bed.radius * wider(*middle))
+
+
 def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
     """The superficial bed laid in lines between the side trees of the eye
     (:mod:`~vivarium_eye_vessels.retina.lines`). ``standing`` are the places of a grown
@@ -1914,8 +1928,10 @@ def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
 
     The bed is asked its length as the fields give it and has the depth of the layer model:
     it is not lowered under the drawn vessels, whose walls its lines meet. No line stands
-    within 1.03 disc radii of the centre of the disc."""
-    of_box = _made(build.fields)
+    within 1.03 disc radii of the centre of the disc. Its vessels are wider and narrower from
+    place to place, by a factor whose logarithm is a noise of the tissue of
+    ``superficial_patch_sd``."""
+    of_box, p = _made(build.fields), build.params
     banks, at = _banks_of_the_lines(build, standing)
     bed = lines.lay(
         build.key,
@@ -1931,6 +1947,11 @@ def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
         outside=_outside_the_edge(build, _SUPERFICIAL),
         can_dive=_stands(build, _INTERMEDIATE),
         warp=of_box.warp_share,
+    )
+    lengths = p["superficial_patch_lengths"]
+    patch = _wave(build, "patch", lengths, _LUMENS_OF_THE_SUPERFICIAL_LINES)
+    bed = _wider_from_place_to_place(
+        bed, lambda x, y: np.exp(p["superficial_patch_sd"] * patch(x, y))
     )
     _write_bed(build, _SUPERFICIAL, at, bed)
     _made(build.side_trees).of_beds[_LINES_OF[_SUPERFICIAL]] = dict(bed.counts)
@@ -2132,8 +2153,7 @@ def _deeper_bed_in_lines(
         beyond=beyond,
     )
     if wider is not None:
-        middle = (0.5 * (of[bed.a] + of[bed.b]) for of in (bed.x, bed.y))
-        bed = dataclasses.replace(bed, radius=bed.radius * wider(*middle))
+        bed = _wider_from_place_to_place(bed, wider)
     _write_bed(build, label, standing, bed)
     _capillaries_of_tips(build, label, tree, above)
     _made(build.side_trees).of_beds[_LINES_OF[label]] = dict(bed.counts)

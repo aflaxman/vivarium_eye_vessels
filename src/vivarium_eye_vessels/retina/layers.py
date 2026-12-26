@@ -34,7 +34,9 @@ and whoever asks for the layers of a field has to hold the field against them.
 (``opl``), which together are the inner retina, and the outer retina (``outer``) from
 there to Bruch's membrane. The four layers of cells and synapses rise out of the pit to a
 bump on its rim and fall to a plateau that thins towards the periphery. The pit is as
-wide and as oval as the zone that the vessels of the eye keep free. The nerve fibre layer
+wide and as oval as the zone that the vessels of the eye keep free, and beside that longer
+along the horizontal through the fovea than along the vertical by ``pit_oval``, which the
+avascular zone below does not follow. The nerve fibre layer
 is thickest in two bundles above and below the disc, which lean to the temporal side with
 distance, and thins along them. Inside the outer retina four more surfaces are given for
 an instrument that cuts slabs between them (``BOUNDARIES``); the beds do not read them,
@@ -179,6 +181,8 @@ _RISE = {1: "rise_svp", 2: "rise_icp", 3: "rise_dcp"}
 _PLANAR_BEDS = tuple(_RISE)
 _LENGTH = {0: "length_nfl", 1: "length_svp", 2: "length_icp", 3: "length_dcp"}
 _FALL = {1: "svp_fall", 3: "dcp_fall"}
+# An oval pit is no wider than three times its height, and no higher than that times its width.
+_MOST_OVAL = 0.5
 # The line about the fovea on which the inner retina has a given thickness is looked for
 # out to this distance, mm, by halving the interval this many times (to 1e-10 mm).
 _ZONE_SEARCH = 1.2
@@ -209,6 +213,11 @@ LAYER_PARAMS: dict[str, Any] = dict(
     # mm: beyond this distance from the fovea the size of the pit no longer scales the
     # layers
     pit_scale_reach=1.0,
+    # by how much the pit is longer along the horizontal through the fovea than along the
+    # vertical, beyond the zone that the engine keeps free: its radial scale in the direction t
+    # from the fovea, 0 being the horizontal, is multiplied by 1 + this times cos 2t; 0: by
+    # nothing. The avascular zone is that of the pit without this
+    pit_oval=0.0,
     # mm: how far the inner layers that a small pit keeps at its centre reach
     pit_floor_reach=0.33,
     # --- nerve fibre layer ----------------------------------------------------------------
@@ -430,8 +439,13 @@ LAYER_PARAMS: dict[str, Any] = dict(
 # avascular zone, and the two deeper beds begin farther out, the intermediate one at its own
 # depth and not on the sheet of the superficial one; and the outline of the zone is half as
 # ragged: along it the vessels of published pictures of the superficial slab run in long
-# threads.
+# threads. And the pit is longer along the horizontal, but not the avascular zone: the dark
+# middle of four published pictures of the deep slab is 1.31 times as wide as high (from its
+# second moments) and that of the superficial slab 1.05 times; of nine pictures of the model
+# that of the deep slab is so 1.25 times, and 1.09 times without this, and that of the
+# superficial slab 1.13 times.
 SIDE_TREE_LAYERS: dict[str, Any] = {
+    "pit_oval": 0.09,
     "ring_wobble": (0.045, 0.10, 0.40),
     "sheet_level": 1.0,
     "rise_svp": (0.69, 60.0, 0.0),
@@ -465,9 +479,10 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     an error: it would otherwise make the
     retina of the defaults without a word. So is a value of another kind than its
     default (text, true or false, a list for a number, a number that is not finite) and
-    a list of another length than its default has. Three values are held to what they
-    mean: the distances of ``svp_fall`` and ``dcp_fall`` ascend, ``zone_cap`` is above 0
-    and ``sheet_level`` is a share from 0 to 1. Every value comes back as a number or as
+    a list of another length than its default has. Four values are held to what they
+    mean: the distances of ``svp_fall`` and ``dcp_fall`` ascend, ``zone_cap`` is above 0,
+    ``sheet_level`` is a share from 0 to 1 and ``pit_oval`` makes the pit at the most three
+    times as wide as high, or as high as wide. Every value comes back as a number or as
     a tuple of numbers, whatever kind of whole number, list or array it was given as.
     """
     if params is not None and not isinstance(params, Mapping):
@@ -509,6 +524,11 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
         raise ValueError(
             "Parameter 'sheet_level' of the layer model is a share from 0 to 1, like "
             f"{LAYER_PARAMS['sheet_level']}; got {merged['sheet_level']}."
+        )
+    if not abs(merged["pit_oval"]) <= _MOST_OVAL:
+        raise ValueError(
+            f"Parameter 'pit_oval' of the layer model is a number from -{_MOST_OVAL:g} to "
+            f"{_MOST_OVAL:g}, like {SIDE_TREE_LAYERS['pit_oval']}; got {merged['pit_oval']}."
         )
     return merged
 
@@ -747,14 +767,16 @@ class Layers:
             )
 
     # ------------------------------------------------------------------ the layers
-    def _pit_scale(self, theta: np.ndarray, r: np.ndarray) -> np.ndarray:
+    def _pit_scale(self, theta: np.ndarray, r: np.ndarray, oval: bool) -> np.ndarray:
         """Factor on the radial scale of the pit in the direction ``theta`` at the
         distance ``r`` from the fovea: at the centre the pit is as wide and as oval as
         the zone that the vessels keep free, times the trait of the eye; beyond the
-        rim the factor is 1."""
+        rim that factor is 1. With ``oval`` the pit is longer along the horizontal by
+        ``pit_oval`` at every distance."""
         zone = plexus.avascular_zone_radius(self.anat, theta)
         centre = self.traits["pit_width"] * zone / self._engine["faz_radius"]
-        return 1.0 + (centre - 1.0) * np.exp(-((r / self.params["pit_scale_reach"]) ** 2))
+        near = 1.0 + (centre - 1.0) * np.exp(-((r / self.params["pit_scale_reach"]) ** 2))
+        return near * (1.0 + self.params["pit_oval"] * np.cos(2.0 * theta)) if oval else near
 
     def _nerve_fibre_layer(
         self, x: np.ndarray, y: np.ndarray, r: np.ndarray, pit: np.ndarray
@@ -794,12 +816,15 @@ class Layers:
         thickness = np.maximum(thickness, p["nfl_floor"]) * built
         return _UM * traits["nfl_scale"] * thickness
 
-    def _thickness(self, x: np.ndarray, y: np.ndarray) -> dict[str, np.ndarray]:
-        """Thickness of every layer at places, mm, by the names of ``LAYER_NAMES``."""
+    def _thickness(
+        self, x: np.ndarray, y: np.ndarray, oval: bool = True
+    ) -> dict[str, np.ndarray]:
+        """Thickness of every layer at places, mm, by the names of ``LAYER_NAMES``; without
+        ``oval`` that of the same retina with a ``pit_oval`` of 0."""
         p, traits = self.params, self.traits
         r = np.hypot(x, y)
         theta = np.arctan2(y, x)
-        pit = self._pit_scale(theta, r)
+        pit = self._pit_scale(theta, r, oval)
         layers = {"nfl": self._nerve_fibre_layer(x, y, r, pit)}
         kept = traits["pit_floor"] * np.exp(-((r / (p["pit_floor_reach"] * pit)) ** 2))
         for name in _MACULAR_LAYERS:
@@ -841,9 +866,10 @@ class Layers:
         surfaces["z_rpe"] = surfaces["z_bm"] - p["rpe_share"] * elm_to_bm
         return {name: surfaces[name] for name in BOUNDARIES}
 
-    def _inner(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        """Thickness of the inner retina at places, mm."""
-        layers = self._thickness(x, y)
+    def _inner(self, x: np.ndarray, y: np.ndarray, oval: bool = True) -> np.ndarray:
+        """Thickness of the inner retina at places, mm; without ``oval`` as
+        :meth:`_thickness` has it."""
+        layers = self._thickness(x, y, oval)
         return self._boundaries(x, y, layers)["z_opl_onl"]
 
     @whatever_numpy_reports
@@ -906,18 +932,23 @@ class Layers:
     ) -> np.ndarray:
         """Distance from the fovea, mm, at which the inner retina has the thickness
         ``thickness_um`` in the directions ``theta``; with ``capped`` never beyond the
-        share ``zone_cap`` of the zone that the vessels of the engine keep free."""
+        share ``zone_cap`` of the zone that the vessels of the engine keep free, and with a
+        pit that ``pit_oval`` has not made oval. That draws a line that is not capped inwards
+        on two sides, but never into the avascular zone."""
         target = _UM * np.asarray(thickness_um, dtype=float)
         cosine, sine = np.cos(theta), np.sin(theta)
         nearer, farther = np.zeros_like(theta), np.full_like(theta, _ZONE_SEARCH)
         for _ in range(_HALVINGS):
             middle = 0.5 * (nearer + farther)
-            thinner = self._inner(middle * cosine, middle * sine) < target
+            thinner = self._inner(middle * cosine, middle * sine, oval=not capped) < target
             nearer = np.where(thinner, middle, nearer)
             farther = np.where(thinner, farther, middle)
         radius = 0.5 * (nearer + farther)
-        if not capped:
+        if not capped and not self.params["pit_oval"]:
             return radius
+        if not capped:
+            of_the_zone = np.minimum(thickness_um, self.traits["t_crit"])
+            return np.maximum(radius, self._contour(theta, of_the_zone, capped=True))
         planned = plexus.avascular_zone_radius(self.anat, theta)
         return np.minimum(radius, self.params["zone_cap"] * planned)
 
@@ -980,8 +1011,10 @@ class Layers:
 
         With ``extra_um`` 0 it is the smooth contour of the avascular zone of the
         capillaries. That contour, and any line inside it, never leaves the share
-        ``zone_cap`` of the zone that the vessels of the engine keep free; the lines
-        outside it, at which the intermediate and the deep bed begin, are not held.
+        ``zone_cap`` of the zone that the vessels of the engine keep free, and lies where the
+        inner retina of the same eye with a ``pit_oval`` of 0 has that thickness; the lines
+        outside it, at which the intermediate and the deep bed begin, are not held within that
+        share and take the retina as it is, but never lie within the contour of the zone.
 
         The line is looked for within 1.2 mm of the fovea. Where there is none the
         radius is NaN: in an eye whose inner retina is thicker than that at the fovea

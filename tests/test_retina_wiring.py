@@ -1344,7 +1344,7 @@ def test_the_layers_of_an_eye_follow_what_is_asked_of_its_beds(
     asked = {"side_trees": 1}
     own = {"sheet_level": LAYER_PARAMS["sheet_level"], "cover": 7.0}
     over_them = {**SIDE_TREE_LAYERS, **own}
-    assert len(over_them) == 7 and SIDE_TREE_LAYERS["sheet_level"] == 1.0
+    assert len(over_them) == 8 and SIDE_TREE_LAYERS["sheet_level"] == 1.0
     before = copy.deepcopy(SIDE_TREE_LAYERS), dict(own)
 
     def described(overrides: dict[str, Any] | None) -> dict[str, Any]:

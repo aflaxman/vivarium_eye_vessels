@@ -604,6 +604,12 @@ def test_a_filter_whose_kernel_would_take_memory_without_bound_is_refused() -> N
             r"'noise\.1\.corr_slow_px' of",
         ),
         (
+            tables,
+            noisy(small(), 1, clusters=(0.1, 2570.0)),
+            NOISY,
+            r"'noise\.1\.clusters' of",
+        ),
+        (
             wide_margin,
             small(beam_fwhm_um=257.5 * FWHM_PER_SIGMA * fine_um, scan_duty=0.0),
             QUIET,
@@ -744,6 +750,7 @@ def test_the_check_of_a_scan_refuses_what_the_acquisition_refuses_in_its_words(
         (few, small(smooth_px=1000.0), 1, NOISY, None),
         (few, shown(device, local_background=(0.3, 1e12)), 1, QUIET, None),
         (few, noisy(device, 1, corr_slow_px=257.0), 1, NOISY, None),
+        (few, noisy(device, 0, clusters=(0.1, 2570.0)), 1, NOISY, None),
         (
             wide_margin,
             small(beam_fwhm_um=257.5 * FWHM_PER_SIGMA * 2.5, scan_duty=0.0),
@@ -4210,7 +4217,10 @@ def test_the_display_is_monotone_and_has_the_grey_levels_of_the_device() -> None
     for device in PRESETS.values():
         display = device.display
         white = 1.3 if display.white_percentile is not None else display.white
-        levels_v = display.black + (white - display.black) * np.linspace(-0.2, 1.6, 2001)
+        # at equal steps of grey, so that a gamma below 1 passes over no level near the black
+        steps = np.linspace(-0.2, 1.6, 2001)
+        of_range = np.sign(steps) * np.abs(steps) ** (1.0 / display.gamma)
+        levels_v = display.black + (white - display.black) * of_range
         grey = grey_levels(levels_v, display.black, white, display.gamma, display.levels)
 
         assert grey.dtype == np.uint8 and (np.diff(grey.astype(int)) >= 0).all()
@@ -4772,7 +4782,12 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     assert written["preset_changes"]["slabs"]["deep"]["top"] == ["IPL_INL", -9.0]
     nothing = [0.0, 0.0]
     pairs = ("scale_per_um", "background_wide", "removal_near", "removal_noise")
-    as_lists = dict.fromkeys((*pairs, "removal_background", "foot_grey"), nothing)
+    more = ("removal_background", "foot_grey", "rows", "thin_power")
+    others = ("noise_beside_flow", "skew")
+    as_lists = {
+        **dict.fromkeys((*pairs, *more, *others), nothing),
+        **dict.fromkeys(("clusters", "strokes_px"), [nothing, nothing]),
+    }
     assert written["forms"] == {**record["forms"], **as_lists}
     # a preset with other forms says so in both places
     noise = device.noise
@@ -4811,8 +4826,8 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     )
     renamed = dataclasses.replace(small(), name="bench")
     of_renamed = acquire(build_scene(*eye, FLAT, renamed), 1, QUIET, ["deep"]).record
-    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 39
-    assert len(dataclasses.fields(Preset)) == 39
+    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 40
+    assert len(dataclasses.fields(Preset)) == 40
     # one volume, one entry
     assert (
         len(acquire(build_scene(*eye, FLAT, small("triton_3mm")), 1, QUIET).record["volumes"])

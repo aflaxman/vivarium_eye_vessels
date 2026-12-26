@@ -48,6 +48,7 @@
   0.2
  ],
  "pit_scale_reach": 1.0,
+ "pit_oval": 0.0,
  "pit_floor_reach": 0.33,
  "nfl_ring": 1.7,
  "nfl_base": 70.5,

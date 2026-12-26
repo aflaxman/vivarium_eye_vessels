@@ -71,10 +71,31 @@ The two zones of a preset meet as its two slabs do; a preset can give either bou
 own, and tissue that then lies between the two zones adds nothing to a slab that holds it,
 while a slab that holds a part of both shows the larger. With ``scale_per_um`` of a
 zone above 0 its scale grows with the tissue of the zone that the slab holds, t um of
-it: ``scale`` x (1 + ``scale_per_um`` x t). Thicknesses are counted from the inner
-surface down: where the rule of a zone or of a slab puts a bound above that surface, as
-the rule of the deep slab of an AngioVue does in the foveal pit, the part above it is no
-tissue.
+it: ``scale`` x (1 + ``scale_per_um`` x t). With a ``thin_power`` p above 0 all of its noise
+is multiplied by (100 um / t)^p, t held at 10 um and more, so that a slab which holds less
+tissue of the zone shows more of it. With ``clusters`` of a share c above 0 a part c of the
+variance of its field belongs to normal numbers that are correlated over the reach of the
+clusters: what lies near to each other is noisier or stiller together. And with ``rows`` of a
+share d above 0 a part d of it belongs to one normal number for every row, so that faint lines
+run along the B-scans. The numbers above then have the rest, and the law of the noise at one
+A-scan stays, as long as the clusters reach over a small part of the field.
+
+With ``strokes_px`` of the lengths s and w the field that these numbers make is drawn out into
+strokes: at every A-scan it is the largest, over twelve directions, of its means under a
+Gaussian of the sigma s along the direction and w across it, less the mean of these numbers
+over the picture and over their spread. The largest of twelve means that are so much alike is
+nearly a normal number again: for the numbers of ``plex_3mm_matched`` 97.4 % of them lie below
+1.96, where the normal law has 97.5 %. And with a ``skew`` k of a zone of the normal family x
+becomes
+
+    (exp(k x) - exp(k^2 / 2)) / sqrt(exp(2 k^2) - exp(k^2))
+
+which has the mean 0 and the spread 1 as x has them where a zone is one value, and leans to
+large ones: a noise with few very bright grains above many faint ones.
+
+Thicknesses are counted from the inner surface down: where the rule of a zone or of a slab puts
+a bound above that surface, as the rule of the deep slab of an AngioVue does in the foveal pit,
+the part above it is no tissue.
 
 Where a zone has no thickness, as the inner zone of an AngioVue has none in the pit,
 no share of it can be measured, and the rules decide: all of the zone, which is its
@@ -140,6 +161,16 @@ so that less noise is left under a vessel above, and what is left is rougher: wh
 taken is a level, as a device takes one that subtracts what it expects of the vessel above,
 and what it takes it from varies the more. Without it the ground under a vessel has the
 grain that it has elsewhere.
+
+Under a preset with a ``noise_beside_flow`` of the number b and the reach s, b above 0, what
+stands of the noise of such a slab is multiplied at every A-scan (:func:`rise_beside_flow`) by
+
+    1 + b x G / V
+
+G being the mean of the slab's own flow about the A-scan, under a Gaussian of the sigma s. So
+the ground between the capillaries of a deep slab, from which the removal has taken a level
+nearly everywhere, is grey and grainy as that of published pictures is, and the dark middle,
+where no blood flows, stays as it is.
 
 **What the removal leaves grey** (:func:`grey_of_removal`). Under a preset with
 ``removal_grey`` above 0 such a slab has a grey under the vessels above it. Once it is
@@ -252,6 +283,13 @@ _SHADOW_ENDS = 69.0
 _MOST_FLOATERS = 1000
 # The field of a noise zone is kept this far from 0 and from 1.
 _LEAST_SHARE = 1e-9
+# Where the noise grows as a slab holds less tissue of a zone, it grows no more below this, um.
+_LEAST_TISSUE_UM = 10.0
+# The directions of the short lines along which a field of noise is drawn out: half a turn in
+# twelve steps.
+_DIRECTIONS = np.pi * np.arange(12) / 12.0
+# Below this skew a number is what it was, to a part in a million.
+_LEAST_SKEW = 1e-6
 # The largest of K values is the quantile of u^(1 / K): that number is kept inside these.
 _LEAST_QUANTILE, _MOST_QUANTILE = 1e-300, 1.0 - 1e-16
 # The calibre at which a weight of the tail that rises with the calibre is the tail
@@ -401,6 +439,30 @@ def _correlated(normals: np.ndarray, sigma_px: float | tuple[float, float]) -> n
     return field
 
 
+def _in_strokes(field: np.ndarray, strokes_px: tuple[float, float]) -> np.ndarray:
+    """A field of normal numbers over the A-scans of a picture drawn out into short strokes:
+    at every A-scan the largest, over twelve directions, of its means under a Gaussian of
+    the first sigma of ``strokes_px`` along the direction and of the second across it,
+    wrapped at the edges, less their mean and over their spread."""
+    along, across = strokes_px
+    down, right = np.meshgrid(
+        np.fft.fftfreq(field.shape[0]), np.fft.rfftfreq(field.shape[1]), indexing="ij"
+    )
+    waves = np.fft.rfft2(field)
+    largest = np.full(field.shape, -np.inf)
+    for direction in _DIRECTIONS:
+        with_it = np.cos(direction) * right + np.sin(direction) * down
+        beside_it = np.cos(direction) * down - np.sin(direction) * right
+        with np.errstate(under="ignore"):
+            left = np.exp(
+                -2.0 * np.pi**2 * ((along * with_it) ** 2 + (across * beside_it) ** 2)
+            )
+            np.maximum(largest, np.fft.irfft2(waves * left, s=field.shape), out=largest)
+    largest -= largest.mean()
+    spread = float(largest.std())
+    return largest / spread if spread > 0 else largest
+
+
 def zone_fields(scene: Scene, seed: int) -> tuple[np.ndarray, np.ndarray]:
     """The random fields of the two noise zones of a scan of a scene: for the inner and
     for the outer zone, at every A-scan, a number between 0 and 1 that is uniform over
@@ -410,24 +472,46 @@ def zone_fields(scene: Scene, seed: int) -> tuple[np.ndarray, np.ndarray]:
     seed, the stream ``noise`` and the key (0, Z): filtered with a Gaussian of
     ``corr_fast_px`` of the zone along the rows of the picture and of ``corr_slow_px``
     along its columns, wrapped at the edges, divided by its standard deviation, and
-    taken through the distribution function of the normal law. Every slab of the scan
-    shares the two fields. A correlation over more than 256 pixels raises
-    ``ValueError`` before an array is made.
+    taken through the distribution function of the normal law. In a zone with ``clusters`` of
+    a share c and with ``rows`` of a share d what is taken through it is the root of 1 - c - d
+    times these numbers, the root of c times others, those of the key (1, Z) under a Gaussian
+    of the reach of the clusters, brought to the same standard deviation, and the root of d
+    times those of the key (2, Z), of which every row has one. In a zone with ``strokes_px``
+    the numbers so made are drawn out into short strokes before they are taken through it.
+    Every slab of the scan shares the two fields. A correlation over more than 256 pixels
+    raises ``ValueError`` before an array is made.
     """
     grid = scene.grid
     shape = (grid.a_scans, grid.a_scans)
     for number, zone in enumerate(scene.preset.noise):
-        for name in ("corr_fast_px", "corr_slow_px"):
-            if getattr(zone, name) > _MOST_SIGMA_PX:
+        for name, sigma_px in (
+            ("corr_fast_px", zone.corr_fast_px),
+            ("corr_slow_px", zone.corr_slow_px),
+            ("the reach of clusters", zone.clusters[1] / grid.pitch_um),
+            ("strokes_px", max(zone.strokes_px)),
+        ):
+            if sigma_px > _MOST_SIGMA_PX:
                 raise ValueError(
                     "The static noise of a zone is correlated over no more than "
                     f"{_MOST_SIGMA_PX:g} pixels ({name}); zone {number} of the preset "
-                    f"{scene.preset.name!r} has {getattr(zone, name)!r}."
+                    f"{scene.preset.name!r} has {sigma_px!r}."
                 )
     fields = []
     for number, zone in enumerate(scene.preset.noise):
         normals = generator(seed, "noise", 0, number).standard_normal(shape)
         field = _correlated(normals, (zone.corr_slow_px, zone.corr_fast_px))
+        share, sigma_um = zone.clusters
+        if share + zone.rows > 0:
+            # two shares that make 1 together can leave a last digit below 0
+            field = np.sqrt(max(1.0 - share - zone.rows, 0.0)) * field
+        if share > 0:
+            normals = generator(seed, "noise", 1, number).standard_normal(shape)
+            field += np.sqrt(share) * _correlated(normals, sigma_um / grid.pitch_um)
+        if zone.rows > 0:
+            of_rows = generator(seed, "noise", 2, number).standard_normal((shape[0], 1))
+            field += np.sqrt(zone.rows) * of_rows
+        if max(zone.strokes_px) > 0:
+            field = _in_strokes(field, zone.strokes_px)
         fields.append(np.clip(ndtr(field), _LEAST_SHARE, 1.0 - _LEAST_SHARE))
     return fields[0], fields[1]
 
@@ -495,6 +579,18 @@ def _quantile(family: str, share: np.ndarray) -> np.ndarray:
     )
 
 
+def _skewed(normal: np.ndarray, skew: float) -> np.ndarray:
+    """Numbers of the normal law made to lean to large values: the exponential of ``skew``
+    times each, less the mean of such numbers and over their spread. It grows with the
+    number, so that the largest of several stays the largest."""
+    if skew < _LEAST_SKEW:
+        return normal
+    half = 0.5 * skew**2
+    with np.errstate(under="ignore"):
+        above = np.expm1(skew * normal) - np.expm1(half)
+        return above / (np.exp(half) * np.sqrt(np.expm1(2.0 * half)))
+
+
 def static_noise(
     scene: Scene,
     fields: Sequence[np.ndarray | float],
@@ -518,7 +614,8 @@ def static_noise(
     the bounds there where no rule says which of two surfaces is the inner one) and 0 for
     every other slab: in a foveal pit the deep slab of an AngioVue has nothing of the
     inner zone. A value is ``offset`` + ``scale`` x the quantile, with the scale grown
-    by ``scale_per_um`` for every um of the zone that the slab holds, times unit, gain
+    by ``scale_per_um`` for every um of the zone that the slab holds, times (100 um over
+    that thickness, held at 10 um and more)^``thin_power``, times unit, gain
     and background, and not below 0. The slab has the largest value of its zones, and 0
     where it holds nothing of either.
 
@@ -563,9 +660,14 @@ def static_noise(
         quantile = _quantile(
             rule.family, np.clip(of_largest, _LEAST_QUANTILE, _MOST_QUANTILE)
         )
+        if rule.skew > 0:
+            quantile = _skewed(quantile, rule.skew)
         scale = rule.scale * (1.0 + rule.scale_per_um * held[drawn])
         of_zone = np.zeros(level.shape)
         of_zone[drawn] = rule.offset + scale * quantile
+        if rule.thin_power > 0:
+            thickness_of_100 = np.maximum(held[drawn], _LEAST_TISSUE_UM) / 100.0
+            of_zone[drawn] *= thickness_of_100**-rule.thin_power
         np.maximum(level, of_zone * unit * gain * background, out=level)
     # the larger of 0 and a noise of -0 is one or the other, and here it is 0
     return level + 0.0
@@ -739,18 +841,49 @@ def share_of_own_flow(
     level, sigma_um = near
     if level == 0:
         return np.ones(np.shape(flow))
+    about = _own_flow_about(flow, sigma_um, pitch_um, "removal_near")
+    with np.errstate(under="ignore"):
+        return np.minimum(about / (level * unit), 1.0)
+
+
+def _own_flow_about(
+    flow: np.ndarray, sigma_um: float, pitch_um: float, name: str
+) -> np.ndarray:
+    """The mean of the flow of a slab about every A-scan, under a Gaussian of a sigma in um
+    that repeats the value at the edge. ``name`` is the field of the preset that asks: a
+    sigma over more than 256 A-scans raises ``ValueError``."""
     sigma_px = sigma_um / pitch_um
     if not sigma_px <= _MOST_SIGMA_PX:
         raise ValueError(
-            f"The reach over which a slab is asked for its own flow (removal_near) is "
+            f"The reach over which a slab is asked for its own flow ({name}) is "
             f"{sigma_px:.4g} A-scans; the instrument filters over {_MOST_SIGMA_PX:g} at the "
             "most."
         )
     with np.errstate(under="ignore"):
-        about = ndimage.gaussian_filter(
+        return ndimage.gaussian_filter(
             np.asarray(flow, dtype=np.float64), sigma_px, mode="nearest"
         )
-        return np.minimum(about / (level * unit), 1.0)
+
+
+def rise_beside_flow(
+    flow: np.ndarray, beside: tuple[float, float], unit: float, pitch_um: float
+) -> np.ndarray:
+    """By what the static noise that the removal leaves in a slab is multiplied at every
+    A-scan, for what the slab shows of its own flow about the place: 1 or more.
+
+    ``flow`` is the flow of the slab, merged and smoothed, ``beside`` the
+    ``noise_beside_flow`` of the preset, a number per V and a sigma in um, ``unit`` the unit V
+    of the scan and ``pitch_um`` the distance between two A-scans. The factor is 1 + the
+    number x the mean of the flow under a Gaussian of that sigma, which repeats the value at
+    the edge, over the unit. A number of 0 gives 1 everywhere. A sigma over more than 256
+    A-scans raises ``ValueError``.
+    """
+    per_unit, sigma_um = beside
+    if per_unit == 0:
+        return np.ones(np.shape(flow))
+    about = _own_flow_about(flow, sigma_um, pitch_um, "noise_beside_flow")
+    with np.errstate(under="ignore"):
+        return 1.0 + per_unit * about / unit
 
 
 def noise_after_removal(
@@ -822,8 +955,8 @@ def composed(
     above which there is no vessel, and every slab of a scan whose tails are off.
     ``lost`` is the share of its own flow that the slab loses to the removal at every A-scan
     (:func:`lost_to_removal`), None for a preset without such a loss, and ``noise_left`` what
-    the removal leaves of its noise (:func:`noise_after_removal`), None for a preset whose
-    removal leaves the noise as it is. There are three cases:
+    the removal leaves of its noise (:func:`noise_after_removal`, :func:`rise_beside_flow`),
+    None for a preset whose removal leaves the noise as it is. There are three cases:
 
     - without a tail the slab is the larger of gain x flow and noise;
     - with a tail, where the device removes nothing, the largest of gain x flow, tail

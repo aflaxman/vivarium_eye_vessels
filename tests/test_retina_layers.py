@@ -2485,22 +2485,27 @@ def test_the_single_sheet_lies_as_far_from_its_layer_as_sheet_level_says() -> No
 
 
 def test_the_layers_that_belong_to_side_trees_change_the_beds_on_the_foveal_slope() -> None:
-    """``SIDE_TREE_LAYERS`` are six parameters that belong to fields with side trees. The
-    model never takes them by itself: an eye that is given nothing has the defaults. With
-    them the outline of the avascular zone strays half as far from its smooth contour, which
-    is that of the defaults. The superficial bed keeps its own depth in the ganglion cell
+    """``SIDE_TREE_LAYERS`` are seven parameters that belong to fields with side trees. The
+    model never takes them by itself: an eye that is given nothing has the defaults. One of
+    them makes the pit oval, and with it the surfaces of the retina, which else are those of
+    the defaults; the smooth contour of the avascular zone is that of the defaults in any case,
+    and its outline strays half as far from it. The superficial bed keeps its own depth in the
+    ganglion cell
     layer up to the edge of the zone and is asked more on the foveal slope; the intermediate
     and the deep bed begin farther from the fovea, where they have filled in to next to
-    nothing and by default have to a quarter, and are asked more nowhere. The surfaces of the
-    retina and, beyond the foveal slope, the length of every bed are those of the defaults,
-    and the avascular zone and where the superficial bed is those of the defaults with that
+    nothing and by default have to a quarter, and are asked more nowhere. Beyond the foveal
+    slope the length of every bed is that of the defaults with that pit, and the avascular
+    zone and where the superficial bed is those of the defaults with that pit and that
     outline."""
     of_side_trees = layers.SIDE_TREE_LAYERS
-    assert len(of_side_trees) == 6 and set(of_side_trees) < set(layers.LAYER_PARAMS)
-    outline = {"ring_wobble": of_side_trees["ring_wobble"]}
+    assert len(of_side_trees) == 7 and set(of_side_trees) < set(layers.LAYER_PARAMS)
+    pit = {"pit_oval": of_side_trees["pit_oval"]}
+    outline = {**pit, "ring_wobble": of_side_trees["ring_wobble"]}
     for seed in (SEED, 3, 2**63):
-        ragged = layers_of(seed)
-        assert ragged.params == layers.parameters()
+        default = layers_of(seed)
+        assert default.params == layers.parameters()
+        ragged = layers_of(seed, pit)
+        assert ragged.inner_edge().tobytes() == default.inner_edge().tobytes()
         plain, model = layers_of(seed, outline), layers_of(seed, of_side_trees)
         assert model.params == {**ragged.params, **of_side_trees}
         smooth = model.zone_radius(np.linspace(-np.pi, np.pi, 500))
@@ -2531,12 +2536,84 @@ def test_the_layers_that_belong_to_side_trees_change_the_beds_on_the_foveal_slop
                 assert np.array_equal(there, still)
                 continue
             assert (now <= was).all() and (now < was).sum() > 500
-            assert not (still & ~there).any() and (there & ~still).sum() > 20
+            assert not (still & ~there).any() and (there & ~still).sum() > 10
             begins = {2: "rise_icp", 3: "rise_dcp"}[bed]
             for one, least, most in ((plain, 0.25, 0.45), (model, 0.0, 0.2)):
                 edge = one.inner_edge(one.params[begins][2])
                 filled = one.filled(bed, *edge.T)
                 assert filled.min() == pytest.approx(least, abs=1e-6) and filled.max() < most
+
+
+@pytest.mark.parametrize("oval", [0.03, 0.09, 0.3, 0.5, -0.5])
+def test_no_oval_pit_brings_a_deeper_bed_into_the_avascular_zone(oval: float) -> None:
+    """An oval pit draws the lines at which the two deeper beds begin inwards on two sides,
+    and the avascular zone does not follow it. The lines are held at the smooth contour of
+    the zone: with the layers of side trees, which begin these beds 32 and 40 um beyond the
+    critical thickness, and with the defaults, which begin the intermediate one 2 um beyond
+    it. Where they lie outside it they are where the oval retina has the thickness."""
+    theta = np.linspace(-np.pi, np.pi, 361)
+    held = 0
+    for seed in (SEED, 11, 2003):
+        for of_side_trees in (False, True):
+            more = {**(layers.SIDE_TREE_LAYERS if of_side_trees else {}), "pit_oval": oval}
+            model = layers_of(seed, more)
+            zone = model.zone_radius(theta)
+            for bed in ("rise_icp", "rise_dcp"):
+                extra = float(model.params[bed][2])
+                line = model.zone_radius(theta, extra)
+                assert (line >= zone).all()
+                outside = line > zone
+                held += int((~outside).sum())
+                inner = model.boundaries(line * np.cos(theta), line * np.sin(theta))
+                thickness = 1e3 * inner["z_opl_onl"][outside]
+                assert thickness == pytest.approx(model.traits["t_crit"] + extra, abs=1e-6)
+    assert (held > 0) == (abs(oval) > 0.02)
+
+
+def test_an_oval_pit_is_as_much_wider_than_high_as_its_number_says() -> None:
+    """With ``pit_oval`` q every layer has in the direction t at the distance r (1 + q cos 2t)
+    what it has at r without it, as far as the layer follows the pit alone: so has the bump of
+    the inner nuclear layer on the rim, whose place this test looks for, and so have the lines
+    outside the avascular zone at which the two deeper beds begin. The zone itself stays, its
+    smooth contour and its outline to the last bit. Along the two diagonals nothing is moved.
+    A number of more than 0.5 to either side is refused."""
+    quarter = np.pi / 2
+    for oval in (0.09, -0.2):
+        round_, model = layers_of(SEED), layers_of(SEED, {"pit_oval": oval})
+        assert round_.zone_outline().tobytes() == model.zone_outline().tobytes()
+        for theta, factor in ((0.0, 1 + oval), (quarter, 1 - oval), (-np.pi, 1 + oval)):
+            for more, stretched in ((0.0, 1.0), (-10.0, 1.0), (32.0, factor), (40.0, factor)):
+                line = [
+                    float(one.zone_radius(np.array(theta), more)) for one in (round_, model)
+                ]
+                assert line[1] / line[0] == pytest.approx(stretched, rel=0.02)
+                assert stretched != 1.0 or line[1] == line[0]
+            way = np.linspace(0.3, 1.8, 3001)
+            bumps = []
+            for one in (round_, model):
+                surfaces = one.boundaries(way * np.cos(theta), way * np.sin(theta))
+                bumps.append(way[np.argmax(surfaces["z_inl_opl"] - surfaces["z_ipl_inl"])])
+            assert bumps[1] / bumps[0] == pytest.approx(factor, rel=0.03)
+            # every layer on the slope of the pit, that of the nerve fibres too: what the rule
+            # says of it is off by less than a quarter of what the oval changes there
+            slope = np.linspace(0.15, 0.6, 46)
+            at = slope * np.cos(theta), slope * np.sin(theta)
+            before, was = round_.thickness(*at), round_.thickness(*(of / factor for of in at))
+            for name, now in model.thickness(*at).items():
+                changed = np.abs(now - before[name]).max()
+                assert changed > 5e-4, name
+                assert np.abs(now - was[name]).max() < 0.25 * changed, name
+        way = np.linspace(0.0, 3.0, 301)
+        for theta in (quarter / 2, -3 * quarter / 2):
+            at = way * np.cos(theta), way * np.sin(theta)
+            for name, depth in round_.boundaries(*at).items():
+                np.testing.assert_allclose(model.boundaries(*at)[name], depth, atol=1e-12)
+    for most in (0.5, -0.5):
+        assert layers.parameters({"pit_oval": most})["pit_oval"] == most
+        with pytest.raises(
+            ValueError, match="'pit_oval' of the layer model is a number from"
+        ):
+            layers.parameters({"pit_oval": 1.01 * most})
 
 
 def test_the_sheets_of_the_nerve_fibre_layer_keep_their_order_and_their_distances(

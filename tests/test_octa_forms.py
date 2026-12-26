@@ -1,4 +1,4 @@
-"""The ten forms of the OCTA instrument that are off unless a preset has them: a slab
+"""The sixteen forms of the OCTA instrument that are off unless a preset has them: a slab
 loses a share of its flow to the removal of projections where a vessel lies above it
 (``removal_loss``), the removal leaves a faint copy of that vessel there
 (``removal_grey``), and less of one where the slab shows little flow of its own
@@ -9,7 +9,9 @@ loses a share of its flow to the removal of projections where a vessel lies abov
 taken (``background_most``), it loses a second background over a wider reach
 (``background_wide``), a thin vessel has gaps where no red cell passed (``gaps``), and the
 eye drifts, so that every B-scan of a volume lies a little aside of the one before it
-(``drift_um``, ``drift_even``, ``drift_back``).
+(``drift_um``, ``drift_even``, ``drift_back``); and three of the static noise of a zone, which
+comes in clusters (``clusters``), has a part that every row has in common (``rows``) and is
+the stronger the less tissue of the zone a slab holds (``thin_power``).
 
 Each rule is worked out a second time here, with code of the tests' own: a Gaussian as
 the matrix of its weights, the places without a red cell from the looks of blood place by
@@ -24,8 +26,9 @@ leaves every array as it is, to the last bit.
 The networks are level vessels and the little eye of the helpers, in fields of 0.4 and
 1 mm. The plan of a drift by itself is held with the plans of the other motions
 (``tests/test_octa_motion.py``), the composition of a slab that loses a share of its flow
-number by number with the composition (``tests/test_octa_compose.py``), and the preset
-that has the ten forms on with the others (``tests/test_octa_presets.py``). Nothing is
+number by number and the rules of the three forms of the noise with the composition
+(``tests/test_octa_compose.py``), and the preset
+that has the sixteen forms on with the others (``tests/test_octa_presets.py``). Nothing is
 downloaded, and no test reads a file from outside the package.
 """
 
@@ -596,11 +599,12 @@ def greying(device: Preset, grey: float) -> Preset:
 
 
 # What the removal can do beside a loss and a grey: the level and the reach by which its grey
-# goes with what the slab shows, and the level and the share by which the noise is taken and
-# left rougher.
+# goes with what the slab shows, the level and the share by which the noise is taken and left
+# rougher, and the number and the reach by which that noise goes with the flow about it.
 MORE_OF_A_REMOVAL: dict[str, Any] = {
     "removal_near": (0.07, 60.0),
     "removal_noise": (0.05, 0.8),
+    "noise_beside_flow": (2.0, 50.0),
 }
 
 
@@ -613,8 +617,9 @@ MORE_OF_A_REMOVAL: dict[str, Any] = {
         (0.0, 0.3, {}),
         (0.6, 0.3, MORE_OF_A_REMOVAL),
         (0.0, 0.0, {"removal_noise": (0.0, 1.5)}),
+        (0.0, 0.0, {"noise_beside_flow": (3.0, 40.0)}),
     ],
-    ids=["loss", "loss-grey", "grey", "all", "noise"],
+    ids=["loss", "loss-grey", "grey", "all", "noise", "beside"],
 )
 def test_a_slab_loses_a_share_of_its_flow_by_the_vessels_that_a_scan_shows_above_it(
     name: str, loss: float, grey: float, more: dict[str, Any]
@@ -633,8 +638,9 @@ def test_a_slab_loses_a_share_of_its_flow_by_the_vessels_that_a_scan_shows_above
 
     With the rest of what a removal can do
     the grey is multiplied by the mean of the flow of the slab under a Gaussian, over
-    a level and 1 at the most; and the noise is first 1 + 0.8 x min(A / V, 1) of itself and
-    then loses 0.05 V x min(A / V, 1), but not more than there is."""
+    a level and 1 at the most; the noise is first 1 + 0.8 x min(A / V, 1) of itself and
+    then loses 0.05 V x min(A / V, 1), but not more than there is; and what stands of it is
+    multiplied by 1 + 2 x the mean of the flow of the slab under a Gaussian, in V."""
     if "removal_near" in more and name == "angiovue_6mm_hd":
         # the little eye shows more in the deep slab of this device
         more = {**more, "removal_near": (0.08, 60.0)}
@@ -691,6 +697,12 @@ def test_a_slab_loses_a_share_of_its_flow_by_the_vessels_that_a_scan_shows_above
         noise = noise + rougher * share * noise - level * unit * share
         assert (level > 0) == bool((noise < 0).any())
         noise = np.where(noise < 0, 0.0, noise)
+    if "noise_beside_flow" in more:
+        per_v, sigma_um = more["noise_beside_flow"]
+        about = weights_of(sigma_um / made.grid.pitch_um, 100, around=False)
+        factor = 1.0 + per_v * (about @ flow @ about.T) / unit
+        assert factor.max() > 1.15 * factor.min() and factor.min() < 1.1
+        noise = noise * factor
     rest = device.removal_residue * device.tail_weight * tail
     own_flow, gain = (1.0 - lost) * flow, device.slabs["deep"].gain
     kept = np.where(own_flow > rest, gain * own_flow, 0.0)
@@ -912,11 +924,11 @@ def test_the_noise_under_a_vessel_is_less_and_rougher_once_a_device_takes_a_leve
 
 def test_a_slab_without_its_projections_loses_a_background_of_its_own() -> None:
     """Under a preset with ``removal_background`` the slab from which the device removes
-    projections is displayed as by a device whose display has that local background and no
-    wide one; the slab from the inner surface, and the picture of the deep slab before the
-    removal, are displayed as by the device without it. The level at which the pictures are
-    held stays that of the display, and a slab from which nothing is removed keeps its
-    backgrounds."""
+    projections is displayed as by a device whose display has that local background, with the
+    wide one that every slab loses; the slab from the inner surface, and the picture of the
+    deep slab before the removal, are displayed as by the device without it. The level at which
+    the pictures are held stays that of the display, and a slab from which nothing is removed
+    keeps its local background."""
     display = dataclasses.replace(
         small().display,
         local_background=(0.3, 60.0),
@@ -925,9 +937,7 @@ def test_a_slab_without_its_projections_loses_a_background_of_its_own() -> None:
     )
     device = with_slab(small(display=display), "deep", removal=True)
     of_its_own = dataclasses.replace(device, removal_background=(0.7, 20.0))
-    narrow = dataclasses.replace(
-        display, local_background=(0.7, 20.0), background_wide=(0.0, 0.0)
-    )
+    narrow = dataclasses.replace(display, local_background=(0.7, 20.0))
     before, shot, as_shown = (
         acquire(build_scene(*little_eye(), FLAT, one), 4, Acquisition())
         for one in (device, of_its_own, dataclasses.replace(device, display=narrow))
@@ -1227,8 +1237,9 @@ def test_the_loss_and_the_grey_go_by_one_projection_of_the_vessels_above(
     with the speckle of a tail. A loss needs them once more, with their own speckle, for the
     deep slab alone, and so does a grey, or what is done to the noise; all together need them
     once more and not twice.
-    A loss of 0 and a grey of 0 ask for nothing, and what a grey goes by asks for nothing
-    where there is no grey."""
+    A loss of 0 and a grey of 0 ask for nothing, what a grey goes by asks for nothing where
+    there is no grey, and a noise that goes with the flow of the slab itself asks for
+    nothing."""
     chain = sys.modules[acquire.__module__]
     asked: list[tuple[str, tuple[str, ...]]] = []
 
@@ -1250,6 +1261,7 @@ def test_the_loss_and_the_grey_go_by_one_projection_of_the_vessels_above(
         (dataclasses.replace(device, removal_noise=(0.02, 0.0)), 1),
         (dataclasses.replace(both, **MORE_OF_A_REMOVAL), 1),
         (dataclasses.replace(device, removal_near=(0.3, 60.0)), 0),
+        (dataclasses.replace(device, noise_beside_flow=(2.0, 40.0)), 0),
     ):
         asked.clear()
         acquire(build_scene(*little_eye(), FLAT, of_it), 3, WITH_TAILS)
@@ -1583,6 +1595,48 @@ def test_a_label_expects_under_a_vessel_the_noise_that_the_removal_leaves() -> N
     for of_it in alike[1:]:
         assert all(np.array_equal(one, other) for one, other in zip(of_it, alike[0]))
     assert alike[0][0][:, column].all() and alike[0][1][under, column].all()
+
+
+def test_a_label_expects_beside_flow_the_noise_that_goes_with_it() -> None:
+    """A deep vessel on a static noise of 0.3 V, under a preset whose noise is the stronger the
+    more flow the slab shows about the place: as long as its ridge stands above the noise that
+    its own flow raises, the picture has the ridge as it was and the label has the vessel;
+    with a noise that rises above it the picture has the noise there, and the label nothing.
+    In a scan without tails, from which nothing is removed, the noise is what it is."""
+    plain = with_slab(
+        small("plex_3mm", smooth_px=0.0, removal_residue=0.0), "deep", removal=True
+    )
+    level = dataclasses.replace(plain.noise[1], scale=0.0, offset=0.3)
+    plain = dataclasses.replace(plain, looks_max=40.0, noise=(plain.noise[0], level))
+    column, along = 25, slice(10, 90)
+    at = -0.495 + 0.01 * column
+    tables = network(
+        [
+            vessel((0.0, 0.405), 0.0, 60.0, 45.0, kind=ARTERY),
+            vessel((at, 0.0), 90.0, 30.0, 170.0, bed=3),
+        ]
+    )
+    scan = Acquisition(speckle=0.0, motion=0.0)
+
+    def of(per_v: float, settings: Acquisition = scan) -> tuple[np.ndarray, np.ndarray]:
+        device = dataclasses.replace(plain, noise_beside_flow=(per_v, 30.0))
+        made = build_scene(*tables, FLAT, device)
+        shot = acquire(made, 2, settings)
+        found = labels(made, shot, ["deep"], policies=False)["visible_deep"]
+        return shot.linear["deep"], found
+
+    before, all_of_it = of(0.0)
+    assert all_of_it[along, column].all() and before[50, column] > 0.6
+    for per_v, is_shown in ((1.0, True), (20.0, False)):
+        picture, found = of(per_v)
+        assert (picture[50, column] == before[50, column]) == is_shown, per_v
+        assert found[along, column].all() == found[along, column].any() == is_shown, per_v
+        # beside the vessel the noise rises with its flow, and far from it it does not
+        assert picture[50, column + 4] > 1.05 * before[50, column + 4]
+        assert picture[50, 80] == pytest.approx(before[50, 80], rel=1e-6)
+    no_tails = dataclasses.replace(scan, tails=0.0)
+    for one, other in zip(of(20.0, no_tails), of(0.0, no_tails)):
+        assert np.array_equal(one, other)
 
 
 def on_a_plain_display() -> Preset:
@@ -2037,6 +2091,7 @@ def test_a_form_that_is_off_leaves_every_array_as_it_is() -> None:
             removal_noise=(amount, amount),
             removal_background=(amount, 30.0),
             foot_grey=(amount, 30.0),
+            noise_beside_flow=(amount, 30.0),
         )
         found = []
         for of_it in (plain, off):
@@ -2047,7 +2102,7 @@ def test_a_form_that_is_off_leaves_every_array_as_it_is() -> None:
 
 @pytest.mark.parametrize("name", ["plex_3mm", "angiovue_6mm_hd"])
 def test_a_scan_with_every_form_is_the_same_in_another_process(name: str) -> None:
-    """A scan and its labels with all ten forms on are a function of the arguments: the
+    """A scan and its labels with all sixteen forms on are a function of the arguments: the
     same arrays in this process, a second time, and in a fresh one. One slab asked for
     alone is the slab that it is together with the others."""
     script = "\n".join(
@@ -2091,12 +2146,18 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         for device in (plain, changed)
     )
     off = forms_that_are_off()
-    assert len(off) == 12 and {name: of_plain["forms"][name] for name in off} == off
+    assert len(off) == 18 and {name: of_plain["forms"][name] for name in off} == off
     assert {name: of_changed["forms"][name] for name in off} == {
+        "clusters": ((0.2, 60.0), (0.1, 90.0)),
+        "rows": (0.1, 0.25),
+        "thin_power": (0.3, 0.5),
+        "strokes_px": ((0.9, 0.3), (0.7, 0.0)),
+        "skew": tuple(zone.skew for zone in changed.noise),
         "removal_loss": 0.4,
         "removal_grey": 0.2,
         "removal_near": (0.3, 60.0),
         "removal_noise": (0.04, 0.8),
+        "noise_beside_flow": (1.5, 40.0),
         "removal_background": (0.6, 25.0),
         "foot_grey": (0.15, 45.0),
         "background_most": 0.3,
@@ -2116,12 +2177,14 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         "display",
         "gaps",
         "motion",
+        "noise",
         "removal_loss",
         "removal_grey",
         "removal_near",
         "removal_noise",
         "removal_background",
         "foot_grey",
+        "noise_beside_flow",
     }
 
 
@@ -2135,6 +2198,25 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         ("display", "background_wide", (0.1, -60.0), "takes a number of 0 or more"),
         ("display", "background_wide", (math.nan, 60.0), "finite"),
         ("display", "background_wide", 0.1, "takes 2 values, two numbers"),
+        ("noise", "clusters", (-0.1, 60.0), "takes a number of 0 or more"),
+        ("noise", "clusters", (0.1, -60.0), "takes a number of 0 or more"),
+        ("noise", "clusters", (0.1, 0.0), "takes a sigma above 0"),
+        ("noise", "clusters", (1.1, 60.0), "take shares from 0 to 1, and no more than 1"),
+        ("noise", "rows", 1.1, "take shares from 0 to 1, and no more than 1"),
+        ("noise", "rows", -0.1, "takes a number of 0 or more"),
+        ("noise", "rows", math.nan, "finite"),
+        ("noise", "clusters", (0.1, math.inf), "finite"),
+        ("noise", "clusters", 0.1, "takes 2 values, two numbers"),
+        ("noise", "thin_power", -0.1, "takes a number from 0 to 10"),
+        ("noise", "thin_power", 10.1, "takes a number from 0 to 10"),
+        ("noise", "thin_power", math.nan, "finite"),
+        ("noise", "strokes_px", (-0.1, 0.5), "takes a number of 0 or more"),
+        ("noise", "strokes_px", (0.5, -0.1), "takes a number of 0 or more"),
+        ("noise", "strokes_px", (math.inf, 0.5), "finite"),
+        ("noise", "strokes_px", 0.5, "takes 2 values, two numbers"),
+        ("noise", "skew", -0.1, "takes a number from 0 to 1"),
+        ("noise", "skew", 1.1, "takes a number from 0 to 1"),
+        ("noise", "skew", math.nan, "finite"),
         ("motion", "drift_um", -0.1, "takes a number of 0 or more"),
         ("motion", "drift_um", math.inf, "finite"),
         ("motion", "drift_um", True, "takes"),
@@ -2171,6 +2253,11 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         ("preset", "removal_noise", (0.1, -0.5), "takes a number of 0 or more"),
         ("preset", "removal_noise", (0.1, math.inf), "finite"),
         ("preset", "removal_noise", 0.1, "takes 2 values, two numbers"),
+        ("preset", "noise_beside_flow", (-0.1, 60.0), "takes a number of 0 or more"),
+        ("preset", "noise_beside_flow", (0.1, -60.0), "takes a number of 0 or more"),
+        ("preset", "noise_beside_flow", (0.1, 0.0), "takes a sigma above 0"),
+        ("preset", "noise_beside_flow", (0.1, math.inf), "finite"),
+        ("preset", "noise_beside_flow", 0.1, "takes 2 values, two numbers"),
         ("preset", "removal_background", (-0.1, 60.0), "takes a number of 0 or more"),
         ("preset", "removal_background", (0.1, -60.0), "takes a number of 0 or more"),
         ("preset", "removal_background", 0.1, "takes 2 values, two numbers"),
@@ -2194,11 +2281,26 @@ def test_a_number_that_a_form_cannot_have_is_refused_by_its_name(
         "display": device.display,
         "gaps": MANY_GAPS,
         "motion": device.motion,
+        "noise": device.noise[0],
     }
     with pytest.raises(ValueError) as refused:
         dataclasses.replace(records[record], **{field: value})
     message = str(refused.value)
     assert repr(field) in message and said in message, message
+
+
+def test_the_clusters_and_the_rows_of_a_zone_share_one_variance() -> None:
+    """Each of the two shares may be as large as the other leaves room for, and no larger:
+    with more than 1 together the noise would have another law than the zone says."""
+    zone = PRESETS["plex_3mm"].noise[0]
+    for share, rows in ((0.6, 0.4), (0.07, 0.93), (0.0, 1.0)):
+        whole = dataclasses.replace(zone, clusters=(share, 60.0), rows=rows)
+        assert whole.clusters[0] + whole.rows == 1.0
+    for share, rows in ((0.6, 0.5), (0.01, 1.0), (0.9, 0.11)):
+        with pytest.raises(
+            ValueError, match="'clusters' and 'rows' .* no more than 1 together"
+        ):
+            dataclasses.replace(zone, clusters=(share, 60.0), rows=rows)
 
 
 def test_the_ends_of_the_ranges_are_taken_and_computed_with() -> None:
@@ -2291,6 +2393,8 @@ def variations() -> list[Preset]:
         dataclasses.replace(device, removal_background=(0.0, 60.0)),
         dataclasses.replace(device, foot_grey=(0.1, 60.0)),
         dataclasses.replace(device, foot_grey=(0.0, 60.0)),
+        dataclasses.replace(device, noise_beside_flow=(0.1, 60.0)),
+        dataclasses.replace(device, noise_beside_flow=(0.0, 60.0)),
         *(
             dataclasses.replace(device, display=dataclasses.replace(device.display, **one))
             for one in (
@@ -2307,6 +2411,19 @@ def variations() -> list[Preset]:
         with_drift(device, 1.0),
         with_drift(device, 0.0, 1.0),
         with_drift(device, 0.0, 0.0, 1.0),
+        *(
+            dataclasses.replace(
+                device, noise=(dataclasses.replace(device.noise[0], **one), device.noise[1])
+            )
+            for one in (
+                {"clusters": (0.1, 60.0)},
+                {"clusters": (0.0, 60.0)},
+                {"thin_power": 0.2},
+                {"strokes_px": (0.5, 0.0)},
+                {"strokes_px": (0.0, 0.5)},
+                {"skew": 0.2},
+            )
+        ),
     ]
 
 
@@ -2329,18 +2446,27 @@ def test_a_digest_leaves_out_what_is_off_and_tells_every_other_preset() -> None:
         removal_noise=(0, 0),
         removal_background=(0, 0),
         foot_grey=(0, 0),
+        noise_beside_flow=(0, 0),
         display=dataclasses.replace(
             plain.display, background_most=0.0, background_wide=(0, 0)
+        ),
+        noise=tuple(
+            dataclasses.replace(
+                zone, clusters=(0, 0), rows=0, thin_power=0, strokes_px=(0, 0), skew=0
+            )
+            for zone in plain.noise
         ),
     )
     assert spelt_out == plain and presets.digest(spelt_out) == presets.digest(plain)
     # nothing of a form is in the text of a preset that has none on
     fields = presets._digested(plain)
-    assert not {"gaps", "foot_grey"} & set(fields)
+    assert not {"gaps", "foot_grey", "noise_beside_flow"} & set(fields)
     of_the_removal = {name for name in fields if name.startswith("removal_")}
     assert of_the_removal == {"removal_residue"}
     assert not {"background_most", "background_wide"} & set(fields["display"])
     assert not {"drift_um", "drift_even", "drift_back"} & set(fields["motion"])
+    of_zones = {name for zone in fields["noise"] for name in zone}
+    assert not {"clusters", "rows", "thin_power", "strokes_px", "skew"} & of_zones
 
 
 def test_the_unit_of_a_picture_follows_no_form() -> None:
@@ -2373,7 +2499,7 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
         for field in dataclasses.fields(record)
     }
     table = {form.place: form.default for form in presets.FORMS.values()}
-    assert len(table) == len(presets.FORMS) == 19 and set(table) <= set(fields)
+    assert len(table) == len(presets.FORMS) == 25 and set(table) <= set(fields)
     assert [place.split(".")[-1] for place in table] == list(presets.FORMS)
     of_before = {place for place in table if table[place] is dataclasses.MISSING}
     assert {place: table[place] for place in table if place not in of_before} == {
@@ -2398,6 +2524,9 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
     assert read["scale_per_um"] == (0.01, 0.02) and read["gaps"] == dataclasses.asdict(
         device.gaps
     )
+    assert read["clusters"] == ((0.2, 60.0), (0.1, 90.0))
+    assert read["rows"] == (0.1, 0.25) and read["thin_power"] == (0.3, 0.5)
+    assert read["strokes_px"] == ((0.9, 0.3), (0.7, 0.0)) and read["skew"] == (0.4, 0.6)
     for name in ("drift_um", "drift_even", "drift_back"):
         assert read[name] == getattr(device.motion, name)
     for name in ("background_most", "background_wide"):
@@ -2410,6 +2539,7 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
     assert read["removal_near"] == device.removal_near != (0.0, 0.0)
     assert read["removal_noise"] == device.removal_noise != (0.0, 0.0)
     assert read["removal_background"] == device.removal_background != (0.0, 0.0)
+    assert read["noise_beside_flow"] == device.noise_beside_flow != (0.0, 0.0)
     assert read["foot_grey"] == device.foot_grey != (0.0, 0.0)
     assert presets.forms_of(PRESETS["plex_3mm"])["gaps"] is None
     # the words of a form go on after its name, in every document that lists the forms

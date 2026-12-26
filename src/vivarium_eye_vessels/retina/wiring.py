@@ -1391,7 +1391,11 @@ def ironed(
     leaves, and a zigzag of the wavelength w keeps the share 1 / (1 + (2 pi bend / w)^4) of its
     height. The second sum has the rows alone at which both segments are of such vessels.
 
-    A row of ``stays`` keeps its place. ``outside`` says how far (mm) places lie outside the
+    A wider vessel, whose course the growth engine has pulled straighter already, keeps its
+    course: both ends of every segment of it stay where they are. The thinner ones hang on it
+    and do not pull it. (A row of a wide vessel is held by the tissue alone, and a thin branch,
+    which is stiff, would draw it aside and lay a corner into the wide one.) A row of ``stays``
+    keeps its place as well. ``outside`` says how far (mm) places lie outside the
     avascular zone. Where the balance makes two vessels of one type cross that do not cross at
     the places ``x``, ``y``, or brings a row into the zone that lies outside it there, the rows
     of the segments that cross, or that row, fall back to their places, and those next to them
@@ -1464,9 +1468,12 @@ def _balanced(
     ).tocsr()
     stiff = bend**4 * 2.0 / (length[at] + length[main[at]])
     pull = (sparse.diags(held) + turn.T @ sparse.diags(stiff) @ turn).tocsr()
-    # a row at which no such segment begins or ends keeps its place to the last bit
+    # a row at which no such segment begins or ends keeps its place to the last bit, and so
+    # does either end of every segment of a wider vessel
     bends = np.zeros(n, dtype=bool)
     bends[np.r_[parent[at], at, main[at]]] = True
+    wide = has[2e3 * radius[has] > widest]
+    bends[np.r_[parent[wide], wide]] = False
     stays = stays | ~bends
     free = np.flatnonzero(~stays)
     of_the_free = pull[free]
@@ -1829,9 +1836,10 @@ def drawn_with_side_trees(
        ``side_tree_meander_um`` 0 the rows stay where they are.
     3. **Courses** (:func:`ironed`). The vessels with a lumen of at most
        ``side_tree_course_um`` are ironed: each is an elastic rod of the bending length
-       ``side_tree_course_mm``, which the tissue holds at these places. The roots and what lies
-       on the nerve head stay. Everything below reads the places to which that comes, and
-       nothing the places of the node table. With ``side_tree_course_mm`` 0 nothing is ironed.
+       ``side_tree_course_mm``, which the tissue holds at these places. The roots, what lies
+       on the nerve head and every wider vessel stay. Everything below reads the places to
+       which that comes, and nothing the places of the node table. With ``side_tree_course_mm``
+       0 nothing is ironed.
     4. **What is kept.** A root, and a row whose parent is kept and whose average lumen is
        at least ``side_tree_keep_um``, near the fovea as far from it.
     5. **Ends that go** (:func:`shortened`): an end of a kept vessel that runs into a wider

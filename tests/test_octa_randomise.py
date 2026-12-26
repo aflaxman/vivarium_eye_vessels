@@ -47,6 +47,7 @@ from scipy import stats
 from scipy.special import ndtri
 
 from vivarium_eye_vessels.octa import presets, randomise
+from vivarium_eye_vessels.octa.acquire import grey_levels
 from vivarium_eye_vessels.octa.presets import PRESETS, Preset, preset
 from vivarium_eye_vessels.octa.randomise import (
     EVIDENCE,
@@ -142,8 +143,8 @@ MOTION_SHAPE = {
     **dict.fromkeys(under_notice.NAMES, under_notice.MOTION_SHAPE),
 }
 # The spread of the black with which the scans of a preset are drawn, V: that of the
-# randomiser, but for the preset whose white lies below that of its device, which has as
-# many grey levels of it under its own white, to three digits.
+# randomiser, but for the preset whose white lies below that of its device, which has the
+# same share of its own white, to three digits.
 BLACK_SHIFT_SD = {
     **dict.fromkeys(NAMES, 0.01),
     "plex_3mm_matched": float(
@@ -1538,45 +1539,48 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
         parameters({"motion_shape": 0}, T3)
 
 
-def test_the_black_of_a_preset_with_a_lower_white_moves_by_as_many_grey_levels() -> None:
-    """A shift of the black is so many V, and what it is in a picture hangs on the white.
-    The 0.01 V of the randomiser are 2.4 grey levels under the white of ``plex_3mm`` and
-    would be several times as many under that of ``plex_3mm_matched``, which is far lower.
-    That preset brings as many levels as the other has, to three digits, whatever its
-    white is, and its entry of evidence has the two whites and what is made of them."""
+def test_the_black_of_a_preset_with_a_lower_white_moves_by_the_same_share_of_it() -> None:
+    """A shift of the black is so many V, and what it is in a picture hangs on the display.
+    ``plex_3mm_matched``, whose white lies far below that of ``plex_3mm``, brings the same
+    share of its white, to three digits, whatever that is. Its entry of evidence has the two
+    whites, what is made of them, and the grey that a place without any signal has in a scan
+    whose black lies two standard deviations low: under either preset, and under this one
+    with the spread of the other."""
     of_plex, of_matched = (PRESETS[name].display for name in ("plex_3mm", "plex_3mm_matched"))
-    assert of_plex.black == of_matched.black == 0.0 and of_plex.gamma == of_matched.gamma
+    assert of_plex.black == 0.0 <= of_matched.black
     assert of_matched.white < 0.5 * of_plex.white
 
     brought = presets.RANDOMISER["plex_3mm_matched"]["black_shift_sd"]
     by_the_whites = NUMBERS["black_shift_sd"] * of_matched.white / of_plex.white
     assert brought == float(f"{by_the_whites:.3g}")
-    levels = {
-        name: 255.0 * BLACK_SHIFT_SD[name] / PRESETS[name].display.white
-        for name in ("plex_3mm", "plex_3mm_matched")
-    }
-    assert levels["plex_3mm_matched"] == pytest.approx(levels["plex_3mm"], rel=5e-3)
     assert presets._BLACK_SHIFT_SD == NUMBERS["black_shift_sd"]
 
     entry = presets.RANDOMISER_EVIDENCE["plex_3mm_matched"]["black_shift_sd"]
     said = re.match(
-        r"D: derived from the spread of the randomiser, 0\.01 V, .* and is ([\d.]+) grey "
-        r"levels under the white of plex_3mm, ([\d.]+) V: as many under the white of this "
-        r"preset, ([\d.]+) V, are 0\.01 x ([\d.]+) / ([\d.]+) = ([\d.]+) V\. The 0\.01 V "
-        r"would be ([\d.]+) grey levels here",
+        r"D: derived from the spread of the randomiser, 0\.01 V, .* of the white of this "
+        r"preset, ([\d.]+) V, as it is of the white of plex_3mm, ([\d.]+) V, 0\.01 x ([\d.]+) "
+        r"/ ([\d.]+) = ([\d.]+) V\. .* has the grey (\d+) here and (\d+) under plex_3mm, and "
+        r"with the 0\.01 V it would have (\d+) here",
         entry,
     )
     assert said
-    as_told, white, low, times, over, number, would_be = (float(one) for one in said.groups())
-    assert (white, low, times, over, number) == (
-        of_plex.white,
+    low, white, times, over, number, *greys = (float(one) for one in said.groups())
+    assert (low, white, times, over, number) == (
         of_matched.white,
+        of_plex.white,
         of_matched.white,
         of_plex.white,
         brought,
     )
-    assert as_told == pytest.approx(levels["plex_3mm"], abs=0.05)
-    assert would_be == pytest.approx(255.0 * 0.01 / of_matched.white, abs=0.05)
+    expected = [
+        int(grey_levels(np.zeros(1), black, display.white, display.gamma, display.levels)[0])
+        for display, black in (
+            (of_matched, of_matched.black - 2.0 * brought),
+            (of_plex, of_plex.black - 0.02),
+            (of_matched, of_matched.black - 0.02),
+        )
+    ]
+    assert greys == expected and expected[2] > 2 * expected[0] > 0
     assert entry.endswith("lies apart has not been measured.")
 
 

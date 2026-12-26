@@ -117,7 +117,10 @@ them:
   there is nothing to remove, no slab does. Under a preset with a ``removal_noise`` the
   static noise of the slab loses a level there as well, and is rougher
   (:func:`~vivarium_eye_vessels.octa.compose.noise_after_removal`), by the same projection
-  and under the same conditions.
+  and under the same conditions. Under one with a ``noise_beside_flow`` what then stands of
+  the noise is the stronger the more flow the slab itself shows about the place
+  (:func:`~vivarium_eye_vessels.octa.compose.rise_beside_flow`), its merged and smoothed
+  flow before any loss.
 - *What the removal leaves grey*, for a preset that has ``removal_grey``. Such a slab
   has a grey under the vessels above it, a faint copy of them, which is added once the
   slab is composed (:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`). Where
@@ -149,7 +152,7 @@ them:
   them away (with ``background_most`` of the display above 0 the background of the picture
   held at so many V, and with ``background_wide`` a second one over a wider reach; a slab
   without its projections loses, under a preset that has a ``removal_background``, that in
-  the place of the two), is mapped from black to white, bent by a gamma, cut to the grey
+  the place of the first), is mapped from black to white, bent by a gamma, cut to the grey
   levels of the device, resized to the export grid and, where the device writes JPEG
   files, taken through one. The white is a level of the preset, or on a device that sets
   it for every picture the level that puts a percentile of the superficial picture at a
@@ -157,12 +160,13 @@ them:
   offset: where it takes the offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``,
   the band of a blink is 0 before the display and grey in the exported picture.
 
-**The forms.** Ten of the things above are forms of a preset that are off unless it has
-them (:mod:`~vivarium_eye_vessels.octa.presets`): the drift of the eye (``drift_um`` of
-the motion), ``gaps``, ``removal_loss``, ``removal_grey``, ``removal_near``,
-``removal_noise``, ``removal_background``,
-``foot_grey``, and ``background_most`` and ``background_wide`` of the display. A form that
-is off leaves every array as it is, to the last bit. ``record["forms"]`` says which of them
+**The forms.** Sixteen of the things above are forms of a preset that are off unless it has
+them (:mod:`~vivarium_eye_vessels.octa.presets`): ``clusters``, ``rows``, ``thin_power``,
+``strokes_px`` and ``skew`` of the noise, the drift of the eye (``drift_um`` of the motion),
+``gaps``, ``removal_loss``, ``removal_grey``, ``removal_near``, ``removal_noise``,
+``noise_beside_flow``, ``removal_background``, ``foot_grey``, and ``background_most`` and
+``background_wide`` of the display. A form that is off leaves every array as it is, to the
+last bit. ``record["forms"]`` says which of them
 the pictures of a shot were made with.
 
 **Which scans.** ``acquire`` takes every scan: the nominal scan of the device,
@@ -396,11 +400,12 @@ class Shot:
     it differs from the preset of that name (``preset_changes``); the ``forms`` with
     which the picture was made, also where they are those of the preset of that name
     (``look_law``, ``speckle_pairs``, ``looks_rule``, ``speckle_depth_um``,
-    ``looks_max``, ``tail_by_calibre_um``, ``scale_per_um`` for the two noise zones,
+    ``looks_max``, ``tail_by_calibre_um``, ``scale_per_um``, ``clusters``, ``rows``,
+    ``thin_power``, ``strokes_px`` and ``skew`` for the two noise zones,
     ``background_most``, ``background_wide``, ``gaps``, which is None for a preset
     without them, ``drift_um``, ``drift_even``, ``drift_back``, ``removal_loss``,
-    ``removal_grey``, ``removal_near``, ``removal_noise``, ``removal_background`` and
-    ``foot_grey``); the ``seed``; the settings of the ``acquisition``; the width of the beam
+    ``removal_grey``, ``removal_near``, ``removal_noise``, ``noise_beside_flow``,
+    ``removal_background`` and ``foot_grey``); the ``seed``; the settings of the ``acquisition``; the width of the beam
     (``beam_um``), the
     ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
     description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
@@ -1368,16 +1373,12 @@ def processed(
 def _display_of_slab(preset: Preset, name: str) -> Display:
     """The display of a slab as it is shown, without the projections that the device removes
     from it: that of the preset, and for such a slab under a preset with a
-    ``removal_background`` one that has this in the place of its ``local_background`` and
-    of its ``background_wide``. A slab before the removal has the display of the preset.
+    ``removal_background`` one that has this in the place of its ``local_background``. A slab
+    before the removal has the display of the preset.
     """
     if not preset.slabs[name].removal or preset.removal_background[0] == 0:
         return preset.display
-    return dataclasses.replace(
-        preset.display,
-        local_background=preset.removal_background,
-        background_wide=(0.0, 0.0),
-    )
+    return dataclasses.replace(preset.display, local_background=preset.removal_background)
 
 
 def white_of_shot(
@@ -1526,6 +1527,8 @@ def _check_preset(preset: Preset) -> None:
         ("display.background_wide", display.background_wide),
         ("removal_background", preset.removal_background),
         ("removal_near", preset.removal_near),
+        ("noise_beside_flow", preset.noise_beside_flow),
+        *((f"noise.{n}.clusters", zone.clusters) for n, zone in enumerate(preset.noise)),
     ):
         fits = background[0] >= 0 and 0 <= background[1] <= _MOST_SIGMA_PX * pitch_um
         takes = f"an amount of 0 or more and a sigma of {widest} of the picture"
@@ -1553,6 +1556,14 @@ def _check_preset(preset: Preset) -> None:
             )
             for name in ("corr_fast_px", "corr_slow_px")
         ]
+        fields.append(
+            (
+                f"noise.{number}.strokes_px",
+                zone.strokes_px,
+                0 <= min(zone.strokes_px) and max(zone.strokes_px) <= _MOST_SIGMA_PX,
+                f"two sigmas of {widest}",
+            )
+        )
     for name, value, fits, takes in fields:
         if not fits:
             raise ValueError(
@@ -1998,6 +2009,7 @@ def acquire(
         for name, of_volumes in of_feet.items()
     }
 
+    by_flow = preset.noise_beside_flow[0] > 0
     before_display, before_removal, noise_free, made = {}, {}, {}, {}
     for name in computed:
         flow = merged(flows[name], preset.smooth_px)
@@ -2006,6 +2018,10 @@ def acquire(
                 flow, preset.removal_near, unit, grid.pitch_um
             )
         tail = merged(tails[name], preset.smooth_px) if name in with_tail else None
+        if by_flow and name in with_tail and preset.slabs[name].removal:
+            noise_left[name] = noise_left.get(name, noise[name]) * compose.rise_beside_flow(
+                flow, preset.noise_beside_flow, unit, grid.pitch_um
+            )
         made[name] = compose.composed(
             flow,
             tail,

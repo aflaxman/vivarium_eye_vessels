@@ -86,7 +86,7 @@ STREAMS: dict[str, int] = {
     "axis": 51020,  # the orientation that is the tissue's own
     "swirl": 51021,  # the swirl of a collecting venule
     "ripple": 51022,  # the ripple of a lumen along its vessel
-    "patch": 51023,  # the patchiness of a bed; the lumens of the deep bed in lines
+    "patch": 51023,  # the patchiness of a bed; the lumens of the three beds in lines
     "collecting": 51024,  # the bow of a collecting venule
     "edge": 51025,  # the ragged inner edges of the two deeper beds, and of deep lines
     "second_wave": 51026,  # the places of the second wave of growth

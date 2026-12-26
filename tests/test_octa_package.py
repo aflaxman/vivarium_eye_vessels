@@ -320,6 +320,7 @@ PUBLIC = {
         "lost_to_removal",
         "grey_of_removal",
         "share_of_own_flow",
+        "rise_beside_flow",
         "noise_after_removal",
         "grey_at_feet",
         "composed",

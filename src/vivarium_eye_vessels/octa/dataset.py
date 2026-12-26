@@ -455,6 +455,7 @@ _SIDE_TREES = "side_trees"
 _NUMBERS_OF_SIDE_TREES = (
     "side_tree_",
     "line_",
+    "superficial_patch_",
     "middle_",
     "deep_line_",
     "deep_edge_",
@@ -562,8 +563,8 @@ _REAL_SETS = (
 # the numbers of a preset together with those of the capillary beds, those by which it
 # says on pictures of which slab, those by which it says that the search held the number
 # where it is, those by which it says that the number is one of the two searches over the
-# camera alone, with what a README says of each, and those by which it says that readers
-# chose the number.
+# camera alone, with what a README says of each, those by which it says that one count set
+# the number, and those by which it says that readers chose it.
 _A_SEARCH = "a search over the settings of bed and camera together"
 _SEARCHED = ("on pictures of the superficial slab", "on pictures of the deep slab")
 _HELD_BY_IT = "did not look for another"
@@ -572,10 +573,11 @@ _OF_THE_CAMERA_ALONE = {
         "the noise and the display of the superficial slab"
     ),
     "a search over what the removal of projections does to the deep slab": (
-        "the deep slab: what the removal of projections does to it, its noise, its "
-        "background and its gain"
+        "the deep slab: what the removal of projections does to it, its noise and its "
+        "background"
     ),
 }
+_BY_ONE_COUNT = "one count on pictures of nine eyes"
 _OF_READERS = "four AI vision models put versions of the "
 # The words by which an entry says that a measure of the package read its number on
 # pictures, and in no form of the chain.
@@ -639,24 +641,27 @@ _BESIDE_PUBLISHED_PICTURES = (
     "that pictures of 3 mm at the fovea come near published pictures of healthy eyes, five "
     "of the superficial and four of the deep slab, from five articles. That likeness is "
     "what they were chosen for, and proves nothing about other pictures. Readers who did "
-    "not know which was which said of ten to thirteen pictures side by side whether each is "
+    "not know which was which said of pictures side by side whether each is "
     "published or simulated; they were AI vision models, not graders and not "
     "ophthalmologists. The last of these tests were of nine eyes (nominal scans, resized as "
     "the printed pictures were), picked so that the dark middle of their deep slab is as "
     "large as in those pictures, as about one eye in five has it; the camera was set on "
-    "scans of the same eyes. Eight pictures of the model beside the four published ones "
-    "they told from them nearly every time, and in the deep slab every time. A single one "
-    "among the four was held the least real by two of eight readers in the superficial "
-    "slab, where chance gives 1.6, and by seven of eight in the deep one. What readers name "
-    "against a superficial one: vessels of middle width that keep one width, run from one "
-    "larger vessel to the next and close rings; a fine net of short pieces that does not "
-    "follow from the vessels beside it; a round smooth rim of the dark middle; a grain in "
-    "that middle which lies evenly up to the rim; and wide vessels in flat white. Against a "
-    "deep one: the grain of the dark middle, which lies evenly up to its rim; fine vessels "
-    "that run side by side at one distance and seldom join; places where vessels gather "
-    "that are all alike; lines of one width and one brightness; and bright pieces that end "
-    "bluntly at the rim. This says nothing of fields away from the fovea or of fields of 6 "
-    "mm, and no human grader has seen such pictures in a blind test"
+    "scans of the same eyes. A single picture of the model among the four published ones was "
+    "held the least real of the five by 3 of 16 readers in the superficial slab, one of them "
+    "in a tie, and by 4 of 16 in the deep one, where chance gives 3.2. Eight pictures of an "
+    "earlier version beside the four were told from them nearly every time, and nobody has "
+    "seen several of the present numbers beside such pictures. Asked how the finest vessels "
+    "of a superficial picture look, from 1, a web, to 7, small arteries and veins, six other "
+    "readers gave the model 4.1 and published pictures 5.4. What readers name against a "
+    "superficial one: a rim of the dark middle that is nearly round and smooth; a fine net "
+    "that is equally fine and bright everywhere and hangs loosely on the larger vessels; "
+    "vessels of middle width that keep one width "
+    "and close loops; and a grain of the dark middle that is as strong at its rim as in its "
+    "middle. Against a deep one: lines of one width and one brightness; a smooth rim with the "
+    "bare ends of lines; places where vessels gather like a star; an even grain of the dark "
+    "middle up to its rim; and a black ground between the lines. This says nothing of fields "
+    "away from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
+    "blind test"
 )
 _SIDE_TREES_ARE = (
     "small arterioles and venules that leave the drawn vessels and branch, grown once "
@@ -1152,8 +1157,9 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "Share of the pixels of the label visible_<slab> that are black in the "
                 "exported picture of the slab: the label is of the picture before its "
                 "display. Black is the grey of a place without any signal: 0, or in a "
-                "scan whose black_shift lies below 0 the few grey levels at which such a "
-                "place then stands. Empty where the label marks no pixel.",
+                "scan whose black, that of the display with its black_shift, lies below "
+                "0 V the few grey levels at which such a place then stands. Empty where "
+                "the label marks no pixel.",
             ),
             Column(
                 "flow_solved",
@@ -6590,6 +6596,7 @@ _OF_A_REMOVAL = (
     "removal_near",
     "removal_noise",
     "removal_background",
+    "noise_beside_flow",
     "foot_grey",
 )
 
@@ -6609,10 +6616,29 @@ def _on(of_device: Mapping[str, Any], form: str) -> bool:
     return bool(np.ravel(value)[0] > 0)
 
 
+def _of_a_zone(form: str, value: Any) -> str:
+    """What a form of a zone of the static noise is there, in the words of a README, and
+    nothing where it is off."""
+    if form == "clusters":
+        return f"{_shown(value[0])} over {_shown(value[1])} um" if value[0] > 0 else ""
+    if form == "strokes_px":
+        return f"{_shown(value[0])} and {_shown(value[1])} px" if max(value) > 0 else ""
+    return _shown(value) if value > 0 else ""
+
+
 def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
-    """The ten forms that are off unless a preset has them, as far as the forms of a
+    """The sixteen forms that are off unless a preset has them, as far as the forms of a
     preset have them on: each with its numbers, in the words of a README."""
     on = []
+    zones = ("the inner zone", "the outer zone")
+    for form in ("clusters", "rows", "thin_power", "strokes_px", "skew"):
+        of_zones = [
+            f"{words} in {zone}"
+            for value, zone in zip(forms[form], zones)
+            if (words := _of_a_zone(form, value))
+        ]
+        if of_zones:
+            on.append(f"`{form}` of the noise = {_joined(of_zones, mark='')}")
     for form, unit in (("removal_loss", ""), ("removal_grey", " V")):
         if forms[form] > 0:
             on.append(f"`{form}` = {_shown(forms[form])}{unit}")
@@ -6622,6 +6648,9 @@ def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
     level, share = forms["removal_noise"]
     if max(level, share) > 0:
         on.append(f"`removal_noise` = {_shown(level)} V and the share {_shown(share)}")
+    per_v, sigma_um = forms["noise_beside_flow"]
+    if per_v > 0:
+        on.append(f"`noise_beside_flow` = {_shown(per_v)} per V over {_shown(sigma_um)} um")
     share, sigma_um = forms["removal_background"]
     if share > 0:
         on.append(f"`removal_background` = {_shown(share)} over {_shown(sigma_um)} um")
@@ -6720,7 +6749,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         *_wrapped(f"{said(of_every_preset)}."),
         "",
         *_wrapped(
-            "Ten more forms are rules that are off unless a preset has them, the last of "
+            "Sixteen more forms are rules that are off unless a preset has them, the last of "
             f"them, the drift of the eye, with three numbers. {said(OFF_BY_DEFAULT)}."
             + ("" if with_more else " They are off in every preset of this data set.")
         ),
@@ -6745,7 +6774,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             ),
             "",
         ]
-    with_a_loss, with_a_grey, with_near, with_a_noise, with_feet = (
+    with_a_loss, with_a_grey, with_near, with_a_noise, with_a_rise, with_feet = (
         [
             name
             for name, of_device in settings["presets"].items()
@@ -6756,6 +6785,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "removal_grey",
             "removal_near",
             "removal_noise",
+            "noise_beside_flow",
             "foot_grey",
         )
     )
@@ -6793,6 +6823,18 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 "above it the noise loses a level, and what is left of it varies the more. "
                 "The labels go by the noise that is expected to be left. The picture before "
                 "the removal (`raw/<slab>/`) has the whole of it."
+            ),
+            "",
+        ]
+    if with_a_rise:
+        lines += [
+            *_wrapped(
+                "What stands of the noise of such a slab is the stronger the more flow the "
+                f"slab shows about the place (`noise_beside_flow` of {_joined(with_a_rise)}), "
+                "so that the ground between its vessels is grey and grainy. That is no "
+                "vessel, and no label marks it; the labels go by the noise that is expected "
+                "there. The picture before the removal (`raw/<slab>/`) has the noise as it "
+                "is without that."
             ),
             "",
         ]
@@ -6859,7 +6901,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "No number of a preset is fitted for this instrument: every one is "
             "published, derived, assumed or a start value, and `dataset.json` has the "
             "entry of each (`presets.<name>.evidence`), which begins with the letter of "
-            "its kind. Where one of the last ten forms is off, its numbers have no entry."
+            "its kind. Where one of the last sixteen forms is off, its numbers have no entry."
         ),
         "",
     ]
@@ -6902,6 +6944,12 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 found.append(
                     f"{len(of_it_alone)} are of a search over the camera alone, over {what}"
                 )
+        counted = [entry for entry in entries if _BY_ONE_COUNT in entry]
+        if counted:
+            found.append(
+                f"{len(counted)} {'was' if len(counted) == 1 else 'were'} set by one count on "
+                "pictures"
+            )
         of_readers = [entry for entry in entries if _OF_READERS in entry]
         if of_readers:
             found.append(
@@ -7011,8 +7059,9 @@ def _of_the_black_pixels(closed: _Closed) -> str:
         "`visible_<slab>` is what a scan is expected to show before the display of its "
         "device: it runs through a dark stretch of a vessel as somebody who traces the "
         "vessel does, and some of its pixels are black in the exported picture, with the "
-        "grey 0 or, in a scan whose `black_shift` lies below 0, with that of a place "
-        "without any signal. The row of a scan has their share (`visible_black_<slab>`)"
+        "grey 0 or, in a scan whose black, that of the display with its `black_shift`, "
+        "lies below 0 V, with that of a place without any signal. The row of a scan has "
+        "their share (`visible_black_<slab>`)"
         + (
             "; the median over the scans of this data set in which the label marks a pixel "
             f"is: {'; '.join(of_presets)}. "
@@ -7093,8 +7142,8 @@ def _of_the_labels(closed: _Closed) -> list[str]:
                 "background, a wide one, or several of the three "
                 "(`display.row_offset_removal`, `display.local_background` and "
                 "`display.background_wide` of the preset in `dataset.json`; a slab without "
-                "its projections may lose `removal_background` in the place of the last "
-                "two). The labels do not follow these subtractions. In the pictures of "
+                "its projections may lose `removal_background` in the place of the local "
+                "one). The labels do not follow these subtractions. In the pictures of "
                 + ("this preset" if one else "these presets")
                 + " `visible_<slab>` is therefore wider than what stands above the "
                 "noise of the exported picture."

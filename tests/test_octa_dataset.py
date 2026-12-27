@@ -7065,7 +7065,9 @@ def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_s
     assert "no crossing of a capillary and none of a side tree is listed" in of_depth
     assert sentences(section(text, "The flow")).endswith(
         "`docs/validation.md`, section 7.8, has the measurement row by row). Those networks "
-        "had no side trees; the networks of all 4 scenes of this data set have them."
+        "had no side trees; the networks of all 4 scenes of this data set have them. The same "
+        "rows were read on networks with side trees as well (`docs/validation.md`, section "
+        "7.10)."
     )
     assert (
         sentences(section(text, "The fields"))
@@ -7649,7 +7651,8 @@ def test_a_run_grows_an_eye_with_side_trees_and_says_what_its_network_holds(
     )
     assert sentences(section(text, "The flow")).endswith(
         "Those networks had no side trees; the network of the one scene of this data set "
-        "has them."
+        "has them. The same rows were read on networks with side trees as well "
+        "(`docs/validation.md`, section 7.10)."
     )
     assert len(with_side_trees_in(text)) == 10 and len(dataset.KNOWN_MISSES) == 22
     dictionary = (out / "DATA_DICTIONARY.md").read_text(encoding="utf-8")

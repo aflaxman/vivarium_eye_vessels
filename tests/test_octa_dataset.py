@@ -6584,13 +6584,16 @@ BESIDE_PUBLISHED_PICTURES = (
     "they were AI vision models, not graders and not ophthalmologists. The last of these "
     "tests were of nine eyes (nominal scans, resized as the printed pictures were), picked "
     "so that the dark middle of their deep slab is as large as in those pictures, as about "
-    "one eye in five has it; the camera was set on scans of the same eyes. A single picture "
+    "one eye in five has it; the camera was set on scans of the eyes that their seeds gave "
+    "before the growth rule was changed. A single picture "
     "of the model among the four published ones was held the least real of the five by 4 of "
     "16 readers in the superficial slab and by 4 of 16 in the deep one, where chance gives "
-    "3.2; the deep pictures had the superficial vessels of an earlier version. Eight "
-    "pictures of an earlier version beside the four were told from them nearly every time, "
-    "and nobody has seen several of the present numbers beside such pictures. Asked how the "
-    "finest vessels of a superficial picture look, from 1, a web, to 7, small arteries and "
+    "3.2; the deep pictures were of the eyes of before, with the superficial vessels of an "
+    "earlier version. Of four pictures of the superficial slab beside the four, 36 of 64 "
+    "calls were right, where guessing gives 32, though some readers still sorted the two "
+    "kinds; eight of an earlier version had been told from the four nearly every time. Of "
+    "the deep slab nobody has seen several of the present numbers beside such pictures. "
+    "Asked how the finest vessels of a superficial picture look, from 1, a web, to 7, small arteries and "
     "veins, nine other readers gave 4.8 to pictures of the model that differ from the "
     "present ones in the rim of the dark middle and in the way of the larger vessels, and "
     "5.1 to published pictures; nobody "
@@ -6741,9 +6744,8 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
         "as about one eye in five has it": (
             "Of the eyes 0 to 199 the same traits foretold such a size for 44"
         ),
-        "the camera was set on scans of the same eyes": (
-            "the settings of the camera were searched on scans of these nine"
-        ),
+        "the camera was set on scans of the eyes that their seeds gave before the growth rule "
+        "was changed": "the nine seeds have other vessels since",
         "A single picture of the model among the four published ones was held the least real of "
         "the five by 4 of 16 readers in the superficial slab": (
             "| superficial, S7: as it is now | 16 | 4 | 10 |"
@@ -6751,18 +6753,22 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
         "and by 4 of 16 in the deep one": (
             "| deep, D3: as it is now, but for the superficial vessels | 16 | 4 | 5 |"
         ),
-        "the deep pictures had the superficial vessels of an earlier version": (
-            "The pictures of D3 were made with the superficial vessels of S4."
-        ),
+        "the deep pictures were of the eyes of before, with the superficial vessels of an "
+        "earlier version": "The pictures of D3 were made with the superficial vessels of S4.",
         "where chance gives 3.2": "Chance gives 3.2 of 16",
-        "Eight pictures of an earlier version beside the four were told from them nearly every "
-        "time": (
+        "Of four pictures of the superficial slab beside the four, 36 of 64 calls were right, "
+        "where guessing gives 32": (
+            "36 of their 64 calls were right, where guessing gives 32"
+        ),
+        "though some readers still sorted the two kinds": (
+            "three of the eight put all pictures of the one kind before all of the other"
+        ),
+        "eight of an earlier version had been told from the four nearly every time": (
             "So several pictures of the model beside four published ones were told from them "
             "in every test, and in the last one of the superficial slab nearly every time."
         ),
-        "nobody has seen several of the present numbers beside such pictures": (
-            "Nobody has seen several pictures of the numbers as they are now beside the "
-            "published ones."
+        "Of the deep slab nobody has seen several of the present numbers beside such pictures": (
+            "Of the deep slab nobody has seen several pictures of the numbers as they are now."
         ),
         "Asked how the finest vessels of a superficial picture look, from 1, a web, to 7, small "
         "arteries and veins, nine other readers gave 4.8 to pictures of the model": (
@@ -6792,6 +6798,7 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
     # which it numbers them
     of_the_document = reported[reported.index("**What still differs**") :]
     of_the_superficial, of_the_deep = of_the_document.split("*In the deep slab*:")
+    assert "four or five such vessels meet in one point" in of_the_superficial
     of_either = (
         {
             "a rim of the dark middle that is nearly round and smooth": (

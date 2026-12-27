@@ -759,11 +759,12 @@ NOT_CARRIED: dict[str, str] = {
     "model on which the ring was laid. The package measures against the outline that a "
     "network declares, and the networks of the generator declare none: on them the "
     "number hangs on the polygon that their converter draws. On the package's own "
-    "builds of the same eight eyes, which declare the chain of the ring, the row reads "
-    "0.25 ± 0.04 um (0.19 to 0.30).",
+    "builds of the same eight eyes, which declare the chain of the ring, the row read "
+    "0.25 ± 0.04 um (0.19 to 0.30), before the template of the growth engine leaned and the "
+    "eyes of these seeds became others.",
     "D7": "The second measurement gave 1.008 ± 0.002, the zone of the graph over the "
     "outline of the layer model. As D3: on the package's own builds of the same eight "
-    "eyes the row reads 0.994 ± 0.001 (0.993 to 0.995), the zone of the graph over the "
+    "eyes the row read 0.994 ± 0.001 (0.993 to 0.995), the zone of the graph over the "
     "outline that the network declares.",
 }
 

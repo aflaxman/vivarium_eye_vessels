@@ -838,12 +838,15 @@ the eyes pass for real. The judges were AI vision models, not clinicians, and in
 they separated real from simulated less well than before: 14 of their 45 ratings of real masks
 said "simulated", where the third panel had none, in part because the third panel had shown some
 trees twice, which helped them. One judge still separated all 33 tiles correctly. The fourth
-panel judged the model before one change that was made in answer to it: the spread of vessel
-calibers between eyes was narrowed (next paragraph), so the package now grows the same eyes
-with calibers nearer to those of the average eye. The model with the narrowed spread has not
-been judged by a panel.
+panel judged the model before the changes that were made in answer to it: the spread of vessel
+calibers between eyes was narrowed (next paragraph), the template of the growth engine began to
+lean round the fovea, so that the larger vessels sweep in from the side of the disc, and the
+watersheds of the raphe were moved together (validation.md, 4.8 and 4.9). By the last two a seed
+is another eye now, and no panel has judged the eyes as they are.
 
-Four findings stand in a new form. The layout at the disc (03): the calibers of the trunks agree
+Four findings stand in a new form. What is said of them here was read on the eyes that the panel
+saw, with the narrowed spread, before the template leaned; the numbers of now are in validation.md,
+sections 3.5 and 3.6. The layout at the disc (03): the calibers of the trunks agree
 with real labels and every eye now has a cup and a plan of its own, but the trunks meet in one
 point as a star of straight spokes or leave it as a smooth bar, where real trunks form an
 irregular knot beside a hollow cup; it is still the first thing the judges name, and veins wider
@@ -871,7 +874,7 @@ with the layers: capillaries are not modelled as vessels.
 **Engineering.** The documented `simulate run` works with and without a display, is tested and runs
 in CI from a built wheel (01, 04, 05). The specification defines the model that is validated, and
 development ends by the engine's own criterion (02). Tests hold the invariants of the trees (03).
-The model has 124 and 42 parameters in two commented tables, and a name that it does not have is
+The model has 127 and 42 parameters in two commented tables, and a name that it does not have is
 refused, in a specification and by the engine itself (08). A run takes about 12 s where the
 800-step run of the old model took 4 to 9 minutes (257 s in this review, 8 to 9 minutes by its
 changelog) (09). The network is written as a table with its description and, on request, as a

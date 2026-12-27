@@ -34,7 +34,7 @@ configuration:
         random_seed: 123456               # one seed, one eye
     time:
         start: {year: 2025, month: 1, day: 1}   # day 0 of development
-        end: {year: 2025, month: 11, day: 17}   # day 320, well after development completes: about day 230, day 193 to 266 in 220 eyes (the log says when)
+        end: {year: 2025, month: 11, day: 17}   # day 320, well after development completes: about day 230, day 200 to 259 in 217 eyes (the log says when)
         step_size: 1                      # days per step: 0.2 mm of front advance, the step the engine is calibrated for
     population:
         population_size: 0                # RetinalVasculature creates its vessel elements itself

@@ -1753,6 +1753,12 @@ STATISTICS = {
         "spreads, where the numbers that this preset had before give 1.12."
     ),
 }
+# What stands behind every entry that speaks of the nine eyes of those experiments, and behind
+# no other: they are not the eyes that their seeds give now.
+THE_NINE_EYES = (
+    " The nine eyes are those that their seeds gave before 27 December 2026, when the template "
+    "of the growth engine began to lean round the fovea."
+)
 EXPERIMENTS = {
     "superficial": (
         "a search over the settings of bed and camera together, on pictures of the "
@@ -1810,6 +1816,10 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
     assert presets.RANDOMISER["plex_3mm"] == presets.RANDOMISER["plex_6mm"] == {}
 
     entries = EVIDENCE["plex_3mm_matched"]
+    for place, entry in entries.items():
+        alone = entry.removesuffix(THE_NINE_EYES)
+        assert (alone != entry) == ("nine eyes" in alone), place
+    entries = {place: entry.removesuffix(THE_NINE_EYES) for place, entry in entries.items()}
     more_is_said = []
     for place, entry in entries.items():
         if place == "name":

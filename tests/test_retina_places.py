@@ -2373,8 +2373,9 @@ def test_a_collecting_venule_is_a_chain_of_draining_places_that_widens_to_its_fo
     plane two nodes lie up to 10.7 um apart: the venule bows sideways by up to 0.12 of
     its length.) It runs from where the plan lets it begin to the point 14 um beside
     the terminal, its pieces are collecting venules of its pathway that run towards
-    the foot, and three venules of the bed leave it at either end. One that the plan lets
-    begin at its foot has no length and is one place, which a test by hand holds."""
+    the foot, and three venules of the bed leave it at either end. Where the
+    deep bed is not at that point the foot is the beginning: such a venule has no length and is
+    one place, which a test by hand holds."""
     field = grown[box]
     made, entries = field.places[3], field.pathways[3]
     lumen = UM * field.plan.layers.traits["lumen"]

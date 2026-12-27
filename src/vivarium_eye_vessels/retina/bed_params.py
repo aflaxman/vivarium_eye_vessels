@@ -24,6 +24,10 @@ says so in its name, which ends in ``_um``, but for one entry: ``cell_free_layer
 micrometres too. Lumens of vessels that a rule lays are given in capillary lumens of the
 eye (the trait ``lumen`` of the layer model).
 
+What a comment says of pictures of the model was counted on the eyes that the seeds gave before
+the template of the growth engine leaned round the fovea (docs/model.md, 4.2), where it does not
+name docs/validation.md, 7.9, whose tables are of the eyes as they are now.
+
 The module imports nothing of the package, so that every module of the beds can read it.
 """
 
@@ -465,10 +469,11 @@ PARAMS: dict[str, Any] = dict(
     # keep the corners that the edges of the tissue mesh give them
     side_tree_course_mm=0.12,
     # um of lumen: the widest vessels that are ironed. A wider one keeps its course, and the
-    # thinner ones that leave it hang on it. Both were set on pictures: between two branches a
-    # larger vessel turns by more than 80 degrees within 0.12 mm as seldom as in published
-    # pictures of 3 mm, where without this it did so two to three times as often; and with
-    # wider ones ironed as well a picture is less like those in the statistics of its
+    # thinner ones that leave it hang on it. Both were set on pictures (docs/model.md, 12.6):
+    # between two branches a larger vessel turned by more than 80 degrees within 0.12 mm
+    # about as often as in published pictures of 3 mm, but for the brightest vessels, where
+    # without this it did so 1.5 to 2.5 times as often; and with wider ones ironed as well a
+    # picture was less like those in the statistics of its
     # structures of 0.1 to 0.3 mm
     side_tree_course_um=32.0,
     # um of lumen in an eye of average calibre, by that law: a segment of the node table is
@@ -507,8 +512,8 @@ PARAMS: dict[str, Any] = dict(
     # mm along one side of a drawn vessel of 20 um, from branch to branch. Chosen by readers,
     # AI vision models: of versions with the same lines they marked the finest vessels of this
     # one as more like small trees than those of one with 0.265 mm here and 0.295 mm below
-    # (docs/validation.md, section 7.9). By a count nine pictures of the model have a little
-    # too much of branches: in the mean 3.65 mm to a mm^2 of lines that are 1.45 times as
+    # (docs/validation.md, section 7.9). By a count nine pictures of the model, of the eyes of
+    # before, had a little too much of branches: in the mean 3.65 mm to a mm^2 of lines that are 1.45 times as
     # bright as the mean, where four published ones have 3.15 to 3.42
     side_tree_every=0.17,
     # mm along a branch, its two sides together, from branch to branch
@@ -765,7 +770,7 @@ PARAMS: dict[str, Any] = dict(
     # the lines that lie more than 0.5 mm outside the dark middle and 70 to 260 um from the
     # nearest vessel that is 1.75 times as bright as the mean, the mean of cos 2a is 0.05 to
     # 0.07 with a the angle from the circle about the fovea, and 0.03 to 0.06 with a that from
-    # the way across. In nine pictures of the model it is 0.04 to 0.07 and 0.03 to 0.05
+    # the way across. In nine pictures of the model it is 0.04 to 0.08 and 0.03 to 0.04
     # (docs/validation.md, section 7.9). With a weight of 1.5 that faded over 2 mm, and
     # directions that strayed by 26 and 20 degrees, few lines ran across: 0.02
     line_around=1.24,
@@ -831,7 +836,8 @@ PARAMS: dict[str, Any] = dict(
     # relative: a line is wider by this where it stands on a vessel, and mm beyond the wall
     # over which that fades. Of the length of the fine lines that are 1.4 times as bright as
     # the mean and more, 0.27 to 0.31 hangs on a larger vessel in four published pictures and
-    # 0.26 in nine of the model; with 0.08 over 0.055 mm, and fewer side trees, it was 0.25
+    # 0.28 in the mean of nine of the model (docs/validation.md, 7.9); with 0.08 over 0.055 mm,
+    # and fewer side trees, it was 0.25 on the eyes of before
     line_foot=0.425,
     line_foot_mm=0.074,
     # relative: and by this at the edge of the avascular zone, and mm over which that fades
@@ -963,8 +969,8 @@ PARAMS: dict[str, Any] = dict(
     # capillary lumens: a line in the open. With wider ones, 1.13, a line of a picture of the
     # deep slab goes on as far as in published pictures, but every line is as bright as the
     # next, and readers, AI vision models, took such pictures for simulated ones in 89 of 96
-    # cases. With this number and the two below a line goes on for 0.2 mm in 0.37 of the
-    # cases, and in 0.33 to 0.41 in four published pictures
+    # cases. With this number and the two below a line goes on for 0.2 mm in 0.36 of the
+    # cases (docs/validation.md, 7.9), and in 0.33 to 0.41 in four published pictures
     deep_line_lumen=0.94,
     # standard deviation of the logarithm of the factor by which the lumens of the lines stray
     deep_line_lumen_sd=0.25,

@@ -400,7 +400,8 @@ def test_a_wider_halo_saves_the_same_network(
     not a gap is held. The box of the far field has candidates with a gap above 0.5 mm,
     of which the held gap decides one otherwise, and the field saves the same network
     with the gap held and without, at both halos (29,255 pieces in all four builds,
-    counted once). The greatest gap is held on a field by the test that follows."""
+    counted once, on the eye that the seed gave before the template of the growth engine
+    leaned). The greatest gap is held on a field by the test that follows."""
     if field == "second eye":
         eye = request.getfixturevalue("grown_default_eye")
         centre, side = FOVEA_FIELD
@@ -480,7 +481,8 @@ def test_with_the_gap_of_a_seed_held_a_far_field_is_one_network_and_without_it_i
     last bit. With ``greatest_gap`` 0 it is not: the candidate takes others out that
     lie 3.4 to 4.3 mm from it, four of them in what the field saves, and each halo
     saves hundreds of pieces that the other does not have (844 and 1,008 of 37,000,
-    counted once on one machine; a floor of 100 is held, because another numerical
+    counted once on one machine, on the eye that the seed gave before the template of the
+    growth engine leaned; a floor of 100 is held, because another numerical
     environment grows an eye and beds that differ in a few nodes).
 
     A failure of the first half is a rule that reads beyond the halo, as the seeds

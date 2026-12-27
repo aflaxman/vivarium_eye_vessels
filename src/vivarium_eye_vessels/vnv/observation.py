@@ -55,14 +55,15 @@ caliber of their own (3.74-5.15 px at the free ends of the twigs of the 15 masks
 used a wider brush for twigs and one had no fine brush; every artery/vein label hands
 its trunks over to their colour at its own distance from the disc, and four use no
 green at crossings. One network therefore looks different from frame to frame, as real
-eyes do from mask to mask. Eight eyes of the default model (seeds 123456, 11, 202, 909,
-4242, 15, 103 and 8675309) were each drawn in the 15 frames, with the labeller seed 100
+eyes do from mask to mask. Eight eyes of the default model, as it was before its template
+round the fovea leaned (docs/model.md, 4.2; seeds 123456, 11, 202, 909, 4242, 15, 103 and
+8675309), were each drawn in the 15 frames, with the labeller seed 100
 plus the number of the frame from 0. At working resolution the vessel area of one of
 them has a standard deviation of 0.4-0.5 % of the field of view over the frames (the
-default eye covers 9.3-10.8 %), and a drawing falls into 37-491 pieces per megapixel of
+default eye covered 9.3-10.8 %), and a drawing falls into 37-491 pieces per megapixel of
 field, with 1-42 isolated pixels; the 15 real masks cover 8.9-12.2 % (1.0 %) and fall
 into 32-562 pieces, with 0-43 isolated pixels. Eyes differ by more than frames do:
-every eye has calibers of its own, and the eight eyes cover 8.3-14.5 % of the field in
+every eye has calibers of its own, and the eight eyes covered 8.3-14.5 % of the field in
 their 120 drawings.
 A statistic of a model is to be taken over several frames.
 :func:`pooled_labeller_params` draws a frame with the labeller pooled over the masks of
@@ -140,10 +141,10 @@ label in the mean, and half of it in two eyes whose upper and lower trees do not
 the disc.
 
 **Known limits.** What this list says of drawings of networks of the growth engine was
-measured on three eyes (seeds 4099, 6007 and 271829) grown with ``eye_caliber_sd`` 0.07,
-the default before the spread of the caliber trait was calibrated; the package grows the
-same three eyes with vessels 0.4-1.0 % wider now, and the measurements were not repeated
-on them.
+measured on three eyes (seeds 4099, 6007 and 271829) of an earlier state of the engine, with
+``eye_caliber_sd`` 0.07 and before its template round the fovea leaned (docs/model.md, 4.2).
+The package grows other eyes of these seeds now, and the measurements were not repeated on
+them.
 
 - Labels 11-15 are hand-painted. The model reproduces their raggedness at the scales
   that survive the reduction (a wobble over 4 px and a slower one over 6 px), but real

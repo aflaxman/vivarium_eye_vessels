@@ -273,8 +273,8 @@ def standard_field() -> Field:
     is read in 1.79, which for the eight eyes of the report is 8.0 to 9.5 mm against
     the camera's 8.5 mm. Counts and lengths of an eye with a long disc-fovea distance
     are therefore those of a larger piece of retina than any photograph shows (seed
-    108, 5.29 mm: 49 crossings of arteries and veins against 43 in the mean field in
-    mm); quantities per area or per length move less. A field in mm would tie every
+    108, 5.29 mm, as it was before the template round the fovea leaned: 49 crossings of
+    arteries and veins against 43 in the mean field in mm); quantities per area or per length move less. A field in mm would tie every
     quantity to the image scale, which is uncertain by 5 %.
     """
     fields = [frame_field(frame) for frame in observation.frames()]

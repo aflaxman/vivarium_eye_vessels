@@ -1590,9 +1590,10 @@ def readme_markdown(
         "**Realism was judged on fundus photographs, and the eyes can be told from real "
         "ones.** The model was compared with the expert labels of the healthy eyes of "
         "the HRF fundus dataset, as drawings of the vessels that a photograph shows. "
-        "Blind panels rated those drawings below the labels of real eyes and took "
-        "nearly all of them for simulated; the judges were AI vision models, not "
-        "ophthalmologists or trained graders. In the repository of the package, "
+        "Blind panels rated drawings of an earlier state of the model below the labels of "
+        "real eyes and took nearly all of them for simulated, and no panel has judged the "
+        "eyes as they are now; the judges were AI vision models, not ophthalmologists or "
+        "trained graders. In the repository of the package, "
         "`docs/validation.md` has the evidence and `docs/model.md`, section 10, lists "
         "the known differences from real eyes.",
         "**The number of eyes is a choice.** This dataset holds "

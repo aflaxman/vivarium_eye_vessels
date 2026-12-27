@@ -547,7 +547,8 @@ def as_networks(
     that has one the field of 6 mm.
 
     The eye of a seed is the cached one where the reference caches it, and else the
-    eye that the package grows of that seed. The layer grid of a network is that of
+    eye that the package grows of that seed with the numbers that the growth engine had
+    then (``sources.GROWTH_PARAMETERS``). The layer grid of a network is that of
     the layer model of the package with the prototype's traits. Each network is
     solved as a field of the package is, with the pinned parameters and the blood flow
     that the prototype gave its eye. A file of the reference that is absent raises

@@ -116,8 +116,7 @@ the module states, with a flow that is conserved and uneven.
   vessel that leaves one of them end in a short stem, ``every_row`` (``stems`` 0) draws every
   row, and ``drawn_with_side_trees`` (``side_trees`` 1) lays kept segments and stems that thin
   sooner towards their ends, where side trees go on, and that lie beside the segments of the
-  node table: they wind, and are turned about the fovea away from the horizontal and about
-  places of the tissue, so that they run round the fovea as well as towards it. Its parts are
+  node table: they wind. Its parts are
   ``steepened``, ``Meander``, ``shortened``, ``without_steps``, ``tapered`` and ``narrowed``.
   ``x``, ``y`` and ``radius`` of a plan are those of the rows of the node table as a network
   draws them, but for the corners that a field with side trees gives its vessels.

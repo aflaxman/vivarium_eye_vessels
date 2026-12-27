@@ -3008,7 +3008,7 @@ def test_a_layer_model_of_ones_own_thins_the_bed_of_which_it_asks_nothing(
 # Of the pieces with a partner, those with another lumen: three times
 # the 15 of 38,910 that the field with stems had on a machine of the build on GitHub (6
 # December 2026; 2 nodes and 8 pieces without a partner there), where the machine of the
-# reference has 5 of 38,912. A strand that gathers other blood changes the lumen of
+# reference had 5 of 38,912; both are of that earlier eye and were not measured again. A strand that gathers other blood changes the lumen of
 # every piece of it, so these pieces come by the strand, and the share that whole eyes
 # gave (``ELSEWHERE``) is too small a number for a field of this size.
 OTHERWISE = {
@@ -3136,7 +3136,9 @@ def sampled(network: Any) -> np.ndarray:
 # and the beds on it a few capillaries more or fewer. With five kernels of one library
 # the small field with stems had 37,302 to 37,315 nodes on the machine of the
 # reference, and 37,313 on a machine of the build on GitHub, where numpy computes its
-# exponential, cosine and sine as on the machine of the reference.
+# exponential, cosine and sine as on the machine of the reference. That was on the eye that
+# the seed gave before the template of the growth engine leaned round the fovea; of the eye
+# as it is the field has 37,536 nodes, and the kernels were not compared again.
 THE_EYE_OF_THE_SMALL_FIELD = (
     "de2ff0daca4c054e62576895ee15d01e12972d10fd59356b5d02bd12c4cfdab2"
 )
@@ -3183,9 +3185,9 @@ THE_PIN_ALONE_GUARDS = (
 # its own, under each of the two rules for what a network draws of the node table:
 # measured where numpy computes as it did when the reference networks were made.
 # ``whole`` is ``whole_of`` the field, the rest ``counted`` of it. To be measured again,
-# and said to be, when the pattern is meant to change. The field of every row is the
-# one that was pinned while every row was drawn by default, as it was; the field with
-# stems was measured when kept segments and stems became the default.
+# and said to be, when the pattern is meant to change. Both were measured again on 27
+# December 2026, when the template of the growth engine began to lean round the fovea and
+# the eye of the seed became another.
 THE_SMALL_FIELD: dict[str, dict[str, Any]] = {
     "small_field_of_every_row": {
         "whole": "baee0a8031c12f8ed332d85a1bd7076bc369bbc4ddee75a2338dcfa5f8601b11",

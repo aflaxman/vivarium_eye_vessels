@@ -26,8 +26,9 @@ and its demand per area falls with it; the nerve head is tissue too and has a de
 of its own. The channels are not all alike: the vessels follow the template that the
 nerve fibres and the astrocytes along them have laid before, so a channel along that
 template conducts better than one across it (:func:`_direction_field`). The fibres
-leave the disc radially, all round it and far into the nasal retina, and round the
-fovea everything converges on it.
+leave the disc radially, all round it and far into the nasal retina. Round the fovea the
+best channels lean from the way to it towards the side of the disc, and temporal of it
+they stand across the raphe.
 
 **The nerve head** (:func:`_nerve_head_plan`, :func:`_nerve_head_vessels`). The nerve
 head has a cup, the pale pit temporal of its centre, and the central artery and the
@@ -500,10 +501,11 @@ PARAMS: dict[str, Any] = dict(
     # lumen diameter of an eye. Calibrated on drawings through the observation model,
     # against the expert masks of the 15 HRF eyes: the factor moves twigs across the
     # caliber at which a labeller stops, so the vessel area of a drawing goes as about
-    # its power 1.5. With 0.055 the vessel area differs between drawings of 60 eyes by
-    # the 15 labellers as it does between the masks (standard deviation 1.0 % of the
-    # field in both); with 0.07 it differed 1.2 times as much. The trunks then differ
-    # less than real ones: the central retinal arteriolar equivalent of the drawings
+    # its power 1.5. With 0.055 the vessel area differed between drawings of 60 eyes,
+    # grown before the template round the fovea leaned (docs/model.md, 4.2), by the 15
+    # labellers as it does between the masks (standard deviation 1.0 % of the field in
+    # both); with 0.07 it differed 1.2 times as much. The trunks then differed less than
+    # real ones: the central retinal arteriolar equivalent of the drawings
     # about two thirds as much as between the real labels (0.64 and 0.65 in two sets
     # of 60) and the venular one 0.80 and 0.85 times as much
     eye_caliber_sd=0.055,

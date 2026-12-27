@@ -30,8 +30,7 @@ The third is an exception to what a rule may do. :func:`drawn_with_side_trees`
 (``side_trees`` 1) is the first of the two for a field whose drawn vessels branch on in
 side trees. It gives the node table lumens and places of its own before anything is drawn
 of it: thin vessels become thinner and wide ones wider, and every node is moved by a smooth
-map of the plane, so that the vessels lie less along the horizontal through the fovea, run
-round the fovea as well as towards it, and wind (:class:`Meander`). The thinner vessels, which
+map of the plane, by which the vessels wind (:class:`Meander`). The thinner vessels, which
 turn from edge to edge of the tissue mesh of the engine, are ironed to arcs after that
 (:func:`ironed`). Then it leaves out ends of
 kept vessels that run into others, turn round or leave their vessel backwards, lets a vessel
@@ -2121,7 +2120,7 @@ class EyePlan:
     :func:`every_row` for ``stems`` 0, :func:`drawn_table` for 1, which reads the
     parameters of its own (``keep_um``, ``keep_radii``, ``stem_give``,
     ``stem_tip_share``, ``stem_piece``, ``stem_least``), and with ``side_trees`` 1
-    :func:`drawn_with_side_trees`, which has 24 more.
+    :func:`drawn_with_side_trees`, which has 18 more.
 
     A drawn table that breaks what a rule has to keep is refused with ``ValueError``,
     by the name of what it breaks and the first row. A rule returns the columns ``x``,

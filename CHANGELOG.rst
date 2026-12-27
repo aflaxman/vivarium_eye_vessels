@@ -6,8 +6,9 @@
    - **What was wrong.** Above and below the fovea the larger vessels of an eye
      ran straight at it, and temporal of it those of the upper and of the lower
      half came together in a crowded seam. In the expert labels of the 15 healthy
-     eyes of HRF, and in published OCT angiograms, they sweep in from the side of
-     the disc and run across the horizontal. The cause was the template of the
+     eyes of HRF they sweep in from the side of the disc and run across the
+     horizontal, and in four published OCT angiograms those above and below the
+     fovea lean to one side as well. The cause was the template of the
      growth engine, whose best channels pointed at the fovea from every side
    - **The rule** (``docs/model.md``, 4.2). The template leans: straight above and
      below the fovea by 20 degrees at 0.5 mm from it and by 60 from 2.5 mm on
@@ -24,10 +25,11 @@
      last bit, which a test holds; the reference of the capillary beds is made on
      those. The scorecards were read again: 31 of 49 anatomical quantities lie
      within one tolerance with the seeds of the report (32 before), 3 beyond two
-     (4 before), and a drawing lies outside the range of real ones on 6.3 of 31
+     (4 before), and a drawing lies outside the range of real ones on 6.2 of 31
      statistics (6.1 before), over thirty seeds on 4.3 (3.6 before). What an entry
      below gives of single eyes was read on those of before, where it does not
-     say otherwise
+     say otherwise; the default eye (seed 123456) was read again: its day, and the
+     pieces, the megabytes and the pressures of its fields
    - **What it rests on** (``docs/validation.md``, 4.9 and 7.9). The numbers of the
      rule were chosen by counts of the labels, so these are no test of it. Readers
      that were AI vision models called drawings of the macula real 13 times of 36
@@ -160,7 +162,7 @@
      not say it was begun by other code and is not closed. The shipped
      model specification asks for side trees in a field that is added to
      its list. ``PARAMS["side_trees"]`` stays 0: ``capillaries.network``
-     and a specification without that entry build what they built, and
+     and a specification without that entry build beds that are grown, and
      ``vnv_capillary_report`` builds without side trees whatever a default
      is
    - **Sixteen forms of a preset**, each off by default (``octa/presets.py``, ``motion.py``,
@@ -223,21 +225,21 @@
      the 150,000 to 197,000 pieces that a field of 3 mm had when this was counted 0 to 15 are
      met by no sample line, and 0.06 to 0.14 % of the voxels on the centre lines have no lumen
      (eight eyes; 13.7)
-   - **What was read on the pictures**, outside the package (``docs/validation.md``, 7.9),
-     by readers that were AI vision models, on nine eyes whose dark middle is as large in
-     the deep slab as in those pictures, as about one eye in five has it: a single picture
-     of the model among four published ones was held the least real of the five by 4 of 16
-     readers in the superficial slab and by 4 of 16 in the deep one, whose pictures had the
-     superficial vessels of an earlier version, where chance gives 3.2; with the numbers
-     that the package had before, by 4 of 16 (and a tie) and by 7 of 8. Eight pictures of an
-     earlier version beside the four were told from them nearly every time, and nobody has
-     seen several of the present numbers beside such pictures. Nine other readers marked how
-     the finest vessels of a superficial picture look to them, from 1, a web, to 7, small
-     arteries and veins: 1.1 for beds without side trees, 4.8 for a version with the same
-     lines and trees as this one, and 5.1 for published pictures. What differs is listed
-     there, with the numbers of the pictures.
-     The camera was set on scans of the same nine eyes, so that is no result on unseen ones.
-     No human grader has seen the pictures in a blind test
+   - **What was read on the pictures**, outside the package (``docs/validation.md``, 7.9), by
+     readers that were AI vision models, on nine eyes whose dark middle is as large in the
+     deep slab as in those pictures, as about one eye in five has it: a single picture of the
+     model among four published ones was held the least real of the five by 4 of 16 readers
+     in the superficial slab and by 4 of 16 in the deep one, whose pictures were of the eyes
+     of before with the superficial vessels of an earlier version, where chance gives 3.2;
+     with the numbers that the package had before, by 4 of 16 (and a tie) and by 7 of 8.
+     Eight pictures of an earlier version beside the four were told from them nearly every
+     time; with four of the present numbers of the superficial slab 36 of 64 calls were
+     right, for 32 by guessing. Nine other readers marked how the finest vessels of a
+     superficial picture look to them, from 1, a web, to 7, small arteries and veins: 1.1 for
+     beds without side trees, 4.8 for a version with the same lines and trees as this one,
+     and 5.1 for published pictures. What differs is listed there, with the numbers of the
+     pictures. The camera was set on scans of the eyes that the nine seeds gave before, so
+     that is no result on unseen ones. No human grader has seen the pictures in a blind test
    - **Mended in such a field**: a line stands on the wall at which it was
      cut, and what goes on from an end or ties a line is laid only where it
      crosses no piece that stands. The zone beside an artery that a grown
@@ -304,9 +306,9 @@
      pixels than A-scans, where a displaced B-scan held the centre of no
      pixel; and the closing step of a data set whose ``run.json`` names a
      preset that the package does not have, which refuses it by the name
-   - **What did not change.** The eye of a seed, its node table, the data
-     sets of ``vessel_dataset`` and the two files of a run of the shipped
-     specification. A field without side trees, byte for byte, but for its
+   - **What this entry did not change** (the first one did). The eye of a seed, its
+     node table, the data sets of ``vessel_dataset`` and the two files of a run of
+     the shipped specification. A field without side trees, byte for byte, but for its
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
@@ -2319,8 +2321,8 @@
      to 1e-7 of what passes through it (1e-5 at the ends of a piece
      shorter than 0.1 um). The flow is uneven, and the
      pressure that it needs at an arterial root can lie far above that
-     of the tree: 128 mmHg at the highest root of the 3 mm field of
-     the default eye, where the tree has 56 at most, and 389 mmHg with
+     of the tree: 124 mmHg at the highest root of the 3 mm field of
+     the default eye, where the tree has 56 at most, and 586 mmHg with
      every row drawn. No picture, label or dataset is to be made with
      these speeds and pressures
    - **The engine interface** (``retina/plexus.py``).
@@ -2818,7 +2820,8 @@
      the other traits are unchanged. A seed is the same eye as before,
      tree, flows and landmarks, with every lumen diameter multiplied by
      one number; with ``eye_caliber_sd`` 0.07 it is exactly the eye
-     that the fourth panel saw
+     that the fourth panel saw (since the first entry above also with the
+     numbers that it names)
    - **What it costs and what remains.** Trunk calibers now differ less
      between eyes than real ones do: read on drawings as labels were
      read then (the entry above corrects the reading and these

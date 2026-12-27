@@ -401,8 +401,9 @@ _MOST_SCANS = 1000
 # 1,621 to 1,664 MB in eight runs, in the labels of its scan out of focus). The other
 # holds the scene of a grown eye as the command writes it, the nerve head of eye 2003
 # with one scan out of focus in which A-scans are displaced in both volumes and with its
-# labels on both grids: 1,835 and 1,838 MB in two runs with side trees, as the command
-# grows an eye, and 1,761 to 1,795 MB in fourteen runs without. Whatever else is said
+# labels on both grids: with side trees, as the command grows an eye, 1,827 MB in one run,
+# and 1,728 to 1,862 MB in eight on the eye that the seed gave before the template of the
+# growth engine leaned; 1,761 to 1,795 MB in fourteen runs without. Whatever else is said
 # here of a grown eye is of one without side trees. Three things hold a grown scene
 # there: the labels of a scan let go of what they read no more, what a scan could show
 # is read before its labels, and a scene whose cells take more than `_MOST_KEPT_MB` for
@@ -645,13 +646,16 @@ _BESIDE_PUBLISHED_PICTURES = (
     "they were AI vision models, not graders and not ophthalmologists. The last of these "
     "tests were of nine eyes (nominal scans, resized as the printed pictures were), picked "
     "so that the dark middle of their deep slab is as large as in those pictures, as about "
-    "one eye in five has it; the camera was set on scans of the same eyes. A single picture "
+    "one eye in five has it; the camera was set on scans of the eyes that their seeds gave "
+    "before the growth rule was changed. A single picture "
     "of the model among the four published ones was held the least real of the five by 4 of "
     "16 readers in the superficial slab and by 4 of 16 in the deep one, where chance gives "
-    "3.2; the deep pictures had the superficial vessels of an earlier version. Eight "
-    "pictures of an earlier version beside the four were told from them nearly every time, "
-    "and nobody has seen several of the present numbers beside such pictures. Asked how the "
-    "finest vessels of a superficial picture look, from 1, a web, to 7, small arteries and "
+    "3.2; the deep pictures were of the eyes of before, with the superficial vessels of an "
+    "earlier version. Of four pictures of the superficial slab beside the four, 36 of 64 "
+    "calls were right, where guessing gives 32, though some readers still sorted the two "
+    "kinds; eight of an earlier version had been told from the four nearly every time. Of "
+    "the deep slab nobody has seen several of the present numbers beside such pictures. "
+    "Asked how the finest vessels of a superficial picture look, from 1, a web, to 7, small arteries and "
     "veins, nine other readers gave 4.8 to pictures of the model that differ from the "
     "present ones in the rim of the dark middle and in the way of the larger vessels, and "
     "5.1 to published pictures; nobody "

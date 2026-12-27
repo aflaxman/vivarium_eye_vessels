@@ -4,10 +4,12 @@ The engine (``vivarium_eye_vessels.retina.plexus`` and ``.geometry``) is used th
 its interface only: ``init_state``, ``step``, ``eye_anatomy``, ``site_demand``, the
 state entries that the package docstring lists, and ``vessel_nodes``. What is asserted
 here has to hold for any version of the engine, so no number below is a property of
-one, but for those of two tests: ``test_the_eye_of_a_seed_is_the_eye_it_was`` holds one
+one, but for those of five tests: ``test_the_eye_of_a_seed_is_the_eye_it_was`` holds one
 eye of the engine as it is, so that a change which was not meant to alter the eyes is
-seen to have altered them, and ``test_earlier_numbers_grow_the_earlier_eye``
-one of the engine with earlier numbers. A coarse plexus keeps the runs short.
+seen to have altered them, ``test_earlier_numbers_grow_the_earlier_eye`` one of the
+engine with earlier numbers, and the three of the template round the fovea state the rule
+of this version, for which two of them call ``plexus._direction_field``. A coarse plexus
+keeps the runs short.
 """
 
 import copy
@@ -782,7 +784,7 @@ def test_a_seed_is_an_eye(growth: Growth) -> None:
 def test_the_eye_of_a_seed_is_the_eye_it_was(
     growth: Growth, default_eye: pd.DataFrame
 ) -> None:
-    """The one test whose numbers are a property of this version of the engine.
+    """The eye of a seed, whose numbers are a property of this version of the engine.
 
     The invariants of the other tests hold for an eye that has changed as well as for
     the eye that it was. A change that is not meant to alter the eyes (another way to
@@ -795,7 +797,8 @@ def test_the_eye_of_a_seed_is_the_eye_it_was(
     trees and their flows were the same to the last bit with every set of instructions
     that the numerical library was made to use (AVX-512, AVX2, SSE4.2). The node table
     is not: its coordinates differ in their last digits from one set to another, and
-    a path may then be given a point more or less (one node of 40,630 in seed 4). So
+    a path may then be given a point more or less (one node of 40,630 in seed 4, before
+    the template round the fovea leaned). So
     the forks and the ends of the vessels are counted exactly, the nodes to three,
     and the length of the vessels is compared to seven digits, for the eye of the
     coarse plexus and for the one of the defaults.
@@ -847,7 +850,14 @@ def test_earlier_numbers_grow_the_earlier_eye() -> None:
         assert int(state["trees"][vessel_type].par.sum()) == total
     flow = state["trees"][ARTERY].flow[state["trees"][ARTERY].root]
     assert flow == pytest.approx(expected["arterial_flow_at_the_root"], rel=1e-9)
-    assert len(nodes) == expected["nodes"] != THE_EYE_OF_THE_SEED["nodes"]
+    size = network.summary(nodes)
+    assert size["branch_points"] == expected["branch_points"]
+    assert size["terminals"] == expected["terminals"]
+    assert abs(len(nodes) - expected["nodes"]) <= 3
+    assert size["length_mm"] == pytest.approx(expected["vessel_length_mm"], rel=1e-6)
+    now = plexus.run(SEED, COARSE_PLEXUS)
+    for vessel_type, total in expected["sum_of_parents"].items():
+        assert int(now["trees"][vessel_type].par.sum()) != total
 
 
 def way_of_the_template(x: float, y: float, params: Dict[str, Any]) -> float:
@@ -927,8 +937,10 @@ def test_the_vessels_above_and_below_the_fovea_come_from_the_side_of_the_disc(
     grown_eyes: Dict[int, "GrownEye"],
 ) -> None:
     """What the lean of the template is for: in eyes grown to the end the vessels 0.8 to 2.2
-    mm above and below the fovea lean from the upright towards the side of the disc, most of
-    them in nearly every eye. Read on the segments of the node table by their length."""
+    mm above and below the fovea lean from the upright towards the side of the disc, in the mean
+    of every eye by its length of vessel, read on the segments of the node table. (These twenty
+    eyes lean by 38 degrees in the median, and none the other way; with the earlier numbers of
+    the engine by 4, and seven the other way.)"""
     leans = []
     for seed, eye in grown_eyes.items():
         nodes = network.vessel_network(eye.state, seed)

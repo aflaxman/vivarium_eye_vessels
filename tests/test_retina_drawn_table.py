@@ -1549,7 +1549,7 @@ def test_an_end_of_a_kept_vessel_goes_where_it_meets_turns_or_runs_beside(why: s
     0.55 mm, against its own direction 0.32 mm farther up or at its beginning, goes up to the
     turn. How it leaves its vessel is no turn: one that leaves square to it stays, and one
     that leaves by more than 125 degrees from the way on of that vessel goes whole, if it is
-    longer than 0.12 mm. One that runs nearer than 0.13 mm beside another vessel of its type
+    longer than 0.12 mm. One that runs nearer than 0.186 mm beside another vessel of its type
     over a good part of its length goes whole, the first 0.22 mm from its fork not counted.
     An end of which less than 0.25 mm would stay goes whole. And the ends that are left are
     looked at again: where both arms of a fork have gone, the vessel that bore them has an end

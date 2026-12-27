@@ -1850,11 +1850,11 @@ FILES_OF_THE_REPOSITORY = {
         "lie in the data directory and not here: names and sums, no data"
     ),
     "tests/reference/layer_params.json": (
-        "the 78 parameters of the layer model with which the reference networks of the "
+        "the 79 parameters of the layer model with which the reference networks of the "
         "capillary beds were made: numbers of the model, none of a picture"
     ),
     "tests/reference/params.json": (
-        "the 425 parameters of the capillary beds with which their reference networks "
+        "the 419 parameters of the capillary beds with which their reference networks "
         "were made: numbers of the model, none of a picture"
     ),
 }

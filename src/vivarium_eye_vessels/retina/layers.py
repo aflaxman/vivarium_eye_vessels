@@ -442,9 +442,10 @@ LAYER_PARAMS: dict[str, Any] = dict(
 # ragged: along it the vessels of published pictures of the superficial slab run in long
 # threads. And the pit is longer along the horizontal, but not the avascular zone: the dark
 # middle of four published pictures of the deep slab is 1.31 times as wide as high (from its
-# second moments) and that of the superficial slab 1.05 times; of nine pictures of the model
-# that of the deep slab is so 1.25 times, and 1.09 times without this, and that of the
-# superficial slab 1.13 times.
+# second moments) and that of the superficial slab 1.05 times; of nine pictures of the model, on
+# the eyes of before the template of the growth engine leaned (docs/model.md, 4.2), that of the
+# deep slab was so 1.25 times, and 1.09 times without this, and that of the superficial slab 1.13
+# times.
 SIDE_TREE_LAYERS: dict[str, Any] = {
     "pit_oval": 0.09,
     "ring_wobble": (0.045, 0.10, 0.40),

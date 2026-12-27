@@ -2592,10 +2592,19 @@ _BESIDE_WHAT_IS_CARRIED = {
 }
 
 
+# On which eyes the experiments behind this preset were made: behind every entry that speaks of
+# them.
+_THE_NINE_EYES = (
+    " The nine eyes are those that their seeds gave before 27 December 2026, when the template "
+    "of the growth engine began to lean round the fovea."
+)
+
+
 def _matched_evidence(place: str) -> str:
     """Where a number of ``plex_3mm_matched`` comes from: from one of the four searches, from
-    a count, from readers, from the place at which its slabs meet, from the rows of the pictures, or from the
-    preset that it was made from, whose entry it then has with the words that say so."""
+    a count, from readers, from the place at which its slabs meet, from the rows of the
+    pictures, or from the preset that it was made from, whose entry it then has with the words
+    that say so."""
     for of_its_own in (_OF_THE_DRIFT, _OF_THE_CUT, _OF_THE_SPECKLE):
         if place in of_its_own:
             return of_its_own[place]
@@ -2615,7 +2624,10 @@ def _matched_evidence(place: str) -> str:
 
 
 _VALUES[_MATCHED] = {**_VALUES[_MATCHED_FROM], "name": _MATCHED, **_SET_ANEW}
-_SOURCES[_MATCHED] = {place: _matched_evidence(place) for place in _VALUES[_MATCHED]}
+_SOURCES[_MATCHED] = {
+    place: entry + _THE_NINE_EYES * ("nine eyes" in entry)
+    for place, entry in ((name, _matched_evidence(name)) for name in _VALUES[_MATCHED])
+}
 
 # ----------------------------------------------------------------------------
 # the presets, and the three among them that carry a notice
@@ -2806,11 +2818,12 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that its likeness to those pictures says anything of others: its numbers were "
         "chosen for it, on nominal scans of eyes with side trees. Readers, AI vision models, "
-        "did not tell a single picture of it from four published ones, and gave the finest "
-        "vessels of pictures that differ from its own in the rim of the dark middle and in "
-        "the way of the larger vessels "
-        "4.8 on a scale from 1, a web, to 7, small arteries and veins, where published "
-        "pictures had 5.1 (docs/validation.md, section 7.9).",
+        "did not pick a single picture of it out from among four published ones as the "
+        "simulated one, though they set the superficial one apart, to either side, more than "
+        "readers who guess do; and they gave the finest vessels of pictures that differ from "
+        "its own in the rim of the dark middle and in the way of the larger vessels 4.8 on a "
+        "scale from 1, a web, to 7, small arteries and veins, where published pictures had "
+        "5.1 (docs/validation.md, section 7.9).",
         (_MATCHED,),
     ),
     (

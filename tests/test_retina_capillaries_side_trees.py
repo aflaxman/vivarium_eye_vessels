@@ -989,8 +989,7 @@ def test_the_side_trees_of_a_field_are_those_of_the_forest_of_its_eye(field: Any
 def test_a_field_with_side_trees_draws_its_vessels_where_its_plan_has_them(
     field: Any, capillary_eye: Eye
 ) -> None:
-    """The drawn vessels of a field with side trees wind and turn a little about the fovea: a
-    node of them that stands at a row of the node table (``tree_node``) has the place to which
+    """The drawn vessels of a field with side trees wind: a node of them that stands at a row of the node table (``tree_node``) has the place to which
     the plan of the eye moves that row (``EyePlan.x``, ``y``), but for the corners that the
     vessels make at their branches: a kept row to the bit, and one of a stem, whose places are
     worked out along the way to it, to the last digit or two. It has not its place in the node

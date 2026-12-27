@@ -331,7 +331,8 @@ def environment() -> str:
 def in_reference_environment() -> bool:
     """Whether numpy computes here as it did where the reference networks were made
     (``ENVIRONMENT``). Only there is a run of the prototype its saved network, and the
-    eye that the package grows the cached eye in every digit of its node table."""
+    eye that the package grows with ``GROWTH_PARAMETERS`` the cached eye in every digit of its
+    node table."""
     return environment() == ENVIRONMENT
 
 

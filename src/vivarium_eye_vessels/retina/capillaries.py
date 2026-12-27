@@ -54,10 +54,9 @@ collecting venules, the *crowns* (:mod:`~vivarium_eye_vessels.retina.crowns`). W
 in such a field:
 
 - *Step 1.* The drawn vessels are those of a rule of their own
-  (``wiring.drawn_with_side_trees``): where one ends, a side tree goes on. They turn away from
-  the horizontal through the fovea, are turned about places of the tissue, so that they run
-  round the fovea as well as towards it, and wind: a smooth map of the plane moves every node
-  of them, so the drawn vessels of such a field do not lie on the segments of the node table.
+  (``wiring.drawn_with_side_trees``): where one ends, a side tree goes on. They wind:
+  a smooth map of the plane moves every node of them, so the drawn vessels of such a field do
+  not lie on the segments of the node table.
   The column ``tree_node`` of its nodes names the row of the node table whose node stands
   there; where that is says the plan (``wiring.EyePlan.x``, ``y``), not the node table, and
   but for the corners of step 9. The layer model is one of its own as well: without layers
@@ -1421,8 +1420,8 @@ def _needs_its_port(first: np.ndarray, along: np.ndarray) -> np.ndarray:
 def _segments_under_the_trees(build: _Build) -> np.ndarray:
     """The rows of the drawn table on whose segments the ports lie that tree nodes of the
     built box read. A drawn vessel is straight from row to row, and where the map of the plane
-    that moves the rows shears the tissue two rows can lie so far apart that the vessels of a
-    box, which are taken by their rows, would lack the segment between them."""
+    and the ironing move two rows apart the vessels of a box, which are taken by their rows,
+    could lack the segment between them."""
     of_eye = _side_trees_of_the_eye(build)
     forest = of_eye.forest
     inside = fields.in_box(fields.padded(build.box), forest.x, forest.y)

@@ -1917,8 +1917,9 @@ def test_the_readme_is_computed_from_the_run(
         "zone, and is not an avascular zone in the OCTA sense.",
         "5. **Realism was judged on fundus photographs, and the eyes can be told from "
         "real ones.**",
-        "Blind panels rated those drawings below the labels of real eyes and took nearly "
-        "all of them for simulated",
+        "Blind panels rated drawings of an earlier state of the model below the labels of real "
+        "eyes and took nearly all of them for simulated, and no panel has judged the eyes as "
+        "they are now",
         "the judges were AI vision models, not ophthalmologists",
         "`docs/validation.md` has the evidence and `docs/model.md`, section 10, lists",
         "6. **The number of eyes is a choice.** This dataset holds 2 eyes. Any number can "

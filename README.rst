@@ -118,10 +118,10 @@ writes ``vessel_volume_seed<seed>.npz``, the lumen of arteries and veins as a vo
 ``.json`` (`Depth and capillary beds`_). The list takes three numbers per field, x and y of its
 centre and its side in mm, and the fields are counted from 0. The shipped specification asks for
 side trees in such a field (``retinal_vasculature.capillaries.side_trees: 1``), which makes the
-run one to two minutes longer, by how busy the machine is; with 0 there the field has the older
-beds and takes about 14 seconds. The fields are written when the simulation ends, of a finished
-eye only and without their blood flow; the two files of the eye are the same bytes with and
-without them.
+run one to two and a half minutes longer, by how busy the machine is; with 0 there the field has
+the older beds and takes about 14 seconds. The fields are written when the simulation ends, of a
+finished eye only and without their blood flow; the two files of the eye are the same bytes with
+and without them.
 
 From Python
 -----------
@@ -259,13 +259,13 @@ What a field is, and what it is not:
   vessels at an even distance from each other: in the superficial bed they run from the arteries
   to the veins beside them, in the deep bed they stand about small venule trees, its *crowns*, at
   the feet of the venules that drain it. This is what ``octa_dataset`` and the shipped
-  specification ask for. The first such field of an eye takes one to two minutes, in which its
-  trees are grown once for all its fields. The numbers of its trees and of its superficial bed
-  were chosen against five published pictures of the superficial slab, 3 mm at the fovea, and
-  those of the two deeper beds by a search over the settings of the deep bed and of the camera
-  together, on numbers of four published pictures of the deep slab of one device, and then by
-  readers, AI vision models, who put versions of three eyes in the order of their likeness to
-  these (`docs/model.md <docs/model.md>`__, 12.15).
+  specification ask for. The first such field of an eye takes one to two and a half minutes, in
+  which its trees are grown once for all its fields. The numbers of its trees and of its
+  superficial bed were chosen against five published pictures of the superficial slab, 3 mm at
+  the fovea, and those of the two deeper beds by a search over the settings of the deep bed and
+  of the camera together, on numbers of four published pictures of the deep slab of one device,
+  and then by readers, AI vision models, who put versions of three eyes in the order of their
+  likeness to these (`docs/model.md <docs/model.md>`__, 12.15).
 - **Nothing is drawn from a random generator.** Every choice is a hash of the eye and of a place
   in its tissue, so the eye of a seed stays the eye it was, and the same place of an eye holds the
   same capillaries in every field that holds it, as far as that was measured: a field is built
@@ -334,23 +334,23 @@ of every scene with its capillary beds and scans it::
 
   (vivarium_eye_vessels) :~$ octa_dataset scans --eyes 0-9
 
-That is a whole command. It grows ten eyes with side trees and writes, for the field of 3 mm
-at the fovea of each, a scan under the preset ``plex_3mm_matched`` with its labels and with
-the truth in depth, in the directory ``scans``. The numbers of that preset and those of the
-side trees were chosen together, outside the package, so that pictures of the superficial and
-of the deep slab come near to published ones of a PLEX Elite 9000, five of the superficial and
-four of the deep slab. Readers that were AI vision models, not graders and not
-ophthalmologists, said of pictures side by side which are real, in the last
-tests of nine eyes whose dark middle is as large in the deep slab as in those pictures, as
-about one eye in five has it. A single picture of the model among the four published ones was
-held the least real by 3 of 16 readers in the superficial slab and by 4 of 16 in the deep one,
-where chance gives 3.2; eight pictures of an earlier version beside the four were told from them
-nearly every time, and nobody has seen several of the present numbers beside such pictures. No
-reader has seen other fields (`docs/validation.md
-<docs/validation.md>`__, section 7.9). Of the other presets, one was measured against the
-scans of a public set as it stands (section 7.8 there), and none is fitted; no rule of a label
-is calibrated. No command and no test of the package repeats either comparison. What is there,
-in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
+That is a whole command. It grows ten eyes with side trees and writes, for the field of 3 mm at
+the fovea of each, a scan under the preset ``plex_3mm_matched`` with its labels and with the
+truth in depth, in the directory ``scans``. The numbers of that preset and those of the side
+trees were chosen together, outside the package, so that pictures of the superficial and of the
+deep slab come near to published ones of a PLEX Elite 9000, five of the superficial and four of
+the deep slab. Readers that were AI vision models, not graders and not ophthalmologists, said of
+pictures side by side which are real, in the last tests of nine eyes whose dark middle is as
+large in the deep slab as in those pictures, as about one eye in five has it. A single picture of
+the model among the four published ones was held the least real by 3 of 16 readers in the
+superficial slab and by 4 of 16 in the deep one, whose pictures had the superficial vessels of an
+earlier version, where chance gives 3.2; eight pictures of an earlier version beside the four
+were told from them nearly every time, and nobody has seen several of the present numbers beside
+such pictures. No reader has seen other fields (`docs/validation.md <docs/validation.md>`__,
+section 7.9). Of the other presets, one was measured against the scans of a public set as it
+stands (section 7.8 there), and none is fitted; no rule of a label is calibrated. No command and
+no test of the package repeats either comparison. What is there, in ``vivarium_eye_vessels.octa``
+and ``vivarium_eye_vessels.vnv``:
 
 - ``octa.presets``: seven presets, each a device as numbers with the source of every number
   (``EVIDENCE``): AngioVue, Triton and PLEX Elite, each at 3 and at 6 mm, and
@@ -458,8 +458,8 @@ An eye that the command grows is scanned without a solved flow, so that every ve
 full signal, and ``--flow`` is for networks that are given. The data set says which of its
 scenes have a network with side trees, in the column ``side_trees`` of its scans and in its
 README, with what is known of such networks and of pictures of them. One eye (``octa_dataset
-scans --eyes 12``) took 150 seconds, 119 of them for its network, and 0.7 GB on a four-core
-machine that other jobs shared, and wrote 18.3 MB.
+scans --eyes 12``) took 145 seconds, 113 of them for its network, and 0.7 GB on a four-core
+machine that other jobs shared, and wrote 18.2 MB.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
 what it assumes, and `docs/validation.md <docs/validation.md>`__, section 7, how it is tested.
@@ -545,26 +545,27 @@ had cost about one eye in a hundred a part of its venous tree; none of the eyes 
 was such an eye, and every other eye has the vessels that it had. The evidence, with every
 number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
-No human grader has judged the capillary beds. The beds **with side trees** were chosen
-against published OCT angiograms, five of the superficial and four of the deep slab, and what
-AI vision models said of their pictures is told above (`An OCTA instrument: what is there`_).
-What readers name against a deep picture is that its lines have one width and one brightness out
-to the corners, the grain of its dark middle, which lies evenly up to the rim, a black ground
-between the lines, and places where vessels gather like a star. Against a superficial one they
-name a nearly round, smooth rim of the dark middle, a fine net that is equally fine and bright
-everywhere, in strokes side by side, vessels of middle width that keep one width and close
-loops, and larger vessels that come from all sides. Those run straight towards the fovea above
-and below it, where those of real eyes sweep in from the side of the disc: a fault of the grown
-eye. The capillaries of one bed, the intermediate one, are thinner than those of the others,
-for the sake of the pictures. Beds **without side trees** were measured on networks:
-fields of eight eyes, row by row, and some rows read outside their tolerance. A field draws
-fewer arterioles and venules than graders label on angiograms (2.7 mm of labelled vessel per
-mm^2 where the graders of ROSE-O drew 4.4, and 8 crossings of an artery and a vein where 17
-are marked), the meshes are less closed than measured, lumens run through each other in
-places, the bed of the nerve fibre layer is a first rule of long parallel capillaries, and the
-blood that can be solved for a field is not the blood of an eye. `docs/model.md
-<docs/model.md>`__, section 10, lists the differences of both, and `docs/validation.md
-<docs/validation.md>`__, sections 3.9 and 7.8, has every row.
+No human grader has judged the capillary beds. The beds **with side trees** were chosen against
+published OCT angiograms, five of the superficial and four of the deep slab, and what AI vision
+models said of their pictures is told above (`An OCTA instrument: what is there`_). What readers
+name against a deep picture is that its lines have one width and one brightness out to the
+corners, the grain of its dark middle, which lies evenly up to the rim, a black ground between
+the lines, and places where vessels gather like a star. Against a superficial one they name a
+nearly round, smooth rim of the dark middle (most of them saw versions before this one, whose rim
+has corners), a fine net that is equally fine and bright everywhere, in strokes side by side,
+vessels of middle width that keep one width and close loops, and larger vessels that come from
+all sides. Those run straight towards the fovea above and below it, where those of real eyes
+sweep in from the side of the disc: a fault of the grown eye and of how such a field draws its
+vessels. The capillaries of one bed, the intermediate one, are thinner than those of the others,
+for the sake of the pictures. Beds **without side trees** were measured on networks: fields of
+eight eyes, row by row, and some rows read outside their tolerance. A field draws fewer
+arterioles and venules than graders label on angiograms (2.7 mm of labelled vessel per mm^2 where
+the graders of ROSE-O drew 4.4, and 8 crossings of an artery and a vein where 17 are marked), the
+meshes are less closed than measured, lumens run through each other in places, the bed of the
+nerve fibre layer is a first rule of long parallel capillaries, and the blood that can be solved
+for a field is not the blood of an eye. `docs/model.md <docs/model.md>`__, section 10, lists the
+differences of both, and `docs/validation.md <docs/validation.md>`__, sections 3.9 and 7.8, has
+every row.
 
 Data of real eyes and their terms
 ---------------------------------
@@ -695,8 +696,8 @@ test file has freed does not lower that peak. With nothing in the cache, as the 
 runs them, all tests as one process held 2.4 GB in one run. As the three processes below, one
 after the other, each stays under 2 GB. The largest that a test starts holds a scene of the OCTA
 instrument at the largest pattern that its data set command takes, of an eye with side trees:
-1,832 to 1,862 MB in five runs, of the 2,048 MB that the test allows. The second command leaves
-out the two files of the measures of the instrument, which the first runs::
+1,761 and 1,766 MB in the last two runs, of the 2,048 MB that the test allows. The second
+command leaves out the two files of the measures of the instrument, which the first runs::
 
   (vivarium_eye_vessels) :~$ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py
   (vivarium_eye_vessels) :~$ pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py

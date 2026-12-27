@@ -301,7 +301,7 @@ class Rule:
     rim_keep: float = 0.10  # what every other branch keeps from the outline
     rim_aside: float = 0.60  # share of a stretch over which the goal of its branch is drawn
     rim_deepest: float = 0.08  # how far inside the outline the rim may lie
-    rim_taut: float = 0.55  # share of the way from the outline to the chord of two arrivals
+    rim_taut: float = 0.55  # share of the way from the outline to the chord, in the mean
     rim_wavy: float = 0.006  # by which the rim strays
 
     def __post_init__(self) -> None:

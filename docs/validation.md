@@ -38,7 +38,8 @@ picked so that the dark middle of their deep slab is as large as in those pictur
 in five has it so) and on scans of which the camera had been set. Eight simulated pictures of an
 earlier version beside four published ones they told from them nearly every time. A single one of
 the numbers as they are now among the four was held the least real by 3 of 16 readers in the
-superficial slab, one of them in a tie, and by 4 of 16 in the deep one, where chance gives 3.2.
+superficial slab and by 4 of 16 in the deep one, whose pictures had the superficial vessels of an
+earlier version, where chance gives 3.2.
 Several pictures of these numbers beside published ones no reader has seen. The readers were AI vision
 models: no ophthalmologist and no trained grader has judged a bed of either kind.
 Everything above is said of the arterioles and venules of the eye, which the beds do not change.
@@ -63,14 +64,12 @@ the steps of the chain and what the two readings of pictures gave; section 1 nam
 pictures and labels on which the numbers of its presets and of its label rules rest, and their
 terms.
 
-Contents: [1. The reference data](#1-the-reference-data) ·
-[2. The observation model](#2-the-observation-model) ·
-[3. The scorecards](#3-the-scorecards) ·
-[4. The blind panels](#4-the-blind-panels) ·
-[5. The lesson about scorecards](#5-the-lesson-about-scorecards) ·
-[6. How to repeat each step](#6-how-to-repeat-each-step) ·
-[7. The OCTA instrument: what is measured, and what is tested](#7-the-octa-instrument-what-is-measured-and-what-is-tested) ·
-[8. References](#8-references)
+Contents: [1. The reference data](#1-the-reference-data) · [2. The observation
+model](#2-the-observation-model) · [3. The scorecards](#3-the-scorecards) · [4. The blind
+panels](#4-the-blind-panels) · [5. The lesson about scorecards](#5-the-lesson-about-scorecards) ·
+[6. How to repeat each step](#6-how-to-repeat-each-step) · [7. The OCTA instrument: what is
+measured, and what is tested](#7-the-octa-instrument-what-is-measured-and-what-is-tested) · [8.
+References](#8-references)
 
 Lengths that anatomy fixes are given in disc-fovea distances (DFD): the distance from the centre
 of the optic disc to the fovea of the eye itself, about 4.8 mm. A photograph gives it without
@@ -218,7 +217,7 @@ how a picture, a profile or encoded data would be written out
 | ROSE-1 (Ma et al. 2021; doi:10.5281/zenodo.12775880) | AngioVue, 3 mm, 304 x 304 pixels: 39 scans, 30 in its training folder and 9 in its test folder, with the thick and the thin labels of their superficial pictures and the labels of their deep pictures | on request, for academic research use only (above) |
 | OCTAGON (Díaz et al. 2019; doi:10.5281/zenodo.24341401) | Triton, 3 mm and 6 mm: superficial and deep pictures | CC BY-NC 4.0 |
 | AROMA (doi:10.5281/zenodo.18258095) | PLEX Elite: 137 scans of 3 mm and 144 of 6 mm with the grades of its graders, 109 and 95 of them graded Good: the counts by the folders of the set as it is downloaded (281 folders, 137 of them with files of 3 mm). Table 4 of the data paper of the set ([model.md](model.md), section 14) has 141 scans of 3 mm and 140 of 6 mm in its two parts together (132 and 9, 113 and 27), 113 and 91 of them graded Good. Beside the evidence: 79 of the scans of 3 mm graded Good are the real scans of the measurement of section 7.8 | CC BY 4.0 |
-| Published pictures of a PLEX Elite 9000 at 3 x 3 mm, a superficial and a deep one in each of five articles: Sacconi et al. 2020 (Scientific Reports, doi:10.1038/s41598-019-57034-1), Singer et al. 2020 (PLOS ONE 15(9): e0233871, doi:10.1371/journal.pone.0233871), Terheyden et al. 2020 (PLOS ONE 15(3): e0230260, doi:10.1371/journal.pone.0230260), Kawai et al. 2021 (TVST 10(13):16, doi:10.1167/tvst.10.13.16), Zheng et al. 2026 (IOVS 67(10):16, doi:10.1167/iovs.67.10.16) | numbers of the pictures, against which the numbers of `plex_3mm_matched` and of the side trees and lines of the capillary beds were set together, outside the package (section 7.9; [model.md](model.md), sections 12.15 and 13.3): of the superficial ones the greys and their correlation, the grain of the dark centre, the brightness along single capillaries and the lines beside the dark centre; of four of the deep ones the greys, the grain of the dark centre, the lines and the small trees and the patches of 0.06 to 0.24 mm, and what they show where the superficial one of the same scan is bright, by which the numbers of the two deeper beds and those of the deep slab of that preset were set. Of four of the superficial ones the closed dark cells beside the edge of the dark centre were counted, on which the place rests at which its superficial slab ends; and how far their rows lie aside of each other, with those of the fifth beside them (section 7.1, `line_wander`), on which its drift of the eye rests | each article is published under CC BY 4.0 |
+| Published pictures of a PLEX Elite 9000 at 3 x 3 mm, a superficial and a deep one in each of five articles: Sacconi et al. 2020 (Scientific Reports, doi:10.1038/s41598-019-57034-1), Singer et al. 2020 (PLOS ONE 15(9): e0233871, doi:10.1371/journal.pone.0233871), Terheyden et al. 2020 (PLOS ONE 15(3): e0230260, doi:10.1371/journal.pone.0230260), Kawai et al. 2021 (TVST 10(13):16, doi:10.1167/tvst.10.13.16), Zheng et al. 2026 (IOVS 67(10):16, doi:10.1167/iovs.67.10.16) | numbers of the pictures, against which the numbers of `plex_3mm_matched` and of the side trees and lines of the capillary beds were set together, outside the package (section 7.9; [model.md](model.md), sections 12.15 and 13.3): of the superficial ones the greys and their correlation, the grain of the dark centre, the brightness along single capillaries and the lines beside the dark centre; of four of the deep ones the greys, the grain of the dark centre, the lines and the small trees and the patches of 0.06 to 0.24 mm, and what they show where the superficial one of the same scan is bright, by which the numbers of the two deeper beds and those of the deep slab of that preset were set. How the fine structure of the deep picture goes with that of the superficial one just outside the rim of the dark centre was counted on the four pairs, on which the place rests at which the two slabs of that preset meet; and how far the rows of four of the superficial ones lie aside of each other, with those of the fifth beside them (section 7.1, `line_wander`), on which its drift of the eye rests | each article is published under CC BY 4.0 |
 | The control eyes of a study on Edmond (doi:10.17617/3.06MNJD) | 80 superficial and 79 deep pictures of 400 x 400 pixels, the deep ones exported without removal of projections. The pictures do not name their device: by their form they are taken for exports of AngioVue HD at 6 mm | CC0 1.0 |
 | UT-FSOCTA (doi:10.5281/zenodo.6476639) | a part of the evidence of the noise numbers of `angiovue_3mm` | non-commercial scientific research, by its user agreement |
 | The traced regions of Giarratano et al. (2020; doi:10.1167/tvst.9.13.5) | AngioVue, 3 mm: 55 regions of 91 x 91 pixels of superficial pictures with hand tracings of their vessels, which `policy_all` is to imitate | the article (doi:10.1167/tvst.9.13.5) is published under CC BY 4.0, and the record of the data (Edinburgh DataShare, doi:10.7488/ds/2729) carries the Creative Commons Attribution 4.0 International Public License among its files, beside the depositor agreement of the repository; its two licence files were read on 5 December 2026 |
@@ -2035,26 +2034,26 @@ outside. What the rows read away from the fovea in more than two eyes. And what 
 package reads on another machine: the numbers of this section are of one machine and numerical
 library (model.md, 12.13).
 
-**Fields with side trees: no number of this section is of one.** Such a field has side trees of
-its drawn vessels, and its beds are laid in lines (model.md, 12.15). It is what `octa_dataset`
-builds of the eyes that it grows; `vnv_capillary_report` builds every field without side trees,
-whatever the default is, says so, and refuses a network with side trees that it is given. The rows
-that ask whether the rules of such a field do what they say, on vessels that run through each
-other, on the zone beside arteries and on the avascular zone and its label (H1, H6, H7, I1 to I4,
-D2, D3 and D7), and a few that say what the beds have become (D5, E4 and E6), were read on the
-fields of 3 mm at the fovea of two such eyes, once, and stand in model.md, 12.15. That is no
-validation of them, and two eyes are no sample. The other rows are not reported for such a field,
-and several would have to be read otherwise there: they find the drawn vessels or the capillaries
-by their roles, and a piece of a side tree or of a crown is neither; and G5 compares a network
-with the segments of the node table, beside which the vessels of such a field lie. What the
-numbers of its side trees and of its beds were chosen on, and how its pictures stand beside real
-ones, is in section 7.9: those of its two deeper beds were chosen by a search over the settings of
-the deep bed and of the camera together, on numbers of four published pictures of the deep slab of
-one device, by readers who put versions of three eyes in the order of their likeness to these, and
-by counts of the pairs of a superficial and a deep picture of one scan. In the last tests 4 of 16
-readers, AI vision models that did not know which picture was which, held a single picture of that
-slab the least real among four published ones, where chance gives 3.2. What the tests hold of a field with
-side trees is that the code does what its rules say (model.md, 12.15).
+**Fields with side trees: no number of this section is of one.** Such a field has side trees of its
+drawn vessels, and its beds are laid in lines (model.md, 12.15). It is what `octa_dataset` builds of
+the eyes that it grows; `vnv_capillary_report` builds every field without side trees, whatever the
+default is, says so, and refuses a network with side trees that it is given. The rows that ask
+whether the rules of such a field do what they say, on vessels that run through each other, on the
+zone beside arteries and on the avascular zone and its label (H1, H6, H7, I1 to I4, D2, D3 and D7),
+and a few that say what the beds have become (D5, E4 and E6), were read on the fields of 3 mm at the
+fovea of two such eyes, once, and stand in model.md, 12.15. That is no validation of them, and two
+eyes are no sample. The other rows are not reported for such a field, and several would have to be
+read otherwise there: they find the drawn vessels or the capillaries by their roles, and a piece of
+a side tree or of a crown is neither; and G5 compares a network with the segments of the node table,
+beside which the vessels of such a field lie. What the numbers of its side trees and of its beds
+were chosen on, and how its pictures stand beside real ones, is in section 7.9: those of its two
+deeper beds were chosen by a search over the settings of the deep bed and of the camera together, on
+numbers of four published pictures of the deep slab of one device, by readers who put versions of
+three eyes in the order of their likeness to these, and by counts of the pairs of a superficial and
+a deep picture of one scan. In the last tests 4 of 16 readers, AI vision models that did not know
+which picture was which, held a single picture of that slab the least real among four published
+ones, where chance gives 3.2. What the tests hold of a field with side trees is that the code does
+what its rules say (model.md, 12.15).
 
 ## 4. The blind panels
 
@@ -2939,9 +2938,10 @@ to it.
 *At rest* it gives numbers near 0, of either sign, and how near depends on how many scans are
 taken. Read by a script on renderings of the model (fields of 3 mm at the fovea of four eyes with
 side trees and of two without, under `plex_3mm` and `plex_3mm_matched`, four scans of each without
-motion), one scan by itself gives up to 0.116 pixels at any distance as it is exported and up to
-0.130 when it is sent through the size of a printed figure (below), and the mean over the four
-scans of a field up to 0.068 and 0.070 for k = 1 and 2 and up to 0.102 and 0.116 for k up to 5. So
+motion), one scan by itself gives up to 0.104 pixels at any distance as it is exported and up to
+0.112 when it is sent through the size of a printed figure (below), and the mean over the four
+scans of a field up to 0.060 and 0.067 for k = 1 and 2 and up to 0.081 and 0.099 for k up to 5. On
+the same eyes, before their vessels were last changed, single scans gave up to 0.116 and 0.130. So
 a number of one picture says nothing below 0.13.
 
 *The drift of the eye in `plex_3mm_matched` rests on it* ([model.md](model.md), section 13.3). On
@@ -2959,18 +2959,18 @@ preset give* depends on the size at which they are read. On fields of four eyes 
 | Pixels of 10 um | along, k = 1 | 2 | across, k = 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|
 | four published pictures | 0.068 | 0.085 | 0.080 | 0.129 | 0.127 | 0.110 | 0.102 |
-| the preset, sent through the size of a printed figure (1,024, then 333, then 300 pixels) | 0.071 | 0.090 | 0.103 | 0.148 | 0.135 | 0.129 | 0.124 |
-| the preset, as it is exported | 0.110 | 0.083 | 0.148 | 0.178 | 0.164 | 0.155 | 0.152 |
-| the preset at rest, as it is exported | 0.024 | 0.041 | 0.036 | 0.049 | 0.044 | 0.044 | 0.041 |
+| the preset, sent through the size of a printed figure (1,024, then 333, then 300 pixels) | 0.070 | 0.096 | 0.103 | 0.152 | 0.137 | 0.130 | 0.120 |
+| the preset, as it is exported | 0.108 | 0.084 | 0.147 | 0.180 | 0.164 | 0.156 | 0.150 |
+| the preset at rest, as it is exported | 0.023 | 0.037 | 0.024 | 0.045 | 0.053 | 0.043 | 0.037 |
 
-So across the rows the pictures of the preset lie farther aside than the published ones, by 0.008
-to 0.023 pixels at the size of a printed figure and by 0.037 to 0.068 as they are exported. Their
-columns lie within 0.06 of 0. With the steps evened over 0.28 B-scans, as the search had them,
-every number of the preset is the same within 0.005, and with 0.5 the first two across the rows
-fall to 0.135 and 0.156 in the exports. On a device that merges two volumes a drift shows about half as large in the
-rows and in the columns alike. The number depends on the vessels, on the beam and on the grain of
-a picture as well as on the drift. No test holds the published pictures and those of the preset
-together.
+So across the rows the pictures of the preset lie farther aside than the published ones, by 0.010 to
+0.023 pixels at the size of a printed figure and by 0.037 to 0.067 as they are exported. Their
+columns lie within 0.05 of 0. With the steps evened over 0.28 B-scans, as the search had them, every
+number of the preset is the same within 0.003, and with 0.5 the first two across the rows fall to
+0.132 and 0.156 in the exports. On a device that merges two volumes a drift shows about half as
+large in the rows and in the columns alike. The number depends on the vessels, on the beam and on
+the grain of a picture as well as on the drift. No test holds the published pictures and those of
+the preset together.
 
 **What the module does not know.** No function takes an argument that says whether a picture is
 the export of a device or a rendering, none opens a file, and the mask of a picture is chosen
@@ -3290,7 +3290,7 @@ depth, in one to two minutes. The sixth prints what the truth of a scene of 3 mm
 seventh runs the two tests at the largest pattern of a data set and prints the peak of each: of
 a stand-in with its truth on the most depth cells, three scans and their labels, about two
 minutes and 1,495 to 1,540 MB; and of the nerve head of a grown eye as the command writes it,
-with side trees, 1,832 to 1,862 MB in five runs and five to seven minutes beside other jobs
+with side trees, 1,761 and 1,766 MB in the last two runs and seven to eight minutes beside other jobs
 (without side trees 1,761 to 1,784 MB in eight runs). On another machine the megabytes are
 others: on three hosted machines of the build on GitHub the two tests printed 1,556 to 1,560 MB
 and, without side trees, 1,739 to 1,861 MB, one run on each (model.md, 13.8). The sixth and the
@@ -3986,9 +3986,10 @@ of one test.**
 
 *Several pictures of the model beside the published ones.* In four tests of 26 December of the
 superficial slab and three of the deep one, eight readers each, three or four pictures of each of
-two or three versions of the model lay beside the four published ones, and in the last test of the
-superficial slab eight of one version. All were of versions before the numbers as they are now. In the superficial slab the versions were told apart by 0.75 to 1.00 where the greys of
-all pictures were evened, and by 0.97 and 0.98 in the last test, where every picture stood with
+two or three versions of the model lay beside the four published ones. All were of versions before
+the numbers as they are now. In the superficial slab the versions were told apart by 0.75 to 1.00
+where the greys of all pictures were evened, and by 0.97 and 0.98 in the last test, which had four
+pictures each of the same vessels under two displays, and where every picture stood with
 the greys that it has: there 31 of 32 calls of a published picture and 60 of 64 of a simulated one
 were right. In the deep slab they were told apart by 0.75 to 1.00. **So several pictures of the
 model beside four published ones were told from them in every test, and in the last one of the
@@ -4003,61 +4004,60 @@ much as between the published pictures, which come from four articles, where the
 their larger vessels differ as much. Four of the eight readers of the last of those tests wrote
 that they had sorted the pictures into two families. So in the later tests of 26 December a new
 reader each saw the four published pictures of a slab and a single simulated one, of another eye
-for each of the eight readers of a test, all with the greys that they have.
+for each of the eight readers of a test, all with the greys that they have. The versions of the model
+are numbered here in the order in which they were made, those of either slab for itself; S1 and D1
+have the numbers that stood in the package before these tests.
 
-| Slab | Numbers of the model | Readers | Held the least real of the five | Called real | Published ones called real | Certainty that it is real, of 100 | The same of the published ones |
-|---|---|---|---|---|---|---|---|
-| superficial | before | 16 | 4 and a tie | 11 | 40 of 64 | 57 | 57 |
-| superficial | a version between | 8 | 6 | 2 | 27 of 32 | 44 | 63 |
-| superficial | the last but three | 16 | 4 | 10 | 44 of 64 | 59 | 62 |
-| superficial | the last but two | 16 | 2 and a tie | 11 | 42 of 64 | 62 | 59 |
-| superficial | the last but one | 16 | 6 | 9 | 43 of 64 | 54 | 59 |
-| superficial | as they are now | 16 | 3 | 14 | 46 of 64 | 66 | 62 |
-| deep | before | 8 | 7 | 0 | 23 of 32 | 38 | 56 |
-| deep | the last but one | 16 | 7 | 8 | 37 of 64 | 48 | 53 |
-| deep | as they are now | 16 | 4 | 5 | 32 of 64 | 47 | 50 |
+| Version | Readers | Held the least real of the five | Called real | Published ones called real | Certainty that it is real, of 100 | The same of the published ones |
+|---|---|---|---|---|---|---|
+| superficial, S1 | 16 | 4 and a tie | 11 | 40 of 64 | 57 | 57 |
+| superficial, S2 | 8 | 6 | 2 | 27 of 32 | 44 | 63 |
+| superficial, S3 | 16 | 4 | 10 | 44 of 64 | 59 | 62 |
+| superficial, S4 | 16 | 2 and a tie | 11 | 42 of 64 | 62 | 59 |
+| superficial, S5 | 16 | 6 | 9 | 43 of 64 | 54 | 59 |
+| superficial, S6: as it is now | 16 | 3 | 14 | 46 of 64 | 66 | 62 |
+| deep, D1 | 8 | 7 | 0 | 23 of 32 | 38 | 56 |
+| deep, D2 | 16 | 7 | 8 | 37 of 64 | 48 | 53 |
+| deep, D3: as it is now, but for the superficial vessels | 16 | 4 | 5 | 32 of 64 | 47 | 50 |
 
 Chance gives 3.2 of 16 and 1.6 of eight. A reader who parts two kinds can give them the wrong
 names, so a second number was read: how far from the middle of the five a reader puts the
 simulated picture, 1 for the first and the last place, 0.5 for the second and the fourth and 0 for
-the third. Readers who guess give 0.60 in the mean. The superficial pictures of the last versions
-but three, but two and but one gave 0.56, 0.52 and 0.62, those before 0.73 and the version between
-0.88; the deep ones of now 0.53, those of the last version but one 0.78 and those before 0.94. The
-superficial ones of now gave 0.77, which readers who guess reach in one test of 28: three of the 16
-held the simulated picture the least real of the five and seven the most real. **So 16 readers of
-each slab did not find the one picture of the model among published ones**, and in the superficial
-slab they held it real more often than those, 14 times of 16 for 46 of 64. The deep one was called
-real less often than they were, 5 times of 16 for 32 of 64. And 16 readers are few: had each picked
-the simulated picture out with a chance of two in five, three or fewer would have done so in one run
-of 15, and four or fewer in one run of six. The version of now is also the best of four that were
-read in this way within a day, and the best of four has some luck in it.
+the third. Readers who guess give 0.60 in the mean. S1 to S6 gave 0.73, 0.88, 0.56, 0.52, 0.62 and
+0.77, and D1 to D3 0.94, 0.78 and 0.53. Readers who guess reach the 0.77 of S6 in one test of 28:
+three of the 16 held its picture the least real of the five and seven the most real. **So 16 readers
+of each slab did not pick the one picture of the model out as the simulated one.** In the
+superficial slab they set it apart all the same, more than readers who guess do, but as the real
+one: they called it real 14 times of 16, and the published ones 46 times of 64. The deep one was
+called real less often than those, 5 times of 16 for 32 of 64. And 16 readers are few: had each
+picked the simulated picture out with a chance of two in five, three or fewer would have done so in
+one run of 15, and four or fewer in one run of six. Six versions of the superficial slab were read
+in this way on one day, and the best of six has some luck in it.
 
-What parts these versions. *The last but two* has the numbers of the last but three. It differs in
-the course of some wide vessels: where a thin branch left one, the ironing of the drawn vessels bent
-the wide vessel after the branch ([model.md](model.md), section 12.6). A count found that and no
-reader named it. *The last but one* has more small branches, and fine lines that keep closely to the
-ways from vessel to vessel and are wider where they stand on one, for the sake of the question that
-stands below (*A web or small trees*). It was held the least real by six. All six named the dark
-middle, as a smooth round disc or for its rim, and the fine net, as short strokes that are combed and
-of one width. Of the net a count bore nothing out: over 20, 40, 80 and 120 um its lines keep one
-direction as those of the published pictures do (0.45, 0.35, 0.26 and 0.21 for 0.44, 0.34, 0.25 and
-0.20, where 1 is one direction and 0 none). Of the dark middle it did: the place that a reader gave an
-eye went with how far the outline strays from an ellipse, a rank correlation of 0.70 over the nine
-eyes, and the two eyes that were nearest to a circle were put last three times of four. *The numbers of
-now* are those with another rim: it runs tauter from one vessel that arrives to the next, so that it
-has corners there and nearly straight sides (`side_tree_rim_taut`, [model.md](model.md), section
-12.15). How far the outline strays still differs more from eye to eye than in the published pictures,
-by 13 to 39 um for 17 to 24.
+*What parts these versions.* S3 and S4 have the same numbers. In S3 the ironing of the drawn vessels
+bent a wide vessel after a thin branch that left it ([model.md](model.md), section 12.6); a count
+found that and no reader named it, and in S4 the wide vessel keeps its course. S5 has more small
+branches, and fine lines that keep closely to the ways from vessel to vessel and are wider where they
+stand on one, for the sake of the question that stands below (*A web or small trees*). It was held the
+least real by six. All six named the dark middle, as a smooth round disc or for its rim, and the fine
+net, as short strokes that are combed and of one width. Of the directions of the net a count bore
+nothing out: over 20, 40, 80 and 120 um its lines keep one direction as those of the published
+pictures do (0.45, 0.35, 0.26 and 0.21 for 0.44, 0.34, 0.25 and 0.20, where 1 is one direction and 0
+none). Of the dark middle it did: the place that a reader gave an eye went with how far the outline
+strays from an ellipse, a rank correlation of 0.70 over the nine eyes, and the two eyes that were
+nearest to an ellipse were put last three times of four. S6 is S5 with another rim: it runs tauter
+from one vessel that arrives to the next, so that it has corners there and nearly straight sides
+(`side_tree_rim_taut`, [model.md](model.md), section 12.15). How far the outline strays still differs
+more from eye to eye than in the published pictures, by 13 to 39 um for 17 to 24.
 
-In the deep slab the last version but one had another noise: its grain was made of round dots, and
-where the scan shows vessels above the slab the removal of projections left the ground black
-([model.md](model.md), section 13.3). All eight who called a picture of it simulated had named the
-dots. Half of its pictures were of eyes built with the larger vessels of the version between; the
-lines and the crowns were the same. The deep pictures that the readers of the version of now saw were
-made with the superficial vessels of the last version but two. Those of the table above, with the
-superficial vessels of now, count alike, and no reader has seen them.
+In the deep slab D2 had another noise: its grain was made of round dots, and where the scan shows
+vessels above the slab the removal of projections left the ground black ([model.md](model.md),
+section 13.3). All eight who called a picture of it simulated had named the dots. Half of its
+pictures were of eyes built with the larger vessels of S2; the lines and the crowns were the same.
+The pictures of D3 were made with the superficial vessels of S4. The deep pictures of the table
+further up have those of now; they count nearly alike, and no reader has seen them.
 
-The version between shows how little a count of single things is worth here. Its lines were more
+S2 shows how little a count of single things is worth here. Its lines were more
 alike in lumen, its wide vessels were ironed to smooth arcs and turned about the fovea, and it had
 fewer small branches, each because some numbers of a picture came nearer to the published ones by
 it. The readers wrote of fine vessels all alike, of branches that stop bluntly and of sizes that
@@ -4076,23 +4076,26 @@ six readers: beds without side trees 1.2, 1.2 and 1.3; the side trees and lines 
 5.6, 5.6 and 5.0. On 26 December six other readers had four pictures of a kind each, and nine others
 twice three:
 
-| Readers | Beds without side trees | The last version but two | The last version but one | Published pictures |
+| Readers | Beds without side trees | S4 | S5 | Published pictures |
 |---|---|---|---|---|
 | 6 | 1.5 | 4.1 | | 5.4 |
 | 9 | 1.1 | 3.8 | | 5.5 |
 | 9 | 1.1 | 4.0 | 4.8 | 5.1 |
 
-The numbers of now have the lines and the trees of the last version but one, and nobody was asked this
-of them. By the reader that version stands 0.8 above the one before it (standard error 0.14) and 0.3
-below the published pictures (0.24). In the second of these tests two trials of such lines between the
-trees of the last version but two had 4.5 and 4.4, and one between trees with more branches 4.8. **So the finest vessels look like small trees rather than like a
-web, and by this question they can no longer be told from those of the published pictures.** What the
-readers of the first of the three tests wrote led there: of the published pictures that fine vessels
+S6 has the lines and the trees of S5, and nobody was asked this of it. By the reader S5 stands 0.8
+above S4 (standard error 0.14) and 0.3 below the published pictures (0.24). In the second of these
+tests two trials of such lines between the trees of S4 had 4.5 and 4.4, and one between trees with
+more branches 4.8, where the published pictures had 5.5. **So the finest vessels look like small
+trees rather than like a web, nearly as much as those of the published pictures do.** That the last
+difference is of the size of its error is no proof that there is none. What the
+readers of the first row of the table wrote led there: of the published pictures that fine vessels
 leave the larger ones at a slant, run side by side across the gap to the next one, fork and thin out;
 of the model's, that they are evenly spaced strokes of one width, most of which hang on no larger
-vessel, and of eight of 24 pictures that they run in rings or arcs round the fovea. Two counts bore
-that out, the ways of the fine vessels across from the larger ones and round the fovea, and the share
-of them that hangs on a larger one (the table above). A rule had pulled the lines round the fovea out
+vessel, and of eight of 24 pictures that they run in rings or arcs round the fovea. A count bore out
+that they hung loosely: in S4 the fine vessels ran across from the larger ones less than published
+ones do (0.02 for 0.03 to 0.06, as in the table further up, which has the numbers of now), and a
+quarter of the length of the brighter ones hung on a larger one, for 0.27 to 0.31. Round the fovea
+they ran as much as those do. A rule had pulled the lines round the fovea out
 to the corners, and another had let their directions stray by 26 degrees.
 
 *One picture alone.* On 23 December 30 readers saw one superficial picture each. Real ones were
@@ -4131,36 +4134,41 @@ mm a side, 29 and 27 of 32 calls were right in the first two tests, 22 of 40 in 
 60, and 25, 35 and 29 of 48. So squares were named rightly less often than whole pictures.
 
 **What still differs**, as those readers named it who called a single simulated picture simulated:
-of the superficial slab 20 of 64 over the last four versions, six, five, seven and two of them; of the
-deep slab eleven of 16, all of the version of now. With it what was counted of it. *In the superficial
-slab*, where the first number is of the eleven readers of the first two of the four versions and the
-second of the nine readers of the last two:
+of the superficial slab 20 of 64 over S3 to S6, six, five, seven and two of them; of the deep slab
+eleven of 16, all of D3. With it what was counted of it. *In the superficial slab*, where the first
+number is of the eleven readers of S3 and S4 and the second of the nine readers of S5 and S6:
 
 1. the rim of the dark middle (seven, nine): near-circular and smooth, one thin closed ring or
    several evenly spaced arcs about it, or a line of separate dashes, where that of the published
-   pictures has corners at which vessels arrive, breaks, and single hooks and loops. The rim of now
+   pictures has corners at which vessels arrive, breaks, and single hooks and loops. The rim of S6
    has the corners; one of its two doubters wrote of a clean polygon that looks cut out;
 2. the fine net (seven, eight): equally fine and equally bright everywhere, in short strokes side by
    side like a fingerprint, where that of the published pictures is said to join into small closed
-   meshes, to turn from one mesh to the next and to be brighter here and dimmer there. By the counts
-   above it is no more combed than theirs;
+   meshes, to turn from one mesh to the next and to be brighter here and dimmer there. By the count
+   of its directions it is no more combed than theirs, but more of its vessels have another close
+   beside them that runs with them, 30 to 34 um off (0.66 to 0.86 for 0.47 to 0.76, the table above);
 3. vessels of middle width (six, nine): too many, set like the side veins of a leaf, that keep one
-   width and end bluntly or join their neighbours, so that they close loops and polygons. By a count
-   they end as those of the published pictures do: 40 to 80 um before the tip they are 2.1 times as
-   bright as the mean of the net in both, and there are 23 such ends to a mm^2 for 25. What lies 30 to
-   60 um ahead of a tip is a little brighter, so they stop nearer to the next one;
+   width and end bluntly or join their neighbours, so that they close loops and polygons. A count
+   bears out that they are a little too many: in the mean 3.65 mm to a mm^2 of lines that are 1.45
+   times as bright as the mean, for 3.15 to 3.42. By another they end as those of the published
+   pictures do: 40 to 80 um before the tip they are 2.1 times as bright as the mean of the net in
+   both, and there are 23 such ends to a mm^2 for 25. What lies 30 to 60 um ahead of a tip is a
+   little brighter, so they stop nearer to the next one;
 4. the grain of the dark middle (four, six): equally strong up to the rim and without a direction. By
    the counts it fades towards the rim and has faint lines along the scan now, as in the published
    pictures ([model.md](model.md), section 13.3);
-5. larger vessels that come from all four sides (four, six). By a count each side of the fovea has as
-   much of them as in the published pictures, and it is their way that differs: 0.5 to 1.45 mm above
-   and below the fovea those of the four published pictures lean from the upright by 15 to 45 degrees,
-   to the same side in both halves, and those of the model stand upright in the mean. The expert masks
-   of the 15 healthy eyes of HRF (section 1) have the same lean, towards the side of the disc: 23
-   degrees at 1 to 1.5 mm from the fovea and 36 at 1.5 to 2.2 mm, where eight eyes of the model have
-   13 and 16 (segments of the node table with a lumen of 24 um and more, as much length there as the
-   masks have). That is a fault of the grown eye, whose rule makes vessels near the fovea point at it
-   (`foveal_gain`, [model.md](model.md), section 3).
+5. larger vessels that come from all four sides (two, six); of the first eleven one more named such
+   vessels that stop at their full width or turn back, and one a kink of a right angle. By a count
+   each side of the fovea has as much of them as in the published pictures, and it is their way that
+   differs: 0.5 to 1.45 mm above and below the fovea those of the four published pictures lean from
+   the upright by 15 to 45 degrees, to the same side in both halves, and those of the model stand
+   upright in the mean. The expert masks of the 15 healthy eyes of HRF (section 1) have the same
+   lean, towards the side of the disc: 23 degrees at 1 to 1.5 mm from the fovea and 36 at 1.5 to 2.2
+   mm, where eight eyes of the model have 13 and 16 (segments of the node table with a lumen of 24
+   um and more, as much length there as the masks have). That is a fault of the grown eye, whose
+   template makes vessels near the fovea point at it (`foveal_gain`, [model.md](model.md), section
+   4.2), and of the drawing of such a field, which turns its drawn vessels away from the horizontal
+   (`side_tree_away`, section 12.6 there) and so takes a part of the lean that the eye has.
 
 *In the deep slab*:
 

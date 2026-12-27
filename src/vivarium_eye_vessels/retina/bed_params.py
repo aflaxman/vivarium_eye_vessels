@@ -434,11 +434,12 @@ PARAMS: dict[str, Any] = dict(
     # which the capillaries between beds are chosen; and ring_depth says whether a halo is
     # wide enough for a field beside the fovea. a1 and v1 are read as in every field: they are
     # the lumens of the ties of bare terminals and of the ends of the capillaries of the nerve
-    # fibre layer that stand on a drawn vessel. a switch: 1 builds a field with the side trees
-    # of its eye, branches of the drawn vessels down to capillaries that are grown once for
-    # the eye, lays the capillaries of the superficial bed in lines between them and those of
-    # the two deeper beds in lines too; 0 builds it without them. Side trees are built with
-    # stems only
+    # fibre layer that stand on a drawn vessel.
+    #
+    # a switch: 1 builds a field with the side trees of its eye, branches of the drawn vessels
+    # down to capillaries that are grown once for the eye, lays the capillaries of the
+    # superficial bed in lines between them and those of the two deeper beds in lines too; 0
+    # builds it without them. Side trees are built with stems only
     side_trees=0,
     # um of lumen: the knee about which the lumens of the node table are drawn apart
     side_tree_knee_um=1.0,
@@ -522,12 +523,12 @@ PARAMS: dict[str, Any] = dict(
     # --- side trees: how they branch ------------------------------------------------------
     # mm: a step of a branch, which is the length of a piece of a side tree
     side_tree_step=0.008,
-    # mm along one side of a drawn vessel of 20 um, from branch to branch. Chosen by readers:
-    # of versions with the same lines they marked the finest vessels of this one as more like
-    # small trees than those of one with 0.265 mm here and 0.295 mm below (docs/validation.md,
-    # section 7.9). By a count the pictures have a little too much of branches: 3.65 mm to a
-    # mm^2 of lines that are 1.45 times as bright as the mean, four published ones 3.15 to
-    # 3.42
+    # mm along one side of a drawn vessel of 20 um, from branch to branch. Chosen by readers,
+    # AI vision models: of versions with the same lines they marked the finest vessels of this
+    # one as more like small trees than those of one with 0.265 mm here and 0.295 mm below
+    # (docs/validation.md, section 7.9). By a count nine pictures of the model have a little
+    # too much of branches: in the mean 3.65 mm to a mm^2 of lines that are 1.45 times as
+    # bright as the mean, where four published ones have 3.15 to 3.42
     side_tree_every=0.17,
     # mm along a branch, its two sides together, from branch to branch
     side_tree_every_branch=0.19,
@@ -660,7 +661,8 @@ PARAMS: dict[str, Any] = dict(
     # mm: from so far off the place on nothing moves
     side_tree_pull_mm=0.11,
     # --- side trees: the avascular zone ---------------------------------------------------
-    # mm: an end of a drawn vessel that is this near to the declared outline goes on to it,
+    # mm: an end of a drawn vessel that is this near to the line at which the vessels arrive
+    # (side_tree_ring_farther) goes on to it,
     side_tree_rim_ends=0.488,
     # mm: but not to a place that is this near to one at which another arrives
     side_tree_rim_apart=0.372,
@@ -695,11 +697,13 @@ PARAMS: dict[str, Any] = dict(
     # mm: the rim, the line from arrival to arrival on which the superficial bed ends, lies
     # at most so far inside the outline,
     side_tree_rim_deepest=0.08,
-    # at this share of the way from the outline to the chord of two arrivals: with 0 it is the
-    # outline, with 1 it has straight sides and a corner at every arrival. The dark middle of
-    # published pictures of the superficial slab has corners and nearly straight sides. With
-    # 0.2 here and 0.045 mm above it was nearly an ellipse in some eyes, and readers held a
-    # picture the less real the nearer it was to one (docs/validation.md, section 7.9)
+    # at this share, in the mean, of the way from the outline to the chord of two arrivals:
+    # every stretch between two has a share of its own, drawn evenly within 0.45 of this and
+    # held from 0 to 1. At 0 it is the outline, at 1 it is straight, as far as the number above
+    # lets it, with a corner at either arrival. The dark middle of published pictures of the
+    # superficial slab has corners and nearly straight sides. With 0.2 here and 0.045 mm above
+    # it was nearly an ellipse in some eyes, and readers, AI vision models, held a picture the
+    # less real the nearer it was to one (docs/validation.md, section 7.9)
     side_tree_rim_taut=0.55,
     # mm: and strays by this
     side_tree_rim_wavy=0.006,
@@ -778,11 +782,11 @@ PARAMS: dict[str, Any] = dict(
     # lines of four published pictures of the superficial slab run round the fovea out to the
     # corners, and across from the larger vessels as well. Where both are asked at once, of
     # the lines that lie more than 0.5 mm outside the dark middle and 70 to 260 um from the
-    # nearest vessel that is 1.75 times as bright as the mean, the mean of cos 2a is 0.057 to
-    # 0.065 with a the angle from the circle about the fovea, and 0.032 to 0.050 with a that
-    # from the way across. In nine pictures of the model it is 0.056 to 0.060 and 0.034 to
-    # 0.044. With a weight of 1.5 that faded over 2 mm, and directions that strayed by 26 and
-    # 20 degrees, it was 0.061 to 0.066 and 0.017 to 0.020
+    # nearest vessel that is 1.75 times as bright as the mean, the mean of cos 2a is 0.05 to
+    # 0.07 with a the angle from the circle about the fovea, and 0.03 to 0.06 with a that from
+    # the way across. In nine pictures of the model it is 0.04 to 0.07 and 0.03 to 0.05
+    # (docs/validation.md, section 7.9). With a weight of 1.5 that faded over 2 mm, and
+    # directions that strayed by 26 and 20 degrees, few lines ran across: 0.02
     line_around=1.24,
     line_around_mm=0.98,
     # share of their straying, over the long way and over the short one, that the directions
@@ -878,9 +882,10 @@ PARAMS: dict[str, Any] = dict(
     # --- the intermediate and the deep bed in lines ----------------------------------------
     # A number of the lines of the deep bed is deep_line_*, and where there is none of that
     # name it is the line_* of the superficial bed. A number of the lines of the intermediate
-    # bed is middle_line_*, and else that of the deep bed. They mean what line_* mean. the
-    # intermediate bed: the distance between lines, times the mm of vessel per mm^2 that the
-    # bed is asked for
+    # bed is middle_line_*, and else that of the deep bed. They mean what line_* mean.
+    #
+    # the intermediate bed: the distance between lines, times the mm of vessel per mm^2 that
+    # the bed is asked for
     middle_line_amount=0.95,
     # share of its inner edge along which lines run
     middle_line_edge_level=0.2,
@@ -927,7 +932,9 @@ PARAMS: dict[str, Any] = dict(
     # closely at a wall
     deep_line_steer=2.78,
     deep_line_steer_wall=1.93,
-    # standard deviation of the logarithm of that from place to place
+    # standard deviation of the logarithm of that from place to place. Like the numbers of the
+    # way round the fovea and of the foot below, it stands here so that the two deeper beds
+    # keep the number with which they were set and do not take that of the superficial bed
     deep_line_steer_uneven=0.586,
     # capillary lumens: a crown that is thinner says nothing of the direction of a line, and
     # mm: neither does one that is farther away
@@ -949,7 +956,7 @@ PARAMS: dict[str, Any] = dict(
     # stands here so that the two deeper beds do not take that of the superficial bed
     deep_line_edge_calm=0.0,
     deep_line_around=0.6,
-    # mm outside the edge over which that weight fades
+    # mm outside the edge over which that weight fades; the superficial bed has another
     deep_line_around_mm=2.0,
     # share of the lines between two junctions that are left out, whatever their length
     deep_line_left_out=0.00451,
@@ -987,10 +994,10 @@ PARAMS: dict[str, Any] = dict(
     deep_line_lumen_along=0.3,
     deep_line_lumen_tie=0.7,
     # relative: so much wider a line is where it stands on a vessel, and mm beyond the wall
-    # over which that fades
+    # over which that fades; the superficial bed has others
     deep_line_foot=0.0816,
     deep_line_foot_mm=0.055,
-    # what that factor is held within
+    # what the factor of the strands is held within
     deep_line_lumen_held=(0.45, 1.8),
     # mm: the lines of the deep bed begin so far outside its inner edge, by the second farther
     # along the horizontal through the fovea, which falls to none on the vertical with the
@@ -1015,8 +1022,10 @@ PARAMS: dict[str, Any] = dict(
     # mean of pictures of the model, and 3.6, 5.6, 8.0, 10.0 and 11.2 in that of four
     # published pictures of the deep slab. On how many sides the arms stand and how far they
     # bend was chosen by readers, AI vision models, who ordered versions of the same eyes by
-    # their likeness to these pictures. how many arms leave a foot, the least and the most at
-    # strength 1; times the root of s, by 1.3 at the most, and never planned fewer than 3
+    # their likeness to these pictures.
+    #
+    # how many arms leave a foot, the least and the most at strength 1; times the root of s, by
+    # 1.3 at the most, and never planned fewer than 3
     crown_arms=(7, 10),
     # share of the crowns that have their arms on one side of the foot alone
     crown_fans=0.9,

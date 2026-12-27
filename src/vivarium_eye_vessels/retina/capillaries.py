@@ -2046,8 +2046,9 @@ def _where_lines_stand(build: _Build, label: int) -> beds.Mask:
 def _outside_the_edge(build: _Build, label: int) -> beds.Field:
     """How far places lie outside the inner edge of the lines of a bed, mm, below 0 inside
     it, whatever the box. The lines of every bed are told it in every box: they lean round
-    the fovea far outside the edge (``line_around_mm``), and those of a deeper bed can begin
-    farther outside the edge of their bed than the rules of the fovea reach (``fields``).
+    the fovea far outside the edge (``line_around_mm``, and ``deep_line_around_mm`` of the two
+    deeper beds), and those of a deeper bed can begin farther outside the edge of their bed
+    than the rules of the fovea reach (``fields``).
 
     Of the superficial bed it is the inner edge of the bed as the fields have it. The lines of
     the intermediate bed begin ``middle_edge_farther`` outside the edge of theirs. Those of the
@@ -4022,7 +4023,8 @@ def network(
     how). Where neither ``layers`` nor a plan is given it has the layer model that belongs to
     them, which is that of ``eye_layers(state, SIDE_TREE_LAYERS)``; a layer model that is
     given, or that of a plan that is given, is taken as it is. The trees are grown when the
-    first such field asks for them, which takes about half a minute for an eye, and are kept
+    first such field asks for them, which takes half a minute to more than a minute for an eye,
+    by how busy the machine is, and are kept
     with the plan: a plan that is given serves every such field of its eye with one forest,
     and a field without a plan grows the trees for itself. Its drawn vessels wind beside the
     segments of the node table on which those of any other field lie, and ``tree_node`` names

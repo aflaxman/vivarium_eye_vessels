@@ -48,7 +48,7 @@ vnv_capillary_report                  # the beds of eight eyes, without side tre
 ```
 - `simulate run` opens a window where there is a display and waits until it is closed; `SDL_VIDEODRIVER=dummy` or `vessel_visualizer.open_window: false` lets it run through. It writes `vessel_network_seed<seed>.parquet` and `.json`, and four files for every field that `vessel_network_observer.capillary_fields` lists; the shipped specification lists none.
 - `octa_dataset` takes parameters from a YAML file (`--params`; its sections are `plexus`, `geometry`, `layers`, `capillaries`, `presets`, `randomise` and `labels`): `capillaries: {side_trees: 0}` gives the older bed. `OUT` does not exist yet, is empty, or holds a data set with the same settings, which is taken up again; several commands with eyes of their own may fill one `OUT`, each with `--no-finish` (`docs/model.md`, 13.8).
-- What the commands write is data and stays out of the repository (`.gitignore` names the default directories). An eye takes 7 s, a field of 3 mm 10 to 15 s without side trees and one to two minutes with them; it holds 0.4 to 0.8 GB (`docs/model.md`, 11, 12.11 and 13.11).
+- What the commands write is data and stays out of the repository (`.gitignore` names the default directories). An eye takes 7 s, a field of 3 mm 10 to 15 s without side trees and one to two and a half minutes with them; it holds 0.4 to 0.8 GB (`docs/model.md`, 11, 12.11 and 13.11).
 
 ## Where things are
 

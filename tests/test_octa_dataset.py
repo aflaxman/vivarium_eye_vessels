@@ -520,13 +520,12 @@ def of_the_loss(*names: str) -> str:
     return (
         f"What a slab loses to the removal of projections (`removal_loss` of {joined(names)}) "
         "it loses where the scan shows a vessel above it: its own vessels are dimmer there. "
-        "The labels go by what is expected to be left of them: a vessel "
-        "is in `visible_<slab>`, and has its level for a policy, by its own value less that "
-        "share against the noise that is expected there. How much one scan lost at a place is "
-        "in no "
-        "file of this data set. `removed_flow_<slab>` marks where the removal took the flow "
-        "of the slab whole, and not where it dimmed it, and the picture before the removal "
-        "(`raw/<slab>/`) has lost nothing."
+        "The labels go by what is expected to be left of them: a vessel is in "
+        "`visible_<slab>`, and has its level for a policy, by its own value less that share "
+        "against the noise that is expected there. How much one scan lost at a place is in "
+        "no file of this data set. `removed_flow_<slab>` marks where the removal took the "
+        "flow of the slab whole, and not where it dimmed it, and the picture before the "
+        "removal (`raw/<slab>/`) has lost nothing."
     )
 
 
@@ -547,8 +546,8 @@ def of_the_rise(*names: str) -> str:
     return (
         "What stands of the noise of such a slab is the stronger the more flow the slab shows "
         f"about the place (`noise_beside_flow` of {joined(names)}), so that the ground between "
-        "its vessels is grey and grainy. That is no vessel, and no label marks it; the labels "
-        "go by the noise that is expected there. The picture before the removal "
+        "its vessels is grey and grainy. That is no vessel, and no label marks it; the "
+        "labels go by the noise that is expected there. The picture before the removal "
         "(`raw/<slab>/`) has the noise as it is without that."
     )
 
@@ -2157,16 +2156,15 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         if "did not look for another" in presets.EVIDENCE["plex_3mm_matched"][place]
     )
     assert (
-        "Of its start values 7 are of a search over the settings of bed and camera "
-        "together, on pictures of the superficial slab, which held "
-        "`display.row_offset_removal` and `gaps.soft` where they are, and 1 "
-        "is of another such search, on pictures of the deep slab, and 11 are of a search over "
-        "the camera alone, over the noise and the display of the superficial slab, and 16 "
-        "are of a search over the camera alone, over the deep slab: what the removal of "
-        "projections does to it, its noise and its background, and 2 were set by one count on "
-        "pictures, and 2 are of readers, AI vision models that put versions of its pictures in the order of their "
-        "likeness to published ones. All of this was done outside the package, on vessels "
-        "that the "
+        "Of its start values 7 are of a search over the settings of bed and camera together, "
+        "on pictures of the superficial slab, which held `display.row_offset_removal` and "
+        "`gaps.soft` where they are, and 1 is of another such search, on pictures of the "
+        "deep slab, and 11 are of a search over the camera alone, over the noise and the "
+        "display of the superficial slab, and 16 are of a search over the camera alone, over "
+        "the deep slab: what the removal of projections does to it, its noise and its "
+        "background, and 2 were set by one count on pictures, and 2 are of readers, AI "
+        "vision models that put versions of its pictures in the order of their likeness to "
+        "published ones. All of this was done outside the package, on vessels that the "
         "package builds with side trees (`docs/validation.md`, section 7.9). So the numbers "
         "belong to those vessels, and are no measurement of the device." in sentences(forms)
     )
@@ -2253,13 +2251,13 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert subtracting[:2] == ["plex_3mm", "plex_6mm"]
     assert (
         f"The display of {joined(subtracting)} takes something away from a picture before "
-        "it shows it: the offsets of its rows, a local background, a wide one, or several "
-        "of the three (`display.row_offset_removal`, `display.local_background` and "
+        "it shows it: the offsets of its rows, a local background, a wide one, or several of "
+        "the three (`display.row_offset_removal`, `display.local_background` and "
         "`display.background_wide` of the preset in `dataset.json`; a slab without its "
-        "projections may lose `removal_background` in the place of the local one). The labels "
-        "do not follow these subtractions. In the pictures of these presets `visible_<slab>` is "
-        "therefore wider than what stands above the noise of the exported picture."
-        in of_labels
+        "projections may lose `removal_background` in the place of the local one). The "
+        "labels do not follow these subtractions. In the pictures of these presets "
+        "`visible_<slab>` is therefore wider than what stands above the noise of the "
+        "exported picture." in of_labels
     )
     # and a policy that keeps or drops whole vessels draws a kept vessel through what
     # the scan took away in places: the README names the maps that mask those places
@@ -4463,10 +4461,10 @@ def test_the_params_of_a_run_turn_the_sixteen_forms_of_a_preset_on_and_change_th
     assert "They are off in every preset of this data set." not in sentences(forms)
     otherwise = "with which its numbers were set.** No number of it was fitted so"
     assert (
-        "**The preset `plex_3mm` of this data set holds other values of `clusters`, "
-        "`rows`, `thin_power`, `strokes_px`, `skew`, `removal_loss`, `removal_grey`, "
-        "`removal_near`, `removal_noise`, `noise_beside_flow`, `removal_background`, `foot_grey`, `background_most`, "
-        "`background_wide`, `gaps`, `drift_um`, `drift_even` and "
+        "**The preset `plex_3mm` of this data set holds other values of `clusters`, `rows`, "
+        "`thin_power`, `strokes_px`, `skew`, `removal_loss`, `removal_grey`, `removal_near`, "
+        "`removal_noise`, `noise_beside_flow`, `removal_background`, `foot_grey`, "
+        "`background_most`, `background_wide`, `gaps`, `drift_um`, `drift_even` and "
         f"`drift_back` than those {otherwise}" in sentences(forms)
     )
     assert (
@@ -4828,12 +4826,12 @@ def as_other_code_left_it(
         (
             None,
             {"forms": FORMS["angiovue_3mm"]},
-            "it lacks `forms.clusters`, `forms.rows`, `forms.thin_power`, `forms.strokes_px`, "
-            "`forms.skew`, `forms.removal_loss`, `forms.removal_grey`, `forms.removal_near`, "
-            "`forms.removal_noise`, `forms.noise_beside_flow`, "
+            "it lacks `forms.clusters`, `forms.rows`, `forms.thin_power`, "
+            "`forms.strokes_px`, `forms.skew`, `forms.removal_loss`, `forms.removal_grey`, "
+            "`forms.removal_near`, `forms.removal_noise`, `forms.noise_beside_flow`, "
             "`forms.removal_background`, `forms.foot_grey`, `forms.background_most`, "
-            "`forms.background_wide`, `forms.gaps`, `forms.drift_um`, `forms.drift_even` "
-            "and `forms.drift_back`",
+            "`forms.background_wide`, `forms.gaps`, `forms.drift_um`, `forms.drift_even` and "
+            "`forms.drift_back`",
         ),
         # code with one form more than this has
         (
@@ -5452,7 +5450,8 @@ def test_a_row_says_how_much_of_what_a_scan_can_show_is_black_in_its_picture(
             "vessel does, and some of its pixels are black in the exported picture, with the "
             "grey 0 or, in a scan whose black, that of the display with its `black_shift`, "
             "lies below 0 V, with that of a place without any signal. The row of a scan has "
-            "their share (`visible_black_<slab>`); the median over the scans of this data set in which "
+            "their share (`visible_black_<slab>`); the median over the scans of this data "
+            "set in which "
             f"the label marks a pixel is: {'; '.join(of_presets)}. A vessel is black "
             f"{reasons}" in of_labels
         )
@@ -6533,8 +6532,8 @@ def test_a_run_that_is_to_grow_its_eyes_with_a_solved_flow_is_refused_before_it_
 # that says what the numbers rest on and what is not known of such a field, and what was
 # made of pictures of such eyes, which is of one preset.
 SIDE_TREES_ARE = (
-    "small arterioles and venules that leave the drawn vessels and branch, grown once for "
-    "an eye, with three of the four capillary beds laid in lines, the superficial one between "
+    "small arterioles and venules that leave the drawn vessels and branch, grown once for an "
+    "eye, with three of the four capillary beds laid in lines, the superficial one between "
     "them and the deep one about small venule trees of its own, its crowns"
 )
 DRAWN_UNDER_SIDE_TREES = (
@@ -6564,12 +6563,13 @@ IN_SCANS_AND_DESCRIPTIONS = (
     "says how its trees were grown and what became of them in its field."
 )
 KNOWN_OF_SIDE_TREES = (
-    "In the repository of the package, `docs/model.md`, section 12.15, says how a field "
-    "with side trees is built, what its numbers rest on and what is not known of it. With "
-    "the numbers of the model the lines of its intermediate bed are thinner than those of the "
-    "two other beds: that was chosen for the pictures and measured in no retina. A lumen that "
-    "is thinner than the distance of the sample lines of the truth in depth can pass between "
-    "them (`pieces_without_a_line` of `scenes.parquet` counts the pieces that no line meets)."
+    "In the repository of the package, `docs/model.md`, section 12.15, says how a field with "
+    "side trees is built, what its numbers rest on and what is not known of it. With the "
+    "numbers of the model the lines of its intermediate bed are thinner than those of the "
+    "two other beds: that was chosen for the pictures and measured in no retina. A lumen "
+    "that is thinner than the distance of the sample lines of the truth in depth can pass "
+    "between them (`pieces_without_a_line` of `scenes.parquet` counts the pieces that no "
+    "line meets)."
 )
 READ_UNDER_ANOTHER_PRESET = (
     "How pictures of such networks stand beside published ones was looked at under another "
@@ -6578,33 +6578,34 @@ READ_UNDER_ANOTHER_PRESET = (
 BESIDE_PUBLISHED_PICTURES = (
     "The numbers of `plex_3mm_matched` and those of the side trees were chosen together so "
     "that pictures of 3 mm at the fovea come near published pictures of healthy eyes, five "
-    "of the superficial and four of the deep slab, from five articles. That likeness is "
-    "what they were chosen for, and proves nothing about other pictures. Readers who did "
-    "not know which was which said of pictures side by side whether each is "
-    "published or simulated; they were AI vision models, not graders and not "
-    "ophthalmologists. The last of these tests were of nine eyes (nominal scans, resized as "
-    "the printed pictures were), picked so that the dark middle of their deep slab is as "
-    "large as in those pictures, as about one eye in five has it; the camera was set on "
-    "scans of the same eyes. A single picture of the model among the four published ones was "
-    "held the least real of the five by 3 of 16 readers in the superficial slab and by 4 of "
-    "16 in the deep one, where chance gives 3.2. Eight pictures of an earlier version beside "
-    "the four were told from them nearly every time, and nobody has seen several of the "
-    "present numbers beside such pictures. Asked how the finest vessels of a superficial "
-    "picture look, from 1, a web, to 7, small arteries and veins, nine other readers gave the "
-    "version before this one, which has the same fine vessels, 4.8 and published pictures "
-    "5.1. What readers name against a superficial one: a rim of the dark middle that is "
-    "nearly round and smooth; a fine net that is equally fine and bright everywhere, in "
-    "strokes side by side; vessels of middle width that keep one width and close loops; a "
-    "grain of the dark middle that is as strong at its rim as in its middle; and larger "
-    "vessels that come from all sides. Above and below the fovea the larger vessels of the "
-    "model run straight towards it, where those of real eyes sweep in from the side of the "
-    "disc. Against a deep one: lines of one width and one brightness; a smooth rim with the "
-    "bare ends of lines; places where vessels gather like a star; an even grain of the dark "
-    "middle up to its rim; and a black ground between the lines. This says nothing of fields "
-    "away from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
-    "blind test "
-    "(in the repository of the package, `docs/validation.md`, section 7.9, has the pictures "
-    "and the numbers)."
+    "of the superficial and four of the deep slab, from five articles. That likeness is what "
+    "they were chosen for, and proves nothing about other pictures. Readers who did not know "
+    "which was which said of pictures side by side whether each is published or simulated; "
+    "they were AI vision models, not graders and not ophthalmologists. The last of these "
+    "tests were of nine eyes (nominal scans, resized as the printed pictures were), picked "
+    "so that the dark middle of their deep slab is as large as in those pictures, as about "
+    "one eye in five has it; the camera was set on scans of the same eyes. A single picture "
+    "of the model among the four published ones was held the least real of the five by 3 of "
+    "16 readers in the superficial slab and by 4 of 16 in the deep one, where chance gives "
+    "3.2; the deep pictures had the superficial vessels of an earlier version. Eight "
+    "pictures of an earlier version beside the four were told from them nearly every time, "
+    "and nobody has seen several of the present numbers beside such pictures. Asked how the "
+    "finest vessels of a superficial picture look, from 1, a web, to 7, small arteries and "
+    "veins, nine other readers gave 4.8 to pictures of the model that differ from the "
+    "present ones in the rim of the dark middle alone, and 5.1 to published pictures; nobody "
+    "was asked this of the present ones. What readers name against a superficial one: a rim "
+    "of the dark middle that is nearly round and smooth (most of them saw versions before "
+    "this one, which has corners there); a fine net that is equally fine and bright "
+    "everywhere, in strokes side by side; vessels of middle width that keep one width and "
+    "close loops; a grain of the dark middle that is as strong at its rim as in its middle; "
+    "and larger vessels that come from all sides. Above and below the fovea the larger "
+    "vessels of the model run straight towards it, where those of real eyes sweep in from "
+    "the side of the disc. Against a deep one: lines of one width and one brightness; a "
+    "smooth rim with the bare ends of lines; places where vessels gather like a star; an "
+    "even grain of the dark middle up to its rim; and a black ground between the lines. This "
+    "says nothing of fields away from the fovea or of fields of 6 mm, and no human grader "
+    "has seen such pictures in a blind test (in the repository of the package, "
+    "`docs/validation.md`, section 7.9, has the pictures and the numbers)."
 )
 # Words by which that paragraph is known where it stands and missed where it does not.
 OF_THE_PUBLISHED_PICTURES = "come near published pictures of healthy eyes"
@@ -6725,8 +6726,8 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
             "not ophthalmologists."
         ),
         "of nine eyes": (
-            "are of nine eyes (the seeds 197, 198, 201, 203, 205, 206, 207, 212 and 215), built "
-            "and scanned by the package"
+            "are of nine eyes (the seeds 197, 198, 201, 203, 205, 206, 207, 212 and 215), "
+            "built and scanned by the package"
         ),
         "nominal scans": "both slabs of one nominal scan for an eye",
         "resized as the printed pictures were": (
@@ -6745,32 +6746,41 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
         ),
         "A single picture of the model among the four published ones was held the least real of "
         "the five by 3 of 16 readers in the superficial slab": (
-            "| superficial | as they are now | 16 | 3 | 14 |"
+            "| superficial, S6: as it is now | 16 | 3 | 14 |"
         ),
-        "and by 4 of 16 in the deep one": "| deep | as they are now | 16 | 4 | 5 |",
+        "and by 4 of 16 in the deep one": (
+            "| deep, D3: as it is now, but for the superficial vessels | 16 | 4 | 5 |"
+        ),
+        "the deep pictures had the superficial vessels of an earlier version": (
+            "The pictures of D3 were made with the superficial vessels of S4."
+        ),
         "where chance gives 3.2": "Chance gives 3.2 of 16",
         "Eight pictures of an earlier version beside the four were told from them nearly every "
         "time": (
-            "So several pictures of the model beside four published ones were told from them in "
-            "every test, and in the last one of the superficial slab nearly every time."
+            "So several pictures of the model beside four published ones were told from them "
+            "in every test, and in the last one of the superficial slab nearly every time."
         ),
         "nobody has seen several of the present numbers beside such pictures": (
             "Nobody has seen several pictures of the numbers as they are now beside the "
             "published ones."
         ),
         "Asked how the finest vessels of a superficial picture look, from 1, a web, to 7, small "
-        "arteries and veins, nine other readers gave the version before this one": (
+        "arteries and veins, nine other readers gave 4.8 to pictures of the model": (
             "| 9 | 1.1 | 4.0 | 4.8 | 5.1 |"
         ),
-        "which has the same fine vessels, 4.8 and published pictures 5.1": (
-            "The numbers of now have the lines and the trees of the last version but one"
+        "that differ from the present ones in the rim of the dark middle alone": (
+            "S6 is S5 with another rim"
         ),
+        "nobody was asked this of the present ones": "nobody was asked this of it",
         "the larger vessels of the model run straight towards it": (
             "those of the model stand upright in the mean"
         ),
         "where those of real eyes sweep in from the side of the disc": (
             "The expert masks of the 15 healthy eyes of HRF (section 1) have the same lean, "
             "towards the side of the disc"
+        ),
+        "most of them saw versions before this one, which has corners there": (
+            "The rim of S6 has the corners"
         ),
         "This says nothing of fields away from the fovea": (
             "nothing about fields away from the fovea"
@@ -6804,7 +6814,7 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
                 "the grain of the dark middle (four, six): equally strong up to the rim"
             ),
             "larger vessels that come from all sides": (
-                "larger vessels that come from all four sides (four, six)"
+                "larger vessels that come from all four sides (two, six)"
             ),
         },
         {
@@ -7307,10 +7317,10 @@ def test_a_data_set_of_given_networks_says_which_were_built_with_side_trees(
     assert read_json(old / "dataset.json")["networks"]["scenes_with_side_trees"] == 1
     of_old = (old / "README.md").read_text(encoding="utf-8")
     assert (
-        "A piece of a side tree is an arteriole or a venule of the "
-        "superficial bed with the `kind` of its tree. So it is in "
-        "`lumen_artery` or in `lumen_vein`, in `calibre`, and on the centre lines as an "
-        "artery or a vein. A piece of a crown is a venule of the deep bed, and is in the same "
+        "A piece of a side tree is an arteriole or a venule of the superficial bed with the "
+        "`kind` of its tree. So it is in `lumen_artery` or in `lumen_vein`, in `calibre`, "
+        "and on the centre lines as an artery or a vein. A piece of a crown is a venule of "
+        "the deep bed, and is in the same "
         f"labels as a vein. {ONLY_WHAT_IS_LAID_BETWEEN} {NO_RULE_OF_A_LABEL}"
         in sentences(section(of_old, "The labels"))
     )

@@ -1705,7 +1705,9 @@ def test_the_side_trees_are_grown_on_the_drawn_vessels_over_the_whole_fine_mesh(
     A tree node may stand on the fine mesh less ``fine_inset``, outside the declared outline
     and farther than 1.05 disc radii from the centre of the disc. The little fine mesh holds
     no disc, so that rule is held on the forest of the whole eye, which stands on the fine
-    mesh, outside the zone and off the nerve head, and comes near to each of the three."""
+    mesh, outside the zone and off the nerve head. It comes near to the edge of the mesh and
+    to the nerve head, and to the zone as near as the line at which vessels arrive,
+    ``side_tree_ring_farther`` outside its declared outline."""
     (given,) = little.asked["grow"]
     build, (axis_x, axis_y) = little.build, LITTLE_MESH
     box = (-axis_x, axis_x, -axis_y, axis_y)
@@ -2470,9 +2472,9 @@ def test_a_field_of_whose_beds_no_line_stands_is_a_field(
 ) -> None:
     """With numbers that leave out every line the three beds have none, and the intermediate one
     not a node; nor does a fine capillary cross what a bed without a line leaves open, though
-    the gaps of the deep bed are crossed by default. That is no error of a build: the field
-    has its side trees, its terminal ring, its crowns and the vessels between what stands, and
-    is a network of the format."""
+    the gaps of the deep bed are crossed by default. That is no error of a build: it has its
+    side trees, its terminal ring and its crowns, and what lies of them on a way from an
+    artery to a vein is a network of the format."""
     plan = copy.copy(little.build.plan)
     plan.params = {
         **plan.params,
@@ -2485,6 +2487,8 @@ def test_a_field_of_whose_beds_no_line_stands_is_a_field(
     for bed in build.beds.values():
         assert bed.bed.counts["left_out"] > 0 and bed.bed.counts["nodes_of_lines"] == 0
         assert bed.bed.of_place.all()
+    trees = build.side_trees
+    assert trees.record["pieces"] > 100 and trees.of_beds["crowns"]["nodes"] > 100
     roles = set(build.result[1]["role"].tolist())
     assert RING in roles and roles & {ARTERIOLE, VENULE}
 

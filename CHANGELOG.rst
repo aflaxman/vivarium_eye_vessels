@@ -105,8 +105,8 @@
      two deeper beds are longer along the horizontal through the fovea than along the
      vertical. The terminal ring lies on the line at which the vessels arrive and has gaps
      (``ring_lumen`` is new). That line runs taut from one vessel to the next
-     (``side_tree_rim_taut``), so that the dark middle has a corner at each and nearly
-     straight sides, as that of published pictures of the superficial slab
+     (``side_tree_rim_taut``), so that the dark middle has a corner at each, as that of
+     published pictures of the superficial slab, and nearly straight sides
    - **Parameters.** The beds have 425 (543 numbers), 109 of them ``side_tree_*``, 68
      ``line_*``, two of the lumens of the superficial bed in lines, which go up and down
      from place to place (``superficial_patch_*``), 54 of the two deeper beds in lines
@@ -190,23 +190,25 @@
      the run left both bounds as they are. A noise zone without thickness goes to a slab by
      the depths at the place where no rule says which of two surfaces is the inner one (13.5)
    - **The truth in depth of a field with side trees** misses no thin vessel to speak of: of
-     the 150,000 to 197,000 pieces of a field of 3 mm 0 to 15 are met by no sample line, and
-     0.06 to 0.14 % of the voxels on the centre lines have no lumen (eight eyes; 13.7)
+     the 150,000 to 197,000 pieces that a field of 3 mm had when this was counted 0 to 15 are
+     met by no sample line, and 0.06 to 0.14 % of the voxels on the centre lines have no lumen
+     (eight eyes; 13.7)
    - **What was read on the pictures**, outside the package (``docs/validation.md``, 7.9),
      by readers that were AI vision models, on nine eyes whose dark middle is as large in
      the deep slab as in those pictures, as about one eye in five has it: a single picture
      of the model among four published ones was held the least real of the five by 3 of 16
-     readers in the superficial slab and by 4 of 16 in the deep one, where chance gives 3.2;
-     with the numbers that the package had before, by 4 of 16 (and a tie) and by 7 of 8.
-     Eight pictures of an earlier version beside the four were told from them nearly every
-     time, and nobody has seen several of the present numbers beside such pictures. Nine
-     other readers marked how the finest vessels of a superficial picture look to them, from
-     1, a web, to 7, small arteries and veins: 1.1 for beds without side trees, 4.8 for a
-     version with the same lines and trees as this one, and 5.1 for published pictures. What
-     differs is listed there, with the numbers of the pictures; above and below the fovea the
-     larger vessels run straight towards it, where those of real eyes sweep in from the side
-     of the disc. The camera was set on scans of the same nine eyes, so that is no result on
-     unseen ones. No human grader has seen the pictures in a blind test
+     readers in the superficial slab and by 4 of 16 in the deep one, whose pictures had the
+     superficial vessels of an earlier version, where chance gives 3.2; with the numbers
+     that the package had before, by 4 of 16 (and a tie) and by 7 of 8. Eight pictures of an
+     earlier version beside the four were told from them nearly every time, and nobody has
+     seen several of the present numbers beside such pictures. Nine other readers marked how
+     the finest vessels of a superficial picture look to them, from 1, a web, to 7, small
+     arteries and veins: 1.1 for beds without side trees, 4.8 for a version with the same
+     lines and trees as this one, and 5.1 for published pictures. What differs is listed
+     there, with the numbers of the pictures; above and below the fovea the larger vessels
+     run straight towards it, where those of real eyes sweep in from the side of the disc.
+     The camera was set on scans of the same nine eyes, so that is no result on unseen ones.
+     No human grader has seen the pictures in a blind test
    - **Mended in such a field**: a line stands on the wall at which it was
      cut, and what goes on from an end or ties a line is laid only where it
      crosses no piece that stands. The zone beside an artery that a grown
@@ -3261,32 +3263,27 @@
      by a third). An 8 um vessel is
      below half a pixel at fundus scale, so the HRF comparison does not
      see them except through what they do to the arterioles
-   - **Coupling, learned the hard way.** With the bed in, the macula's
-     arterioles thinned to a third (spec seed: 1361 -> 374 arteriole-scale
-     particles within 2.7 mm of the fovea) and the fundus-visible macular
-     clear radius grew to 1.0 mm, because the rest of the model treated
-     capillaries as vessels like any other. Three more hooks say what a
-     capillary is not: it does not perfuse a PerfusionDemand site (a
-     capillary carries blood only when an arteriole feeds it, so the coarse
-     lattice keeps recruiting arterioles into tissue the bed has reached;
-     ``perfusion_demand.min_radius``), it does not fence out an arteriole
-     tip (FrozenRepulsion ignores frozen capillaries for wider tips), and
-     it does not count as crowding at a PathSplitter branch point, and a
-     precapillary tip does not end in it (PathAnastomosis fuses only
-     capillary tips onto capillaries). The bed is also kept out of the
-     FlowRemodeler's solve (``flow_remodeler.capillary_radius``): confined
-     to the macula it was a local sink that stole flow from every other
-     branch -- arteriole pruning rose a quarter and on seed 7 an arcade
-     curled around the macula and closed on itself, leaving a 1.75 mm
-     void. The bed regresses its own dead ends instead (a stopped sprout
-     that closed no loop unwinds after 2.5 days, tip first). Junction
-     statistics compared against fundus references skip capillary sprouts,
-     as a fundus does (``metrics.CAPILLARY_RADIUS_UNITS``). Two more couplings surfaced on the seed set: the arteriole
-     trees' re-sprouting (the tip floor in PathSplitter and the wave's
-     stall response) picked frozen capillaries as walls to sprout from,
-     and the bed's churn through the shared particle pool made the
-     splitter skip split rounds -- capillary walls are now excluded and
-     the bed tops the pool up ahead of both consumers
+   - **Coupling, learned the hard way.** With the bed in, the macula's arterioles thinned to
+     a third (spec seed: 1361 -> 374 arteriole-scale particles within 2.7 mm of the fovea)
+     and the fundus-visible macular clear radius grew to 1.0 mm, because the rest of the
+     model treated capillaries as vessels like any other. Three more hooks say what a
+     capillary is not: it does not perfuse a PerfusionDemand site (a capillary carries blood
+     only when an arteriole feeds it, so the coarse lattice keeps recruiting arterioles into
+     tissue the bed has reached; ``perfusion_demand.min_radius``), it does not fence out an
+     arteriole tip (FrozenRepulsion ignores frozen capillaries for wider tips), and it does
+     not count as crowding at a PathSplitter branch point, and a precapillary tip does not
+     end in it (PathAnastomosis fuses only capillary tips onto capillaries). The bed is also
+     kept out of the FlowRemodeler's solve (``flow_remodeler.capillary_radius``): confined
+     to the macula it was a local sink that stole flow from every other branch -- arteriole
+     pruning rose a quarter and on seed 7 an arcade curled around the macula and closed on
+     itself, leaving a 1.75 mm void. The bed regresses its own dead ends instead (a stopped
+     sprout that closed no loop unwinds after 2.5 days, tip first). Junction statistics
+     compared against fundus references skip capillary sprouts, as a fundus does
+     (``metrics.CAPILLARY_RADIUS_UNITS``). Two more couplings surfaced on the seed set: the
+     arteriole trees' re-sprouting (the tip floor in PathSplitter and the wave's stall
+     response) picked frozen capillaries as walls to sprout from, and the bed's churn
+     through the shared particle pool made the splitter skip split rounds -- capillary walls
+     are now excluded and the bed tops the pool up ahead of both consumers
    - **Results.** The bed meets the capillary-scale targets on every
      seed: intervessel distance 66-71 um (ROSE 79 +/- 20) and skeleton
      density 9.7-10.7 mm/mm2 (9.3 +/- 2.4) in the OCTA window, with a

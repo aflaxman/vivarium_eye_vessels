@@ -1245,15 +1245,15 @@ section 2), and not an image. The README of a dataset says what else they are no
 - **A photograph.** The package produces vessel networks, and through its validation harness the
   mask an expert would have drawn of one; it does not synthesise a fundus image. The masks of a
   dataset ([section 8](#8-outputs)) are the network at the resolution of a field of view, clean
-  and binary: they are no image of an angiography or of any other device. The network of a
-  field with its capillary beds is geometry as well. A model of an OCT angiography
-  instrument, which is under construction, pictures such a network
-  ([section 13](#13-the-octa-instrument-as-far-as-it-is-built)). One of its seven presets was
-  set, together with the side trees and the lines of 12.15, so that its pictures come near to
-  published ones; what that gave, by measures and by readers that are AI vision models, is in
+  and binary: they are no image of an angiography or of any other device. The network of a field
+  with its capillary beds is geometry as well. A model of an OCT angiography instrument, which is
+  under construction, pictures such a network ([section
+  13](#13-the-octa-instrument-as-far-as-it-is-built)). One of its eight presets was set, together
+  with the side trees and the lines of 12.15, so that its pictures come near to published ones;
+  what that gave, by measures and by readers that are AI vision models, is in
   [validation.md](validation.md), section 7.9, and what its pictures have beside the scans of a
-  public set in section 7.10 there. No preset is fitted on a set of scans, and no human
-  grader has seen a picture in a blind test.
+  public set in section 7.10 there. Another one was fitted on the medians of those scans (section
+  7.11 there) and not held against others. No human grader has seen a picture in a blind test.
 - **A calibrated clock.** See section 3.
 
 ## 10. Known differences from real eyes
@@ -1378,15 +1378,19 @@ in lines (12.15), and what is known of the two rests on different things.
 **With side trees and lines** few of the quantities of [validation.md](validation.md), section
 3.9, were read on a network, and on two eyes only (12.15). Their numbers were chosen against
 pictures of 3 mm at the fovea under the preset `plex_3mm_matched`, beside published ones, five of
-the superficial and four of the deep slab. In the last tests eight readers of each slab, AI vision
-models, saw four scans of nine eyes on which these numbers were not chosen beside the four
-published pictures, drawn as the package draws them but without a blink, a shadow, a defocus or a
-tilt (section 7.9 there). They called 21 of 32 pictures of the model real and 16 of 32 published
-ones in the superficial slab, and 20 and 16 of 32 in the deep one: they did not know which kind is
-the real one. They told the two kinds apart all the same, as often under the wrong names as under
-the right ones: by 0.70 and 0.77 on a scale on which readers who guess give about 0.35 and a
-sorting without a miss gives 1. Nominal scans, which all have one look, had given the model away:
-of the deep slab readers had called 1 of 32 real and 30 of 32 published ones.
+the superficial and four of the deep slab. In the last tests under that preset eight readers of
+each slab, AI vision models, saw four scans of nine eyes on which these numbers were not chosen
+beside the four published pictures, drawn as the package draws them but without a blink, a shadow,
+a defocus or a tilt (section 7.9 there). They called 21 of 32 pictures of the model real and 16 of
+32 published ones in the superficial slab, and 20 and 16 of 32 in the deep one: they did not know
+which kind is the real one. They told the two kinds apart all the same, as often under the wrong
+names as under the right ones: by 0.70 and 0.77 on a scale on which readers who guess give about
+0.35 and a sorting without a miss gives 1. Nominal scans, which all have one look, had given the
+model away: of the deep slab readers had called 1 of 32 real and 30 of 32 published ones. Under
+`plex_3mm_export`, which has the softer look of the pictures that a device saves, eight new
+readers of each slab told the two kinds apart without a miss: they called 24 of 32 superficial
+scans of the model real and 8 of 32 published pictures, and of the deep ones 0 and 32 of 32
+(section 7.11 there).
 
 What they name against a superficial picture of the model: larger vessels with a kink where a
 branch leaves, which come in towards the fovea at even distances from three or four sides, where
@@ -1609,17 +1613,17 @@ in a process of its own.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (5,910 tests) takes about an hour, run as the three processes that the README
-names, one after the other on four cores that other jobs share. It has not been timed whole
-since it got the tests of the side trees, crowns and lines of 12.15 as they are now and those of
-the forms of a preset (13.5). Before, with 4,843 tests and the data of every test cached, the
-three took 21, 7 and 21 minutes. Since then the 2,287 tests of the OCTA instrument and its
-measures took 32 minutes in one run beside other jobs, five of them the test that writes the
-scene of a grown eye at the largest pattern of a data set (13.11), and the four files of the side
-trees, of the crowns, of the lines and of the fields with them 14 minutes. Where the machine is
-less busy it is faster. What a scene, a scan, its labels and the truth in depth of a scene cost
-in the OCTA instrument is in [section 13.11](#1311-what-a-scene-a-scan-and-its-labels-cost).
+minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes. The
+test suite (5,959 tests) takes about an hour, run as the three processes that the README names,
+one after the other on four cores that other jobs share. It has not been timed whole since it got
+the tests of the side trees, crowns and lines of 12.15 as they are now and those of the forms of a
+preset (13.5). Before, with 4,843 tests and the data of every test cached, the three took 21, 7
+and 21 minutes. Since then the 2,336 tests of the OCTA instrument and its measures took 38 minutes
+in one run beside other jobs, six of them the test that writes the scene of a grown eye at the
+largest pattern of a data set (13.11), and the four files of the side trees, of the crowns, of the
+lines and of the fields with them 14 minutes. Where the machine is less busy it is faster. What a
+scene, a scan, its labels and the truth in depth of a scene cost in the OCTA instrument is in
+[section 13.11](#1311-what-a-scene-a-scan-and-its-labels-cost).
 
 ## 12. Depth and capillary beds
 
@@ -4461,38 +4465,40 @@ stands in section 10.
 ## 13. The OCTA instrument, as far as it is built
 
 **The instrument is under construction, and this section does not say how real a picture of it
-looks**; what was tested of that, for one preset and one kind of field, is in
-[validation.md](validation.md), section 7.9. An OCT angiography (OCTA) device scans the retina,
-finds the places where blood moves, and exports one en face picture for each slab of the retina
-that its software cuts out. `src/vivarium_eye_vessels/octa/` models what such a device makes of
-the vessels of one field of one eye. It takes those vessels as a **network**: nodes and straight
-pieces with a depth for every node, in the exchange format of `retina/interchange.py`, with the
-surfaces between the layers of that retina. The package makes such a network of a field of an eye
-([section 12](#12-depth-and-capillary-beds)), and the command `octa_dataset` grows the eyes of the
-scenes for which it is given no network, builds their fields and scans them (13.8). The instrument
-was built and is tested on other networks: networks made by hand (the tests build them, and the
-bench of `vnv/octa_measures.py` has straight vessels) and test networks that are not part of the
-repository ([validation.md](validation.md), section 7). Every one of them stood in for the network
-of an eye, and nothing that was found on one is a result about eyes of the model. Of eyes of the
-model three tests render a field each. One renders a small field, an eye of a coarse plexus on a
-pattern of 100 A-scans over 1 mm, and measures nothing of its pictures but that there are
-pictures; a second renders that field of the eye with side trees and holds where the labels of
+looks**; what was tested of that, for two presets and one kind of field, is in
+[validation.md](validation.md), sections 7.9 and 7.11. An OCT angiography (OCTA) device scans the
+retina, finds the places where blood moves, and exports one en face picture for each slab of the
+retina that its software cuts out. `src/vivarium_eye_vessels/octa/` models what such a device
+makes of the vessels of one field of one eye. It takes those vessels as a **network**: nodes and
+straight pieces with a depth for every node, in the exchange format of `retina/interchange.py`,
+with the surfaces between the layers of that retina. The package makes such a network of a field
+of an eye ([section 12](#12-depth-and-capillary-beds)), and the command `octa_dataset` grows the
+eyes of the scenes for which it is given no network, builds their fields and scans them (13.8).
+The instrument was built and is tested on other networks: networks made by hand (the tests build
+them, and the bench of `vnv/octa_measures.py` has straight vessels) and test networks that are not
+part of the repository ([validation.md](validation.md), section 7). Every one of them stood in for
+the network of an eye, and nothing that was found on one is a result about eyes of the model. Of
+eyes of the model three tests render a field each. One renders a small field, an eye of a coarse
+plexus on a pattern of 100 A-scans over 1 mm, and measures nothing of its pictures but that there
+are pictures; a second renders that field of the eye with side trees and holds where the labels of
 arteries and of veins of its scan lie, which is no reading of a picture (13.8); the third writes
 the data set of the nerve head of eye 2003 at the largest pattern that a data set takes (13.8), as
 the command does and in a process of its own, and holds the memory of that run and nothing of its
-pictures. Pictures of eyes of the model have been held against real ones three times, by scripts
+pictures. Pictures of eyes of the model have been held against real ones four times, by scripts
 outside the package. Twice nothing was fitted: 24 nominal scans of eight eyes without side trees
 under `plex_3mm` as it stands, in a field of 3 mm at the fovea, against 79 real scans of one set
 of one device and one site ([validation.md](validation.md), section 7.8, has it row by row); and
 by the same rows as many scans of eight eyes with side trees, under `plex_3mm` and under
-`plex_3mm_matched` (section 7.10 there). The other time the numbers were chosen for likeness: the
-preset `plex_3mm_matched` was set together with the side trees and the lines of 12.15 on the
-published pictures of five articles, 3 mm at the fovea: on five of the superficial slab, and later
-on four of the deep slab (13.3); after either readers, AI vision models, were asked to tell the
-two kinds apart (section 7.9 there). No command and no test of the package repeats any of it. No
-component and no model specification reads the instrument, and it changes nothing that sections 1
-to 12 describe: no module of the eye or of its beds imports it, and the pins of the eye of seed 11
-and of the capillary model are the same whether or not it is used.
+`plex_3mm_matched` (section 7.10 there). Once the numbers were chosen for likeness: the preset
+`plex_3mm_matched` was set together with the side trees and the lines of 12.15 on the published
+pictures of five articles, 3 mm at the fovea: on five of the superficial slab, and later on four
+of the deep slab (13.3); after either readers, AI vision models, were asked to tell the two kinds
+apart (section 7.9 there). And once twenty eyes with side trees were read by the rows of 7.8 under
+`plex_3mm_export`, whose look had been fitted on the medians of those 79 scans, and scans of nine
+of them were shown to readers (section 7.11 there). No command and no test of the package repeats
+any of it. No component and no model specification reads the instrument, and it changes nothing
+that sections 1 to 12 describe: no module of the eye or of its beds imports it, and the pins of
+the eye of seed 11 and of the capillary model are the same whether or not it is used.
 
 **What this section gives of fields with side trees**, of their scenes, scans, labels and
 pictures and of what they cost, was measured on an earlier state of them where nothing else is
@@ -4514,7 +4520,7 @@ fields as they are.
 
 | Module | What it gives | State |
 |---|---|---|
-| `octa/presets.py`, `octa/presets_noncommercial.py` | a device, its scan pattern and its export software as numbers, with the source of each (13.3) | seven presets; one, `plex_3mm_matched`, was matched to published pictures of five articles together with the vessels of 12.15, and none is fitted on a set of scans; three carry a notice of their own |
+| `octa/presets.py`, `octa/presets_noncommercial.py` | a device, its scan pattern and its export software as numbers, with the source of each (13.3) | eight presets; one, `plex_3mm_matched`, was matched to published pictures of five articles together with the vessels of 12.15, and one, `plex_3mm_export`, was fitted with these vessels on the medians of 79 scans of one device; the others are not fitted; three carry a notice of their own |
 | `octa/surfaces.py` | the surfaces between the layers of a retina, and the bounds of a slab (13.2) | built |
 | `octa/raster.py` | the lumen of every vessel on a fine grid, depth cell by depth cell (13.4) | built |
 | `octa/scene.py` | all of a picture that does not depend on a single scan (13.4) | built |
@@ -4539,19 +4545,20 @@ which vessel, drawn from the network as tubes in space (13.12). **What is not th
 - **a picture in depth.** The truth in depth is geometry. The instrument makes en face pictures
   of slabs and no volume of signal: no file of a data set holds what a device would show at a
   voxel (13.10, 13.12);
-- **a fit of the presets.** Every number of a preset is published, derived, assumed or a start
-  value, or, in `plex_3mm_matched`, a setting of a search on the published pictures of five
-  articles, as its entry in `EVIDENCE` says (13.3). The start values come from fits and
+- **a fit of the presets**, but for one. Every number of the others is published, derived, assumed
+  or a start value, or, in `plex_3mm_matched`, a setting of a search on the published pictures of
+  five articles, as its entry in `EVIDENCE` says (13.3). The numbers of the look of
+  `plex_3mm_export` are fitted on the medians of 79 scans. The start values come from fits and
   experiments with earlier forms of the chain, and what they give in this chain has been
   measured only where this section and [validation.md](validation.md), section 7, say so. No
   preset is fitted on scans of its device and then held against others;
 - **a calibration of the labels.** The five rules by which a label imitates the graders of a
   public label set are start values, and the cut of the large-vessel label has not been set for
   pictures of this chain (13.7);
-- **a report** that holds rendered pictures against real ones, number by number, and a blind
-  test with human graders. The three readings of pictures of eyes of the model
-  ([validation.md](validation.md), sections 7.8 to 7.10) were made outside the package, no
-  command of it repeats them, and they are not that report;
+- **a report** that holds rendered pictures against real ones, number by number, and a blind test
+  with human graders. The four readings of pictures of eyes of the model
+  ([validation.md](validation.md), sections 7.8 to 7.11) were made outside the package, no command
+  of it repeats them, and they are not that report;
 - **a truth in depth that was held against a real volume.** That of eyes of the model was
   measured once, in eight scenes of the eyes 2001 to 2008, built without side trees, that one run
   wrote on one machine: its sizes and seconds, its reach in depth, its crossings and the faults
@@ -4622,16 +4629,16 @@ that the roles of the description do not have. Columns and keys that it does not
 ignored. Nothing is changed, and next to nothing is allocated: a network of 400,000 pieces is
 decided with less than 50 MB, which a test holds.
 
-A network holds a piece when the middle of the piece lies in its field and margin. The
-instrument reads a network beyond the field of a preset: the fine grid of a scene reaches eight
-A-scans beyond the field (13.4), and a lumen that reaches into that grid from just outside has
-to be in the tables. `border_um(preset)` is that distance, eight A-scans and three sigmas of the
-beam: 86 um (`triton_3mm`), 90 (`angiovue_3mm`), 91 (`plex_3mm`), 107 (`plex_6mm`), 131
-(`angiovue_6mm_hd`) and 161 um (`triton_6mm`). `plex_3mm_matched` has a beam of its own (13.3):
-its border is that of `plex_3mm` with three sigmas of this beam in the place of those of the
-other. `build_scene` raises for a field that does not lie in the field and margin of its network
-with this border, so that a field outside a network cannot give a picture of nothing without a
-word.
+A network holds a piece when the middle of the piece lies in its field and margin. The instrument
+reads a network beyond the field of a preset: the fine grid of a scene reaches eight A-scans
+beyond the field (13.4), and a lumen that reaches into that grid from just outside has to be in
+the tables. `border_um(preset)` is that distance, eight A-scans and three sigmas of the beam: 86
+um (`triton_3mm`), 90 (`angiovue_3mm`), 91 (`plex_3mm`), 107 (`plex_6mm`), 131 (`angiovue_6mm_hd`)
+and 161 um (`triton_6mm`). `plex_3mm_matched` and `plex_3mm_export` have a beam of their own each
+(13.3): the border is that of `plex_3mm` with three sigmas of this beam in the place of those of
+the other. `build_scene` raises for a field that does not lie in the field and margin of its
+network with this border, so that a field outside a network cannot give a picture of nothing
+without a word.
 
 A scene keeps a copy of the description of its network (`Scene.meta`), from which the record of
 every shot takes the seed, the landmarks and the traits of the eye. The copy cannot be written
@@ -4645,28 +4652,27 @@ places in um below the inner limiting membrane of the layer model. `SURFACES` na
 |---|---|---|
 | `ILM` | the inner surface: the inner limiting membrane of the layer model (depth 0), and above it where a wide vessel rises out of a thin retina | the top of every slab that begins at the inner surface; the top of the depth axis; the Zeiss rule |
 | `NFL_GCL`, `GCL_IPL` | borders of the inner layers | nothing in the chain |
-| `IPL_INL` | border of inner plexiform and inner nuclear layer | the slabs of AngioVue and Triton; in `plex_3mm_matched` the bottom of the superficial slab and of the inner noise zone |
+| `IPL_INL` | border of inner plexiform and inner nuclear layer | the slabs of AngioVue and Triton |
 | `INL_OPL` | border of inner nuclear and outer plexiform layer | nothing in the chain: no slab and no noise zone of a preset is cut at it |
 | `OPL_ONL` | border of outer plexiform and outer nuclear layer | the slabs of AngioVue and Triton; the bottom of the depth axis |
 | `HFL_ONL`, `ELM`, `EZ` | Henle's fibres against the outer nuclear layer, the external limiting membrane, the ellipsoid zone | nothing in the chain |
 | `RPE` | the surface that a device fits to the pigment epithelium | the Zeiss rule; the slab `retina` of PLEX Elite |
 | `BM` | Bruch's membrane | nothing in the chain |
 | `ZEISS_OPL` | `RPE` less 110 um | the slabs of PLEX Elite |
-| `ZEISS_IPL` | below `ILM` by 0.7 of the thickness from `ILM` to `ZEISS_OPL` | the slabs of PLEX Elite; in `plex_3mm_matched` the top of the deep slab and of the outer noise zone alone |
+| `ZEISS_IPL` | below `ILM` by 0.7 of the thickness from `ILM` to `ZEISS_OPL` | the slabs of PLEX Elite; in `plex_3mm_matched` and `plex_3mm_export` these end and begin 16 um above it |
 
-**The two surfaces of the Zeiss rule** follow from two surfaces of a layer file. `ZEISS_OPL`
-lies 110 um above `RPE`, and `ZEISS_IPL` lies below the inner surface by 0.7 of the thickness
-from the inner surface to `ZEISS_OPL`: `ILM` + 0.7 (`ZEISS_OPL` - `ILM`), wherever the inner
-surface lies. The layer grid of a field that the package builds has its inner surface at depth
-0 at every point (a test of the fields holds that), and there `ZEISS_IPL` is 0.7 of the depth
-of `ZEISS_OPL`, which is what it was while the share was counted from depth 0: to the last
-bit, at the points of a grid and between them, and with it the bounds of every slab and of
-every noise zone of the three PLEX Elite presets, which a test holds on the layer grids of two
-eyes of the layer model. So the count from the inner surface moves no slab and no picture of a
-network that the package builds. Where an inner surface lies above depth 0, as the format
-allows where a wide vessel rises out of a thin retina (12.4), the cut lies higher than 0.7 of
-the depth of `ZEISS_OPL` by three tenths of that rise. Where the rule comes from, and what is
-not established of it, is in 13.3.
+**The two surfaces of the Zeiss rule** follow from two surfaces of a layer file. `ZEISS_OPL` lies
+110 um above `RPE`, and `ZEISS_IPL` lies below the inner surface by 0.7 of the thickness from the
+inner surface to `ZEISS_OPL`: `ILM` + 0.7 (`ZEISS_OPL` - `ILM`), wherever the inner surface lies.
+The layer grid of a field that the package builds has its inner surface at depth 0 at every point
+(a test of the fields holds that), and there `ZEISS_IPL` is 0.7 of the depth of `ZEISS_OPL`, which
+is what it was while the share was counted from depth 0: to the last bit, at the points of a grid
+and between them, and with it the bounds of every slab and of every noise zone of the four PLEX
+Elite presets, which a test holds on the layer grids of two eyes of the layer model. So the count
+from the inner surface moves no slab and no picture of a network that the package builds. Where an
+inner surface lies above depth 0, as the format allows where a wide vessel rises out of a thin
+retina (12.4), the cut lies higher than 0.7 of the depth of `ZEISS_OPL` by three tenths of that
+rise. Where the rule comes from, and what is not established of it, is in 13.3.
 
 `from_layer_grid(grid)` takes the arrays of the layer file of a network (`PREFIX_layers.npz`:
 the coordinates `x` and `y` of a grid over field and margin and the eleven surfaces in mm). At a
@@ -4712,12 +4718,13 @@ have been measured again on networks of the capillary model of the package.
 
 ### 13.3 The presets (`presets.py`, `presets_noncommercial.py`)
 
-`PRESETS` holds seven, in a fixed order. Each is a frozen record of 42 fields: 32 in the order of
+`PRESETS` holds eight, in a fixed order. Each is a frozen record of 42 fields: 32 in the order of
 the chain, and last ten forms that are off unless a preset has them, the gaps of thin vessels,
 eight of a slab from which the device removes projections and the speckle of a slab below the
 first (below). Five of the fields hold records themselves (`SlabRule` for every slab, `Noise` for
 two depth zones, `Motion`, `Display`, and `Gaps` where a preset has them). The seventh preset,
-`plex_3mm_matched`, is `plex_3mm` with some numbers set anew (below).
+`plex_3mm_matched`, is `plex_3mm` with some numbers set anew, and the eighth, `plex_3mm_export`, is
+the seventh with some of its own set anew (below).
 
 The scan pattern of the six others is that of their devices, as the papers on the devices and
 the makers' documents give it:
@@ -4741,8 +4748,9 @@ data paper 256 x 256 (Szwarcberg et al. 2026). The entries of evidence of `a_sca
 
 The other numbers of a preset are published, derived, fitted on real pictures or read from them,
 start values of experiments, or assumed (below, and 13.10). The table shows them for three of
-the four presets that carry no notice; what the fourth, `plex_3mm_matched`, has in the place of
-the numbers of `plex_3mm` stands in a table of its own below:
+the five presets that carry no notice; what `plex_3mm_matched` has in the place of the numbers of
+`plex_3mm`, and `plex_3mm_export` in the place of those of `plex_3mm_matched`, stands in tables of
+their own below:
 
 | | `angiovue_6mm_hd` | `plex_3mm` | `plex_6mm` |
 |---|---|---|---|
@@ -4780,10 +4788,10 @@ every row, `plex_6mm` 0.9 of the offset of every row and nothing else, with a bl
 V. The Triton presets raise a share of all B-scans a little, by an exponential number, which the
 other presets do not.
 
-**A preset that was matched to published pictures.** `plex_3mm_matched`, the last of `PRESETS`, is
-`plex_3mm` with some of its numbers set anew and with eighteen forms on that are off in the other
-presets (below). The numbers were looked for outside this package, and only numbers of the published
-pictures are in the package, and no picture of them. Four searches set most of them:
+**A preset that was matched to published pictures.** `plex_3mm_matched`, the last but one of
+`PRESETS`, is `plex_3mm` with some of its numbers set anew and with eighteen forms on that are off
+in the first six (below). The numbers were looked for outside this package, and only numbers of
+the published pictures are in the package, and no picture of them. Four searches set most of them:
 
 - *Two over vessels and camera together*, with the numbers of the side trees and of the lines of
   12.15. One held rendered fields against five published pictures of the superficial slab of a PLEX
@@ -5013,6 +5021,73 @@ does (13.5).
 - *The slabs `all` and `retina`.* They are cut as those of `plex_3mm`. The searches read no picture
   of them, and nobody has looked at them.
 
+**A preset that was fitted on scans as the device exports them.** `plex_3mm_export`, the last of
+`PRESETS`, is `plex_3mm_matched` with the numbers of its look set anew and with twelve of the
+eighteen forms off. The pictures of the articles are printed figures, and their contrast is harder
+than that of the pictures that the software of the device exports. The numbers were fitted outside
+this package on the medians of 79 scans of one PLEX Elite 9000 at one site (AROMA), those of
+[validation.md](validation.md), section 7.8: six steps of least squares over thirty numbers
+together, on one nominal scan of each of the eyes 2001 to 2008 with side trees, asked for 82 of
+the 90 rows at once that that section has for the superficial and for the deep slab beside its
+line events. No scan was read for it. Two of the thirty came out at nothing and are off. How far
+two scans of the preset lie apart was tried until drawn scans differ about as much as those 79 do,
+in the median over the rows (13.6).
+
+| | `plex_3mm_matched` | `plex_3mm_export` |
+|---|---|---|
+| `beam_fwhm_um` | 12.3 | 11.6 |
+| `overlap_b` | 0.7 | 0.599 |
+| `speckle_cv` | 0.395 | 0.437 |
+| `speckle_corr` | 0.7 | 0.581 |
+| `speckle_below` | 1.38 | 1.18 |
+| `removal_loss` | 0.683 | 0.455 |
+| `removal_grey` | 0.0759 | 0.0376 |
+| `smooth_px` | 0.571 | 0.665 |
+| `slabs.deep.gain` | 1 | 0.879 |
+| `noise.0.scale` | 0.0153 | 0.0183 |
+| `noise.0.offset` | 0.0239 | 0.135 |
+| `noise.0.corr_fast_px` | 0.757 | 0.874 |
+| `noise.0.corr_slow_px` | 0.596 | 0.675 |
+| `noise.1.scale` | 0.0123 | 0.0174 |
+| `noise.1.offset` | 0.0174 | 0.0928 |
+| `noise.1.corr_fast_px` | 0.517 | 0.847 |
+| `noise.1.corr_slow_px` | 0.167 | 0.655 |
+| `display.black` | 0.0034 | 0.0229 |
+| `display.white` | 0.292 | 0.722 |
+| `display.gamma` | 0.644 | 0.797 |
+| `display.local_background` | 0.711, 12.1 | 0.555, 21.9 |
+| `display.row_offset_removal` | 0 | 0.86 |
+| `gaps.looks` | 0.578 | 0.702 |
+| `gaps.power` | 1.63 | 1.84 |
+| `gaps.left` | 0.0293 | 0.213 |
+| `gaps.soft` | 0.6 | 0.642 |
+| `gaps.width_px` | 0.965 | 0.81 |
+| `display_gain_sd` | 0.377 | 0.1 |
+| `removal_noise` | 0.1, 3.16 | off |
+| `removal_background` | 0.831, 11.7 | off |
+| `foot_grey` | 0.0095, 90 | off |
+| `noise_beside_flow` | 3.17, 37.4 | off |
+| `removal_haze` | 0.0272, 40.1 | off |
+| `noise.0.clusters` | 0.03, 54 | off |
+| `noise.0.rows` | 0.09 | off |
+| `noise.0.thin_power` | 0.192 | off |
+| `noise.1.clusters` | 0.0272, 82.9 | off |
+| `noise.1.strokes_px` | 0.764, 0.066 | off |
+| `noise.1.skew` | 0.695 | off |
+| `display.background_most` | 0.8 | off |
+| `display.background_wide` | 0.095, 143 | off |
+
+Every other number of it is that of `plex_3mm_matched`, and its entry of evidence says so: the
+place at which the two slabs meet, the looks that an A-scan sees, how the weight of a tail rises
+with the calibre, where the copy of the vessels above fades, and the drift among them. An entry of
+a fitted number begins with `F: fitted`. As those of the other, the numbers belong to the vessels
+with side trees and are no measurement of the device: what these vessels have too much or too
+little of is in the numbers of the camera. The preset carries no notice. What its pictures measure
+beside the 79 scans, on the eyes of the fit and on others, what is not met and what readers made
+of the pictures is in [validation.md](validation.md), section 7.11. Whoever wants pictures with
+the contrast, the noise and the speckle of what a device saves takes this preset, and whoever
+wants them as articles print them the other; `octa_dataset` takes several at once (13.8).
+
 **Three presets carry a notice of their own.** The numbers of `angiovue_3mm`, `triton_3mm` and
 `triton_6mm` rest in part on pictures of two public data sets whose terms are for non-commercial
 use, OCTAGON and UT-FSOCTA ([validation.md](validation.md), section 1). The owner of the
@@ -5047,6 +5122,9 @@ it.
 | | `deep` | `ZEISS_IPL` - 16 um | `ZEISS_OPL` | yes | 1 |
 | | `all`, `retina` | as those of `plex_3mm` | | no | 1 |
 
+The slabs of `plex_3mm_export` are those of `plex_3mm_matched`, but for the gain of the deep one,
+0.879.
+
 The cut of AngioVue is the default of its software (Lavia et al. 2019). The Triton presets have
 the cut of AngioVue and not the one that is published for the Topcon software; `EVIDENCE` gives
 the reason and calls the decision open (13.10). `angiovue_6mm_hd` has the removal of its deep slab
@@ -5057,30 +5135,29 @@ those of `plex_3mm` and `plex_6mm` at 140 and 200 um. Of the two zones of the st
 preset the inner one is its superficial slab and the outer one its deep slab, and they meet where
 the slabs do.
 
-**The cut of `plex_3mm` and of `plex_6mm` is the older rule of the Zeiss software**: the deep
-slab ends 110 um above the surface fitted to the pigment epithelium, and the superficial slab
-ends, and the deep one begins, below the inner surface by 70 % of the thickness from the inner
-surface to there (13.2). `plex_3mm_matched` has of it the end of the deep slab and of the slab
-`all`. The maker prints that rule for the sister device (CIRRUS HD-OCT User Manual, Models 500,
-5000, 2660021159751 Rev. A 2015-08, pages 7-25 to 7-28), and print gives it for the PLEX Elite
-9000 under its Review Software v1.6.0.21130 (Hong et al. 2020) and under "v1.7 (Native seg)"
-(Kleerekooper et al. 2020). So the two numbers are published, and their entries of evidence
-carry that letter; the letter holds for the numbers, not for their use on the real pictures
-behind `plex_3mm` and `plex_6mm`. **Which rule cut those pictures is not established.** The
-manual of the PLEX Elite 9000 itself was not seen. The pictures of the AROMA data set are slabs
-of the cloud algorithm Macular Density v0.7.3 of the maker, of which print says both: that it
-uses this rule (Garg et al. 2022) and, in an article with an author of the maker, that it has a
-multilayer segmentation (Aweidah et al. 2024). The record of the set gives its slabs by names of
-layers ("superficial, from the top of internal limiting membrane to the bottom of the inner
-plexiform layer", "deep, from the top of inner plexiform layer to the bottom of outer plexiform
-layer") and prints neither number of the rule, nor how those layers are found. And how far the
-surface fitted to the pigment epithelium lies above Bruch's membrane is a share that the layer
-model assumes (12.2). The slab `retina` begins at the inner surface, as the record of the set
-has its slab of the retina begin; that it ends at the surface fitted to the pigment epithelium
-is assumed. No page that was seen ends a slab there: the record has its slab of the retina reach
-to the bottom of Bruch's membrane minus 41 microns, and the older preset of the maker ends its
-slab of the whole retina 70 um above the surface fitted to the pigment epithelium (page 7-27 of
-the manual).
+**The cut of `plex_3mm` and of `plex_6mm` is the older rule of the Zeiss software**: the deep slab
+ends 110 um above the surface fitted to the pigment epithelium, and the superficial slab ends, and
+the deep one begins, below the inner surface by 70 % of the thickness from the inner surface to
+there (13.2). `plex_3mm_matched` and `plex_3mm_export` have of it the end of the deep slab and of
+the slab `all`. The maker prints that rule for the sister device (CIRRUS HD-OCT User Manual,
+Models 500, 5000, 2660021159751 Rev. A 2015-08, pages 7-25 to 7-28), and print gives it for the
+PLEX Elite 9000 under its Review Software v1.6.0.21130 (Hong et al. 2020) and under "v1.7 (Native
+seg)" (Kleerekooper et al. 2020). So the two numbers are published, and their entries of evidence
+carry that letter; the letter holds for the numbers, not for their use on the real pictures behind
+`plex_3mm` and `plex_6mm`. **Which rule cut those pictures is not established.** The manual of the
+PLEX Elite 9000 itself was not seen. The pictures of the AROMA data set are slabs of the cloud
+algorithm Macular Density v0.7.3 of the maker, of which print says both: that it uses this rule
+(Garg et al. 2022) and, in an article with an author of the maker, that it has a multilayer
+segmentation (Aweidah et al. 2024). The record of the set gives its slabs by names of layers
+("superficial, from the top of internal limiting membrane to the bottom of the inner plexiform
+layer", "deep, from the top of inner plexiform layer to the bottom of outer plexiform layer") and
+prints neither number of the rule, nor how those layers are found. And how far the surface fitted
+to the pigment epithelium lies above Bruch's membrane is a share that the layer model assumes
+(12.2). The slab `retina` begins at the inner surface, as the record of the set has its slab of
+the retina begin; that it ends at the surface fitted to the pigment epithelium is assumed. No page
+that was seen ends a slab there: the record has its slab of the retina reach to the bottom of
+Bruch's membrane minus 41 microns, and the older preset of the maker ends its slab of the whole
+retina 70 um above the surface fitted to the pigment epithelium (page 7-27 of the manual).
 
 **The forms.** Where the evidence has not decided between two rules of the instrument, a preset
 says which of them it holds, as a word or as a number whose 0 means that the rule is off. Both
@@ -5091,23 +5168,25 @@ rules of each are built and tested.
 | the law of one look | `look_law`, `speckle_pairs` | "lognormal": a look is a log-normal number | "weibull": a look is the mean of `speckle_pairs` independent Weibull variates, 1 to 3 |
 | the looks of a lumen | `looks_rule` | "plus_one": a lumen of height 2 h has 1 + 2 h / 5 looks | "at_least_one": the larger of 1 and 2 h / 5 |
 | speckle along depth | `speckle_depth_um` | 0: the speckle of a depth cell does not depend on that of the next | above 0: the full width at half maximum of a Gaussian correlation along depth |
-| the weight of a tail | `tail_by_calibre_um` | 0: one weight for every vessel, but in `plex_3mm_matched`, which has the other rule | above 0: a weight that rises with the calibre of the vessel above (13.5) |
+| the weight of a tail | `tail_by_calibre_um` | 0: one weight for every vessel, but in `plex_3mm_matched` and `plex_3mm_export`, which have the other rule | above 0: a weight that rises with the calibre of the vessel above (13.5) |
 | the scale of the static noise | `scale_per_um` of a zone | 0: one scale at every thickness | above 0: a scale that grows with the tissue of the zone that a slab holds (13.5) |
 
-A form is not a switch that can be thrown alone. The speckle of a preset, the looks that it sees and
-its overlap constant belong to the law and to the rule that they were set with, and a speckle does
-not carry from one law to the other: at 2.3, 8 and 12 looks a log-normal look of 0.45, the speckle
-of `angiovue_6mm_hd`, gives a largest look of 1.29, 1.74 and 1.89, and a Weibull look of 0.60 one of
-1.40, 1.96 and 2.13. `preset()` takes another form without a word; the numbers beside it then were
-not set for it. No number of a preset changes without a fit that returned it together with the
-numbers that it depends on, and none has been run. A raw volume of one research system, on which the
-law of one look can be read as no exported picture shows it, shows the Weibull law; the forms are
-named after it, and no number of a preset is a number of that volume
-([validation.md](validation.md), section 1). The record of a shot says with which forms its pictures
-were made (`forms`).
+A form is not a switch that can be thrown alone. The speckle of a preset, the looks that it sees
+and its overlap constant belong to the law and to the rule that they were set with, and a speckle
+does not carry from one law to the other: at 2.3, 8 and 12 looks a log-normal look of 0.45, the
+speckle of `angiovue_6mm_hd`, gives a largest look of 1.29, 1.74 and 1.89, and a Weibull look of
+0.60 one of 1.40, 1.96 and 2.13. `preset()` takes another form without a word; the numbers beside
+it then were not set for it. No number of a preset changes without a fit that returned it together
+with the numbers that it depends on, and of the first six none has been run. A raw volume of one
+research system, on which the law of one look can be read as no exported picture shows it, shows
+the Weibull law; the forms are named after it, and no number of a preset is a number of that
+volume ([validation.md](validation.md), section 1). The record of a shot says with which forms its
+pictures were made (`forms`).
 
 **Eighteen more forms are off unless a preset has them.** Each is a field with a default at which
-its rule is off, and only `plex_3mm_matched` has them on, all eighteen:
+its rule is off. `plex_3mm_matched` has all eighteen on, and `plex_3mm_export` six of them: what a
+slab loses to the removal, the copy that is left there and where that fades, the speckle of a slab
+below the first, the gaps and the drift:
 
 | Form | Field | Off | What it does where it is on |
 |---|---|---|---|
@@ -5140,15 +5219,15 @@ leaves out and what the README of a data set says of a form are made of it.
 
 **Where a number comes from.** `EVIDENCE[name][place]` has an entry for every number of every
 preset but those of the eighteen forms that are off in it: 80 for an AngioVue or a Triton preset,
-84 for `plex_3mm` and for `plex_6mm` and 109 for `plex_3mm_matched`, 597 in all. `place` is the
-field, or the way to a number inside a record (`display.white`, `motion.event_rate`,
-`noise.0.scale`, `slabs.deep.gain`). An entry begins with the kind of the number: `P` published;
-`D` derived, from published numbers or from other numbers of the preset; `F` fitted on real
-pictures, or read from them; `E` a start value from an experiment, to be fitted; `A` assumed; and
-`R` read on a raw volume of a research system, which no entry has. An `F` or `E` entry names its
-data set or its experiment and the statistic that was matched. Of the 80 numbers of
-`angiovue_3mm`, 15 are published, 8 derived, 18 fitted or read, 10 start values of experiments and
-29 assumed; of the 84 of `plex_3mm`, 14, 8, 18, 11 and 33. Of the 51 numbers that
+84 for `plex_3mm` and for `plex_6mm`, 109 for `plex_3mm_matched` and 96 for `plex_3mm_export`, 693
+in all. `place` is the field, or the way to a number inside a record (`display.white`,
+`motion.event_rate`, `noise.0.scale`, `slabs.deep.gain`). An entry begins with the kind of the
+number: `P` published; `D` derived, from published numbers or from other numbers of the preset;
+`F` fitted on real pictures, or read from them; `E` a start value from an experiment, to be
+fitted; `A` assumed; and `R` read on a raw volume of a research system, which no entry has. An `F`
+or `E` entry names its data set or its experiment and the statistic that was matched. Of the 80
+numbers of `angiovue_3mm`, 15 are published, 8 derived, 18 fitted or read, 10 start values of
+experiments and 29 assumed; of the 84 of `plex_3mm`, 14, 8, 18, 11 and 33. Of the 51 numbers that
 `plex_3mm_matched` does not carry from `plex_3mm`, 39 are start values of the four searches: 9 of
 the one over vessels and camera on superficial pictures, which held `gaps.soft` and the offsets of
 rows where they are, one of that on deep pictures, 11 of the one over the noise and the display of
@@ -5158,40 +5237,45 @@ speckle, are start values that readers chose, and two, the place at which the tw
 on a count at the rim of the dark centre; their entries say so. Two bounds of the noise zones
 follow from the two slabs, one number was read on the rows of the superficial pictures, one is how
 far the gains of the published pairs lie apart (13.6), and two are assumed; of the 109 of
-`plex_3mm_matched`, 12, 8, 7, 50 and 32.
+`plex_3mm_matched`, 12, 8, 7, 50 and 32. And of the 96 of `plex_3mm_export` 27 are of its fit and
+one, how far the gains of two scans lie apart, was tried beside it; of the whole, 12, 8, 33, 11
+and 32 by the same letters.
 
-**No preset is fitted.** Every number that a fit of the instrument is to set is a start value,
-and its entry says so (35 of the 80 entries of `angiovue_3mm`, 33 of the 84 of `plex_3mm`). The
-start values come from fits on real pictures that were made with an earlier form of the chain,
-and from experiments with other forms of it. What an entry quotes of the core alone (capillary
-ridges, their beading and the grain of wide vessels on test networks without static noise) the
-package gives again, and a test holds it ([validation.md](validation.md), section 7.4). What an
-entry quotes of the whole chain (a rendered statistic of the background, of a deep slab, of the
-lines of motion beside the real one) has not been measured again with the chain as it is built
-here, and is to be measured again with it before anything rests on it. For `plex_3mm` such
-statistics were read twice with the chain as it is built here, on networks of the capillary
-model without side trees and with them, which are other networks than those of the entries, beside
-the real scans ([validation.md](validation.md), sections 7.8 and 7.10): nothing was fitted on
-either reading, and no number of an entry was changed for it. Twenty-three entries of
-`angiovue_3mm` rest on pictures of all 39 scans of ROSE-1 (Ma et al. 2021), nine of which are
-the test folder of that set, and so do four entries of `angiovue_6mm_hd` and one of each Triton
-preset, which carry such numbers: they stand as start values until they are measured again on
-the 30 scans of its training folder ([validation.md](validation.md), section 1).
-`rests_on_all_scans(name)` gives their places.
+**No preset but `plex_3mm_export` is fitted.** Every number of the others that a fit of the
+instrument is to set is a start value, and its entry says so (35 of the 80 entries of
+`angiovue_3mm`, 33 of the 84 of `plex_3mm`). The start values come from fits on real pictures that
+were made with an earlier form of the chain, and from experiments with other forms of it. What an
+entry quotes of the core alone (capillary ridges, their beading and the grain of wide vessels on
+test networks without static noise) the package gives again, and a test holds it
+([validation.md](validation.md), section 7.4). What an entry quotes of the whole chain (a rendered
+statistic of the background, of a deep slab, of the lines of motion beside the real one) has not
+been measured again with the chain as it is built here, and is to be measured again with it before
+anything rests on it. For `plex_3mm` such statistics were read twice with the chain as it is built
+here, on networks of the capillary model without side trees and with them, which are other
+networks than those of the entries, beside the real scans ([validation.md](validation.md),
+sections 7.8 and 7.10): nothing was fitted on either reading, and no number of an entry was
+changed for it. Twenty-three entries of `angiovue_3mm` rest on pictures of all 39 scans of ROSE-1
+(Ma et al. 2021), nine of which are the test folder of that set, and so do four entries of
+`angiovue_6mm_hd` and one of each Triton preset, which carry such numbers: they stand as start
+values until they are measured again on the 30 scans of its training folder
+([validation.md](validation.md), section 1). `rests_on_all_scans(name)` gives their places.
 
-**What a preset must not be taken to claim.** `NOT_CLAIMED` holds 25 lines, each of which
+**What a preset must not be taken to claim.** `NOT_CLAIMED` holds 29 lines, each of which
 completes the sentence "A preset does not claim ..." and stands with the presets that it holds
 for: that it is fitted, that pictures chose its count of looks, that its overlap constant is a
 constant of the device to better than a factor of 2, that its law of a look is what its device
 does, that it gives the continuity of a real capillary bed, and others. Two of the claims stand in
 two wordings, with statistics of real pictures for the presets that carry the notice and without
-them for the others. Nine hold for `plex_3mm_matched` alone, among them that its numbers are a
-measurement of its device, that its slabs are the published ones, that its two single slabs show
-different vessels, or together every vessel (13.10), that its device does what its removal of
-projections does (13.5), that its slabs `all` and `retina` were looked at, that the breaks of its
-events of motion can be told in its pictures (13.10), and that what is said of every form of the
-chain was found with its eighteen forms. Whatever hands pictures of a preset on prints the lines of
-that preset; the README of a data set does (13.8).
+them for the others. Three hold for `plex_3mm_matched` alone, among them that its numbers are a
+measurement of its device and that its slabs `all` and `retina` were looked at. Six hold for that
+preset and for `plex_3mm_export`, among them that their slabs are the published ones, that their
+two single slabs show different vessels, or together every vessel (13.10), that the device does
+what their removal of projections does (13.5), that the breaks of their events of motion can all
+be told in their pictures (13.10), and that what is said of every form of the chain was found with
+their forms. Four hold for `plex_3mm_export` alone: that its fit says anything of other scans,
+that its numbers are a measurement of the device, that its superficial picture is as open as a
+real one, and that its slabs `all` and `retina` were in the fit. Whatever hands pictures of a
+preset on prints the lines of that preset; the README of a data set does (13.8).
 
 `preset(name, **changes)` gives the named preset with fields replaced, and raises `ValueError`
 with a message that names the entry for a name that `PRESETS` does not have, a field that `Preset`
@@ -5504,12 +5588,12 @@ pixels over which the beam of the scan is laid, and to 24 at the most. In focus 
 pixels, six A-scans, on the six presets with a beam of 8.6 um, which is 56 to 113 um, where one
 step of the nominal scan is 30 um at the most along an axis. A scan that is out of focus has a
 wider beam and a shorter reach: 17, 21, 16, 23, 17 and 19 fine pixels for these six at a defocus
-of 20 um. `plex_3mm_matched` has a beam of its own, and its reach follows from it by the same
-rule. How far the beam is laid is asked of the step that lays it and not computed a second time.
-Where the reach cuts a shift, the A-scan reads nearer to its place than the plan asked: the
-record of the shot counts such A-scans, in every volume (`limited`), and its maps hold where
-each A-scan did read. In the nominal scans of the seeds 1 to 12 of a phantom no shift was cut on
-`angiovue_3mm` or on `plex_3mm`.
+of 20 um. `plex_3mm_matched` and `plex_3mm_export` have a beam of their own each, and their reach
+follows from it by the same rule. How far the beam is laid is asked of the step that lays it and
+not computed a second time. Where the reach cuts a shift, the A-scan reads nearer to its place
+than the plan asked: the record of the shot counts such A-scans, in every volume (`limited`), and
+its maps hold where each A-scan did read. In the nominal scans of the seeds 1 to 12 of a phantom
+no shift was cut on `angiovue_3mm` or on `plex_3mm`.
 
 **The beam and the overlap law** (`beam_um`, `beam_sigmas_px`, `cell_under_beam`). In every
 depth cell that holds lumen a Gaussian beam is laid over the fine grid, with nothing beyond the
@@ -5530,12 +5614,13 @@ depth**: a lumen is not diluted by an axial gate, and no layer has a reflectance
 a long straight vessel of 6.5 um reads 0.84 of free flow with a beam of 8.6 um that does not
 travel and B = 0.32, and a channel of 64 um reads 1.
 
-The beam is 8.6 um wide at half maximum on six of the presets, the bench beam of an AngioVue in
-Su et al. 2016; the beams of the other two devices are not published. Its sigma is 3.65 um, and
-along the fast axis, with the travel, 4.3 to 4.4 um on the 3 mm presets and 4.7 to 5.9 um on the
-6 mm presets. The seventh, `plex_3mm_matched`, has a beam of its own, which was found with its
-other numbers (13.3). `overlap_b(pitch_um)` is the line through the three values of that study:
-0.32 up to a sampling step of 11.5 um, 0.027 more for every um beyond, and never above 0.63.
+The beam is 8.6 um wide at half maximum on six of the presets, the bench beam of an AngioVue in Su
+et al. 2016; the beams of the other two devices are not published. Its sigma is 3.65 um, and along
+the fast axis, with the travel, 4.3 to 4.4 um on the 3 mm presets and 4.7 to 5.9 um on the 6 mm
+presets. The two last, `plex_3mm_matched` and `plex_3mm_export`, have a beam of their own each,
+which was found with their other numbers (13.3). `overlap_b(pitch_um)` is the line through the
+three values of that study: 0.32 up to a sampling step of 11.5 um, 0.027 more for every um beyond,
+and never above 0.63.
 
 **Sampling** (`cells_at_a_scans`). An A-scan reads each of the three maps at its centre, as the
 mean of four fine pixels (13.4), and an A-scan with a shift reads them at the place to which it
@@ -5609,15 +5694,15 @@ Every cell of every volume has a generator of its own, `generator(seed, "speckle
 1000)` (13.6), so the speckle of a cell does not depend on what else a scene holds: a vessel
 added far below changes no picture above it.
 
-With the form `speckle_below`, a number q (`plex_3mm_matched` alone has it, 13.3), c is q times as
-large in every slab that does not begin at the inner surface (`presets.speckle_of_slab`). The
-normal numbers z are the same for all slabs. What a scan shows of the vessels above a slab, by which
-the removal of projections takes and leaves something in it (below), it shows with the speckle of
-the slab above; the tail of these vessels has the speckle of the slab in which it lies. The largest
-of many looks is larger with a larger c, so the flow of such a slab and the tail in it are
-multiplied by the unit V with the c of the preset over the one with its own: a wide vessel reads
-one V in every slab. A q with which no look can be drawn, under the other law of a look, is refused
-by its name before a scan is taken.
+With the form `speckle_below`, a number q (`plex_3mm_matched` and `plex_3mm_export` have it,
+13.3), c is q times as large in every slab that does not begin at the inner surface
+(`presets.speckle_of_slab`). The normal numbers z are the same for all slabs. What a scan shows of
+the vessels above a slab, by which the removal of projections takes and leaves something in it
+(below), it shows with the speckle of the slab above; the tail of these vessels has the speckle of
+the slab in which it lies. The largest of many looks is larger with a larger c, so the flow of
+such a slab and the tail in it are multiplied by the unit V with the c of the preset over the one
+with its own: a wide vessel reads one V in every slab. A q with which no look can be drawn, under
+the other law of a look, is refused by its name before a scan is taken.
 
 **Projection** (`project`). The flow of a slab at an A-scan is the largest speckled signal over
 the cells of the slab that the A-scan sees, F = max of S xi, and its noise-free signal the
@@ -5650,10 +5735,11 @@ stream `tail`, times the weight of the tail and the `tails` setting of the scan:
 
 So the copy of a vessel is that share of a picture value which the vessel could have had, with a
 grain of its own, and it is as wide and as beaded as the vessel. The cells above the top are all
-of them: where tissue lies between two slabs, a vessel in it is in the picture of neither, and
-its copy is in the deeper one. The weight is `tail_weight` of the preset (13.3), one number for
-every vessel. With the form `tail_by_calibre_um` above 0 (`plex_3mm_matched` has it) the weight rises
-with the calibre d of the widest vessel that has lumen above the slab under the A-scan,
+of them: where tissue lies between two slabs, a vessel in it is in the picture of neither, and its
+copy is in the deeper one. The weight is `tail_weight` of the preset (13.3), one number for every
+vessel. With the form `tail_by_calibre_um` above 0 (`plex_3mm_matched` and `plex_3mm_export` have
+it) the weight rises with the calibre d of the widest vessel that has lumen above the slab under
+the A-scan,
 
     tail_weight x (1 - exp(-d / tail_by_calibre_um)) / (1 - exp(-35 / tail_by_calibre_um))
 
@@ -5787,9 +5873,9 @@ the removal took flow of the slab itself away, all of it, that stood above the n
 0.2 V.
 
 **What a slab loses to the removal** (`compose.lost_to_removal`). With the form `removal_loss`
-above 0 (`plex_3mm_matched` alone has it, by its numbers in 13.3) a slab from which the device
-removes projections, and which has a tail in the scan, loses a share of its own flow before it is
-composed. At every A-scan the flow is multiplied by
+above 0 (`plex_3mm_matched` and `plex_3mm_export` have it, by their numbers in 13.3) a slab from
+which the device removes projections, and which has a tail in the scan, loses a share of its own
+flow before it is composed. At every A-scan the flow is multiplied by
 
     1 - removal_loss x min(a, 1)        with a = A / V
 
@@ -5837,8 +5923,8 @@ capillaries of a deep slab, where the removal has taken a level from the noise n
 ground so has a grain again, and the dark middle, where no blood flows, stays as it is.
 
 **What the removal leaves grey** (`compose.grey_of_removal`). With the form `removal_grey` above 0
-(`plex_3mm_matched` alone has it, by its numbers in 13.3) such a slab has a faint copy of the
-vessels above it. Once the slab is composed,
+(`plex_3mm_matched` and `plex_3mm_export` have it, by their numbers in 13.3) such a slab has a
+faint copy of the vessels above it. Once the slab is composed,
 
     V x removal_grey x a
 
@@ -6091,10 +6177,10 @@ randomiser (below). With z a standard normal and u a uniform number, and the num
 
 | Setting | How it is made | Numbers |
 |---|---|---|
-| `signal` | sd x z, cut to a range, times `amount` | `signal_sd` 0.10, `signal_range` -0.35 to 0.20 |
-| `display_gain` | exp(sd x z) to the power `amount` | `display_gain_sd` of the preset: 0.034 (`angiovue_6mm_hd`), 0.063 (PLEX Elite), 0.377 (`plex_3mm_matched`, below); that of the three presets under the notice stands with their numbers (13.3) |
-| `speckle`, `background` | exp(sd x z) to the power `amount` | `speckle_sd` 0.10, for `plex_3mm_matched` 0.233 (below); `background_sd` 0.15 |
-| `black_shift` | sd x z times `amount` | `black_shift_sd` 0.01 V; for `plex_3mm_matched` a smaller number that follows from its black (below) |
+| `signal` | sd x z, cut to a range, times `amount` | `signal_sd` 0.10, for `plex_3mm_export` 0.035 (below); `signal_range` -0.35 to 0.20 |
+| `display_gain` | exp(sd x z) to the power `amount` | `display_gain_sd` of the preset: 0.034 (`angiovue_6mm_hd`), 0.063 (PLEX Elite), 0.377 (`plex_3mm_matched`, below), 0.1 (`plex_3mm_export`, below); that of the three presets under the notice stands with their numbers (13.3) |
+| `speckle`, `background` | exp(sd x z) to the power `amount` | `speckle_sd` 0.10, for `plex_3mm_matched` 0.233 and for `plex_3mm_export` 0.06 (below); `background_sd` 0.15, for `plex_3mm_export` 0.06 |
+| `black_shift` | sd x z times `amount` | `black_shift_sd` 0.01 V; for `plex_3mm_matched` a smaller number that follows from its black, and for `plex_3mm_export` 0.003 V (below) |
 | `defocus_um` | where u is below the rate times `amount`: a uniform number of 3 to 10 um, or in one such scan of six, by a uniform number of its own, of 10 to 20 um | rate 0.022 (healthy); 0.190 and 0.271 (clinic, fields up to 4 mm and wider) |
 | `tilt`, `tilt_angle` | by its rate in the same way: uniform from 0.05 to 0.30, in a direction that is uniform over the circle | rate 0.039; 0.073 and 0.368 |
 | `vignette` | on a field wider than 4 mm, by its rate: uniform from 0 to 0.2 | rate 0.3 |
@@ -6130,6 +6216,18 @@ scan of each of these by 22.4 and 15.7. That all pictures of the model had one l
 much of what told them from published ones ([validation.md](validation.md), section 7.9). With
 `display_gain_sd` 0.063 and `speckle_sd` 0.10 scans lie as close together as those of `plex_3mm`.
 
+*How far two scans of `plex_3mm_export` lie apart.* This preset was fitted on scans of one device
+at one site, all graded Good, and they differ far less than the pictures of several articles do.
+With the spreads of the randomiser itself the share of black pixels and the ground between the
+vessels varied two to five times as much from scan to scan of the model as between those scans,
+most of all because of the signal strength. The preset brings spreads of its own, tried in three
+steps: 0.035 for the signal, 0.06 for the speckle and for the background and 0.003 V for the
+black, with 0.1 for its gain. With them the robust standard deviation between drawn scans of
+eleven eyes is 0.96 of that between the real ones in the median over 81 rows. That was aimed at,
+and row by row it goes from 0.3 to 4.4 ([validation.md](validation.md), section 7.11, has both).
+Scans of other clinics will differ by more: `randomise` in the params of a run gives other
+numbers.
+
 *The black.* `plex_3mm_matched` brings the spread of the black level as well. A scan whose black
 lies below 0 has one grey in every place without a signal and no black pixel at all. Of the pixels
 80 um and more inside the rim of the dark centre 42 to 55 % are black in the four published deep
@@ -6144,7 +6242,7 @@ as well.
 scans of `angiovue_3mm`, `triton_3mm` and `triton_6mm` are drawn with a shape of their own, which
 was fitted on pictures of one of the two data sets behind the notice of those presets (13.3) and is
 held with them in their module (`presets_noncommercial.RANDOMISER`, under its notice). The default
-of the randomiser, with which the scans of the other four presets are drawn, is 1.0 and assumed:
+of the randomiser, with which the scans of the other five presets are drawn, is 1.0 and assumed:
 with it the motion of a scan is an exponential number of mean 1. Until the three presets brought
 their number, every scan was drawn with it; so the scans of the three are the scans that they were,
 which a test holds for four seeds, and a drawn scan of `angiovue_6mm_hd`, `plex_3mm` or `plex_6mm`
@@ -6159,9 +6257,10 @@ derived (the spread of the signal), and eleven assumed: every size and range, th
 strong defocus, the spreads of the background and of the black level, the rate of a vignette,
 that only a wide field has one, and the shape of the motion number.
 `presets.RANDOMISER_EVIDENCE` holds the entries that stand for the scans of a preset in the
-place of the randomiser's. But for the two spreads of `plex_3mm_matched` none of these numbers was
-fitted for this chain, and the spread that they give to rendered pictures has not been held against
-the spread of real ones, but for the mean greys of that preset (above).
+place of the randomiser's. But for the two spreads of `plex_3mm_matched` and those of
+`plex_3mm_export` none of these numbers was set for this chain, and the spread that they give to
+rendered pictures has not been held against the spread of real ones, but for these two presets
+(above).
 
 **Seeds and streams.** Every random part of the instrument has a generator of its own,
 `randomise.generator(seed, stream, *key)`, which is
@@ -6214,33 +6313,32 @@ The trials were repeated on 5 December 2026 with all of the chain: static noise,
 reflectance and motion, the labels and the measures (numpy 2.4.6, scipy 1.16.3; one machine, a
 fresh process for each set). A set of instructions is switched off with the names that the
 installed numpy dispatches on, which `np.show_runtime()` lists: AVX-512 with
-`NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR"`, and AVX2 as well with `X86_V3` added
-to it; this numpy does not know the older names AVX512F and AVX2. Over nominal and drawn scans
-of the presets (1,793 arrays and numbers in one trial; 30 scans, 5,752 arrays and numbers in
-another), every picture, every map of 32-bit numbers (linear, clean and raw) and all 318 arrays
-of the labels were the same to the last bit under the three sets, and so was every entry between
-two hash seeds of Python. Different in their last digits were, as before, the unit V, the white
-of a Triton shot and some measures (by up to 1.6e-14), and with them the rise of a plan
-(3.4e-16), the texture of a bright line (2.2e-16), the fields of the noise zones (5.9e-16) and
-the reflectance (4.4e-16). **The static noise differs by far more than the other steps.** Before
-it is put into 32 bits it differed in 22 of 30 arrays: in nearly every value on the two AngioVue
-presets (9,998 of 10,000 values on `angiovue_6mm_hd`, with a median difference of 3e-16 and a
-99th percentile of 1.6e-15), in about 6 % of the values on the Triton presets, and in one value
-of ten thousand by 2e-10, or 3.5e-11 of a value at the most. The 32-bit maps and the pictures
-were equal in these trials all the same, and the tests of the instrument passed under each of
-the sets, the three sets of stored digests among them. That is what was found and no rule: a
-picture differs in a grey level where such a value lies on a rounding. So a digest that was
-stored on one machine is not promised on another, and a number that is stored is compared with a
-tolerance: a number of the static noise in double precision with 1e-9 (no test stores one
-today), and the tests hold `THE_SCAN_OF_THE_SEED` to 1e-12, the reference numbers of the
-measures to 1e-6 and the plan of the motion of one seed (`THE_PLAN_OF_THE_SEED`) to 1e-12. Three
-sets of stored digests are carried from machine to machine all the same, each with numbers
-beside it that are compared first where it moves: the pictures of the synthetic scans on which
-the measures are held (`REFERENCE_SCAN_SHA256`, [validation.md](validation.md), section 7.2),
-the pictures of one shot of six presets as they were before a preset had forms
-(`SHOTS_BEFORE_THE_FORMS`; not of `plex_3mm_matched`, which is younger than its forms), and the
-labels of three shots as they were before the labels followed a scan through its motion
-(`LABELS_BEFORE_THE_SCAN`).
+`NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR"`, and AVX2 as well with `X86_V3` added to
+it; this numpy does not know the older names AVX512F and AVX2. Over nominal and drawn scans of the
+presets (1,793 arrays and numbers in one trial; 30 scans, 5,752 arrays and numbers in another),
+every picture, every map of 32-bit numbers (linear, clean and raw) and all 318 arrays of the
+labels were the same to the last bit under the three sets, and so was every entry between two hash
+seeds of Python. Different in their last digits were, as before, the unit V, the white of a Triton
+shot and some measures (by up to 1.6e-14), and with them the rise of a plan (3.4e-16), the texture
+of a bright line (2.2e-16), the fields of the noise zones (5.9e-16) and the reflectance (4.4e-16).
+**The static noise differs by far more than the other steps.** Before it is put into 32 bits it
+differed in 22 of 30 arrays: in nearly every value on the two AngioVue presets (9,998 of 10,000
+values on `angiovue_6mm_hd`, with a median difference of 3e-16 and a 99th percentile of 1.6e-15),
+in about 6 % of the values on the Triton presets, and in one value of ten thousand by 2e-10, or
+3.5e-11 of a value at the most. The 32-bit maps and the pictures were equal in these trials all
+the same, and the tests of the instrument passed under each of the sets, the three sets of stored
+digests among them. That is what was found and no rule: a picture differs in a grey level where
+such a value lies on a rounding. So a digest that was stored on one machine is not promised on
+another, and a number that is stored is compared with a tolerance: a number of the static noise in
+double precision with 1e-9 (no test stores one today), and the tests hold `THE_SCAN_OF_THE_SEED`
+to 1e-12, the reference numbers of the measures to 1e-6 and the plan of the motion of one seed
+(`THE_PLAN_OF_THE_SEED`) to 1e-12. Three sets of stored digests are carried from machine to
+machine all the same, each with numbers beside it that are compared first where it moves: the
+pictures of the synthetic scans on which the measures are held (`REFERENCE_SCAN_SHA256`,
+[validation.md](validation.md), section 7.2), the pictures of one shot of six presets as they were
+before a preset had forms (`SHOTS_BEFORE_THE_FORMS`; not of the two presets for side trees, which
+are younger than their forms), and the labels of three shots as they were before the labels
+followed a scan through its motion (`LABELS_BEFORE_THE_SCAN`).
 
 ### 13.7 The labels (`labels.py`)
 
@@ -6755,11 +6853,13 @@ other labels).
 without `--fields` the field about the fovea, and an eye that it grows has side trees and the
 layers that belong to them (12.15). The three belong together: the numbers of that preset and of
 the side trees were set on pictures that were made with both ([validation.md](validation.md),
-section 7.9). A params file with `side_trees: 0` under `capillaries` gives the grown bed. This is
-the default of a data set alone (`write_dataset` and `scene_of` have it as well): the parameters
-of the beds have `side_trees` 0. `run.json` says under `params` what was built, also where nobody
-gave it, and a data set of grown eyes whose `run.json` does not say it was begun by other code and
-is not closed.
+section 7.9). For the same eyes as a device saves them rather than as articles print them
+`--presets plex_3mm_export` takes the other preset that belongs to side trees, and `--presets
+plex_3mm_matched,plex_3mm_export` makes a scene of each. A params file with `side_trees: 0` under
+`capillaries` gives the grown bed. This is the default of a data set alone (`write_dataset` and
+`scene_of` have it as well): the parameters of the beds have `side_trees` 0. `run.json` says under
+`params` what was built, also where nobody gave it, and a data set of grown eyes whose `run.json`
+does not say it was begun by other code and is not closed.
 
 For every eye, every field of view and every preset the command builds one scene and writes the
 files of its network, its truth in depth and the depth cells of the instrument over its field
@@ -6994,61 +7094,63 @@ carries one (13.3), and null otherwise. The harness itself is not part of the pa
 are (presets, fields, scans, how the scans were drawn, what moved and how many scans had a
 displacement cut) and what they are not: pictures of a device or of a person, pictures of disease,
 gradings, anything that an ophthalmologist or a trained grader has validated. It prints the 22
-sentences of `KNOWN_MISSES`, what the pictures are known not to show as real ones do, and for every
-preset of the run its forms, the kinds of its evidence (the numbers of a form that is off have no
-entry, which it says), the numbers that the params of the run replaced, and the lines of
-`NOT_CLAIMED`, but for those on where a preset cuts its two single slabs (`NOT_CLAIMED_OF_ITS_CUT`)
-if the params gave either another bound; it lists the numbers of the randomiser that the params
-replaced in the same way. Of the eighteen forms that are off unless a preset has them (13.3) it says
-that they are off in the data set, or which preset has which of them on, with its numbers. Where one
-is on it says that what a label expects of a vessel is what the gaps leave of it in the mean of all
-scans, that no file holds where the gaps of a scan lie, and what that means for `visible_<slab>`;
-that a label lies where the A-scans of its scan read, under a drift as under every other
-displacement; and that no label follows the two backgrounds. Of a preset with `removal_loss` it says
-where a slab loses a share of its flow, that its labels go by what is expected to be left of the
-vessels, beside the noise that is expected there, and that no file has what one scan lost; of one
-with `removal_noise` that the noise loses a level under a vessel above and what is left varies the
-more, and that the labels go by what is expected to be left; of one with `noise_beside_flow` that
-what stands of it is the stronger the more flow the slab shows about the place, and that no label
-marks that; of one with `removal_haze` that a soft grey lies about the vessels above, beside them
-as under them, and that no label marks it; and of one with
-`removal_grey` that the grey lies under the vessels of a slab and between them alike, with
-`removal_near` that it is fainter where the slab shows little flow of its own, that no label
+sentences of `KNOWN_MISSES`, what the pictures are known not to show as real ones do, and for
+every preset of the run its forms, the kinds of its evidence (the numbers of a form that is off
+have no entry, which it says; of `plex_3mm_export` how many are of its fit, on what that was made
+and how far its scans lie apart), the numbers that the params of the run replaced, and the lines
+of `NOT_CLAIMED`, but for those on where a preset cuts its two single slabs
+(`NOT_CLAIMED_OF_ITS_CUT`) if the params gave either another bound; it lists the numbers of the
+randomiser that the params replaced in the same way. Of the eighteen forms that are off unless a
+preset has them (13.3) it says that they are off in the data set, or which preset has which of
+them on, with its numbers. Where one is on it says that what a label expects of a vessel is what
+the gaps leave of it in the mean of all scans, that no file holds where the gaps of a scan lie,
+and what that means for `visible_<slab>`; that a label lies where the A-scans of its scan read,
+under a drift as under every other displacement; and that no label follows the two backgrounds. Of
+a preset with `removal_loss` it says where a slab loses a share of its flow, that its labels go by
+what is expected to be left of the vessels, beside the noise that is expected there, and that no
+file has what one scan lost; of one with `removal_noise` that the noise loses a level under a
+vessel above and what is left varies the more, and that the labels go by what is expected to be
+left; of one with `noise_beside_flow` that what stands of it is the stronger the more flow the
+slab shows about the place, and that no label marks that; of one with `removal_haze` that a soft
+grey lies about the vessels above, beside them as under them, and that no label marks it; and of
+one with `removal_grey` that the grey lies under the vessels of a slab and between them alike,
+with `removal_near` that it is fainter where the slab shows little flow of its own, that no label
 marks it, and that no file has where it lies in one scan. Of a drift it gives the steps as the
 A-scans read them, which are longer than those of its plan (13.5), and says that no list of a row
 names the B-scans that a drift displaced, with the label and the array that do. Of a preset with
 numbers of a search it says how many they are, on pictures of which slab, and which others the
-search held where they are, that they belong to the vessels with side trees on which they were set,
-that they are no measurement of the device, and which other numbers of it a measure of the package
-read on the rows of published pictures. It names every policy with its tag (its record is in
-`dataset.json`), and says of the large-vessel label that it is not calibrated for these pictures.
-Four sentences of its section on the labels follow from the run. It counts the pieces of its scenes
-that are longer than 15 um in space, at whose middle a label takes their slab. It says that
-`visible_<slab>` is of the picture before its display, gives by preset and slab how much of it is
-black in the exported pictures, as the median over the scans of the run, and says why a vessel is
-black there. For the presets of the run whose display subtracts row offsets, a local background or a
-wide one (those of a PLEX Elite), it says that `visible_<slab>` is wider than what stands above the
-noise of the exported picture. And where a policy of the run keeps or drops whole vessels and draws
-lines or strokes, it says that such a label runs through dark lines, the band of a blink and
-shadows, and that the maps `dark_lines`, `blink` and `reflectance_log10` are there to mask such
-places. Of the slabs it says how each is cut and where the cut between the superficial and the deep
-one comes from. Of a preset whose deep slab does not begin where its superficial one ends, as that
-of `plex_3mm_matched`, it gives both places with the evidence of each, and says that the tissue
-between the two is in neither, or in both, and that a vessel there leaves its copy in the deep one.
-It says when two slabs have one and the same picture, pixel for pixel, which is no mistake of a
-file: two slabs of a preset that begin at one surface and differ in their bottoms alone, as
-`superficial`, `all` and `retina` of a PLEX Elite do, have it where neither lumen nor a part of a
-noise zone nor tissue that a bright line raises lies between their bottoms. Of the flow it says
-whether the networks carry a solved one, and then how many pieces of its scenes have no speed and
-how many are at rest. Of a field away from the fovea it says that the report of the capillary beds
-measured them there in fewer eyes and for fewer quantities ([validation.md](validation.md), section
-3.9), and that nothing of such a picture was held against a real one. It names the numbers behind
-its pictures and its labels that rest on a statistic of a whole label set, test part included, with
-the consequence: a result on that test part is not one on unseen data for a method that was trained
-on the data set. It lists the real data sets that the evidence of its numbers names, each with its
-citation and, where the citation does not carry them, its terms, and says that no picture and no
-label of a real data set is in the data set. It gives the lines of code that read a scan and the
-place of a pixel, and the command that makes the data set again.
+search held where they are, that they belong to the vessels with side trees on which they were
+set, that they are no measurement of the device, and which other numbers of it a measure of the
+package read on the rows of published pictures. It names every policy with its tag (its record is
+in `dataset.json`), and says of the large-vessel label that it is not calibrated for these
+pictures. Four sentences of its section on the labels follow from the run. It counts the pieces of
+its scenes that are longer than 15 um in space, at whose middle a label takes their slab. It says
+that `visible_<slab>` is of the picture before its display, gives by preset and slab how much of
+it is black in the exported pictures, as the median over the scans of the run, and says why a
+vessel is black there. For the presets of the run whose display subtracts row offsets, a local
+background or a wide one (those of a PLEX Elite), it says that `visible_<slab>` is wider than what
+stands above the noise of the exported picture. And where a policy of the run keeps or drops whole
+vessels and draws lines or strokes, it says that such a label runs through dark lines, the band of
+a blink and shadows, and that the maps `dark_lines`, `blink` and `reflectance_log10` are there to
+mask such places. Of the slabs it says how each is cut and where the cut between the superficial
+and the deep one comes from. Of a preset to which the params of the run gave a deep slab that does
+not begin where its superficial one ends, it gives both places with the evidence of each, and says
+that the tissue between the two is in neither, or in both, and that a vessel there leaves its copy
+in the deep one. It says when two slabs have one and the same picture, pixel for pixel, which is
+no mistake of a file: two slabs of a preset that begin at one surface and differ in their bottoms
+alone, as `superficial`, `all` and `retina` of a PLEX Elite do, have it where neither lumen nor a
+part of a noise zone nor tissue that a bright line raises lies between their bottoms. Of the flow
+it says whether the networks carry a solved one, and then how many pieces of its scenes have no
+speed and how many are at rest. Of a field away from the fovea it says that the report of the
+capillary beds measured them there in fewer eyes and for fewer quantities
+([validation.md](validation.md), section 3.9), and that nothing of such a picture was held against
+a real one. It names the numbers behind its pictures and its labels that rest on a statistic of a
+whole label set, test part included, with the consequence: a result on that test part is not one
+on unseen data for a method that was trained on the data set. It lists the real data sets that the
+evidence of its numbers names, each with its citation and, where the citation does not carry them,
+its terms, and says that no picture and no label of a real data set is in the data set. It gives
+the lines of code that read a scan and the place of a pixel, and the command that makes the data
+set again.
 
 Its section "The truth in depth" is computed from `run.json`, from the rows of the scenes and of
 the scans and from constants of `truth.py` and `tubes.lines_inside`, sentence by sentence: how
@@ -7126,44 +7228,41 @@ last paragraph says. A data set in which no scan moved has neither block. The RE
 truth volume and no crossings.
 
 **What it says of eyes that the command grew.** That the number of an eye is its seed; that the
-growth engine, the vessel geometry, the layer model and the capillary model ran with the
-defaults of the package, or with the values that the params of the run give for them, which
-`dataset.json` holds; by which rule a network draws the arterioles and venules of its eye
-(12.6), with the place in the row of a scan that says how much of the eye the rule kept; and
-that the network of a scene is made about the centre that holds its fixation offset. Of the 22
-known misses, 21 are those of the instrument, found on networks that stood in for those of a
-capillary model, and the README of every data set gives them as they were found there. The last
-was found on eyes that the package grew without side trees, in the measurement that held pictures
-of the package against the real scans of a public set ([validation.md](validation.md), section
-7.8): the dark middle of the deep slab under `plex_3mm` (13.10). The README says of what that
-measurement was made, and that none of the points is of a network with side trees or of a picture
-of `plex_3mm_matched`, or was measured again for the data set. The first point, that the slabs
-of a 3 mm field hold more vessel than real ones where every vessel is rendered as if its blood
-were fast, it gives as a finding on stand-in networks where it says that the networks of the
-data set carry no solved flow. It then says what was measured once on networks of the capillary
-model, and not on those of the data set: the share of vessel pixels by the fixed rule of the
-measures in the three slabs of `plex_3mm`, with the numbers of the rendered and of the real
-scans, that it is higher in every slab, and in each within two robust standard deviations of
-the real scans. What the model of the vessels itself is known to miss it does not
-print: it names
-[section 10](#10-known-differences-from-real-eyes) of this document, which lists the known
-differences of the arterioles and venules and of the capillary beds from real eyes, and
+growth engine, the vessel geometry, the layer model and the capillary model ran with the defaults
+of the package, or with the values that the params of the run give for them, which `dataset.json`
+holds; by which rule a network draws the arterioles and venules of its eye (12.6), with the place
+in the row of a scan that says how much of the eye the rule kept; and that the network of a scene
+is made about the centre that holds its fixation offset. Of the 22 known misses, 21 are those of
+the instrument, found on networks that stood in for those of a capillary model, and the README of
+every data set gives them as they were found there. The last was found on eyes that the package
+grew without side trees, in the measurement that held pictures of the package against the real
+scans of a public set ([validation.md](validation.md), section 7.8): the dark middle of the deep
+slab under `plex_3mm` (13.10). The README says of what that measurement was made, and that none of
+the points is of a network with side trees or of a picture of `plex_3mm_matched` or of
+`plex_3mm_export`, or was measured again for the data set. The first point, that the slabs of a 3
+mm field hold more vessel than real ones where every vessel is rendered as if its blood were fast,
+it gives as a finding on stand-in networks where it says that the networks of the data set carry
+no solved flow. It then says what was measured once on networks of the capillary model, and not on
+those of the data set: the share of vessel pixels by the fixed rule of the measures in the three
+slabs of `plex_3mm`, with the numbers of the rendered and of the real scans, that it is higher in
+every slab, and in each within two robust standard deviations of the real scans. What the model of
+the vessels itself is known to miss it does not print: it names [section
+10](#10-known-differences-from-real-eyes) of this document, which lists the known differences of
+the arterioles and venules and of the capillary beds from real eyes, and
 [validation.md](validation.md), section 3.9, which has what was measured on the beds. Of the
-numbers of the eyes and of their networks it says where the documents have what they rest on,
-and of those of the capillary beds what 12.13 says of them and of the test parts of real label
-sets. A test holds each of these sections, and the sentence of 12.13, against the two
-documents (`tests/test_octa_dataset.py`): a heading that moves, a section that gets another
-number or such a sentence in other words fails it until the constants at the head of
-`octa/dataset.py` say what the documents say. Another test holds the numbers that a README
-gives of the one measurement, those of the dark middle and the shares of vessel pixels, against
-the rows of [validation.md](validation.md), section 7.8. The data dictionary says that what a
-network says
-of its eye, the columns `anat_<name>` and `trait_<name>` of `eyes.parquet`, is in the units of
-the model that made the network: a network of the capillary model gives the traits that the
-growth engine drew for the eye (lengths in mm, ratios in radii of the disc) and those of its
-layer model (lengths in um, angles in degrees, a blood flow in uL per minute), and the
-docstrings of `plexus.anatomy` and of `layers.Layers` explain each name, which a test holds as
-well.
+numbers of the eyes and of their networks it says where the documents have what they rest on, and
+of those of the capillary beds what 12.13 says of them and of the test parts of real label sets. A
+test holds each of these sections, and the sentence of 12.13, against the two documents
+(`tests/test_octa_dataset.py`): a heading that moves, a section that gets another number or such a
+sentence in other words fails it until the constants at the head of `octa/dataset.py` say what the
+documents say. Another test holds the numbers that a README gives of the one measurement, those of
+the dark middle and the shares of vessel pixels, against the rows of
+[validation.md](validation.md), section 7.8. The data dictionary says that what a network says of
+its eye, the columns `anat_<name>` and `trait_<name>` of `eyes.parquet`, is in the units of the
+model that made the network: a network of the capillary model gives the traits that the growth
+engine drew for the eye (lengths in mm, ratios in radii of the disc) and those of its layer model
+(lengths in um, angles in degrees, a blood flow in uL per minute), and the docstrings of
+`plexus.anatomy` and of `layers.Layers` explain each name, which a test holds as well.
 
 **What it says where a network has side trees.** A data set knows a network with side trees
 by one thing, the key `side_trees` of its description, which holds a mapping, what the
@@ -7193,28 +7292,35 @@ unless its params say otherwise (of networks that were given, by what alone one 
 where the data set says it of a scan and of a network. After what the pictures are not it says,
 where `plex_3mm_matched` scanned such a scene, how the numbers of both were chosen, what readers
 made of the pictures and what still differs, in the words of [validation.md](validation.md),
-section 7.9, and of another preset that this is not known; and it names section 12.15 of this
-document for how such a field is built, what its numbers rest on and what is not known of it. A
-test holds both ends against the documents. Where the params of a run give numbers of the side
-trees, of the beds in lines or of the crowns (names that begin with `side_tree_`, `line_`,
-`superficial_patch_`, `middle_`, `deep_line_`, `deep_edge_`, `deep_patch_`, `deep_rim_`,
-`deep_sway_`, `deep_held_`, `deep_drain_` or `crown_`) it names them and says that what the
-documents say is of the model's own values. Where it gives what was measured on networks of the
-capillary model, it says that those had no side trees. In its section on the labels a paragraph
-says what a piece of a side tree is to a label: an arteriole or a venule of the superficial bed
-with the kind of its tree, so that it is in `lumen_artery` or `lumen_vein`, in `calibre`, on the
-centre lines and in every policy that takes arteries and veins of its lumen, that of the large
-vessels among them, which the widest side trees reach. Only the lines between the trees are
-capillaries of that bed, so a label calls small vessels artery or vein that a network without side
-trees does not have, and no rule of a label was set on such a network; from the rows of the scenes
-stands the length of the arteries, of the veins and of the capillaries. In the section "The truth
-in depth" it says that the superficial bed holds every piece of a side tree, that a side tree
-counts as an artery or a vein that is not drawn, without its first stretch inside the vessel that
-it leaves, and that no crossing of one is listed. The tests write such data sets with a stand-in
-of the generator, by the command and by the function, one of given networks of both kinds, and one
-scene of a grown eye with the generator of the package, on a coarse plexus and a small pattern,
-whose truth file they hold to the rule of the tubes and whose labels of arteries and veins to lie
-over the side trees. That holds where a label lies and is no reading of one.
+section 7.9; where `plex_3mm_export` did, on which scans its look was fitted, what is not met and
+what readers made of it, in those of section 7.11, and of either that all of this is of the preset
+as the package holds it, where the params of the run replaced numbers of it; where `plex_3mm` did,
+that section 7.10 has pictures of such networks under it beside real scans; and where neither of
+the two presets for side trees did, that readers were shown pictures under those; and it names
+section 12.15 of this document for how such a field is built, what its numbers rest on and what is
+not known of it. A test holds both ends against the documents. Where the params of a run give
+numbers of the side trees, of the beds in lines or of the crowns (names that begin with
+`side_tree_`, `line_`, `superficial_patch_`, `middle_`, `deep_line_`, `deep_edge_`, `deep_patch_`,
+`deep_rim_`, `deep_sway_`, `deep_held_`, `deep_drain_` or `crown_`) it names them and says that
+what the documents say is of the model's own values. Where it gives what was measured on networks
+of the capillary model, it says that those had no side trees, and what the same measure gave on
+networks with them (7.10 and 7.11 there). And where one of the two presets for side trees scanned
+a scene without them, the section on the forms says that its numbers were not set for such
+vessels. In its section on the labels a paragraph says what a piece of a side tree is to a label:
+an arteriole or a venule of the superficial bed with the kind of its tree, so that it is in
+`lumen_artery` or `lumen_vein`, in `calibre`, on the centre lines and in every policy that takes
+arteries and veins of its lumen, that of the large vessels among them, which the widest side trees
+reach. Only the lines between the trees are capillaries of that bed, so a label calls small
+vessels artery or vein that a network without side trees does not have, and no rule of a label was
+set on such a network; from the rows of the scenes stands the length of the arteries, of the veins
+and of the capillaries. In the section "The truth in depth" it says that the superficial bed holds
+every piece of a side tree, that a side tree counts as an artery or a vein that is not drawn,
+without its first stretch inside the vessel that it leaves, and that no crossing of one is listed.
+The tests write such data sets with a stand-in of the generator, by the command and by the
+function, one of given networks of both kinds, and one scene of a grown eye with the generator of
+the package, on a coarse plexus and a small pattern, whose truth file they hold to the rule of the
+tubes and whose labels of arteries and veins to lie over the side trees. That holds where a label
+lies and is no reading of one.
 
 **The notice of a preset.** A data set in which a preset that carries the notice (13.3) rendered
 a scan holds the notice in a section of its README, with those presets and the number of scans
@@ -7558,8 +7664,9 @@ across each vessel):
   zones, and every statistic that depends on the background (the black pixels, the level of the
   avascular zone, the gap beside a capillary) can be read. For `plex_3mm` and for
   `plex_3mm_matched` they have been held against real pictures with this chain, on pictures of
-  eight eyes of the model ([validation.md](validation.md), sections 7.8 and 7.10, have each row),
-  and for no other preset. The levels are start values of the presets.
+  eight eyes of the model, and for `plex_3mm_export`, which was fitted on the medians of the real
+  ones ([validation.md](validation.md), sections 7.8, 7.10 and 7.11, have each row), and for no
+  other preset. The levels are start values of the presets, but for that one.
 - A deeper slab shows the copies of the vessels above it. The phantom has no vessel in its deep
   slab: what the deep picture shows under a vessel is what the removal of projections leaves of
   its tail, the tail weight times the residue of the preset (0.61 and 0.26 on `plex_3mm`), times
@@ -7587,23 +7694,23 @@ and what else was measured on it, with what is met and what is not, are in
 | Depth cells | every A-scan is a stack of cells of 5 um, and all slabs of an acquisition are cut from the same cells | each device cuts its own slabs from the surfaces of the eye, and a lumen is in every slab that it reaches; a vessel is not sorted into one slab by the depth of its axis |
 | Scene, acquisition, shot | the geometry is computed once per eye, field and device; a scan is cheap; a shot records what acted where | the cost of a picture is mostly geometry that no scan changes (13.11) |
 | The overlap law in the plane of a cell | s = m / (B (1 - o) + o), with no axial dilution of a lumen | the brightness of a capillary against a wide vessel is then set by the share of the beam on its lumen and by its looks; a gate deeper than a capillary would dim it by the tissue above and below |
-| The constants of the law | a beam of 8.6 um on every device (in `plex_3mm_matched` alone another, found with its other numbers, 13.3); B a number of the preset: the published table on AngioVue at 3 mm and, by its line, at the pitch of every 6 mm preset; start values of their own on Triton and PLEX Elite at 3 mm (0.55 on `plex_3mm`) | the beam is published for one device and carried to the others; the last two are start values: with the published constant capillaries are brighter against wide vessels than in real pictures of those devices, and with these they are nearer (`EVIDENCE`, `overlap_b`). A fitted constant moves with the lumen that is given to a capillary, and no preset claims its constant to better than a factor of 2 (`NOT_CLAIMED`) |
+| The constants of the law | a beam of 8.6 um on every device (in `plex_3mm_matched` and in `plex_3mm_export` another, found with their other numbers, 13.3); B a number of the preset: the published table on AngioVue at 3 mm and, by its line, at the pitch of every 6 mm preset; start values of their own on Triton and PLEX Elite at 3 mm (0.55 on `plex_3mm`) | the beam is published for one device and carried to the others; the last two are start values: with the published constant capillaries are brighter against wide vessels than in real pictures of those devices, and with these they are nearer (`EVIDENCE`, `overlap_b`). A fitted constant moves with the lumen that is given to a capillary, and no preset claims its constant to better than a factor of 2 (`NOT_CLAIMED`) |
 | Speckle per cell and A-scan, before the maximum | the largest of the looks of a cell multiplies its signal, and a slab keeps the largest cell | one source gives the beading of capillaries, the grain of wide vessels and the brightness of one against the other. On the devices that scan one volume no pair of speckle and overlap constant that was tried has the real beading and the real grain together (`EVIDENCE`, `speckle_cv` of `triton_3mm`): open |
 | The law of one look | a form of the preset: log-normal on every one, or the mean of one to three Weibull variates | the numbers of every preset were set with the log-normal law; a raw volume of one research system shows the other. Which law the device of a preset has is not known, and a speckle does not carry from one law to the other (13.3) |
 | Looks by the height of a lumen | 1 + 2 h / 5 looks, shared out over the cells; an A-scan sees the first `looks_max` | with one whole look for every touched cell the brightness of a capillary steps with its depth modulo 5 um (the greatest mean 1.12 times the least; now below 1.06). Without a limit the plateau of a vessel rises with its calibre and a trunk shows at full brightness in every slab that its lumen reaches (`EVIDENCE`, `looks_max`). The limit is a model of an effect, and why one device should see 8 looks in one pattern and 12 in another is not explained. The other rule of the looks, one for every 5 um and one at the least, is a form: fits with either rule on layouts of real pictures did not decide between the two (`NOT_CLAIMED`) |
 | The flow response | 1 - exp(-alpha t v / v_ref) with the speed of the red cells; no speed: saturated; speed 0: no signal | an unperfused vessel must not be drawn at full brightness. `flow_v_ref` is assumed on every preset: no published link from the decay rate to a speed was found |
 | No reflectance of a layer | nothing in the chain depends on the layer that a vessel lies in | a reflectance for every layer would have to be assumed, and the constants that are fitted beside it could not be told from it |
-| Slab rules as data | a rule per slab in the preset, cut from surfaces; every slab has two bounds of its own | devices cut differently. The Triton presets have the cut of AngioVue, not the published one of Topcon: a decision against a published number (`EVIDENCE`, `slabs.deep.top` of `triton_3mm`), and open. The two single slabs of `plex_3mm_matched` meet 16 um above the place of the published rule of their device, because the published pictures ask for that under the layer model of this package (13.3): open as well |
-| Static noise as the largest of K values | two depth zones that the slabs of a scan share, each one random field; K grows with the thickness of a zone, and a slab takes the share of a zone that it holds | the slab of both complexes then shows the noise of the two single slabs where each is the larger, and a pit, where a zone is thin, is darker than the tissue beside it. The family, the scale, the offset and K of every zone are start values. The share of black pixels that they give is near the real one on some presets and far from it on others (`KNOWN_MISSES`) |
-| The tail as a second projection | the cells above a slab, projected with a speckle of their own, times one weight | the copy of a vessel has the width and the grain of a vessel, and is not a blurred shadow. One weight for every calibre, but in `plex_3mm_matched`: there it rises with the calibre, because the capillaries of the superficial picture do not stand in the dark centre of the deep one in four published pairs (13.3) |
-| The removal of projections | flow is kept where it stands out from a residue of the tail, and the residue stays; as forms, a slab first loses a share of its flow and a level of its noise where the scan shows a vessel above it, has a faint copy of that vessel once it is composed, where it shows vessels of its own, loses a background of its own, and has a soft grey about what the scan shows above it and about the feet of the venules | a device leaves a part of a tail and takes a part of the flow under a wide vessel; both are in the labels. `removal_residue` is a start value, and that of `plex_6mm` is carried from `plex_3mm` and too small there. The loss, the copy, the haze and the grey at the feet were set on four published pairs of pictures of one device: where the superficial picture is bright the vessels of the deep one are dimmer, and the gaps between them grey (13.3). A grey that was a smooth band was tried before the copy, and readers named the bands. The haze is smooth again, but wider and weaker: of eight readers one named flat bands and two took them for the mark of a real scan. What in the device makes any of them is not known, and no other preset has one: open |
+| Slab rules as data | a rule per slab in the preset, cut from surfaces; every slab has two bounds of its own | devices cut differently. The Triton presets have the cut of AngioVue, not the published one of Topcon: a decision against a published number (`EVIDENCE`, `slabs.deep.top` of `triton_3mm`), and open. The two single slabs of `plex_3mm_matched` and of `plex_3mm_export` meet 16 um above the place of the published rule of their device, because the published pictures ask for that under the layer model of this package (13.3): open as well |
+| Static noise as the largest of K values | two depth zones that the slabs of a scan share, each one random field; K grows with the thickness of a zone, and a slab takes the share of a zone that it holds | the slab of both complexes then shows the noise of the two single slabs where each is the larger, and a pit, where a zone is thin, is darker than the tissue beside it. The family, the scale, the offset and K of every zone are start values, but for the scale and the offset of both zones of `plex_3mm_export`, which are fitted (13.3). The share of black pixels that they give is near the real one on some presets and far from it on others (`KNOWN_MISSES`) |
+| The tail as a second projection | the cells above a slab, projected with a speckle of their own, times one weight | the copy of a vessel has the width and the grain of a vessel, and is not a blurred shadow. One weight for every calibre, but in `plex_3mm_matched` and `plex_3mm_export`: there it rises with the calibre, because the capillaries of the superficial picture do not stand in the dark centre of the deep one in four published pairs (13.3) |
+| The removal of projections | flow is kept where it stands out from a residue of the tail, and the residue stays; as forms, a slab first loses a share of its flow and a level of its noise where the scan shows a vessel above it, has a faint copy of that vessel once it is composed, where it shows vessels of its own, loses a background of its own, and has a soft grey about what the scan shows above it and about the feet of the venules | a device leaves a part of a tail and takes a part of the flow under a wide vessel; both are in the labels. `removal_residue` is a start value, and that of `plex_6mm` is carried from `plex_3mm` and too small there. The loss, the copy, the haze and the grey at the feet of `plex_3mm_matched` were set on four published pairs of pictures of one device: where the superficial picture is bright the vessels of the deep one are dimmer, and the gaps between them grey (13.3). A grey that was a smooth band was tried before the copy, and readers named the bands. The haze is smooth again, but wider and weaker: of eight readers one named flat bands and two took them for the mark of a real scan. `plex_3mm_export` has the loss and the copy alone, fitted on the medians of 79 exports. What in the device makes any of them is not known, and no other preset has one: open |
 | Composition by the largest | a slab shows the largest of its flow, its tail and its noise; nothing adds | flow and static signal are not added in a decorrelation picture; open where both are of one size |
 | Reflectance | one number for every A-scan, which lowers the noise along a published line and takes the flow below a mask | a scan of low signal strength then loses noise and no capillaries, where real scans lose capillaries (`KNOWN_MISSES`); the sizes and shapes of floaters, the tilt and the vignette are assumed |
 | Motion as displaced A-scans | a plan of events, raises, strips and blinks and, as a form, a drift that lays every B-scan aside; every A-scan reads at a shift of whole fine pixels, cut to the reach of its beam | a device re-scans what a movement spoils, and what is left is small. Every rate is a start value, the steps and holds are assumed, and the mix of bright lines, dark lines and breaks of real pictures is not met (`KNOWN_MISSES`). The drift of `plex_3mm_matched` hides most of its events (below). The bounds of a slab do not follow a displaced B-scan |
 | Bright lines as a rise towards free flow | every value below one V rises by a share, by less in a thin slab | movement between repeats decorrelates static tissue as flow does. The texture of a line and the 50 um of tissue from which a rise is whole are constants of the code without evidence |
 | One Gaussian for all blur beyond the beam | `smooth_px` after the merge | the optics of a living eye, registration and export are not modelled one by one |
-| The display of the device | black, white, gamma, grey levels, resize, JPEG; a white for every picture on Triton; a local background and row offsets on PLEX Elite, and as a form a second background over a wider reach; a flow gain per slab in the composition | a straight display curve is assumed on six presets (gamma 1). `plex_3mm_matched` has a bent one, a start value of the search on the greys of published pictures (13.3) and no finding on the display of the device |
-| Eighteen more rules as forms that are off | a static noise that comes in clusters, one with faint lines along the B-scans, one that is fainter where its zone holds more tissue, one whose grain is drawn out into short strokes, one that leans to bright values, what a slab loses to the removal of projections, the copy that this leaves in it, where that copy fades, what the removal does to the noise, a noise that goes with the flow about it, the background of such a slab, the haze about the vessels above it, the grey at the feet of rising venules, the speckle of a deeper slab, the level at which the backgrounds hold the picture, a second background over a wider reach, the gaps of thin vessels and a drift of the eye are built, and only `plex_3mm_matched` has them on | they were set outside the package together with the vessels of 12.15 on numbers of published pictures of one device: the clusters, the strokes, the skew, the speckle of the deeper slab and the eight rules of the removal on four pairs of pictures, the superficial and the deep one of a scan each, the faint lines, the noise that goes with the tissue and the two rules of the backgrounds on the superficial pictures of these pairs (the greys, the grain of the dark centre), and the gaps on five superficial pictures (how the brightness changes along a capillary; 13.3, and [validation.md](validation.md), section 7.9). Each form is a rule that a device may have. The drift and the faint lines were also read on the rows of the pictures by themselves; none of the others was, and which of them a device has is open |
+| The display of the device | black, white, gamma, grey levels, resize, JPEG; a white for every picture on Triton; a local background and row offsets on PLEX Elite, and as a form a second background over a wider reach; a flow gain per slab in the composition | a straight display curve is assumed on six presets (gamma 1). `plex_3mm_matched` has a bent one, a start value of the search on the greys of published pictures, and `plex_3mm_export` another, of the fit on the medians of 79 exports (13.3); neither is a finding on the display of the device |
+| Eighteen more rules as forms that are off | a static noise that comes in clusters, one with faint lines along the B-scans, one that is fainter where its zone holds more tissue, one whose grain is drawn out into short strokes, one that leans to bright values, what a slab loses to the removal of projections, the copy that this leaves in it, where that copy fades, what the removal does to the noise, a noise that goes with the flow about it, the background of such a slab, the haze about the vessels above it, the grey at the feet of rising venules, the speckle of a deeper slab, the level at which the backgrounds hold the picture, a second background over a wider reach, the gaps of thin vessels and a drift of the eye are built; `plex_3mm_matched` has them all on, and `plex_3mm_export` six | they were set outside the package together with the vessels of 12.15 on numbers of published pictures of one device: the clusters, the strokes, the skew, the speckle of the deeper slab and the eight rules of the removal on four pairs of pictures, the superficial and the deep one of a scan each, the faint lines, the noise that goes with the tissue and the two rules of the backgrounds on the superficial pictures of these pairs (the greys, the grain of the dark centre), and the gaps on five superficial pictures (how the brightness changes along a capillary; 13.3, and [validation.md](validation.md), section 7.9). Each form is a rule that a device may have. The drift and the faint lines were also read on the rows of the pictures by themselves; none of the others was, and which of them a device has is open |
 | The randomiser gives settings | `draw` returns an `Acquisition` and leaves the preset alone | one scene serves every scan of an eye |
 | Presets as code | one frozen record with the evidence of every number beside it | a preset that a file can silently replace is not the preset that was tested |
 | Labels from the truth | every label is drawn from the network and the record of a shot; `visible` is the most that a scan can show; a grader is a policy | a label that is detected in a picture has the errors of the detector, and a label that is called what a grader draws needs a model of the grader, which is a record that can be fitted and is not fitted yet |
@@ -7634,7 +7741,8 @@ that is the network's and how much the instrument's has not been separated; and 
 between two scans of one eye beyond noise, motion and settings is not modelled. No ophthalmologist
 and no trained grader has judged a picture of this instrument in a blind test. Judges that were AI
 vision models told pictures of two earlier forms of the chain from real ones at once; what such
-readers made of pictures of `plex_3mm_matched` is in [validation.md](validation.md), section 7.9.
+readers made of pictures of `plex_3mm_matched` is in [validation.md](validation.md), section 7.9,
+and what they made of those of `plex_3mm_export` in section 7.11.
 
 **The dark middle of the deep slab of a PLEX Elite preset.** The last of the known misses is of
 eyes that the package grew without side trees. Under `plex_3mm` the deep slab of such an eye has a
@@ -7667,13 +7775,14 @@ vessel nearest to the centre of the dark middle of the deep slab lies 704 um fro
 ([validation.md](validation.md), section 7.10): the higher cut, which was set on printed pictures
 (13.3), gives these scans their dark middle as well.
 
-**What the two single slabs of `plex_3mm_matched` show of the vessels at the fovea.** They meet
-16 um above `ZEISS_IPL` (13.3). Counted once by a script on fields of 3 mm at the fovea of
-eleven eyes with side trees (2001 to 2008, 11, 12 and 6001): the share of the length of a bed at
-which a depth cell of the lumen belongs to a slab, by the rule of the labels (13.4), per cent,
-least to greatest over the eyes. The length is that in space: the vessels between two beds go
-down steeply, and the plane of a picture has 18 to 23 % of their length. The drawn vessels, the
-bed of the nerve fibre layer and the superficial bed lie in the superficial slab whole.
+**What the two single slabs of `plex_3mm_matched` show of the vessels at the fovea.** They meet 16
+um above `ZEISS_IPL` (13.3), and those of `plex_3mm_export` are the same. Counted once by a script
+on fields of 3 mm at the fovea of eleven eyes with side trees (2001 to 2008, 11, 12 and 6001): the
+share of the length of a bed at which a depth cell of the lumen belongs to a slab, by the rule of
+the labels (13.4), per cent, least to greatest over the eyes. The length is that in space: the
+vessels between two beds go down steeply, and the plane of a picture has 18 to 23 % of their
+length. The drawn vessels, the bed of the nerve fibre layer and the superficial bed lie in the
+superficial slab whole.
 
 | Bed | In the superficial slab | In the deep slab | In both |
 |---|---|---|---|
@@ -7713,9 +7822,11 @@ picture. A drift, which displaces every row against the next, widens that spread
 counts from 0.44 to 0.52 on, and without it from 0.28 to 0.30 on (by eye, medians of four scans).
 So a picture of this preset has 0.52 of these breaks, where its rate was set for 0.58. The step of
 the drift and the rate of the events were never set together against both numbers, and no number
-was changed for this: whoever fits the preset has to do that. `NOT_CLAIMED` has a line for it. The
-labels are not concerned: where an A-scan was read is in the record of its scan and is not looked
-for in the picture.
+was changed for this: whoever fits the preset has to do that. `NOT_CLAIMED` has a line for it.
+`plex_3mm_export` has the same drift and the same rate: 0.49 breaks a picture on 88 nominal scans
+of eleven eyes, 0.66 with a drift of 1.0 um and 0.94 without one, where the 79 scans on which it
+was fitted have 0.61. The labels are not concerned: where an A-scan was read is in the record of
+its scan and is not looked for in the picture.
 
 **Assumed, by the evidence of the presets** (each is an `A` entry): the speed `flow_v_ref`; the
 travel of the beam, `scan_duty`; that the lumen scatters and not the column of red cells
@@ -7790,30 +7901,30 @@ exist; a picture in depth would need an axial point-spread function, and the tru
 13.12 is geometry and no such picture); any shadow of blood beyond "an A-scan sees the first
 `looks_max` looks of blood" (what a slab loses to the removal of projections under a preset with
 that form would look like one, 13.5); a source of the beading of capillaries other than the
-speckle, in the six presets without gaps (in `plex_3mm_matched` they are one: without speckle
-and noise the ridge of a level capillary of 6.5, 5 and 4 um varies along its course by 0.42,
-0.67 and 0.98 of its mean, standard deviation, with gaps of `looks` 0.578, and without gaps not
-at all); the registration of two volumes beyond their mean and the strips of a merged picture;
-an event of motion that begins inside a B-scan; errors of a device in finding the surfaces of
-its slabs, also in a displaced B-scan; a loss of capillaries with the signal strength of a scan;
-disease; the icon of the slab that the export of an AngioVue stamps into a picture (the measures
-leave its place out of every picture of such a preset, real or rendered:
+speckle, in the six presets without gaps (in the two others they are one: in `plex_3mm_matched`,
+without speckle and noise the ridge of a level capillary of 6.5, 5 and 4 um varies along its
+course by 0.42, 0.67 and 0.98 of its mean, standard deviation, with gaps of `looks` 0.578, and
+without gaps not at all); the registration of two volumes beyond their mean and the strips of a
+merged picture; an event of motion that begins inside a B-scan; errors of a device in finding the
+surfaces of its slabs, also in a displaced B-scan; a loss of capillaries with the signal strength
+of a scan; disease; the icon of the slab that the export of an AngioVue stamps into a picture (the
+measures leave its place out of every picture of such a preset, real or rendered:
 `octa_measures.valid_mask`). A beam that is far wider than any that the randomiser draws reaches
-beyond the fine grid, finds nothing there and reads less at the edge of a picture: from a
-defocus of 44 to 47 um at 3 mm and of 56 to 89 um at 6 mm, where the randomiser draws 20 um at
-most. It is refused only where its filter would be longer than a filter of the chain may be.
+beyond the fine grid, finds nothing there and reads less at the edge of a picture: from a defocus
+of 44 to 47 um at 3 mm and of 56 to 89 um at 6 mm, where the randomiser draws 20 um at most. It is
+refused only where its filter would be longer than a filter of the chain may be.
 
 **The room beyond the field.** Of the eight A-scans that the fine grid reaches beyond the field,
-six are for the largest displacement of an A-scan and two for the beam, and the border to which
-a network has to be complete is counted the same way, for the beam of the preset (eight A-scans
-and three sigmas of that beam). A scan that is out of focus has a wider beam: on the six presets
-with a beam of 8.6 um the filter of the beam ends 1.25 to 1.75 A-scans from its centre without
-defocus, 1.5 to 2.5 at a defocus of 10 um and 2.25 to 4 at 20 um, by the preset, and on
-`plex_3mm_matched` where its own beam does; the randomiser gives a defocus to 2 % of the scans
-of healthy eyes and to 19 to 27 % of those of a clinic. The step that displaces A-scans
-therefore limits a displacement by the reach that the beam of its scan leaves on the grid
-(13.5), so that no displaced A-scan reads beyond the grid, where everything is 0, and the record
-counts the A-scans that it cut.
+six are for the largest displacement of an A-scan and two for the beam, and the border to which a
+network has to be complete is counted the same way, for the beam of the preset (eight A-scans and
+three sigmas of that beam). A scan that is out of focus has a wider beam: on the six presets with
+a beam of 8.6 um the filter of the beam ends 1.25 to 1.75 A-scans from its centre without defocus,
+1.5 to 2.5 at a defocus of 10 um and 2.25 to 4 at 20 um, by the preset, and on `plex_3mm_matched`
+and `plex_3mm_export` where their own beams do; the randomiser gives a defocus to 2 % of the scans
+of healthy eyes and to 19 to 27 % of those of a clinic. The step that displaces A-scans therefore
+limits a displacement by the reach that the beam of its scan leaves on the grid (13.5), so that no
+displaced A-scan reads beyond the grid, where everything is 0, and the record counts the A-scans
+that it cut.
 
 ### 13.11 What a scene, a scan and its labels cost
 
@@ -8754,20 +8865,20 @@ label of a slab; a sum over labels is not the volume of a bed; and the faults of
 network are shown as they are (13.7 has the last two with their sizes).
 
 **How close a share is to the true share of volume.** Along the beam `lumen / 20480` is exact to
-one step; across it is sampled. A tube along the beam is counted by whole sample lines: the
-least and the greatest number of lines inside its lumen over the places where its axis can stand
-between them, and what that is of its true cross-section (`tubes.lines_inside`), for the
-patterns of the presets that carry no notice (`plex_3mm_matched` has that of `plex_3mm`). The
-count is taken at 256 x 256 places of the axis in one square of lines, so the least and the
+one step; across it is sampled. A tube along the beam is counted by whole sample lines: the least
+and the greatest number of lines inside its lumen over the places where its axis can stand between
+them, and what that is of its true cross-section (`tubes.lines_inside`), for the patterns of the
+presets that carry no notice (`plex_3mm_matched` and `plex_3mm_export` have that of `plex_3mm`).
+The count is taken at 256 x 256 places of the axis in one square of lines, so the least and the
 greatest number are those of these places and no bounds: with 16 times as many places a side the
 lumen of 12 um on a pitch of 12 um has 46 lines at the least where the table has 47, and that of
-40 um on a pitch of 15 um 364 at the most where it has 363; for a lumen of 6 um, which the
-README of a data set prints, both counts agree on six pitches from 9.4 to 18.8 um. The function
-takes a lumen of up to 400 um, the widest that the instrument reads, that is at most 320 of its
-sample lines wide (`tubes.MOST_LINES_ACROSS`): its arrays grow with the square of the lines
-across a lumen, and a wider lumen or a finer pitch is refused by name. A data set asks that
-number at its door, so that no run is begun whose README would need the count of a lumen of 6 um
-on a finer pitch than 0.075 um (13.8).
+40 um on a pitch of 15 um 364 at the most where it has 363; for a lumen of 6 um, which the README
+of a data set prints, both counts agree on six pitches from 9.4 to 18.8 um. The function takes a
+lumen of up to 400 um, the widest that the instrument reads, that is at most 320 of its sample
+lines wide (`tubes.MOST_LINES_ACROSS`): its arrays grow with the square of the lines across a
+lumen, and a wider lumen or a finer pitch is refused by name. A data set asks that number at its
+door, so that no run is begun whose README would need the count of a lumen of 6 um on a finer
+pitch than 0.075 um (13.8).
 
 | Preset: pitch, lines, their distance | Lumen of 4 um | 6 um | 8 um | 12 um | 40 um |
 |---|---|---|---|---|---|

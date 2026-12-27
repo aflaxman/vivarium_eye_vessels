@@ -82,13 +82,14 @@ P6 = PRESETS["plex_6mm"]
 # The streams of random numbers that a plan, the strips and the texture are drawn from.
 STREAM_NUMBERS = {"plan": 7001, "strips": 7002, "texture": 7006}
 # The mean number of events in a volume of the nominal scan, and of strips of its merged
-# picture along the rows and along the columns: of four presets here, and of the three
+# picture along the rows and along the columns: of five presets here, and of the three
 # that carry a notice of their own as the table beside the tests of the notice has them.
 EVENT_RATE = {
     "angiovue_6mm_hd": 0.45,
     "plex_3mm": 0.95,
     "plex_6mm": 0.9,
     "plex_3mm_matched": 0.95,
+    "plex_3mm_export": 0.95,
     **{name: held["motion.event_rate"] for name, held in UNDER_NOTICE.items()},
 }
 STRIP_RATE = {
@@ -96,6 +97,7 @@ STRIP_RATE = {
     "plex_3mm": (0.0, 0.0),
     "plex_6mm": (0.0, 0.0),
     "plex_3mm_matched": (0.0, 0.0),
+    "plex_3mm_export": (0.0, 0.0),
     **{name: held["motion.strip_rate"] for name, held in UNDER_NOTICE.items()},
 }
 # For how many B-scans an event or a strip is held, from the least to the greatest.
@@ -104,6 +106,7 @@ HOLD_LINES = {
     "plex_3mm": (2, 11),
     "plex_6mm": (2, 11),
     "plex_3mm_matched": (2, 11),
+    "plex_3mm_export": (2, 11),
     **{name: held["motion.hold_lines"] for name, held in UNDER_NOTICE.items()},
 }
 # How far an A-scan may be displaced along an axis, in fine pixels: in a scan in focus,
@@ -2092,7 +2095,7 @@ def test_the_reach_takes_the_end_of_the_beam_from_the_step_that_lays_it(name: st
         in_focus = end_of_the_beam(device, device.beam_fwhm_um)
         assert 5 <= in_focus <= 7 and BESIDE_THE_FIELD - in_focus > 24
     else:
-        assert name == "plex_3mm_matched"
+        assert name in ("plex_3mm_matched", "plex_3mm_export")
 
 
 def test_a_beam_that_ends_a_hair_from_a_whole_fine_pixel_has_its_own_reach() -> None:

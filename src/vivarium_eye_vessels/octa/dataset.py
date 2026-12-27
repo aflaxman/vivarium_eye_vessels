@@ -190,9 +190,11 @@ scan, the row of a scan holds that entry of the description under ``network``,
 ``dataset.json`` counts the scenes (``networks.scenes_with_side_trees``), and the README
 says how many scenes have such a network, what side trees are, where the documents say
 what is known of them, whose numbers they have, and which vessels the labels and the truth
-call arteries and veins. Where such a scene was scanned under ``plex_3mm_matched`` it says
-how the numbers of both were chosen and what readers made of the pictures. A data set
-without such a network has none of these sentences. Two things are refused
+call arteries and veins. Where such a scene was scanned under ``plex_3mm_matched`` or under
+``plex_3mm_export`` it says how the numbers of the preset were chosen or fitted and what
+readers made of the pictures. A data set without such a network has none of these sentences,
+and where one of these two presets scanned such a data set it says that the numbers of the
+preset were not set for its vessels. Two things are refused
 of networks that are given: a description whose key ``side_trees`` holds anything but a
 mapping that is not empty, since a network without side trees has no such key, and an
 eye of which one network was built with side trees and another without, since two scenes
@@ -592,6 +594,13 @@ _A_READING = "line_wander of vnv/octa_measures.py"
 # name of the number.
 _FITTED_BEFORE = "earlier form of the chain"
 _OF_WHAT_IS_PUBLISHED = "the number is the spread of what is published"
+# Those by which one says that its number was fitted for the preset, with others, on scans as
+# the device exports them.
+_FITTED_ON_EXPORTS = "fitted, with 29 other numbers of the camera together"
+# And those by which one says that it is a spread that was set by how far those scans lie apart.
+_AS_FAR_AS_EXPORTS = "Tried in three steps, together with the other spreads between scans"
+# And that by which the entry of the spread of a black says that it follows from that black.
+_FROM_THE_BLACK = "D: derived from the black"
 _LIE_APART_IN = {"display_gain_sd": "brightness", "speckle_sd": "speckle"}
 _ROSE_TERMS = (
     "ROSE-1 is released by its authors on request, for academic research use only. "
@@ -673,6 +682,39 @@ _BESIDE_PUBLISHED_PICTURES = (
     "smooth grey bands where a vessel above was taken out. This says nothing of fields away "
     "from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
     "blind test"
+)
+# The same for the preset whose look was fitted on scans as the device exports them.
+_EXPORTS_READ = "`docs/validation.md`, section 7.11,"
+_FITTED_UNDER = "plex_3mm_export"
+_BESIDE_EXPORTS = (
+    f"The numbers of the look of `{_FITTED_UNDER}` were fitted, on eyes of the model with side "
+    "trees, to the medians of 79 real scans of 3 mm at the fovea as one device saved them "
+    "(AROMA, doi:10.5281/zenodo.18258095, CC BY 4.0). The contrast of those scans is softer than "
+    f"that of the printed pictures by which `{_READ_UNDER}` was set. In the rows that the "
+    f"section named below gives, the medians of pictures of `{_FITTED_UNDER}` are near those of "
+    "the scans, but for some that are named there. The main one is that the superficial picture "
+    "is walled in: at equal length of line closed cells hold 15 % of its dark ground, where the "
+    "real scans have 7 %. That the others are near is what the numbers were fitted for, and "
+    "nothing is said of scans that were not in the fit, of another field or of another device. "
+    "Readers who did not know which was which, AI vision models and not graders, eight for either "
+    "slab, saw four scans of nine eyes each beside the four published pictures. The scans were "
+    "drawn as this command draws them, but without a blink, a shadow, a defocus or a tilt, and "
+    "the eyes were picked for a dark middle as large as that of those pictures, as about one eye "
+    "in five has it. Every reader told the two kinds apart. In the superficial slab they called "
+    "24 of 32 scans of the model real and 8 of 32 published pictures, in the deep slab 0 of 32 "
+    "and 32 of 32. The printed pictures have a harder contrast, so this does not say how much of "
+    "the difference is the contrast and how much the vessels. What sets a deep picture of the "
+    "model apart, as these readers name it: single vessels in short pieces with kinks and free "
+    "ends; places where vessels gather with a blurred bright middle and few short arms; and "
+    "empty patches. No human grader has seen such pictures in a blind test"
+)
+# The share of vessel pixels on networks with side trees, as the documents report it.
+_DENSITY_WITH_SIDE_TREES = (
+    "On networks with side trees the share was larger still under `plex_3mm` and under "
+    f"`{_READ_UNDER}`, 0.391 and 0.397 in the superficial slab and 0.135 and 0.137 in the deep "
+    "one (`docs/validation.md`, section 7.10, which did not read the slab of the whole retina), "
+    f"and under `{_FITTED_UNDER}` it was 0.310, 0.423 and 0.075 in the three slabs ({_EXPORTS_READ} "
+    "says which of these are near the real ones)"
 )
 _SIDE_TREES_ARE = (
     "small arterioles and venules that leave the drawn vessels and branch, grown once "
@@ -2053,8 +2095,8 @@ def other_files(
 # designed, on networks that stood in for those of a capillary model, and are given as
 # they were found there. The last stands for a finding on eyes that the package grew
 # without side trees, under plex_3mm (docs/validation.md, section 7.8). None is of a
-# network with side trees or of plex_3mm_matched, and none was measured again for a data
-# set. The README of a data set of grown eyes names the first by its place, where it says
+# network with side trees or of the two presets for them, plex_3mm_matched and
+# plex_3mm_export, and none was measured again for a data set. The README of a data set of grown eyes names the first by its place, where it says
 # of the flow that no vessel is dimmed for slow blood, and the last is the last of the
 # list: a new sentence of a stand-in goes before it.
 KNOWN_MISSES: tuple[str, ...] = (
@@ -2090,7 +2132,7 @@ KNOWN_MISSES: tuple[str, ...] = (
     "No ophthalmologist and no trained grader has judged a picture of this instrument in "
     "a blind test. Judges that were AI vision models told pictures of two earlier forms of "
     "the chain from real ones at once; what such readers made of pictures of "
-    "plex_3mm_matched is in docs/validation.md, section 7.9.",
+    "plex_3mm_matched and of plex_3mm_export is in docs/validation.md, sections 7.9 and 7.11.",
     "The plateau of a wide vessel does not change with its width: real AngioVue and "
     "PLEX Elite pictures show a wider vessel darker and real Triton pictures brighter. "
     "Only the local background of plex_3mm gives a fall.",
@@ -5794,10 +5836,11 @@ def _of_side_trees(closed: _Closed) -> str:
 
 def _known_of_side_trees(closed: _Closed) -> list[str]:
     """What a README says of what is known of networks with side trees, in two paragraphs.
-    First, where the preset with which such pictures were read scanned an eye with side
-    trees: how the numbers of both were chosen on published pictures, what readers made of
-    the pictures and what still differs (``_BESIDE_PUBLISHED_PICTURES``); of another
-    preset, that it is not known. Then where the documents of the package say how such a
+    First, where a preset with which such pictures were read scanned an eye with side
+    trees: how the numbers of both were chosen on published pictures, or those of the camera
+    fitted on real scans, what readers made of the pictures and what still differs
+    (``_BESIDE_PUBLISHED_PICTURES``, ``_BESIDE_EXPORTS``); where only others did, that it is
+    not known of them. Then where the documents of the package say how such a
     field is built, what its numbers rest on and what is not known of it. The numbers of
     which the documents speak are the model's own, so the paragraph says whose numbers the
     run used: of a run that grew its eyes, which numbers of the side trees, of the lines and
@@ -5817,13 +5860,31 @@ def _known_of_side_trees(closed: _Closed) -> list[str]:
         "can pass between them (`pieces_without_a_line` of `scenes.parquet` counts the "
         "pieces that no line meets)."
     )
-    if any(row["preset"] == _READ_UNDER for row in of_scenes):
-        where = f"({_IN_THE_REPOSITORY}, {_PICTURES_READ} has the pictures and the numbers)"
-        lines += [*_wrapped(f"{_BESIDE_PUBLISHED_PICTURES} {where}."), ""]
-    else:
+    looked_at = {
+        _READ_UNDER: (_BESIDE_PUBLISHED_PICTURES, f"{_PICTURES_READ} has the pictures and"),
+        _FITTED_UNDER: (_BESIDE_EXPORTS, f"{_EXPORTS_READ} has"),
+    }
+    scanned = {row["preset"] for row in of_scenes}
+    for name, (said, read) in looked_at.items():
+        if name in scanned:
+            text = f"{said} ({_IN_THE_REPOSITORY}, {read} the numbers)."
+            replaced = closed.settings["presets"][name]["replaced"]
+            if replaced:
+                text += (
+                    f" All of that is of `{name}` as the package holds it, and the params of this "
+                    f"run replaced {_joined(replaced)}."
+                )
+            lines += [*_wrapped(text), ""]
+    if "plex_3mm" in scanned:
         known += (
-            " How pictures of such networks stand beside published ones was looked at under "
-            f"another preset, `{_READ_UNDER}` ({_PICTURES_READ.rstrip(',')})."
+            " How pictures of such networks under `plex_3mm` stand beside the real scans of a "
+            "public set is in `docs/validation.md`, section 7.10."
+        )
+    if not scanned & set(looked_at):
+        known += (
+            " What readers made of pictures of such networks was looked at under other presets, "
+            f"`{_READ_UNDER}` ({_PICTURES_READ.rstrip(',')}) and `{_FITTED_UNDER}` "
+            f"({_EXPORTS_READ.rstrip(',')})."
         )
     if closed.settings["networks"]["given"]:
         known += (
@@ -5847,14 +5908,14 @@ def _known_of_side_trees(closed: _Closed) -> list[str]:
 def _not_measured_with_side_trees(closed: _Closed) -> str:
     """What a README adds where it gives a measurement on networks of the capillary
     model for a data set of which a network was built with side trees: that those networks
-    had none. Nothing for a data set without such a network."""
+    had none, and what the same measure gave on networks with them. Nothing for a data set
+    without such a network."""
     with_them, _ = _scenes_with_side_trees(closed)
     if not with_them:
         return ""
     return (
         f" Those networks had no side trees; {_networks_with_side_trees(closed)} "
-        f"{'has' if with_them == 1 else 'have'} them. The same rows were read on networks with "
-        "side trees as well (`docs/validation.md`, section 7.10)."
+        f"{'has' if with_them == 1 else 'have'} them. {_DENSITY_WITH_SIDE_TREES}."
     )
 
 
@@ -6527,8 +6588,9 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
     of_no_miss = []
     if _scenes_with_side_trees(closed)[0]:
         of_no_miss.append("a network with side trees")
-    if _READ_UNDER in closed.settings["presets"]:
-        of_no_miss.append(f"a picture of `{_READ_UNDER}`")
+    for name in (_READ_UNDER, _FITTED_UNDER):
+        if name in closed.settings["presets"]:
+            of_no_miss.append(f"a picture of `{name}`")
     none = f"None is of {' or of '.join(of_no_miss)}, and none" if of_no_miss else "None"
     lines = [
         "## What the pictures are not",
@@ -6719,6 +6781,65 @@ def _of_the_steps_of_a_drift(presets: Mapping[str, Mapping[str, Any]]) -> str:
     )
 
 
+def _of_the_spreads_of_exports(name: str, of_device: Mapping[str, Any]) -> str:
+    """What a README says of the spreads between scans that were tried until the scans of a
+    preset lay about as far apart as the real scans on which it was fitted: those that the run
+    left as they are, on which scans they were tried and how near they came. How near is of
+    all of them together, so it is not said where the run replaced one. Nothing for a preset
+    without such a spread, and nothing where the run replaced them all."""
+    fields = {**of_device["fields"], **of_device["randomise"]}
+    of_the_preset = {**PRESET_EVIDENCE[name], **RANDOMISER_EVIDENCE[name]}
+    tried = [at for at, entry in of_the_preset.items() if _AS_FAR_AS_EXPORTS in entry]
+    left = [
+        at
+        for at in tried
+        if at not in of_device["replaced"]
+        and (at in of_device["randomise"] or at in PRESET_EVIDENCE[name])
+    ]
+    if not left:
+        return ""
+    shown = _joined([f"`{at}` = {_shown(fields[at])}" for at in left], mark="")
+    text = (
+        f" {shown} {'is a spread' if len(left) == 1 else 'are spreads'} between scans, tried "
+        "until at the amount 1 scans of eyes of the model with side trees lay about as far apart "
+        f"as {_REAL_SCANS_MEASURED} do ({_EXPORTS_READ.rstrip(',')})"
+    )
+    if len(left) < len(tried):
+        return (
+            f"{text}, together with others that this run replaced: how far its own scans lie "
+            "apart was not read."
+        )
+    return (
+        f"{text}. In the median over 81 rows of that section their spread is 0.96 of the real "
+        "one. That was aimed at, and it does not hold row by row."
+    )
+
+
+def _of_vessels_without_side_trees(closed: _Closed) -> list[str]:
+    """What a README says where a preset whose numbers were set on networks with side trees
+    scanned a scene without them: that they were not set for such vessels. Nothing where no
+    scene is such a one."""
+    scenes = {(row["eye"], row["field"], row["preset"]): row for row in closed.rows}
+    without = [
+        row
+        for row in scenes.values()
+        if row["preset"] in (_READ_UNDER, _FITTED_UNDER) and not row[_SIDE_TREES]
+    ]
+    if not without:
+        return []
+    names = [name for name in PRESETS if any(row["preset"] == name for row in without)]
+    one = len(without) == 1
+    return [
+        "",
+        *_wrapped(
+            f"The numbers of {_joined(names)} were set on pictures of networks with side trees. "
+            f"{'A scene' if one else f'{len(without):,} scenes'} of this data set under "
+            f"{'it' if len(names) == 1 else 'them'} {'has' if one else 'have'} a network without: "
+            "for such vessels these numbers were not set."
+        ),
+    ]
+
+
 def _of_the_forms(closed: _Closed) -> list[str]:
     """The section of a README on the forms of the presets, on where their numbers come
     from and on what a preset does not claim."""
@@ -6788,8 +6909,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 "which the gaps take much can stand out between them in the picture where "
                 "`visible_<slab>` has nothing of it. A label lies where the A-scans of its "
                 "scan read, so it follows a drift as it follows every other displacement. "
-                "What the display takes away, the two backgrounds among it, no label "
-                "follows."
+                "What the display takes away, the backgrounds among it, no label follows."
             ),
             "",
         ]
@@ -6928,9 +7048,24 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 ),
                 "",
             ]
+    is_fitted = [
+        name
+        for name, of_device in settings["presets"].items()
+        if any(
+            _FITTED_ON_EXPORTS in entry
+            for place, entry in PRESET_EVIDENCE[name].items()
+            if place not in of_device["replaced"]
+        )
+    ]
+    but_for = (
+        f"But for numbers of {_joined(is_fitted)} that are said below to be of a fit, no "
+        "number of a preset is fitted for this instrument: every other one is "
+        if is_fitted
+        else "No number of a preset is fitted for this instrument: every one is "
+    )
     lines += [
         *_wrapped(
-            "No number of a preset is fitted for this instrument: every one is "
+            f"{but_for}"
             "published, derived, assumed or a start value, and `dataset.json` has the "
             "entry of each (`presets.<name>.evidence`), which begins with the letter of "
             "its kind. Where one of the last eighteen forms is off, its numbers have no entry."
@@ -6960,6 +7095,15 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 f" {before} of the {kinds['F']} from real pictures "
                 f"{'was' if before == 1 else 'were'} fitted in an earlier form of the chain "
                 "and carried over."
+            )
+        of_the_fit = sum(_FITTED_ON_EXPORTS in entry for entry in entries.values())
+        if of_the_fit:
+            text += (
+                f" {of_the_fit} of the {kinds['F']} from real pictures are of one fit of the "
+                "camera, by steps on nominal scans of eight eyes of the model with side trees, on "
+                f"the medians of {_REAL_SCANS_MEASURED} ({_EXPORTS_READ.rstrip(',')}); two more "
+                "that were fitted with them came out at nothing and are off. They "
+                "belong to those vessels, and are no measurement of the device."
             )
         found: list[str] = []
         for on_pictures in _SEARCHED:
@@ -7028,8 +7172,11 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 f"in the place of the randomiser's own: {brought} "
                 f"(`presets.{name}.randomise` in `dataset.json`)."
             )
-            if "display.black" in of_device["replaced"] and (
-                "black_shift_sd" in of_device["randomise"]
+            of_the_black = RANDOMISER_EVIDENCE[name].get("black_shift_sd", "")
+            if (
+                "display.black" in of_device["replaced"]
+                and "black_shift_sd" in of_device["randomise"]
+                and of_the_black.startswith(_FROM_THE_BLACK)
             ):
                 text += (
                     " `black_shift_sd` follows from the black that the package has for the "
@@ -7055,7 +7202,9 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 f"preset ({shown}). The pairs are of four articles, and how each was exported "
                 "is not known: scans that one clinic exports in one way lie closer together."
             )
+        text += _of_the_spreads_of_exports(name, of_device)
         lines += _wrapped(text, "- ", "  ")
+    lines += _of_vessels_without_side_trees(closed)
     of_randomiser = sorted(settings["params"].get("randomise", {}))
     if of_randomiser:
         lines += [

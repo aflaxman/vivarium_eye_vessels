@@ -32,27 +32,28 @@ scan of a seed is one scan, whatever else is asked of it:
   Keeping one alone does not change it.
 
 **The numbers.** ``PARAMS`` holds the rates, spreads and ranges of the settings,
-``parameters(params)`` gives them with others in their place, and ``EVIDENCE`` says
-where each comes from, in the form of the evidence of the presets: the kind of the
-number (``P`` published, ``D`` derived, ``F`` fitted on real pictures or read from a
-data set, ``E`` a start value from an experiment, ``A`` assumed), and for an ``F`` entry
-its data set and its statistic. One spread is a number of the device: that of the
-display gain, ``display_gain_sd`` of the preset. But for the two spreads of
-``plex_3mm_matched``, that of its display gain and that of its speckle, none of these numbers
-was fitted for this chain, and the spread that they give to rendered pictures has not been
-held against the spread of real ones, but for the mean greys of that preset
-(``docs/model.md``, 13.6). The spread of the speckle rests in part on pictures of ROSE-1
-(Ma et al. 2021, doi:10.5281/zenodo.12775880), measured on all 39 scans of that data
-set, nine of which are its test folder: it stands as a start value until it is measured
-again on the 30 scans of the training folder.
+``parameters(params)`` gives them with others in their place, and ``EVIDENCE`` says where
+each comes from, in the form of the evidence of the presets: the kind of the number (``P``
+published, ``D`` derived, ``F`` fitted on real pictures or read from a data set, ``E`` a
+start value from an experiment, ``A`` assumed), and for an ``F`` entry its data set and its
+statistic. One spread is a number of the device: that of the display gain,
+``display_gain_sd`` of the preset. But for the spreads that ``plex_3mm_matched`` and
+``plex_3mm_export`` have of their own, none of these numbers was set for this chain, and the
+spread that they give to rendered pictures has not been held against the spread of real
+ones, but for those two presets (``docs/model.md``, 13.6). The spread of the speckle rests
+in part on pictures of ROSE-1 (Ma et al. 2021, doi:10.5281/zenodo.12775880), measured on all
+39 scans of that data set, nine of which are its test folder: it stands as a start value
+until it is measured again on the 30 scans of the training folder.
 
 **What a preset brings.** A preset may bring a number of ``PARAMS`` of its own
 (``presets.RANDOMISER``, by the name of the preset): its scans are then drawn with that
 number in the place of the randomiser's, and ``parameters(params, preset)`` gives the
 numbers of a scan of a preset. Three presets bring the shape of the motion,
 ``motion_shape``, and ``plex_3mm_matched`` the spread of the black, ``black_shift_sd``, so
-small that its black hardly ever falls below 0, and that of the speckle, ``speckle_sd``, as far
-as four published pairs of pictures lie apart.
+small that its black hardly ever falls below 0, and that of the speckle, ``speckle_sd``, as
+far as four published pairs of pictures lie apart. ``plex_3mm_export`` brings four spreads,
+of the signal, of the speckle, of the static noise and of the black, with which its scans
+lie about as far apart as the real scans on which it was fitted.
 ``presets.RANDOMISER_EVIDENCE`` says where these numbers come from.
 
 **Streams.** ``STREAMS`` numbers the streams of random numbers of the whole instrument,

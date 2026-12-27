@@ -135,9 +135,10 @@ everything but W for a region without a pixel and for a picture whose white is 0
 
 **The tracer.** :func:`trace` is the line set at one cut, ``TRACER_CUT``, and
 :func:`tracing_measures` measures any drawing of lines, a hand tracing among them, as a
-drawing with one pen. These numbers are diagnostics, each with its own definition; no
-score is made of them, and no number of the instrument is fitted on them: they depend
-on the network and on the instrument together.
+drawing with one pen. These numbers are diagnostics, each with its own definition, and no
+score is made of them. They depend on the network and on the instrument together, and one
+preset, ``plex_3mm_export``, was fitted on them, among other measures (``docs/validation.md``,
+section 7.11).
 """
 
 from __future__ import annotations

@@ -1298,14 +1298,16 @@ def by_calibre(device: Preset, **changes: Any) -> tuple[Scene, Preset]:
 
 
 def test_the_weight_of_a_tail_is_one_number_or_follows_the_calibre() -> None:
-    """Every preset but ``plex_3mm_matched`` has one weight for every vessel. With a rise
+    """The six presets of a device have one weight for every vessel, and the two that were
+    made for the vessels with side trees a rise. With a rise
     over 37.5 um the weight is that of the calibre of the widest vessel with lumen above the
     slab under the A-scan: the tail weight at 35 um, less under a thinner vessel, more under
     a wider one, and nothing beside a vessel."""
     made, device = by_calibre(A3)
     plain = build_scene(*level_vessels(A3, [60.0], [40.0], [100]), FLAT, A3)
     rises = {name: one.tail_by_calibre_um for name, one in PRESETS.items()}
-    assert rises.pop("plex_3mm_matched") > 0.0 and set(rises.values()) == {0.0}
+    of_side_trees = {rises.pop("plex_3mm_matched"), rises.pop("plex_3mm_export")}
+    assert min(of_side_trees) > 0.0 and set(rises.values()) == {0.0}
 
     for slab in A3.slabs:
         weight = tail_weights(plain, slab)

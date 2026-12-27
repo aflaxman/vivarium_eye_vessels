@@ -97,20 +97,19 @@ Thicknesses are counted from the inner surface down: where the rule of a zone or
 a bound above that surface, as the rule of the deep slab of an AngioVue does in the foveal pit,
 the part above it is no tissue.
 
-Where a zone has no thickness, as the inner zone of an AngioVue has none in the pit,
-no share of it can be measured, and the rules decide: all of the zone, which is its
-least number of cells, goes to a slab whose rule holds the rule of the zone, and
-nothing of it to any other slab. The rule of a slab holds that of a zone when the slab
-begins at the upper bound of the zone or further in and ends at its lower bound or
-further out; two bounds at one surface are compared by their offsets, two at different
-surfaces by the surfaces, in the order in which a retina has them. So the superficial
-slab and the slab of both complexes show the noise of the inner zone in the pit, and
-the deep slab, which begins where that zone ends or below it, shows there the noise of
-the outer zone alone: the numbers of the outer zone were set on deep pictures so. A
-border of the layers and a surface of the Zeiss rule have no order that every retina
-has: there the depths of the two bounds at the place decide, and a slab that reaches
-beyond the bound of the zone holds it. The slab of both complexes of
-``plex_3mm_matched`` ends at such a surface, and its inner zone at such a border.
+Where a zone has no thickness, as the inner zone of an AngioVue has none in the pit, no
+share of it can be measured, and the rules decide: all of the zone, which is its least
+number of cells, goes to a slab whose rule holds the rule of the zone, and nothing of it to
+any other slab. The rule of a slab holds that of a zone when the slab begins at the upper
+bound of the zone or further in and ends at its lower bound or further out; two bounds at
+one surface are compared by their offsets, two at different surfaces by the surfaces, in the
+order in which a retina has them. So the superficial slab and the slab of both complexes
+show the noise of the inner zone in the pit, and the deep slab, which begins where that zone
+ends or below it, shows there the noise of the outer zone alone: the numbers of the outer
+zone were set on deep pictures so. A border of the layers and a surface of the Zeiss rule
+have no order that every retina has: there the depths of the two bounds at the place decide,
+and a slab that reaches beyond the bound of the zone holds it. No preset of the package
+has two such bounds; the params of a run can give a preset one.
 
 Given constants in the place of the fields, :func:`static_noise` is the level below
 which the noise of each zone stays in that share of all scans, which is what a label of
@@ -125,7 +124,8 @@ calibre d of the widest vessel that has lumen above the slab under the A-scan,
     tail_weight x (1 - exp(-d / tail_by_calibre_um)) / (1 - exp(-35 / tail_by_calibre_um))
 
 which is ``tail_weight`` at 35 um, less under a thinner vessel and more under a wider
-one, and nothing beside a vessel. ``plex_3mm_matched`` alone holds a length above 0.
+one, and nothing beside a vessel. ``plex_3mm_matched`` and ``plex_3mm_export`` hold a length
+above 0, and no other preset does.
 
 **Composition and removal** (:func:`composed`). With F the flow of a slab and T its tail,
 both merged and smoothed, and N its noise, a slab from the inner surface shows the larger

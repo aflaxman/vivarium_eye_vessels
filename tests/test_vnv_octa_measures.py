@@ -1500,7 +1500,7 @@ def test_the_mask_of_a_device_is_chosen_by_whoever_calls() -> None:
     assert om.valid_mask("angiovue_3mm", (400, 400)).all()
     for name in om.WITHOUT_ICON:
         assert om.valid_mask(name, (300, 300)).all()
-    of_plex = ("plex_3mm", "plex_6mm", "plex_3mm_matched")
+    of_plex = ("plex_3mm", "plex_6mm", "plex_3mm_matched", "plex_3mm_export")
     assert om.WITHOUT_ICON == ("triton_3mm", "triton_6mm", *of_plex)
     # a device that is none of the presets is said to be none, and is valid everywhere
     nobody_knows = om.valid_mask(None, (64, 80))

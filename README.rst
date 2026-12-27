@@ -349,21 +349,30 @@ in the superficial slab, and 20 and 16 of 32 in the deep one: they did not know 
 the real one. They told the two kinds apart all the same, as often under the wrong names as
 under the right ones: by 0.70 and 0.77 on a scale on which readers who guess give about 0.35 and
 a sorting without a miss gives 1. No reader has seen other fields (`docs/validation.md
-<docs/validation.md>`__, section 7.9). That preset and one of the others were measured as they
-stand against the scans of a public set (sections 7.8 and 7.10 there); none of the others is
-fitted, and no rule of a label is calibrated. No command and no test of the package repeats one
-of these comparisons. What is there, in ``vivarium_eye_vessels.octa`` and
-``vivarium_eye_vessels.vnv``:
+<docs/validation.md>`__, section 7.9). That preset and ``plex_3mm`` were measured as they stand
+against 79 scans of a public set (sections 7.8 and 7.10 there). Printed pictures have a harder
+contrast than those that a device saves, and for the latter there is ``plex_3mm_export``: the
+same instrument with its display, its noise and its speckle fitted on the medians of these 79
+scans; 30 others of the set are kept back for a check. Section 7.11 says what was read of its
+pictures beside them and what is not met: first of all that twice as much of the dark ground of
+a superficial picture lies in closed cells. Eight readers of either slab told its scans from the
+published pictures without a miss. Six of the eight took the superficial scans of the model for
+the real ones (24 of 32 called real, 8 of 32 published ones), and none the deep ones (0 and 32
+of 32). No other preset is fitted, and no rule of a label is calibrated. No command and no test
+of the package repeats one of these comparisons. ``octa_dataset OUT --eyes 0-9 --presets
+plex_3mm_matched,plex_3mm_export`` gives every eye in both looks. What is there, in
+``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
 
-- ``octa.presets``: seven presets, each a device as numbers with the source of every number
-  (``EVIDENCE``): AngioVue, Triton and PLEX Elite, each at 3 and at 6 mm, and
+- ``octa.presets``: eight presets, each a device as numbers with the source of every number
+  (``EVIDENCE``): AngioVue, Triton and PLEX Elite, each at 3 and at 6 mm;
   ``plex_3mm_matched``, the PLEX Elite at 3 mm with 51 numbers set anew outside the package,
   most of them by searches against published pictures, and with eighteen rules of the chain on
-  that are off in the others, among them a drift of the eye from one line of a scan to the next
-  and a deep slab whose vessels are dimmer where the scan shows a vessel above them
-  (`docs/model.md <docs/model.md>`__, sections 13.3 and 13.5). **No preset is fitted on a set of
-  scans**: the numbers are published values, assumptions and start values. Three of the seven
-  carry a notice of their own (`Licences`_).
+  that are off in these six, among them a drift of the eye from one line of a scan to the next
+  and a deep slab whose vessels are dimmer where the scan shows a vessel above them; and
+  ``plex_3mm_export``, that one with the numbers of its look fitted on scans as the device
+  exports them and with six of these rules on (`docs/model.md <docs/model.md>`__, sections 13.3
+  and 13.5). **No other preset is fitted**: the numbers are published values, assumptions and
+  start values. Three of the eight carry a notice of their own (`Licences`_).
 - ``octa.surfaces`` and ``octa.scene``: the surfaces between the layers of a retina, and the
   scene of a network for a preset: its A-scans, the lumen of every vessel in depth cells of
   5 um, the slabs that the device cuts, and the share of its full signal that each vessel gives
@@ -405,13 +414,13 @@ of these comparisons. What is there, in ``vivarium_eye_vessels.octa`` and
   a measure of how far the rows of a picture lie aside of each other, and ten numbers on how
   open and how broken a capillary bed is, read at equal length of line.
 
-Not there: presets that are fitted on a set of scans, calibrated label rules, a report that holds
-rendered pictures against real ones, and a picture in depth (the instrument makes no volume of
-signal). The truth in depth of eyes of the model was measured once, on eight scenes of eight eyes
-without side trees: what it holds and costs, and the faults of depth of those eyes, among them
-vessels through each other on the nerve head, of which the truth is no model
-(`docs/model.md <docs/model.md>`__, sections 10, 13.7 and 13.11). It was held against no real
-volume. A network can also be made by hand; the bench makes one of straight vessels:
+Not there: a preset that is fitted on scans and held against others, calibrated label rules, a
+report that holds rendered pictures against real ones, and a picture in depth (the instrument
+makes no volume of signal). The truth in depth of eyes of the model was measured once, on eight
+scenes of eight eyes without side trees: what it holds and costs, and the faults of depth of
+those eyes, among them vessels through each other on the nerve head, of which the truth is no
+model (`docs/model.md <docs/model.md>`__, sections 10, 13.7 and 13.11). It was held against no
+real volume. A network can also be made by hand; the bench makes one of straight vessels:
 
 .. code-block:: python
 
@@ -570,7 +579,7 @@ crossings of an artery and a vein where 17 are marked), the meshes are less clos
 measured, lumens run through each other in places, the bed of the nerve fibre layer is a first
 rule of long parallel capillaries, and the blood that can be solved for a field is not the blood
 of an eye. `docs/model.md <docs/model.md>`__, section 10, lists the differences of both, and
-`docs/validation.md <docs/validation.md>`__, sections 3.9, 7.8 and 7.10, has every row.
+`docs/validation.md <docs/validation.md>`__, sections 3.9, 7.8, 7.10 and 7.11, has every row.
 
 Data of real eyes and their terms
 ---------------------------------
@@ -597,28 +606,30 @@ Real data from several sources are used with this package, and their terms diffe
   - network weights trained or fine-tuned on ROSE are not distributed;
   - commercial use, by anyone, needs the permission of the dataset's authors.
 
-- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device presets,
-  of the randomiser and of the label rules are published values, assumptions and start values, and
-  some of the start values were fitted on, or read from, the exports of real devices and the
-  labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019; CC BY-NC 4.0), AROMA (CC BY
-  4.0), the control eyes of a study on Edmond (CC0 1.0), UT-FSOCTA (free for non-commercial
-  scientific research), the traced regions of Giarratano et al. 2020 (CC BY 4.0) and OCTA-500 (Li
-  et al. 2024; Creative Commons Attribution, by the page of the set at its host). Those of
-  ``plex_3mm_matched``, and those of the side trees and lines of the capillary beds, were matched
-  to numbers of published pictures, five of the superficial and four of the deep slab, from five
-  articles under CC BY 4.0 (Sacconi et al. 2020, Singer et al. 2020, Terheyden et al. 2020, Kawai
-  et al. 2021, Zheng et al. 2026). The package holds numbers of them and no picture, cites each
-  where its number stands (``EVIDENCE`` and ``RANDOMISER_EVIDENCE`` of ``octa.presets``,
-  ``octa.randomise.EVIDENCE``, ``octa.labels.POLICY_EVIDENCE``) and downloads none of them. The
-  presets whose numbers rest on OCTAGON or on UT-FSOCTA carry a notice of their own (`Licences`_).
-  Numbers that were measured on a whole label set, its test part included, are marked as start
-  values that are to be measured again on the training part: those of ``angiovue_3mm`` and of the
-  presets that carry them, which rest on all 39 scans of ROSE-1, nine of which are its test
-  folder, and four numbers of the label rules. Until they are, a method that was trained on
-  renderings of such a preset, or on such a label, has not left that test part unseen, and a
-  result on it is not to be reported as if it had; the ``README.md`` of every data set names the
-  numbers of its run of which this holds. `docs/validation.md <docs/validation.md>`__, section 1,
-  has the records and their terms.
+- **Real OCTA pictures behind the numbers of the instrument.** The numbers of the device
+  presets, of the randomiser and of the label rules are published values, assumptions and start
+  values, but for those of the look of ``plex_3mm_export``, which were fitted on the medians of
+  79 scans of AROMA; and some of the start values were fitted on, or read from, the exports of
+  real devices and the labels of public sets: ROSE-1 (above), OCTAGON (Díaz et al. 2019; CC
+  BY-NC 4.0), AROMA (CC BY 4.0), the control eyes of a study on Edmond (CC0 1.0), UT-FSOCTA
+  (free for non-commercial scientific research), the traced regions of Giarratano et al. 2020
+  (CC BY 4.0) and OCTA-500 (Li et al. 2024; Creative Commons Attribution, by the page of the set
+  at its host). Those of ``plex_3mm_matched``, and those of the side trees and lines of the
+  capillary beds, were matched to numbers of published pictures, five of the superficial and
+  four of the deep slab, from five articles under CC BY 4.0 (Sacconi et al. 2020, Singer et al.
+  2020, Terheyden et al. 2020, Kawai et al. 2021, Zheng et al. 2026). The package holds numbers
+  of them and no picture, cites each where its number stands (``EVIDENCE`` and
+  ``RANDOMISER_EVIDENCE`` of ``octa.presets``, ``octa.randomise.EVIDENCE``,
+  ``octa.labels.POLICY_EVIDENCE``) and downloads none of them. The presets whose numbers rest on
+  OCTAGON or on UT-FSOCTA carry a notice of their own (`Licences`_). Numbers that were measured
+  on a whole label set, its test part included, are marked as start values that are to be
+  measured again on the training part: those of ``angiovue_3mm`` and of the presets that carry
+  them, which rest on all 39 scans of ROSE-1, nine of which are its test folder, and four
+  numbers of the label rules. Until they are, a method that was trained on renderings of such a
+  preset, or on such a label, has not left that test part unseen, and a result on it is not to
+  be reported as if it had; the ``README.md`` of every data set names the numbers of its run of
+  which this holds. `docs/validation.md <docs/validation.md>`__, section 1, has the records and
+  their terms.
 
 Licences
 --------
@@ -679,7 +690,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5910
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5959
 tests are skipped and the others pass. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field

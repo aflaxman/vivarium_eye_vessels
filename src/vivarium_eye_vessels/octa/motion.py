@@ -80,11 +80,12 @@ field, and beyond it a beam finds nothing. A displaced A-scan must still have al
 beam on the grid, so the shift along an axis is limited to the fine pixels beside the
 field less the fine pixels over which the beam of the scan is laid, and to 24 at the
 most. In focus that is 24 for the six presets with a beam of 8.6 um;
-``plex_3mm_matched`` has a beam of its own, and its reach follows from it by the same
-rule. A scan that is out of focus has a wider beam and a shorter reach. How far the beam
-is laid is asked of the step that lays it (``acquire.cell_under_beam``) and not computed
-a second time here: a width that falls a hair beside a whole number of fine pixels would
-otherwise be one reach here and another there.
+``plex_3mm_matched`` and ``plex_3mm_export`` have beams of their own, and their reach
+follows from them by the same rule: 23 in focus. A scan that is out of focus has a wider
+beam and a shorter reach. How far the beam is laid is asked of the step that lays it
+(``acquire.cell_under_beam``) and not computed a second time here: a width that falls a
+hair beside a whole number of fine pixels would otherwise be one reach here and another
+there.
 
 **Bright lines** (:func:`texture`, :func:`rise`). Movement between the repeats of a
 B-scan makes static tissue look like flow: along such a line every value below that of
@@ -264,12 +265,12 @@ def reach_px(preset: Preset, beam_fwhm_um: float) -> int:
     the beam of a displaced A-scan has to lie on it: the reach is the fine pixels beside
     the field less those over which the beam is laid to either side of its centre, 24 at
     the most and 0 at the least. The six presets with a beam of 8.6 um have 24 in focus
-    and 17, 21, 16, 23, 17 and 19 with a defocus of 20 um. ``plex_3mm_matched`` has a
-    beam of its own, and its reach follows from that beam: of two beams on one scan
-    pattern the wider has no longer reach. How far the beam is laid is asked of the step
-    that lays it, with the sigmas that it is given (``acquire.beam_sigmas_px``,
-    ``acquire.cell_under_beam``). A beam so wide that it ends beyond the grid wherever
-    it stands has the reach 0.
+    and 17, 21, 16, 23, 17 and 19 with a defocus of 20 um. ``plex_3mm_matched`` and
+    ``plex_3mm_export`` have beams of their own, and their reach follows from those: of
+    two beams on one scan pattern the wider has no longer reach. How far the beam is
+    laid is asked of the step that lays it, with the sigmas that it is given
+    (``acquire.beam_sigmas_px``, ``acquire.cell_under_beam``). A beam so wide that it
+    ends beyond the grid wherever it stands has the reach 0.
     """
     beside_the_beam = _BESIDE_THE_FIELD_PX - _end_of_the_beam_px(preset, beam_fwhm_um)
     return max(0, min(_MOST_SHIFT_PX, beside_the_beam))

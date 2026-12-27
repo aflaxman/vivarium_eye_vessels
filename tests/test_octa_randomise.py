@@ -12,9 +12,10 @@ hand.
 
 The rates, spreads and ranges of the settings stand here a second time as well
 (``NUMBERS``): a change of one is a change of two places. A preset may bring a number
-of them of its own: three bring the shape of the motion (``MOTION_SHAPE``), and
+of them of its own: three bring the shape of the motion (``MOTION_SHAPE``),
 ``plex_3mm_matched`` the spread of the black (``BLACK_SHIFT_SD``) and that of the speckle
-(``SPECKLE_SD``). The scans of a preset are drawn with its numbers, and the numbers of a
+(``SPECKLE_SD``), and ``plex_3mm_export`` these two and those of the signal and of the
+background (``SIGNAL_SD``, ``BACKGROUND_SD``). The scans of a preset are drawn with its numbers, and the numbers of a
 call stand in the place of both. What the three presets that carry a notice of their own
 bring, and the spread of their display gain, are read from the file beside the tests of
 that notice.
@@ -125,13 +126,14 @@ NUMBERS = {
     "tails_sd": 0.11,
     "wide_field_mm": 4.0,
 }
-# The spread of the display gain is a number of the device: of four presets here, and
+# The spread of the display gain is a number of the device: of five presets here, and
 # of the three that carry a notice of their own as the table beside its tests has them.
 DISPLAY_GAIN_SD = {
     "angiovue_6mm_hd": 0.034,
     "plex_3mm": 0.063,
     "plex_6mm": 0.063,
     "plex_3mm_matched": 0.377,
+    "plex_3mm_export": 0.1,
     **{name: held["display_gain_sd"] for name, held in under_notice.NUMBERS.items()},
 }
 # The shape of the motion with which the scans of a preset are drawn: the number that
@@ -142,17 +144,26 @@ MOTION_SHAPE = {
     "plex_3mm": 1.0,
     "plex_6mm": 1.0,
     "plex_3mm_matched": 1.0,
+    "plex_3mm_export": 1.0,
     **dict.fromkeys(under_notice.NAMES, under_notice.MOTION_SHAPE),
 }
 # The spread of the black with which the scans of a preset are drawn, V: that of the
-# randomiser, but for the preset that brings one, with which its own black falls below 0 in
-# one scan of a hundred, to three digits.
+# randomiser, but for the two presets that bring one: that with which the black of the one
+# falls below 0 in one scan of a hundred, to three digits, and that of the scans on which the
+# other was fitted.
 BLACK_SHIFT_SD = {
     **dict.fromkeys(NAMES, 0.01),
     "plex_3mm_matched": float(f"{PRESETS['plex_3mm_matched'].display.black / 2.3263479:.3g}"),
+    "plex_3mm_export": 0.003,
 }
-# And that of the spread of the speckle.
-SPECKLE_SD = {**dict.fromkeys(NAMES, 0.10), "plex_3mm_matched": 0.233}
+# And those of the spreads of the speckle, of the signal and of the background.
+SPECKLE_SD = {
+    **dict.fromkeys(NAMES, 0.10),
+    "plex_3mm_matched": 0.233,
+    "plex_3mm_export": 0.06,
+}
+SIGNAL_SD = {**dict.fromkeys(NAMES, 0.10), "plex_3mm_export": 0.035}
+BACKGROUND_SD = {**dict.fromkeys(NAMES, 0.15), "plex_3mm_export": 0.06}
 # What is drawn for a scan, in this order: the setting, the law, how many numbers.
 DRAWN = (
     ("signal", "normal", 1),
@@ -265,10 +276,11 @@ def scan_by_the_table(
     the amount, a size that is added is multiplied by it, a factor is raised to it."""
     drawn, _ = numbers_of_the_seed(seed)
     rate = rates(device, population)
-    signal = float(np.clip(NUMBERS["signal_sd"] * drawn["signal"], *NUMBERS["signal_range"]))
+    signal = SIGNAL_SD[device.name] * drawn["signal"]
+    signal = float(np.clip(signal, *NUMBERS["signal_range"]))
     gain = math.exp(DISPLAY_GAIN_SD[device.name] * drawn["display_gain"])
     speckle = math.exp(SPECKLE_SD[device.name] * drawn["speckle"])
-    background = math.exp(NUMBERS["background_sd"] * drawn["background"])
+    background = math.exp(BACKGROUND_SD[device.name] * drawn["background"])
     defocused, strong, defocus_place = drawn["defocus_um"]
     strong_one = strong < NUMBERS["defocus_strong_share"]
     defocus_range = NUMBERS["defocus_strong_range_um" if strong_one else "defocus_range_um"]
@@ -744,16 +756,25 @@ def test_every_number_is_drawn_whether_it_is_used_or_not(plant: Planting) -> Non
 
 
 def test_what_is_drawn_does_not_depend_on_the_preset() -> None:
-    of_no_device = ("signal", "background", "blinks")
+    least, most = NUMBERS["signal_range"]
     for seed in range(100):
         scans = {name: draw(PRESETS[name], seed) for name in NAMES}
-        # one normal number is behind the speckle of every device
-        (of_the_speckle,) = {
-            round(math.log(scan.speckle) / SPECKLE_SD[name], 9)
-            for name, scan in scans.items()
-        }
+        # one normal number is behind the speckle of every device, and one behind its background
+        for setting, spreads in (("speckle", SPECKLE_SD), ("background", BACKGROUND_SD)):
+            (of_every_device,) = {
+                round(math.log(getattr(scan, setting)) / spreads[name], 9)
+                for name, scan in scans.items()
+            }
+        # and one behind its signal, where that is not cut
+        assert 1 == len(
+            {
+                round(scan.signal / SIGNAL_SD[name], 9)
+                for name, scan in scans.items()
+                if least < scan.signal < most
+            }
+        )
         for name, scan in scans.items():
-            for setting in (*of_no_device, "tails", "processing"):
+            for setting in ("blinks", "tails", "processing"):
                 assert getattr(scan, setting) == getattr(scans["angiovue_3mm"], setting)
             # one uniform number is behind the motion of every device: presets of one
             # shape have one motion, and through its shape every motion gives that number
@@ -1342,7 +1363,8 @@ def test_the_planted_factors_and_shifts(plant: Planting) -> None:
             assert scan.display_gain == pytest.approx(gain, rel=1e-14)
             speckle = math.exp(-SPECKLE_SD[name] * amount)
             assert scan.speckle == pytest.approx(speckle, rel=1e-14)
-            assert scan.background == pytest.approx(math.exp(0.45 * amount), rel=1e-14)
+            background = math.exp(3.0 * BACKGROUND_SD[name] * amount)
+            assert scan.background == pytest.approx(background, rel=1e-14)
             shift = -2.0 * BLACK_SHIFT_SD[name] * amount
             assert scan.black_shift == pytest.approx(shift, rel=1e-14)
             assert scan.tails == pytest.approx(1 + 0.11 * amount, rel=1e-14)
@@ -1500,11 +1522,16 @@ def test_the_numbers_of_the_randomiser_are_those_of_the_table() -> None:
         assert type(PARAMS[name]) is type(value), name
     assert {name: PRESETS[name].display_gain_sd for name in NAMES} == DISPLAY_GAIN_SD
     # what a preset brings is a number of the table: the shape of the motion, or the
-    # spreads of the black and of the speckle
+    # spreads of the black and of the speckle, or these and those of the signal and of the
+    # background
     assert list(presets.RANDOMISER) == NAMES
+    spreads = {"black_shift_sd", "speckle_sd", "signal_sd", "background_sd"}
+    of_two = {"plex_3mm_matched": 2, "plex_3mm_export": 4}
     for name, brought in presets.RANDOMISER.items():
-        assert set(brought) <= {"motion_shape", "black_shift_sd", "speckle_sd"}, name
-        assert len(brought) == {"plex_3mm_matched": 2}.get(name, "motion_shape" in brought)
+        assert set(brought) <= {"motion_shape", *spreads}, name
+        assert len(brought) == of_two.get(name, "motion_shape" in brought)
+        assert {**PARAMS, **brought}["signal_sd"] == SIGNAL_SD[name], name
+        assert {**PARAMS, **brought}["background_sd"] == BACKGROUND_SD[name], name
         assert {**PARAMS, **brought}["motion_shape"] == MOTION_SHAPE[name], name
         assert {**PARAMS, **brought}["black_shift_sd"] == BLACK_SHIFT_SD[name], name
         assert {**PARAMS, **brought}["speckle_sd"] == SPECKLE_SD[name], name
@@ -1522,6 +1549,8 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
             "motion_shape": MOTION_SHAPE[name],
             "black_shift_sd": BLACK_SHIFT_SD[name],
             "speckle_sd": SPECKLE_SD[name],
+            "signal_sd": SIGNAL_SD[name],
+            "background_sd": BACKGROUND_SD[name],
         }
         assert of_the_preset == parameters({}, device) == parameters(preset=device)
         assert type(of_the_preset["motion_shape"]) is float
@@ -1535,8 +1564,10 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
             "motion_shape": 4.0,
             "black_shift_sd": 0.0,
             "speckle_sd": 0.3,
+            "signal_sd": SIGNAL_SD[name],
+            "background_sd": BACKGROUND_SD[name],
         }
-        # a number of a call that leaves those two alone leaves them to the preset
+        # a number of a call that leaves the others alone leaves them to the preset
         assert parameters({"speckle_sd": 0.3}, device) == {**of_the_preset, "speckle_sd": 0.3}
     assert parameters(None, None) == PARAMS
     # the numbers of the presets and of the randomiser are left as they were
@@ -1792,7 +1823,10 @@ def test_a_fitted_number_names_its_data_and_its_statistic() -> None:
         of_the_preset = presets.RANDOMISER_EVIDENCE[name]
         assert set(presets.RANDOMISER[name]) <= set(of_the_preset) <= set(PARAMS), name
         for entry in of_the_preset.values():
-            assert re.match(r"[FAD]: \S", entry) and entry.endswith("."), (name, entry)
+            assert re.match(r"[FAD]: \S|E: start value\. ", entry), (name, entry)
+            assert entry.endswith("."), (name, entry)
+            if entry[0] == "E":
+                assert "Data: AROMA (" in entry and "Statistic: " in entry, (name, entry)
             assert entry == entry.strip() and "  " not in entry and "{" not in entry, name
         if "motion_shape" in of_the_preset:
             entry = of_the_preset["motion_shape"]
@@ -1859,7 +1893,8 @@ def test_a_data_set_is_cited_as_the_presets_cite_it() -> None:
         behind_a_number = len(re.findall(r"\((?:ROSE-1|AROMA)\)", entry))
         assert mentions - behind_a_number == len(re.findall(citation, entry)), name
     # the randomiser names no set whose numbers stand under the notice of a preset:
-    # what it held of one, the presets under the notice bring, with the same citation
+    # what it held of one, the presets under the notice bring, with the same citation. The
+    # one that was fitted on exports names the set of its scans
     assert not re.search(
         f"{SET_OF_THE_TRITONS}|{SET_OF_THE_NOISE}", " ".join(EVIDENCE.values())
     )
@@ -1869,8 +1904,8 @@ def test_a_data_set_is_cited_as_the_presets_cite_it() -> None:
         for entry in presets.RANDOMISER_EVIDENCE[name].values()
         for found in re.findall(citation, entry)
     }
-    assert len(brought) == 1 and all(
-        found.startswith(f"{SET_OF_THE_TRITONS} (") for found in brought
+    assert sorted(found.split(" (")[0] for found in brought) == sorted(
+        ["AROMA", SET_OF_THE_TRITONS]
     )
     assert all(found in of_the_presets for found in brought)
 

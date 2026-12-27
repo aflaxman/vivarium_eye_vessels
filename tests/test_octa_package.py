@@ -178,6 +178,8 @@ FWHM_PER_SIGMA = 2.3548
 # The longest straight piece that the instrument takes, um: a piece lies in one or two
 # depth cells and in one B-scan.
 LONGEST_PIECE_UM = 15.0
+# The two presets that were made for the vessels with side trees.
+FOR_SIDE_TREES = ("plex_3mm_matched", "plex_3mm_export")
 # A flat retina, um below the inner limiting membrane: the cut on which a network
 # without a layer file is rendered.
 FLAT_UM = {
@@ -1143,10 +1145,11 @@ def test_a_vessel_of_the_bench_is_drawn_where_the_bench_reads_it(name: str) -> N
     assert counts["too_thin"] == counts["beyond_depth_axis"] == 0 and counts["drawn"] > 1000
     assert cells.moving is cells.cover  # no vessel of the network has a speed
 
-    # every cell that holds lumen lies in the superficial slab of the preset. The slab of
-    # plex_3mm_matched ends less deep, by a number of a search: it has every cell down to
-    # the axes of the vessels, where a vessel covers as much as anywhere
-    matched = name == "plex_3mm_matched"
+    # every cell that holds lumen lies in the superficial slab of the preset. The slab of the
+    # two presets that were made for the vessels with side trees ends less deep, by a number of
+    # a search: it has every cell down to the axes of the vessels, where a vessel covers as
+    # much as anywhere
+    matched = name in FOR_SIDE_TREES
     top, bottom = slab_bounds(flat(FLAT_UM), device.slabs[om.SUPERFICIAL], 0.0, 0.0)
     cell_centre_um = raster.DZ_UM * (k_top + np.arange(k_bottom - k_top) + 0.5)
     with_lumen = cells.cover.any(axis=(1, 2))
@@ -1543,7 +1546,7 @@ def test_the_beam_of_a_scan_ends_inside_the_fine_grid_of_a_scene() -> None:
             for scan in (QUIET, dataclasses.replace(QUIET, defocus_um=strongest_um))
         )
         assert sharp < blurred <= beyond, name
-        if name != "plex_3mm_matched":
+        if name not in FOR_SIDE_TREES:
             assert sharp <= 2 * scene.FINE_PER_A_SCAN < blurred, name
             ends[name] = blurred
 
@@ -2302,7 +2305,7 @@ def test_a_slab_has_a_tail_unless_it_begins_at_the_inner_surface() -> None:
                 continue
             # by the calibre a slab from the inner surface has no vessel above it, and in
             # the slab below the wide vessel weighs more than the capillary
-            assert name == "plex_3mm_matched" and weight.min() == 0.0
+            assert name in FOR_SIDE_TREES and weight.min() == 0.0
             weights = np.unique(weight.round(9))
             assert len(weights) == (1 if slab in from_inner else 3)
         # the picture before the removal is there for the slabs from which the device
@@ -2371,12 +2374,12 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
     list from the side of the smallest x, and column 0 of a picture has the smallest x:
     the first vessel is the left one, with the place that the bench gives for it. A
     preset with gaps is taken without them: they take single places out of a thin
-    vessel, and the middle of what is left is not the middle of the vessel. And the
-    preset that was matched to published pictures is held to the places alone: how wide
-    and how bright it shows a vessel goes with numbers that a search has found and may
+    vessel, and the middle of what is left is not the middle of the vessel. And the two
+    presets that were made for the vessels with side trees are held to the places alone: how
+    wide and how bright they show a vessel goes with numbers that a search has found and may
     find anew."""
     device = dataclasses.replace(PRESETS[name], gaps=None)
-    of_a_device = name != "plex_3mm_matched"
+    of_a_device = name not in FOR_SIDE_TREES
     lumens = [6.5, 45.0]
     nodes, segments, meta, places = om.parallel_vessels(lumens, device.field_mm, 10.0)
     made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)

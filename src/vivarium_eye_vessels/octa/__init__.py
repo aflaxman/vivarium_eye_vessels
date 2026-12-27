@@ -8,21 +8,24 @@ takes the vessels of a field as a network with depths
 that retina. The package has no Vivarium dependency.
 
 - :mod:`~vivarium_eye_vessels.octa.presets` holds a device, its scan pattern and its
-  export software as numbers: the frozen record ``Preset``, the seven presets of
-  ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm, and last
-  ``plex_3mm_matched``, the PLEX Elite at 3 mm with some numbers of two searches outside
-  the package, which matched them to published pictures of the superficial and of the
-  deep slab together with the vessels that the package builds with side trees), and for
+  export software as numbers: the frozen record ``Preset``, the eight presets of
+  ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm; ``plex_3mm_matched``, the
+  PLEX Elite at 3 mm with some numbers of two searches outside the package, which matched
+  them to published pictures of the superficial and of the deep slab together with the
+  vessels that the package builds with side trees; and last ``plex_3mm_export``, the same
+  with numbers of its look that were fitted, with those vessels, on the medians of the real
+  scans of one public set as the device saves them), and for
   every number of every preset where it comes from (``EVIDENCE``). ``preset(name,
-  **changes)`` gives a preset with fields replaced. None of the presets is fitted yet:
-  their numbers are published values, assumptions and start values. A preset also has
+  **changes)`` gives a preset with fields replaced. But for these no number of a
+  preset is fitted: they are published values, assumptions and start values. A preset also has
   forms, rules of the chain between which the evidence has not decided: the law of one
   look (``LOOK_LAWS``) with the pairs of repeats that a look is the mean of, the rule by
   which a lumen has its looks (``LOOKS_RULES``), a speckle that is correlated along
   depth, a tail whose weight rises with the calibre and a static noise that grows with
   the tissue. Every preset keeps the forms with which its numbers were set, and no form
-  is changed alone. Eighteen more forms are off unless a preset has them, and only
-  ``plex_3mm_matched`` has: a static noise that comes in clusters (``clusters`` of a zone of
+  is changed alone. Eighteen more forms are off unless a preset has them. The first six presets have
+  none on, ``plex_3mm_matched`` has all of them, and ``plex_3mm_export`` six. They are: a
+  static noise that comes in clusters (``clusters`` of a zone of
   the noise), one that a row has in part in common (``rows``), one that is fainter where
   the zone holds more tissue (``thin_power``), one whose grain is drawn out into short
   strokes (``strokes_px``) and one that leans to bright values (``skew``), a share of its
@@ -70,7 +73,8 @@ that retina. The package has no Vivarium dependency.
   above the surface fitted to the pigment epithelium (``RPE``), and ``ZEISS_IPL`` below
   the inner surface by 0.7 of the thickness from ``ILM`` to ``ZEISS_OPL``, which is 0.7
   of the depth of ``ZEISS_OPL`` where the inner surface lies at depth 0. The superficial
-  and the deep slab of ``plex_3mm_matched`` meet some way above ``ZEISS_IPL``.
+  and the deep slab of ``plex_3mm_matched`` and of ``plex_3mm_export`` meet some way above
+  ``ZEISS_IPL``.
 - :mod:`~vivarium_eye_vessels.octa.raster` draws the straight pieces of a network on a
   grid, with numpy alone: how much of every pixel lies over lumen in every depth cell of
   5 um, how much of that is moving blood, and the looks that the lumen has there by one
@@ -316,7 +320,8 @@ that retina. The package has no Vivarium dependency.
   taken as any other. A data set says which of its scenes have such a network, as far as
   the descriptions of the networks say by their key ``side_trees``: in the column
   ``side_trees`` of its scans, in ``dataset.json`` and in its README, which says what
-  side trees are and, under ``plex_3mm_matched``, what readers made of such pictures.
+  side trees are and, under ``plex_3mm_matched`` and ``plex_3mm_export``, what readers made
+  of such pictures.
   Every scan of a data set is rendered as the randomiser draws it, with its motion and
   its blinks. A run that cannot be made is refused before anything is written: one whose
   networks do not hold its scenes, as far as their descriptions say, one that is to grow

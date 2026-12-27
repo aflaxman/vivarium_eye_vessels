@@ -11,11 +11,13 @@ and names. It holds no array and reads no file.
     EVIDENCE["plex_3mm"]["display.white"]                # where a number comes from
     plateau_gain(angiovue)                               # the unit V of its pictures
 
-``PRESETS`` holds seven: AngioVue at 3 mm and at 6 mm (the HD pattern), Triton at 3 and
-6 mm, PLEX Elite at 3 and 6 mm, and PLEX Elite at 3 mm a second time, with numbers that
-were matched to published pictures and with eighteen forms that the six others do not hold
-(``plex_3mm_matched``, below). Their order is fixed: the number of a preset is its place
-in ``PRESETS``.
+``PRESETS`` holds eight: AngioVue at 3 mm and at 6 mm (the HD pattern), Triton at 3 and
+6 mm, PLEX Elite at 3 and 6 mm, and PLEX Elite at 3 mm twice more, for the vessels that this
+package builds with side trees: with numbers that were matched to published pictures and with
+eighteen forms that the first six do not hold (``plex_3mm_matched``, below), and with numbers
+that were fitted on scans as the device exports them, with some of these forms
+(``plex_3mm_export``, below). Their order is fixed: the number of a preset is its place in
+``PRESETS``.
 
 **A notice.** Three of them, ``NONCOMMERCIAL``, are held in a module of their own,
 :mod:`~vivarium_eye_vessels.octa.presets_noncommercial`, with their numbers and their
@@ -48,8 +50,8 @@ An ``F`` or ``E`` entry names its data set (``Data:``) or its experiment
 carried from another preset says so. A form that is a field with a default (below) needs
 no entry where it is off, and has one for every number of it where a preset holds it.
 
-**None of the presets is fitted.** Every number that a fit of the instrument is to set
-is a start value, and its entry says so. The numbers of ``angiovue_3mm`` that were
+**None of the presets is fitted but the last.** Every number of the others that a fit of the
+instrument is to set is a start value, and its entry says so. The numbers of ``angiovue_3mm`` that were
 measured on pictures of ROSE-1 (Ma et al. 2021, doi:10.5281/zenodo.12775880) were
 measured on all 39 scans of that data set. Nine of them are its test folder, on which
 methods that were trained on simulated pictures are to be tested: each such number
@@ -70,11 +72,13 @@ rule is off: the law of one look (``look_law``, one of ``LOOK_LAWS``, with
 (``tail_by_calibre_um``) and a scale of the static noise that grows with the tissue
 (``scale_per_um`` of a zone). Every preset holds the form with which its numbers were
 set: the log-normal law, one look more than the height of a lumen gives, one weight, and
-one scale at every thickness of a zone, but for ``plex_3mm_matched``: the weight of its
-tails rises with the calibre.
+one scale at every thickness of a zone, but for ``plex_3mm_matched`` and
+``plex_3mm_export``: the weight of their tails rises with the calibre.
 
-Eighteen more forms are fields with a default at which their rule is off. No preset holds
-one of them but ``plex_3mm_matched``, which has all eighteen on:
+Eighteen more forms are fields with a default at which their rule is off. The first six
+presets hold none of them, ``plex_3mm_matched`` has all eighteen on, and ``plex_3mm_export``
+six (``removal_loss``, ``removal_grey``, ``removal_near``, ``speckle_below``, ``gaps`` and
+the drift):
 
 - ``clusters`` of a zone of the noise, a share and a length in um: that share of the variance
   of its random field changes smoothly over that length, so that the noise is stronger and
@@ -145,24 +149,43 @@ preset measure beside the published ones, and what readers made of them, is in
 ``docs/validation.md``, section 7.9. The numbers of the preset stand in one table
 (``_SET_ANEW``), and every other number of it is that of ``plex_3mm`` and says so.
 
+**A preset that was fitted on the exports of the device.** ``plex_3mm_export`` is
+``plex_3mm_matched`` with the numbers of its look set anew and with twelve of its forms off.
+Published pictures are printed figures, and their contrast is harder than that of the
+pictures that the software of the device exports. Thirty numbers of the camera were fitted
+together, outside this package, to the medians of 79 scans of one PLEX Elite 9000 at one site
+(AROMA, ``docs/validation.md``, section 7.8), on nominal scans of eight eyes of the model
+with side trees. Two of them came out at nothing and are off. The fit asked for 82 of the 90
+rows that that section has for the superficial and for the deep slab beside its line events.
+How far two scans of the preset lie apart was tried until scans of the model lay about as far
+apart as those do. Every other number is that of ``plex_3mm_matched``, the place at which the
+two slabs meet among them. ``docs/validation.md``, section 7.11, has what was read beside the
+scans, on the eyes of the fit and on others, what is not met, and what readers made of the
+pictures. The numbers stand in one table (``_SET_ON_EXPORTS``).
+
 **Where the two slabs meet.** In every preset the deep slab begins where the superficial one
-ends, and the two noise zones with them. In ``plex_3mm_matched`` that place lies 16 um above
-the published rule of the device (``ZEISS_IPL``), by which ``plex_3mm`` cuts: in the layer
-model of this package the published place lies below the deep bed out to some 0.85 mm from the
-fovea. ``docs/model.md``, section 13.10, has how much of each bed either slab holds. ``all``
-and ``retina`` are cut as those of ``plex_3mm`` are. A preset can give each slab bounds of its
-own: tissue that then lies between the two is in neither, and what lies in both is in both.
+ends, and the two noise zones with them. In ``plex_3mm_matched`` and ``plex_3mm_export`` that
+place lies 16 um above the published rule of the device (``ZEISS_IPL``), by which
+``plex_3mm`` cuts: in the layer model of this package the published place lies below the deep
+bed out to some 0.85 mm from the fovea. ``docs/model.md``, section 13.10, has how much of
+each bed either slab holds. ``all`` and ``retina`` are cut as those of ``plex_3mm`` are. A
+preset can give each slab bounds of its own: tissue that then lies between the two is in
+neither, and what lies in both is in both.
 
 **What a preset brings to the randomiser.** The scans of a preset are drawn by
-:mod:`~vivarium_eye_vessels.octa.randomise` with the numbers of that module. A preset
-may bring a number of its own in the place of one of them: ``RANDOMISER[name]`` holds
-what the preset ``name`` brings, and ``RANDOMISER_EVIDENCE[name]`` the entries of
-evidence that hold for its scans in the place of those of the randomiser. A preset
-that brings nothing has an empty entry in both. ``plex_3mm_matched`` brings the spread of
-the black between its scans, a small one, so that its black hardly ever falls below 0: it is
-computed from that black. It also brings the spread of the speckle, and has one of its own
-for the gain of a scan (``display_gain_sd``): both were read on four published pairs of
-pictures, which differ in brightness and in grain far more than scans of one clinic do.
+:mod:`~vivarium_eye_vessels.octa.randomise` with the numbers of that module. A preset may
+bring a number of its own in the place of one of them: ``RANDOMISER[name]`` holds what the
+preset ``name`` brings, and ``RANDOMISER_EVIDENCE[name]`` the entries of evidence that hold
+for its scans in the place of those of the randomiser. A preset that brings nothing has an
+empty entry in both. ``plex_3mm_matched`` brings the spread of the black between its scans, a
+small one, so that its black hardly ever falls below 0: it is computed from that black. It
+also brings the spread of the speckle, and has one of its own for the gain of a scan
+(``display_gain_sd``): both were read on four published pairs of pictures, which differ in
+brightness and in grain far more than scans of one clinic do. ``plex_3mm_export`` brings the
+spreads of the signal strength, of the speckle, of the static noise and of the black, all
+smaller than those of the randomiser, and has a spread of the gain of its own, smaller than
+that of ``plex_3mm_matched``. With them scans of the model lie about as far apart as the 79
+scans on which it was fitted, in the median over the rows that were read and not row by row.
 
 A new device is ``preset(name, **changes)`` of the nearest one, or a new entry of
 ``PRESETS`` with its entries in ``EVIDENCE``.
@@ -1391,8 +1414,9 @@ def terms(name: str) -> str | None:
 # the presets, number by number
 # ----------------------------------------------------------------------------
 # The presets in their order. Three of them are held in a module of their own, with
-# their numbers and their evidence; the numbers of three others follow here, and the last
-# is one of these with some of its numbers set anew, which stand below the others.
+# their numbers and their evidence; the numbers of three others follow here. The last but one
+# is one of these with some of its numbers set anew, and the last is that one with some of its
+# own set anew; both tables stand below the others.
 _NAMES = (
     "angiovue_3mm",
     "angiovue_6mm_hd",
@@ -1401,9 +1425,11 @@ _NAMES = (
     "plex_3mm",
     "plex_6mm",
     "plex_3mm_matched",
+    "plex_3mm_export",
 )
 _OWN = ("angiovue_6mm_hd", "plex_3mm", "plex_6mm")
 _MATCHED, _MATCHED_FROM = "plex_3mm_matched", "plex_3mm"
+_EXPORT = "plex_3mm_export"
 _NO_SLAB = object()
 _VALUES: dict[str, dict[str, Any]] = {name: {} for name in _OWN}
 _SOURCES: dict[str, dict[str, str]] = {name: {} for name in _OWN}
@@ -2613,7 +2639,7 @@ _OF_THE_DRIFT = {
         "across them for k = 1 to 5. The columns of the same pictures have nothing in "
         "common. This reading alone gave a step of 2.0 um; the number here is that of the "
         "last search over the settings of the camera. The pictures were read as they stand, "
-        "at 300 x 300 pixels, the size of a printed figure. Pictures of this preset come "
+        "at 300 x 300 pixels, the size of a printed figure. Pictures of plex_3mm_matched come "
         "nearer to those numbers, but for the second, when they are sent through that size, "
         "resized to 1,024, then to 333 and then to 300 pixels: 0.073 and 0.104, and 0.104, "
         "0.146, 0.129, 0.121 and 0.123. As they are exported they give 0.112 and 0.095, and "
@@ -2746,11 +2772,131 @@ _SOURCES[_MATCHED] = {
 }
 
 # ----------------------------------------------------------------------------
+# the preset that is plex_3mm_matched with the numbers of its look fitted on exports
+# ----------------------------------------------------------------------------
+# What plex_3mm_export has in the place of a number of plex_3mm_matched, by its place, to three
+# digits: every other number of it is that of plex_3mm_matched, and the forms below are off.
+_SET_ON_EXPORTS: dict[str, Any] = {
+    "beam_fwhm_um": 11.6,
+    "overlap_b": 0.599,
+    "speckle_cv": 0.437,
+    "speckle_corr": 0.581,
+    "speckle_below": 1.18,
+    "removal_loss": 0.455,
+    "removal_grey": 0.0376,
+    "smooth_px": 0.665,
+    "slabs.deep.gain": 0.879,
+    "noise.0.scale": 0.0183,
+    "noise.0.offset": 0.135,
+    "noise.0.corr_fast_px": 0.874,
+    "noise.0.corr_slow_px": 0.675,
+    "noise.1.scale": 0.0174,
+    "noise.1.offset": 0.0928,
+    "noise.1.corr_fast_px": 0.847,
+    "noise.1.corr_slow_px": 0.655,
+    "display.black": 0.0229,
+    "display.white": 0.722,
+    "display.gamma": 0.797,
+    "display.local_background": (0.555, 21.9),
+    "display.row_offset_removal": 0.86,
+    "gaps.looks": 0.702,
+    "gaps.power": 1.84,
+    "gaps.left": 0.213,
+    "gaps.soft": 0.642,
+    "gaps.width_px": 0.81,
+    "display_gain_sd": 0.1,
+}
+_OFF_ON_EXPORTS = (
+    "removal_noise",
+    "removal_background",
+    "foot_grey",
+    "noise_beside_flow",
+    "removal_haze",
+    "noise.0.clusters",
+    "noise.0.rows",
+    "noise.0.thin_power",
+    "noise.1.clusters",
+    "noise.1.strokes_px",
+    "noise.1.skew",
+    "display.background_most",
+    "display.background_wide",
+)
+_THE_EXPORTS = (
+    f"{_AROMA}, the 79 scans of 3 mm of docs/validation.md, section 7.8, by the medians and the "
+    "spreads that stand there; no scan was read for the fit"
+)
+_BY_THE_EXPORTS = (
+    "F: fitted, with 29 other numbers of the camera together, two of which came out at nothing. "
+    "Experiment: six steps of least squares, each from how every row had changed with every "
+    "number, on nominal scans of the eyes 2001 to 2008 of the model with side trees, one scan of "
+    f"each. Data: {_THE_EXPORTS}. Statistic: 82 of the 90 rows that that section has for the "
+    "superficial and for the deep slab beside its line events, in ten groups (the ridges of "
+    "capillaries, the plateau of wide vessels, the dark middle, the ground between the lines, "
+    "the greys, the amount of vessel, the net at equal length of line, the shares of whole rows "
+    "and columns, the power by wavelength, and the deep slab against the superficial one), each "
+    "as the distance of the mean over the rendered pictures from the real median in robust "
+    "standard deviations between the real scans."
+)
+_BY_THE_SPREAD_OF_EXPORTS = (
+    "Tried in three steps, together with the other spreads between scans of this preset, on "
+    f"four drawn scans of each of eleven eyes of the model with side trees. Data: {_THE_EXPORTS}. "
+    "Statistic: the robust standard deviation between scans of the rows of that section over "
+    "that between the real scans, 0.96 in the median over 81 rows, where nominal scans of the "
+    "eyes give 0.56."
+)
+
+
+_BREAKS_ON_EXPORTS = (
+    "Under the drift of this preset the line detector finds half of these breaks: on fields of 3 "
+    "mm at the fovea with side trees (the eyes 11, 12, 2001 to 2008 and 6001, 8 nominal scans of "
+    "each) 0.49 breaks per superficial picture along rows, 0.66 with a drift of 1.0 um and 0.94 "
+    "without one, where the 79 scans have 0.61."
+)
+_CARRIED = f"Carried from {_MATCHED_FROM}."
+
+
+def _export_evidence(place: str) -> str:
+    """Where a number of ``plex_3mm_export`` comes from: from the fit on the exports, from the
+    trials of the spreads between scans, or from the preset that it was made from, whose entry
+    it then has with the words that say so."""
+    if place == "display_gain_sd":
+        return (
+            "E: start value. How far the brightness of two scans lies apart, as the standard "
+            f"deviation of the logarithm of their gain. {_BY_THE_SPREAD_OF_EXPORTS}"
+        )
+    if place in _SET_ON_EXPORTS:
+        return _BY_THE_EXPORTS
+    if place == "motion.event_rate":
+        return f"{_SOURCES[_MATCHED_FROM][place]} {_CARRIED} {_BREAKS_ON_EXPORTS}"
+    if place in ("slabs.all.gain", "slabs.retina.gain"):
+        return (
+            "A: start value: 1, the gain of its superficial slab. The gain of its deep slab is of "
+            "the fit, and this slab was not in it."
+        )
+    if place == "name":
+        return "A: the name of the preset in this package: plex_3mm, as the device exports."
+    carried = _SOURCES[_MATCHED][place]
+    return carried if carried.endswith(_CARRIED) else f"{carried} Carried from {_MATCHED}."
+
+
+_VALUES[_EXPORT] = {
+    **{
+        place: value
+        for place, value in _VALUES[_MATCHED].items()
+        if place not in _OFF_ON_EXPORTS
+    },
+    "name": _EXPORT,
+    **_SET_ON_EXPORTS,
+}
+_SOURCES[_EXPORT] = {place: _export_evidence(place) for place in _VALUES[_EXPORT]}
+
+# ----------------------------------------------------------------------------
 # the presets, and the three among them that carry a notice
 # ----------------------------------------------------------------------------
-if sorted((*_OWN, _MATCHED, *presets_noncommercial.NAMES)) != sorted(_NAMES):
+_HELD_HERE = (*_OWN, _MATCHED, _EXPORT)
+if sorted((*_HELD_HERE, *presets_noncommercial.NAMES)) != sorted(_NAMES):
     raise ValueError(
-        f"The presets are {_NAMES}; this module holds the numbers of {(*_OWN, _MATCHED)} "
+        f"The presets are {_NAMES}; this module holds the numbers of {_HELD_HERE} "
         "and the module of the presets under a notice those of "
         f"{presets_noncommercial.NAMES}."
     )
@@ -2805,6 +2951,23 @@ RANDOMISER_EVIDENCE[_MATCHED]["black_shift_sd"] = (
     f"none. Data: {_PUBLISHED}, of which {_OF_THE_PAIRS_WITH}: {_NUMBERS_ALONE}. Statistic: "
     "that share. How far the black of two scans of the device lies apart has not been measured."
 )
+# What the preset of the exports brings: spreads with which its scans lie as far apart as the
+# scans on which it was fitted.
+RANDOMISER[_EXPORT].update(
+    signal_sd=0.035, speckle_sd=0.06, background_sd=0.06, black_shift_sd=0.003
+)
+RANDOMISER_EVIDENCE[_EXPORT].update(
+    (
+        name,
+        f"E: start value. How far {what} of two scans lies apart. {_BY_THE_SPREAD_OF_EXPORTS}",
+    )
+    for name, what in (
+        ("signal_sd", "the signal strength"),
+        ("speckle_sd", "the speckle"),
+        ("background_sd", "the static noise"),
+        ("black_shift_sd", "the black"),
+    )
+)
 RANDOMISER[_MATCHED]["speckle_sd"] = 0.233
 RANDOMISER_EVIDENCE[_MATCHED]["speckle_sd"] = (
     "F: start value. How far the speckle of two scans lies apart, as the standard deviation of "
@@ -2822,11 +2985,13 @@ RANDOMISER_EVIDENCE[_MATCHED]["speckle_sd"] = (
 # stand in two wordings: for the presets that carry a notice with the statistics of the
 # real pictures, as the module of those presets has them, and for the others without. The
 # line on looks_max stands in two as well, since the matched preset has that number of a
-# search.
+# search, and the preset of the exports has it from there.
 _ANGIOVUE = ("angiovue_3mm", "angiovue_6mm_hd")
 _TRITON = ("triton_3mm", "triton_6mm")
 _PLEX = ("plex_3mm", "plex_6mm", _MATCHED)
-_WITHOUT_A_NOTICE = (*_OWN, _MATCHED)
+_WITHOUT_A_NOTICE = _HELD_HERE
+_NOT_FITTED = tuple(name for name in _NAMES if name != _EXPORT)
+_WITH_THE_FORMS = (_MATCHED, _EXPORT)
 _OF_CONTINUITY, _OF_BEADING = presets_noncommercial.NOT_CLAIMED
 NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
@@ -2845,7 +3010,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
         "tail: the first is what one search over many settings together returned, where "
         "fits of that number for other presets returned the whole range that they were "
         "allowed, and the two others were not looked for.",
-        (_MATCHED,),
+        _WITH_THE_FORMS,
     ),
     (
         "that smooth_px is pinned by the edge of wide vessels, or by the width of "
@@ -2907,7 +3072,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that it is fitted: every number is published, derived, assumed or a start "
         "value, and its entry in EVIDENCE says which.",
-        _NAMES,
+        _NOT_FITTED,
     ),
     (
         f"that the test folder of {_ROSE} is unseen by a method that was trained on its "
@@ -2945,7 +3110,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
         "layer model of this package, because that is what the published pictures ask for "
         "under that model. Whether the model has "
         "its layers too thin or the device cuts otherwise is not known.",
-        (_MATCHED,),
+        _WITH_THE_FORMS,
     ),
     (
         "that either of its two single slabs shows one bed. In fields of 3 mm at the fovea "
@@ -2954,7 +3119,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
         "where a lumen lies on the border; of the deep bed 5 to 9 % is in the superficial "
         "slab, all of it about the fovea, and 95 to 98 % in the deep one (docs/model.md, "
         "section 13.10). The slabs all and retina hold all beds.",
-        (_MATCHED,),
+        _WITH_THE_FORMS,
     ),
     (
         "that its device does what its removal of projections does to the deep slab: that "
@@ -2963,7 +3128,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
         "subtracts a share of the slab above, a vessel shades what lies under it or the "
         "removal rejects what it cannot tell from a tail, and what leaves the grey, has not "
         "been measured (docs/model.md, section 13.5).",
-        (_MATCHED,),
+        _WITH_THE_FORMS,
     ),
     (
         "that its slabs of both complexes and of the whole retina (all, retina) were looked "
@@ -2972,17 +3137,44 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
         (_MATCHED,),
     ),
     (
-        "that the breaks of its events of motion can be told in its pictures, or are as many "
-        "as in real ones: under its drift the line detector finds a good third of the breaks "
-        "that the same events give without it, and their rate was set for plex_3mm "
-        "(docs/model.md, section 13.10).",
-        (_MATCHED,),
+        "that the breaks of its events of motion can all be told in its pictures, or are as many "
+        "as in real ones: under its drift the line detector finds a part of the breaks that the "
+        "same events give without it, a good third under plex_3mm_matched and half under "
+        "plex_3mm_export, and their rate was set for plex_3mm (docs/model.md, section 13.10).",
+        _WITH_THE_FORMS,
     ),
     (
         "that what is said here of every form of the chain, or in the README of a data set "
-        "of what its pictures do not show, was found with the eighteen forms that this preset "
-        "alone has on, or with tails that go by the calibre: it was found without them.",
-        (_MATCHED,),
+        "of what its pictures do not show, was found with the forms that this preset has on "
+        "and the first six have not, or with tails that go by the calibre: it was found "
+        "without them.",
+        _WITH_THE_FORMS,
+    ),
+    (
+        "that its fit says anything of scans that were not in it: the numbers of its look were "
+        "fitted on the medians of 79 scans of one device at one site. Another 30 scans of that "
+        "set are kept back for a check and were not read for it, but start values that this "
+        "preset carries, those of its events of motion, rest on them as well "
+        "(docs/validation.md, section 7.11).",
+        (_EXPORT,),
+    ),
+    (
+        "that its numbers are a measurement of its device: they were fitted together with the "
+        "vessels that this package builds with side trees, and what those vessels have too much "
+        "or too little of is in the numbers of the camera.",
+        (_EXPORT,),
+    ),
+    (
+        "that the superficial picture of an eye with side trees is as open as a real one: at "
+        "equal length of line closed cells hold 15 % of its dark ground, where the 79 scans have "
+        "7 % and five published pictures 1 to 8 % (docs/validation.md, section 7.11).",
+        (_EXPORT,),
+    ),
+    (
+        "that its slabs of both complexes and of the whole retina (all, retina) were in the "
+        "fit: that of the whole retina was read afterwards beside the same scans, and that of "
+        "both complexes was not looked at.",
+        (_EXPORT,),
     ),
 )
 # The lines on where a preset cuts its superficial and its deep slab, and on what follows

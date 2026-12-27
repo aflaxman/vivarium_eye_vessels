@@ -63,8 +63,8 @@ from vivarium_eye_vessels.retina import interchange
 
 # The digest of every preset (``presets.digest``: SHA-256 of its fields): of six as it was
 # before three of them were moved into a module of their own and before a preset could
-# have the eighteen forms that are off in these six, and of the seventh as its numbers were
-# set. A digest changes with any number or form of its preset: whoever means such a change
+# have the eighteen forms that are off in these six, and of the two others as their numbers
+# were set. A digest changes with any number or form of its preset: whoever means such a change
 # writes the new digest here, and a move of the presets between modules never does.
 DIGESTS = {
     "angiovue_3mm": "d10fd18abf2b673f97dc2575e101fef316dd029aa608c1699d3d8b5f6491d39a",
@@ -74,10 +74,17 @@ DIGESTS = {
     "plex_3mm": "4a4b47effd8f9f0b6101778901b75846707735133e09100ba422d296f787e254",
     "plex_6mm": "56754f220d410f66f1e7219b9644398e7638b586b910afa39421251ce5fbc5dd",
     "plex_3mm_matched": "bd853b171e893981b6f701e04f89a46019c0a762f0d38915ac178c94a3ae5010",
+    "plex_3mm_export": "180e8f9cf694e6114d8f40497f6aa55e4aab26f0c10f1e16b7e17bc491410ed6",
 }
 # The presets that carry the notice, and the others.
 UNDER_THE_NOTICE = ("angiovue_3mm", "triton_3mm", "triton_6mm")
-THE_OTHERS = ("angiovue_6mm_hd", "plex_3mm", "plex_6mm", "plex_3mm_matched")
+THE_OTHERS = (
+    "angiovue_6mm_hd",
+    "plex_3mm",
+    "plex_6mm",
+    "plex_3mm_matched",
+    "plex_3mm_export",
+)
 # The module under the notice and its text file, by their places in the package, and
 # the two files of the tests of the notice, by their places among the tests.
 MODULE = "octa/presets_noncommercial.py"
@@ -96,19 +103,27 @@ NAMING = {
     "plex_3mm": {},
     "plex_6mm": {},
     "plex_3mm_matched": {},
+    "plex_3mm_export": {},
 }
 # The shape of the motion with which the scans of the presets under the notice are
 # drawn stands in the file beside this one (``SHAPE_OF_THE_PRESETS``); this is the
 # randomiser's, with which those of the others are.
 SHAPE_OF_THE_RANDOMISER = 1.0
-# What one of the others brings to the randomiser: the spread of its black, V, which
-# follows from that black, and that of its speckle, which was read on published pictures.
+# What two of the others bring to the randomiser: the one the spread of its black, V, which
+# follows from that black, and that of its speckle, which was read on published pictures; the
+# other the spreads with which its scans lie as far apart as those on which it was fitted.
 ITS_BLACK = presets.PRESETS["plex_3mm_matched"].display.black
 BROUGHT_BY_AN_OTHER = {
     "plex_3mm_matched": {
         "black_shift_sd": float(f"{ITS_BLACK / 2.3263479:.3g}"),
         "speckle_sd": 0.233,
-    }
+    },
+    "plex_3mm_export": {
+        "signal_sd": 0.035,
+        "speckle_sd": 0.06,
+        "background_sd": 0.06,
+        "black_shift_sd": 0.003,
+    },
 }
 # The motion of the scans of four seeds at the rates of the clinic as it was before a
 # preset brought its shape, when every scan was drawn with the shape that the three
@@ -1241,7 +1256,7 @@ def networks(tmp_path_factory: pytest.TempPathFactory) -> Path:
 @pytest.fixture(scope="module")
 def data_sets(tmp_path_factory: pytest.TempPathFactory, networks: Path) -> dict[str, Path]:
     """Three data sets: one made with two presets that carry the notice, one with a
-    preset of each kind, and one with the four presets that carry none."""
+    preset of each kind, and one with four of the presets that carry none."""
     root = tmp_path_factory.mktemp("data_sets")
     return {
         key: a_data_set(root / key, networks, names, scans)
@@ -1373,8 +1388,8 @@ def test_a_data_set_says_which_number_of_the_randomiser_its_presets_bring(
 ) -> None:
     """``run.json`` and ``dataset.json`` hold for every preset the number of the
     randomiser that it brings, and the evidence of a data set is that of the numbers
-    with which its scans were drawn. The one preset without the notice that brings a
-    number has an entry for it that names no set."""
+    with which its scans were drawn. A preset without the notice that brings a number has
+    an entry for it that names neither of the two sets behind the notice."""
     for key, (names, _) in DATA_SETS.items():
         out = data_sets[key]
         settings = read_json(out / "run.json")["settings"]

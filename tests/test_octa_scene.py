@@ -688,12 +688,12 @@ def test_surfaces_that_lack_a_surface_of_the_preset_are_refused_by_the_slab(
 # ----------------------------------------------------------------------------
 def test_the_border_of_the_presets() -> None:
     """Eight A-scans and three sigmas of the beam: 86 to 161 um with the beam of a
-    device, 8.6 um. The preset that was matched to published pictures has a beam of its
-    own, and its border by the same rule."""
+    device, 8.6 um. The two presets that were made for the vessels with side trees have a beam
+    of their own, and their border by the same rule."""
     in_um = {
         name: round(border_um(device))
         for name, device in PRESETS.items()
-        if name != "plex_3mm_matched"
+        if name not in ("plex_3mm_matched", "plex_3mm_export")
     }
 
     assert in_um == {

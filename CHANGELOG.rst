@@ -215,7 +215,7 @@
      al. 2020, Singer et al. 2020, Terheyden et al. 2020, Kawai et al. 2021, Zheng et al.
      2026, each under CC BY 4.0; numbers of them alone are in the package). It is no
      measurement of the device, and nobody has looked at its slabs ``all`` and ``retina``.
-     ``EVIDENCE`` has 109 entries for it and 597 in all, ``NOT_CLAIMED`` 25 lines
+     ``EVIDENCE`` has 109 entries for it
    - **What the removal of projections takes from its deep slab and leaves there**, and the
      grey about the feet of the venules, were set by a comparison with four published pairs of
      pictures of the one device, the superficial and the deep one of one scan each, of four of
@@ -266,6 +266,22 @@
      with nothing fitted. Under the second the dark middle has the size of the real one (225 and
      509 um in the two slabs for 233 and 528) and the net of the capillaries is as open; its
      display is harder than that of these scans, with twice as many black pixels
+   - **The preset** ``plex_3mm_export``, the eighth, is ``plex_3mm_matched`` with its display,
+     its noise and its speckle fitted on scans as the device saves them, where that one was set
+     by pictures as articles print them. Thirty numbers of its camera were fitted together, on
+     eight eyes with side trees, to the medians of the 79 scans of ``docs/validation.md``, 7.8;
+     twelve of the eighteen forms are off; and its scans lie about as far apart as those 79 do,
+     for which it brings ``signal_sd``, ``speckle_sd``, ``background_sd`` and ``black_shift_sd``
+     to the randomiser. What is near the scans then and what is not, on the eyes of the fit and
+     on twelve others, stands row by row in 7.11 there. The main miss is that closed cells hold
+     twice as much of the dark ground of the superficial picture (0.15 for 0.07); half of the
+     large ones are shut by the last 0.08 mm of a small branch. Eight readers of either slab, AI
+     vision models, told its scans from published pictures without a miss; six took the
+     superficial ones of the model for the real ones (24 of 32 called real, 8 of 32 published
+     ones), and none the deep ones (0 and 32 of 32) (``docs/model.md``, 13.3;
+     ``docs/validation.md``, 7.11). ``octa_dataset`` takes ``plex_3mm_matched`` where it is not
+     told otherwise, and ``--presets plex_3mm_export`` gives this one. ``EVIDENCE`` has 96
+     entries for it and 693 in all, ``NOT_CLAIMED`` 29 lines
    - **Mended in such a field**: a line stands on the wall at which it was
      cut, and what goes on from an end or ties a line is laid only where it
      crosses no piece that stands. The zone beside an artery that a grown
@@ -342,7 +358,7 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 5910 tests, 2287 of them of the
+   - **Tests and documents.** 5959 tests, 2336 of them of the
      instrument and its measures. ``tests/test_retina_side_trees.py`` is
      written anew, ``tests/test_retina_lines.py``,
      ``tests/test_retina_crowns.py`` and ``tests/test_octa_forms.py`` are

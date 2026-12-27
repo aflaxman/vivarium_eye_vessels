@@ -162,6 +162,7 @@ WITHOUT_ICON: tuple[str, ...] = (
     "plex_3mm",
     "plex_6mm",
     "plex_3mm_matched",
+    "plex_3mm_export",
 )
 
 

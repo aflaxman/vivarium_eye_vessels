@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 421
+    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 425
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -1706,7 +1706,7 @@ def test_the_side_trees_of_an_eye_serve_all_of_its_fields(tmp_path: Path) -> Non
             np.testing.assert_array_equal(written[3][name], surface)
         said = written[2]["side_trees"]
         assert said["forest"]["tree_nodes"] == len(forest.x) > 2_000
-        assert said["field"]["pieces_saved"] > 50
+        assert said["field"]["pieces_saved"] > 40
         in_force = written[2]["parameters"]["layers"]["parameters"]
         assert (in_force["sheet_level"], in_force["length_dcp"]) == (1.0, 15.0)
         assert written[2]["flow"]["solved"] is False

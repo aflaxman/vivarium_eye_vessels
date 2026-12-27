@@ -283,7 +283,8 @@ _SHADOW_ENDS = 69.0
 _MOST_FLOATERS = 1000
 # The field of a noise zone is kept this far from 0 and from 1.
 _LEAST_SHARE = 1e-9
-# Where the noise grows as a slab holds less tissue of a zone, it grows no more below this, um.
+# Where the noise grows as a slab holds less tissue of a zone, it grows no more below this,
+# um.
 _LEAST_TISSUE_UM = 10.0
 # The directions of the short lines along which a field of noise is drawn out: half a turn in
 # twelve steps.

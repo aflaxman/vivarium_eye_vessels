@@ -6586,17 +6586,19 @@ BESIDE_PUBLISHED_PICTURES = (
     "the printed pictures were), picked so that the dark middle of their deep slab is as "
     "large as in those pictures, as about one eye in five has it; the camera was set on "
     "scans of the same eyes. A single picture of the model among the four published ones was "
-    "held the least real of the five by 3 of 16 readers in the superficial slab, one of them "
-    "in a tie, and by 4 of 16 in the deep one, where chance gives 3.2. Eight pictures of an "
-    "earlier version beside the four were told from them nearly every time, and nobody has "
-    "seen several of the present numbers beside such pictures. Asked how the finest vessels "
-    "of a superficial picture look, from 1, a web, to 7, small arteries and veins, six other "
-    "readers gave the model 4.1 and published pictures 5.4. What readers name against a "
-    "superficial one: a rim of the dark middle that is nearly round and smooth; a fine net "
-    "that is equally fine and bright everywhere and hangs loosely on the larger vessels; "
-    "vessels of middle width that keep one width "
-    "and close loops; and a grain of the dark middle that is as strong at its rim as in its "
-    "middle. Against a deep one: lines of one width and one brightness; a smooth rim with the "
+    "held the least real of the five by 3 of 16 readers in the superficial slab and by 4 of "
+    "16 in the deep one, where chance gives 3.2. Eight pictures of an earlier version beside "
+    "the four were told from them nearly every time, and nobody has seen several of the "
+    "present numbers beside such pictures. Asked how the finest vessels of a superficial "
+    "picture look, from 1, a web, to 7, small arteries and veins, nine other readers gave the "
+    "version before this one, which has the same fine vessels, 4.8 and published pictures "
+    "5.1. What readers name against a superficial one: a rim of the dark middle that is "
+    "nearly round and smooth; a fine net that is equally fine and bright everywhere, in "
+    "strokes side by side; vessels of middle width that keep one width and close loops; a "
+    "grain of the dark middle that is as strong at its rim as in its middle; and larger "
+    "vessels that come from all sides. Above and below the fovea the larger vessels of the "
+    "model run straight towards it, where those of real eyes sweep in from the side of the "
+    "disc. Against a deep one: lines of one width and one brightness; a smooth rim with the "
     "bare ends of lines; places where vessels gather like a star; an even grain of the dark "
     "middle up to its rim; and a black ground between the lines. This says nothing of fields "
     "away from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
@@ -6742,8 +6744,8 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
             "the settings of the camera were searched on scans of these nine"
         ),
         "A single picture of the model among the four published ones was held the least real of "
-        "the five by 3 of 16 readers in the superficial slab, one of them in a tie": (
-            "| superficial | as they are now | 16 | 2 and a tie | 11 |"
+        "the five by 3 of 16 readers in the superficial slab": (
+            "| superficial | as they are now | 16 | 3 | 14 |"
         ),
         "and by 4 of 16 in the deep one": "| deep | as they are now | 16 | 4 | 5 |",
         "where chance gives 3.2": "Chance gives 3.2 of 16",
@@ -6757,10 +6759,19 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
             "published ones."
         ),
         "Asked how the finest vessels of a superficial picture look, from 1, a web, to 7, small "
-        "arteries and veins, six other readers gave the model 4.1 and published pictures 5.4": (
-            "beds without side trees 1.5, the numbers as they are now 4.1, published pictures 5.4"
+        "arteries and veins, nine other readers gave the version before this one": (
+            "| 9 | 1.1 | 4.0 | 4.8 | 5.1 |"
         ),
-        "hangs loosely on the larger vessels": "most of which hang on no larger vessel",
+        "which has the same fine vessels, 4.8 and published pictures 5.1": (
+            "The numbers of now have the lines and the trees of the last version but one"
+        ),
+        "the larger vessels of the model run straight towards it": (
+            "those of the model stand upright in the mean"
+        ),
+        "where those of real eyes sweep in from the side of the disc": (
+            "The expert masks of the 15 healthy eyes of HRF (section 1) have the same lean, "
+            "towards the side of the disc"
+        ),
         "This says nothing of fields away from the fovea": (
             "nothing about fields away from the fovea"
         ),
@@ -6778,17 +6789,22 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
     of_either = (
         {
             "a rim of the dark middle that is nearly round and smooth": (
-                "the rim of the dark middle (seven of the eleven): near-circular and smooth"
+                "the rim of the dark middle (seven, nine): near-circular and smooth"
             ),
-            "a fine net that is equally fine and bright everywhere": (
-                "the fine net (seven): equally fine and equally bright everywhere"
+            "a fine net that is equally fine and bright everywhere, in strokes side by side": (
+                "the fine net (seven, eight): equally fine and equally bright everywhere, in "
+                "short strokes side by side"
             ),
             "vessels of middle width that keep one width and close loops": (
-                "vessels of middle width that keep one width and join their neighbours, so that "
+                "vessels of middle width (six, nine): too many, set like the side veins of a "
+                "leaf, that keep one width and end bluntly or join their neighbours, so that "
                 "they close loops"
             ),
             "a grain of the dark middle that is as strong at its rim as in its middle": (
-                "the grain of the dark middle (four): equally strong up to the rim"
+                "the grain of the dark middle (four, six): equally strong up to the rim"
+            ),
+            "larger vessels that come from all sides": (
+                "larger vessels that come from all four sides (four, six)"
             ),
         },
         {

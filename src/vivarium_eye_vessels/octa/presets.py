@@ -2338,8 +2338,8 @@ _OF_THE_UPPER_NUMBERS = {
 # What was counted on the pairs of published pictures, the superficial and the deep one of one
 # scan each, for what the removal of projections does to the deep slab, for the noise of that
 # slab and for the grey about the feet of its venules, and what nine eyes of the model give
-# beside it: the pictures of the version of the package in which this preset has the numbers of
-# the table for the first time.
+# beside it: the pictures of the version of the package in which this preset has the numbers
+# of the table for the first time.
 _OF_THE_DEEP_CAMERA = {
     "removal_loss": (
         "The share of its flow that the deep slab loses where the superficial one shows the "

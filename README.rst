@@ -193,7 +193,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (79
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (421 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (425 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table, and the side trees, the
   crowns and the lines of the other kind of field). The growth of the eye reads neither; they take
   effect where ``vessel_network_observer.capillary_fields`` lists a field.
@@ -295,7 +295,7 @@ the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avas
 capillaries, where each bed lies and how much of it is asked for, and the depth of a drawn
 vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the pressures of
 a network), ``interchange`` (the files of a network and the rules that make a network of them),
-``bed_params`` (the 421 parameters of the beds), ``wiring`` (what a field draws of the node table,
+``bed_params`` (the 425 parameters of the beds), ``wiring`` (what a field draws of the node table,
 and which beds the end of a tree feeds or drains), ``fields`` (what the beds read of an eye in one
 box), ``beds`` (the growth of one bed), ``side_trees`` (the side trees of the drawn vessels of an
 eye), ``crowns`` (the small venule trees by which a deep bed in lines drains), ``lines`` (a bed in
@@ -343,10 +343,10 @@ four of the deep slab. Readers that were AI vision models, not graders and not
 ophthalmologists, said of pictures side by side which are real, in the last
 tests of nine eyes whose dark middle is as large in the deep slab as in those pictures, as
 about one eye in five has it. A single picture of the model among the four published ones was
-held the least real by 3 of 16 readers in the superficial slab, one of them in a tie, and by 4 of
-16 in the deep one, where chance gives 3.2; eight pictures of an earlier version beside the four
-were told from them nearly every time, and nobody has seen several of the present numbers beside
-such pictures. No reader has seen other fields (`docs/validation.md
+held the least real by 3 of 16 readers in the superficial slab and by 4 of 16 in the deep one,
+where chance gives 3.2; eight pictures of an earlier version beside the four were told from them
+nearly every time, and nobody has seen several of the present numbers beside such pictures. No
+reader has seen other fields (`docs/validation.md
 <docs/validation.md>`__, section 7.9). Of the other presets, one was measured against the
 scans of a public set as it stands (section 7.8 there), and none is fitted; no rule of a label
 is calibrated. No command and no test of the package repeats either comparison. What is there,
@@ -552,8 +552,11 @@ What readers name against a deep picture is that its lines have one width and on
 to the corners, the grain of its dark middle, which lies evenly up to the rim, a black ground
 between the lines, and places where vessels gather like a star. Against a superficial one they
 name a nearly round, smooth rim of the dark middle, a fine net that is equally fine and bright
-everywhere, and vessels of middle width that keep one width and close loops. The capillaries of one bed, the intermediate one, are thinner than those of the
-others, for the sake of the pictures. Beds **without side trees** were measured on networks:
+everywhere, in strokes side by side, vessels of middle width that keep one width and close
+loops, and larger vessels that come from all sides. Those run straight towards the fovea above
+and below it, where those of real eyes sweep in from the side of the disc: a fault of the grown
+eye. The capillaries of one bed, the intermediate one, are thinner than those of the others,
+for the sake of the pictures. Beds **without side trees** were measured on networks:
 fields of eight eyes, row by row, and some rows read outside their tolerance. A field draws
 fewer arterioles and venules than graders label on angiograms (2.7 mm of labelled vessel per
 mm^2 where the graders of ROSE-O drew 4.4, and 8 crossings of an artery and a vein where 17

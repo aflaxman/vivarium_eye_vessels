@@ -217,8 +217,8 @@ class Rule:
 
     step: float = 0.008  # a step of a branch, which is the length of a tree piece
     # --- where branches leave
-    every: float = 0.265  # along one side of a drawn vessel of 20 um, from branch to branch
-    every_branch: float = 0.295  # the same along a branch, its two sides together
+    every: float = 0.17  # along one side of a drawn vessel of 20 um, from branch to branch
+    every_branch: float = 0.19  # the same along a branch, its two sides together
     uneven: float = 0.415  # spread of the logarithm of these two distances
     # --- how long they are planned
     shortest: float = 0.08  # the least planned length
@@ -300,9 +300,9 @@ class Rule:
     rim_bare: float = 0.16  # no branch leaves nearer to the outline
     rim_keep: float = 0.10  # what every other branch keeps from the outline
     rim_aside: float = 0.60  # share of a stretch over which the goal of its branch is drawn
-    rim_deepest: float = 0.045  # how far inside the outline the rim may lie
-    rim_taut: float = 0.2  # share of the way from the outline to the chord of two arrivals
-    rim_wavy: float = 0.003  # by which the rim strays
+    rim_deepest: float = 0.08  # how far inside the outline the rim may lie
+    rim_taut: float = 0.55  # share of the way from the outline to the chord of two arrivals
+    rim_wavy: float = 0.006  # by which the rim strays
 
     def __post_init__(self) -> None:
         _check_rule(self)

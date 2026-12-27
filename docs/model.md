@@ -817,11 +817,11 @@ specification: `dt`, which follows from the step size (section 7).
 
 The capillary beds of a field have parameters of their own in two more dictionaries:
 `layers.LAYER_PARAMS` (79 parameters of the layers of the retina and of where its beds lie,
-section 12.2) and `bed_params.PARAMS` (421 parameters of the beds, section 12.5, 254 of them of
+section 12.2) and `bed_params.PARAMS` (425 parameters of the beds, section 12.5, 258 of them of
 side trees, of crowns and of beds in lines). A specification sets them under
 `retinal_vasculature.layers` and `retinal_vasculature.capillaries`, and the same checks hold for
 them. The growth of the eye reads neither: they say how the network of a field is built and take
-effect only where one is built (section 7). A specification can thus set 665 parameters of the
+effect only where one is built (section 7). A specification can thus set 669 parameters of the
 model, and `geometry_interval`.
 
 The parameters of the eye that a user is most likely to change:
@@ -1237,7 +1237,14 @@ of the real eyes, across a line that the scorecard does not have (validation.md,
    Real eyes show horizontal macular arterioles crossed at right angles by venules, combs of
    short parallel twigs that face a horizontally elongated free band, and a fan of twigs
    between disc and macula. Vessels wider than 60 um stay further from the fovea than in real
-   eyes (0.48 against 0.35 DFD; 0.51 over 30 seeds).
+   eyes (0.48 against 0.35 DFD; 0.51 over 30 seeds). A count says how: above and below the fovea
+   the vessels of the 15 real masks lean from the upright towards the side of the disc, by 23
+   degrees at 1 to 1.5 mm from it and by 36 at 1.5 to 2.2 mm, and those of eight eyes of the
+   model (lumen 24 um and more) by 13 and 16. On the temporal side the vessels of the masks run
+   across the horizontal: the mean of cos 2a, with a the angle from the way to the fovea, is
+   -0.39 and -0.47 there, and 0.32 and 0.29 in twelve eyes of the model, which run towards the
+   fovea. The rule that does it is the template of directions round the fovea (`foveal_gain`,
+   section 3), by which edges that point at the fovea conduct better.
 4. **Strokes.** On a drawing the vessels read as strokes of a few constant widths, with clean
    junctions, long unbranched stretches and trunks that kink at junctions. Width is constant
    between branch points and steps at each. Real labels do the same in the mean, but their
@@ -1317,14 +1324,16 @@ were read on a network, and on two eyes only (12.15). Their numbers were chosen 
 3 mm at the fovea under the preset `plex_3mm_matched`, beside published ones, five of the
 superficial and four of the deep slab. Readers, AI vision models, saw a single simulated picture
 among four published ones (section 7.9 there): in the superficial slab 3 of 16 held it the least
-real of the five, one of them in a tie, in the deep one 4 of 16, where chance gives 3.2. Where eight
-pictures of an earlier version lay beside four published ones they were told from them nearly every
-time, and nobody has seen several of the present numbers beside such pictures. What readers name
-against a superficial picture: a rim of the dark middle that is nearly round and
-smooth, with evenly spaced arcs about it; a fine net that is equally fine and bright everywhere;
-vessels of middle width that keep one width and join their neighbours, where a real branch grows
-thin and dim and is lost in the net; and larger vessels that come from all four sides, where those
-of the published pictures come from two. Against a deep one: lines of one width and one brightness,
+real of the five, in the deep one 4 of 16, where chance gives 3.2. Where eight pictures of an earlier
+version lay beside four published ones they were told from them nearly every time, and nobody has
+seen several of the present numbers beside such pictures. What readers name against a superficial
+picture: a rim of the dark middle that is nearly round and smooth, with evenly spaced arcs about it;
+a fine net that is equally fine and bright everywhere, in strokes side by side; vessels of middle
+width that keep one width and join their neighbours, where a real branch grows thin and dim and is
+lost in the net; and larger vessels that come from all four sides. By a count these stand on all sides
+as in the published pictures, but above and below the fovea they run straight towards it, where those
+of real eyes sweep in from the side of the disc: that is a fault of the grown eye (the template of
+directions round the fovea, section 3). Against a deep one: lines of one width and one brightness,
 evenly spaced out to the corners; a smooth rim of the dark middle with the bare ends of lines;
 places where vessels gather like a star, where real ones are few and unequal and often a short
 trunk; a grain of the dark middle that is even up to its rim; and a black ground between the lines,
@@ -1578,7 +1587,7 @@ table, and none imports one that stands on it, which a test reads from their syn
 | `retina/layers.py` | the layers of the retina of an eye in depth, the avascular zone of its capillaries, for each of four capillary beds where it is, how much of it is asked for and how deep it lies, and the depth of a drawn vessel (12.2) |
 | `retina/hemo.py` | the viscosity of blood in a small vessel, the conductance of a vessel and the pressures of a network (12.3) |
 | `retina/interchange.py` | the files of a network: the three-dimensional vessels of one field of one eye (12.4) |
-| `retina/bed_params.py` | the 421 parameters of the beds (12.5) |
+| `retina/bed_params.py` | the 425 parameters of the beds (12.5) |
 | `retina/beds.py` | the growth of one capillary bed in a plane, from what it is told of the tissue (12.8) |
 | `retina/side_trees.py` | side trees of drawn vessels, small arterioles and venules that are grown once for an eye, for fields with `side_trees` 1 (12.15) |
 | `retina/crowns.py` | the small venule trees at the feet of the collecting venules, by which the deep bed of such a field drains (12.15) |
@@ -2475,14 +2484,14 @@ field that the tests build of the package is held to `validate`.
 
 ### 12.5 The parameters of the beds (`bed_params.py`)
 
-`bed_params.PARAMS` has 421 parameters, 539 numbers in all, each with its unit and its meaning in
+`bed_params.PARAMS` has 425 parameters, 543 numbers in all, each with its unit and its meaning in
 a comment and, where it was taken from a measurement, its source by author and year: 6 of the
 field that is built, 53 rules of a growing tip, 52 of what the beds read of an eye, 29 of the
 places at which the beds meet the trees, of the vessels between beds, of lumens and of the
 removal, 8 of what a network draws of the node table, 5 of the plan of an eye, 8 of the bed of the
 nerve fibre layer and 5 of blood; and, of a field with side trees (12.15), 110 of the trees and of
 the drawn vessels under them (`side_trees` and the names that begin with `side_tree_`), 68 of the
-superficial bed in lines (`line_`) and 2 more of it (`superficial_patch_`), 50 in which the two
+superficial bed in lines (`line_`) and 2 more of it (`superficial_patch_`), 54 in which the two
 deeper beds in lines differ from it (`middle_`, `deep_line_`, `deep_edge_`, `deep_patch_`), 24 of
 the crowns (`crown_`) and one of the vessels between the beds (`pathway_lumen`). The numbers of
 the retina itself are not among them: how thick a layer is, where a bed is, how much of it is
@@ -2539,18 +2548,19 @@ The ones a user is most likely to change:
 | `side_tree_course_mm`, `side_tree_course_um` | 0.12 mm; 32 um | The bending length of the elastic rods as which the courses of the drawn vessels are ironed after that, and the widest lumen of the vessels that are; a wider one keeps its course (12.6). With 0 mm none is. |
 | `side_tree_bend_within` | 0.08 mm | How far along a vessel from its place a branch looks for a bend to leave from (12.15); with 0 it leaves at its place. |
 | `side_tree_pull_um`, `side_tree_pull_mm` | 16 um; 0.11 mm | By how much a branch draws the vessel that it leaves to its side, and how far from that place its pull is felt: the corners of vessels at their branches (12.15); with 0 um there are none. |
-| `side_tree_every`, `side_tree_every_branch` | 0.265 mm; 0.295 mm | From one small branch to the next along a side of a drawn vessel of 20 um, and along a branch. |
+| `side_tree_every`, `side_tree_every_branch` | 0.17 mm; 0.19 mm | From one small branch to the next along a side of a drawn vessel of 20 um, and along a branch. |
 | `side_tree_shortest`, `side_tree_longest`, `side_tree_power` | 0.08 mm; 0.367 mm; 1.46 | How long the small branches are, and how much rarer the long ones. |
 | `side_tree_fill_long`, `side_tree_fill_farthest` | 1.67 mm; 0.21 mm | The longest branch that fills a wide free place (0: none does), and how far from every vessel a place may stay. |
 | `side_tree_end_lumen`, `side_tree_law`, `side_tree_widest` | 1.08; 2.55; 5.54 | The lumen of a side tree: at an end and at the most, in capillary lumens, and the power of the law between them. |
 | `side_tree_farthest` | 1.4 mm | How far a side tree reaches from its foot at the most; `halo` is not below it. |
-| `side_tree_ring_broken` | 0.0542 | The share of the terminal ring that has no capillary. |
-| `line_amount`, `line_between`, `line_uneven` | 1.04; (0.024, 0.2) mm; 0.125 | The distance of the lines of the superficial bed over one over the length that is asked for, what it is held between, and how uneven it is: the levers on how much net stands. |
-| `line_steer`, `line_lean` | 3.57; 1.38 | How closely a line keeps to the direction of its place, and how much it slants towards the tip of a vessel where it leaves the wall. |
+| `side_tree_rim_taut`, `side_tree_rim_deepest`, `side_tree_rim_wavy` | 0.55; 0.08 mm; 0.006 mm | How far the rim of the dark middle runs from the outline of the zone towards the chord between two vessels that arrive, how far inside the outline it may lie, and by how much it strays (12.15). |
+| `side_tree_ring_farther`, `side_tree_ring_broken` | 0.035 mm; 0.0542 | How far outside the declared outline of the zone the vessels arrive, and the share of the terminal ring that has no capillary. |
+| `line_amount`, `line_between`, `line_uneven` | 1.01; (0.024, 0.2) mm; 0.125 | The distance of the lines of the superficial bed over one over the length that is asked for, what it is held between, and how uneven it is: the levers on how much net stands. |
+| `line_steer`, `line_lean` | 6.4; 1.31 | How closely a line keeps to the direction of its place, and how much it slants towards the tip of a vessel where it leaves the wall. |
 | `line_edge_calm`, `line_edge_calm_mm` | 0.9; 0.3 mm | The share of what the directions of the superficial lines stray from place to place that is missing at the avascular zone, and how far outside it that share has fallen to 0.37 of itself; with 0 they stray there as elsewhere. |
 | `line_beyond_artery`, `line_beyond_vein` | 0.0185 mm; 0.0116 mm | How far before the wall of a vessel a line is cut, to stand on that vessel; before an artery that keeps a wider zone free it is cut at that zone and does not stand on it. |
 | `line_dive_every`, `line_tip_mm` | 0.35 mm; 0.09 mm | How often lines on vessels of one kind alone leave the plane (0: they do not), and how far a capillary goes on from the end of a branch. |
-| `line_lumen` | 1.06 | The lumen of a line in the open, in capillary lumens. |
+| `line_lumen` | 0.86 | The lumen of a line in the open, in capillary lumens. |
 | `line_lumen_along`, `line_lumen_tie` | 0.14 mm; 0.85 | How far along a line its strands share their lumens (0: every strand has one of its own), and how many times the lumen of a line a strand has that stands on a line at both ends (12.15). |
 | `middle_line_amount`, `middle_line_lumen`, `middle_level_um`, `middle_edge_farther` | 0.95; 0.84; 7 um; 0.13 mm | Of the intermediate bed in lines: the distance of its lines, as `line_amount`, their lumen in capillary lumens, by how much the bed goes up and down in its thickness, and how far outside its inner edge its lines begin. |
 | `deep_line_amount`, `deep_line_uneven`, `deep_line_steer`, `deep_line_edge_calm` | 0.92; 0.12; 2.78; 0 | Of the deep bed in lines: what `line_amount`, `line_uneven`, `line_steer` and `line_edge_calm` are of the superficial one; the last is that of the intermediate bed as well. |
@@ -3648,7 +3658,7 @@ measurer that is not among the source files, and cannot be made from the reposit
 through the three things that a build is given anyway: a layer model with the prototype's traits
 and noises, a plan with the prototype's draws, and the generator of the bed of the nerve fibre
 layer with the prototype's draws; with the parameters of the reference
-(`tests/reference/params.json`, 421, and `layer_params.json`, 79), every row drawn, no gap of a
+(`tests/reference/params.json`, 425, and `layer_params.json`, 79), every row drawn, no gap of a
 seed candidate held and no side trees (`stems` 0, `greatest_gap` 0, `side_trees` 0) among them.
 Each of the three replaces numbers and no rule. So fed, the package builds the 3 mm field at the
 fovea of the eyes 6001, 6002 and 6003: 147,930, 137,179 and 132,259 nodes and 155,275, 143,623 and
@@ -3817,7 +3827,12 @@ grow in this order:
 1. *To the avascular zone.* A drawn vessel that ends within `side_tree_rim_ends` of the zone goes
    on to it, the nearest first, and a stretch of its outline of more than `side_tree_rim_gap` to
    which nothing comes gets a branch of a vessel near it. The line from arrival to arrival is the
-   *rim*.
+   *rim*. Between two arrivals it lies between the outline, moved so that it goes through the two,
+   and their chord, at a share of the way that is drawn for every stretch evenly within 0.45 of
+   `side_tree_rim_taut` and held between 0 and 1, but no farther inside the outline than
+   `side_tree_rim_deepest`. So the dark middle has a corner where a vessel arrives and sides that
+   are nearly straight, as published pictures of the superficial slab have them
+   ([validation.md](validation.md), section 7.9).
 2. *Ends.* Every other end of a drawn vessel goes on as a branch, and turns towards the fovea
    where that is within `side_tree_aim_from`.
 3. *Filling.* Branches of `side_tree_fill_long` down to `side_tree_fill_short`, the class of the

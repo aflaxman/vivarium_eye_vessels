@@ -216,8 +216,8 @@ THE_TABLE = """
     side_tree_stem_taper_um 30.3
 
     side_tree_step 0.008
-    side_tree_every 0.265
-    side_tree_every_branch 0.295
+    side_tree_every 0.17
+    side_tree_every_branch 0.19
     side_tree_uneven 0.415
     side_tree_shortest 0.08
     side_tree_longest 0.367
@@ -295,46 +295,46 @@ THE_TABLE = """
     side_tree_rim_bare 0.16
     side_tree_rim_keep 0.1
     side_tree_rim_aside 0.6
-    side_tree_rim_deepest 0.045
-    side_tree_rim_taut 0.2
-    side_tree_rim_wavy 0.003
+    side_tree_rim_deepest 0.08
+    side_tree_rim_taut 0.55
+    side_tree_rim_wavy 0.006
     side_tree_ring_lumen 1.05
-    side_tree_ring_farther 0.015
+    side_tree_ring_farther 0.035
     side_tree_ring_broken 0.0542
 
     line_cell 0.005
-    line_amount 1.04
+    line_amount 1.01
     line_between 0.024 0.2
     line_uneven 0.125
     line_uneven_lengths 0.368 0.84
     line_edge_between 0.09
     line_edge_between_mm 0.174
     line_edge_sides 1.0
-    line_distance_sd 0.287
-    line_level -0.0148
+    line_distance_sd 0.379
+    line_level 0.22
     line_direction_sd_deg 31.1
     line_directions 16
-    line_steer 3.57
-    line_steer_uneven 0.586
+    line_steer 6.4
+    line_steer_uneven 0.088
     line_steer_lengths 0.5 1.2
     line_steer_wall 1.19
     line_steer_wall_mm 0.06
     line_steer_edge 8.0
     line_sight 0.622
-    line_way_lumen 2.21
-    line_lean 1.38
+    line_way_lumen 3.3
+    line_lean 1.31
     line_lean_mm 0.0788
-    line_smooth 0.177
-    line_wander_deg 26.0
+    line_smooth 0.053
+    line_wander_deg 4.1
     line_wander_lengths 0.25 0.6
-    line_wiggle_deg 20.0
+    line_wiggle_deg 7.3
     line_wiggle_lengths 0.106 0.234
     line_edge_mm 0.133
     line_edge_level 0.75
     line_edge_contrast 0.5
     line_edge_lengths 0.35 0.8
-    line_around 1.5
-    line_around_mm 2.0
+    line_around 1.24
+    line_around_mm 0.98
     line_edge_calm 0.9
     line_edge_calm_mm 0.3
     line_beyond_artery 0.0185
@@ -359,12 +359,12 @@ THE_TABLE = """
     line_ease_rounds 30
     line_ease 0.2
     line_piece 0.0125
-    line_lumen 1.06
-    line_foot 0.0816
-    line_foot_mm 0.055
+    line_lumen 0.86
+    line_foot 0.425
+    line_foot_mm 0.074
     line_edge_lumen 0.104
     line_edge_lumen_mm 0.2
-    line_lumen_sd 0.14
+    line_lumen_sd 0.085
     line_lumen_held 0.6 1.7
     line_lumen_along 0.14
     line_lumen_tie 0.85
@@ -394,6 +394,7 @@ THE_TABLE = """
     deep_line_level 0.376
     deep_line_steer 2.78
     deep_line_steer_wall 1.93
+    deep_line_steer_uneven 0.586
     deep_line_way_lumen 0.7
     deep_line_sight 0.9
     deep_line_lean 1.16
@@ -404,6 +405,7 @@ THE_TABLE = """
     deep_line_edge_level 0.8
     deep_line_edge_calm 0.0
     deep_line_around 0.6
+    deep_line_around_mm 2.0
     deep_line_left_out 0.00451
     deep_line_left_out_most 0.0
     deep_line_gap 0.7
@@ -418,6 +420,8 @@ THE_TABLE = """
     deep_line_lumen_held 0.45 1.8
     deep_line_lumen_along 0.3
     deep_line_lumen_tie 0.7
+    deep_line_foot 0.0816
+    deep_line_foot_mm 0.055
     deep_edge_farther 0.0
     deep_edge_wide 0.13
     deep_edge_rough 0.055
@@ -574,7 +578,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 421
+    assert len(defaults) == 425
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]

@@ -356,7 +356,8 @@ _LINES_FROM_THE_DISC = 1.03
 _POINT_OF_A_BED = 0.004
 _CROWNS_FROM_THE_EDGE = 0.01
 # The directions of the lines of a bed are smoothed over a width (``line_smooth``): what lies
-# farther from a line than so many of them has less than a billionth of a say in its direction.
+# farther from a line than so many of them has less than a billionth of a say in its
+# direction.
 _SMOOTHED_FROM = 6.5
 # The noises of the beds in lines, by their numbers in a stream that holds others:
 # in ``edge`` that of the inner edge of the lines of the deep bed, behind those of the two

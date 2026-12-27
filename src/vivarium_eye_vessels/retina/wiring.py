@@ -183,14 +183,14 @@ _EDDY_FROM_WHAT_STAYS = 3.0
 _EDDY_LEAST = 0.12
 _EDDY_ENDS = 32.0
 _EDDY_TURNS, _EDDY_IS_WIDE = 3, 4
-# Radians: the greatest standard deviation of the turns of the eddies, with which none turns by
-# as much as half a circle. And the greatest shear of the tissue by the eddies, root mean square
-# (mm a mm). Their map is one-to-one whatever that is, but a drawn vessel is straight from row
-# to row: in eleven eyes one to three pairs of vessels of one type came to cross with numbers
-# that shear by 2.0 (three settings), and 15 and 36 with such as shear by 2.5 (two). The turn
-# about the fovea is held to the same bound, together with the eddies: beside eddies that
-# shear by 0.68 it made none, three and four pairs cross where the two came to 2.04, and 18 and
-# 14 where they came to 6.4 and to 9.7.
+# Radians: the greatest standard deviation of the turns of the eddies, with which none turns
+# by as much as half a circle. And the greatest shear of the tissue by the eddies, root mean
+# square (mm a mm). Their map is one-to-one whatever that is, but a drawn vessel is straight
+# from row to row: in eleven eyes one to three pairs of vessels of one type came to cross with
+# numbers that shear by 2.0 (three settings), and 15 and 36 with such as shear by 2.5 (two).
+# The turn about the fovea is held to the same bound, together with the eddies: beside eddies
+# that shear by 0.68 it made none, three and four pairs cross where the two came to 2.04, and
+# 18 and 14 where they came to 6.4 and to 9.7.
 _GREATEST_EDDY = 1.5
 _SHEARED_APART = 2.0
 # mm: the farthest from the fovea that eddies lie, the radius of the retina of the growth

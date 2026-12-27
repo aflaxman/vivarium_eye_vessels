@@ -104,12 +104,14 @@
      outline of the avascular zone is half as ragged, and the pit and the inner edges of the
      two deeper beds are longer along the horizontal through the fovea than along the
      vertical. The terminal ring lies on the line at which the vessels arrive and has gaps
-     (``ring_lumen`` is new)
-   - **Parameters.** The beds have 421 (539 numbers), 109 of them ``side_tree_*``, 68
+     (``ring_lumen`` is new). That line runs taut from one vessel to the next
+     (``side_tree_rim_taut``), so that the dark middle has a corner at each and nearly
+     straight sides, as that of published pictures of the superficial slab
+   - **Parameters.** The beds have 425 (543 numbers), 109 of them ``side_tree_*``, 68
      ``line_*``, two of the lumens of the superficial bed in lines, which go up and down
-     from place to place (``superficial_patch_*``), 50 of the two deeper beds in lines
+     from place to place (``superficial_patch_*``), 54 of the two deeper beds in lines
      (``middle_*``, ``deep_line_*``, ``deep_edge_*``, ``deep_patch_*``), 24 ``crown_*`` and
-     ``pathway_lumen``, the layers 79, and a model specification can set 665.
+     ``pathway_lumen``, the layers 79, and a model specification can set 669.
      ``tissue.STREAMS`` has 57 uses, twenty of them of side trees, crowns, lines and the
      vessels drawn with them (52040 to 52060); 52020 to 52024 and 52041 are not given out
      again. What the numbers of a rule may be one by one stands in a table
@@ -194,15 +196,17 @@
      by readers that were AI vision models, on nine eyes whose dark middle is as large in
      the deep slab as in those pictures, as about one eye in five has it: a single picture
      of the model among four published ones was held the least real of the five by 3 of 16
-     readers in the superficial slab, one of them in a tie, and by 4 of 16 in the deep one,
-     where chance gives 3.2; with the numbers that the package had before, by 4 of 16 (and a
-     tie) and by 7 of 8. Eight pictures of an earlier version beside the four were told from
-     them nearly every time, and nobody has seen several of the present numbers beside such
-     pictures. Six other readers marked how the finest vessels of a superficial picture look
-     to them, from 1, a web, to 7, small arteries and veins: 1.5 for beds without side
-     trees, 4.1 for these and 5.4 for published pictures. What differs is listed there, with
-     the numbers of the pictures. The camera was set on scans of the same nine eyes, so that
-     is no result on unseen ones. No human grader has seen the pictures in a blind test
+     readers in the superficial slab and by 4 of 16 in the deep one, where chance gives 3.2;
+     with the numbers that the package had before, by 4 of 16 (and a tie) and by 7 of 8.
+     Eight pictures of an earlier version beside the four were told from them nearly every
+     time, and nobody has seen several of the present numbers beside such pictures. Nine
+     other readers marked how the finest vessels of a superficial picture look to them, from
+     1, a web, to 7, small arteries and veins: 1.1 for beds without side trees, 4.8 for a
+     version with the same lines and trees as this one, and 5.1 for published pictures. What
+     differs is listed there, with the numbers of the pictures; above and below the fovea the
+     larger vessels run straight towards it, where those of real eyes sweep in from the side
+     of the disc. The camera was set on scans of the same nine eyes, so that is no result on
+     unseen ones. No human grader has seen the pictures in a blind test
    - **Mended in such a field**: a line stands on the wall at which it was
      cut, and what goes on from an end or ties a line is laid only where it
      crosses no piece that stands. The zone beside an artery that a grown

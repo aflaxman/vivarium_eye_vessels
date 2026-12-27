@@ -181,7 +181,8 @@ _RISE = {1: "rise_svp", 2: "rise_icp", 3: "rise_dcp"}
 _PLANAR_BEDS = tuple(_RISE)
 _LENGTH = {0: "length_nfl", 1: "length_svp", 2: "length_icp", 3: "length_dcp"}
 _FALL = {1: "svp_fall", 3: "dcp_fall"}
-# An oval pit is no wider than three times its height, and no higher than that times its width.
+# An oval pit is no wider than three times its height, and no higher than that times its
+# width.
 _MOST_OVAL = 0.5
 # The line about the fovea on which the inner retina has a given thickness is looked for
 # out to this distance, mm, by halving the interval this many times (to 1e-10 mm).
@@ -214,8 +215,8 @@ LAYER_PARAMS: dict[str, Any] = dict(
     # layers
     pit_scale_reach=1.0,
     # by how much the pit is longer along the horizontal through the fovea than along the
-    # vertical, beyond the zone that the engine keeps free: its radial scale in the direction t
-    # from the fovea, 0 being the horizontal, is multiplied by 1 + this times cos 2t; 0: by
+    # vertical, beyond the zone that the engine keeps free: its radial scale in the direction
+    # t from the fovea, 0 being the horizontal, is multiplied by 1 + this times cos 2t; 0: by
     # nothing. The avascular zone is that of the pit without this
     pit_oval=0.0,
     # mm: how far the inner layers that a small pit keeps at its centre reach

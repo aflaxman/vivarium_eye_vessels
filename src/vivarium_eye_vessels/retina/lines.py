@@ -218,40 +218,40 @@ class Rule:
 
     cell: float = 0.005  # a cell of the lattice on which lines are found
     # --- how far the lines lie from each other
-    amount: float = 1.04  # their distance, times the mm per mm^2 that are asked for
+    amount: float = 1.01  # their distance, times the mm per mm^2 that are asked for
     between: tuple[float, float] = (0.024, 0.2)  # the least and the greatest distance
     uneven: float = 0.125  # spread of the logarithm of the distance from place to place
     uneven_lengths: tuple[float, float] = (0.368, 0.84)  # the wavelengths of that
     edge_between: float = 0.09  # the distance at the inner edge, whatever is asked there
     edge_between_mm: float = 0.174  # outside it, over which it goes over to that of the bed
     edge_sides: float = 1.0  # share of 0.35 of it by which they lie closer on bare sides
-    distance_sd: float = 0.287  # width of a filter, relative to its distance
-    level: float = -0.0148  # a ridge begins at this height, in local spreads of the noise
+    distance_sd: float = 0.379  # width of a filter, relative to its distance
+    level: float = 0.22  # a ridge begins at this height, in local spreads of the noise
     # --- how closely they keep to the direction of their place
     direction_sd_deg: float = 31.1  # width of a filter about its direction
     directions: int = 16  # filters over half a turn
-    steer: float = 3.57  # how closely a line keeps to its direction
-    steer_uneven: float = 0.586  # spread of the logarithm of that from place to place
+    steer: float = 6.4  # how closely a line keeps to its direction
+    steer_uneven: float = 0.088  # spread of the logarithm of that from place to place
     steer_lengths: tuple[float, float] = (0.50, 1.20)  # the wavelengths of that
     steer_wall: float = 1.19  # so much more closely at a wall, relative
     steer_wall_mm: float = 0.06  # beyond the wall, over which that fades
     steer_edge: float = 8.0  # how closely at the inner edge, within edge_between_mm
     # --- the direction of a place
     sight: float = 0.622  # a vessel farther away says nothing of a direction
-    way_lumen: float = 2.21  # capillary lumens: neither does a thinner one
-    lean: float = 1.38  # at a wall, the part along the vessel over the part away from it
+    way_lumen: float = 3.3  # capillary lumens: neither does a thinner one
+    lean: float = 1.31  # at a wall, the part along the vessel over the part away from it
     lean_mm: float = 0.0788  # beyond the wall, over which that slant fades
-    smooth: float = 0.177  # width of the smoothing of the directions between the vessels
-    wander_deg: float = 26.0  # spread by which the directions stray over a long way
+    smooth: float = 0.053  # width of the smoothing of the directions between the vessels
+    wander_deg: float = 4.1  # spread by which the directions stray over a long way
     wander_lengths: tuple[float, float] = (0.25, 0.60)  # the wavelengths of that
-    wiggle_deg: float = 20.0  # and over a short one
+    wiggle_deg: float = 7.3  # and over a short one
     wiggle_lengths: tuple[float, float] = (0.106, 0.234)  # the wavelengths of that
     edge_mm: float = 0.133  # outside the inner edge, within which lines follow it
     edge_level: float = 0.75  # share of the edge that has such lines
     edge_contrast: float = 0.5  # how sharply its sides are parted
     edge_lengths: tuple[float, float] = (0.35, 0.80)  # the wavelengths of the sides
-    around: float = 1.5  # weight of the way round the edge farther out, against 1
-    around_mm: float = 2.0  # outside the edge, over which that weight fades
+    around: float = 1.24  # weight of the way round the edge farther out, against 1
+    around_mm: float = 0.98  # outside the edge, over which that weight fades
     edge_calm: float = 0.9  # share of the two strayings that is missing at the edge
     edge_calm_mm: float = 0.3  # outside the edge, over which it comes back
     # --- where a line is cut before a vessel
@@ -283,12 +283,12 @@ class Rule:
     ease: float = 0.2  # share of that way, in a round
     piece: float = 0.0125  # two pieces that are together no longer than this become one
     # --- lumens, depth and waviness
-    lumen: float = 1.06  # capillary lumens: a line in the open
-    foot: float = 0.0816  # so much more where it stands on a vessel, relative
-    foot_mm: float = 0.055  # beyond the wall, over which that fades
+    lumen: float = 0.86  # capillary lumens: a line in the open
+    foot: float = 0.425  # so much more where it stands on a vessel, relative
+    foot_mm: float = 0.074  # beyond the wall, over which that fades
     edge_lumen: float = 0.104  # so much more at the inner edge, relative; below 0 less
     edge_lumen_mm: float = 0.20  # outside the edge, over which that fades
-    lumen_sd: float = 0.14  # spread of the logarithm of the lumen from line to line
+    lumen_sd: float = 0.085  # spread of the logarithm of the lumen from line to line
     lumen_held: tuple[float, float] = (0.6, 1.7)  # that factor is held between these
     lumen_along: float = 0.14  # mm along a line over which its strands share that factor
     lumen_tie: float = 0.85  # of its lumen has a strand that stands on a line at both ends

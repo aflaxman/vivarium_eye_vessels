@@ -603,6 +603,7 @@
  "deep_line_level": 0.12,
  "deep_line_steer": 2.5,
  "deep_line_steer_wall": 2.0,
+ "deep_line_steer_uneven": 1.18,
  "deep_line_way_lumen": 0.7,
  "deep_line_sight": 0.9,
  "deep_line_lean": 1.0,
@@ -616,6 +617,7 @@
  "deep_line_edge_level": 0.3,
  "deep_line_edge_calm": 0.0,
  "deep_line_around": 0.25,
+ "deep_line_around_mm": 0.639,
  "deep_line_left_out": 0.015,
  "deep_line_left_out_most": 0.0,
  "deep_line_gap": 0.7,
@@ -629,6 +631,8 @@
  "deep_line_lumen_sd": 0.28,
  "deep_line_lumen_along": 0.0,
  "deep_line_lumen_tie": 1.0,
+ "deep_line_foot": 0.0816,
+ "deep_line_foot_mm": 0.055,
  "deep_line_lumen_held": [
   0.45,
   1.8

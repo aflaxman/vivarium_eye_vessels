@@ -3914,46 +3914,51 @@ eyes. *The superficial slab*, away from the dark middle:
 
 | What is read | Published, five | Simulated, nine |
 |---|---|---|
-| how far a fine vessel can be followed, median, um | 312 to 624 | 464 to 584 |
-| brightness 80 um further along a fine vessel, as a share of that of the place itself, both counted from the mean of the net | 0.15 to 0.28 | 0.24 to 0.30 |
-| fine vessels 30 to 34 um beside a fine vessel that run with it, for one that chance gives | 0.47 to 0.76 | 0.47 to 0.86 |
-| the same 46 to 50 um beside it | 1.37 to 1.53 | 1.41 to 1.56 |
-| dark places into which a circle of 27 um radius fits, per mm^2 | 10.9 to 25.2 | 7.4 to 15.3 |
-| closed meshes of the bright part of the net, per mm^2 | 21 to 43 | 38 to 52 |
-| how far a place lies from the nearest branch that is 1.75 times as bright as the mean, mean over the field, um (four pictures) | 119 to 135 | 113 to 201 |
-| larger vessels: share of their length that runs within 30 degrees of the way to the fovea (by chance a third) | 0.25 to 0.46 | 0.36 to 0.46 |
-| larger vessels: share of their length with another one 40 to 130 um beside it that runs with it | 0.00 to 0.06 | 0.04 to 0.13 |
-| larger vessels: how far the straighter way turns at a branch, median, degrees | 18.7 to 24.4 | 16.1 to 24.7 |
-| axis of the vessels of 26 to 36 um in the picture: share of it that is white | 0.39 to 0.60 | 0.31 to 0.45 |
-| the same of the wider ones | 0.34 to 1.00 | 0.54 to 0.68 |
-| displacement of a row against its two neighbours that four quarters of it share, across the rows, um | 0.6 to 2.2 | 0.5 to 1.1 |
+| how far a fine vessel can be followed, median, um | 312 to 624 | 512 to 616 |
+| brightness 80 um further along a fine vessel, as a share of that of the place itself, both counted from the mean of the net | 0.15 to 0.28 | 0.24 to 0.32 |
+| fine vessels 30 to 34 um beside a fine vessel that run with it, for one that chance gives | 0.47 to 0.76 | 0.66 to 0.86 |
+| the same 46 to 50 um beside it | 1.37 to 1.53 | 1.33 to 1.57 |
+| dark places into which a circle of 27 um radius fits, per mm^2 | 10.9 to 25.2 | 8.8 to 18.0 |
+| closed meshes of the bright part of the net, per mm^2 | 21 to 43 | 32 to 44 |
+| how far a place lies from the nearest branch that is 1.75 times as bright as the mean, mean over the field, um (four pictures) | 119 to 135 | 113 to 194 |
+| fine vessels 70 to 260 um from such a branch, 0.5 mm and more outside the dark middle: whether they run across from it (1) or along it (-1) (four pictures) | 0.03 to 0.06 | 0.03 to 0.05 |
+| the same: whether they run round the fovea (1) or towards it (-1) | 0.05 to 0.07 | 0.04 to 0.07 |
+| fine vessels 1.4 times as bright as the mean and more: share of their length that hangs on a larger vessel (four pictures) | 0.27 to 0.31 | 0.23 to 0.30 |
+| outline of the dark middle: how far it strays from an ellipse, um (four pictures) | 17 to 24 | 13 to 39 |
+| larger vessels: share of their length that runs within 30 degrees of the way to the fovea (by chance a third) | 0.25 to 0.46 | 0.35 to 0.47 |
+| larger vessels 0.5 to 1.45 mm above and below the fovea: lean from the upright, mean of the two halves, degrees; of the published pictures to whichever side it is, of the model towards the disc (four pictures) | 24 to 40 | -23 to 8 |
+| larger vessels: share of their length with another one 40 to 130 um beside it that runs with it | 0.00 to 0.06 | 0.03 to 0.16 |
+| larger vessels: how far the straighter way turns at a branch, median, degrees | 18.7 to 24.4 | 16.2 to 25.6 |
+| axis of the vessels of 26 to 36 um in the picture: share of it that is white | 0.39 to 0.60 | 0.29 to 0.45 |
+| the same of the wider ones | 0.34 to 1.00 | 0.53 to 0.67 |
+| displacement of a row against its two neighbours that four quarters of it share, across the rows, um | 0.6 to 2.2 | 0.1 to 1.1 |
 
 *The deep slab*, where a ridge is a bright line of the picture and the rim that of the dark
 middle:
 
 | What is read | Published, four | Simulated, nine |
 |---|---|---|
-| dark middle: width, mm | 1.46 to 1.78 | 1.44 to 1.65 |
-| dark middle: height, mm | 1.13 to 1.38 | 1.10 to 1.38 |
-| ridges up to 80 um inside the rim, mm per mm^2 | 1.0 to 1.3 | 0.5 to 1.2 |
-| ridges up to 60 um outside the rim | 9.7 to 11.1 | 9.1 to 11.3 |
+| dark middle: width, mm | 1.46 to 1.78 | 1.45 to 1.71 |
+| dark middle: height, mm | 1.13 to 1.38 | 1.10 to 1.40 |
+| ridges up to 80 um inside the rim, mm per mm^2 | 1.0 to 1.3 | 0.4 to 1.2 |
+| ridges up to 60 um outside the rim | 9.7 to 11.1 | 9.5 to 11.3 |
 | ridges 150 to 300 um outside | 12.1 to 13.1 | 10.8 to 13.7 |
-| ridges 500 to 900 um outside | 13.0 to 13.7 | 12.9 to 14.4 |
-| brightness of the ridges up to 60 um outside the rim, over the mean of the field | 1.22 to 1.46 | 1.30 to 1.61 |
-| the same 500 to 900 um outside | 1.60 to 1.79 | 1.59 to 1.76 |
-| turn of a ridge over 60 um, median, 0.4 mm and more from the rim, degrees | 11.9 to 13.6 | 11.9 to 13.3 |
-| ridges 500 to 900 um outside: whether they run with the rim (1) or across it (-1) | 0.19 to 0.31 | 0.12 to 0.37 |
-| share of the places on a ridge from which it goes on for 200 um without a break | 0.33 to 0.41 | 0.33 to 0.38 |
-| places where ridges gather, per mm^2 | 0.8 to 1.5 | 0.5 to 1.5 |
-| the strongest of these places: how well the ridges about it run to one point (1 all of them, 0 by chance) | 0.35 to 0.40 | 0.32 to 0.49 |
-| the eighth of them by that strength | 0.28 to 0.31 | 0.26 to 0.32 |
-| ridges 50 to 80 um from such a place: how far they run towards it (1 all of them, 0 by chance) | 0.24 to 0.32 | 0.28 to 0.43 |
-| the same 80 to 120 um from it | 0.29 to 0.37 | 0.26 to 0.36 |
+| ridges 500 to 900 um outside | 13.0 to 13.7 | 12.9 to 14.7 |
+| brightness of the ridges up to 60 um outside the rim, over the mean of the field | 1.22 to 1.46 | 1.42 to 1.63 |
+| the same 500 to 900 um outside | 1.60 to 1.79 | 1.59 to 1.77 |
+| turn of a ridge over 60 um, median, 0.4 mm and more from the rim, degrees | 11.9 to 13.6 | 11.3 to 14.0 |
+| ridges 500 to 900 um outside: whether they run with the rim (1) or across it (-1) | 0.19 to 0.31 | 0.13 to 0.36 |
+| share of the places on a ridge from which it goes on for 200 um without a break | 0.33 to 0.41 | 0.33 to 0.39 |
+| places where ridges gather, per mm^2 | 0.8 to 1.5 | 0.3 to 1.4 |
+| the strongest of these places: how well the ridges about it run to one point (1 all of them, 0 by chance) | 0.35 to 0.40 | 0.33 to 0.44 |
+| the eighth of them by that strength | 0.28 to 0.31 | 0.25 to 0.33 |
+| ridges 50 to 80 um from such a place: how far they run towards it (1 all of them, 0 by chance) | 0.24 to 0.32 | 0.24 to 0.47 |
+| the same 80 to 120 um from it | 0.29 to 0.37 | 0.28 to 0.37 |
 | spread of the brightness under a Gaussian of 50 um, over its mean | 0.16 to 0.23 | 0.15 to 0.22 |
-| likeness of the finest structure to that of the superficial picture, inside the dark middle, a correlation | -0.02 to 0.09 | -0.07 to 0.00 |
-| grains of the dark middle above the 80th percentile of its greys: length over width | 1.74 to 1.86 | 1.75 to 1.83 |
-| the same grains, per mm^2 | 360 to 393 | 357 to 392 |
-| ground between the ridges, median, over the mean of the picture | 0.14 to 0.20 | 0.07 to 0.20 |
+| likeness of the finest structure to that of the superficial picture, inside the dark middle, a correlation | -0.02 to 0.09 | -0.07 to 0.02 |
+| grains of the dark middle above the 80th percentile of its greys: length over width | 1.74 to 1.86 | 1.76 to 1.84 |
+| the same grains, per mm^2 | 360 to 393 | 355 to 397 |
+| ground between the ridges, median, over the mean of the picture | 0.14 to 0.20 | 0.05 to 0.20 |
 
 Most of these rows were looked at while the settings were chosen, so the tables are no test of
 them, and no sum of their rows is made. (The fifth superficial picture is read here resized to 300
@@ -4004,8 +4009,10 @@ for each of the eight readers of a test, all with the greys that they have.
 |---|---|---|---|---|---|---|---|
 | superficial | before | 16 | 4 and a tie | 11 | 40 of 64 | 57 | 57 |
 | superficial | a version between | 8 | 6 | 2 | 27 of 32 | 44 | 63 |
-| superficial | the last but one | 16 | 4 | 10 | 44 of 64 | 59 | 62 |
-| superficial | as they are now | 16 | 2 and a tie | 11 | 42 of 64 | 62 | 59 |
+| superficial | the last but three | 16 | 4 | 10 | 44 of 64 | 59 | 62 |
+| superficial | the last but two | 16 | 2 and a tie | 11 | 42 of 64 | 62 | 59 |
+| superficial | the last but one | 16 | 6 | 9 | 43 of 64 | 54 | 59 |
+| superficial | as they are now | 16 | 3 | 14 | 46 of 64 | 66 | 62 |
 | deep | before | 8 | 7 | 0 | 23 of 32 | 38 | 56 |
 | deep | the last but one | 16 | 7 | 8 | 37 of 64 | 48 | 53 |
 | deep | as they are now | 16 | 4 | 5 | 32 of 64 | 47 | 50 |
@@ -4013,22 +4020,42 @@ for each of the eight readers of a test, all with the greys that they have.
 Chance gives 3.2 of 16 and 1.6 of eight. A reader who parts two kinds can give them the wrong
 names, so a second number was read: how far from the middle of the five a reader puts the
 simulated picture, 1 for the first and the last place, 0.5 for the second and the fourth and 0 for
-the third. Readers who guess give 0.60 in the mean. The superficial pictures of now gave 0.52,
-those of the last version but one 0.56, those before 0.73 and the version between 0.88; the deep ones
-of now 0.53, those of the last version but one 0.78, which readers who guess reach in one test of 28,
-and those before 0.94. **So 16 readers of each slab did not tell one picture of the model from
-published ones.** The deep one was called real less often than they were, 5 times of 16 for 32 of 64.
-And 16 readers are few: had each picked the simulated picture out with a chance of two in five, three
-or fewer would have done so in one run of 15, and four or fewer in one run of six.
+the third. Readers who guess give 0.60 in the mean. The superficial pictures of the last versions
+but three, but two and but one gave 0.56, 0.52 and 0.62, those before 0.73 and the version between
+0.88; the deep ones of now 0.53, those of the last version but one 0.78 and those before 0.94. The
+superficial ones of now gave 0.77, which readers who guess reach in one test of 28: three of the 16
+held the simulated picture the least real of the five and seven the most real. **So 16 readers of
+each slab did not find the one picture of the model among published ones**, and in the superficial
+slab they held it real more often than those, 14 times of 16 for 46 of 64. The deep one was called
+real less often than they were, 5 times of 16 for 32 of 64. And 16 readers are few: had each picked
+the simulated picture out with a chance of two in five, three or fewer would have done so in one run
+of 15, and four or fewer in one run of six. The version of now is also the best of four that were
+read in this way within a day, and the best of four has some luck in it.
 
-In the superficial slab the last version but one has the same numbers as that of now. It differs in
+What parts these versions. *The last but two* has the numbers of the last but three. It differs in
 the course of some wide vessels: where a thin branch left one, the ironing of the drawn vessels bent
 the wide vessel after the branch ([model.md](model.md), section 12.6). A count found that and no
-reader named it. In the deep slab the last version but one had another noise: its grain was made of
-round dots, and where the scan shows vessels above the slab the removal of projections left the
-ground black ([model.md](model.md), section 13.3). All eight who called a picture of it simulated had
-named the dots. Half of its pictures were of eyes built with the larger vessels of the version
-between; the lines and the crowns were the same.
+reader named it. *The last but one* has more small branches, and fine lines that keep closely to the
+ways from vessel to vessel and are wider where they stand on one, for the sake of the question that
+stands below (*A web or small trees*). It was held the least real by six. All six named the dark
+middle, as a smooth round disc or for its rim, and the fine net, as short strokes that are combed and
+of one width. Of the net a count bore nothing out: over 20, 40, 80 and 120 um its lines keep one
+direction as those of the published pictures do (0.45, 0.35, 0.26 and 0.21 for 0.44, 0.34, 0.25 and
+0.20, where 1 is one direction and 0 none). Of the dark middle it did: the place that a reader gave an
+eye went with how far the outline strays from an ellipse, a rank correlation of 0.70 over the nine
+eyes, and the two eyes that were nearest to a circle were put last three times of four. *The numbers of
+now* are those with another rim: it runs tauter from one vessel that arrives to the next, so that it
+has corners there and nearly straight sides (`side_tree_rim_taut`, [model.md](model.md), section
+12.15). How far the outline strays still differs more from eye to eye than in the published pictures,
+by 13 to 39 um for 17 to 24.
+
+In the deep slab the last version but one had another noise: its grain was made of round dots, and
+where the scan shows vessels above the slab the removal of projections left the ground black
+([model.md](model.md), section 13.3). All eight who called a picture of it simulated had named the
+dots. Half of its pictures were of eyes built with the larger vessels of the version between; the
+lines and the crowns were the same. The deep pictures that the readers of the version of now saw were
+made with the superficial vessels of the last version but two. Those of the table above, with the
+superficial vessels of now, count alike, and no reader has seen them.
 
 The version between shows how little a count of single things is worth here. Its lines were more
 alike in lumen, its wide vessels were ironed to smooth arcs and turned about the fovea, and it had
@@ -4042,18 +4069,31 @@ three readers of a test named that first. All tests of whole pictures up to the 
 four of the superficial slab had this fault: what they say of versions beside each other holds,
 and what they say of the distance from the published pictures is too much.
 
-*A web or small trees.* Six readers a test marked how the finest vessels of a superficial picture
-look to them, from 1, a spider's web, to 7, tiny arteries and veins. The means of 18 marks each,
-in three tests: beds without side trees 1.2, 1.2 and 1.3; the side trees and lines of 23 December
-4.7, 4.2 and 4.3; those of 24 December, or of a stage shortly before, 4.2, 4.7 and 4.9; published
-pictures 5.6, 5.6 and 5.0. On 26 December six other readers had four pictures of a kind each: beds
-without side trees 1.5, the numbers as they are now 4.1, published pictures 5.4. **So the finest
-vessels of now look more like small trees than like a web, and less so than those of real eyes do**,
-although readers do not tell one such picture from published ones. Of the published pictures they
-wrote that fine vessels leave the larger ones at a slant, run side by side across the gap to the next
-one, fork and thin out; of the model's, that they are evenly spaced strokes of one width, most of
-which hang on no larger vessel, and, of eight of 24 pictures, that they run in rings or arcs round
-the fovea.
+*A web or small trees.* Readers marked how the finest vessels of a superficial picture look to them,
+from 1, a spider's web, to 7, tiny arteries and veins. The means of 18 marks each, in three tests of
+six readers: beds without side trees 1.2, 1.2 and 1.3; the side trees and lines of 23 December 4.7,
+4.2 and 4.3; those of 24 December, or of a stage shortly before, 4.2, 4.7 and 4.9; published pictures
+5.6, 5.6 and 5.0. On 26 December six other readers had four pictures of a kind each, and nine others
+twice three:
+
+| Readers | Beds without side trees | The last version but two | The last version but one | Published pictures |
+|---|---|---|---|---|
+| 6 | 1.5 | 4.1 | | 5.4 |
+| 9 | 1.1 | 3.8 | | 5.5 |
+| 9 | 1.1 | 4.0 | 4.8 | 5.1 |
+
+The numbers of now have the lines and the trees of the last version but one, and nobody was asked this
+of them. By the reader that version stands 0.8 above the one before it (standard error 0.14) and 0.3
+below the published pictures (0.24). In the second of these tests two trials of such lines between the
+trees of the last version but two had 4.5 and 4.4, and one between trees with more branches 4.8. **So the finest vessels look like small trees rather than like a
+web, and by this question they can no longer be told from those of the published pictures.** What the
+readers of the first of the three tests wrote led there: of the published pictures that fine vessels
+leave the larger ones at a slant, run side by side across the gap to the next one, fork and thin out;
+of the model's, that they are evenly spaced strokes of one width, most of which hang on no larger
+vessel, and of eight of 24 pictures that they run in rings or arcs round the fovea. Two counts bore
+that out, the ways of the fine vessels across from the larger ones and round the fovea, and the share
+of them that hangs on a larger one (the table above). A rule had pulled the lines round the fovea out
+to the corners, and another had let their directions stray by 26 degrees.
 
 *One picture alone.* On 23 December 30 readers saw one superficial picture each. Real ones were
 called real by 5 of 6 readers, those with side trees and lines of the last two stages of that day
@@ -4091,27 +4131,36 @@ mm a side, 29 and 27 of 32 calls were right in the first two tests, 22 of 40 in 
 60, and 25, 35 and 29 of 48. So squares were named rightly less often than whole pictures.
 
 **What still differs**, as those readers named it who called a single simulated picture simulated:
-of the superficial slab eleven of 32, six of the last version but one and five of that of now, which
-have the same numbers; of the deep slab eleven of 16, all of the version of now. With it what was
-counted of it. *In the superficial slab*:
+of the superficial slab 20 of 64 over the last four versions, six, five, seven and two of them; of the
+deep slab eleven of 16, all of the version of now. With it what was counted of it. *In the superficial
+slab*, where the first number is of the eleven readers of the first two of the four versions and the
+second of the nine readers of the last two:
 
-1. the rim of the dark middle (seven of the eleven): near-circular and smooth, one thin closed ring
-   or several evenly spaced arcs about it, where that of the published pictures has corners at which
-   vessels arrive, breaks, and single hooks and loops;
-2. the fine net (seven): equally fine and equally bright everywhere, in short strokes side by side
-   like a fingerprint. By a count of directions the fine lines of the model run as much round the
-   fovea as those of the published pictures do, and two to three times less across from the nearest
-   larger vessel: the published lean round the fovea may come from vessels that run towards it, and
-   that of the model comes from a rule of its own (`line_around`);
-3. vessels of middle width that keep one width and join their neighbours, so that they close loops,
-   polygons and lenses (six). By a count of shapes the net within 0.15 mm of the rim is more closed
-   than that of the published pictures;
-4. the grain of the dark middle (four): equally strong up to the rim. By the counts it fades
-   towards the rim and has faint lines along the scan now, as in the published pictures
-   ([model.md](model.md), section 13.3);
-5. larger vessels: that come from all four sides, bare, and end near the middle (two), that stop at
-   their full width or turn back (one), and that have a kink of a right angle (one). By a count they
-   still run towards the fovea more than those of the published pictures do (the table above).
+1. the rim of the dark middle (seven, nine): near-circular and smooth, one thin closed ring or
+   several evenly spaced arcs about it, or a line of separate dashes, where that of the published
+   pictures has corners at which vessels arrive, breaks, and single hooks and loops. The rim of now
+   has the corners; one of its two doubters wrote of a clean polygon that looks cut out;
+2. the fine net (seven, eight): equally fine and equally bright everywhere, in short strokes side by
+   side like a fingerprint, where that of the published pictures is said to join into small closed
+   meshes, to turn from one mesh to the next and to be brighter here and dimmer there. By the counts
+   above it is no more combed than theirs;
+3. vessels of middle width (six, nine): too many, set like the side veins of a leaf, that keep one
+   width and end bluntly or join their neighbours, so that they close loops and polygons. By a count
+   they end as those of the published pictures do: 40 to 80 um before the tip they are 2.1 times as
+   bright as the mean of the net in both, and there are 23 such ends to a mm^2 for 25. What lies 30 to
+   60 um ahead of a tip is a little brighter, so they stop nearer to the next one;
+4. the grain of the dark middle (four, six): equally strong up to the rim and without a direction. By
+   the counts it fades towards the rim and has faint lines along the scan now, as in the published
+   pictures ([model.md](model.md), section 13.3);
+5. larger vessels that come from all four sides (four, six). By a count each side of the fovea has as
+   much of them as in the published pictures, and it is their way that differs: 0.5 to 1.45 mm above
+   and below the fovea those of the four published pictures lean from the upright by 15 to 45 degrees,
+   to the same side in both halves, and those of the model stand upright in the mean. The expert masks
+   of the 15 healthy eyes of HRF (section 1) have the same lean, towards the side of the disc: 23
+   degrees at 1 to 1.5 mm from the fovea and 36 at 1.5 to 2.2 mm, where eight eyes of the model have
+   13 and 16 (segments of the node table with a lumen of 24 um and more, as much length there as the
+   masks have). That is a fault of the grown eye, whose rule makes vessels near the fovea point at it
+   (`foveal_gain`, [model.md](model.md), section 3).
 
 *In the deep slab*:
 

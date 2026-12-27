@@ -142,37 +142,43 @@ the looks that it sees there, are worked out for every volume as the acquisition
 them out at the A-scans, where the A-scans of the volume read. The expected picture
 value is e, the mean over the volumes of c times the expected largest of n looks
 (:func:`~vivarium_eye_vessels.octa.presets.looks_gain`, by the law of a look of the
-preset and with the speckle of the scan, read from a table at steps of 0.05 looks: up
-to ``looks_max``, or, for a preset that sees more than 16 looks, as far as the scan
-sees looks) and times what the scan leaves of the flow of the volume at the A-scan,
-over the unit V of the shot, smoothed as the picture is. What a scan leaves of the
-flow is the factor that the composition applies for its reflectance
+preset and with the speckle that the slab has in the scan, read from a table at steps of
+0.05 looks: up to ``looks_max``, or, for a preset that sees more than 16 looks, as far as
+the scan sees looks) and times what the scan leaves of the flow of the volume at the
+A-scan, over the unit V that belongs to that speckle, smoothed as the picture is. What a
+scan leaves of the flow is the factor that the composition applies for its reflectance
 (:func:`~vivarium_eye_vessels.octa.compose.flow_factor`, with the reflectance that the
 record holds), the gain of the dark line of the B-scan, and nothing in a B-scan that a
 blink took.
 
-Five forms of a preset act on a label. Where a preset has ``gaps``, the signal of a cell
-in c is what they leave of it in the mean of all scans, 1 - (1 - ``left``) x the share of
-all places that lie in a gap there
+Ten forms of a preset act on a label. The first two act on every slab. Where a preset has
+``gaps``, the signal of a cell in c is what they leave of it in the mean of all scans, 1 - (1
+- ``left``) x the share of all places that lie in a gap there
 (:func:`~vivarium_eye_vessels.octa.acquire.share_in_gaps`, with the looks of blood that
 the 3 x 3 A-scans about a place have in the eye), and never where the gaps of this scan
 lie. So a label goes on where the picture has a gap; and a vessel of which the gaps take
 so much that its mean lies below the level is not in the label, though it can stand
-above the level between its gaps. The drift of the eye acts on where the A-scans read, as
-every displacement does.
+above the level between its gaps. The drift of the eye (``drift_um``) acts on where the
+A-scans read, as every displacement does.
 
-The third form is ``removal_loss``: a slab from which the device removes projections, and
-which has a tail in the scan, is expected with what is left of its flow
+Under a preset with a ``speckle_below`` a slab that does not begin at the inner surface has
+a speckle of its own, and with it a unit V of its own
+(:func:`~vivarium_eye_vessels.octa.presets.speckle_of_slab`): e is taken with the two, as
+the scan has them. What lies above such a slab is expected with the speckle of the slab
+that shows it; the tail of it, with which the removal compares a vessel, with that of the
+slab in which the tail lies.
+
+With ``removal_loss`` a slab from which the device removes projections, and which has a
+tail in the scan, is expected with what is left of its flow
 (:func:`~vivarium_eye_vessels.octa.compose.lost_to_removal`). The expected picture value e
 is multiplied by
 
     1 - ``removal_loss`` x min(a, 1)
 
-with a the expected value of the cells above the slab at the same place, over V, the one
-by which the clause of the removal goes as well. So a vessel is expected to be dimmer
-where it crosses under another: a thin vessel that stands a little
-above the noise beside the crossing can be below it there, and is then not in the label.
-The label takes the share of the expected value for the
+with a the expected value of the cells above the slab at the same place, over V, as the
+slab above shows them. So a vessel is expected to be dimmer where it crosses under another:
+a thin vessel that stands a little above the noise beside the crossing can be below it
+there, and is then not in the label. The label takes the share of the expected value for the
 expected share. Scans lose less than that in the mean where the vessel above stands above
 V at some A-scans and below it at others, as the plateau of a wide vessel does. Under a
 preset with a ``removal_noise`` the level of the noise there is what the removal leaves of
@@ -181,7 +187,7 @@ under one with a ``noise_beside_flow`` that level is multiplied as the noise is
 (:func:`~vivarium_eye_vessels.octa.compose.rise_beside_flow`), by the expected flow of the
 slab about the place before it loses any.
 
-The fourth form is ``removal_grey``, the grey that the removal leaves in such a slab
+``removal_grey`` is the grey that the removal leaves in such a slab
 (:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`), taken of the same a, times
 the weight of the tail over ``tail_weight`` where tails go by the calibre, and under a
 preset with a ``removal_near`` times the share that the slab has of it by its own expected
@@ -195,9 +201,14 @@ that of its value and of the grey under it together. The white is asked of no ve
 grey as elsewhere: where a ground is shown at the white, no vessel can be told from it in
 the picture, and the label has the vessel.
 
-The fifth form is ``foot_grey``, the soft grey of such a slab about the feet of the venules
-that rise from it (:func:`~vivarium_eye_vessels.octa.compose.grey_at_feet`). To a label it is
-a grey like that of the removal, and the two are added.
+``removal_haze`` is the soft grey of such a slab about the places at which the scan shows
+vessels above it (:func:`~vivarium_eye_vessels.octa.compose.haze_of_removal`), taken of the
+same a, with the share of a ``removal_near`` as the other; and ``foot_grey`` is that about
+the feet of the venules that rise from it
+(:func:`~vivarium_eye_vessels.octa.compose.grey_at_feet`). To a label they are greys like that
+of the removal, and they are added. What goes by the flow or the vessels about a place, the
+haze, the share of a ``removal_near`` and the rise of a ``noise_beside_flow``, is taken at the
+A-scans, as in a scan.
 
 The level theta is what hides a vessel at a place: the level that the static noise of
 the slab stays below there in 97.5 of 100 scans, and not below one grey level above the
@@ -214,7 +225,8 @@ With g the flow gain of the slab,
     seen     g x ridge >= theta, and in a slab from which the device removes
              projections also ridge > what the removal compares it with: the residue
              times the weight of the tail times the tails setting of the scan times
-             the expected value a of the cells above the slab at the same place
+             the expected value of the cells above the slab at the same place, with the
+             speckle of this slab
     visible  seen and g x e >= max(theta, 0.5 x g x ridge)
 
 so a vessel is in the label if its ridge is expected to stand above the level, and as
@@ -355,6 +367,7 @@ from vivarium_eye_vessels.octa.presets import (
     Preset,
     looks_gain,
     plateau_gain,
+    speckle_of_slab,
 )
 from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import (
@@ -554,9 +567,10 @@ LABELS: dict[str, dict[str, str]] = {
         "a scan has the share of its pixels that are black there (visible_black_<slab> "
         "of scans.parquet). Where the removal of projections takes a share of the flow of "
         "the slab itself (removal_loss of a preset), a vessel is expected with what is "
-        "left of it; a grey that it leaves there (removal_grey), and one about the feet "
-        "of the venules that rise from the slab (foot_grey), lie under a vessel and "
-        "beside it alike and are not counted. It is not what a grader draws of a picture, "
+        "left of it; the greys that it leaves there (removal_grey, removal_haze), and one "
+        "about the feet of the venules that rise from the slab (foot_grey), lie under a "
+        "vessel and beside it alike and are not counted. It is not what a grader draws of a "
+        "picture, "
         "who marks less: the labels that imitate a grader are those of the policies. "
         "Computed from the network and the record of the scan, not from the picture.",
     ),
@@ -1977,8 +1991,8 @@ def _level(
     pixels of the field, None where it stands on none: it lifts a vessel over the black, and
     what it covers of the black hides nothing. ``above`` is the expected value of the cells
     above the slab on the same pixels, where the removal of projections acts on its noise,
-    and else None. ``rise`` is by what the flow that the slab is expected to show about a
-    place multiplies the noise there, on the same pixels, and None where it does not."""
+    and else None. ``rise`` is by what the flow that the slab is expected to show about an
+    A-scan multiplies the noise there, and None where it does not."""
     grid, gain = scan.scene.grid, scan.acquisition.display_gain
     shape = (grid.a_scans, grid.a_scans)
     if gain == 0:
@@ -1994,7 +2008,7 @@ def _level(
             taken = scan.scene.preset.removal_noise
             noise = compose.noise_after_removal(noise, grid.at_a_scans(above), taken, 1.0)
         if rise is not None:
-            noise = noise * grid.at_a_scans(rise)
+            noise = noise * rise
         np.maximum(level, noise, out=level)
     return level
 
@@ -2004,20 +2018,24 @@ def _per_fine_pixel(a_scan_map: np.ndarray) -> np.ndarray:
     return np.repeat(np.repeat(a_scan_map, FINE_PER_A_SCAN, axis=0), FINE_PER_A_SCAN, axis=1)
 
 
-def _expected(scan: _Scan, part: Any) -> np.ndarray:
+def _expected(scan: _Scan, part: Any, speckle_of: str | None = None) -> np.ndarray:
     """The picture value that the flow of a slab is expected to have in a shot, on the
     fine pixels of the field, in units of V, before the flow gain of the slab and before
     the slab loses anything to the removal of projections; with ``part`` ("above", name),
-    that of the cells above a slab.
+    that of the cells above a slab. It is taken with the speckle that the slab
+    ``speckle_of`` has in the scan and over the unit V that belongs to it, or without a slab
+    with those of the preset, which are those of the slabs from the inner surface.
 
     For every volume it is the largest noise-free signal over the cells that an A-scan
     sees, read where the A-scan read, times the expected largest of the looks that it
     sees there and times what the reflectance of the scan, the dark line of its B-scan
     and a blink leave of the flow. The volumes are merged by their mean and smoothed as
     the picture is."""
-    preset = scan.scene.preset
-    cv = preset.speckle_cv * scan.acquisition.speckle
-    unit = float(scan.shot.record["plateau_gain"])
+    preset, speckle = scan.scene.preset, scan.acquisition.speckle
+    cv, for_speckle = preset.speckle_cv * speckle, 1.0
+    if speckle_of is not None:
+        cv, for_speckle = speckle_of_slab(preset, speckle_of, speckle)
+    unit = float(scan.shot.record["plateau_gain"]) / for_speckle
     of_volumes = [scan.seen(volume, part) for volume in range(preset.volumes)]
     table = None
     if cv > 0:
@@ -2072,12 +2090,13 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
     """One slab of a shot as the labels read it, worked out once for a call."""
 
     def read() -> _OfSlab:
-        preset, acquisition = scan.scene.preset, scan.acquisition
+        preset, acquisition, grid = scan.scene.preset, scan.acquisition, scan.scene.grid
         rule = preset.slabs[name]
         removal = rule.removal and rule.top[0] != _INNER_SURFACE and acquisition.tails > 0
         removed = left = grey = above_noise = rise = None
         has_tail = False
         if removal:
+            # what lies above the slab, as the slab above shows it
             weight, above = _tail_weight(scan, name), _expected(scan, ("above", name))
             # a slab without a tail has nothing to be removed: it loses nothing, and no
             # grey is left in it
@@ -2092,24 +2111,33 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
             if grey_is_left:
                 copied = above * (weight / preset.tail_weight)
                 grey = compose.grey_of_removal(copied, preset.removal_grey, 1.0)
+            if preset.removal_haze[0] > 0 and has_tail:
+                haze = compose.haze_of_removal(
+                    grid.at_a_scans(above), preset.removal_haze, 1.0, grid.pitch_um
+                )
+                haze = _per_fine_pixel(haze).astype(np.float32)
+                grey = haze if grey is None else grey + haze
+            # the tail of it has the speckle of the slab in which it lies
+            if preset.speckle_below != 1.0 and preset.removal_residue > 0:
+                above = _expected(scan, ("above", name), name)
             removed = (preset.removal_residue * acquisition.tails * weight) * above
             del above
         # drawn before the slab's own cells are laid under the beam: of the drawing only
         # the nearest line of every pixel stands beside them
         nearest = _nearest_line(scan, name)
-        expected = _expected(scan, name)
+        expected = _expected(scan, name, name)
         if grey is not None and preset.removal_near[0] > 0:
             share = compose.share_of_own_flow(
-                expected, preset.removal_near, 1.0, scan.scene.grid.fine_um
+                grid.at_a_scans(expected), preset.removal_near, 1.0, grid.pitch_um
             )
-            grey = grey * share.astype(np.float32)
+            grey = grey * _per_fine_pixel(share).astype(np.float32)
         if rule.removal and preset.foot_grey[0] > 0:
             at_feet = _expected_at_feet(scan, name)
             grey = at_feet if grey is None else grey + at_feet
         if has_tail and preset.noise_beside_flow[0] > 0:
             rise = compose.rise_beside_flow(
-                expected, preset.noise_beside_flow, 1.0, scan.scene.grid.fine_um
-            ).astype(np.float32)
+                grid.at_a_scans(expected), preset.noise_beside_flow, 1.0, grid.pitch_um
+            )
         if left is not None:
             expected *= left
         return _OfSlab(

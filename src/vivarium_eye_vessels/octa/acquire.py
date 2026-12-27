@@ -68,7 +68,10 @@ them:
   depth, between cells; along the fast axis it is a first-order autoregressive series.
   Every cell of every volume has a generator of its own, named by the seed, the stream,
   the volume and the number of the cell, so that the speckle of a cell does not depend
-  on what else a scene holds.
+  on what else a scene holds. Under a preset with a ``speckle_below`` the looks of a slab
+  that does not begin at the inner surface have so many times the spread
+  (:func:`~vivarium_eye_vessels.octa.presets.speckle_of_slab`), from the same normal
+  numbers.
 - *Projection* (:func:`project`). The flow of a slab at an A-scan is the largest
   speckled signal over the cells of the slab that the A-scan sees. So a lumen reads, on
   average, the expected largest of its looks times its noise-free signal: that, not the
@@ -76,7 +79,9 @@ them:
   or more reads :func:`~vivarium_eye_vessels.octa.presets.plateau_gain` times the
   signal of free flow, which is the unit V of the picture; with a speckle that is
   correlated in depth that unit is lower, because the cells of a lumen then give a
-  projection fewer independent values.
+  projection fewer independent values. The flow and the tail of a slab with a speckle of its
+  own are multiplied by the unit V of the picture over the one that belongs to that speckle,
+  so that a wide vessel reads one V in every slab.
 - *Tails.* A vessel leaves a copy of itself in every slab below it. The tail of a slab
   that does not begin at the inner surface is a second projection of the cells above
   its top that are seen (:func:`project` with ``above``), with a speckle of its own
@@ -131,6 +136,11 @@ them:
   off. Under a preset with a ``removal_near`` it is fainter where the slab shows little flow
   of its own about the place
   (:func:`~vivarium_eye_vessels.octa.compose.share_of_own_flow`).
+- *A haze under the vessels above*, for a preset that has a ``removal_haze``. Such a slab has
+  a soft grey about the places at which the scan shows vessels above it
+  (:func:`~vivarium_eye_vessels.octa.compose.haze_of_removal`), by the same projection as the
+  loss and under the same conditions, times the share that a ``removal_near`` leaves. It is
+  laid on where the next one is.
 - *A soft grey about the feet of rising venules*, for a preset that has a ``foot_grey``. A
   slab from which the device removes projections has it where the venules that drain a bed
   rise from it (:func:`~vivarium_eye_vessels.octa.compose.grey_at_feet`), in every scan. A
@@ -160,13 +170,13 @@ them:
   offset: where it takes the offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``,
   the band of a blink is 0 before the display and grey in the exported picture.
 
-**The forms.** Sixteen of the things above are forms of a preset that are off unless it has
+**The forms.** Eighteen of the things above are forms of a preset that are off unless it has
 them (:mod:`~vivarium_eye_vessels.octa.presets`): ``clusters``, ``rows``, ``thin_power``,
 ``strokes_px`` and ``skew`` of the noise, the drift of the eye (``drift_um`` of the motion),
 ``gaps``, ``removal_loss``, ``removal_grey``, ``removal_near``, ``removal_noise``,
-``noise_beside_flow``, ``removal_background``, ``foot_grey``, and ``background_most`` and
-``background_wide`` of the display. A form that is off leaves every array as it is, to the
-last bit. ``record["forms"]`` says which of them
+``noise_beside_flow``, ``speckle_below``, ``removal_background``, ``removal_haze``,
+``foot_grey``, and ``background_most`` and ``background_wide`` of the display. A form that is
+off leaves every array as it is, to the last bit. ``record["forms"]`` says which of them
 the pictures of a shot were made with.
 
 **Which scans.** ``acquire`` takes every scan: the nominal scan of the device,
@@ -271,6 +281,7 @@ from vivarium_eye_vessels.octa.presets import (
     _weibull_quantile,
     forms_of,
     plateau_gain,
+    speckle_of_slab,
 )
 from vivarium_eye_vessels.octa.randomise import (
     QUIET,
@@ -405,8 +416,8 @@ class Shot:
     ``background_most``, ``background_wide``, ``gaps``, which is None for a preset
     without them, ``drift_um``, ``drift_even``, ``drift_back``, ``removal_loss``,
     ``removal_grey``, ``removal_near``, ``removal_noise``, ``noise_beside_flow``,
-    ``removal_background`` and ``foot_grey``); the ``seed``; the settings of the ``acquisition``; the width of the beam
-    (``beam_um``), the
+    ``speckle_below``, ``removal_background``, ``removal_haze`` and ``foot_grey``);
+    the ``seed``; the settings of the ``acquisition``; the width of the beam (``beam_um``), the
     ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
     description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
     the ``field`` that was scanned (``centre_mm``: x and y, ``field_mm``, ``a_scans``)
@@ -454,9 +465,9 @@ class Shot:
     ``removal_loss``, and is empty in the record of any other scan. ``grey_of_removal``
     has, in units of V and before the display gain of the scan, the grey that was added to
     such a slab under a preset with ``removal_grey``, by what the slab shows of its own flow
-    where the preset has a ``removal_near``, and is empty in any other. The grey
-    about the feet of rising venules is laid on after the backgrounds of the display: it is
-    in ``images`` and in no other map of a shot.
+    where the preset has a ``removal_near``, and is empty in any other. The haze under the
+    vessels above and the grey about the feet of rising venules are laid on after the
+    backgrounds of the display: they are in ``images`` and in no other map of a shot.
     """
 
     images: dict[str, np.ndarray]
@@ -1125,7 +1136,7 @@ def project(
     sampled: Sampled,
     seed: int,
     volume: int,
-    speckle_cv: float,
+    speckle_cv: float | Mapping[str, float],
     slabs: Sequence[str],
     looks_max: float | None = None,
     stream: str = "speckle",
@@ -1135,7 +1146,8 @@ def project(
 
     ``sampled`` are the cells as the A-scans of the volume read them
     (:func:`cells_at_a_scans`) and ``speckle_cv`` the speckle of one look in this scan:
-    that of the preset times the speckle setting; 0 gives no speckle. From the top
+    that of the preset times the speckle setting, or for every slab by its name one of its
+    own (``presets.speckle_of_slab``); 0 gives no speckle. From the top
     cell down, the looks that each A-scan sees are counted (:func:`looks_seen`; with
     ``looks_max`` of the preset unless another is given), the signal of the cell is
     multiplied by the largest of them (:func:`largest_look`, on the normal numbers of
@@ -1162,12 +1174,16 @@ def project(
             raise ValueError(_no_such_slab(preset, name))
     if looks_max is None:
         looks_max = preset.looks_max
+    names = list(dict.fromkeys(slabs))
+    cv_of = {
+        name: speckle_cv[name] if isinstance(speckle_cv, Mapping) else speckle_cv
+        for name in names
+    }
     normals = None
-    if speckle_cv > 0:
+    if any(cv > 0 for cv in cv_of.values()):
         normals = _Normals(
             seed, stream, volume, shape, preset.speckle_corr, preset.speckle_depth_um
         )
-    names = list(dict.fromkeys(slabs))
     flow, clean, looks = ({name: np.zeros(shape) for name in names} for _ in range(3))
     lumen, unseen = ({name: 0.0 for name in names} for _ in range(2))
     blood_above = np.zeros(shape)
@@ -1182,16 +1198,15 @@ def project(
         for name in names:
             slab = scene.slabs[name]
             taken[name] = int(k) < slab.first if above else slab.holds(int(k))
-        value = signal
+        value_at = dict.fromkeys(cv_of.values(), signal)
         # the speckle of a cell is drawn where a slab takes a place at which it is seen
         if normals is not None and any((seen & inside).any() for inside in taken.values()):
-            value = signal * largest_look(
-                normals.of_cell(int(k)),
-                are_seen,
-                speckle_cv,
-                preset.look_law,
-                preset.speckle_pairs,
-            )
+            drawn = normals.of_cell(int(k))
+            value_at = {
+                cv: signal
+                * largest_look(drawn, are_seen, cv, preset.look_law, preset.speckle_pairs)
+                for cv in value_at
+            }
         share_seen = np.ones(shape)
         np.divide(are_seen, of_lumen, out=share_seen, where=of_lumen > 0)
         hidden = under_beam * (1.0 - share_seen)
@@ -1200,6 +1215,7 @@ def project(
             unseen[name] += float(hidden[inside].sum())
             picked = seen & inside
             if picked.any():
+                value = value_at[cv_of[name]]
                 np.maximum(flow[name], np.where(picked, value, 0.0), out=flow[name])
                 np.maximum(clean[name], np.where(picked, signal, 0.0), out=clean[name])
                 looks[name] += np.where(picked, are_seen, 0.0)
@@ -1528,6 +1544,7 @@ def _check_preset(preset: Preset) -> None:
         ("removal_background", preset.removal_background),
         ("removal_near", preset.removal_near),
         ("noise_beside_flow", preset.noise_beside_flow),
+        ("removal_haze", preset.removal_haze),
         *((f"noise.{n}.clusters", zone.clusters) for n, zone in enumerate(preset.noise)),
     ):
         fits = background[0] >= 0 and 0 <= background[1] <= _MOST_SIGMA_PX * pitch_um
@@ -1745,8 +1762,9 @@ def _settled(
     """What a scan is made with, checked: its seed, its settings, the names of the slabs
     that were asked for, the unit V of its pictures and the width of its beam in um.
     ``ValueError`` names what is no seed, no acquisition and no slab of the preset, a
-    number of the preset that the chain cannot compute with, and a beam that is wider
-    than a filter of the chain may be."""
+    number of the preset that the chain cannot compute with, a speckle of the deeper slabs
+    with which no look can be drawn, and a beam that is wider than a filter of the chain may
+    be."""
     seed = checked_seed(seed)
     if acquisition is None:
         acquisition = Acquisition()
@@ -1766,9 +1784,26 @@ def _settled(
             f"the largest of so many looks with a speckle of {speckle_cv:g} is {unit}: "
             "that is the unit V of a picture, which has to be a number above 0."
         )
+    for name in names:
+        try:
+            _, for_speckle = speckle_of_slab(preset, name, acquisition.speckle)
+        except ValueError as error:
+            raise ValueError(_no_look_below(preset, name, str(error))) from None
+        if not 0 < for_speckle < math.inf:
+            of_the_flow = f"Its flow would be multiplied by {for_speckle}."
+            raise ValueError(_no_look_below(preset, name, of_the_flow))
     width_um = beam_um(preset, acquisition)
     _check_beam(preset, acquisition, width_um)
     return seed, acquisition, names, unit, width_um
+
+
+def _no_look_below(preset: Preset, name: str, why: str) -> str:
+    """What is said of a slab for whose speckle no scan can be made."""
+    return (
+        f"The preset {preset.name!r} has speckle_below = {preset.speckle_below}, and with so "
+        f"many times the speckle of the preset ({preset.speckle_cv}) the slab {name!r} has no "
+        f"looks that a scan could show. {why}"
+    )
 
 
 def check_scan(
@@ -1902,10 +1937,15 @@ def acquire(
     preset, grid = scene.preset, scene.grid
     seed, acquisition, names, unit, width_um = _settled(preset, seed, acquisition, slabs)
     display = preset.display
-    speckle_cv = preset.speckle_cv * acquisition.speckle
     computed = list(names)
     if display.white_percentile is not None and _WHITE_SLAB not in computed:
         computed.append(_WHITE_SLAB)
+    # the speckle of every slab, and what its flow is multiplied by for it
+    speckle_cv, for_speckle = {}, {}
+    for name in computed:
+        speckle_cv[name], for_speckle[name] = speckle_of_slab(
+            preset, name, acquisition.speckle
+        )
 
     shape = (grid.a_scans, grid.a_scans)
     moved = _motion_of_scan(scene, seed, acquisition, width_um)
@@ -1931,7 +1971,8 @@ def acquire(
     # the scan shows a vessel above it, or is left with a copy there, under a preset that
     # says so: the same cells once more, with the speckle that is their own, for the two.
     of_noise_taken = max(preset.removal_noise) > 0
-    acts = preset.removal_loss > 0 or preset.removal_grey > 0 or of_noise_taken
+    has_haze = preset.removal_haze[0] > 0
+    acts = preset.removal_loss > 0 or preset.removal_grey > 0 or of_noise_taken or has_haze
     acted_on = [name for name in with_tail if acts and preset.slabs[name].removal]
     of_feet: dict[str, list[np.ndarray]] = {
         name: []
@@ -1955,7 +1996,8 @@ def acquire(
         # the dark line of a B-scan dims its flow and its tail, and a blink takes both
         left = _left_of_lines(moved.plans[volume], volume)
         for name in computed:
-            flows[name].append(_dimmed(of_volume.flow[name] * of_flow, left))
+            of_slab = for_speckle[name] * of_volume.flow[name]
+            flows[name].append(_dimmed(of_slab * of_flow, left))
         for name, of_volumes in of_feet.items():
             at_feet = compose.grey_at_feet(scene, name, moved.shifts[volume])
             of_volumes.append(_dimmed(at_feet * of_flow, left))
@@ -1964,10 +2006,12 @@ def acquire(
                 scene, sampled, seed, volume, speckle_cv, with_tail, stream="tail", above=True
             )
             for name in with_tail:
-                weight = weights[name][volume] * acquisition.tails
+                weight = for_speckle[name] * weights[name][volume] * acquisition.tails
                 tails[name].append(_dimmed(weight * above.flow[name] * of_flow, left))
         if acted_on:
-            above = project(scene, sampled, seed, volume, speckle_cv, acted_on, above=True)
+            # what the scan shows of them it shows in the slab above, with the speckle there
+            cv = preset.speckle_cv * acquisition.speckle
+            above = project(scene, sampled, seed, volume, cv, acted_on, above=True)
             for name in acted_on:
                 vessels_above[name].append(_dimmed(above.flow[name] * of_flow, left))
             for name in copies:
@@ -1990,7 +2034,7 @@ def acquire(
         if moved.blink.any():
             noise = {name: np.where(moved.blink, 0.0, level) for name, level in noise.items()}
 
-    lost, grey_left, noise_left = {}, {}, {}
+    lost, grey_left, noise_left, haze = {}, {}, {}, {}
     for name, of_volumes in vessels_above.items():
         shown_above = merged(of_volumes, preset.smooth_px)
         if preset.removal_loss > 0:
@@ -1998,6 +2042,10 @@ def acquire(
         if of_noise_taken:
             noise_left[name] = compose.noise_after_removal(
                 noise[name], shown_above, preset.removal_noise, unit
+            )
+        if has_haze:
+            haze[name] = compose.haze_of_removal(
+                shown_above, preset.removal_haze, unit, grid.pitch_um
             )
         if preset.removal_grey > 0:
             if name in copies:
@@ -2013,10 +2061,13 @@ def acquire(
     before_display, before_removal, noise_free, made = {}, {}, {}, {}
     for name in computed:
         flow = merged(flows[name], preset.smooth_px)
-        if name in grey_left and preset.removal_near[0] > 0:
-            grey_left[name] = grey_left[name] * compose.share_of_own_flow(
-                flow, preset.removal_near, unit, grid.pitch_um
-            )
+        for left in (grey_left, haze):
+            if name in left and preset.removal_near[0] > 0:
+                left[name] = left[name] * compose.share_of_own_flow(
+                    flow, preset.removal_near, unit, grid.pitch_um
+                )
+        if name in haze:
+            laid_on[name] = laid_on.get(name, 0.0) + haze[name] * acquisition.display_gain
         tail = merged(tails[name], preset.smooth_px) if name in with_tail else None
         if by_flow and name in with_tail and preset.slabs[name].removal:
             noise_left[name] = noise_left.get(name, noise[name]) * compose.rise_beside_flow(

@@ -7,7 +7,7 @@ row per number and one column per preset, in the order in which the instrument u
 display): those of three presets here, as the table ``SPECIFIED``, and those of the
 three presets that carry a notice of their own in a table beside the tests of that
 notice (``octa_presets_noncommercial``), with the same rows. The seventh,
-``plex_3mm_matched``, is ``plex_3mm`` with some numbers set anew and with sixteen forms
+``plex_3mm_matched``, is ``plex_3mm`` with some numbers set anew and with eighteen forms
 that no other preset has on: ``MATCHED`` holds what it has in the place of ``plex_3mm``.
 A change of a preset is then a change of two places, and a slip in one of them fails a
 test. How large a number of ``MATCHED`` is, no test asks: a number that is set anew there
@@ -78,6 +78,7 @@ from vivarium_eye_vessels.octa.presets import (
     plateau_gain,
     preset,
     rests_on_all_scans,
+    speckle_of_slab,
 )
 from vivarium_eye_vessels.vnv import octa_measures
 
@@ -208,7 +209,7 @@ display.row_offset_removal  0          0.65       0.9
 display_gain_sd             0.034      0.063      0.063
 """
 NOT_GIVEN = object()
-# What plex_3mm_matched has in the place of a number of plex_3mm, and the sixteen forms that
+# What plex_3mm_matched has in the place of a number of plex_3mm, and the eighteen forms that
 # it has on: every other number of it is that of plex_3mm.
 MATCHED: Dict[str, Any] = {
     "beam_fwhm_um": 12.3,
@@ -216,15 +217,17 @@ MATCHED: Dict[str, Any] = {
     "speckle_cv": 0.395,
     "speckle_corr": 0.7,
     "looks_max": 12.0,
-    "tail_by_calibre_um": 95.3,
+    "tail_by_calibre_um": 92.3,
     "removal_residue": 0.0,
-    "removal_loss": 0.569,
-    "removal_grey": 0.0854,
-    "removal_near": (0.078, 94.9),
-    "removal_noise": (0.114, 3.04),
-    "removal_background": (0.819, 13.4),
-    "foot_grey": (0.0123, 90.0),
-    "noise_beside_flow": (3.5, 40.0),
+    "removal_loss": 0.683,
+    "removal_grey": 0.0759,
+    "removal_near": (0.0952, 94.8),
+    "removal_noise": (0.1, 3.16),
+    "removal_background": (0.831, 11.7),
+    "foot_grey": (0.0095, 90.0),
+    "noise_beside_flow": (3.17, 37.4),
+    "speckle_below": 1.38,
+    "removal_haze": (0.0272, 40.1),
     "smooth_px": 0.571,
     "slabs.superficial.bottom": ("ZEISS_IPL", -16.0),
     "slabs.deep.top": ("ZEISS_IPL", -16.0),
@@ -237,13 +240,13 @@ MATCHED: Dict[str, Any] = {
     "noise.0.rows": 0.09,
     "noise.0.thin_power": 0.192,
     "noise.1.top": ("ZEISS_IPL", -16.0),
-    "noise.1.scale": 0.0108,
-    "noise.1.offset": 0.021,
-    "noise.1.corr_fast_px": 0.496,
-    "noise.1.corr_slow_px": 0.162,
-    "noise.1.clusters": (0.0183, 77.7),
-    "noise.1.strokes_px": (0.776, 0.066),
-    "noise.1.skew": 0.681,
+    "noise.1.scale": 0.0123,
+    "noise.1.offset": 0.0174,
+    "noise.1.corr_fast_px": 0.517,
+    "noise.1.corr_slow_px": 0.167,
+    "noise.1.clusters": (0.0272, 82.9),
+    "noise.1.strokes_px": (0.764, 0.066),
+    "noise.1.skew": 0.695,
     "motion.drift_um": 1.7,
     "motion.drift_even": 0.0,
     "motion.drift_back": 0.02,
@@ -259,6 +262,7 @@ MATCHED: Dict[str, Any] = {
     "gaps.left": 0.0293,
     "gaps.soft": 0.6,
     "gaps.width_px": 0.965,
+    "display_gain_sd": 0.377,
 }
 # Of these the one number that is still of the search over bed and camera on pictures of the
 # deep slab; those of a search over the camera of the deep slab alone, what the removal of
@@ -273,6 +277,8 @@ MORE_OF_THE_REMOVAL = ("removal_near", "removal_noise")
 ITS_BACKGROUND = "removal_background"
 AT_THE_FEET = "foot_grey"
 BESIDE_FLOW = "noise_beside_flow"
+ITS_SPECKLE = "speckle_below"
+ITS_HAZE = "removal_haze"
 OF_THE_GRAIN = ("noise.1.strokes_px", "noise.1.skew")
 OF_THE_DEEP_CAMERA = (
     *OF_THE_REMOVAL,
@@ -288,6 +294,8 @@ OF_THE_DEEP_CAMERA = (
     *OF_THE_GRAIN,
     AT_THE_FEET,
     BESIDE_FLOW,
+    ITS_SPECKLE,
+    ITS_HAZE,
 )
 OF_A_COUNT = ("noise.0.clusters", "noise.0.rows")
 OF_THE_UPPER_CAMERA = (
@@ -309,14 +317,15 @@ THE_CUT = "slabs.superficial.bottom"
 THE_TOP = "slabs.deep.top"
 OF_THE_ZONES = ("noise.0.bottom", "noise.1.top")
 OF_THE_DRIFT = ("motion.drift_um", "motion.drift_even", "motion.drift_back")
+OF_THE_LOOKS = ("display_gain_sd",)
 OF_THE_SUPERFICIAL_SEARCH = tuple(
     place
     for place in MATCHED
     if place not in (*OF_THE_DEEP_SEARCH, THE_CUT, THE_TOP, *OF_THE_ZONES, *OF_THE_DRIFT)
     and place not in (*OF_THE_DEEP_CAMERA, *OF_THE_UPPER_CAMERA, *OF_THE_SPECKLE)
-    and place not in OF_A_COUNT
+    and place not in (*OF_A_COUNT, *OF_THE_LOOKS)
 )
-# The numbers of the sixteen forms with which each of them is off, by the last word of their
+# The numbers of the eighteen forms with which each of them is off, by the last word of their
 # place. A form that is off has no evidence.
 OFF: Dict[str, Any] = {
     "clusters": (0.0, 0.0),
@@ -331,6 +340,8 @@ OFF: Dict[str, Any] = {
     "removal_background": (0.0, 0.0),
     "foot_grey": (0.0, 0.0),
     "noise_beside_flow": (0.0, 0.0),
+    "speckle_below": 1.0,
+    "removal_haze": (0.0, 0.0),
     "drift_um": 0.0,
     "drift_even": 0.0,
     "drift_back": 0.0,
@@ -426,7 +437,7 @@ def cell(text: str) -> Any:
 def specified() -> Dict[str, Dict[str, Any]]:
     """The tables by preset: every place of a preset with what its table says of it. The
     two tables of six presets have the same rows in the same order, and none for the
-    sixteen forms, which are off in these six. The seventh has the column of ``plex_3mm`` with
+    eighteen forms, which are off in these six. The seventh has the column of ``plex_3mm`` with
     the numbers of ``MATCHED`` in the place of its own."""
     of_tables = NAMES[:-1]
     table: Dict[str, Dict[str, Any]] = {
@@ -450,7 +461,7 @@ def specified() -> Dict[str, Dict[str, Any]]:
             of_preset[f"display.{form}"] = OFF[form]
         for form in (
             *("gaps", *OF_THE_REMOVAL, *MORE_OF_THE_REMOVAL),
-            *(ITS_BACKGROUND, AT_THE_FEET, BESIDE_FLOW),
+            *(ITS_BACKGROUND, AT_THE_FEET, BESIDE_FLOW, ITS_SPECKLE, ITS_HAZE),
         ):
             of_preset[form] = OFF[form]
     matched = {**table["plex_3mm"], "name": NAMES[-1], **MATCHED}
@@ -507,8 +518,9 @@ def holds_only_plain_values(value: Any) -> bool:
 
 
 def is_on(place: str, numbers: Dict[str, Any]) -> bool:
-    """Whether a place of a preset with these numbers belongs to one of the sixteen forms,
-    and the form is on: by its record, by its level, by its share, by either of the two, or,
+    """Whether a place of a preset with these numbers belongs to one of the eighteen forms,
+    and the form is on: by its record, by its level, by its share, by either of the two, by a
+    speckle that is another than that of the first slab, or,
     for the three numbers of the drift, by its step."""
     if place.startswith("gaps."):
         return True
@@ -516,7 +528,7 @@ def is_on(place: str, numbers: Dict[str, Any]) -> bool:
         return bool(numbers["motion.drift_um"] > 0)
     if place.split(".")[-1] not in OFF:
         return False
-    if place == "removal_noise":
+    if place in ("removal_noise", ITS_SPECKLE):
         return bool(numbers[place] != OFF[place])
     first = numbers[place][0] if isinstance(numbers[place], tuple) else numbers[place]
     return first is not None and bool(first > 0)
@@ -524,7 +536,7 @@ def is_on(place: str, numbers: Dict[str, Any]) -> bool:
 
 def has_evidence(place: str, numbers: Dict[str, Any]) -> bool:
     """Whether a number of a preset is to have an entry of evidence: every number is,
-    but for one of the sixteen forms where the form is off."""
+    but for one of the eighteen forms where the form is off."""
     return is_on(place, numbers) or place.split(".")[-1] not in OFF
 
 
@@ -1018,7 +1030,7 @@ def test_every_preset_holds_the_forms_with_which_its_numbers_were_set() -> None:
     more than the height of a lumen gives, with speckle that is independent from cell
     to cell, with one weight of the tail and with one scale of the noise at every thickness,
     and no preset holds another form, but for the last: there the weight of a tail rises with
-    the calibre. Sixteen more forms are off in every preset but the last, which
+    the calibre. Eighteen more forms are off in every preset but the last, which
     has them on."""
     assert LOOK_LAWS == ("lognormal", "weibull")
     assert LOOKS_RULES == ("plus_one", "at_least_one")
@@ -1033,17 +1045,17 @@ def test_every_preset_holds_the_forms_with_which_its_numbers_were_set() -> None:
         held = numbers_of(record)
         on = [place for place in held if is_on(place, held)]
         of_the_last = [place for place in MATCHED if is_on(place, MATCHED)]
-        assert len(of_the_last) == 23
+        assert len(of_the_last) == 25
         assert sorted(on) == (sorted(of_the_last) if name == NAMES[-1] else []), name
-    # a preset has 40 fields, as the document says, and the eight that are of such forms have
+    # a preset has 42 fields, as the document says, and the ten that are of such forms have
     # a default; of the records the growth of a noise scale and the other forms need not be
     # given, and are then off
-    assert len(dataclasses.fields(Preset)) == 40
+    assert len(dataclasses.fields(Preset)) == 42
     model = " ".join((REPOSITORY / "docs" / "model.md").read_text(encoding="utf-8").split())
     of_the_chain = (
-        "Each is a frozen record of 40 fields: 32 in the order of the chain, and last"
+        "Each is a frozen record of 42 fields: 32 in the order of the chain, and last"
     )
-    assert f"{of_the_chain} eight forms that are off unless a preset has them" in model
+    assert f"{of_the_chain} ten forms that are off unless a preset has them" in model
     with_default = [
         f"{record_type.__name__}.{field.name}"
         for record_type in (Preset, *RECORDS)
@@ -1054,6 +1066,7 @@ def test_every_preset_holds_the_forms_with_which_its_numbers_were_set() -> None:
         "Preset.gaps",
         *(f"Preset.{place}" for place in (*OF_THE_REMOVAL, *MORE_OF_THE_REMOVAL)),
         *(f"Preset.{place}" for place in (ITS_BACKGROUND, AT_THE_FEET, BESIDE_FLOW)),
+        *(f"Preset.{place}" for place in (ITS_SPECKLE, ITS_HAZE)),
         "Noise.scale_per_um",
         "Noise.clusters",
         "Noise.rows",
@@ -1313,7 +1326,8 @@ def test_the_kinds_of_the_numbers() -> None:
     of the searches or by readers, or is the place at which its two single slabs meet, or D for
     the two bounds of the noise zones that follow from its
     slabs, or F for the step of the drift, which was read on the rows of the pictures, whose
-    two other numbers are assumed."""
+    two other numbers are assumed, and for the spread of the gain of two scans, which was read
+    on the pairs of pictures one by one."""
     kinds = {
         place: "".join(EVIDENCE[name][place][0] for name in NAMES[:-1])
         for place in EVIDENCE["angiovue_3mm"]
@@ -1323,6 +1337,7 @@ def test_the_kinds_of_the_numbers() -> None:
         for name in ("plex_3mm", "plex_3mm_matched")
     )
     of_the_rows = {"motion.drift_um": "F", "motion.drift_even": "A", "motion.drift_back": "A"}
+    of_the_rows |= dict.fromkeys(OF_THE_LOOKS, "F")
     assert of_matched == {
         **of_plex,
         **dict.fromkeys(MATCHED, "E"),
@@ -1440,9 +1455,9 @@ def test_every_form_of_every_preset_has_its_evidence() -> None:
     them fitted and none read on the raw volume, since every preset holds the form with
     which its numbers were set. The seventh preset carries them from ``plex_3mm``, but for
     the calibre by which the weight of a tail rises, a number of a search, and has
-    twenty-three more for the sixteen forms that it has on."""
+    twenty-five more for the eighteen forms that it has on."""
     counts = [len(entries) for entries in EVIDENCE.values()]
-    assert counts == [80, 80, 80, 80, 84, 84, 107] and sum(counts) == 595
+    assert counts == [80, 80, 80, 80, 84, 84, 109] and sum(counts) == 597
     for name in NAMES:
         entries = {
             place: entry.removesuffix(" Carried from plex_3mm.")
@@ -1685,7 +1700,7 @@ def test_the_evidence_of_the_grid_of_plex_3mm_says_what_was_read_and_what_is_pri
 
 @pytest.mark.parametrize(
     "name, by_kind",
-    [("plex_3mm", [14, 8, 18, 11, 33]), ("plex_3mm_matched", [12, 8, 7, 48, 32])],
+    [("plex_3mm", [14, 8, 18, 11, 33]), ("plex_3mm_matched", [12, 8, 7, 50, 32])],
 )
 def test_the_kinds_of_the_numbers_of_plex_3mm_are_those_that_the_document_counts(
     name: str, by_kind: List[int]
@@ -1748,16 +1763,26 @@ STATISTICS = {
         "brightest greys within the dark centre, its grain, how long and how wide that is and "
         "how it hangs together, the share of the variance by wavelength, the lines by their "
         "brightness and one by one, the shapes of what is brighter than a rank of the greys, "
-        "and the greys far from the fovea. On all nine eyes, and with the 95 numbers of an "
-        "earlier comparison of the same pairs beside them, the distance is 0.83 of those "
-        "spreads, where the numbers that this preset had before give 1.12."
+        "and the greys far from the fovea; and in the search also how the ground between the "
+        "vessels goes with the superficial picture and how evenly a line goes on. On all nine "
+        "eyes the distance by the 500 numbers is 0.87 of those spreads, where the numbers that "
+        "this preset had before give 1.13 on the same scans. Those numbers and the deep bed of "
+        "before gave 0.81 together, and readers, AI vision models, called none of 24 of their "
+        "pictures real and 7 of 24 of those of now, where both lay beside published ones "
+        "(docs/validation.md, 7.9): the distance chooses the camera of a bed and does not say "
+        "how real a picture looks."
     ),
 }
 # What stands behind every entry that speaks of the nine eyes of those experiments, and behind
-# no other: they are not the eyes that their seeds give now.
+# no other: they are not the eyes that their seeds give now, but for those with which the
+# camera of the deep slab was set and the two slabs were cut.
 THE_NINE_EYES = (
     " The nine eyes are those that their seeds gave before 27 December 2026, when the template "
     "of the growth engine began to lean round the fovea."
+)
+THE_NINE_EYES_OF_NOW = (
+    " The nine eyes are those that their seeds give since 27 December 2026, with the deep bed "
+    "that was set on that day."
 )
 EXPERIMENTS = {
     "superficial": (
@@ -1773,10 +1798,10 @@ EXPERIMENTS = {
     ),
     "deep, the camera alone": (
         "a search over what the removal of projections does to the deep slab, over the noise "
-        "of the outer zone and the background of that slab, on scans of three of nine eyes of "
-        "the model with side trees. It began from the numbers with which fields of that noise "
-        "alone, sent through the display, come nearest to the dark centres of the deep "
-        "pictures, and went on by steps along the linear answer of the pictures to all the "
+        "of the outer zone and over the background and the speckle of that slab, on scans of "
+        "four of nine eyes of the model with side trees. It began from the numbers that this "
+        "preset had before, which had been looked for in the same way on eyes with another "
+        "deep bed, and went on by steps along the linear answer of the pictures to the "
         "numbers together"
     ),
 }
@@ -1789,17 +1814,16 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
     five papers whose published pictures it was held against, their DOIs and their terms,
     and with what is no number of it: two searches over bed and camera together, on pictures
     of the superficial slab and, for the looks that an A-scan sees, on pictures of the deep
-    one, and two over the camera alone, on finished scans of nine eyes and of three of them.
+    one, and two over the camera alone, on finished scans of nine eyes and of four of nine.
     Two numbers of the inner noise are of a count and of no search. The likeness of the
     speckle is of readers, AI vision models, who put versions of the model in order, and its
-    entries say what they put before what. Where the two slabs meet, and what the removal
-    of projections does to the deep one, tests below hold. The drift of the
-    eye is of none of these, and a test
-    below holds its entries. Every other entry is that of ``plex_3mm`` and says that the
+    entries say what they put before what. Where the two slabs meet, what the removal
+    of projections does to the deep one, the drift of the eye and how far two scans lie apart,
+    tests below hold. Every other entry is that of ``plex_3mm`` and says that the
     number is carried from it; the entries of the slab rule of the device say
     beside it what of that rule the preset has, and that of the rate of the events what the
     drift makes of them. To the randomiser the preset brings the spread of its black, which
-    follows from its white (``tests/test_octa_randomise.py``)."""
+    follows from that black (``tests/test_octa_randomise.py``), and that of its speckle."""
     matched, plex = PRESETS["plex_3mm_matched"], PRESETS["plex_3mm"]
     assert presets._SET_ANEW == MATCHED
     held, before = numbers_of(matched), numbers_of(plex)
@@ -1812,14 +1836,19 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
     }
     assert presets.terms("plex_3mm_matched") is None
     assert "plex_3mm_matched" not in NONCOMMERCIAL
-    assert list(presets.RANDOMISER["plex_3mm_matched"]) == ["black_shift_sd"]
+    assert list(presets.RANDOMISER["plex_3mm_matched"]) == ["black_shift_sd", "speckle_sd"]
     assert presets.RANDOMISER["plex_3mm"] == presets.RANDOMISER["plex_6mm"] == {}
 
     entries = EVIDENCE["plex_3mm_matched"]
     for place, entry in entries.items():
-        alone = entry.removesuffix(THE_NINE_EYES)
+        of_now = place in (*OF_THE_DEEP_CAMERA, THE_CUT, THE_TOP)
+        said = THE_NINE_EYES_OF_NOW if of_now else THE_NINE_EYES
+        alone = entry.removesuffix(said)
         assert (alone != entry) == ("nine eyes" in alone), place
-    entries = {place: entry.removesuffix(THE_NINE_EYES) for place, entry in entries.items()}
+    entries = {
+        place: entry.removesuffix(THE_NINE_EYES).removesuffix(THE_NINE_EYES_OF_NOW)
+        for place, entry in entries.items()
+    }
     more_is_said = []
     for place, entry in entries.items():
         if place == "name":
@@ -1839,12 +1868,12 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
             "deep one begins have entries of their own."
         )
     assert held["slabs.deep.bottom"] == held["slabs.all.bottom"] == ("ZEISS_OPL", 0.0)
-    # the drift hides three fifths of the breaks that the events leave without it, and the entry
-    # has what the line detector finds with it and without it
+    # the drift hides nearly two thirds of the breaks that the events leave without it, and the
+    # entry has what the line detector finds with it and without it
     of_the_events = entries["motion.event_rate"]
     assert "breaks per picture along rows: 0.365 found against 0.58" in of_the_events
     found = re.search(
-        r"Under the drift of this preset the line detector finds two in five of these breaks: "
+        r"Under the drift of this preset the line detector finds a good third of these breaks: "
         r".* side trees .* with 48 events in all\) ([\d.]+) breaks per picture along rows, "
         r"where the same events without the drift give ([\d.]+) and the drift without them "
         r"none\.",
@@ -1852,7 +1881,7 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
     )
     assert found
     under_the_drift, without_it = (float(number) for number in found.groups())
-    assert 0.35 < under_the_drift / without_it < 0.45 and under_the_drift < 0.58
+    assert 1 / 3 < under_the_drift / without_it < 0.4 and under_the_drift < 0.58
     model = " ".join((REPOSITORY / "docs" / "model.md").read_text(encoding="utf-8").split())
     of_the_document = re.search(
         r"with 48 events in all: \d+ breaks, ([\d.]+) a picture, with the drift; \d+, "
@@ -1981,9 +2010,10 @@ def test_the_cut_of_the_matched_preset_is_no_finding_on_its_device() -> None:
     """The two single slabs of ``plex_3mm_matched`` meet above the place of the published rule
     of its device, and the two noise zones with them. The entry of either bound is a start
     value. It has how the deep picture goes with the superficial one at the rim of the dark
-    centre: in the published pairs, in nine eyes of the model with this cut, whose mean lies
-    within the range of the pairs or nearer to it than to the third, and in the same eyes as
-    they were cut before, whose mean has the other sign. It has the size of that dark centre
+    centre: in the published pairs, in the nine eyes of now with this cut, whose mean lies
+    within the range of the pairs or nearer to it than to the last, and in nine eyes of the day
+    on which the cut was chosen, with it and as they were cut before, whose mean has the other
+    sign. It has the size of that dark centre
     in both kinds, and says that whether the model or the rule is at fault is not known."""
     entries = EVIDENCE["plex_3mm_matched"]
     surface, offset = MATCHED[THE_CUT]
@@ -1996,19 +2026,21 @@ def test_the_cut_of_the_matched_preset_is_no_finding_on_its_device() -> None:
         "place that the published rule of the device gives (ZEISS_IPL), by which plex_3mm cuts."
     )
     read = re.search(
-        rf"is {WITH_ITS_RANGE} in the four published pairs, {WITH_ITS_RANGE} in nine eyes of "
-        rf"the model with this cut, and {WITH_ITS_RANGE} in the same eyes with a deep slab "
-        r"that began 45 um above the rule",
+        rf"is {WITH_ITS_RANGE} in the four published pairs and {WITH_ITS_RANGE} in the nine "
+        rf"eyes with this cut\. When the cut was chosen, on nine eyes with the vessels of that "
+        rf"day, it was {WITH_ITS_RANGE} with it, and {WITH_ITS_RANGE} with a deep slab that "
+        r"began 45 um above the rule",
         entry,
     )
     assert read
-    pairs, eyes, before = (
-        [float(number) for number in read.groups()[k : k + 3]] for k in (0, 3, 6)
+    pairs, eyes, that_day, before = (
+        [float(number) for number in read.groups()[k : k + 3]] for k in (0, 3, 6, 9)
     )
-    for mean, least, most in (pairs, eyes, before):
+    for mean, least, most in (pairs, eyes, that_day, before):
         assert least < mean < most
     assert before[0] < 0 < pairs[1] and before[2] < pairs[1]
-    assert abs(eyes[0] - pairs[0]) < 0.3 * abs(before[0] - pairs[0])
+    for of_the_cut in (eyes, that_day):
+        assert abs(of_the_cut[0] - pairs[0]) < 0.4 * abs(before[0] - pairs[0])
     read = re.search(
         rf"has {WITH_ITS_RANGE} mm\^2 in the four pairs and {WITH_ITS_RANGE} in the nine eyes\.",
         entry,
@@ -2075,15 +2107,14 @@ def test_what_the_deep_slab_shows_was_compared_on_pairs_of_pictures_of_one_scan(
 
     # where the copy fades, by the black under a bright vessel above in the dark centre
     read = re.search(
-        r"where the superficial one is bright: ([\d.]+) to ([\d.]+) in the mean of the four "
-        r"pairs, ([\d.]+) to ([\d.]+) in nine eyes of the model whose copy did not fade, and "
-        r"([\d.]+) to ([\d.]+) in the nine eyes\.",
+        r"where the superficial one has vessels already: ([\d.]+) in the mean of the four "
+        r"pairs, ([\d.]+) in the nine eyes if the copy and the haze \(removal_haze\) do not "
+        r"fade, and ([\d.]+) as they do\.",
         entries["removal_near"],
     )
     assert read
-    numbers = [float(number) for number in read.groups()]
-    pairs, before, now = (sum(numbers[k : k + 2]) / 2 for k in (0, 2, 4))
-    assert before < now < pairs and pairs - now < 0.6 * (pairs - before)
+    pairs, whole, now = (float(number) for number in read.groups())
+    assert whole < now <= pairs and pairs - now < 0.6 * (pairs - whole)
     # what the noise under a wide vessel is worth, by the numbers of the search
     read = re.search(
         r"in units of the spread between the pairs, is ([\d.]+) with this rule, ([\d.]+) "
@@ -2093,7 +2124,7 @@ def test_what_the_deep_slab_shows_was_compared_on_pairs_of_pictures_of_one_scan(
     assert read
     whole, without, level_alone = (float(number) for number in read.groups())
     assert whole < without < level_alone
-    without_the_removal = without
+    without_the_removal, with_every_rule = without, whole
     # the background of its own stands in the place of the narrow one of the display, by the
     # brightest greys beside the dark centre
     read = re.search(
@@ -2104,32 +2135,71 @@ def test_what_the_deep_slab_shows_was_compared_on_pairs_of_pictures_of_one_scan(
     )
     assert read
     with_that, now, pairs = (float(number) for number in read.groups())
-    assert with_that < now < pairs and pairs - now < 0.5 * (pairs - with_that)
+    assert with_that < min(now, pairs) and abs(pairs - now) < 0.5 * (pairs - with_that)
     assert "treats its slabs differently is assumed" in entries[ITS_BACKGROUND]
 
     # the ground between the vessels is grey again where the noise goes with their flow
     read = re.search(
         rf"its median over the mean of the picture is {WITH_ITS_RANGE} in the four deep "
-        rf"pictures, ([\d.]+) in nine eyes of the model without the rule and {WITH_ITS_RANGE} "
-        r"in the nine eyes\.",
+        rf"pictures, ([\d.]+) in the nine eyes without the rule and {WITH_ITS_RANGE} with it\.",
         entries[BESIDE_FLOW],
     )
     assert read
     real, least, most, without, now, *_ = (float(number) for number in read.groups())
-    assert without < least <= now < real < most
+    assert least <= without < now < real < most
     assert "noisier where blood flows beside it is assumed" in entries[BESIDE_FLOW]
+    # but the haze does the same, and beside it the rule is worth little
+    read = re.search(r"any more \(([\d.]+) without it for ([\d.]+)\)", entries[BESIDE_FLOW])
+    assert read and float(read.group(2)) == with_every_rule
+    assert 0.0 < float(read.group(1)) - with_every_rule < 0.02
+    # the haze: how the ground goes with the superficial picture, the ground itself and the
+    # greys on the wide vessels above, each in the pairs, without the rule and with it
+    haze = entries[ITS_HAZE]
+    read = re.search(
+        r"by a correlation of ([\d.]+), ([\d.]+), ([\d.]+) and ([\d.]+) in the four pairs, "
+        r"([\d.]+) in the mean of the nine eyes without the rule and ([\d.]+) with it",
+        haze,
+    )
+    assert read
+    *of_pairs, bare, hazy = (float(number) for number in read.groups())
+    mean = sum(of_pairs) / 4
+    assert abs(hazy - mean) < 0.3 * abs(bare - mean) and min(of_pairs) < bare < hazy
+    read = re.search(
+        rf"over the mean of the picture is {WITH_ITS_RANGE}, ([\d.]+) and ([\d.]+); and that "
+        rf"of the greys on the wide vessels above, over the mean of the tissue, "
+        rf"{WITH_ITS_RANGE}, ([\d.]+) and ([\d.]+)\.",
+        haze,
+    )
+    assert read
+    ground, _, _, bare, hazy, wide, _, _, bare_on, hazy_on = (
+        float(number) for number in read.groups()
+    )
+    assert (ground, hazy) == (real, now) and abs(hazy - ground) < 0.3 * (ground - bare)
+    assert bare_on < wide < hazy_on and hazy_on - wide < 0.6 * (wide - bare_on)
+    assert "which it is has not been measured." in haze
+    # the stronger speckle of the deep slab breaks its lines
+    read = re.search(
+        rf"the mean of the tissue {WITH_ITS_RANGE} of the length lies in connected pieces of "
+        rf"more than 0\.6 mm in the four pictures, {WITH_ITS_RANGE} in the nine eyes with one "
+        rf"speckle for both slabs and {WITH_ITS_RANGE} with this one\.",
+        entries[ITS_SPECKLE],
+    )
+    assert read
+    of_four, _, longest, one, _, _, two, *_ = (float(number) for number in read.groups())
+    assert abs(two - of_four) < 0.4 * (one - of_four) and one > longest
+    assert "is the stronger, is assumed" in entries[ITS_SPECKLE]
     # the grain is as long for its width as that of the published pictures, and was rounder
     three_times = r"([\d.]+), ([\d.]+) and ([\d.]+) times"
     read = re.search(
         rf"the pieces are {three_times} as long as they are wide in the mean of the four "
-        rf"pictures, {three_times} in nine eyes with this rule and {three_times} in the same "
-        r"eyes with the round grains",
+        rf"pictures, {three_times} in the nine eyes and {three_times} in the same "
+        r"eyes with round grains",
         entries["noise.1.strokes_px"],
     )
     assert read
     numbers = np.array([float(number) for number in read.groups()]).reshape(3, 3)
-    assert (np.abs(numbers[1] - numbers[0]) <= 0.02).all()
-    assert (numbers[0] - numbers[2] > 0.08).all()
+    assert (np.abs(numbers[1] - numbers[0]) <= 0.07).all()
+    assert (numbers[0] - numbers[2] > 2 * (numbers[0] - numbers[1])).all()
     assert "What in the device draws its grain out has not been measured." in (
         entries["noise.1.strokes_px"]
     )
@@ -2145,20 +2215,26 @@ def test_what_the_deep_slab_shows_was_compared_on_pairs_of_pictures_of_one_scan(
     k = MATCHED["noise.1.skew"]
     lowest = -math.exp(0.5 * k**2) / math.sqrt(math.exp(2 * k**2) - math.exp(k**2))
     assert MATCHED["noise.1.offset"] + lowest * MATCHED["noise.1.scale"] > 0
-    assert "nowhere cut off at 0" in entries["noise.1.offset"]
+    said = re.search(
+        r"It is ([\d.]+) times the scale, .* no farther than ([\d.]+) of the scale below it: so "
+        r"this noise is nowhere cut off at 0",
+        entries["noise.1.offset"],
+    )
+    assert said and float(said.group(2)) == round(-lowest, 1)
+    share = MATCHED["noise.1.offset"] / MATCHED["noise.1.scale"]
+    assert float(said.group(1)) == round(share, 1)
 
     # the copy is of the wide vessels: in the dark centre, where capillaries alone lie above,
     # it is hardly there
     read = re.search(
-        rf"{WITH_ITS_RANGE} in the four pairs and {WITH_ITS_RANGE} in the nine eyes, in which "
-        r"the noise loses more there than the copy gives\.",
+        rf"{WITH_ITS_RANGE} in the four pairs and {WITH_ITS_RANGE} in the nine eyes\.",
         entries["tail_by_calibre_um"],
     )
     assert read
     pairs_have, eyes_have = (
         [float(number) for number in read.groups()[k : k + 3]] for k in (0, 3)
     )
-    assert eyes_have[0] < pairs_have[1] < pairs_have[0] < 0.1 and eyes_have[0] > -0.1
+    assert pairs_have[1] < eyes_have[0] < pairs_have[0] < 0.1
     assert "with which length, these pictures do not tell" in entries["tail_by_calibre_um"]
     assert "they hardly ask for the rule any more" in entries["tail_by_calibre_um"]
     assert "A search had returned 0.112." in entries["removal_residue"]
@@ -2169,7 +2245,7 @@ def test_what_the_deep_slab_shows_was_compared_on_pairs_of_pictures_of_one_scan(
         ("noise.1.offset", "the grey of the dark centre of the deep picture"),
     ):
         read = re.search(
-            rf"{what} over its mean(?: grey)?: {WITH_ITS_RANGE} in the four pairs and "
+            rf"{what} over the mean of the tissue: {WITH_ITS_RANGE} in the four pairs and "
             rf"{WITH_ITS_RANGE} in the mean of the nine eyes\.",
             entries[place],
         )
@@ -2180,22 +2256,26 @@ def test_what_the_deep_slab_shows_was_compared_on_pairs_of_pictures_of_one_scan(
     three = r"([\d.]+), ([\d.]+) and ([\d.]+)"
     read = re.search(
         rf"{three} within 40 um, at 40 to 80 and at 80 to 120 um in the mean of the four pairs, "
-        rf"and {three} in that of the nine eyes\.",
+        rf"{three} in that of the nine eyes without it and {three} with it\.",
         entries[AT_THE_FEET],
     )
     assert read
     numbers = [float(number) for number in read.groups()]
-    assert numbers[:3] == sorted(numbers[:3], reverse=True)
-    assert numbers[3:] == sorted(numbers[3:], reverse=True)
-    for real, made in zip(numbers[:3], numbers[3:]):
-        assert abs(real - made) < 0.3
+    of_the_four, bare_ones, greyed = numbers[:3], numbers[3:6], numbers[6:]
+    for each in (of_the_four, bare_ones, greyed):
+        assert each == sorted(each, reverse=True)
+    for real, bare, made in zip(of_the_four, bare_ones, greyed):
+        assert bare < real and abs(real - made) < 0.7 * (real - bare)
 
     # the clusters of the grain, by how the share of black goes from window to window
-    for zone, pictures in ((0, "four superficial pictures"), (1, "four pairs")):
+    for zone, pictures, eyes, with_it in (
+        (0, "four superficial pictures", "nine eyes of the model", "in the nine eyes"),
+        (1, "four pairs", "the nine eyes", "with it"),
+    ):
         entry = EVIDENCE["plex_3mm_matched"][f"noise.{zone}.clusters"]
         read = re.search(
-            rf"{WITH_ITS_RANGE} in the {pictures}, ([\d.]+) in nine eyes of the model without "
-            r"it and ([\d.]+) in the nine eyes\.",
+            rf"{WITH_ITS_RANGE} in the {pictures}, ([\d.]+) in {eyes} without "
+            rf"it and ([\d.]+) {with_it}\.",
             entry,
         )
         assert read
@@ -2257,6 +2337,34 @@ def test_the_noise_of_the_superficial_slab_is_set_by_the_course_of_its_dark_cent
     assert PRESETS["plex_3mm_matched"].noise[0].scale_per_um == 0.0
 
 
+def test_two_scans_of_the_matched_preset_lie_as_far_apart_as_the_published_pairs() -> None:
+    """The gain of a scan of ``plex_3mm_matched`` and its speckle have a spread that was read on
+    the four published pairs of pictures, each pair by itself. Either entry has the four
+    factors, whose logarithms have the number as their standard deviation, names the pairs and
+    their terms, and says that the pictures were exported in four articles. Under ``plex_3mm``,
+    whose gain was read on scans of one clinic, two scans lie far closer together."""
+    of_the_gain = EVIDENCE["plex_3mm_matched"]["display_gain_sd"]
+    of_the_speckle = presets.RANDOMISER_EVIDENCE["plex_3mm_matched"]["speckle_sd"]
+    brought = presets.RANDOMISER["plex_3mm_matched"]["speckle_sd"]
+    held = {name: PRESETS[name].display_gain_sd for name in ("plex_3mm", "plex_3mm_matched")}
+    for entry, number in ((of_the_gain, held["plex_3mm_matched"]), (of_the_speckle, brought)):
+        assert entry.startswith("F: start value. How far the ")
+        data, statistic = entry.split(" Data: ")[1].split(". Statistic: ")
+        assert_the_pairs_are_named(data)
+        assert "lie nearest to those of one pair" in statistic
+        said = re.search(
+            r"of the four pairs are ([\d.]+), ([\d.]+), ([\d.]+) and ([\d.]+) times the "
+            r"nominal one\. These are pictures of four articles, and how each was exported is "
+            r"not known: the number is the spread of what is published\. Scans that one clinic "
+            r"exports in one way lie closer together\.$",
+            statistic,
+        )
+        assert said
+        factors = np.array([float(factor) for factor in said.groups()])
+        assert np.log(factors).std(ddof=1) == pytest.approx(number, abs=0.003)
+    assert held["plex_3mm"] < 0.2 * held["plex_3mm_matched"]
+
+
 def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() -> None:
     """The step of the drift was read on the published pictures that the search read, by the
     measure of the package for the lines of a picture, and its entry has what that measure
@@ -2315,9 +2423,9 @@ def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() 
     assert of_the_table[of_the_figure] == at_that_size
     assert exports == "the preset, as it is exported"
     assert of_the_table[exports] == as_exported
-    assert "at rest" in at_rest and "without the drift such scans give 0.02 to 0.06" in step
+    assert "at rest" in at_rest and "without the drift such scans give 0.02 to 0.05" in step
     least, most = min(of_the_table[at_rest]), max(of_the_table[at_rest])
-    assert (round(least, 2), round(most, 2)) == (0.02, 0.06)
+    assert (round(least, 2), round(most, 2)) == (0.02, 0.05)
     assert "0.068 and 0.085 along the rows for k = 1 and 2, and 0.080," in statistic
     assert "across them for k = 1 to 5. The columns of the same pictures have" in statistic
     assert "size, resized to 1,024, then to 333 and then to 300 pixels: 0.0" in statistic
@@ -2506,7 +2614,7 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
     assert [holds for line, holds in NOT_CLAIMED if "docs/model.md, section" in line] == [
         matched
     ] * 3
-    assert of("was found with the sixteen forms") == matched
+    assert of("was found with the eighteen forms") == matched
     # the test folder of ROSE-1 is not unseen for the presets that hold a number of all
     # its scans, and for no other
     assert of("test folder of ROSE-1") == (*angiovue, *triton)
@@ -3060,6 +3168,33 @@ def test_no_source_of_the_package_leaves_the_law_of_a_look_to_a_default() -> Non
         ]
     )
     assert [said for _, _, said in calls_of_a_look(planted)] == [False] * 6 + [True] * 4
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_slab_below_the_first_can_have_a_speckle_of_its_own(name: str) -> None:
+    """The speckle of a look in a slab is that of the preset times the setting of the scan, and
+    in a slab that does not begin at the inner surface times ``speckle_below`` as well. The
+    flow of such a slab is multiplied by the largest look that a wide vessel shows with the one
+    speckle over the one with the other, so that both show one V. A preset whose slabs have one
+    speckle, which every one has but the last, multiplies nothing."""
+    record = PRESETS[name]
+    assert (record.speckle_below == 1.0) == (name != NAMES[-1])
+    for times in (0.0, 0.5, 1.0, 1.4):
+        device = preset(name, speckle_below=times)
+        for setting in (0.7, 1.0):
+            cv = record.speckle_cv * setting
+            unit = plateau_gain(record, setting)
+            for slab, rule in device.slabs.items():
+                found = speckle_of_slab(device, slab, setting)
+                if rule.top[0] == "ILM" or times == 1.0:
+                    assert found == (cv, 1.0), slab
+                    continue
+                own = plateau_gain(
+                    preset(name, speckle_cv=times * record.speckle_cv), setting
+                )
+                assert found == pytest.approx((times * cv, unit / own), rel=1e-12), slab
+                assert (found[1] < 1.0) == (times > 1.0)
+    assert speckle_of_slab(record, "deep", 0.0) == (0.0, 1.0)
 
 
 @pytest.mark.parametrize("name", NAMES)

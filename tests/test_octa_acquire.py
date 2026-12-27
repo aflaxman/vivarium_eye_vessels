@@ -4783,7 +4783,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     nothing = [0.0, 0.0]
     pairs = ("scale_per_um", "background_wide", "removal_near", "removal_noise")
     more = ("removal_background", "foot_grey", "rows", "thin_power")
-    others = ("noise_beside_flow", "skew")
+    others = ("noise_beside_flow", "skew", "removal_haze")
     as_lists = {
         **dict.fromkeys((*pairs, *more, *others), nothing),
         **dict.fromkeys(("clusters", "strokes_px"), [nothing, nothing]),
@@ -4826,8 +4826,8 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     )
     renamed = dataclasses.replace(small(), name="bench")
     of_renamed = acquire(build_scene(*eye, FLAT, renamed), 1, QUIET, ["deep"]).record
-    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 40
-    assert len(dataclasses.fields(Preset)) == 40
+    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 42
+    assert len(dataclasses.fields(Preset)) == 42
     # one volume, one entry
     assert (
         len(acquire(build_scene(*eye, FLAT, small("triton_3mm")), 1, QUIET).record["volumes"])

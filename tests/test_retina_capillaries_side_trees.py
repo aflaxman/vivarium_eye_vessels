@@ -10,7 +10,8 @@ forest is, what a crown is and what a bed in lines is, the tests of the three mo
 branch draws its vessel to its side ``test_retina_capillaries_corners.py``, and what the drawn
 table, the plan, the fields, the places and the layers make of side trees those of these
 modules (``test_retina_drawn_table.py``, ``test_retina_wiring.py``, ``test_retina_fields.py``,
-``test_retina_places.py``, ``test_retina_layers.py``). Here a field is held as a whole.
+``test_retina_places.py``, ``test_retina_layers.py``). By how much a vessel is wider for what
+drains through it holds ``test_retina_drains.py``. Here a field is held as a whole.
 
 Two fields of the eye of the session, seed 12, are read. The *small field*, 1.5 mm at
 (0.6137, -0.4051), is built in a process of its own, and its build is read from a file with
@@ -39,6 +40,7 @@ default of a number of the trees, of the lines or of the crowns. What is pinned 
 measured again when a rule or a number of it is meant to change.
 """
 
+import collections
 import copy
 import dataclasses
 import inspect
@@ -94,6 +96,7 @@ from vivarium_eye_vessels.retina import (
     beds,
     capillaries,
     crowns,
+    drains,
     fields,
     interchange,
     layers,
@@ -156,6 +159,7 @@ THE_LAYERS: dict[str, Any] = {
     "rise_svp": (0.69, 60.0, 0.0),
     "rise_icp": (0.0, 90.0, 32.0),
     "icp_blend": (0.0, 30.0),
+    "icp_depth": (5.0, 6.0),
     "rise_dcp": (0.0, 90.0, 40.0),
 }
 # The numbers of a field with side trees: those of its drawn vessels and of its trees, whose
@@ -166,7 +170,10 @@ OF_THE_TREES, OF_THE_LINES, OF_THE_DEEPER_BEDS, OF_THE_CROWNS = (
     for prefixes in (
         ("side_tree_",),
         ("line_", "superficial_patch_"),
-        ("middle_", "deep_line_", "deep_edge_", "deep_patch_", "pathway_lumen"),
+        (
+            *("middle_", "deep_line_", "deep_edge_", "deep_patch_", "pathway_lumen"),
+            *("deep_rim_", "deep_drain_", "deep_sway_", "deep_held_"),
+        ),
         ("crown_",),
     )
 )
@@ -337,11 +344,23 @@ def little(capillary_eye: Eye) -> Little:
     }
     asked: dict[str, list[dict[str, Any]]] = {called: [] for called in noting}
     with pytest.MonkeyPatch.context() as patch, np.errstate(all="raise"):
+        patch.setattr(capillaries, "_THE_DRAINAGE_READS", LITTLE_PARAMS["halo"])
         for called, (module, name) in noting.items():
             patch.setattr(module, name, noted(getattr(module, name), asked[called]))
         plan = wiring.eye_plan(on_a_little_mesh, table, LITTLE_PARAMS)
         build = capillaries._built(on_a_little_mesh, table, *LITTLE_FIELD, plan=plan)
     return Little(build, on_a_little_mesh, before, asked)
+
+
+@pytest.fixture(autouse=True)
+def the_little_field_is_taken(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The little field has a halo of 0.5 mm, less than what the lumens of a deep bed follow
+    from, and a field that is asked for so is refused. A test that builds the little field
+    again holds its lumens against no other field, and for it that halo is enough."""
+    if "little" in request.fixturenames:
+        monkeypatch.setattr(capillaries, "_THE_DRAINAGE_READS", LITTLE_PARAMS["halo"])
 
 
 @dataclasses.dataclass(frozen=True)
@@ -598,20 +617,22 @@ def a_little_other(rule: Any, name: str) -> Any:
         (side_trees.Rule(), "side_tree_", capillaries._tree_rule),
         (lines.Rule(), "line_", capillaries._line_rule),
         (crowns.Rule(), "crown_", capillaries._crown_rule),
+        (drains.Rule(), "deep_drain_", capillaries._drainage_rule),
     ],
-    ids=["the trees", "the lines", "the crowns"],
+    ids=["the trees", "the lines", "the crowns", "the drainage"],
 )
-def test_every_number_of_the_three_rules_is_the_parameter_of_its_name(
+def test_every_number_of_the_four_rules_is_the_parameter_of_its_name(
     rule: Any, prefix: str, made: Callable[[dict[str, Any]], Any]
 ) -> None:
-    """The module of the trees, that of the lines and that of the crowns know no parameters: a
-    field makes their rules of the parameters of the beds, every number of the one of the rule
-    that follows ``side_tree_``, ``line_`` or ``crown_`` in its name. With the defaults the
-    three rules are those of the modules as they stand; and another value of one parameter is
-    another value of that number of the rule and of no other."""
+    """The module of the trees, that of the lines, that of the crowns and that of the drainage
+    know no parameters: a field makes their rules of the parameters of the beds, every number
+    of the one of the rule that follows ``side_tree_``, ``line_``, ``crown_`` or
+    ``deep_drain_`` in its name. With the defaults the four rules are those of the modules as
+    they stand; and another value of one parameter is another value of that number of the rule
+    and of no other."""
     assert made(capillaries.parameters()) == rule
     names = [entry.name for entry in dataclasses.fields(rule)]
-    assert len(names) > 20
+    assert len(names) > 20 or names == ["power", "unit", "held"]
     for name in names:
         other = a_little_other(rule, name)
         moved = made(capillaries.parameters({prefix + name: other}))
@@ -748,7 +769,7 @@ def test_a_field_with_side_trees_has_the_layers_that_belong_to_them(
     capillary_eye: Eye, field: Any, little: Little
 ) -> None:
     """``SIDE_TREE_LAYERS`` are the parameters of the layer model that belong to the numbers
-    of a field with side trees. They are seven, each another than the default. A field with
+    of a field with side trees. They are eight, each another than the default. A field with
     side trees that is given neither layers nor a plan has them, and so has one whose plan
     was given none; a field without side trees has the defaults. A layer model that a field
     is given it has as it is. The description of a network says which were in force."""
@@ -757,7 +778,7 @@ def test_a_field_with_side_trees_has_the_layers_that_belong_to_them(
     assert layers.SIDE_TREE_LAYERS == THE_LAYERS
     defaults = layers.parameters()
     in_force = {**defaults, **THE_LAYERS}
-    assert sum(in_force[name] != defaults[name] for name in defaults) == 7
+    assert sum(in_force[name] != defaults[name] for name in defaults) == 8
 
     def begun(params: dict[str, Any] | None, of_eye: layers.Layers | None) -> Any:
         return capillaries._begin(
@@ -1252,6 +1273,113 @@ def outside_the_deep_lines(build: Any, x: np.ndarray, y: np.ndarray) -> np.ndarr
     return np.asarray(build.fields.outside(DEEP, x, y) - begins)
 
 
+def middles_of(bed: beds.Bed) -> tuple[np.ndarray, np.ndarray]:
+    """The middles of the pieces of a bed."""
+    x, y = (0.5 * (of[bed.a] + of[bed.b]) for of in (bed.x, bed.y))
+    return x, y
+
+
+def of_the_place(build: Any, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """By how much a vessel of the deep bed is wider for the place in which it lies: by a
+    noise of the tissue of ``deep_patch_sd``, and by ``deep_rim_wider`` at the inner edge of the
+    lines and inside it, the less the farther outside, as a bell of ``deep_rim_wider_mm``."""
+    p = build.params
+    off = np.maximum(outside_the_deep_lines(build, x, y), 0.0) / p["deep_rim_wider_mm"]
+    patch = noise_of(build, OF_THE_LUMENS, p["deep_patch_lengths"], x, y)
+    of_the_edge = 1.0 + p["deep_rim_wider"] * np.exp(-np.minimum(off, 8.0) ** 2)
+    return of_the_edge * np.exp(p["deep_patch_sd"] * patch)
+
+
+def strands_of(bed: beds.Bed) -> np.ndarray:
+    """The strand of every piece of a bed: the pieces that one comes to from it without
+    passing a node at which one or three and more pieces meet. A strand has the number of the
+    first of its pieces."""
+    ends = np.column_stack([bed.a, bed.b]).tolist()
+    at = collections.defaultdict(list)
+    for piece, nodes in enumerate(ends):
+        for node in nodes:
+            at[node].append(piece)
+    strand = np.full(len(ends), -1)
+    for first in range(len(ends)):
+        to_do = [first] if strand[first] < 0 else []
+        while to_do:
+            piece = to_do.pop()
+            strand[piece] = first
+            meet = [at[node] for node in ends[piece] if len(at[node]) == 2]
+            to_do += [other for two in meet for other in two if strand[other] < 0]
+    return strand
+
+
+def of_the_way(build: Any, label: int, bed: beds.Bed) -> np.ndarray:
+    """By how much the vessels of a deeper bed are wider and narrower along their way: by a
+    noise of ``deep_sway_sd`` that every strand reads as if it lay elsewhere, two shares of 100
+    mm away, which follow from its name: the least of the hashes of the 1 um cells in which the
+    middles of its pieces lie. A piece beside another one is that one."""
+    first = first_between_two(bed)
+    once, stands_for = np.unique(first, return_inverse=True)
+    if len(once) < len(first):
+        return of_the_way(build, label, with_pieces(bed, once))[stands_for]
+    p, (x, y), strand = build.params, middles_of(bed), strands_of(bed).tolist()
+    cells = tissue.cell_names(x, y)
+    hashes = tissue.hash_u64(build.key, tissue.STREAMS["strand_name"], label, *cells)
+    least: dict[int, int] = {}
+    for of_strand, name in zip(strand, hashes.tolist()):
+        least[of_strand] = min(name, least.get(of_strand, name))
+    names = np.array([least[of_strand] for of_strand in strand], dtype=np.uint64)
+    stream = tissue.STREAMS["strand_sway"]
+    far_x, far_y = (100.0 * tissue.hash01(names, stream, draw) for draw in (1, 2))
+    lengths, which = p["deep_sway_lengths"], ("strand_sway", label)
+    return np.exp(p["deep_sway_sd"] * noise_of(build, which, lengths, x + far_x, y + far_y))
+
+
+def first_between_two(bed: beds.Bed) -> np.ndarray:
+    """For every piece of a bed the first piece between the same two nodes: itself, but for a
+    piece beside another one."""
+    first: dict[frozenset[int], int] = {}
+    ends = zip(bed.a.tolist(), bed.b.tolist())
+    return np.array([first.setdefault(frozenset(two), at) for at, two in enumerate(ends)])
+
+
+def with_pieces(bed: beds.Bed, pieces: np.ndarray) -> beds.Bed:
+    """A bed with some of its pieces, by their numbers, one of them as often as it is
+    named, and with all of its nodes."""
+    of_pieces = ("a", "b", "radius", "kind", "role", "pathway", "factor", "name", "strand")
+    return dataclasses.replace(
+        bed, **{name: getattr(bed, name)[pieces] for name in of_pieces}
+    )
+
+
+def as_held(build: Any, radius: np.ndarray) -> np.ndarray:
+    """Radii (mm) of a deeper bed as the field has them: a lumen below the first of
+    ``deep_held_um`` is that one, and one above the second is the second."""
+    least, most = build.params["deep_held_um"]
+    return np.minimum(np.maximum(radius, least / 2000.0), most / 2000.0)
+
+
+def lumens_of_the_deep_bed(build: Any, bed: beds.Bed, laid: np.ndarray) -> np.ndarray:
+    """The radii of the pieces of the deep bed of a build, from those that the lines and the
+    crowns gave them: times the factor of the place, then that of what drains through a piece
+    on the way to a foot, which reads the lumens as they are by then, then that of the way,
+    and what comes of it held between the two bounds of a deeper bed. Of two pieces between
+    the same two nodes the first drains the bed, and the other has its factor."""
+    at_places = laid * of_the_place(build, *middles_of(bed))
+    feet = [
+        bed.place_node[entry.foot] for entry in build.pathways.values() if entry.foot >= 0
+    ]
+    long = np.hypot(bed.x[bed.a] - bed.x[bed.b], bed.y[bed.a] - bed.y[bed.b])
+    named = {name: build.params[f"deep_drain_{name}"] for name in ("power", "unit", "held")}
+    first = first_between_two(bed)
+    drain = np.unique(first)
+    of_what_drains = np.full(len(first), np.nan)
+    of_what_drains[drain] = drains.wider(
+        *(of[drain] for of in (bed.a, bed.b, long, 2.0 * at_places / build.lumen)),
+        np.array([foot for foot in feet if foot >= 0]),
+        drains.Rule(**named),
+    )
+    wider = of_what_drains[first] * of_the_way(build, DEEP, bed)
+    return as_held(build, at_places * wider)
+
+
 def ring_as_laid(build: Any) -> beds.Places:
     """The places of a superficial bed that is grown, on the fields and with the parameters
     of a build with side trees: of them such a field reads the terminal ring alone, whose
@@ -1539,9 +1667,8 @@ def test_the_deep_bed_of_a_field_with_side_trees_drains_by_its_crowns(field: Any
     of the lumen of its kind.
 
     In the deep bed nothing else has the role of a venule but the ties of bare terminals, of
-    which there are few. The lumens of the bed, those of its crowns among them, are those of
-    the crowns and of the lines times a factor of the place, whose logarithm is a smooth noise
-    of the tissue of ``deep_patch_sd``."""
+    which there are few. Of what drains through the bed the most comes through the pieces at
+    its feet: they are wider for it than any other quarter of the crowns."""
     p, graph, bed = bed_params.PARAMS, field.graph, field.beds[DEEP]
     nodes, segments, meta, _ = field.result
     role, label, pathway, radius = (
@@ -1599,20 +1726,23 @@ def test_the_deep_bed_of_a_field_with_side_trees_drains_by_its_crowns(field: Any
         assert some == pytest.approx(of_kinds[nearest], rel=1e-12), of_a_role
         assert set(nearest.tolist()) == {0, 1}, of_a_role
 
-    # the lumens of the crowns, by the place in which a piece lies
+    # the lumens of the crowns by the distance from the foot, without what the place and the
+    # way of a piece make of them
     links = bed.places.links
     held = np.flatnonzero(bed.bed.role == VENULE)
     assert len(held) == len(links)
-    x, y = (
-        0.5 * (of[bed.bed.a[held]] + of[bed.bed.b[held]]) for of in (bed.bed.x, bed.bed.y)
-    )
-    factor = np.exp(
-        p["deep_patch_sd"] * noise_of(field, OF_THE_LUMENS, p["deep_patch_lengths"], x, y)
-    )
-    assert bed.bed.radius[held] == pytest.approx(
-        links["radius"].to_numpy() * factor, rel=1e-9
-    )
-    assert np.ptp(factor) > 0.0
+    other = of_the_place(field, *middles_of(bed.bed)) * of_the_way(field, DEEP, bed.bed)
+    wider = bed.bed.radius[held] / (links["radius"].to_numpy() * other[held])
+    centre = np.column_stack(middles_of(bed.bed))[held]
+    from_foot = np.hypot(*(centre - [foot_of[name] for name in links["pathway"]]).T)
+    quarters = [
+        float(np.median(wider[part]))
+        for part in np.array_split(np.argsort(from_foot, kind="stable"), 4)
+    ]
+    print(f"wider for what drains, by the distance from the foot: {np.round(quarters, 3)}")
+    assert quarters == sorted(quarters, reverse=True) and quarters[0] > 1.08 * quarters[3]
+    least, most = p["deep_drain_held"]
+    assert least - 1e-9 <= wider.min() < wider.max() <= most + 1e-9
 
 
 def test_the_measures_of_the_beds_find_the_venules_of_the_crowns_by_their_lumen(
@@ -2436,12 +2566,14 @@ def test_the_lumens_of_the_superficial_bed_change_from_place_to_place(
 def test_the_lumens_of_the_intermediate_bed_change_from_place_to_place(
     little: Little, capillary_eye: Eye
 ) -> None:
-    """The lumens of the intermediate bed are those of its lines times a factor of the place,
-    whose logarithm is a smooth noise of the tissue of ``middle_patch_sd`` with wavelengths
-    between the two ``middle_patch_lengths``, held between the two ``middle_patch_lumens``. The
-    noise is another one than that of the lumens of the deep bed. A place that is a node of two
-    pieces is no place of a piece: a factor is that of the middle of each. By default the
-    noise is weak, and no factor comes to a bound; with five times as much some do."""
+    """The lumens of the intermediate bed are those of its lines times a factor of the way of
+    a vessel (:func:`of_the_way`) and times one of the place, whose logarithm is a smooth noise
+    of the tissue of ``middle_patch_sd`` with wavelengths between the two
+    ``middle_patch_lengths``, held between the two ``middle_patch_lumens``. What comes of it is
+    held between the bounds of a deeper bed (:func:`as_held`). The noise is another one than
+    that of the lumens of the deep bed. A place that is a node of two pieces is no place of a
+    piece: a factor is that of the middle of each. By default the noise of the place is weak,
+    and no factor comes to a bound of its own; with five times as much some do."""
     laid = little.asked["lay"][1]["returned"]
     more = {**LITTLE_PARAMS, "middle_patch_sd": 5 * bed_params.PARAMS["middle_patch_sd"]}
     with np.errstate(all="raise"):
@@ -2453,11 +2585,114 @@ def test_the_lumens_of_the_intermediate_bed_change_from_place_to_place(
         noise = noise_of(build, OF_THE_LUMENS_ABOVE, p["middle_patch_lengths"], x, y)
         factor, (least, most) = np.exp(p["middle_patch_sd"] * noise), p["middle_patch_lumens"]
         held = np.minimum(np.maximum(factor, least), most)
-        assert bed.radius == pytest.approx(laid.radius * held, rel=1e-9)
+        come_to = laid.radius * held * of_the_way(build, INTERMEDIATE, bed)
+        assert bed.radius == pytest.approx(as_held(build, come_to), rel=1e-9)
+        assert (as_held(build, come_to) != come_to).any()
         assert (held != factor).any() == at_a_bound and len(held) > 500
         assert held.max() - held.min() > 0.2
     of_the_deep = noise_of(build, OF_THE_LUMENS, p["middle_patch_lengths"], x, y)
     assert np.abs(noise - of_the_deep).max() > 0.5
+
+
+def test_the_lumens_of_the_deep_bed_have_four_factors_beside_those_of_its_lines(
+    little: Little, capillary_eye: Eye
+) -> None:
+    """A piece of the deep bed, of a line as of a crown, is as wide as the line or the crown
+    made it, times what its place, the inner edge of the lines, what drains through it and its
+    way make of it, one after the other, and what comes of it is held between two bounds
+    (:func:`lumens_of_the_deep_bed`): in the little field some vessels would lie below the
+    first and some above the second. Nothing else of the bed is another for them. Three of the
+    four have a number with which they are off, ``deep_rim_wider`` 0, ``deep_drain_power`` 0
+    and ``deep_sway_sd`` 0: with all of them so the noise of the place is left, and the lumens
+    of the intermediate bed are those of its lines and its places."""
+    laid = little.asked["lay"][2]["returned"]
+    off = {"deep_rim_wider": 0.0, "deep_drain_power": 0.0, "deep_sway_sd": 0.0}
+    with np.errstate(all="raise"):
+        plan = wiring.eye_plan(little.state, capillary_eye[1], {**LITTLE_PARAMS, **off})
+        plain = capillaries._built(little.state, capillary_eye[1], *LITTLE_FIELD, plan=plan)
+    for build in (little.build, plain):
+        bed = build.beds[DEEP].bed
+        assert_a_bed_but_for_its_lumens(little.build.beds[DEEP].bed, laid)
+        assert np.array_equal(bed.a, laid.a) and np.array_equal(bed.b, laid.b)
+        assert np.array_equal(bed.x, laid.x) and np.array_equal(bed.y, laid.y)
+        expected = lumens_of_the_deep_bed(build, bed, laid.radius)
+        assert bed.radius == pytest.approx(expected, rel=1e-9) and len(expected) > 500
+    p = plain.params
+    noise = noise_of(plain, OF_THE_LUMENS, p["deep_patch_lengths"], *middles_of(bed))
+    factor = np.exp(p["deep_patch_sd"] * noise)
+    assert bed.radius == pytest.approx(as_held(plain, laid.radius * factor), rel=1e-9)
+    assert np.ptp(factor) > 0.2
+    above = plain.beds[INTERMEDIATE].bed
+    assert of_the_way(plain, INTERMEDIATE, above).tolist() == [1.0] * len(above.a)
+
+    # what each of the three does by itself in the little field, which holds the inner edge
+    build, bed = little.build, little.build.beds[DEEP].bed
+    least, greatest = (um / 2000.0 for um in build.params["deep_held_um"])
+    assert bed.radius.min() == pytest.approx(least) and (bed.radius <= least).sum() > 10
+    assert bed.radius.max() == pytest.approx(greatest) and (bed.radius >= greatest).sum() > 10
+    x, y = middles_of(bed)
+    outside = outside_the_deep_lines(build, x, y)
+    of_the_edge = of_the_place(build, x, y) / of_the_place(plain, x, y)
+    nearest = np.argsort(outside, kind="stable")
+    assert outside.min() < 0.03 and (np.diff(of_the_edge[nearest]) < 1e-12).all()
+    most = 1.0 + build.params["deep_rim_wider"]
+    assert 0.98 * most < of_the_edge.max() <= most * (1.0 + 1e-12)
+    along = np.log(of_the_way(build, DEEP, bed)) / build.params["deep_sway_sd"]
+    assert 0.6 < along.std() < 1.4 and np.abs(along).max() <= 2.0 + 1e-9
+
+
+def test_two_pieces_between_the_same_two_nodes_are_one_vessel(little: Little) -> None:
+    """A line and a branch of a crown can run between the same two nodes, and the network has
+    the first of them alone. So the first alone is reckoned, for what drains through it and for
+    the strand to which it belongs: a bed in which other pieces lie beside some of its own has
+    the factors that it has without them, and each of these that of the one beside which it
+    lies, whatever its own lumen is and whichever way round it runs."""
+    build, bed = little.build, little.build.beds[DEEP].bed
+    feet = np.array([entry.foot for entry in build.pathways.values() if entry.foot >= 0])
+    alone = with_pieces(bed, np.unique(first_between_two(bed)))
+    beside = np.arange(0, len(alone.a), 7)
+    both = with_pieces(alone, np.r_[np.arange(len(alone.a)), beside])
+    both.a[-len(beside) :], both.b[-len(beside) :] = alone.b[beside], alone.a[beside]
+    both.radius[-len(beside) :] *= 3.0
+    assert len(beside) > 50
+    for wider in (
+        lambda of: capillaries._wider_towards_the_feet(build, of, feet),
+        lambda of: capillaries._wider_along_the_way(build, DEEP, of),
+    ):
+        by_itself = wider(alone).radius / alone.radius
+        assert np.ptp(by_itself[beside]) > 0.3
+        found = wider(both).radius / both.radius
+        assert found == pytest.approx(np.r_[by_itself, by_itself[beside]], rel=1e-12)
+
+
+def test_a_vessel_goes_up_and_down_along_its_way_by_itself(little: Little) -> None:
+    """Along one strand the factor of the way changes smoothly: two pieces that meet at a node
+    of a strand differ by far less than two pieces that meet at a junction, which are of two
+    strands and have nothing in common. So two vessels side by side do not grow wide and narrow
+    together. The two deeper beds have a noise each, and names of their own. The factor is the
+    one that the package gives a bed, and :func:`of_the_way` states it again."""
+    build = little.build
+    for label in (INTERMEDIATE, DEEP):
+        bed = build.beds[label].bed
+        factor = capillaries._wider_along_the_way(build, label, bed).radius / bed.radius
+        assert factor == pytest.approx(of_the_way(build, label, bed), rel=1e-9)
+        way = np.log(factor) / build.params["deep_sway_sd"]
+        strand, at = strands_of(bed), collections.defaultdict(list)
+        for piece, nodes in enumerate(np.column_stack([bed.a, bed.b]).tolist()):
+            for node in nodes:
+                at[node].append(piece)
+        steps: dict[bool, list[float]] = {True: [], False: []}
+        for pieces in at.values():
+            for one, other in zip(pieces[:-1], pieces[1:]):
+                steps[bool(strand[one] == strand[other])].append(way[one] - way[other])
+        within, between = (np.sqrt(np.mean(np.square(steps[own]))) for own in (True, False))
+        print(
+            f"bed {label}: a step within a strand {within:.3f}, at a junction {between:.3f}"
+        )
+        assert len(steps[True]) > 200 and len(steps[False]) > 50
+        assert within < 0.25 * between and between > 1.0
+        other_name = of_the_way(build, DEEP + INTERMEDIATE - label, bed)
+        assert np.abs(np.log(other_name) / build.params["deep_sway_sd"] - way).max() > 1.0
 
 
 def test_a_field_of_whose_beds_no_line_stands_is_a_field(
@@ -2619,6 +2854,7 @@ def like(name: str) -> str:
 # crowns.
 OF_THE_BEDS = "of the capillary beds is"
 OF_THE_CROWN = "of the rule of the crowns of the deep bed is"
+OF_THE_DRAINAGE = "of the rule of the drainage of the deep bed is"
 A_REACH = 3 * 0.5 + bed_params.PARAMS["crown_clear"] + A_FOOT_BESIDE
 REFUSED: list[tuple[str, Any, str]] = [
     ("tree_piece", 0.018, f"'tree_piece' {OF_THE_BEDS} at most 0.017 mm where a field is"),
@@ -2728,6 +2964,19 @@ REFUSED: list[tuple[str, Any, str]] = [
             ("deep_edge_rough", 0.51, "a distance from 0 to 0.5 mm"),
             ("deep_patch_sd", -0.1, "a spread from 0 to 5"),
             ("deep_patch_sd", 5.1, "a spread from 0 to 5"),
+            ("deep_rim_wider", -0.1, "a number from 0 to 5"),
+            ("deep_rim_wider", 5.1, "a number from 0 to 5"),
+            ("deep_rim_wider_mm", 0.0, "a distance above 0 mm"),
+            ("deep_sway_sd", -0.1, "a spread from 0 to 5"),
+            ("deep_sway_sd", 5.1, "a spread from 0 to 5"),
+            *(
+                (
+                    "deep_held_um",
+                    value,
+                    "two lumens above 0 um, the second no less than the first",
+                )
+                for value in ((0.0, 12.0), (-3.0, 12.0), (12.0, 3.0))
+            ),
             ("superficial_patch_sd", -0.1, "a spread from 0 to 5"),
             ("superficial_patch_sd", 5.1, "a spread from 0 to 5"),
             ("middle_patch_sd", -0.1, "a spread from 0 to 5"),
@@ -2751,6 +3000,7 @@ REFUSED: list[tuple[str, Any, str]] = [
                     "middle_patch_lengths",
                     "deep_edge_lengths",
                     "deep_patch_lengths",
+                    "deep_sway_lengths",
                 )
                 for value in ((0.6, 0.5), (0.0, 0.5))
             ),
@@ -2766,6 +3016,9 @@ REFUSED: list[tuple[str, Any, str]] = [
         "it leaves ('crown_clear', ",
     ),
     ("crown_shortest", 0.9, f"'crown_shortest' {OF_THE_CROWN} not above 'crown_longest'"),
+    ("deep_drain_power", 1.1, f"'deep_drain_power' {OF_THE_DRAINAGE} a power from 0 to 1"),
+    ("deep_drain_unit", 0.0, f"'deep_drain_unit' {OF_THE_DRAINAGE} above 0; got 0.0"),
+    ("deep_drain_held", (1.6, 0.6), f"'deep_drain_held' {OF_THE_DRAINAGE} "),
     ("deep_line_lumen", 0.0, "'deep_line_lumen' of the rule of a bed in lines is above 0"),
     ("middle_line_lean", -1.0, "'middle_line_lean' of the rule of a bed in lines is 0 or"),
     (
@@ -2840,12 +3093,13 @@ def test_a_field_with_side_trees_refuses_what_nothing_can_be_built_with(
     draw their vessel so far, over so short a way, that one of them would move places past
     each other, and corners so wide that a halo does not hold the branches from which they
     follow; an intermediate bed that goes up and down by more than 50 um or whose lumens are
-    held between numbers of which none is 1 or between, lines of the deep bed that begin inside its edge or more than
-    0.5 mm outside it, waves that are turned and a venule without a lumen; and
-    every number that the rule of the drawn vessels, that of the trees, that of the lines of a
-    bed or that of the crowns refuses, with the names of the numbers of these rules given as
-    those of their parameters. Without side trees none of them is asked, and the same value is
-    taken."""
+    held between numbers of which none is 1 or between, lines of the deep bed that begin
+    inside its edge or more than 0.5 mm outside it, vessels of that bed that are narrower at
+    the edge than elsewhere, two bounds of a lumen that are turned or 0, waves that are turned
+    and a venule without a lumen; and every number that the rule of the drawn vessels, that of
+    the trees, that of the lines of a bed, that of the crowns or that of the drainage refuses,
+    with the names of the numbers of these rules given as those of their parameters. Without
+    side trees none of them is asked, and the same value is taken."""
     state, table = capillary_eye
     asked = {**WITH_SIDE_TREES, name: value}
     said = []
@@ -2862,16 +3116,20 @@ def test_a_field_with_side_trees_refuses_what_nothing_can_be_built_with(
     assert capillaries.check_field(state, *SMALL_FIELD, {name: value}) > 0.0
 
 
-def test_a_halo_holds_what_a_corner_and_the_lumen_of_a_line_read(capillary_eye: Eye) -> None:
+def test_a_halo_holds_what_a_corner_and_the_lumen_of_a_vessel_read(
+    capillary_eye: Eye,
+) -> None:
     """With small trees and small crowns a field may have a small halo, but none below three
     times ``side_tree_pull_mm`` and the beginning of a branch, 0.067 mm with the pieces of the
-    defaults, or below three times the distance over which the strands of a line share their
-    lumens, in whichever bed. It is refused by its own name, with the number that asks for
-    more, and one that is just as wide is taken."""
+    defaults, below three times the distance over which the strands of a line share their
+    lumens, in whichever bed, or, where the vessels of the deep bed are wider for what drains
+    through them, below the 1.3 mm that this was seen to follow from. It is refused by its own
+    name, with the number that asks for more, and one that is just as wide is taken."""
     small = {
         **WITH_SIDE_TREES,
         **{name: value for name, value in LITTLE_PARAMS.items() if name != "margin"},
         **dict(side_tree_pull_mm=0.05, line_lumen_along=0.0, deep_line_lumen_along=0.0),
+        "deep_drain_power": 0.0,
     }
     for changed, reads, words in (
         ({"side_tree_pull_mm": 0.15}, 0.517, "three times 'side_tree_pull_mm', 0.15 mm"),
@@ -2881,6 +3139,7 @@ def test_a_halo_holds_what_a_corner_and_the_lumen_of_a_line_read(capillary_eye: 
             0.6,
             "'line_lumen_along' or 'deep_line_lumen_along'",
         ),
+        ({"deep_drain_power": 0.01}, 1.3, "drains through it ('deep_drain_power' 0.01)"),
     ):
         asked = {**small, **changed}
         with pytest.raises(ValueError) as refused:
@@ -2924,11 +3183,13 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
     tree reaches or that a crown reads, a share of the waviness of 0 and of 1, a terminal ring
     of which nothing or all is broken and vessels that arrive on the declared outline or 0.5
     mm outside it, deeper beds that go neither up nor down and whose edge and lumens are even,
-    no bend and no calm of the lines, lines that do not stray at all at the inner edge, branches that do not draw their vessel
-    or as far as one may, lines whose strands have nothing in common or as much as may be, and
-    the defaults. The door of the parameters builds nothing and returns nothing: no plan is
-    made, no drawn vessel is cut, no forest and no crown is grown and no bed is laid or
-    grown."""
+    vessels that nothing makes wider at the edge, for what drains or along their way, two
+    bounds of a lumen that are one number or that hold every vessel, no bend and no calm of the
+    lines, lines that do not stray at all at the inner edge, branches that do not draw their
+    vessel or as far as one may, lines whose strands have nothing in common or as much as may
+    be, and the defaults. The door of the parameters builds nothing and returns nothing: no
+    plan is made, no drawn vessel is cut, no forest and no crown is grown and no bed is laid
+    or grown."""
     state, _ = capillary_eye
 
     def not_to_be_asked(*given: Any, **more: Any) -> None:
@@ -2946,7 +3207,8 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
         monkeypatch.setattr(module, name, not_to_be_asked)
     assert LONGEST_DRAWN_PIECE == capillaries._LONGEST_PIECE_UNDER_TREES
     farthest = bed_params.PARAMS["side_tree_farthest"]
-    little_ones = {"crown_longest": 0.25, "deep_line_lumen_along": 0.25}
+    even = {"crown_longest": 0.25, "deep_line_lumen_along": 0.25}
+    little_ones = {**even, "deep_drain_power": 0.0}
     of_crowns = 3.0 * 0.25 + bed_params.PARAMS["crown_clear"] + A_FOOT_BESIDE
     for taken in (
         {},
@@ -2954,8 +3216,13 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
         {"tree_piece": LONGEST_DRAWN_PIECE},
         {"halo": farthest, **little_ones},
         {"halo": 1.0, "side_tree_farthest": 1.0, **little_ones},
+        {"halo": 1.3, "side_tree_farthest": 1.0, **even},
         {"halo": of_crowns, "side_tree_farthest": of_crowns, **little_ones},
         {"middle_level_um": 0.0, "deep_edge_rough": 0.0, "deep_patch_sd": 0.0},
+        {"deep_rim_wider": 0.0, "deep_drain_power": 0.0, "deep_sway_sd": 0.0},
+        {"deep_rim_wider": 5.0, "deep_drain_power": 1.0, "deep_sway_sd": 5.0},
+        {"deep_held_um": (5.0, 5.0)},
+        {"deep_held_um": (0.1, 100.0)},
         {"middle_level_um": 50.0, "deep_edge_farther": 0.0, "crown_trunks": 0.0},
         {"side_tree_waviness": 0.0, "side_tree_ring_broken": 0.0},
         {"side_tree_waviness": 1.0, "side_tree_ring_broken": 1.0},
@@ -3202,23 +3469,23 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
 # ``test_retina_capillaries.py``. To be measured again, and said to be, when a rule or a
 # number of a field with side trees or of the beds is meant to change.
 THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
-    "whole": "0fd30a0de672a97aaeccde046e396c256d10ca2ab97f85d8df8f5aed47cbcbb1",
-    "nodes": 42771,
-    "pieces_by_role": [1311, 301, 2058, 5422, 513, 165, 0, 30003, 224, 0, 1101, 3696],
-    "length_by_bed_mm": [13.1203737, 140.793696, 93.1527471, 130.087425, 48.591668],
+    "whole": "9f97c1fdab7763c8078eb3ff1a14923685191d5d21cabf6af96119d238d2e0e3",
+    "nodes": 42797,
+    "pieces_by_role": [1311, 301, 2058, 6876, 503, 168, 0, 27264, 224, 0, 1101, 5048],
+    "length_by_bed_mm": [13.1203737, 140.630971, 81.0169659, 132.669121, 63.4454423],
     "radius_by_role_um": [
         15.5528442,
         6.08863985,
         5.05569172,
-        4.17060212,
-        3.54657119,
-        3.57789973,
+        4.04753193,
+        3.55632967,
+        3.57444615,
         0.0,
-        3.12563674,
+        3.21820187,
         3.46210607,
         0.0,
         3.22422025,
-        3.24824581,
+        3.24743666,
     ],
 }
 # ``sampled`` of that field: two pieces of every role, the places of their nodes to a
@@ -3230,20 +3497,20 @@ PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES = """
 +1.0733833390 -0.7687391978 +0.0186722632 +1.0659223144 -0.7653336046 +0.0185473428 0.0108700663579 1 1 1
 +0.4214851998 -1.4068136078 +0.0617692517 +0.4281457470 -1.4036752559 +0.0651516352 0.0034811997330 2 1 1
 +0.8139046793 -1.3557871118 +0.0622955627 +0.8166783698 -1.3488309494 +0.0580835806 0.0073881036498 2 1 1
-+0.5066168288 -0.1387226962 +0.0213468814 +0.5133506583 -0.1347064599 +0.0203570637 0.0063615997330 3 1 2
-+1.1514667620 +0.0898684840 +0.0592936689 +1.1565987894 +0.0941982975 +0.0548558176 0.0038800972399 3 1 2
-+0.5401696409 +0.4116494339 +0.0504276744 +0.5416139980 +0.4135527777 +0.0385893084 0.0042547996737 4 4 1
-+1.0327720888 -0.7494692652 +0.0179868740 +1.0338822471 -0.7487730204 +0.0300966025 0.0042547996737 4 4 1
-+0.7364774558 +0.5373427775 +0.0585704332 +0.7382221488 +0.5363357249 +0.0698544411 0.0033844997404 5 4 2
-+1.2740648536 +0.5949542254 +0.1231516800 +1.2749311616 +0.5932339534 +0.1120327285 0.0033844997404 5 4 2
-+0.4760204922 -0.1396952471 +0.0187276071 +0.4763545406 -0.1285115877 +0.0186363057 0.0040904655299 7 1 3
-+1.1645259069 +0.0964406726 +0.1552778000 +1.1744078466 +0.0911464897 +0.1557232034 0.0029178964383 7 3 3
++0.4480147599 -0.8252758186 +0.1490290769 +0.4528067554 -0.8338316406 +0.1490757956 0.0044241987155 3 3 2
++1.1805291608 +0.1369147329 +0.0295361885 +1.1809689972 +0.1451777547 +0.0283231472 0.0052544321317 3 1 2
++0.5511332524 -1.2921230096 +0.0871709481 +0.5523143313 -1.2914631890 +0.0759385788 0.0042547996737 4 4 1
++1.0359787267 -0.7472391029 +0.0528424484 +1.0368827265 -0.7462903759 +0.0644609732 0.0042547996737 4 4 1
++0.7342502746 +0.5386113314 +0.0476673271 +0.7358151910 +0.5377251738 +0.0591417859 0.0033844997404 5 4 2
++1.2740648536 +0.5949542254 +0.1326999638 +1.2749311616 +0.5932339534 +0.1203874768 0.0033844997404 5 4 2
++0.4629249404 +0.6977662044 +0.1401795442 +0.4704906465 +0.6967545384 +0.1400281439 0.0022305713133 7 3 3
++1.1672923822 -0.3134117394 +0.1568237827 +1.1727906950 -0.3229685023 +0.1568737602 0.0031466292542 7 3 3
 -0.1610487463 +0.3187752412 +0.0098505358 -0.1527895876 +0.3233837026 +0.0097362456 0.0044460861498 8 1 3
 +0.1974992760 -0.2746791006 +0.0068313764 +0.2031560307 -0.2675014478 +0.0059310891 0.0040460539136 8 1 3
 +1.2725426489 -0.1827089664 +0.0100000000 +1.2838937804 -0.1789768490 +0.0100000000 0.0032669425617 10 0 3
 +1.5385069836 +0.1730241868 +0.0100000000 +1.5497111276 +0.1732842879 +0.0100000000 0.0031654690446 10 0 3
-+0.5837494473 -0.6924141114 +0.0612318549 +0.5837494473 -0.6924141114 +0.0731241542 0.0028512908393 11 4 3
-+1.2172880002 -0.5471973521 +0.1559174718 +1.2173115073 -0.5472002307 +0.1436166261 0.0030418089860 11 4 3
++0.6317985142 -0.4087198290 +0.1035869641 +0.6318646201 -0.4098389023 +0.0914418973 0.0026891751569 11 4 3
++1.2225318390 -0.8223431587 +0.1039478783 +1.2232451764 -0.8222861321 +0.1153515659 0.0031389400464 11 4 3
 """
 
 

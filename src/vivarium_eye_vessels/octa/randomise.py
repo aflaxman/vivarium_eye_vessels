@@ -37,9 +37,11 @@ where each comes from, in the form of the evidence of the presets: the kind of t
 number (``P`` published, ``D`` derived, ``F`` fitted on real pictures or read from a
 data set, ``E`` a start value from an experiment, ``A`` assumed), and for an ``F`` entry
 its data set and its statistic. One spread is a number of the device: that of the
-display gain, ``display_gain_sd`` of the preset. None of the numbers was fitted for this
-module, and the spread that they give to rendered pictures has yet to be held against
-the spread of real ones. The spread of the speckle rests in part on pictures of ROSE-1
+display gain, ``display_gain_sd`` of the preset. But for the two spreads of
+``plex_3mm_matched``, that of its display gain and that of its speckle, none of these numbers
+was fitted for this chain, and the spread that they give to rendered pictures has not been
+held against the spread of real ones, but for the mean greys of that preset
+(``docs/model.md``, 13.6). The spread of the speckle rests in part on pictures of ROSE-1
 (Ma et al. 2021, doi:10.5281/zenodo.12775880), measured on all 39 scans of that data
 set, nine of which are its test folder: it stands as a start value until it is measured
 again on the 30 scans of the training folder.
@@ -48,8 +50,9 @@ again on the 30 scans of the training folder.
 (``presets.RANDOMISER``, by the name of the preset): its scans are then drawn with that
 number in the place of the randomiser's, and ``parameters(params, preset)`` gives the
 numbers of a scan of a preset. Three presets bring the shape of the motion,
-``motion_shape``, and ``plex_3mm_matched`` the spread of the black, ``black_shift_sd``: as
-large a share of its low white as the spread of the randomiser is of that of ``plex_3mm``.
+``motion_shape``, and ``plex_3mm_matched`` the spread of the black, ``black_shift_sd``, so
+small that its black hardly ever falls below 0, and that of the speckle, ``speckle_sd``, as far
+as four published pairs of pictures lie apart.
 ``presets.RANDOMISER_EVIDENCE`` says where these numbers come from.
 
 **Streams.** ``STREAMS`` numbers the streams of random numbers of the whole instrument,

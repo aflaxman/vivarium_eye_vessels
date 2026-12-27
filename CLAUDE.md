@@ -11,7 +11,7 @@ A Vivarium (4.x) simulation of the development of the human retinal vasculature,
 3. **A model of an OCT angiography (OCTA) instrument** (`docs/model.md`, 13). It takes a network and gives the en face pictures that a device makes of it, by one of seven presets; the labels of a picture, drawn from the network and never detected in the picture; and the truth in depth of a scene. `octa_dataset` writes data sets of all that.
 4. **The validation** (`docs/validation.md`): scorecards and blind panels for the eyes, measurements row by row for the beds, one code that measures real and rendered OCTA pictures alike.
 
-How real it looks: all readers were AI vision models, no clinicians or graders. Drawn as experts label a fundus photograph, the eyes of before (`docs/model.md`, 4.2) were rated 5.7 of 10 in the last of four blind panels, masks of real eyes 7.7 (`docs/validation.md`, 4). The numbers of the side trees, the lines and `plex_3mm_matched` were chosen against nine published pictures of 3 mm at the fovea; in the last tests (eyes picked by their dark middle) four superficial pictures beside four published ones were named rightly in 36 of 64 calls (guessing: 32), and one deep one among four was held the least real by 4 of 16 readers (3.2; `docs/validation.md`, 7.9). No reader has judged another field. The instrument is not validated: no preset is fitted on scans of its device and held against others, and no rule of a label is calibrated (`docs/validation.md`, 7.7). What differs: `docs/model.md`, 9, 10, 12.14, 12.15, 13.10.
+How real it looks: all readers were AI vision models, no clinicians or graders. Drawn as experts label a fundus photograph, the eyes of before (`docs/model.md`, 4.2) were rated 5.7 of 10 in the last of four blind panels, masks of real eyes 7.7 (`docs/validation.md`, 4). The numbers of the side trees, the lines and `plex_3mm_matched` were chosen against nine published pictures of 3 mm at the fovea; in the last tests (drawn scans of eyes picked by their dark middle) readers called 21 of 32 superficial and 20 of 32 deep ones real, of the published ones 16 and 16, and still saw two kinds (`docs/validation.md`, 7.9). No reader has judged another field. The instrument is not validated: no preset is fitted on scans of its device and held against others, and no rule of a label is calibrated (`docs/validation.md`, 7.7). What differs: `docs/model.md`, 9, 10, 12.14, 12.15, 13.10.
 
 The model that the package held before is in the git history (last complete at 091564c); `docs/comprehensive_review.md` says why it was replaced.
 
@@ -20,11 +20,11 @@ The model that the package held before is in the git history (last complete at 0
 ### Tests
 ```bash
 pip install -e ".[dev]"  # the package in place, with pytest, black and isort
-pytest  # all tests (5830): about an hour on four cores that other jobs share
+pytest  # all tests (5910): about an hour on four cores that other jobs share
 pytest tests/test_retina_engine.py  # one file
-pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2258): half an hour
+pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2287): half an hour
 ```
-- As one process the suite holds up to 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3123 tests). `tests/test_documents.py` collects the three as they stand here.
+- As one process the suite holds up to 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3174 tests). `tests/test_documents.py` collects the three as they stand here.
 - After a change run the file of the module (`tests/test_<package>_<module>.py`), the seams (`tests/test_retina_bed_modules.py`, `tests/test_octa_package.py`) and `tests/test_documents.py`; before it is handed on, all.
 - No test downloads anything, opens a window or writes into the data directory (`~/.cache/vivarium_eye_vessels`, or `VEV_DATA_DIR`). About 140 tests need data that is not distributed (the HRF masks, the networks of `octa_gate/` and `capillary_networks/`, the reference of the beds in `capillary_reference/`) and are skipped without it, each with its reason; those that run the prototype also need `networkx`, which the package does not require. The build runs the suite with an empty data directory.
 - Vivarium sets numpy to raise for the whole process when it is imported, underflow included, and pytest imports every test file first. Code that means 0 or NaN there wraps that arithmetic in `np.errstate`. The test files of the instrument, the side trees, the crowns and the lines set numpy to raise for themselves (`numpy_raises`); another file that passes alone can fail in a run of all.
@@ -33,7 +33,7 @@ pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and 
 
 ### Format, run, write, measure
 ```bash
-black . && isort .                    # line length 94; the versions are pinned in setup.py, the build checks both
+black . && isort .  # line length 94; the versions are pinned in setup.py, the build checks both
 simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml -o OUT   # one eye, 12 s
 
 vessel_dataset OUT --seeds 2001-2012  # eyes as graphs and as masks in four fields of view
@@ -41,10 +41,10 @@ octa_dataset OUT --eyes 0-9           # grows the eyes, with side trees; scans o
 octa_dataset OUT --eyes 0-99 --presets plex_3mm,plex_6mm --fields fovea,disc --networks DIR   # networks that are given
 octa_dataset OUT --finish             # the closing step alone
 
-vnv_report [MODEL_SPEC]               # scorecard and image statistics of eight seeds -> vnv_report/
-vnv_contact_sheet [MODEL_SPEC]        # and vnv_growth_gif: the figures of docs/vnv/, which they overwrite
-vnv_blind_panel tiles --seeds S,S --av-seeds S,S     # then: vnv_blind_panel score RATINGS --key KEY
-vnv_capillary_report                  # the beds of eight eyes, without side trees, row by row; 75 minutes
+vnv_report [MODEL_SPEC]  # scorecard and image statistics of eight seeds -> vnv_report/
+vnv_contact_sheet [MODEL_SPEC]  # and vnv_growth_gif: the figures of docs/vnv/, which they overwrite
+vnv_blind_panel tiles --seeds S,S --av-seeds S,S  # then: vnv_blind_panel score RATINGS --key KEY
+vnv_capillary_report  # the beds of eight eyes, without side trees, row by row; 75 minutes
 ```
 - `simulate run` opens a window where there is a display and waits until it is closed; `SDL_VIDEODRIVER=dummy` or `vessel_visualizer.open_window: false` lets it run through. It writes `vessel_network_seed<seed>.parquet` and `.json`, and four files for every field that `vessel_network_observer.capillary_fields` lists; the shipped specification lists none.
 - `octa_dataset` takes parameters from a YAML file (`--params`; its sections are `plexus`, `geometry`, `layers`, `capillaries`, `presets`, `randomise` and `labels`): `capillaries: {side_trees: 0}` gives the older bed. `OUT` does not exist yet, is empty, or holds a data set with the same settings, which is taken up again; several commands with eyes of their own may fill one `OUT`, each with `--no-finish` (`docs/model.md`, 13.8).
@@ -52,7 +52,7 @@ vnv_capillary_report                  # the beds of eight eyes, without side tre
 
 ## Where things are
 
-Paths are under `src/vivarium_eye_vessels/`. The docstrings of `retina/__init__.py`, `octa/__init__.py` and `vnv/__init__.py` say more of every module, and `README.rst` has the lines of Python from a seed to a network and on to a picture with its labels.
+Paths are under `src/vivarium_eye_vessels/`. The docstrings of `retina/__init__.py`, `octa/__init__.py` and `vnv/__init__.py` say more of every module, and `README.rst` has the Python from a seed to a picture with its labels.
 
 **`retina/`, the model**, imports no Vivarium and nothing of `octa/`, `vnv/` or `components/`. Four modules make the eye and import none of the beds:
 
@@ -61,7 +61,7 @@ Paths are under `src/vivarium_eye_vessels/`. The docstrings of `retina/__init__.
 - `network.py`: works on the node table: `generate(seed)`, files, voxel volume, provenance.
 - `dataset.py`: `vessel_dataset`: tables and masks of finished eyes.
 
-Fifteen build the beds of a field. They stand on each other in this order, and none imports one below it (`tests/test_retina_bed_modules.py` reads the imports):
+Sixteen build the beds of a field. They stand on each other in this order, and none imports one below it (`tests/test_retina_bed_modules.py` reads the imports):
 
 - `doors.py`: what the numbers of a rule may be.
 - `tissue.py`: random numbers that are fixed in the tissue of an eye: hashes, jittered lattices, smooth noise, and `STREAMS`, a number for every use.
@@ -71,13 +71,14 @@ Fifteen build the beds of a field. They stand on each other in this order, and n
 - `bed_params.py`: the parameters of the beds, `PARAMS`.
 - `beds.py`: the growth of one bed in a plane.
 - `side_trees.py`: the branches by which drawn vessels go on down to capillaries, grown once for an eye.
-- `crowns.py`: small venule trees at the feet of the collecting venules, by which a deep bed in lines drains.
+- `crowns.py`: small venule trees at the feet of the collecting venules of a deep bed in lines.
+- `drains.py`: how much of such a bed drains through each of its vessels, which widens it.
 - `lines.py`: a bed laid in lines, fine vessels at an even distance.
 - `wiring.py`: the plan of an eye: what a network draws of the node table, by one of three rules, and which beds the end of a vessel feeds or drains.
 - `fields.py`: what the beds read of an eye in one box.
 - `nerve_fibre.py`: the bed of the nerve fibre layer, behind an interface through which it can be exchanged.
 - `places.py`: where the vessels of the plan meet the beds, and the removal of dead branches.
-- `capillaries.py`: one field: `network(state, nodes, centre, side, params)`. It alone imports `side_trees`, `crowns` and `lines`. It reads their parameters, `wiring.py` those of the drawn vessels, `fields.py` and `places.py` none.
+- `capillaries.py`: one field: `network(state, nodes, centre, side, params)`. It alone imports `side_trees`, `crowns`, `drains` and `lines`. It reads their parameters, `wiring.py` those of the drawn vessels; `fields.py` and `places.py` none.
 
 **`octa/`, the instrument**, imports no Vivarium, and of `retina/` the exchange format alone, but for `dataset.py`:
 
@@ -134,9 +135,9 @@ Fifteen build the beds of a field. They stand on each other in this order, and n
 - *A whole network.* A field is a network that `interchange.validate` takes. In the field proper no vessel but a drawn one ends blind, and none lies on no way from a drawn artery to a drawn vein: tests hold that on the fields of one eye, and no rule promises it of every field (12.9, 12.11).
 - *The pattern of the grown beds is the prototype's*, and the reference test is its judge (12.13).
 - *Arithmetic is part of a pattern.* Growth turns a last digit into another course of a few capillaries. Where a number is saved or enters growth its operations keep their order, which tests hold bit for bit. The bed of a seed is the same on one machine with one set of libraries, and no document promises more; elsewhere a field with side trees can differ in whole branches.
-- *Side trees* (12.15). `side_trees` stays 0 in `bed_params.PARAMS`. With 1 a field needs `stems` 1, takes the layer model of `layers.SIDE_TREE_LAYERS` unless layers are given, and keeps the forest of the eye with its plan. A number of the intermediate bed without a `middle_line_*` is the `deep_line_*`, and one of the deep bed without that the `line_*`. The halo holds what a crown, a corner and a line's lumen read (`check_parameters`), and a field is told the feet beyond it (12.11). A map of the tissue moves its drawn vessels off the node table (`wiring.Meander`), and branches draw corners into them: devices, no findings. One eye is one retina: a data set holds all networks of an eye with side trees or all without.
+- *Side trees* (12.15). `side_trees` stays 0 in `bed_params.PARAMS`. With 1 a field needs `stems` 1, takes the layer model of `layers.SIDE_TREE_LAYERS` unless layers are given, and keeps the forest of the eye with its plan. A number of the intermediate bed without a `middle_line_*` is the `deep_line_*`, and one of the deep bed without that the `line_*`. The halo holds what a crown, a corner and a lumen read (`check_parameters`), and a field is told the feet beyond it (12.11). A map of the tissue moves its drawn vessels off the node table (`wiring.Meander`), and branches draw corners into them: devices, no findings. One eye is one retina: a data set holds all networks of an eye with side trees or all without.
 - *The flow is a diagnostic of a build, not the blood of an eye* (12.12). No vessel, lumen or label follows from it, and no picture is made with its speeds: whatever builds networks for pictures leaves `flow` False.
-- *Which numbers were read on which beds.* The measurements of the beds (`docs/validation.md`, 3.9), the first measurement of rendered pictures (7.8) and the counts of the truth in depth (`docs/model.md`, 13.7) are of fields without side trees; the choice of the side trees and of `plex_3mm_matched` (7.9) is of fields with them. No document gives a number of the one for the other.
+- *Which numbers were read on which beds.* The measurements of the beds (`docs/validation.md`, 3.9), the first measurement of rendered pictures (7.8) and the counts of the truth in depth (`docs/model.md`, 13.7) are of fields without side trees; the choice of the side trees and of `plex_3mm_matched` (7.9) and the later measurement (7.10) are of fields with them. No document gives a number of the one for the other.
 
 **The instrument** (`docs/model.md`, 13).
 
@@ -169,7 +170,7 @@ Fifteen build the beds of a field. They stand on each other in this order, and n
 
 ## How it is validated, and what is not to be done
 
-What is validated how (`docs/validation.md`, 3, 3.9, 4, 7.3, 7.5, 7.8 and 7.9): the eyes by two scorecards, of anatomy and of their drawings (`vnv_report`), and by blind panels, the arbiter; the beds without side trees by quantities read on networks, each with its source or marked as without one (`vnv_capillary_report`), and by the reference test; the instrument by a bench of straight vessels against published numbers and by tests of every module and of what one hands another; pictures of the beds by two readings outside the package, against the scans of a public set and against published pictures.
+What is validated how (`docs/validation.md`, 3, 3.9, 4, 7.3, 7.5, 7.8 to 7.10): the eyes by two scorecards, of anatomy and of their drawings (`vnv_report`), and by blind panels, the arbiter; the beds without side trees by quantities read on networks, each with its source or marked as without one (`vnv_capillary_report`), and by the reference test; the instrument by a bench of straight vessels against published numbers and by tests of every module and of what one hands another; pictures of the beds by three readings outside the package, against the scans of a public set (two) and against published pictures.
 
 - **No composite score**, no sum of rows and no count of rows that are met, for eyes, beds or pictures. Numbers are diagnostics: a model tuned to them has been fitted to them, which happened twice (`docs/validation.md`, 5). Realism is judged by blind readers, and who they were is said each time.
 - A target is measured on the model by the definition by which it was measured on real data. The measures of an OCTA picture are never told whether a picture is real or rendered, and their constants are definitions: whoever changes one, or a library that moves `REFERENCE_NUMBERS`, measures the real pictures again. A statistic has to reject the negative controls and accept a real eye that was left out.

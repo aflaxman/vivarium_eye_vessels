@@ -193,7 +193,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (79
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (419 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (427 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table, and the side trees, the
   crowns and the lines of the other kind of field). The growth of the eye reads neither; they take
   effect where ``vessel_network_observer.capillary_fields`` lists a field.
@@ -290,19 +290,20 @@ What a field is, and what it is not:
   and the largest that was built so far has 12 mm, at the fovea (1,256,253 nodes, in a minute
   and 1.5 GB).
 
-The modules, all in ``vivarium_eye_vessels.retina``: ``tissue`` (random numbers that are fixed in
-the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avascular zone of its
-capillaries, where each bed lies and how much of it is asked for, and the depth of a drawn
-vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the pressures of
-a network), ``interchange`` (the files of a network and the rules that make a network of them),
-``bed_params`` (the 419 parameters of the beds), ``wiring`` (what a field draws of the node table,
-and which beds the end of a tree feeds or drains), ``fields`` (what the beds read of an eye in one
-box), ``beds`` (the growth of one bed), ``side_trees`` (the side trees of the drawn vessels of an
-eye), ``crowns`` (the small venule trees by which a deep bed in lines drains), ``lines`` (a bed in
+The modules, all in ``vivarium_eye_vessels.retina``: ``tissue`` (random numbers that are fixed
+in the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avascular zone of
+its capillaries, where each bed lies and how much of it is asked for, and the depth of a drawn
+vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the pressures
+of a network), ``interchange`` (the files of a network and the rules that make a network of
+them), ``bed_params`` (the 427 parameters of the beds), ``wiring`` (what a field draws of the
+node table, and which beds the end of a tree feeds or drains), ``fields`` (what the beds read of
+an eye in one box), ``beds`` (the growth of one bed), ``side_trees`` (the side trees of the
+drawn vessels of an eye), ``crowns`` (the small venule trees by which a deep bed in lines
+drains), ``drains`` (how much of a bed drains through each of its pieces), ``lines`` (a bed in
 lines), ``places`` (where the beds meet the trees), ``nerve_fibre`` (the bed of the nerve fibre
 layer, behind an interface through which it can be exchanged) and ``capillaries`` (one field).
-``vnv.capillary_anatomy`` measures a network: 72 quantities, 24 of which name the source of their
-value.
+``vnv.capillary_anatomy`` measures a network: 72 quantities, 24 of which name the source of
+their value.
 
 The layers of an eye do not need the eye to be grown:
 
@@ -340,29 +341,29 @@ truth in depth, in the directory ``scans``. The numbers of that preset and those
 trees were chosen together, outside the package, so that pictures of the superficial and of the
 deep slab come near to published ones of a PLEX Elite 9000, five of the superficial and four of
 the deep slab. Readers that were AI vision models, not graders and not ophthalmologists, said of
-pictures side by side which are real, in the last tests of nine eyes whose dark middle is as
-large in the deep slab as in those pictures, as about one eye in five has it. A single picture
-of the model among the four published ones was held the least real by 4 of 16 readers in the
-superficial slab and by 4 of 16 in the deep one, whose pictures were of the eyes of before with
-the superficial vessels of an earlier version, where chance gives 3.2. Four pictures of the
-superficial slab beside the four were named rightly, and the four as well, in 36 of 64 calls,
-where guessing gives 32; eight of an earlier version had been told from them nearly every time.
-Of the deep slab nobody has seen several of the present numbers beside such pictures. No reader
-has seen other fields (`docs/validation.md <docs/validation.md>`__, section 7.9). Of the other
-presets, one was measured against the scans of a public set as it stands (section 7.8 there),
-and none is fitted; no rule of a label is calibrated. No command and no test of the package
-repeats either comparison. What is there, in ``vivarium_eye_vessels.octa`` and
+pictures side by side which are real, in the last tests of one scan each of nine eyes on which
+the numbers were not chosen, without a blink, a shadow, a defocus or a tilt. The eyes were
+picked so that the dark middle is as large in the deep slab as in those pictures, as about one
+eye in five has it. They called 21 of 32 pictures of the model real and 16 of 32 published ones
+in the superficial slab, and 20 and 16 of 32 in the deep one: they did not know which kind is
+the real one. They told the two kinds apart all the same, as often under the wrong names as
+under the right ones: by 0.70 and 0.77 on a scale on which readers who guess give about 0.35 and
+a sorting without a miss gives 1. No reader has seen other fields (`docs/validation.md
+<docs/validation.md>`__, section 7.9). That preset and one of the others were measured as they
+stand against the scans of a public set (sections 7.8 and 7.10 there); none of the others is
+fitted, and no rule of a label is calibrated. No command and no test of the package repeats one
+of these comparisons. What is there, in ``vivarium_eye_vessels.octa`` and
 ``vivarium_eye_vessels.vnv``:
 
 - ``octa.presets``: seven presets, each a device as numbers with the source of every number
   (``EVIDENCE``): AngioVue, Triton and PLEX Elite, each at 3 and at 6 mm, and
-  ``plex_3mm_matched``, the PLEX Elite at 3 mm with 48 numbers set anew outside the package,
-  most of them by searches against published pictures, and with sixteen rules of the chain on
-  that are off in the others, among them a drift of the eye from one line of a scan to the next and
-  a deep slab whose vessels are dimmer where the scan shows a vessel above them
-  (`docs/model.md <docs/model.md>`__, sections 13.3 and 13.5). **No preset is fitted on a set
-  of scans**: the numbers are published values, assumptions and start values. Three of the
-  seven carry a notice of their own (`Licences`_).
+  ``plex_3mm_matched``, the PLEX Elite at 3 mm with 51 numbers set anew outside the package,
+  most of them by searches against published pictures, and with eighteen rules of the chain on
+  that are off in the others, among them a drift of the eye from one line of a scan to the next
+  and a deep slab whose vessels are dimmer where the scan shows a vessel above them
+  (`docs/model.md <docs/model.md>`__, sections 13.3 and 13.5). **No preset is fitted on a set of
+  scans**: the numbers are published values, assumptions and start values. Three of the seven
+  carry a notice of their own (`Licences`_).
 - ``octa.surfaces`` and ``octa.scene``: the surfaces between the layers of a retina, and the
   scene of a network for a preset: its A-scans, the lumen of every vessel in depth cells of
   5 um, the slabs that the device cuts, and the share of its full signal that each vessel gives
@@ -460,8 +461,8 @@ An eye that the command grows is scanned without a solved flow, so that every ve
 full signal, and ``--flow`` is for networks that are given. The data set says which of its
 scenes have a network with side trees, in the column ``side_trees`` of its scans and in its
 README, with what is known of such networks and of pictures of them. One eye (``octa_dataset
-scans --eyes 12``) took 160 seconds, 129 of them for its network, and 0.7 GB on a four-core
-machine that other jobs shared, and wrote 18.2 MB.
+scans --eyes 12``) took 169 seconds, 132 of them for its network, and 0.7 GB on a four-core
+machine that other jobs shared, and wrote 18.3 MB.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
 what it assumes, and `docs/validation.md <docs/validation.md>`__, section 7, how it is tested.
@@ -554,23 +555,22 @@ called 31 and 34 of 36 real. The evidence, with every number that was missed, is
 No human grader has judged the capillary beds. The beds **with side trees** were chosen against
 published OCT angiograms, five of the superficial and four of the deep slab, and what AI vision
 models said of their pictures is told above (`An OCTA instrument: what is there`_). What readers
-name against a deep picture is that its lines have one width and one brightness out to the
-corners, the grain of its dark middle, which lies evenly up to the rim, a black ground between
-the lines, and places where vessels gather like a star. Against a superficial one they name a
-nearly round, smooth rim of the dark middle (most of them saw versions before this one, whose
-rim has corners), a fine net that is equally fine and bright everywhere, in strokes side by
-side, and vessels of middle width that keep one width, close loops and meet by fours and fives
-in one point, of which the last is not borne out by a count. The capillaries of one bed, the
-intermediate one, are thinner than those of the others, for the sake of the pictures. Beds
-**without side trees** were measured on networks: fields of eight eyes of before the vessels
-swept in, row by row, and some rows read outside their tolerance. A field draws fewer arterioles
-and venules than graders label on angiograms (2.7 mm of labelled vessel per mm^2 where the
-graders of ROSE-O drew 4.4, and 8 crossings of an artery and a vein where 17 are marked), the
-meshes are less closed than measured, lumens run through each other in places, the bed of the
-nerve fibre layer is a first rule of long parallel capillaries, and the blood that can be solved
-for a field is not the blood of an eye. `docs/model.md <docs/model.md>`__, section 10, lists the
-differences of both, and `docs/validation.md <docs/validation.md>`__, sections 3.9 and 7.8, has
-every row.
+name against a deep picture is that its vessels are short, kinked pieces without an order among
+neighbours, that they gather in compact knots close about the dark middle and stop at its rim at
+full brightness, and that the grain of that middle is as strong at the rim. Against a
+superficial one they name larger vessels that come in at even distances from three or four
+sides, a fine net of short separate strokes, and a broken rim of the dark middle with straight
+sides, though as many took its branches of every width and its uneven meshes for the marks of a
+real scan. The capillaries of one bed, the intermediate one, are thinner than those of the
+superficial bed, for the sake of the pictures. Beds **without side trees** were measured on
+networks: fields of eight eyes of before the vessels swept in, row by row, and some rows read
+outside their tolerance. A field draws fewer arterioles and venules than graders label on
+angiograms (2.7 mm of labelled vessel per mm^2 where the graders of ROSE-O drew 4.4, and 8
+crossings of an artery and a vein where 17 are marked), the meshes are less closed than
+measured, lumens run through each other in places, the bed of the nerve fibre layer is a first
+rule of long parallel capillaries, and the blood that can be solved for a field is not the blood
+of an eye. `docs/model.md <docs/model.md>`__, section 10, lists the differences of both, and
+`docs/validation.md <docs/validation.md>`__, sections 3.9, 7.8 and 7.10, has every row.
 
 Data of real eyes and their terms
 ---------------------------------
@@ -679,7 +679,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5830
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5910
 tests are skipped and the others pass. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field

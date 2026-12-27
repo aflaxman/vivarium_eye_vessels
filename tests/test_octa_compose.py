@@ -61,6 +61,7 @@ from vivarium_eye_vessels.octa.compose import (
     composed,
     flow_factor,
     grey_of_removal,
+    haze_of_removal,
     lost_to_removal,
     noise_gain,
     reflectance,
@@ -1654,6 +1655,28 @@ def test_what_the_removal_takes_and_leaves_goes_in_proportion_number_by_number()
     assert np.array_equal(grey_of_removal(of_every_size, 0.37, 1.7), 0.37 * over_the_unit)
     for made in (lost_to_removal, grey_of_removal):
         assert made(np.array([1e-300]), 1e-30, 1.0).tolist() == [0.0]
+
+
+def test_the_haze_about_the_vessels_above_number_by_number() -> None:
+    """The haze is a level times the mean, under a Gaussian of the reach, of what a scan shows
+    of the vessels above in units of V, held at 1: over an even half of a unit a level of 0.4
+    gives 0.2, over three units 0.4; about one A-scan with a vessel it is the Gaussian of the
+    reach about that. The value at the edge goes on beyond it. A level of 0 gives none, and a
+    reach over more than 256 A-scans is refused by its name. No argument is changed."""
+    for shown, level in ((1.0, 0.2), (6.0, 0.4)):
+        haze = haze_of_removal(np.full((30, 40), shown), (0.4, 40.0), 2.0, 10.0)
+        assert haze == pytest.approx(np.full((30, 40), level))
+    one = np.zeros((41, 41))
+    one[20, 20] = 7.0
+    found = haze_of_removal(one, (0.5, 30.0), 3.5, 10.0)
+    away = np.exp(-0.5 * (np.arange(-20, 21) / 3.0) ** 2) * (np.abs(np.arange(-20, 21)) <= 12)
+    bell = away / away.sum()
+    assert found == pytest.approx(0.5 * np.outer(bell, bell), rel=1e-12, abs=1e-300)
+    assert found[0, 0] == 0.0 and one.sum() == 7.0 and found[20, 23] == found[23, 20] > 0.0
+    assert not haze_of_removal(one, (0.0, 30.0), 3.5, 10.0).any()
+    assert haze_of_removal(one, (0.0, 0.0), 3.5, 10.0).shape == one.shape
+    with pytest.raises(ValueError, match=r"leaves \(removal_haze\) is 300 A-scans"):
+        haze_of_removal(one, (1.0, 3000.0), 1.0, 10.0)
 
 
 def test_by_what_the_noise_beside_flow_is_the_stronger_number_by_number() -> None:

@@ -21,7 +21,7 @@ that retina. The package has no Vivarium dependency.
   which a lumen has its looks (``LOOKS_RULES``), a speckle that is correlated along
   depth, a tail whose weight rises with the calibre and a static noise that grows with
   the tissue. Every preset keeps the forms with which its numbers were set, and no form
-  is changed alone. Sixteen more forms are off unless a preset has them, and only
+  is changed alone. Eighteen more forms are off unless a preset has them, and only
   ``plex_3mm_matched`` has: a static noise that comes in clusters (``clusters`` of a zone of
   the noise), one that a row has in part in common (``rows``), one that is fainter where
   the zone holds more tissue (``thin_power``), one whose grain is drawn out into short
@@ -31,15 +31,17 @@ that retina. The package has no Vivarium dependency.
   (``removal_grey``), and a fainter one where the slab shows little flow of its own
   (``removal_near``), a level that the removal takes from the noise of the slab, which it
   leaves the rougher (``removal_noise``), a noise that is the stronger where the slab shows
-  more flow about the place (``noise_beside_flow``), a background of its own that such a
+  more flow about the place (``noise_beside_flow``), a speckle of its own of a slab below the
+  first (``speckle_below``), a background of its own that such a
   slab loses in the place of the local one of the display (``removal_background``), a
-  soft grey of such a slab about the feet of the venules that rise from it
+  soft grey of such a slab about the vessels that lie above it (``removal_haze``) and one
+  about the feet of the venules that rise from it
   (``foot_grey``), a local background of the picture held at a level
   (``background_most`` of a ``Display``), a second background over a wider reach
   (``background_wide``), the gaps of thin vessels in which no red cell passed (a record
   ``Gaps``) and a drift of the eye, which lays every B-scan a little aside of the one
   before it (``drift_um``, ``drift_even`` and ``drift_back`` of a ``Motion``). A form of
-  these sixteen that is off leaves every array as it is, and has no evidence. ``FORMS`` is
+  these eighteen that is off leaves every array as it is, and has no evidence. ``FORMS`` is
   the one list of the forms, with what each is and the value with which it is off, and
   ``forms_of(preset)`` gives those of a preset. ``looks_gain`` is the expected largest
   of some looks and ``plateau_gain(preset, speckle)`` the unit V of a picture.
@@ -144,13 +146,13 @@ that retina. The package has no Vivarium dependency.
   every cell the speckle of the largest of its looks (``speckle_normals``,
   ``largest_look``), projects every slab (``project``) and, a second time, the cells
   above a slab for the tail that the vessels above leave in it (and once more, under a
-  preset with ``removal_loss``, ``removal_grey`` or ``removal_noise``, for what the slab
-  loses with that tail, for the grey that is left there and for what is left of its noise),
-  dims the B-scans of dark lines and takes
-  those of a blink away, merges the volumes and smooths them (``merged``), composes
-  every slab of its flow, its tail and its static noise, raises the bright lines, and
-  displays and exports the pictures (``processed``, which lays the grey of a
-  ``foot_grey`` on, ``white_of_shot``, ``grey_levels``, ``exported``). It returns a
+  preset with ``removal_loss``, ``removal_grey``, ``removal_haze`` or ``removal_noise``, for
+  what the slab loses with that tail, for the greys that are left there and for what is left
+  of its noise), dims the B-scans of dark lines and takes those of a blink away, merges the
+  volumes and smooths them (``merged``), composes every slab of its flow, its tail and its
+  static noise, raises the bright lines, and displays and exports the pictures
+  (``processed``, which lays the haze of the removal and the grey of a ``foot_grey`` on,
+  ``white_of_shot``, ``grey_levels``, ``exported``). It returns a
   ``Shot``: the exported picture of every slab that was asked for, the same before the
   display curve in units of V, the noise-free signal, for a slab from which the device
   removes projections the picture before the removal, and a record of what acted where,

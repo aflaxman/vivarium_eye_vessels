@@ -3,8 +3,8 @@ venule.
 
 In pictures of the deep bed capillaries run together at points, from all sides or from one,
 and a venule goes up from there. Such a point is the *foot* of a collecting venule, and what
-gathers there is its *crown*: arms that leave the foot, fork and end, and in some crowns a
-wider *trunk* with arms at its side and at its end. The lines of the bed
+gathers there is its *crown*: arms that leave the foot, fork and end, and in a share of the
+crowns, by default in all, a *trunk* with arms at its side and at its end. The lines of the bed
 (:mod:`~vivarium_eye_vessels.retina.lines`) stand on the crowns as those of the superficial
 bed stand on the side trees.
 
@@ -18,8 +18,8 @@ places that says where a branch may stand, the capillary lumen and the numbers o
 before it runs. It bends a little one way, strays from step to step and turns away from the
 foot.
 
-1. *Strength.* Every crown has one, a number about 1: a strong crown has more, longer and
-   wider arms.
+1. *Strength.* Every crown has one, a number about 1: a strong crown has more and longer
+   arms, and wider ones where a branch is wider for what hangs on it.
 2. *Trunk.* A share of the crowns has one. It leaves the foot and runs before every arm.
 3. *Arms.* They leave the foot on all sides, or, in a share of the crowns, on one side alone.
    Every fourth node of a trunk sends one to one of its sides, and its end sends three. The
@@ -27,8 +27,9 @@ foot.
 4. *Forks.* An arm of 0.09 mm and more forks on its way. The branch that leaves it there and
    the rest of the arm fork once more in a share of the cases, and so does what leaves these.
 5. *Lumens.* A branch has the lumen of an end where it ends and is the wider the more of the
-   crown hangs on it. A trunk has a lumen of its own at the least. No piece is wider than a
-   bound for all crowns.
+   crown hangs on it, by default by nothing: what gathers in a field is made wider there by
+   what of the whole bed drains through it. A trunk has a lumen of its own at the least. No
+   piece is wider than a bound for all crowns.
 
 A branch keeps ``clear`` of every other branch of its crown, but for a stretch at its
 beginning (``free``), and crosses none there either; nor does it cross itself. Where the next
@@ -40,9 +41,10 @@ strength multiplies the number of the arms by its root, by 1.3 at the most, and 
 planned with fewer than 3; the length of an arm by its root, by 1.4 at the most; the length of
 a trunk by itself, by 1.5 at the most; what a trunk is wider than one capillary lumen by itself,
 by 1.4 at the most; and what a branch is wider where the crown hangs on it by itself, by 1.6 at
-the most. So a weak crown has a thinner and a shorter trunk and fewer arms than the least that
-the rule names, and a strong one can have more than the most. The bound on the lumens is no
-number of a crown of strength 1: it holds whatever the strength.
+the most. So a weak crown has a shorter trunk, which is thinner as well where trunks are wider
+than a capillary, and fewer arms than the least that the rule names, and a strong one can have
+more than the most. A trunk that is no wider than one capillary lumen is as wide in every crown.
+The bound on the lumens is no number of a crown of strength 1: it holds whatever the strength.
 
 **One crown by itself.** What grows about a foot follows from its name, from the places of the
 feet about it, from ``allowed`` and from the numbers of the rule, and from no branch of
@@ -155,7 +157,7 @@ class Rule:
     """
 
     # --- the arms
-    arms: tuple[int, int] = (7, 10)  # how many leave a foot at strength 1, whole numbers
+    arms: tuple[int, int] = (9, 13)  # how many leave a foot at strength 1, whole numbers
     fans: float = 0.9  # share of the crowns that have them on one side alone
     long: float = 0.32  # the length of an arm, in the middle of all
     spread: float = 0.35  # of the logarithm of that length
@@ -163,8 +165,8 @@ class Rule:
     shortest: float = 0.045  # and one that would be shorter is none
     unequal: float = 0.45  # spread of the logarithm of the strength of a crown
     # --- the trunk
-    trunks: float = 0.3  # share of the crowns that have one
-    trunk: tuple[float, float] = (0.0811, 0.26)  # its length at strength 1
+    trunks: float = 1.0  # share of the crowns that have one
+    trunk: tuple[float, float] = (0.12, 0.35)  # its length at strength 1
     # --- how a branch runs
     clear: float = 0.024  # what it keeps from another crown, and 0.8 of it from a branch
     free: float = 0.05  # from its beginning, as far as which it does not
@@ -176,11 +178,11 @@ class Rule:
     fork_deg: tuple[float, float] = (18.0, 34.0)  # and by this angle
     fork_again: float = 0.85  # share of the branches beyond a fork that do
     # --- lumens, in capillary lumens
-    lumen: float = 0.86  # a branch at its end,
-    more: float = 0.38  # and so much more where as much of the crown hangs on it
+    lumen: float = 0.77  # a branch at its end,
+    more: float = 0.0  # and so much more where as much of the crown hangs on it
     more_mm: float = 0.50  # as this, in mm;
     more_power: float = 0.60  # where less does, by this power of it
-    trunk_lumen: float = 1.62  # a trunk at strength 1, at the least
+    trunk_lumen: float = 0.77  # a trunk at strength 1, at the least
     widest: float = 1.46  # and no piece of any crown is wider
 
     def __post_init__(self) -> None:
@@ -456,7 +458,8 @@ class _Crown:
             beyond[self.parent[node]] += beyond[node] + STEP
         share = np.minimum(1.0, beyond / rule.more_mm) ** rule.more_power
         out = rule.lumen + rule.more * min(_WIDEST_OF_THE_STRONG, strong) * share
-        wide = 1.0 + (rule.trunk_lumen - 1.0) * min(_WIDEST_TRUNK_OF_THE_STRONG, strong)
+        above = max(rule.trunk_lumen - 1.0, 0.0) * min(_WIDEST_TRUNK_OF_THE_STRONG, strong)
+        wide = min(rule.trunk_lumen, 1.0) + above
         out[trunk] = np.maximum(out[trunk], wide)
         out = np.minimum(out, rule.widest)
         at_the_foot = [node for node in range(1, count) if self.parent[node] == 0]

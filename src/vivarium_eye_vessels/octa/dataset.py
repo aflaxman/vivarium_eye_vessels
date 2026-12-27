@@ -461,6 +461,10 @@ _NUMBERS_OF_SIDE_TREES = (
     "deep_line_",
     "deep_edge_",
     "deep_patch_",
+    "deep_rim_",
+    "deep_sway_",
+    "deep_held_",
+    "deep_drain_",
     "crown_",
     "pathway_lumen",
 )
@@ -583,6 +587,12 @@ _OF_READERS = "four AI vision models put versions of the "
 # The words by which an entry says that a measure of the package read its number on
 # pictures, and in no form of the chain.
 _A_READING = "line_wander of vnv/octa_measures.py"
+# Those by which one says that its number was fitted before the chain was what it is, and those
+# by which one says that it is how far pictures of several articles lie apart: in what, by the
+# name of the number.
+_FITTED_BEFORE = "earlier form of the chain"
+_OF_WHAT_IS_PUBLISHED = "the number is the spread of what is published"
+_LIE_APART_IN = {"display_gain_sd": "brightness", "speckle_sd": "speckle"}
 _ROSE_TERMS = (
     "ROSE-1 is released by its authors on request, for academic research use only. "
     "Numbers that were measured on it are given here with its citation, as its terms "
@@ -593,7 +603,7 @@ _ROSE_TERMS = (
 _KINDS_OF_EVIDENCE = {
     "P": "published",
     "D": "derived",
-    "F": "read from real pictures in an earlier form of the chain and carried over",
+    "F": "fitted on real pictures or read from them",
     "E": "start values of experiments",
     "A": "assumed",
     "R": "read on a raw volume of a research system",
@@ -638,38 +648,31 @@ _SIDE_TREES_KNOWN = "`docs/model.md`, section 12.15,"
 _PICTURES_READ = "`docs/validation.md`, section 7.9,"
 _READ_UNDER = "plex_3mm_matched"
 _BESIDE_PUBLISHED_PICTURES = (
-    f"The numbers of `{_READ_UNDER}` and those of the side trees were chosen together so "
-    "that pictures of 3 mm at the fovea come near published pictures of healthy eyes, five "
+    f"The numbers of `{_READ_UNDER}` and those of the side trees were chosen together "
+    "so that pictures of 3 mm at the fovea come near published pictures of healthy eyes, five "
     "of the superficial and four of the deep slab, from five articles. That likeness is what "
     "they were chosen for, and proves nothing about other pictures. Readers who did not know "
     "which was which said of pictures side by side whether each is published or simulated; "
-    "they were AI vision models, not graders and not ophthalmologists. The last of these "
-    "tests were of nine eyes (nominal scans, resized as the printed pictures were), picked "
-    "so that the dark middle of their deep slab is as large as in those pictures, as about "
-    "one eye in five has it; the camera was set on scans of the eyes that their seeds gave "
-    "before the growth rule was changed. A single picture "
-    "of the model among the four published ones was held the least real of the five by 4 of "
-    "16 readers in the superficial slab and by 4 of 16 in the deep one, where chance gives "
-    "3.2; the deep pictures were of the eyes of before, with the superficial vessels of an "
-    "earlier version. Of four pictures of the superficial slab beside the four, 36 of 64 "
-    "calls were right, where guessing gives 32, though some readers still sorted the two "
-    "kinds; eight of an earlier version had been told from the four nearly every time. Of "
-    "the deep slab nobody has seen several of the present numbers beside such pictures. "
-    "Asked how the finest vessels of a superficial picture look, from 1, a web, to 7, small arteries and "
-    "veins, nine other readers gave 4.8 to pictures of the model that differ from the "
-    "present ones in the rim of the dark middle and in the way of the larger vessels, and "
-    "5.1 to published pictures; nobody "
-    "was asked this of the present ones. What readers name against a superficial one: a rim "
-    "of the dark middle that is nearly round and smooth (most of them saw versions before "
-    "this one, which has corners there); a fine net that is equally fine and bright "
-    "everywhere, in strokes side by side; vessels of middle width that keep one width, "
-    "close loops and meet by fours and fives in one point; and "
-    "a grain of the dark middle that is as strong at its rim as in its middle. "
-    "Against a deep one: lines of one width and one brightness; a "
-    "smooth rim with the bare ends of lines; places where vessels gather like a star; an "
-    "even grain of the dark middle up to its rim; and a black ground between the lines. This "
-    "says nothing of fields away from the fovea or of fields of 6 mm, and no human grader "
-    "has seen such pictures in a blind test"
+    "they were AI vision models, not graders and not ophthalmologists. In the last two tests "
+    "eight of them for either slab saw four scans of nine eyes on which these numbers were "
+    "not chosen beside the four published pictures. The scans were drawn as this command "
+    "draws them, but without a blink, a shadow, a defocus or a tilt, and were resized as the "
+    "printed pictures were; the eyes were picked so that the dark middle of their deep slab "
+    "would be as large as in those pictures, as about one eye in five has it. The readers "
+    "called 21 of 32 pictures of the model real and 16 of 32 published ones in the "
+    "superficial slab, and 20 and 16 of 32 in the deep one: they did not know which kind is "
+    "the real one. They told the two kinds apart all the same, as often under the wrong names "
+    "as under the right ones. Nominal scans, which all have one contrast and one grain, had "
+    "given the model away: of the deep slab 1 of 32 was called real. What sets a superficial "
+    "picture of the model apart, as these readers name it: larger vessels with uneven "
+    "outlines and a kink where a branch leaves; more branches of middle width; and a rim of "
+    "the dark middle that is broken and has straight sides. What sets a deep one apart: "
+    "vessels in short, kinked pieces without an order among neighbours; places where vessels "
+    "gather as compact knots in a ring close about the dark middle; a rim at which vessels "
+    "stop at full brightness; a grain of the dark middle that is as strong at its rim; and "
+    "smooth grey bands where a vessel above was taken out. This says nothing of fields away "
+    "from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
+    "blind test"
 )
 _SIDE_TREES_ARE = (
     "small arterioles and venules that leave the drawn vessels and branch, grown once "
@@ -5809,7 +5812,7 @@ def _known_of_side_trees(closed: _Closed) -> list[str]:
         f"{_IN_THE_REPOSITORY.capitalize()}, {_SIDE_TREES_KNOWN} says how a field with side "
         "trees is built, what its numbers rest on and what is not known of it. With the "
         "numbers of the model the lines of its intermediate bed are thinner than those of "
-        "the two other beds: that was chosen for the pictures and measured in no retina. A "
+        "the superficial bed: that was chosen for the pictures and measured in no retina. A "
         "lumen that is thinner than the distance of the sample lines of the truth in depth "
         "can pass between them (`pieces_without_a_line` of `scenes.parquet` counts the "
         "pieces that no line meets)."
@@ -5850,7 +5853,8 @@ def _not_measured_with_side_trees(closed: _Closed) -> str:
         return ""
     return (
         f" Those networks had no side trees; {_networks_with_side_trees(closed)} "
-        f"{'has' if with_them == 1 else 'have'} them."
+        f"{'has' if with_them == 1 else 'have'} them. The same rows were read on networks with "
+        "side trees as well (`docs/validation.md`, section 7.10)."
     )
 
 
@@ -6471,8 +6475,9 @@ def _what_the_pictures_are(closed: _Closed) -> list[str]:
             "numbers; `dataset.json` has every number of each and where it comes from. "
             "A scene is an eye, a field of view and a preset. Of every scene the data "
             f"set has {_counted(settings['scans_per_scene'], 'scan')}, each with "
-            "settings of its own: the strength of its signal, its speckle, its noise, a "
-            "defocus, a tilt and what else the columns of `scans.parquet` name. They "
+            "settings of its own: the strength of its signal, its brightness, its speckle, "
+            "its noise, a defocus, a tilt and what else the columns of `scans.parquet` "
+            "name. They "
             f"were drawn for the population `{settings['population']}` at the amount "
             f"{settings['amount']:g} (from 0, the nominal scan without motion, to 1), "
             f"from the seed {settings['seed']} of the data set."
@@ -6605,6 +6610,7 @@ _OF_A_REMOVAL = (
     "removal_noise",
     "removal_background",
     "noise_beside_flow",
+    "removal_haze",
     "foot_grey",
 )
 
@@ -6635,7 +6641,7 @@ def _of_a_zone(form: str, value: Any) -> str:
 
 
 def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
-    """The sixteen forms that are off unless a preset has them, as far as the forms of a
+    """The eighteen forms that are off unless a preset has them, as far as the forms of a
     preset have them on: each with its numbers, in the words of a README."""
     on = []
     zones = ("the inner zone", "the outer zone")
@@ -6659,9 +6665,14 @@ def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
     per_v, sigma_um = forms["noise_beside_flow"]
     if per_v > 0:
         on.append(f"`noise_beside_flow` = {_shown(per_v)} per V over {_shown(sigma_um)} um")
+    if forms["speckle_below"] != 1:
+        on.append(f"`speckle_below` = {_shown(forms['speckle_below'])}")
     share, sigma_um = forms["removal_background"]
     if share > 0:
         on.append(f"`removal_background` = {_shown(share)} over {_shown(sigma_um)} um")
+    level, sigma_um = forms["removal_haze"]
+    if level > 0:
+        on.append(f"`removal_haze` = {_shown(level)} V over {_shown(sigma_um)} um")
     level, sigma_um = forms["foot_grey"]
     if level > 0:
         on.append(f"`foot_grey` = {_shown(level)} V over {_shown(sigma_um)} um")
@@ -6757,7 +6768,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         *_wrapped(f"{said(of_every_preset)}."),
         "",
         *_wrapped(
-            "Sixteen more forms are rules that are off unless a preset has them, the last of "
+            "Eighteen more forms are rules that are off unless a preset has them, the last of "
             f"them, the drift of the eye, with three numbers. {said(OFF_BY_DEFAULT)}."
             + ("" if with_more else " They are off in every preset of this data set.")
         ),
@@ -6782,7 +6793,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             ),
             "",
         ]
-    with_a_loss, with_a_grey, with_near, with_a_noise, with_a_rise, with_feet = (
+    with_a_loss, with_a_grey, with_near, with_a_noise, with_a_rise, with_a_haze, with_feet = (
         [
             name
             for name, of_device in settings["presets"].items()
@@ -6794,6 +6805,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "removal_near",
             "removal_noise",
             "noise_beside_flow",
+            "removal_haze",
             "foot_grey",
         )
     )
@@ -6868,6 +6880,17 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             ),
             "",
         ]
+    if with_a_haze:
+        lines += [
+            *_wrapped(
+                "Such a slab has a soft grey as well about the places at which the scan shows "
+                f"vessels above it (`removal_haze` of {_joined(with_a_haze)}), beside them as "
+                "under them. It stands for the haze that published deep pictures show under a "
+                "bright superficial picture, and says nothing of its cause. It is no vessel, "
+                "and no label marks it. The picture before the removal (`raw/<slab>/`) has none."
+            ),
+            "",
+        ]
     if with_feet:
         lines += [
             *_wrapped(
@@ -6910,28 +6933,40 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "No number of a preset is fitted for this instrument: every one is "
             "published, derived, assumed or a start value, and `dataset.json` has the "
             "entry of each (`presets.<name>.evidence`), which begins with the letter of "
-            "its kind. Where one of the last sixteen forms is off, its numbers have no entry."
+            "its kind. Where one of the last eighteen forms is off, its numbers have no entry."
         ),
         "",
     ]
     for name, of_device in settings["presets"].items():
-        kinds: dict[str, int] = {}
-        for place, entry in PRESET_EVIDENCE[name].items():
-            if place not in of_device["replaced"]:
-                kinds[entry[0]] = kinds.get(entry[0], 0) + 1
+        entries = {
+            place: entry
+            for place, entry in PRESET_EVIDENCE[name].items()
+            if place not in of_device["replaced"]
+        }
+        kinds = {letter: 0 for letter in _KINDS_OF_EVIDENCE}
+        for entry in entries.values():
+            kinds[entry[0]] += 1
         counted = [
             f"{kinds[letter]} {words} ({letter})"
             for letter, words in _KINDS_OF_EVIDENCE.items()
-            if kinds.get(letter)
+            if kinds[letter]
         ]
         text = f"`{name}`: of {sum(kinds.values())} numbers, {', '.join(counted)}."
+        before = sum(
+            entry[0] == "F" and _FITTED_BEFORE in entry for entry in entries.values()
+        )
+        if before:
+            text += (
+                f" {before} of the {kinds['F']} from real pictures "
+                f"{'was' if before == 1 else 'were'} fitted in an earlier form of the chain "
+                "and carried over."
+            )
         found: list[str] = []
         for on_pictures in _SEARCHED:
             of_it = {
                 place: _HELD_BY_IT in entry
-                for place, entry in PRESET_EVIDENCE[name].items()
-                if place not in of_device["replaced"]
-                and f"{_A_SEARCH}, {on_pictures}" in entry
+                for place, entry in entries.items()
+                if f"{_A_SEARCH}, {on_pictures}" in entry
             }
             if of_it:
                 held = [place for place, is_held in of_it.items() if is_held]
@@ -6942,24 +6977,19 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                     f"{on_pictures}"
                     + (f", which held {_joined(held)} where they are" if held else "")
                 )
-        entries = [
-            entry
-            for place, entry in PRESET_EVIDENCE[name].items()
-            if place not in of_device["replaced"]
-        ]
         for words, what in _OF_THE_CAMERA_ALONE.items():
-            of_it_alone = [entry for entry in entries if words in entry]
+            of_it_alone = [entry for entry in entries.values() if words in entry]
             if of_it_alone:
                 found.append(
                     f"{len(of_it_alone)} are of a search over the camera alone, over {what}"
                 )
-        counted = [entry for entry in entries if _BY_ONE_COUNT in entry]
+        counted = [entry for entry in entries.values() if _BY_ONE_COUNT in entry]
         if counted:
             found.append(
                 f"{len(counted)} {'was' if len(counted) == 1 else 'were'} set by one count on "
                 "pictures"
             )
-        of_readers = [entry for entry in entries if _OF_READERS in entry]
+        of_readers = [entry for entry in entries.values() if _OF_READERS in entry]
         if of_readers:
             found.append(
                 f"{len(of_readers)} are of readers, AI vision models that put versions of "
@@ -6972,17 +7002,14 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 f"({_PICTURES_READ.rstrip(',')}). So the numbers belong to those vessels, "
                 "and are no measurement of the device."
             )
-        read = [
-            place
-            for place, entry in PRESET_EVIDENCE[name].items()
-            if place not in of_device["replaced"] and _A_READING in entry
-        ]
+        read = [place for place, entry in entries.items() if _A_READING in entry]
         if read:
             text += (
-                f" Of the numbers read from real pictures {_joined(read)} "
+                f" Of the numbers from real pictures {_joined(read)} "
                 + ("is" if len(read) == 1 else "are")
                 + " of no form of the chain: `line_wander` of `vnv/octa_measures.py` read "
-                "how far the rows of the published pictures lie aside of each other."
+                "how far the rows of the published pictures lie aside of each other, and a "
+                "search over the settings of the camera then set the number."
             )
         if of_device["replaced"]:
             text += (
@@ -6994,10 +7021,39 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 f"`{place}` = {_shown(value)}"
                 for place, value in of_device["randomise"].items()
             )
+            alone = len(of_device["randomise"]) == 1
+            goes = "goes a number" if alone else f"go {len(of_device['randomise'])} numbers"
             text += (
-                " With the preset goes a number of the randomiser, with which its "
-                f"scans were drawn in the place of the randomiser's own: {brought} "
+                f" With the preset {goes} of the randomiser, with which its scans were drawn "
+                f"in the place of the randomiser's own: {brought} "
                 f"(`presets.{name}.randomise` in `dataset.json`)."
+            )
+            if "display.black" in of_device["replaced"] and (
+                "black_shift_sd" in of_device["randomise"]
+            ):
+                text += (
+                    " `black_shift_sd` follows from the black that the package has for the "
+                    "preset, not from the one of this run."
+                )
+        lie_apart = {
+            place: value
+            for place, value, entry in (
+                *((at, of_device["fields"].get(at), entry) for at, entry in entries.items()),
+                *(
+                    (at, value, RANDOMISER_EVIDENCE[name][at])
+                    for at, value in of_device["randomise"].items()
+                ),
+            )
+            if _OF_WHAT_IS_PUBLISHED in entry
+        }
+        if lie_apart:
+            shown = ", ".join(f"`{at}` = {_shown(value)}" for at, value in lie_apart.items())
+            text += (
+                " At the amount 1 its scans lie as far apart in "
+                f"{' and '.join(_LIE_APART_IN[at] for at in lie_apart)} as four published "
+                "pairs of pictures, each of which was held by itself against scans of this "
+                f"preset ({shown}). The pairs are of four articles, and how each was exported "
+                "is not known: scans that one clinic exports in one way lie closer together."
             )
         lines += _wrapped(text, "- ", "  ")
     of_randomiser = sorted(settings["params"].get("randomise", {}))
@@ -7007,8 +7063,16 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             *_wrapped(
                 "The settings of every scan were drawn by the randomiser, and the params "
                 f"of the run replaced {_joined(of_randomiser)} of its numbers: for these "
-                "values there is no evidence (`randomise` in `dataset.json` has every "
-                "number with which the scans were drawn)."
+                "values there is no evidence. `randomise` in `dataset.json` has the numbers of "
+                "the randomiser with these in their place"
+                + (
+                    "; what a preset brings in the place of one stands under "
+                    "`presets.<name>.randomise`"
+                    if any(one["randomise"] for one in settings["presets"].values())
+                    else ""
+                )
+                + ". How far the scans of a preset lie apart in brightness is a number of the "
+                "preset (`display_gain_sd` under `presets.<name>.fields`)."
             ),
         ]
     lines += ["", "A preset of this data set does not claim", ""]

@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 419
+    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 427
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -723,16 +723,16 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
 
 
 def test_fields_with_side_trees_have_the_layers_that_belong_to_them() -> None:
-    """The numbers of the side trees belong to layers of their own, seven parameters of the
+    """The numbers of the side trees belong to layers of their own, eight parameters of the
     layer model that are others than its defaults (``layers.SIDE_TREE_LAYERS``). A
     simulation whose section of the capillary beds asks for side trees has them in force
     without a word in its section of the layers. That section always holds every name, so an
     entry that stands at its default counts as not given, whether a specification writes it
-    or not: one of the seven that is written at its default is that of the side trees. What
+    or not: one of the eight that is written at its default is that of the side trees. What
     the section holds that is no default stands over them, name by name. Without side trees
     the section is in force as it is written."""
     of_side_trees = layers.SIDE_TREE_LAYERS
-    assert len(of_side_trees) == 7
+    assert len(of_side_trees) == 8
     assert not any(of_side_trees[name] == layers.LAYER_PARAMS[name] for name in of_side_trees)
     every_default = configuration_defaults_of(layers.LAYER_PARAMS)
     another = {"sheet_level": 0.4, "rise_dcp": [0, 80, 40]}
@@ -756,7 +756,7 @@ def test_fields_with_side_trees_have_the_layers_that_belong_to_them() -> None:
 
 
 def test_the_log_says_which_layers_the_side_trees_put_in_force() -> None:
-    """The section of the layers keeps its defaults where side trees put seven other numbers in
+    """The section of the layers keeps its defaults where side trees put eight other numbers in
     force, and so does the specification that Vivarium writes beside a run, which is made of
     the configuration. So the component writes into the log, when it is set up, the names and
     the values of those that are in force beside what the section says: one line, and none
@@ -1663,12 +1663,13 @@ def test_the_side_trees_of_an_eye_serve_all_of_its_fields(tmp_path: Path) -> Non
     growth state and the node table of the eye and with a forest that is grown anew. The eye
     has a fine mesh with half axes of 1.8 and 1.6 mm about its fovea, so that its side trees
     are few, and its fields a halo that is just as wide as a side tree reaches, with crowns
-    so small, corners so narrow and lumens shared over so little that it holds what they read.
+    so small, corners so narrow, lumens shared over so little and nothing wider for what
+    drains through it that it holds what they read.
     """
     fields_listed = [0.1, 0.0, 0.4, 0.9, 0.5, 0.3]
     of_beds = {"side_trees": 1, "margin": 0.1, "halo": 0.6, "side_tree_farthest": 0.6}
     of_beds.update(crown_longest=0.18, side_tree_pull_mm=0.1, line_lumen_along=0.1)
-    of_beds.update(deep_line_lumen_along=0.1)
+    of_beds.update(deep_line_lumen_along=0.1, deep_drain_power=0.0)
     sim, vasculature = build(
         plexus_parameters={**COARSE_PLEXUS, "fine_axes": [1.8, 1.6]},
         observer={"output_directory": str(tmp_path), "capillary_fields": fields_listed},

@@ -2485,7 +2485,7 @@ def test_the_single_sheet_lies_as_far_from_its_layer_as_sheet_level_says() -> No
 
 
 def test_the_layers_that_belong_to_side_trees_change_the_beds_on_the_foveal_slope() -> None:
-    """``SIDE_TREE_LAYERS`` are seven parameters that belong to fields with side trees. The
+    """``SIDE_TREE_LAYERS`` are eight parameters that belong to fields with side trees. The
     model never takes them by itself: an eye that is given nothing has the defaults. One of
     them makes the pit oval, and with it the surfaces of the retina, which else are those of
     the defaults; the smooth contour of the avascular zone is that of the defaults in any case,
@@ -2493,12 +2493,13 @@ def test_the_layers_that_belong_to_side_trees_change_the_beds_on_the_foveal_slop
     ganglion cell
     layer up to the edge of the zone and is asked more on the foveal slope; the intermediate
     and the deep bed begin farther from the fovea, where they have filled in to next to
-    nothing and by default have to a quarter, and are asked more nowhere. Beyond the foveal
+    nothing and by default have to a quarter, and are asked more nowhere. The intermediate bed
+    lies some micrometres deeper, and the deep one where it lies by default. Beyond the foveal
     slope the length of every bed is that of the defaults with that pit, and the avascular
     zone and where the superficial bed is those of the defaults with that pit and that
     outline."""
     of_side_trees = layers.SIDE_TREE_LAYERS
-    assert len(of_side_trees) == 7 and set(of_side_trees) < set(layers.LAYER_PARAMS)
+    assert len(of_side_trees) == 8 and set(of_side_trees) < set(layers.LAYER_PARAMS)
     pit = {"pit_oval": of_side_trees["pit_oval"]}
     outline = {**pit, "ring_wobble": of_side_trees["ring_wobble"]}
     for seed in (SEED, 3, 2**63):
@@ -2527,6 +2528,10 @@ def test_the_layers_that_belong_to_side_trees_change_the_beds_on_the_foveal_slop
         assert np.abs(plain.bed_depth(1, x, y) - depth).max() > 0.03
 
         beyond = np.hypot(x, y) >= plain.params["foveal_reach"][1]
+        lower = [model.bed_depth(b, x, y) - plain.bed_depth(b, x, y) for b in (2, 3)]
+        assert not lower[1].any()
+        asked = of_side_trees["icp_depth"][0] - plain.params["icp_depth"][0]
+        assert 0.8 * asked < 1e3 * np.median(lower[0][beyond]) < 1.1 * asked
         for bed in (1, 2, 3):
             was, now = (one.bed_length(bed, x, y) for one in (plain, model))
             assert was[beyond].tobytes() == now[beyond].tobytes()

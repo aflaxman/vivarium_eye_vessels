@@ -12,13 +12,14 @@ drawn vessels (``nerve_fibre``). The order in which the modules stand on each ot
 read from their syntax trees, the module of the places (``places``) and that of a field
 (``capillaries``) among them, and so is what stands apart from all of them: the modules
 that make the eye of a seed, its node table and a dataset import none. The first of them
-(``doors``) knows of nothing: it says what the numbers of a rule may be, for the three rules
+(``doors``) knows of nothing: it says what the numbers of a rule may be, for the four rules
 of a field with side trees. The module of the side trees (``side_trees``), that of the
-crowns (``crowns``) and that of a bed in lines (``lines``) stand in that order between the
-growth of a bed and the plan of an eye, and of the package the module of a field alone
-imports the three: a field is built with side trees and with its three beds in lines, the
-deep one about the crowns, where the parameter ``side_trees`` asks for them, and no other
-module reads one of the three or loads one by its name.
+crowns (``crowns``), that of the drainage of a bed (``drains``) and that of a bed in lines
+(``lines``) stand in that order between the growth of a bed and the plan of an eye, and of
+the package the module of a field alone imports the four: a field is built with side trees
+and with its three beds in lines, the deep one about the crowns and with the lumens that its
+drainage gives it, where the parameter ``side_trees`` asks for them, and no other module
+reads one of the four or loads one by its name.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
@@ -86,6 +87,7 @@ ORDER = (
     "beds",
     "side_trees",
     "crowns",
+    "drains",
     "lines",
     "wiring",
     "fields",
@@ -103,6 +105,7 @@ IMPORTS = {
     "beds": {"tissue"},
     "side_trees": {"doors", "tissue"},
     "crowns": {"doors", "tissue"},
+    "drains": {"doors"},
     "lines": {"doors", "tissue", "beds"},
     "wiring": {"tissue", "layers", "bed_params"},
     "fields": {"tissue", "layers", "bed_params", "wiring"},
@@ -117,6 +120,7 @@ IMPORTS = {
         "beds",
         "side_trees",
         "crowns",
+        "drains",
         "lines",
         "wiring",
         "fields",
@@ -310,6 +314,26 @@ def test_the_crowns_know_of_the_tissue_alone_and_a_field_alone_grows_them() -> N
         full = f"{retina.__name__}.crowns"
         assert (full in from_the_package(source)) == (source == Path(capillaries.__file__))
         assert not strings_with(source, "retina.crowns"), source.name
+
+
+def test_the_drainage_of_a_bed_knows_of_no_tissue_and_a_field_alone_reads_it() -> None:
+    """The module of the drainage is given a bed as a graph and makes no choice: of the
+    package it imports the door of its rule and nothing beside it, and it names no random
+    generator. Of the package the module of a field alone imports it, and no string of a
+    source is the name by which it could be loaded."""
+    assert ORDER.index("doors") < ORDER.index("drains") < ORDER.index("wiring")
+    path = Path(retina.__file__).with_name("drains.py")
+    assert from_the_package(path) == {f"{retina.__name__}.doors.Door"}
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+    names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
+    assert len(names) > 40, "the module of the drainage was not read"
+    assert not names & {"random", "default_rng", "RandomState", "Generator", "SeedSequence"}
+    root = Path(vivarium_eye_vessels.__file__).parent
+    for source in sorted(root.rglob("*.py")):
+        full = f"{retina.__name__}.drains"
+        assert (full in from_the_package(source)) == (source == Path(capillaries.__file__))
+        assert not strings_with(source, "retina.drains"), source.name
 
 
 def test_a_bed_in_lines_knows_of_the_growth_of_a_bed_and_a_field_alone_lays_one() -> None:

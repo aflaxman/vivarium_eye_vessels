@@ -445,7 +445,10 @@ LAYER_PARAMS: dict[str, Any] = dict(
 # second moments) and that of the superficial slab 1.05 times; of nine pictures of the model, on
 # the eyes of before the template of the growth engine leaned (docs/model.md, 4.2), that of the
 # deep slab was so 1.25 times, and 1.09 times without this, and that of the superficial slab 1.13
-# times.
+# times. And the intermediate bed lies some micrometres deeper: with its ups and downs
+# (``middle_level_um`` of the beds) a slab that begins at the deep bed holds it here and there,
+# and shows a second, fainter net between the vessels of that bed. This was chosen by pictures and
+# is no measurement of its depth.
 SIDE_TREE_LAYERS: dict[str, Any] = {
     "pit_oval": 0.09,
     "ring_wobble": (0.045, 0.10, 0.40),
@@ -453,6 +456,7 @@ SIDE_TREE_LAYERS: dict[str, Any] = {
     "rise_svp": (0.69, 60.0, 0.0),
     "rise_icp": (0.0, 90.0, 32.0),
     "icp_blend": (0.0, 30.0),
+    "icp_depth": (5.0, 6.0),
     "rise_dcp": (0.0, 90.0, 40.0),
 }
 

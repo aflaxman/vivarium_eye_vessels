@@ -239,6 +239,7 @@ PUBLIC = {
         "overlap_b",
         "looks_gain",
         "plateau_gain",
+        "speckle_of_slab",
         "preset",
         "digest",
         "rests_on_all_scans",
@@ -319,6 +320,7 @@ PUBLIC = {
         "Composition",
         "lost_to_removal",
         "grey_of_removal",
+        "haze_of_removal",
         "share_of_own_flow",
         "rise_beside_flow",
         "noise_after_removal",
@@ -2195,32 +2197,47 @@ def test_the_acquisition_takes_every_scan_that_the_randomiser_draws(name: str) -
     it is drawn: it replaces no setting and refuses none, on every preset with the
     pattern of its device. So for the nominal scan, for scans of a clinic at the full
     amount and of healthy eyes at half of it, and for a scan with every setting at the
-    end of the range in which the randomiser draws it: the greatest motion that it can
-    draw, with a blink, far out of focus, under a deep shadow. The plan of the motion
-    of a scan is the plan of its seed at its motion and its blinks, and no A-scan is
-    displaced beyond the reach that the beam of the scan leaves it."""
-    shape = parameters(None, PRESETS[name])["motion_shape"]
+    end of the range in which the randomiser draws it, by the spreads of the preset where it
+    has its own: the greatest motion that it can draw, with a blink, far out of focus, under a
+    deep shadow. So too for one whose signal, speckle, noise, tails, black and brightness lie
+    at the other ends. The plan of the motion of a scan is the plan of its seed at its motion
+    and its blinks, and no A-scan is displaced beyond the reach that the beam of the scan
+    leaves it."""
+    device = PRESETS[name]
+    drawn_by = parameters(None, device)
+    shape = drawn_by["motion_shape"]
     greatest = float(stats.gamma.ppf(1.0 - 2.0**-53, shape, scale=1.0 / shape))
     furthest = Acquisition(
-        signal=PARAMS["signal_range"][0],
-        speckle=math.exp(4.0 * PARAMS["speckle_sd"]),
-        background=math.exp(4.0 * PARAMS["background_sd"]),
-        black_shift=4.0 * PARAMS["black_shift_sd"],
-        defocus_um=max(PARAMS["defocus_range_um"][1], PARAMS["defocus_strong_range_um"][1]),
-        tilt=PARAMS["tilt_range"][1],
+        signal=drawn_by["signal_range"][0],
+        display_gain=math.exp(4.0 * device.display_gain_sd),
+        speckle=math.exp(4.0 * drawn_by["speckle_sd"]),
+        background=math.exp(4.0 * drawn_by["background_sd"]),
+        black_shift=4.0 * drawn_by["black_shift_sd"],
+        defocus_um=max(
+            drawn_by["defocus_range_um"][1], drawn_by["defocus_strong_range_um"][1]
+        ),
+        tilt=drawn_by["tilt_range"][1],
         tilt_angle=2.0,
-        vignette=PARAMS["vignette_range"][1],
+        vignette=drawn_by["vignette_range"][1],
         floaters=4,
         blinks=1,
         motion=greatest,
-        tails=1.0 + 4.0 * PARAMS["tails_sd"],
+        tails=1.0 + 4.0 * drawn_by["tails_sd"],
     )
-    device = PRESETS[name]
+    other_ends = Acquisition(
+        signal=drawn_by["signal_range"][1],
+        display_gain=1.0 / furthest.display_gain,
+        speckle=1.0 / furthest.speckle,
+        background=1.0 / furthest.background,
+        black_shift=-furthest.black_shift,
+        tails=max(0.0, 1.0 - 4.0 * drawn_by["tails_sd"]),
+        motion=0.01,
+    )
     nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
     made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
-    scans = [Acquisition(), furthest]
-    scans += [draw(device, seed, 1.0, "clinic") for seed in range(2, 5)]
-    scans += [draw(device, seed, 0.5, "healthy") for seed in range(5, 7)]
+    scans = [Acquisition(), furthest, other_ends]
+    scans += [draw(device, seed, 1.0, "clinic") for seed in range(3, 6)]
+    scans += [draw(device, seed, 0.5, "healthy") for seed in range(6, 8)]
     assert all(scan.motion > 0 for scan in scans) and furthest.motion > 25.0
 
     displaced, records = 0, []

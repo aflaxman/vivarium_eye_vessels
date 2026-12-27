@@ -20,6 +20,7 @@ import pytest
 from vivarium_eye_vessels.retina import (
     bed_params,
     crowns,
+    drains,
     geometry,
     layers,
     lines,
@@ -372,9 +373,9 @@ THE_TABLE = """
     middle_line_lean 1.0
     middle_line_dive_every 0.0
     middle_line_gap 0.0
-    middle_line_lumen 0.84
-    middle_level_um 7.0
-    middle_level_lengths 0.15 0.45
+    middle_line_lumen 0.80
+    middle_level_um 12.0
+    middle_level_lengths 0.2 0.5
     middle_patch_sd 0.1
     middle_patch_lengths 0.4 1.6
     middle_patch_lumens 0.22 1.5
@@ -382,9 +383,9 @@ THE_TABLE = """
 
     deep_line_amount 0.92
     deep_line_uneven 0.12
-    deep_line_edge_between 0.105
-    deep_line_edge_between_mm 0.45
-    deep_line_distance_sd 0.27
+    deep_line_edge_between 0.12
+    deep_line_edge_between_mm 0.6
+    deep_line_distance_sd 0.33
     deep_line_level 0.376
     deep_line_steer 2.78
     deep_line_steer_wall 1.93
@@ -393,23 +394,23 @@ THE_TABLE = """
     deep_line_sight 0.9
     deep_line_lean 1.16
     deep_line_smooth 0.113
-    deep_line_wander_deg 26.0
-    deep_line_wander_lengths 0.20 0.45
+    deep_line_wander_deg 31.0
+    deep_line_wander_lengths 0.15 0.40
     deep_line_wiggle_deg 10.0
-    deep_line_edge_level 0.8
+    deep_line_edge_level 0.4
     deep_line_edge_calm 0.0
     deep_line_around 0.6
     deep_line_around_mm 2.0
-    deep_line_left_out 0.00451
+    deep_line_left_out 0.05
     deep_line_left_out_most 0.0
-    deep_line_gap 0.7
+    deep_line_gap 0.9
     deep_line_join_mm 0.0476
-    deep_line_join_share 0.605
+    deep_line_join_share 0.3
     deep_line_rung_mm 0.0
     deep_line_tip_mm 0.0877
     deep_line_edge_lumen 0.0
     deep_line_edge_lumen_mm 0.085
-    deep_line_lumen 0.94
+    deep_line_lumen 0.80
     deep_line_lumen_sd 0.25
     deep_line_lumen_held 0.45 1.8
     deep_line_lumen_along 0.3
@@ -420,18 +421,27 @@ THE_TABLE = """
     deep_edge_wide 0.13
     deep_edge_rough 0.055
     deep_edge_lengths 0.35 1.19
-    deep_patch_sd 0.101
-    deep_patch_lengths 0.448 1.12
+    deep_patch_sd 0.18
+    deep_patch_lengths 0.3 0.9
+    deep_rim_wider 0.35
+    deep_rim_wider_mm 0.8
+    deep_sway_sd 0.30
+    deep_sway_lengths 0.12 0.40
+    deep_held_um 3.0 12.0
 
-    crown_arms 7 10
+    deep_drain_power 0.10
+    deep_drain_unit 0.1
+    deep_drain_held 0.65 1.6
+
+    crown_arms 9 13
     crown_fans 0.9
     crown_long 0.32
     crown_spread 0.35
     crown_longest 0.48
     crown_shortest 0.045
     crown_unequal 0.45
-    crown_trunks 0.3
-    crown_trunk 0.0811 0.26
+    crown_trunks 1.0
+    crown_trunk 0.12 0.35
     crown_clear 0.024
     crown_free 0.05
     crown_wander_deg 10.0
@@ -441,11 +451,11 @@ THE_TABLE = """
     crown_fork_deg 18.0 34.0
     crown_fork_again 0.85
     crown_widest 1.46
-    crown_lumen 0.86
-    crown_more 0.38
+    crown_lumen 0.77
+    crown_more 0.0
     crown_more_mm 0.5
     crown_more_power 0.6
-    crown_trunk_lumen 1.62
+    crown_trunk_lumen 0.77
     crown_venule 2.08
     pathway_lumen 0.6
 
@@ -493,6 +503,7 @@ OF_THE_DEEPER_BEDS_IN_LINES = """
     middle_level_um middle_level_lengths middle_patch_sd middle_patch_lengths
     middle_patch_lumens middle_edge_farther deep_edge_farther deep_edge_wide deep_edge_rough
     deep_edge_lengths deep_patch_sd deep_patch_lengths
+    deep_rim_wider deep_rim_wider_mm deep_sway_sd deep_sway_lengths deep_held_um
 """.split()
 # The entries that are given in micrometres, where every other length is in mm.
 IN_MICROMETRES = """
@@ -501,7 +512,7 @@ IN_MICROMETRES = """
     side_tree_knee_um side_tree_held_um side_tree_meander_um side_tree_course_um
     side_tree_keep_um side_tree_lost_taper_um side_tree_taper_um side_tree_zone_um
     side_tree_zone_rise_um side_tree_stem_taper_um side_tree_pull_um middle_level_um
-    rpc_spacing_um rpc_full_um cell_free_layer
+    deep_held_um rpc_spacing_um rpc_full_um cell_free_layer
 """.split()
 # Names that an earlier generator of the beds had and that nothing of the pattern reads,
 # or that the rules never open with the values in force: they are not carried.
@@ -571,7 +582,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 419
+    assert len(defaults) == 427
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -644,16 +655,19 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     run: the switch, the 18 numbers of the drawn vessels under side trees, those of the
     rule of the trees, those of the superficial bed in lines with the two by which its lumens
     go up and down from place to place, those in which the intermediate and the deep bed in
-    lines differ from it, those of the crowns, and the share of their lumens that the vessels
-    between the beds have. The three rules know no parameters, and their numbers stand here a
-    second time: every number of ``side_trees.Rule`` under ``side_tree_`` and its name, every number of
-    ``lines.Rule`` under ``line_`` and its name and every number of ``crowns.Rule`` under
-    ``crown_`` and its name, with the defaults of the rules and in their kinds."""
+    lines differ from it, those of the drainage of the deep bed, those of the crowns, and the
+    share of their lumens that the vessels between the beds have. The four rules know no
+    parameters, and their numbers stand here a second time: every number of ``side_trees.Rule``
+    under ``side_tree_`` and its name, every number of ``lines.Rule`` under ``line_`` and its
+    name, every number of ``drains.Rule`` under ``deep_drain_`` and its name and every number
+    of ``crowns.Rule`` under ``crown_`` and its name, with the defaults of the rules and in
+    their kinds."""
     names = list(bed_params.PARAMS)
     first, last = names.index("side_trees"), names.index("rpc_spacing_um")
     part = names[first:last]
     assert names[first - 1] == "collecting_from_terminal"
     prefixes = ("side_tree", "line_", "middle_", "deep_line_", "deep_edge_", "deep_patch_")
+    prefixes += ("deep_rim_", "deep_sway_", "deep_held_", "deep_drain_")
     prefixes += ("superficial_patch_", "crown_", "pathway_lumen")
     assert [name for name in names if name.startswith(prefixes)] == part
     assert part[1:19] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
@@ -662,6 +676,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     for rule, prefix, count in (
         (side_trees.Rule(), "side_tree_", 79),
         (lines.Rule(), "line_", 68),
+        (drains.Rule(), "deep_drain_", 3),
         (crowns.Rule(), "crown_", 23),
     ):
         of_the_rule = {prefix + n: v for n, v in dataclasses.asdict(rule).items()}
@@ -696,7 +711,11 @@ def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_aga
     assert len(found) >= 10
     # what is left of the deeper beds is no number of a line, and one is of the grown bed
     left = [name for name in of_the_beds if name not in found]
-    assert left == ["deep_inlets", "deep_cover", *OF_THE_DEEPER_BEDS_IN_LINES]
+    of_the_drainage = [
+        f"deep_drain_{field.name}" for field in dataclasses.fields(drains.Rule)
+    ]
+    of_the_beds_alone = [*OF_THE_DEEPER_BEDS_IN_LINES, *of_the_drainage]
+    assert left == ["deep_inlets", "deep_cover", *of_the_beds_alone]
 
 
 def test_a_rule_that_differs_between_the_beds_holds_one_value_for_each() -> None:
@@ -717,7 +736,7 @@ def test_what_is_in_micrometres_says_so_in_its_name_but_for_one_entry() -> None:
     without that ending, and the module says which where it says its units: a number
     read as mm that is in micrometres is wrong a thousand times over."""
     by_name = {name for name in bed_params.PARAMS if name.endswith("_um")}
-    assert len(by_name) == 26
+    assert len(by_name) == 27
     without_the_ending = set(IN_MICROMETRES) - by_name
     assert by_name <= set(IN_MICROMETRES) and without_the_ending == {"cell_free_layer"}
     units = " ".join(bed_params.__doc__.split())
@@ -725,7 +744,7 @@ def test_what_is_in_micrometres_says_so_in_its_name_but_for_one_entry() -> None:
     for name in without_the_ending:
         assert f"``{name}`` is in micrometres too" in units, name
 
-    # The comment above an entry gives its unit first: micrometres above these 27 and
+    # The comment above an entry gives its unit first: micrometres above these 28 and
     # above no other entry. (A line that goes on with "um)" closes a bracket.)
     comments = the_comments()
     assert list(comments) == list(bed_params.PARAMS)
@@ -841,7 +860,7 @@ def test_no_number_is_kept_twice() -> None:
         ("line_amount", "1.16"),
         ("line_between", (0.024, None)),
         ("deep_line_lumen", None),
-        ("middle_level_um", [7.0]),
+        ("middle_level_um", [12.0]),
         ("deep_edge_lengths", (0.5, float("inf"))),
         ("crown_venule", "1.6"),
         ("crown_trunk", (True, 0.32)),

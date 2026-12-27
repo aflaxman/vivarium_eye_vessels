@@ -13,10 +13,11 @@ hand.
 The rates, spreads and ranges of the settings stand here a second time as well
 (``NUMBERS``): a change of one is a change of two places. A preset may bring a number
 of them of its own: three bring the shape of the motion (``MOTION_SHAPE``), and
-``plex_3mm_matched`` the spread of the black (``BLACK_SHIFT_SD``). The scans of a preset
-are drawn with its number, and the numbers of a call stand in the place of both. What
-the three presets that carry a notice of their own bring, and the spread of their
-display gain, are read from the file beside the tests of that notice.
+``plex_3mm_matched`` the spread of the black (``BLACK_SHIFT_SD``) and that of the speckle
+(``SPECKLE_SD``). The scans of a preset are drawn with its numbers, and the numbers of a
+call stand in the place of both. What the three presets that carry a notice of their own
+bring, and the spread of their display gain, are read from the file beside the tests of
+that notice.
 The scans of two seeds are held as they are
 (``THE_SCAN_OF_THE_SEED``): a change that is not meant to alter the scans of the seeds
 must leave them.
@@ -68,6 +69,7 @@ A6 = PRESETS["angiovue_6mm_hd"]
 T3 = PRESETS["triton_3mm"]
 P3 = PRESETS["plex_3mm"]
 P6 = PRESETS["plex_6mm"]
+M3 = PRESETS["plex_3mm_matched"]
 
 # The settings of a scan with their values in the nominal scan, in their order.
 NOMINAL = {
@@ -129,7 +131,7 @@ DISPLAY_GAIN_SD = {
     "angiovue_6mm_hd": 0.034,
     "plex_3mm": 0.063,
     "plex_6mm": 0.063,
-    "plex_3mm_matched": 0.063,
+    "plex_3mm_matched": 0.377,
     **{name: held["display_gain_sd"] for name, held in under_notice.NUMBERS.items()},
 }
 # The shape of the motion with which the scans of a preset are drawn: the number that
@@ -143,14 +145,14 @@ MOTION_SHAPE = {
     **dict.fromkeys(under_notice.NAMES, under_notice.MOTION_SHAPE),
 }
 # The spread of the black with which the scans of a preset are drawn, V: that of the
-# randomiser, but for the preset whose white lies below that of its device, which has the
-# same share of its own white, to three digits.
+# randomiser, but for the preset that brings one, with which its own black falls below 0 in
+# one scan of a hundred, to three digits.
 BLACK_SHIFT_SD = {
     **dict.fromkeys(NAMES, 0.01),
-    "plex_3mm_matched": float(
-        f"{0.01 * PRESETS['plex_3mm_matched'].display.white / P3.display.white:.3g}"
-    ),
+    "plex_3mm_matched": float(f"{PRESETS['plex_3mm_matched'].display.black / 2.3263479:.3g}"),
 }
+# And that of the spread of the speckle.
+SPECKLE_SD = {**dict.fromkeys(NAMES, 0.10), "plex_3mm_matched": 0.233}
 # What is drawn for a scan, in this order: the setting, the law, how many numbers.
 DRAWN = (
     ("signal", "normal", 1),
@@ -265,7 +267,7 @@ def scan_by_the_table(
     rate = rates(device, population)
     signal = float(np.clip(NUMBERS["signal_sd"] * drawn["signal"], *NUMBERS["signal_range"]))
     gain = math.exp(DISPLAY_GAIN_SD[device.name] * drawn["display_gain"])
-    speckle = math.exp(NUMBERS["speckle_sd"] * drawn["speckle"])
+    speckle = math.exp(SPECKLE_SD[device.name] * drawn["speckle"])
     background = math.exp(NUMBERS["background_sd"] * drawn["background"])
     defocused, strong, defocus_place = drawn["defocus_um"]
     strong_one = strong < NUMBERS["defocus_strong_share"]
@@ -742,9 +744,14 @@ def test_every_number_is_drawn_whether_it_is_used_or_not(plant: Planting) -> Non
 
 
 def test_what_is_drawn_does_not_depend_on_the_preset() -> None:
-    of_no_device = ("signal", "speckle", "background", "blinks")
+    of_no_device = ("signal", "background", "blinks")
     for seed in range(100):
         scans = {name: draw(PRESETS[name], seed) for name in NAMES}
+        # one normal number is behind the speckle of every device
+        (of_the_speckle,) = {
+            round(math.log(scan.speckle) / SPECKLE_SD[name], 9)
+            for name, scan in scans.items()
+        }
         for name, scan in scans.items():
             for setting in (*of_no_device, "tails", "processing"):
                 assert getattr(scan, setting) == getattr(scans["angiovue_3mm"], setting)
@@ -1333,7 +1340,8 @@ def test_the_planted_factors_and_shifts(plant: Planting) -> None:
             scan = draw(PRESETS[name], 0, amount)
             gain = math.exp(2.0 * spread * amount)
             assert scan.display_gain == pytest.approx(gain, rel=1e-14)
-            assert scan.speckle == pytest.approx(math.exp(-0.10 * amount), rel=1e-14)
+            speckle = math.exp(-SPECKLE_SD[name] * amount)
+            assert scan.speckle == pytest.approx(speckle, rel=1e-14)
             assert scan.background == pytest.approx(math.exp(0.45 * amount), rel=1e-14)
             shift = -2.0 * BLACK_SHIFT_SD[name] * amount
             assert scan.black_shift == pytest.approx(shift, rel=1e-14)
@@ -1492,12 +1500,14 @@ def test_the_numbers_of_the_randomiser_are_those_of_the_table() -> None:
         assert type(PARAMS[name]) is type(value), name
     assert {name: PRESETS[name].display_gain_sd for name in NAMES} == DISPLAY_GAIN_SD
     # what a preset brings is a number of the table: the shape of the motion, or the
-    # spread of the black
+    # spreads of the black and of the speckle
     assert list(presets.RANDOMISER) == NAMES
     for name, brought in presets.RANDOMISER.items():
-        assert len(brought) <= 1 and set(brought) <= {"motion_shape", "black_shift_sd"}, name
+        assert set(brought) <= {"motion_shape", "black_shift_sd", "speckle_sd"}, name
+        assert len(brought) == {"plex_3mm_matched": 2}.get(name, "motion_shape" in brought)
         assert {**PARAMS, **brought}["motion_shape"] == MOTION_SHAPE[name], name
         assert {**PARAMS, **brought}["black_shift_sd"] == BLACK_SHIFT_SD[name], name
+        assert {**PARAMS, **brought}["speckle_sd"] == SPECKLE_SD[name], name
         assert all(type(value) is float for value in brought.values()), name
 
 
@@ -1511,6 +1521,7 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
             **PARAMS,
             "motion_shape": MOTION_SHAPE[name],
             "black_shift_sd": BLACK_SHIFT_SD[name],
+            "speckle_sd": SPECKLE_SD[name],
         }
         assert of_the_preset == parameters({}, device) == parameters(preset=device)
         assert type(of_the_preset["motion_shape"]) is float
@@ -1539,49 +1550,40 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
         parameters({"motion_shape": 0}, T3)
 
 
-def test_the_black_of_a_preset_with_a_lower_white_moves_by_the_same_share_of_it() -> None:
-    """A shift of the black is so many V, and what it is in a picture hangs on the display.
-    ``plex_3mm_matched``, whose white lies far below that of ``plex_3mm``, brings the same
-    share of its white, to three digits, whatever that is. Its entry of evidence has the two
-    whites, what is made of them, and the grey that a place without any signal has in a scan
-    whose black lies two standard deviations low: under either preset, and under this one
-    with the spread of the other."""
-    of_plex, of_matched = (PRESETS[name].display for name in ("plex_3mm", "plex_3mm_matched"))
-    assert of_plex.black == 0.0 <= of_matched.black
-    assert of_matched.white < 0.5 * of_plex.white
-
+def test_the_black_of_the_matched_preset_hardly_ever_falls_below_0() -> None:
+    """A scan whose black lies below 0 has a grey in every place without a signal.
+    ``plex_3mm_matched`` brings a spread with which that happens in one scan of a hundred: its
+    black over 2.33, to three digits, whatever the black is. Its entry of evidence has the
+    black, what is made of it, and in how many scans of a hundred it would be so with the
+    spread of the randomiser. In a scan that is drawn for the preset a place without a signal
+    is black, but for one in a hundred."""
+    display = PRESETS["plex_3mm_matched"].display
     brought = presets.RANDOMISER["plex_3mm_matched"]["black_shift_sd"]
-    by_the_whites = NUMBERS["black_shift_sd"] * of_matched.white / of_plex.white
-    assert brought == float(f"{by_the_whites:.3g}")
+    assert brought == float(f"{display.black / 2.3263479:.3g}") == BLACK_SHIFT_SD[M3.name]
     assert presets._BLACK_SHIFT_SD == NUMBERS["black_shift_sd"]
-
     entry = presets.RANDOMISER_EVIDENCE["plex_3mm_matched"]["black_shift_sd"]
     said = re.match(
-        r"D: derived from the spread of the randomiser, 0\.01 V, .* of the white of this "
-        r"preset, ([\d.]+) V, as it is of the white of plex_3mm, ([\d.]+) V, 0\.01 x ([\d.]+) "
-        r"/ ([\d.]+) = ([\d.]+) V\. .* has the grey (\d+) here and (\d+) under plex_3mm, and "
-        r"with the 0\.01 V it would have (\d+) here",
+        r"D: derived from the black of the display of this preset, ([\d.]+) V: the spread with "
+        r"which it falls below 0 in one scan of a hundred, ([\d.]+) / 2\.33 = ([\d.]+) V\. .* "
+        r"with the 0\.01 V that the randomiser assumes for every device (\d+) scans of a "
+        r"hundred would have none\. Data: ",
         entry,
     )
     assert said
-    low, white, times, over, number, *greys = (float(one) for one in said.groups())
-    assert (low, white, times, over, number) == (
-        of_matched.white,
-        of_plex.white,
-        of_matched.white,
-        of_plex.white,
-        brought,
+    black, over, number, scans = (float(one) for one in said.groups())
+    assert (black, over, number) == (display.black, display.black, brought)
+    share = 0.5 * math.erfc(display.black / 0.01 / math.sqrt(2.0))
+    assert scans == round(100.0 * share)
+
+    shifts = np.array([draw(M3, seed).black_shift for seed in range(4000)])
+    grey = grey_levels(
+        np.zeros(1),
+        display.black + shifts.min(),
+        display.white,
+        display.gamma,
+        display.levels,
     )
-    expected = [
-        int(grey_levels(np.zeros(1), black, display.white, display.gamma, display.levels)[0])
-        for display, black in (
-            (of_matched, of_matched.black - 2.0 * brought),
-            (of_plex, of_plex.black - 0.02),
-            (of_matched, of_matched.black - 0.02),
-        )
-    ]
-    assert greys == expected and expected[2] > 2 * expected[0] > 0
-    assert entry.endswith("lies apart has not been measured.")
+    assert 0.004 < (display.black + shifts < 0.0).mean() < 0.02 and grey[0] > 0
 
 
 def test_parameters_gives_the_numbers_with_others_in_their_place() -> None:

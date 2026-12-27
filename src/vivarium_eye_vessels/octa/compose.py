@@ -200,6 +200,17 @@ it is whole where the slab shows vessels and goes to nothing in the dark middle 
 slab, over which the vessels of the slab above reach farther in: there published pictures
 show no copy of them.
 
+**The haze under the vessels above** (:func:`haze_of_removal`). Under a preset with a
+``removal_haze`` of the level g and the reach s, g above 0, such a slab has a soft grey as
+well about the places at which the scan shows vessels above it: at every A-scan
+
+    V x g x the mean of min(A / V, 1) under a Gaussian of the sigma s,
+
+A being the projection by which the loss goes, times the share that a ``removal_near``
+leaves of the other grey. It is no copy of a vessel: it lies beside one as under it, and
+fills the ground between the capillaries of the slab where the picture above is bright. It
+is laid on when the backgrounds are taken, as the next one is.
+
 **The grey about the feet of rising venules** (:func:`grey_at_feet`). Under a preset with a
 ``foot_grey`` such a slab has a soft grey where the venules that drain the bed rise from it
 (``Slab.feet`` of a scene): with a level g and a reach s, at every A-scan
@@ -826,11 +837,40 @@ def grey_of_removal(above: np.ndarray, grey: float, unit: float) -> np.ndarray:
         return grey * (above / unit)
 
 
+def haze_of_removal(
+    above: np.ndarray, haze: tuple[float, float], unit: float, pitch_um: float
+) -> np.ndarray:
+    """The soft grey that a slab has at every A-scan about the places at which the scan shows
+    vessels above it, in units of V: the level of ``haze`` x the mean of min(``above`` /
+    ``unit``, 1) under a Gaussian of the sigma of ``haze``, which repeats the value at the edge.
+
+    ``above`` and ``unit`` are those of :func:`lost_to_removal`, ``haze`` the ``removal_haze``
+    of the preset, a level in V and a sigma in um, and ``pitch_um`` is the distance between two
+    A-scans. Whoever composes a picture lays it on, times the display gain of the scan, when
+    the display, which has the picture in units of V, has taken its backgrounds, and gives it to
+    nothing else: the slab before the removal has none. A sigma over more than 256 A-scans
+    raises ``ValueError``.
+    """
+    level, sigma_um = haze
+    if level == 0:
+        return np.zeros(np.shape(above))
+    sigma_px = sigma_um / pitch_um
+    if not sigma_px <= _MOST_SIGMA_PX:
+        raise ValueError(
+            f"The reach of the haze that the removal leaves (removal_haze) is {sigma_px:.4g} "
+            f"A-scans; the instrument filters over {_MOST_SIGMA_PX:g} at the most."
+        )
+    with np.errstate(under="ignore"):
+        shown = np.minimum(np.asarray(above, dtype=np.float64) / unit, 1.0)
+        return level * ndimage.gaussian_filter(shown, sigma_px, mode="nearest")
+
+
 def share_of_own_flow(
     flow: np.ndarray, near: tuple[float, float], unit: float, pitch_um: float
 ) -> np.ndarray:
-    """The share of the grey of :func:`grey_of_removal` that a slab has at every A-scan by
-    what it shows of its own flow about the place, 0 to 1.
+    """The share of the grey of :func:`grey_of_removal`, and of the haze of
+    :func:`haze_of_removal`, that a slab has at every A-scan by what it shows of its own flow
+    about the place, 0 to 1.
 
     ``flow`` is the flow of the slab, merged and smoothed, ``near`` the ``removal_near`` of
     the preset, a level in V and a sigma in um, ``unit`` the unit V of the scan and
@@ -912,10 +952,10 @@ def grey_at_feet(scene: Scene, slab: str, shifts: np.ndarray | None = None) -> n
 
     A foot beside the field counts as one in it does. ``shifts`` gives, for a volume whose
     B-scans are displaced, the place at which every A-scan reads, as for
-    :func:`tail_weights`. Whoever composes a picture adds the grey, times the unit, to a slab
-    without its projections once the display has taken its backgrounds, and gives it to
-    nothing else: the slab before the removal has none. ``ValueError`` is raised for a slab
-    that the preset does not have.
+    :func:`tail_weights`. Whoever composes a picture adds the grey, times the display gain of
+    the scan, to a slab without its projections once the display, which has the picture in
+    units of V, has taken its backgrounds, and gives it to nothing else: the slab before the
+    removal has none. ``ValueError`` is raised for a slab that the preset does not have.
     """
     level, sigma_um = scene.preset.foot_grey
     grid, feet = scene.grid, _slab(scene, slab).feet

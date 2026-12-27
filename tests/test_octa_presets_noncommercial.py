@@ -63,7 +63,7 @@ from vivarium_eye_vessels.retina import interchange
 
 # The digest of every preset (``presets.digest``: SHA-256 of its fields): of six as it was
 # before three of them were moved into a module of their own and before a preset could
-# have the sixteen forms that are off in these six, and of the seventh as its numbers were
+# have the eighteen forms that are off in these six, and of the seventh as its numbers were
 # set. A digest changes with any number or form of its preset: whoever means such a change
 # writes the new digest here, and a move of the presets between modules never does.
 DIGESTS = {
@@ -73,7 +73,7 @@ DIGESTS = {
     "triton_6mm": "42576c6a52e79320ee59b4850ab6bd54fb50424a4ba6baf909244c32469e71b1",
     "plex_3mm": "4a4b47effd8f9f0b6101778901b75846707735133e09100ba422d296f787e254",
     "plex_6mm": "56754f220d410f66f1e7219b9644398e7638b586b910afa39421251ce5fbc5dd",
-    "plex_3mm_matched": "65aa05d80dd15329acf01720627d6bfe0cf0e64d3e69bc9616e628ff33c12d2f",
+    "plex_3mm_matched": "bd853b171e893981b6f701e04f89a46019c0a762f0d38915ac178c94a3ae5010",
 }
 # The presets that carry the notice, and the others.
 UNDER_THE_NOTICE = ("angiovue_3mm", "triton_3mm", "triton_6mm")
@@ -102,13 +102,13 @@ NAMING = {
 # randomiser's, with which those of the others are.
 SHAPE_OF_THE_RANDOMISER = 1.0
 # What one of the others brings to the randomiser: the spread of its black, V, which
-# follows from its white and that of plex_3mm and rests on no set.
-OF_THE_WHITES = (
-    presets.PRESETS["plex_3mm_matched"].display.white
-    / presets.PRESETS["plex_3mm"].display.white
-)
+# follows from that black, and that of its speckle, which was read on published pictures.
+ITS_BLACK = presets.PRESETS["plex_3mm_matched"].display.black
 BROUGHT_BY_AN_OTHER = {
-    "plex_3mm_matched": {"black_shift_sd": float(f"{0.01 * OF_THE_WHITES:.3g}")}
+    "plex_3mm_matched": {
+        "black_shift_sd": float(f"{ITS_BLACK / 2.3263479:.3g}"),
+        "speckle_sd": 0.233,
+    }
 }
 # The motion of the scans of four seeds at the rates of the clinic as it was before a
 # preset brought its shape, when every scan was drawn with the shape that the three
@@ -1405,7 +1405,9 @@ def test_a_data_set_says_which_number_of_the_randomiser_its_presets_bring(
             )
             assert (says in forms) == under, name
             for place in ("motion_shape", "background_sd", "black_shift_sd"):
-                assert (f"{name}.randomise.{place}" in places) == under, (name, place)
+                of_published_pictures = place in of_an_other
+                expected = under or of_published_pictures
+                assert (f"{name}.randomise.{place}" in places) == expected, (name, place)
         # the entry of the randomiser holds where a preset of the data set is drawn
         # with the number of the randomiser
         of_the_randomiser = any(name in THE_OTHERS for name in names)

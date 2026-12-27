@@ -593,6 +593,27 @@ def test_a_piece_is_the_wider_the_more_of_the_crown_hangs_on_it() -> None:
     assert 10 < of_trunks < 16 and widest_of_all == pytest.approx(LUMEN * (1.0 + 0.8 * 1.4))
 
 
+@pytest.mark.parametrize("trunk_lumen, above", ((1.8, 0.8), (1.0, 0.0), (0.6, 0.0)))
+def test_the_trunk_of_a_stronger_crown_is_never_the_narrower(
+    trunk_lumen: float, above: float
+) -> None:
+    """A trunk on which nothing hangs that would make it wider has ``trunk_lumen``, and what
+    that has above one capillary lumen follows the strength of the crown up to a bound. Where
+    it has nothing above it, the trunks of all crowns are alike: none is narrower for the
+    strength of its crown."""
+    given = dict(unequal=0.8, trunks=1.0, lumen=0.4, more=0.0, trunk_lumen=trunk_lumen)
+    rule, strengths = numbers(**given), []
+    for number in range(16):
+        grown, strong = alone(number, **given), strength(rule, name_of(number))
+        trunk, _ = trunk_with_its_arms(rule, name_of(number))
+        if trunk.steps * STEP >= rule.shortest:
+            wide = min(1.0, trunk_lumen) + above * min(1.4, strong)
+            found = grown.lumen[1 : trunk.steps + 1]
+            np.testing.assert_allclose(found, LUMEN * wide, rtol=1e-12)
+            strengths.append(strong)
+    assert min(strengths) < 0.8 and max(strengths) > 1.4
+
+
 def test_no_piece_is_wider_than_the_bound_whatever_the_strength() -> None:
     """With ``widest`` every piece, of an arm as of a trunk, and the foot have the lesser of
     that bound and of the lumen that they have without it. The bound moves no node."""

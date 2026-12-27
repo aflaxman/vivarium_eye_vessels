@@ -852,12 +852,13 @@ def test_a_plan_whose_lists_do_not_name_what_its_arrays_hold_gives_a_shot_withou
 
 
 def test_a_filter_that_an_acquisition_does_not_take_is_refused(eye: Tables) -> None:
-    """Two numbers set the width of a filter of the labels: the smoothing of a picture
-    and the width of the beam. The labels take what an acquisition takes, a Gaussian
-    with a sigma of up to 256 pixels of the grid that the acquisition filters, and
-    refuse a wider one by its name before an array is made. The acquisition makes no
-    shot with such a filter, so the shot is one of another scene of the same name, or
-    has a record that was written by hand."""
+    """Two numbers of every preset set the width of a filter of the labels: the smoothing of
+    a picture and the width of the beam. (What some presets have beside them, the reach of a
+    haze and its like, ``tests/test_octa_forms.py`` holds.) The labels take what an
+    acquisition takes, a Gaussian with a sigma of up to 256 pixels of the grid that the
+    acquisition filters, and refuse a wider one by its name before an array is made. The
+    acquisition makes no shot with such a filter, so the shot is one of another scene of the
+    same name, or has a record that was written by hand."""
     like = acquire(build_scene(*eye, FLAT, small()), 1, QUIET, ["deep"])
     for smooth in (256.5, 1e9):
         made = build_scene(*eye, FLAT, small(smooth_px=smooth))

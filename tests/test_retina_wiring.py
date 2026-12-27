@@ -55,16 +55,16 @@ FED_STRAIGHT = 0.21
 # pathways and for its tissue. Flows are mm^3 per second, distances mm. A change that is
 # not meant to alter the eyes leaves it; one that is meant to measures it again.
 THE_PLAN_OF_THE_SEED: dict[str, Any] = dict(
-    pathways=2780,
-    arterial=1382,
-    kinds={"D": 41, "I": 367, "ID": 261, "S": 290, "SD": 207, "SI": 1266, "SID": 348},
-    widened=344,
-    first_names=(4498437872993637605, 3985296551178067580, 3355888456008386483),
-    last_names=(5641644377488668062, 8367911761790912420, 5401667118621594719),
-    first_flow=0.00022664843846894364,
-    largest_flow=0.003895520036184969,
-    last_begin_from_its_terminal=(0.1431808974193478, 0.07040294177924622),
-    mean_begin_from_its_terminal=0.11264017850612294,
+    pathways=2769,
+    arterial=1396,
+    kinds={"D": 43, "I": 352, "ID": 257, "S": 265, "SD": 207, "SI": 1295, "SID": 350},
+    widened=340,
+    first_names=(4498437872993637605, 2751547895560175349, 3355888456008386483),
+    last_names=(5401667118621594719, 4104406548305816838, 2570188332258225276),
+    first_flow=0.00022664843846894358,
+    largest_flow=0.003895520036184968,
+    last_begin_from_its_terminal=(-0.07335082974275942, 0.06001945456857971),
+    mean_begin_from_its_terminal=0.11255356140024562,
     artery_on_top=(True, True, True, False, True, False, False, True),
     course_draws=(
         0.1023943861938843,

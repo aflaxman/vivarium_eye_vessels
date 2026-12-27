@@ -4,9 +4,10 @@ The engine (``vivarium_eye_vessels.retina.plexus`` and ``.geometry``) is used th
 its interface only: ``init_state``, ``step``, ``eye_anatomy``, ``site_demand``, the
 state entries that the package docstring lists, and ``vessel_nodes``. What is asserted
 here has to hold for any version of the engine, so no number below is a property of
-one, but for those of one test: ``test_the_eye_of_a_seed_is_the_eye_it_was`` holds one
+one, but for those of two tests: ``test_the_eye_of_a_seed_is_the_eye_it_was`` holds one
 eye of the engine as it is, so that a change which was not meant to alter the eyes is
-seen to have altered them. A coarse plexus keeps the runs short.
+seen to have altered them, and ``test_earlier_numbers_grow_the_earlier_eye``
+one of the engine with earlier numbers. A coarse plexus keeps the runs short.
 """
 
 import copy
@@ -18,6 +19,7 @@ from typing import Any, Dict, List
 import numpy as np
 import pandas as pd
 import pytest
+from reference import sources
 from scipy.spatial import cKDTree
 
 from vivarium_eye_vessels.retina import (
@@ -44,6 +46,17 @@ THE_EYE_OF_THE_SEED = dict(
     disc=(4.709573974830891, 0.853534360480590),
     cup_center=(4.421513446201420, 0.821511072192223),
     tissue_sites=3359,
+    steps=200,
+    sum_of_parents={ARTERY: 5537470, VEIN: 5542577},
+    arterial_flow_at_the_root=559.068649514220,
+    branch_points=2724,
+    terminals=2769,
+    nodes=40326,
+    vessel_length_mm=2793.13949050,
+)
+# The same with the numbers that the engine had before its template round the fovea leaned and
+# its watersheds moved together (``reference.sources.GROWTH_PARAMETERS``).
+THE_EYE_BEFORE = dict(
     steps=201,
     sum_of_parents={ARTERY: 5567835, VEIN: 5513037},
     arterial_flow_at_the_root=559.068649514220,
@@ -57,9 +70,9 @@ THE_EYE_OF_THE_SEED = dict(
 THE_DEFAULT_EYE_OF_THE_SEED = dict(
     steps=217,
     branch_points=3499,
-    terminals=3533,
-    nodes=60377,
-    vessel_length_mm=3396.98641510,
+    terminals=3536,
+    nodes=60603,
+    vessel_length_mm=3394.31386375,
 )
 # eyes of the coarse plexus in which, when development closes, a venous vessel lies in
 # the plexus edge of an arterial vessel and cannot leave it: a prescribed vessel of the
@@ -819,6 +832,122 @@ def test_the_eye_of_a_seed_is_the_eye_it_was(
         ), changed
     grown = default_eye.attrs["metadata"]
     assert (grown["seed"], grown["step"]) == (SEED, THE_DEFAULT_EYE_OF_THE_SEED["steps"])
+
+
+def test_earlier_numbers_grow_the_earlier_eye() -> None:
+    """The lean of the template round the fovea, its two reaches and the distance of the two
+    watersheds are numbers. With those that the engine had before it is the engine of
+    before: the pinned eye of an earlier version comes back, and it is another eye than the
+    one that the seed gives now."""
+    state = plexus.run(SEED, {**COARSE_PLEXUS, **sources.GROWTH_PARAMETERS})
+    nodes = network.vessel_network(state, SEED)
+    expected = THE_EYE_BEFORE
+    assert state["step"] == expected["steps"]
+    for vessel_type, total in expected["sum_of_parents"].items():
+        assert int(state["trees"][vessel_type].par.sum()) == total
+    flow = state["trees"][ARTERY].flow[state["trees"][ARTERY].root]
+    assert flow == pytest.approx(expected["arterial_flow_at_the_root"], rel=1e-9)
+    assert len(nodes) == expected["nodes"] != THE_EYE_OF_THE_SEED["nodes"]
+
+
+def way_of_the_template(x: float, y: float, params: Dict[str, Any]) -> float:
+    """The direction of an edge that conducts best at a place, in degrees from the
+    horizontal, 0 to 180, for a disc so far away that its own template does not act."""
+    turns = np.radians(np.arange(0.0, 180.0, 0.5))
+    half = 0.01 * np.column_stack([np.cos(turns), np.sin(turns)])
+    middle = np.array([[x, y]])
+    length = np.full(len(turns), 0.02)
+    anatomy = {"disc": (40.0, 0.0), "disc_radius": 0.9}
+    factor = plexus._direction_field(middle - half, middle + half, length, anatomy, params)
+    # the best and the worst lie at right angles, and by as much below and above 1
+    assert factor.min() * factor.max() == pytest.approx(1.0, abs=1e-3)
+    return float(np.degrees(turns[np.argmin(factor)]))
+
+
+def test_the_template_round_the_fovea_leans_towards_the_disc() -> None:
+    """An edge near the fovea conducts best along the way to it, turned towards the side of
+    the disc, which lies at positive x: straight above and below it by the two numbers of
+    ``foveal_lean`` at 0.5 and at 2.5 mm, by a value between them in between, by less nearer
+    to the horizontal on the side of the disc, and on the other side by more, up to
+    ``foveal_lean_temporal`` on the horizontal, where the best way stands upright. Above and
+    below the fovea are mirror images. With no lean it is the way to the fovea."""
+    params = plexus.parameters({"foveal_lean": (20.0, 60.0), "foveal_lean_temporal": 90.0})
+    for distance, lean in ((0.5, 20.0), (1.0, 30.0), (1.5, 40.0), (2.4, 58.0)):
+        assert way_of_the_template(0.0, distance, params) == pytest.approx(
+            90.0 - lean, abs=0.5
+        )
+        assert way_of_the_template(0.0, -distance, params) == pytest.approx(
+            90.0 + lean, abs=0.5
+        )
+    # at a bearing of 45 degrees half of the lean, at 135 half of what is left of it to 90
+    aside = 1.0 / np.sqrt(2.0)
+    assert way_of_the_template(aside, aside, params) == pytest.approx(45.0 - 15.0, abs=0.5)
+    assert way_of_the_template(-aside, aside, params) == pytest.approx(135.0 - 60.0, abs=0.5)
+    # towards the disc along the horizontal, and temporal of the fovea across the raphe
+    assert way_of_the_template(1.0, 1e-3, params) in (0.0, 179.5)
+    assert way_of_the_template(-1.5, 1e-3, params) == pytest.approx(90.0, abs=0.5)
+    assert way_of_the_template(-1.5, -1e-3, params) == pytest.approx(90.0, abs=0.5)
+    # without a lean it is the way to the fovea, whatever the bearing
+    straight = {**params, "foveal_lean": (0.0, 0.0), "foveal_lean_temporal": 0.0}
+    for bearing in (20.0, 90.0, 150.0):
+        x, y = np.cos(np.radians(bearing)), np.sin(np.radians(bearing))
+        assert way_of_the_template(x, y, straight) == pytest.approx(bearing, abs=0.5)
+
+
+def test_the_template_round_the_fovea_reaches_farther_on_the_temporal_side() -> None:
+    """How far the template acts goes over from ``foveal_reach_nasal`` towards the disc to
+    ``foveal_reach`` on the other side; above and below the fovea it is half of each. Within
+    the first distance it acts in full, beyond the second not at all."""
+    params = plexus.parameters(
+        {"foveal_gain": 0.5, "foveal_reach": (2.0, 3.0), "foveal_reach_nasal": (1.0, 1.5)}
+    )
+    anatomy = {"disc": (40.0, 0.0), "disc_radius": 0.9}
+
+    def strength(x: float, y: float) -> float:
+        """The logarithm of the factor on an edge along the best way, below 0."""
+        turns = np.radians(np.arange(0.0, 180.0, 0.5))
+        half = 0.01 * np.column_stack([np.cos(turns), np.sin(turns)])
+        ends = np.array([[x, y]]) - half, np.array([[x, y]]) + half
+        length = np.full(len(turns), 0.02)
+        return float(np.log(plexus._direction_field(*ends, length, anatomy, params)).min())
+
+    for x, y, share in (
+        (0.9, 0.0, 1.0),
+        (1.6, 0.0, 0.0),
+        (-1.9, 0.0, 1.0),
+        (-3.1, 0.0, 0.0),
+        (0.0, 0.9, 1.0),
+        (0.0, 1.8, 0.5),
+        (0.0, -1.8, 0.5),
+    ):
+        assert strength(x, y) == pytest.approx(-0.5 * share, abs=2e-3), (x, y)
+
+
+def test_the_vessels_above_and_below_the_fovea_come_from_the_side_of_the_disc(
+    grown_eyes: Dict[int, "GrownEye"],
+) -> None:
+    """What the lean of the template is for: in eyes grown to the end the vessels 0.8 to 2.2
+    mm above and below the fovea lean from the upright towards the side of the disc, most of
+    them in nearly every eye. Read on the segments of the node table by their length."""
+    leans = []
+    for seed, eye in grown_eyes.items():
+        nodes = network.vessel_network(eye.state, seed)
+        parent = nodes["parent"].to_numpy()
+        row = np.flatnonzero(parent >= 0)
+        x, y = nodes["x"].to_numpy(), nodes["y"].to_numpy()
+        dx, dy = x[row] - x[parent[row]], y[row] - y[parent[row]]
+        middle = 0.5 * (x[row] + x[parent[row]]), 0.5 * (y[row] + y[parent[row]])
+        distance = np.hypot(*middle)
+        near = (distance > 0.8) & (distance < 2.2) & (np.abs(middle[1]) > np.abs(middle[0]))
+        # the direction of a segment as an angle that counts for both of its ends, with what
+        # lies below the fovea turned over
+        turn = 2.0 * np.arctan2(np.sign(middle[1]) * dy, dx)[near]
+        length = np.hypot(dx, dy)[near]
+        mean = 0.5 * np.arctan2((length * np.sin(turn)).sum(), (length * np.cos(turn)).sum())
+        leans.append(90.0 - np.degrees(mean) % 180.0)
+    leans = np.array(leans)
+    assert np.median(leans) > 15.0
+    assert (leans > 0.0).mean() >= 0.85, np.round(leans, 1)
 
 
 def test_the_landmarks_and_traits_of_the_eye_travel_with_its_vessels(growth: Growth) -> None:

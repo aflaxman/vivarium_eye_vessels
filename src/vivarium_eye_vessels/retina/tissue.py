@@ -57,14 +57,14 @@ Box = tuple[float, float, float, float]
 # The first five are read by the layer model, and the layers of every eye follow from
 # their numbers. The next 32 are the uses of the pattern of the capillary beds, under
 # the numbers with which that pattern was built and measured, so that the tissue of an
-# eye is the tissue that was measured. The last 20 are the uses of a field with side
+# eye is the tissue that was measured. The last 19 are the uses of a field with side
 # trees: 13 of the beds that are laid in lines (``lines``), four of the side trees
-# themselves (``side_trees``), two of the crowns of the deep bed (``crowns``) and one of the
-# drawn vessels (``wiring``). Another number for a use is another tissue in every eye.
+# themselves (``side_trees``) and two of the crowns of the deep bed (``crowns``). Another
+# number for a use is another tissue in every eye.
 #
-# The numbers 52020 to 52024 were those of an earlier generator of side trees, and 52041
-# that of an unevenness which the lines no longer have. Nothing reads them any more, and
-# they are not given out again.
+# The numbers 52020 to 52024 were those of an earlier generator of side trees, 52041 that
+# of an unevenness which the lines no longer have, and 52057 that of turns which the drawn
+# vessels no longer have. Nothing reads them any more, and they are not given out again.
 STREAMS: dict[str, int] = {
     # the layer model
     "traits": 0,
@@ -126,8 +126,6 @@ STREAMS: dict[str, int] = {
     # the crowns of the deep bed
     "crown": 52055,  # their names, what a crown is and what its branches are,
     "crown_way": 52056,  # and how a branch strays from step to step
-    # the drawn vessels of a field with side trees
-    "eddy": 52057,  # the places about which they are turned, by how much and how far off
     # and a bed in lines again: the capillaries that cross the gaps between them,
     "line_gap": 52058,  # their names,
     "line_gap_end": 52059,  # where they end

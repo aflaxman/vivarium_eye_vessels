@@ -11,7 +11,7 @@ A Vivarium (4.x) simulation of the development of the human retinal vasculature,
 3. **A model of an OCT angiography (OCTA) instrument** (`docs/model.md`, 13). It takes a network and gives the en face pictures that a device makes of it, by one of seven presets; the labels of a picture, drawn from the network and never detected in the picture; and the truth in depth of a scene. `octa_dataset` writes data sets of all that.
 4. **The validation** (`docs/validation.md`): scorecards and blind panels for the eyes, measurements row by row for the beds, one code that measures real and rendered OCTA pictures alike.
 
-How real it looks: every reader was an AI vision model, none an ophthalmologist or trained grader. Drawn as an expert labels a fundus photograph, the eyes were rated 5.7 of 10 in the last of four blind panels, masks of real eyes 7.7 (`docs/validation.md`, 4). The numbers of the side trees, the lines and `plex_3mm_matched` were chosen against nine published pictures of 3 mm at the fovea; in the last tests (eyes picked by the size of the dark middle) a single simulated picture among four published ones was held the least real by 3 of 16 readers in the superficial slab and by 4 of 16 in the deep one (by chance 3.2; `docs/validation.md`, 7.9). No reader has judged another field. The instrument is not validated: no preset is fitted on a set of scans of its device and held against others, and no rule of a label is calibrated (`docs/validation.md`, 7.7). What is not modelled and what differs from real eyes and pictures: `docs/model.md`, 9, 10, 12.14, 12.15 and 13.10.
+How real it looks: every reader was an AI vision model, none an ophthalmologist or trained grader. Drawn as an expert labels a fundus photograph, the eyes were rated 5.7 of 10 in the last of four blind panels, masks of real eyes 7.7 (`docs/validation.md`, 4). The numbers of the side trees, the lines and `plex_3mm_matched` were chosen against nine published pictures of 3 mm at the fovea; in the last tests (eyes picked by the size of the dark middle) a single simulated picture among four published ones was held the least real by 4 of 16 readers in either slab (by chance 3.2; `docs/validation.md`, 7.9). No reader has judged another field. The instrument is not validated: no preset is fitted on a set of scans of its device and held against others, and no rule of a label is calibrated (`docs/validation.md`, 7.7). What is not modelled and what differs from real eyes and pictures: `docs/model.md`, 9, 10, 12.14, 12.15 and 13.10.
 
 The model that the package held before is in the git history (last complete at 091564c); `docs/comprehensive_review.md` says why it was replaced.
 
@@ -20,11 +20,11 @@ The model that the package held before is in the git history (last complete at 0
 ### Tests
 ```bash
 pip install -e ".[dev]"  # the package in place, with pytest, black and isort
-pytest  # all tests (5861): about an hour on four cores that other jobs share
+pytest  # all tests (5830): about an hour on four cores that other jobs share
 pytest tests/test_retina_engine.py  # one file
 pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2258): half an hour
 ```
-- As one process the suite holds up to 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3154 tests). `tests/test_documents.py` collects the three as they stand here.
+- As one process the suite holds up to 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3123 tests). `tests/test_documents.py` collects the three as they stand here.
 - After a change run the file of the module (`tests/test_<package>_<module>.py`), the seams (`tests/test_retina_bed_modules.py`, `tests/test_octa_package.py`) and `tests/test_documents.py`; before it is handed on, all.
 - No test downloads anything, opens a window or writes into the data directory (`~/.cache/vivarium_eye_vessels`, or `VEV_DATA_DIR`). About 140 tests need data that is not distributed (the HRF masks, the networks of `octa_gate/` and `capillary_networks/`, the reference of the beds in `capillary_reference/`) and are skipped without it, each with its reason; those that run the prototype also need `networkx`, which the package does not require. The build runs the suite with an empty data directory.
 - Vivarium sets numpy to raise for the whole process when it is imported, underflow included, and pytest imports every test file first. Code that means 0 or NaN there wraps that arithmetic in `np.errstate`. The test files of the instrument, the side trees, the crowns and the lines set numpy to raise for themselves (`numpy_raises`); another file that passes alone can fail in a run of all.
@@ -113,7 +113,7 @@ Fifteen build the beds of a field. They stand on each other in this order, and n
 
 | Held | Pin, in `tests/` |
 |---|---|
-| the eye of a seed | `THE_EYE_OF_THE_SEED`, `THE_DEFAULT_EYE_OF_THE_SEED` (`test_retina_engine.py`) |
+| the eye of a seed; with the engine's earlier numbers | `THE_EYE_OF_THE_SEED`, `THE_DEFAULT_EYE_OF_THE_SEED`, `THE_EYE_BEFORE` (`test_retina_engine.py`) |
 | the hashes and the layers of a seed | `THE_HASHES_OF_A_SEED` (`test_retina_tissue.py`), `THE_LAYERS_OF_THE_SEED` (`test_retina_layers.py`) |
 | the plan, the fields and the places of a seed | `THE_PLAN_OF_THE_SEED` (`test_retina_wiring.py`), `THE_FIELDS_OF_THE_SEED` (`test_retina_fields.py`), `THE_PLACES_OF_THE_SEED` (`test_retina_places.py`) |
 | grown beds | `THE_BEDS_OF_THE_TISSUE`, `THE_BED_OF_THE_FIELD`, `THE_BEDS_OF_AN_EYE` (`test_retina_beds.py`), `THE_BED_OF_THE_SEED` (`test_retina_nerve_fibre.py`) |
@@ -169,14 +169,14 @@ Fifteen build the beds of a field. They stand on each other in this order, and n
 
 ## How it is validated, and what is not to be done
 
-What is validated how (`docs/validation.md`, 3, 3.9, 4, 7.3, 7.5, 7.8 and 7.9): the eyes by two scorecards, of anatomy and of the statistics of their drawings (`vnv_report`), and by blind panels, which are the arbiter; the beds without side trees by quantities read on networks, each with its source or marked as without one (`vnv_capillary_report`), and by the reference test; the instrument by a bench of straight vessels against published numbers and by tests of every module and of what one hands another; pictures of the beds by two readings by scripts outside the package, against the scans of a public set and against published pictures.
+What is validated how (`docs/validation.md`, 3, 3.9, 4, 7.3, 7.5, 7.8 and 7.9): the eyes by two scorecards, of anatomy and of their drawings (`vnv_report`), and by blind panels, the arbiter; the beds without side trees by quantities read on networks, each with its source or marked as without one (`vnv_capillary_report`), and by the reference test; the instrument by a bench of straight vessels against published numbers and by tests of every module and of what one hands another; pictures of the beds by two readings outside the package, against the scans of a public set and against published pictures.
 
 - **No composite score**, no sum of rows and no count of rows that are met, for eyes, beds or pictures. Numbers are diagnostics: a model tuned to them has been fitted to them, which happened twice (`docs/validation.md`, 5). Realism is judged by blind readers, and who they were is said each time.
 - A target is measured on the model by the definition by which it was measured on real data. The measures of an OCTA picture are never told whether a picture is real or rendered, and their constants are definitions: whoever changes one, or a library that moves `REFERENCE_NUMBERS`, measures the real pictures again. A statistic has to reject the negative controls and accept a real eye that was left out.
 - The observation model neither adds nor bends a vessel, and no network breaks, hides or dots its own vessels to look like a picture.
-- A blind panel takes seeds that nobody has looked at. The seeds 9000 to 9023 are kept for the fit and the calibration of the instrument: no report, panel or check of the beds uses them (`docs/validation.md`, 3.9).
-- Likeness to pictures against which numbers were chosen proves nothing about others, and is not reported as a test.
-- The engine is the one that the fourth panel judged but for two things, the spread of the calibers between eyes and the closing step of development (`docs/validation.md`, 4.8). Neither has been judged, and no document says that it was.
+- A blind panel takes seeds that nobody has looked at. The seeds 9000 to 9023 are kept for the fit and the calibration of the instrument, and no report, panel or check uses them (`docs/validation.md`, 3.9).
+- Likeness to pictures against which numbers were chosen is no test and proves nothing about others.
+- The engine is the one that the fourth panel judged but for the spread of the calibers, the closing step of development, the template that leans round the fovea and the narrower raphe (`docs/validation.md`, 4.8, 4.9). No panel has judged any of these. A number of the eyes of before (`docs/model.md`, 4.2) says that it is.
 
 ## Data Use Rules
 

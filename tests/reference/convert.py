@@ -563,7 +563,7 @@ def as_networks(
             state, table = sources.cached_eye(seed)
         else:
             say(f"eye {seed}: growing")
-            state = plexus.run(seed)
+            state = plexus.run(seed, sources.GROWTH_PARAMETERS)
             table = network.vessel_network(state, seed)
         layers = sources.reference_layers(seed, state)
         fields = (

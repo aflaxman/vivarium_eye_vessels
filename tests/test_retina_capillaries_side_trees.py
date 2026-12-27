@@ -686,29 +686,26 @@ def test_the_deeper_beds_have_a_calm_and_whole_lines_of_their_own() -> None:
         assert [rule.edge_calm_mm for rule in rules] == [0.31] * 3
 
 
-def test_with_the_numbers_that_switch_them_off_six_rules_are_asked_nothing(
+def test_with_the_numbers_that_switch_them_off_five_rules_are_asked_nothing(
     little: Little, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Six rules have a number with which they are off: the eddies that turn the drawn
-    vessels (``side_tree_eddy``), the bend at which a branch leaves its vessel
-    (``side_tree_bend_within``), the calm of the lines at the inner edge of their bed
+    """Five rules have a number with which they are off: the bend at which a branch leaves its
+    vessel (``side_tree_bend_within``), the calm of the lines at the inner edge of their bed
     (``line_edge_calm``, and ``deep_line_edge_calm`` of the two deeper ones), the corners that
-    vessels make at their branches (``side_tree_pull_um``), the lumens that whole lines
-    have in common (``line_lumen_along`` 0 and ``line_lumen_tie`` 1, and those of the deeper
-    beds) and the fine capillaries across gaps (``deep_line_gap``). With all of them so the
-    little field is built
-    without an eddy being drawn, without a place being weighed as a bend, without a foot of a
-    branch being looked for, without a line being followed through a junction and without a
-    gap being looked for, no bed is told of a calm, and it is a network, another one than with
-    the rules. Its courses are, to the bit, those that the waviness of the tissue leaves.
+    vessels make at their branches (``side_tree_pull_um``), the lumens that whole lines have in
+    common (``line_lumen_along`` 0 and ``line_lumen_tie`` 1, and those of the deeper beds) and
+    the fine capillaries across gaps (``deep_line_gap``). With all of them so the little field
+    is built without a place being weighed as a bend, without a foot of a branch being looked
+    for, without a line being followed through a junction and without a gap being looked for, no
+    bed is told of a calm, and it is a network, another one than with the rules. Its courses
+    are, to the bit, those that the waviness of the tissue leaves.
 
     That such a field is, to the last bit, the one that was built before there were these rules
     is held rule by rule, with numbers that no default moves and by pins that are older than the
-    rules: the places of some rows (``BEFORE_THE_EDDIES``, ``test_retina_drawn_table.py``), a
-    forest (``THE_FOREST_OF_THE_TESTS``, ``test_retina_side_trees.py``) and a bed in lines
-    (``THE_BED_OF_THE_TISSUE``, ``test_retina_lines.py``)."""
+    rules: a forest (``THE_FOREST_OF_THE_TESTS``, ``test_retina_side_trees.py``) and a bed in
+    lines (``THE_BED_OF_THE_TISSUE``, ``test_retina_lines.py``)."""
     off = {
-        **dict.fromkeys(("side_tree_eddy", "side_tree_bend_within"), 0.0),
+        "side_tree_bend_within": 0.0,
         **dict.fromkeys(("line_edge_calm", "deep_line_edge_calm"), 0.0),
         **dict.fromkeys(("line_lumen_along", "deep_line_lumen_along"), 0.0),
         **dict.fromkeys(("line_lumen_tie", "deep_line_lumen_tie"), 1.0),
@@ -719,7 +716,6 @@ def test_with_the_numbers_that_switch_them_off_six_rules_are_asked_nothing(
         raise AssertionError("a rule that is off was asked")
 
     laid: list[dict[str, Any]] = []
-    monkeypatch.setattr(wiring.Meander, "_drawn_eddies", not_to_be_asked)
     monkeypatch.setattr(side_trees, "_worth_leaving_at", not_to_be_asked)
     monkeypatch.setattr(capillaries, "_feet_of_branches", not_to_be_asked)
     monkeypatch.setattr(lines._Strands, "of", not_to_be_asked)
@@ -727,10 +723,8 @@ def test_with_the_numbers_that_switch_them_off_six_rules_are_asked_nothing(
     plan = wiring.eye_plan(little.state, capillary_eye[1], {**LITTLE_PARAMS, **off})
     build = capillaries._built(little.state, capillary_eye[1], *LITTLE_FIELD, plan=plan)
     interchange.validate(*build.result)
-    assert plan.drawn_record["meander"]["eddies"] == 0
     assert [call["rule"].edge_calm for call in laid] == [0.0] * 3
     assert whole_of(build.result) != whole_of(little.build.result)
-    assert little.build.plan.drawn_record["meander"]["eddies"] > 0
     assert build.feet.shape == (0, 4) and build.courses.cornered == 0.0
     nodes, share = len(build.graph.x), build.graph.warp
     waves = np.column_stack(build.plan.warp(build.graph.x, build.graph.y))
@@ -2710,47 +2704,6 @@ REFUSED: list[tuple[str, Any, str]] = [
     ("side_tree_knee_um", 0.0, f"'side_tree_knee_um' {OF_THE_BEDS} a lumen above 0 um"),
     ("side_tree_meander_um", 90.0, f"'side_tree_meander_um' {OF_THE_BEDS} 90.0: over waves"),
     (
-        "side_tree_away",
-        0.5,
-        f"'side_tree_away' {OF_THE_BEDS} a turn from 0 to below 0.5 radians, with which the",
-    ),
-    *(
-        (name, value, f"'{name}' {OF_THE_BEDS} {what}, {like(name)}; got {value}")
-        for name, value, what in (
-            ("side_tree_eddy", -0.1, "a turn from 0 to 1.5 radians"),
-            ("side_tree_eddy", 1.6, "a turn from 0 to 1.5 radians"),
-            (
-                "side_tree_eddy_mm",
-                0.1,
-                "a width of at least 0.12 mm, the narrowest that an eddy has",
-            ),
-            (
-                "side_tree_eddy_every",
-                0.0,
-                "a spacing above 0 mm of which at most 16 lie within 'side_tree_eddy_within' "
-                f"({bed_params.PARAMS['side_tree_eddy_within']} mm)",
-            ),
-            (
-                "side_tree_eddy_within",
-                17.0,
-                "a distance from 0 to 16 mm, the radius of the retina of the growth engine",
-            ),
-        )
-    ),
-    (
-        "side_tree_eddy_mm",
-        9.0,
-        f"'side_tree_eddy' {OF_THE_BEDS} {bed_params.PARAMS['side_tree_eddy']}: with eddies of "
-        "9.0 mm ('side_tree_eddy_mm') in a lattice of ",
-    ),
-    (
-        "side_tree_away_mm",
-        (2.0, 2.002),
-        f"'side_tree_away_mm' {OF_THE_BEDS} (2.0, 2.002): a turn of "
-        f"{bed_params.PARAMS['side_tree_away']} radians ('side_tree_away') that fades between "
-        "these distances shears the tissue there by ",
-    ),
-    (
         "side_tree_bend_within",
         -0.01,
         "'side_tree_bend_within' of the rule of the side trees is 0 or more; got -0.01",
@@ -2887,12 +2840,8 @@ def test_a_field_with_side_trees_refuses_what_nothing_can_be_built_with(
     reach so far that a halo does not hold the venules from which they follow; branches that
     draw their vessel so far, over so short a way, that one of them would move places past
     each other, and corners so wide that a halo does not hold the branches from which they
-    follow; eddies that turn
-    the vessels too far, that have no width or no lattice, that lie beyond the retina or that
-    shear the tissue so much that vessels of one type come to cross, and a turn about the fovea
-    that does so; an intermediate
-    bed that goes up and down by more than 50 um or whose lumens are held between numbers of
-    which none is 1 or between, lines of the deep bed that begin inside its edge or more than
+    follow; an intermediate bed that goes up and down by more than 50 um or whose lumens are
+    held between numbers of which none is 1 or between, lines of the deep bed that begin inside its edge or more than
     0.5 mm outside it, waves that are turned and a venule without a lumen; and
     every number that the rule of the drawn vessels, that of the trees, that of the lines of a
     bed or that of the crowns refuses, with the names of the numbers of these rules given as
@@ -2976,8 +2925,7 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
     tree reaches or that a crown reads, a share of the waviness of 0 and of 1, a terminal ring
     of which nothing or all is broken and vessels that arrive on the declared outline or 0.5
     mm outside it, deeper beds that go neither up nor down and whose edge and lumens are even,
-    no eddy, no bend and no calm of the lines, eddies as narrow and as far out as they may be,
-    lines that do not stray at all at the inner edge, branches that do not draw their vessel
+    no bend and no calm of the lines, lines that do not stray at all at the inner edge, branches that do not draw their vessel
     or as far as one may, lines whose strands have nothing in common or as much as may be, and
     the defaults. The door of the parameters builds nothing and returns nothing: no plan is
     made, no drawn vessel is cut, no forest and no crown is grown and no bed is laid or
@@ -3012,12 +2960,7 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
         {"middle_level_um": 50.0, "deep_edge_farther": 0.0, "crown_trunks": 0.0},
         {"side_tree_waviness": 0.0, "side_tree_ring_broken": 0.0},
         {"side_tree_waviness": 1.0, "side_tree_ring_broken": 1.0},
-        {"side_tree_eddy": 0.0, "side_tree_bend_within": 0.0, "line_edge_calm": 0.0},
-        {
-            "side_tree_eddy_mm": 0.12,
-            "side_tree_eddy_every": 1.0,
-            "side_tree_eddy_within": 16.0,
-        },
+        {"side_tree_bend_within": 0.0, "line_edge_calm": 0.0},
         {"line_edge_calm": 1.0, "deep_line_edge_calm": 1.0, "line_edge_calm_mm": 0.01},
         {"side_tree_ring_farther": 0.0},
         {"side_tree_ring_farther": 0.5},
@@ -3186,8 +3129,8 @@ def test_two_fields_with_side_trees_hold_the_same_tissue(
     piece is in both with its two ends and its lumen to the last bit and with its labels, the
     pieces of the side trees and the lines between them among them, no strand that both hold
     whole has two numbers, the layer grids agree and both give the same terminal ring. That
-    process is given no plan: it moves the drawn vessels of the eye, by the same eddies, and
-    grows its forest for itself, so the vessels and the trees of an eye are the same from every
+    process is given no plan: it moves the drawn vessels of the eye and grows its forest for
+    itself, so the vessels and the trees of an eye are the same from every
     process, and a field takes from them what its own box holds."""
     told = field_in_a_process(
         capillary_eye_file,
@@ -3200,7 +3143,7 @@ def test_two_fields_with_side_trees_hold_the_same_tissue(
     assert other[2]["side_trees"]["forest"] == field.result[2]["side_trees"]["forest"]
     assert other[2]["side_trees"]["field"] != field.result[2]["side_trees"]["field"]
     winds = other[2]["drawn"]["meander"]
-    assert winds == field.result[2]["drawn"]["meander"] and winds["eddies"] > 0
+    assert winds == field.result[2]["drawn"]["meander"] and winds["farthest_mm"] > 0.0
     found = same_tissue(other, field.result)
     assert found["pieces"] > 5_000 and found["whole_strands"] > 500
     assert not len(found["alone"]), first_alone(found["alone"])
@@ -3260,48 +3203,48 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
 # ``test_retina_capillaries.py``. To be measured again, and said to be, when a rule or a
 # number of a field with side trees or of the beds is meant to change.
 THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
-    "whole": "8eb497733e2982f499b12b45937e5f96c50915ef922682f073512ac410f1cf1f",
-    "nodes": 42084,
-    "pieces_by_role": [1063, 239, 2452, 4448, 474, 98, 0, 30113, 241, 0, 1082, 3776],
-    "length_by_bed_mm": [12.9686431, 139.73831, 92.9760156, 122.440279, 48.5260771],
+    "whole": "0fd30a0de672a97aaeccde046e396c256d10ca2ab97f85d8df8f5aed47cbcbb1",
+    "nodes": 42771,
+    "pieces_by_role": [1311, 301, 2058, 5422, 513, 165, 0, 30003, 224, 0, 1101, 3696],
+    "length_by_bed_mm": [13.1203737, 140.793696, 93.1527471, 130.087425, 48.591668],
     "radius_by_role_um": [
-        15.64406,
-        6.57619767,
-        5.0982645,
-        4.36389724,
-        3.53383391,
-        3.59289809,
+        15.5528442,
+        6.08863985,
+        5.05569172,
+        4.17060212,
+        3.54657119,
+        3.57789973,
         0.0,
-        3.14729675,
-        3.4332082,
+        3.12563674,
+        3.46210607,
         0.0,
-        3.217753,
-        3.24641938,
+        3.22422025,
+        3.24824581,
     ],
 }
 # ``sampled`` of that field: two pieces of every role, the places of their nodes to a
 # tenth of a nanometre and their lumens to a tenth of a femtometre.
 PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES = """
-+0.5971227849 -0.6862987364 +0.0242315189 +0.5851027661 -0.6833620052 +0.0242315189 0.0170562851243 0 1 1
-+1.2187144426 -0.9343712741 +0.0216261293 +1.2095875718 -0.9359687066 +0.0216261293 0.0156261293147 0 1 1
-+0.1247740609 -1.1850902267 +0.0279061354 +0.1189955220 -1.1927161181 +0.0280212074 0.0044679468664 1 1 2
-+0.6332536879 -0.3996959068 +0.0192180418 +0.6305494679 -0.4038333920 +0.0192586358 0.0063627988946 1 1 2
-+0.2374942862 -0.8331294831 +0.0499706673 +0.2379353070 -0.8409457870 +0.0506564466 0.0034811997330 2 1 1
-+1.1590793198 -0.6468633283 +0.0573427195 +1.1622131409 -0.6407823503 +0.0567505650 0.0083224962042 2 1 1
-+0.3964117908 -1.2278480486 +0.0666861127 +0.3977847353 -1.2342759138 +0.0600739170 0.0045488121816 3 1 2
-+0.9153891699 +0.6592764594 +0.1578710134 +0.9215209931 +0.6706972063 +0.1582437614 0.0033414194184 3 3 2
-+0.1190228403 +0.5231222824 +0.0897220151 +0.1286701227 +0.5277115680 +0.0873642413 0.0030557197656 4 4 1
-+0.9141139408 +0.3248828169 +0.1039257404 +0.9251787360 +0.3204508986 +0.1085515181 0.0030557197656 4 4 1
-+0.2004865568 -0.9654150108 +0.1177947461 +0.2035968184 -0.9652575864 +0.1081663684 0.0040227196915 5 4 2
-+0.6332636284 +0.5674467653 +0.1276618721 +0.6335511202 +0.5657754956 +0.1160873887 0.0040227196915 5 4 2
-+0.4767516748 -0.5065150411 +0.0892557231 +0.4862660187 -0.5049372124 +0.0931182919 0.0035596414867 7 2 3
-+1.1514428457 -0.1382830592 +0.1178018900 +1.1617205240 -0.1312979407 +0.1184951559 0.0015663395525 7 2 3
--0.1500676594 +0.2814625658 +0.0051247255 -0.1436635877 +0.2867677462 +0.0052143881 0.0044550874771 8 1 3
-+0.1839316171 -0.2815924024 +0.0079439388 +0.1889204512 -0.2737156477 +0.0059263626 0.0040098777836 8 1 3
-+1.2562352289 -0.8703832770 +0.0386806729 +1.2634827583 -0.8665470704 +0.0473129107 0.0034361611891 10 0 3
-+1.5139146458 -0.8077042681 +0.0165465777 +1.5235736844 -0.8062749976 +0.0166264692 0.0032199920943 10 0 3
-+0.5221780764 -1.4980509459 +0.0945844196 +0.5221780764 -1.4980509459 +0.1053298345 0.0033875689536 11 4 3
-+1.2126343575 -0.0512156344 +0.1306456897 +1.2126343575 -0.0512156344 +0.1430527618 0.0036201548723 11 4 3
++0.7442350816 -1.5093503091 +0.0229031204 +0.7463024484 -1.4989527517 +0.0229031204 0.0169031203654 0 1 1
++1.2861738753 -0.7202779730 +0.0207873762 +1.2773209633 -0.7224390291 +0.0206945030 0.0136372137265 0 1 1
++0.5767991917 +0.4014776639 +0.0155183095 +0.5688091430 +0.4054156206 +0.0152154430 0.0078394492335 1 1 1
++1.0733833390 -0.7687391978 +0.0186722632 +1.0659223144 -0.7653336046 +0.0185473428 0.0108700663579 1 1 1
++0.4214851998 -1.4068136078 +0.0617692517 +0.4281457470 -1.4036752559 +0.0651516352 0.0034811997330 2 1 1
++0.8139046793 -1.3557871118 +0.0622955627 +0.8166783698 -1.3488309494 +0.0580835806 0.0073881036498 2 1 1
++0.5066168288 -0.1387226962 +0.0213468814 +0.5133506583 -0.1347064599 +0.0203570637 0.0063615997330 3 1 2
++1.1514667620 +0.0898684840 +0.0592936689 +1.1565987894 +0.0941982975 +0.0548558176 0.0038800972399 3 1 2
++0.5401696409 +0.4116494339 +0.0504276744 +0.5416139980 +0.4135527777 +0.0385893084 0.0042547996737 4 4 1
++1.0327720888 -0.7494692652 +0.0179868740 +1.0338822471 -0.7487730204 +0.0300966025 0.0042547996737 4 4 1
++0.7364774558 +0.5373427775 +0.0585704332 +0.7382221488 +0.5363357249 +0.0698544411 0.0033844997404 5 4 2
++1.2740648536 +0.5949542254 +0.1231516800 +1.2749311616 +0.5932339534 +0.1120327285 0.0033844997404 5 4 2
++0.4760204922 -0.1396952471 +0.0187276071 +0.4763545406 -0.1285115877 +0.0186363057 0.0040904655299 7 1 3
++1.1645259069 +0.0964406726 +0.1552778000 +1.1744078466 +0.0911464897 +0.1557232034 0.0029178964383 7 3 3
+-0.1610487463 +0.3187752412 +0.0098505358 -0.1527895876 +0.3233837026 +0.0097362456 0.0044460861498 8 1 3
++0.1974992760 -0.2746791006 +0.0068313764 +0.2031560307 -0.2675014478 +0.0059310891 0.0040460539136 8 1 3
++1.2725426489 -0.1827089664 +0.0100000000 +1.2838937804 -0.1789768490 +0.0100000000 0.0032669425617 10 0 3
++1.5385069836 +0.1730241868 +0.0100000000 +1.5497111276 +0.1732842879 +0.0100000000 0.0031654690446 10 0 3
++0.5837494473 -0.6924141114 +0.0612318549 +0.5837494473 -0.6924141114 +0.0731241542 0.0028512908393 11 4 3
++1.2172880002 -0.5471973521 +0.1559174718 +1.2173115073 -0.5472002307 +0.1436166261 0.0030418089860 11 4 3
 """
 
 

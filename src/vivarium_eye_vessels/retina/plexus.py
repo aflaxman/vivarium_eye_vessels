@@ -149,6 +149,8 @@ FAZ_LOBE_ORDERS = (3, 4)
 # The radial template of the nerve fibres nasal of the disc reaches its full effect
 # this far outside the rim of the disc, in mm.
 FIBRE_ONSET = 0.5
+# From the fovea to where the two numbers of ``foveal_lean`` hold, in mm.
+LEAN_AT_MM = (0.5, 2.5)
 # Wavelengths in mm of the three undulations of a watershed line.
 WATERSHED_WAVELENGTHS = (1.7, 2.9, 4.6)
 # Rounds of attachment per system and step: sites that the plexus entered in this step
@@ -324,11 +326,19 @@ PARAMS: dict[str, Any] = dict(
     # mm outside the rim of the disc: the collar rises to its full effect over the first
     # distance, keeps it up to the second and is gone at the third
     collar_reach=(0.3, 0.5, 1.4),
-    # logarithm of resistance: the same law about the fovea, on which the end branches
-    # converge: an edge that runs round it conducts worse
-    foveal_gain=0.45,
-    # mm from the fovea: the whole effect within the first distance, none beyond the second
-    foveal_reach=(1.5, 2.4),
+    # logarithm of resistance: the same law round the fovea, along a direction that leans:
+    # the way to the fovea, turned towards the side of the disc
+    foveal_gain=0.5,
+    # degrees: by how much it is turned above and below the fovea, at 0.5 and at 2.5 mm from
+    # it, linear in between. The turn grows with the bearing, from none towards the disc
+    foveal_lean=(20.0, 60.0),
+    # degrees: by how much it is turned temporal of the fovea; 90 is across the raphe
+    foveal_lean_temporal=90.0,
+    # mm from the fovea: the whole effect within the first distance and none beyond the
+    # second, temporal of the fovea
+    foveal_reach=(2.0, 3.0),
+    # mm: the same towards the disc; above and below the fovea the effect is half of each
+    foveal_reach_nasal=(1.0, 2.0),
     # --- competence of the tissue: how readily the plexus enters it (1 in open retina) ---
     # mm per day: advance of a fully supplied front in fully competent tissue, at the
     # upper end of the 0.1 to 0.2 that are reported for the human retina
@@ -392,7 +402,7 @@ PARAMS: dict[str, Any] = dict(
     # --- the watershed of each system temporal to the fovea -----------------------------
     # mm: displacement of the watershed lines from the horizontal meridian, the arteries'
     # to one side and the veins' to the other
-    raphe_sep=0.70,
+    raphe_sep=0.35,
     # mm: amplitude of the undulations of each line, which are independent for the two
     raphe_sys_wave=0.25,
     # relative: resistance of a plexus edge across a system's own watershed at vanishing
@@ -1052,30 +1062,35 @@ def _direction_field(
 
     The vessels of the retina follow the nerve fibres and the astrocytes laid along
     them. The fibres leave the nerve head radially: in a collar round the whole disc
-    and, nasal of it, far into the retina. Round the fovea everything converges on it.
-    With the angle phi between an edge and the radius from the disc or from the fovea,
-    the logarithm of the factor is ``gain * (1 - 2 cos(phi) ** 2)`` times how far the
-    field holds at the middle of the edge: an edge along the template conducts better,
-    an edge across it worse. The field is there before any vessel.
+    and, nasal of it, far into the retina. The end branches come to the fovea, but not
+    straight: above and below it they sweep in from the side of the disc, and temporal
+    of it they stand across the raphe. With the angle phi between an edge and the
+    direction of the template, the logarithm of the factor is
+    ``gain * (1 - 2 cos(phi) ** 2)`` times how far the field holds at the middle of the
+    edge: an edge along the template conducts better, an edge across it worse. The field
+    is there before any vessel.
     """
     middle = 0.5 * (a + b)
     along_edge = (b - a) / np.maximum(length, 1e-12)[:, None]
 
     def about(origin: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """1 for an edge across the radius from ``origin`` and -1 for one along it, the
-        distance of the edge from ``origin`` and its direction from there in degrees."""
+        """The parts of the direction of an edge along the radius from ``origin`` and
+        across it, counter-clockwise, as two columns, the distance of the edge from
+        ``origin`` and its direction from there in degrees."""
         offset = middle - origin
         distance = np.hypot(offset[:, 0], offset[:, 1])
-        radial = (along_edge * offset).sum(axis=1) / np.maximum(distance, 1e-9)
+        across = np.column_stack([-offset[:, 1], offset[:, 0]])
+        parts = [(along_edge * way).sum(axis=1) for way in (offset, across)]
         bearing = np.degrees(np.arctan2(offset[:, 1], offset[:, 0]))
-        return 1.0 - 2.0 * radial**2, distance, bearing
+        return np.column_stack(parts) / np.maximum(distance, 1e-9)[:, None], distance, bearing
 
     def fade(x: np.ndarray, lo: float, hi: float) -> np.ndarray:
         """1 up to ``lo``, 0 from ``hi``, smooth in between."""
         t = np.clip((x - lo) / (hi - lo), 0.0, 1.0)
         return 1.0 - t * t * (3 - 2 * t)
 
-    across_disc, from_disc, bearing = about(np.asarray(anat["disc"]))
+    parts, from_disc, bearing = about(np.asarray(anat["disc"]))
+    across_disc = 1.0 - 2.0 * parts[:, 0] ** 2
     disc_radius = anat["disc_radius"]
     fibres = fade(np.abs(bearing), *p["fibre_sector"]) * (
         1.0 - fade(from_disc, disc_radius, disc_radius + FIBRE_ONSET)
@@ -1084,11 +1099,19 @@ def _direction_field(
     rise, full, gone = p["collar_reach"]
     collar = (1.0 - fade(outside, 0.0, rise)) * fade(outside, full, gone)
     log_factor = np.maximum(p["fibre_gain"] * fibres, p["collar_gain"] * collar) * across_disc
-    across_fovea, from_fovea, _ = about(np.zeros(2))
-    log_factor = (
-        log_factor + p["foveal_gain"] * fade(from_fovea, *p["foveal_reach"]) * across_fovea
+    parts, from_fovea, bearing = about(np.zeros(2))
+    quarters = np.abs(bearing) / 90.0  # 0 towards the disc, 1 above and below, 2 temporal
+    lean = np.interp(from_fovea, LEAN_AT_MM, p["foveal_lean"])
+    beyond = np.maximum(quarters - 1.0, 0.0)
+    lean = lean * np.minimum(quarters, 1.0) + (p["foveal_lean_temporal"] - lean) * beyond
+    # the way to the fovea turned clockwise above the horizontal and the other way below
+    lean = np.radians(np.sign(bearing) * lean)
+    along = parts[:, 0] * np.cos(lean) - parts[:, 1] * np.sin(lean)
+    nasal, temporal = (
+        fade(from_fovea, *p[name]) for name in ("foveal_reach_nasal", "foveal_reach")
     )
-    return np.exp(log_factor)
+    holds = nasal + 0.5 * (1.0 - np.cos(np.radians(bearing))) * (temporal - nasal)
+    return np.exp(log_factor + p["foveal_gain"] * holds * (1.0 - 2.0 * along**2))
 
 
 def _late_field(pts: np.ndarray, anat: dict[str, Any], p: dict[str, Any]) -> np.ndarray:

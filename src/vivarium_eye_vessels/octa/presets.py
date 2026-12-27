@@ -2536,12 +2536,12 @@ _OF_THE_DRIFT = {
         "last search over the settings of the camera. The pictures were read as they stand, "
         "at 300 x 300 pixels, the size of a printed figure. Pictures of this preset come "
         "nearer to those numbers, but for the second, when they are sent through that size, "
-        "resized to 1,024, then to 333 and then to 300 pixels: 0.070 and 0.096, and 0.103, "
-        "0.152, 0.137, 0.130 and 0.120. As they are exported they give 0.108 and 0.084, and "
-        "0.147, 0.180, 0.164, 0.156 and 0.150 (16 nominal scans without an event, of four "
-        "eyes with side trees; without the drift such scans give 0.02 to 0.05). So across "
-        "the rows they lie farther aside than the published ones, by 0.010 to 0.023 pixels "
-        "in the one way and by 0.037 to 0.067 in the other. The fifth picture, that of Kawai "
+        "resized to 1,024, then to 333 and then to 300 pixels: 0.073 and 0.105, and 0.103, "
+        "0.147, 0.132, 0.124 and 0.121. As they are exported they give 0.110 and 0.095, and "
+        "0.147, 0.177, 0.161, 0.152 and 0.150 (16 nominal scans without an event, of four "
+        "eyes with side trees; without the drift such scans give 0.02 to 0.06). So across "
+        "the rows they lie farther aside than the published ones, by 0.005 to 0.023 pixels "
+        "in the one way and by 0.034 to 0.067 in the other. The fifth picture, that of Kawai "
         "et al. 2021, stands in its article at 234 x 234 pixels of 12.8 um, and its rows lie "
         "about three times as far aside in um: 0.16 and 0.18 of its pixels along them, and "
         "0.24, 0.30, 0.27, 0.25 and 0.23 across them. So scans differ in their drift, and "
@@ -2552,7 +2552,7 @@ _OF_THE_DRIFT = {
         "camera returned an evening over 0.28 B-scans, which evens nothing: the "
         "weights of that Gaussian are 0.9966 for a step and 0.0017 for the one before it and "
         "for the one after it, and by the measure of drift_um pictures with either number "
-        "are alike to 0.003 pixels."
+        "are alike to 0.010 pixels."
     ),
     "motion.drift_back": (
         "A: assumed, so that a drift does not lead ever further away over the lines of a "
@@ -2565,10 +2565,10 @@ _OF_THE_DRIFT = {
 # What the drift does to a number that the preset carries.
 _UNDER_THE_DRIFT = {
     "motion.event_rate": (
-        " Under the drift of this preset the line detector finds a third of these breaks: on "
+        " Under the drift of this preset the line detector finds two in five of these breaks: on "
         "fields of 3 mm at the fovea with side trees (the eyes 11, 12, 2001 and 6001, 12 "
-        "nominal scans of each with 48 events in all) 0.50 breaks per picture along rows, "
-        "where the same events without the drift give 1.46 and the drift without them none. "
+        "nominal scans of each with 48 events in all) 0.54 breaks per picture along rows, "
+        "where the same events without the drift give 1.42 and the drift without them none. "
         "So the pictures of this preset have fewer breaks than those for which the rate was "
         "set."
     )
@@ -2807,7 +2807,8 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
         "that its likeness to those pictures says anything of others: its numbers were "
         "chosen for it, on nominal scans of eyes with side trees. Readers, AI vision models, "
         "did not tell a single picture of it from four published ones, and gave the finest "
-        "vessels of pictures that differ from its own in the rim of the dark middle alone "
+        "vessels of pictures that differ from its own in the rim of the dark middle and in "
+        "the way of the larger vessels "
         "4.8 on a scale from 1, a web, to 7, small arteries and veins, where published "
         "pictures had 5.1 (docs/validation.md, section 7.9).",
         (_MATCHED,),
@@ -2823,9 +2824,9 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that either of its two single slabs shows one bed. In fields of 3 mm at the fovea "
         "of eleven eyes with side trees 86 to 94 % of the length of the intermediate bed is "
-        "in the superficial slab and 19 to 32 % in the deep one, and 13 to 19 % in both, "
-        "where a lumen lies on the border; of the deep bed 5 to 8 % is in the superficial "
-        "slab, all of it about the fovea, and 95 to 98 % in the deep one (docs/model.md, "
+        "in the superficial slab and 19 to 31 % in the deep one, and 13 to 18 % in both, "
+        "where a lumen lies on the border; of the deep bed 4 to 10 % is in the superficial "
+        "slab, all of it about the fovea, and 94 to 98 % in the deep one (docs/model.md, "
         "section 13.10). The slabs all and retina hold all beds.",
         (_MATCHED,),
     ),
@@ -2846,7 +2847,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "that the breaks of its events of motion can be told in its pictures, or are as many "
-        "as in real ones: under its drift the line detector finds a third of the breaks that "
+        "as in real ones: under its drift the line detector finds two in five of the breaks that "
         "the same events give without it, and their rate was set for plex_3mm "
         "(docs/model.md, section 13.10).",
         (_MATCHED,),

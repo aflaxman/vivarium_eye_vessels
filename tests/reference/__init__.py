@@ -41,8 +41,9 @@ which bytes they are.
     otherwise.
 
 ``params.json`` holds the parameters of the beds with which the reference networks were
-built, and ``layer_params.json`` those of the layer model, so that a default that is set
-anew later does not move the reference.
+built, ``layer_params.json`` those of the layer model and ``sources.GROWTH_PARAMETERS`` the
+numbers of the growth engine that were others then, so that a default that is set anew later
+does not move the reference.
 
 **Making the reference again.** The data directory is no archive, and the 62 files of the
 reference are of three kinds.

@@ -2288,11 +2288,12 @@ def test_the_reference_files_are_the_files_that_were_copied() -> None:
 
 @pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
 def test_the_package_grows_the_eyes_of_the_reference(seed: int) -> None:
-    """Q1: the eye on which a reference network was built is the eye of its seed."""
+    """Q1: the eye on which a reference network was built is the eye of its seed, grown with
+    the numbers that the engine had then."""
     the_reference(f"cache/eye{seed}.pkl")
     cached_state, cached = sources.cached_eye(seed)
 
-    state = plexus.run(seed)
+    state = plexus.run(seed, sources.GROWTH_PARAMETERS)
     nodes = network.vessel_network(state, seed)
 
     # what development leaves is the same on every processor

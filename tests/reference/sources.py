@@ -20,8 +20,9 @@ is used only through :func:`read` or :func:`verified`, which hold its bytes agai
 record: a file that is not there raises :class:`Missing`, so that a test can be skipped
 with the name of what it lacks, and a file with other bytes raises :class:`Changed`.
 ``params.json`` beside it holds the parameters of the beds with which the networks were
-built (:func:`pinned_parameters`), and ``layer_params.json`` those of the layer model
-(:func:`pinned_layer_parameters`).
+built (:func:`pinned_parameters`), ``layer_params.json`` those of the layer model
+(:func:`pinned_layer_parameters`), and ``GROWTH_PARAMETERS`` the numbers of the growth engine
+that were others when the eyes were grown.
 
 The prototype's code is run from these files and from nowhere else. :func:`prototype`
 compiles each module from the bytes that were checked, never from a compiled file beside
@@ -105,6 +106,17 @@ CHECKSUMS = Path(__file__).with_name("checksums.json")
 PARAMETERS = Path(__file__).with_name("params.json")
 LAYER_PARAMETERS = Path(__file__).with_name("layer_params.json")
 
+# The numbers of the growth engine with which it grows the eyes of the reference, where its
+# defaults have become others since: the template round the fovea pointed straight at it, and
+# the watersheds of the two systems lay twice as far apart.
+GROWTH_PARAMETERS: dict[str, Any] = dict(
+    foveal_gain=0.45,
+    foveal_lean=(0.0, 0.0),
+    foveal_lean_temporal=0.0,
+    foveal_reach=(1.5, 2.4),
+    foveal_reach_nasal=(1.5, 2.4),
+    raphe_sep=0.70,
+)
 # The eyes whose networks the prototype saved, and those of them whose growth state and
 # node table are cached: the eyes of the reference test.
 EYES = tuple(range(6001, 6009))

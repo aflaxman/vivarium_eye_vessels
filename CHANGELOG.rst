@@ -1,5 +1,41 @@
 **Unreleased**
 
+ - **Every seed is another eye**: the vessels round the fovea sweep in from the
+   side of the disc
+
+   - **What was wrong.** Above and below the fovea the larger vessels of an eye
+     ran straight at it, and temporal of it those of the upper and of the lower
+     half came together in a crowded seam. In the expert labels of the 15 healthy
+     eyes of HRF, and in published OCT angiograms, they sweep in from the side of
+     the disc and run across the horizontal. The cause was the template of the
+     growth engine, whose best channels pointed at the fovea from every side
+   - **The rule** (``docs/model.md``, 4.2). The template leans: straight above and
+     below the fovea by 20 degrees at 0.5 mm from it and by 60 from 2.5 mm on
+     (``foveal_lean``), and temporal of it by 90 on the horizontal
+     (``foveal_lean_temporal``). It reaches less far towards the disc than away
+     from it (``foveal_reach``, ``foveal_reach_nasal``), and the watersheds of the
+     two systems lie half as far from the horizontal (``raphe_sep`` 0.35 mm, was
+     0.70). ``plexus.PARAMS`` has 127 entries, three more than it had
+   - **What became another.** The eye of every seed, and all that is made of one:
+     node tables, fields, pictures, labels, truth volumes and data sets. Seeds of
+     before and of now do not go together. With ``foveal_gain`` 0.45,
+     ``foveal_lean`` (0, 0), ``foveal_lean_temporal`` 0, both reaches (1.5, 2.4)
+     and ``raphe_sep`` 0.70 the engine grows the eyes that it grew before, to the
+     last bit, which a test holds; the reference of the capillary beds is made on
+     those. The scorecards were read again: 31 of 49 anatomical quantities lie
+     within one tolerance with the seeds of the report (32 before), 3 beyond two
+     (4 before), and a drawing lies outside the range of real ones on 6.3 of 31
+     statistics (6.1 before), over thirty seeds on 4.3 (3.6 before). What an entry
+     below gives of single eyes was read on those of before, where it does not
+     say otherwise
+   - **What it rests on** (``docs/validation.md``, 4.9 and 7.9). The numbers of the
+     rule were chosen by counts of the labels, so these are no test of it. Readers
+     that were AI vision models called drawings of the macula real 13 times of 36
+     where they called those of before real 7 times, and, in a second reading, 10
+     times with the narrower seam for 5 with the wider one; expert masks 31 and 34
+     times. A single OCT angiogram of the new eyes among four published ones was
+     held the least real by 4 of 16 readers, where chance gives 3.2. No human
+     grader has judged either
  - Side trees by one rule for every size, three beds in lines between them,
    sixteen forms of the OCTA instrument, and a preset, ``plex_3mm_matched``,
    whose numbers were chosen together with those of the vessels on published
@@ -84,13 +120,8 @@
      the box of a field among them, and a line of the deep bed reads the crowns about such
      feet as well, so that two fields of an eye hold the same lines where they overlap
    - **The drawn vessels of such a field** (``wiring``, a third rule,
-     ``drawn_with_side_trees``) lie beside the segments of the node table: they are turned a
-     little about the fovea, away from the horizontal through it (``side_tree_away``), and
-     wind. And they are turned by eddies (``side_tree_eddy``), about places of the tissue
-     one way or the other, less with the distance from each, by which some run round the
-     fovea where those of the engine run towards it: a device of the drawing, chosen because
-     published pictures have as many of the one as of the other, and no finding about how
-     vessels grow. They have lumens of their own and thin towards their ends and the
+     ``drawn_with_side_trees``) lie beside the segments of the node table: they wind. They
+     have lumens of their own and thin towards their ends and the
      avascular zone. The thinner ones are ironed to arcs (``wiring.ironed``,
      ``side_tree_course_mm``, ``side_tree_course_um``): each is an elastic rod that the
      tissue holds, which takes the corners out that the edges of the tissue mesh of the
@@ -107,20 +138,19 @@
      (``ring_lumen`` is new). That line runs taut from one vessel to the next
      (``side_tree_rim_taut``), so that the dark middle has a corner at each, as that of
      published pictures of the superficial slab, and nearly straight sides
-   - **Parameters.** The beds have 425 (543 numbers), 109 of them ``side_tree_*``, 68
+   - **Parameters.** The beds have 419 (536 numbers), 103 of them ``side_tree_*``, 68
      ``line_*``, two of the lumens of the superficial bed in lines, which go up and down
      from place to place (``superficial_patch_*``), 54 of the two deeper beds in lines
      (``middle_*``, ``deep_line_*``, ``deep_edge_*``, ``deep_patch_*``), 24 ``crown_*`` and
-     ``pathway_lumen``, the layers 79, and a model specification can set 669.
-     ``tissue.STREAMS`` has 57 uses, twenty of them of side trees, crowns, lines and the
-     vessels drawn with them (52040 to 52060); 52020 to 52024 and 52041 are not given out
+     ``pathway_lumen``, the layers 79, and a model specification can set 666.
+     ``tissue.STREAMS`` has 56 uses, nineteen of them of side trees, crowns and lines
+     (52040 to 52060); 52020 to 52024, 52041 and 52057 are not given out
      again. What the numbers of a rule may be one by one stands in a table
      (``retina/doors.py``). A field with side trees refuses ``stems`` 0, a ``tree_piece``
      above 0.017 mm, a ``halo`` below ``side_tree_farthest``, below what a crown reads
      (three times ``crown_longest``, ``crown_clear`` and 0.014 mm), below what a corner of a
      vessel reads (three times ``side_tree_pull_mm`` and 0.067 mm) or below what the lumen
-     of a line does (three times ``line_lumen_along``), eddies and a turn about the fovea
-     that together shear the tissue by more than 2 mm a mm, and numbers with which nothing
+     of a line does (three times ``line_lumen_along``), and numbers with which nothing
      can be laid, by the name of the parameter and before an eye is read
    - **Defaults.** ``octa_dataset``, ``octa.dataset.write_dataset`` and
      ``scene_of`` take ``plex_3mm_matched`` and the field at the fovea
@@ -196,7 +226,7 @@
    - **What was read on the pictures**, outside the package (``docs/validation.md``, 7.9),
      by readers that were AI vision models, on nine eyes whose dark middle is as large in
      the deep slab as in those pictures, as about one eye in five has it: a single picture
-     of the model among four published ones was held the least real of the five by 3 of 16
+     of the model among four published ones was held the least real of the five by 4 of 16
      readers in the superficial slab and by 4 of 16 in the deep one, whose pictures had the
      superficial vessels of an earlier version, where chance gives 3.2; with the numbers
      that the package had before, by 4 of 16 (and a tie) and by 7 of 8. Eight pictures of an
@@ -205,8 +235,7 @@
      the finest vessels of a superficial picture look to them, from 1, a web, to 7, small
      arteries and veins: 1.1 for beds without side trees, 4.8 for a version with the same
      lines and trees as this one, and 5.1 for published pictures. What differs is listed
-     there, with the numbers of the pictures; above and below the fovea the larger vessels
-     run straight towards it, where those of real eyes sweep in from the side of the disc.
+     there, with the numbers of the pictures.
      The camera was set on scans of the same nine eyes, so that is no result on unseen ones.
      No human grader has seen the pictures in a blind test
    - **Mended in such a field**: a line stands on the wall at which it was
@@ -281,7 +310,7 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 5861 tests, 2258 of them of the
+   - **Tests and documents.** 5830 tests, 2258 of them of the
      instrument and its measures. ``tests/test_retina_side_trees.py`` is
      written anew, ``tests/test_retina_lines.py``,
      ``tests/test_retina_crowns.py`` and ``tests/test_octa_forms.py`` are
@@ -2172,10 +2201,10 @@
      vessels that tie the beds to each other and to the trees, as
      nodes and straight pieces with lumens, kinds, bed labels and
      roles. ``retina.interchange.save`` writes it as four files. A
-     field of 3 mm at the fovea of the default eye has 141,131 nodes
-     and 148,525 pieces, 133,139 of them capillaries, takes 10 to 15
-     seconds and fills 9.0 MB; one of 6 mm has 438,854 nodes and one
-     of 12 mm 1,255,670 (58 s and 1.5 GB in a process of its own).
+     field of 3 mm at the fovea of the default eye has 137,688 nodes
+     and 144,819 pieces, 129,211 of them capillaries, takes 10 to 15
+     seconds and fills 8.9 MB; one of 6 mm has 438,922 nodes and one
+     of 12 mm 1,256,253 (58 s and 1.5 GB in a process of its own).
      A field is built on a finished eye only: one whose development is
      not complete, or was ended by the step limit of the engine, is
      refused, and ``capillaries.unfinished(state)`` says why
@@ -2858,7 +2887,7 @@
    - **Components.** The plexus front advances 0.2 mm per day (0.225
      before), so the time step of ``model_spec.yaml`` is one day and its
      end day 320 (8/9 day and day 280 before); the default eye is
-     complete on day 231. ``RetinalVasculature`` computes the vessel
+     complete on day 233. ``RetinalVasculature`` computes the vessel
      geometry at setup, so ``radius`` is defined before the first step,
      and then every 30 steps (20 before);
      ``vessel_nodes(latest=True)`` returns the table that was computed

@@ -166,38 +166,6 @@ _MEANDER = 7
 # for each of 400 keys), and where it is below the second everywhere the map is one-to-one.
 _FOLDS_IN_EVERY_EYE = 0.45
 _ONE_TO_ONE = 1.0
-# Radians: with a turn away from the horizontal of so much or more places on one circle about
-# the fovea come to one place, and the map folds.
-_TURN_FOLDS = 0.5
-# Of an eddy of the drawn vessels: how far its middle strays in its lattice (spacings); the
-# spread of the logarithm of its width, and how many standard deviations its turn and its
-# width are off at the most; how many widths the avascular zone and the nerve head lie away
-# from its middle at the least, and the narrowest that there is (mm); and where it ends, the
-# square of the distance from its middle over twice that of the width, 8 widths off, where a
-# turn has fallen to a part in 1e14. And its draws in the stream of the eddies, behind the two
-# by which its middle strays (``tissue.lattice``).
-_EDDY_JITTER = 0.3
-_EDDY_UNEVEN = 0.2
-_EDDY_MOST = 2.0
-_EDDY_FROM_WHAT_STAYS = 3.0
-_EDDY_LEAST = 0.12
-_EDDY_ENDS = 32.0
-_EDDY_TURNS, _EDDY_IS_WIDE = 3, 4
-# Radians: the greatest standard deviation of the turns of the eddies, with which none turns
-# by as much as half a circle. And the greatest shear of the tissue by the eddies, root mean
-# square (mm a mm). Their map is one-to-one whatever that is, but a drawn vessel is straight
-# from row to row: in eleven eyes one to three pairs of vessels of one type came to cross with
-# numbers that shear by 2.0 (three settings), and 15 and 36 with such as shear by 2.5 (two).
-# The turn about the fovea is held to the same bound, together with the eddies: beside eddies
-# that shear by 0.68 it made none, three and four pairs cross where the two came to 2.04, and
-# 18 and 14 where they came to 6.4 and to 9.7.
-_GREATEST_EDDY = 1.5
-_SHEARED_APART = 2.0
-# mm: the farthest from the fovea that eddies lie, the radius of the retina of the growth
-# engine. And so many spacings of their lattice from the fovea to where they end at the most:
-# every eddy is a pass over the rows of the node table, and this makes a thousand of them.
-_FARTHEST_EDDY = 16.0
-_MOST_SPACINGS = 16.0
 # mm: farther from the fovea than this no place lies inside an avascular zone, which the
 # layer model looks for within 1.2 mm.
 BEYOND_EVERY_ZONE = 2.0
@@ -1072,77 +1040,39 @@ def _outside_the_zone(x: np.ndarray, y: np.ndarray, layers: Layers) -> np.ndarra
 class Meander:
     """The map by which the drawn vessels of an eye with side trees leave the places that they
     have in the node table: a smooth map of the plane of the eye, the same for every vessel and
-    every field. A place is turned about the fovea first, then about the eddies one after the
-    other, and what comes of that is displaced.
+    every field, by which they wind.
 
-    **The turn** takes vessels away from the horizontal, along which the vessels of the engine
-    run more often than those of pictures. A place at the angle a from the horizontal through
-    the fovea comes to a + ``away`` sin 2a (radians), at the distance from the fovea that it
-    had: what lies on the horizontal, and straight above or below the fovea, stays, and what
-    lies between comes nearer to the vertical. The turn is whole out to the first of the two
-    distances ``away_mm``, and fades to none at the second by 1 - 3 t^2 + 2 t^3, t being the
-    share of the way between them. The avascular zone and the nerve head are not turned with
-    the vessels. With ``away`` 0 nothing is turned.
-
-    **The eddies** turn the vessels about places of the tissue, about some to the left and
-    about others to the right, so that they run round the fovea as well as towards it, where
-    those of the engine run towards it. This is a device of the drawing: it was chosen because
-    published pictures have larger vessels that run round the fovea as often as towards it. It
-    is no finding about how vessels grow. An eddy lies in every cell of a triangular lattice
-    whose spacing is ``eddy_every`` (mm), up to 0.3 of that from the place of its cell, as far
-    as ``eddy_within`` (mm) from the fovea. A place at the distance r from the middle of an
-    eddy keeps that distance and is turned about the middle by the turn of the eddy times
-    exp(-r^2 / (2 w^2)), w being its width: by all of it at the middle, by 0.61 of it one
-    width away and by 0.011 of it three widths away. The turns are normal numbers of the
-    standard deviation ``eddy`` (radians), and a width is ``eddy_mm`` (mm) times a factor whose
-    logarithm is one of the standard deviation 0.2; each is held within two of its standard
-    deviations. So that the avascular zone and the nerve head stay where they are, an eddy is
-    no wider than a third of the way from its middle to the nearer of the two (to the zone on
-    the line from the fovea), one that would be narrower than 0.12 mm is none, and none lies in
-    either. What lies at their edges is moved by what is left of the turns there, by the more the
-    more eddies lie about one place (``docs/model.md``, 12.6, has how far in eleven eyes). With
-    ``eddy`` 0 there are none.
-
-    **The displacement** makes the vessels wind. A place is displaced along x by one smooth
-    noise of the tissue and along y by another (``tissue.noise``), each of ``um`` in the root
-    mean square and of waves between the two ``lengths`` (mm). Towards the avascular zone and
-    the nerve head it fades to nothing: with t the distance of a place from the nearer of the
-    two over ``fade`` (mm), held between 0 and 1, a place takes the share 3 t^2 - 2 t^3 of it.
+    A place is displaced along x by one smooth noise of the tissue and along y by another
+    (``tissue.noise``), each of ``um`` in the root mean square and of waves between the two
+    ``lengths`` (mm). Towards the avascular zone and the nerve head the displacement fades to
+    nothing: with t the distance of a place from the nearer of the two over ``fade`` (mm), held
+    between 0 and 1, a place takes the share 3 t^2 - 2 t^3 of it.
     The zone is the smooth contour of the ``layers`` (``Layers.zone_radius``), or the fovea in
     an eye that has none, and the nerve head the circle of ``disc_radius`` about ``disc`` (mm).
-    ``key`` is the key of the eye. With ``um`` 0 nothing is displaced. Without a displacement
-    and without eddies neither the zone nor the nerve head is read.
+    ``key`` is the key of the eye. With ``um`` 0 nothing is displaced, and neither the zone nor
+    the nerve head is read.
 
     The two noises are the component 7 of the streams ``warp_x`` and ``warp_y``. The waviness
     of the tissue (:meth:`EyePlan.warp`), which displaces the vessels that are not drawn, is
-    made of the same streams without a component. Nothing else reads them. The middle, the turn
-    and the width of an eddy are four hashes of its cell in the stream ``eddy``, which nothing
-    else reads.
+    made of the same streams without a component. Nothing else reads them.
 
     **Whether vessels come to cross.** Where the map is one-to-one, two lines that do not
-    cross have images that do not, and two that cross have images that cross as often. The turn
-    is one-to-one for every ``away`` below 0.5, in every eye, since on a circle about the fovea
-    the order of the places stays; one of 0.5 and more is refused. An eddy is one-to-one
-    whatever its turn and its width, and keeps every area: it turns each circle about its middle
-    as a whole. The displacement is one-to-one as long as it changes by less than 1 mm from a
-    place to any other 1 mm away (:meth:`change`). That is a matter of the numbers and of the
-    waves that an eye has: the change goes with ``um`` over the lengths. The greatest change over
-    a square of 16 mm was 2.5 to 4.6 times the root mean square of that of one noise for 400
-    keys, and with a root mean square above 0.43 the map folded for each of these keys. Numbers
-    with which it is above 0.45 are refused (:func:`side_tree_numbers`), and with others it
-    depends on the eye: its plan (:class:`EyePlan`) refuses an eye in which the displacement
-    changes by 1 or more at a node of its vessels where a field can lie.
+    cross have images that do not, and two that cross have images that cross as often. The map
+    is one-to-one as long as the displacement changes by less than 1 mm from a place to any
+    other 1 mm away (:meth:`change`). That is a matter of the numbers and of the waves that an
+    eye has: the change goes with ``um`` over the lengths. The greatest change over a square of
+    16 mm was 2.5 to 4.6 times the root mean square of that of one noise for 400 keys, and with
+    a root mean square above 0.43 the map folded for each of these keys. Numbers with which it
+    is above 0.45 are refused (:func:`side_tree_numbers`), and with others it depends on the
+    eye: its plan (:class:`EyePlan`) refuses an eye in which the displacement changes by 1 or
+    more at a node of its vessels where a field can lie.
 
     What the map does to lines it does to the drawn vessels but for one thing: their pieces
     are straight between two displaced nodes, and where two nodes lie far apart a straight
     piece lies a little beside the image of the segment that it stands for. Vessels that lie
     nearer to each other than that can change sides, so that an artery and a vein come to
     cross, or cease to, where the one ends at the axis of the other. ``docs/model.md``, 12.6,
-    has how often that was found in eleven eyes. The more the eddies shear the tissue the more
-    often it is, and so it is with the turn about the fovea, which shears the ring in which it
-    fades, by the more the narrower that is. Numbers with which either, or the two together,
-    would shear the tissue by more than 2 mm a mm in the root mean square are refused
-    (:func:`side_tree_numbers`).
+    has how often that was found in eleven eyes.
     """
 
     def __init__(
@@ -1154,15 +1084,8 @@ class Meander:
         layers: Layers,
         disc: tuple[float, float],
         disc_radius: float,
-        away: float = 0.0,
-        away_mm: tuple[float, float] = (0.0, math.inf),
-        eddy: float = 0.0,
-        eddy_mm: float = 1.0,
-        eddy_every: float = 1.0,
-        eddy_within: float = 0.0,
     ) -> None:
         self.um, self.lengths, self.fade = float(um), lengths, float(fade)
-        self.away, self.away_mm = float(away), away_mm
         self._layers = layers
         self._disc_x, self._disc_y = float(disc[0]), float(disc[1])
         self._disc_radius = float(disc_radius)
@@ -1170,94 +1093,39 @@ class Meander:
             tissue.waves(key, tissue.STREAMS[stream], lengths, component=_MEANDER)
             for stream in ("warp_x", "warp_y")
         )
-        # one eddy a row: x and y of its middle (mm), its turn (radians, to the left above 0)
-        # and its width (mm)
-        self.eddies = np.zeros((0, 4))
-        if eddy:
-            self.eddies = self._drawn_eddies(key, eddy, eddy_mm, eddy_every, eddy_within)
-        self.eddies.setflags(write=False)
 
-    def _drawn_eddies(
-        self, key: np.uint64, turn: float, width: float, every: float, within: float
-    ) -> np.ndarray:
-        """The eddies of the tissue in the order of their cells, as ``eddies`` has them."""
-        stream = tissue.STREAMS["eddy"]
-        box = (-within, within, -within, within)
-        at, i, j = tissue.lattice(key, stream, every, box, _EDDY_JITTER)
-        of_turn, of_width = (
-            np.clip(tissue.hash_normal(key, stream, i, j, draw), -_EDDY_MOST, _EDDY_MOST)
-            for draw in (_EDDY_TURNS, _EDDY_IS_WIDE)
-        )
-        room, _ = self._room(at[:, 0], at[:, 1], math.inf)
-        wide = width * np.exp(_EDDY_UNEVEN * of_width)
-        wide = np.minimum(wide, room / _EDDY_FROM_WHAT_STAYS)
-        there = (np.hypot(at[:, 0], at[:, 1]) <= within) & (wide > _EDDY_LEAST)
-        return np.column_stack([at, turn * of_turn, wide])[there]
-
-    def _room(
-        self, x: np.ndarray, y: np.ndarray, reach: float
-    ) -> tuple[np.ndarray, np.ndarray]:
+    def _room(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """How far (mm) places lie from the nearer of the avascular zone and the nerve head,
         and whether that is the zone. The layer model, which takes its time, is not asked for a
-        place so far from the fovea that the zone lies farther than ``reach`` from it."""
+        place so far from the fovea that the zone lies farther than ``fade`` from it."""
         room = np.hypot(x - self._disc_x, y - self._disc_y) - self._disc_radius
         of_zone = np.zeros(len(x), dtype=bool)
-        near = np.flatnonzero(np.hypot(x, y) < BEYOND_EVERY_ZONE + reach)
+        near = np.flatnonzero(np.hypot(x, y) < BEYOND_EVERY_ZONE + self.fade)
         outside = _outside_the_zone(x[near], y[near], self._layers)
         of_zone[near] = outside < room[near]
         room[near] = np.minimum(outside, room[near])
         return room, of_zone
 
-    def turned(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Where the places ``x``, ``y`` (mm, arrays) come to lie by the turn about the fovea
-        alone."""
-        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
-        if not self.away:
-            return x.copy(), y.copy()
-        whole, none = self.away_mm
-        far, angle = np.hypot(x, y), np.arctan2(y, x)
-        t = np.clip((far - whole) / (none - whole), 0.0, 1.0)
-        angle = angle + self.away * (1.0 - t * t * (3.0 - 2.0 * t)) * np.sin(2.0 * angle)
-        return far * np.cos(angle), far * np.sin(angle)
-
-    def eddied(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Where the places ``x``, ``y`` (mm, one-dimensional arrays) come to lie by the turn
-        about the fovea and by the eddies, before they are displaced."""
-        x, y = self.turned(x, y)
-        for at_x, at_y, turn, width in self.eddies.tolist():
-            from_x, from_y = x - at_x, y - at_y
-            off = (from_x * from_x + from_y * from_y) / (2.0 * width * width)
-            near = np.flatnonzero(off < _EDDY_ENDS)
-            by = turn * np.exp(-off[near])
-            along, across = np.cos(by), np.sin(by)
-            from_x, from_y = from_x[near], from_y[near]
-            x[near] = at_x + along * from_x - across * from_y
-            y[near] = at_y + across * from_x + along * from_y
-        return x, y
-
     def moved(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Where the places ``x``, ``y`` (mm, one-dimensional arrays) come to lie."""
-        x, y = self.eddied(x, y)
+        x, y = np.array(x, dtype=float), np.array(y, dtype=float)
         if not self.um:
             return x, y
         xy = np.column_stack([x, y])
         along_x, along_y = (tissue.noise(xy, waves) for waves in self._noises)
-        room, _ = self._room(x, y, self.fade)
+        room, _ = self._room(x, y)
         t = np.clip(room / self.fade, 0.0, 1.0)
         much = 1e-3 * self.um * t * t * (3.0 - 2.0 * t)
         return x + much * along_x, y + much * along_y
 
     def change(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        """How much the displacement changes at the places to which the turns bring ``x`` and
-        ``y`` (mm, one-dimensional arrays), in mm a mm over a small step in the direction in
-        which it changes most: the greatest singular value of its derivative. The wobble of the
-        contour of the zone is left out of the direction in which the displacement fades there.
-        The turns are no part of it: that about the fovea and that of every eddy are one-to-one
-        by themselves."""
-        x, y = self.eddied(x, y)
+        """How much the displacement changes at the places ``x``, ``y`` (mm, one-dimensional
+        arrays), in mm a mm over a small step in the direction in which it changes most: the
+        greatest singular value of its derivative. The wobble of the contour of the zone is left
+        out of the direction in which the displacement fades there."""
         if not self.um:
             return np.zeros(len(x))
-        room, of_zone = self._room(x, y, self.fade)
+        room, of_zone = self._room(x, y)
         t = np.clip(room / self.fade, 0.0, 1.0)
         share = t * t * (3.0 - 2.0 * t)
         from_x = np.where(of_zone, x, x - self._disc_x)
@@ -1283,8 +1151,8 @@ class Meander:
 def _meander(nodes: pd.DataFrame, layers: Layers, p: dict[str, Any]) -> Meander:
     """The meander of the drawn vessels of the eye of a node table, with the numbers of the
     parameters of the beds; or an error for a table that does not say where the nerve head
-    of its eye lies, which one of 0 um and without eddies does not need."""
-    um, eddy = p["side_tree_meander_um"], p["side_tree_eddy"]
+    of its eye lies, which one of 0 um does not need."""
+    um = p["side_tree_meander_um"]
     try:
         anat = nodes.attrs["anat"]
         disc_x, disc_y = (float(value) for value in np.asarray(anat["disc"]).ravel()[:2])
@@ -1292,12 +1160,12 @@ def _meander(nodes: pd.DataFrame, layers: Layers, p: dict[str, Any]) -> Meander:
     except (KeyError, IndexError, TypeError, ValueError):
         disc_x = disc_y = disc_radius = math.nan
     known = math.isfinite(disc_x) and math.isfinite(disc_y) and disc_radius >= 0.0
-    if (um or eddy) and not known:
+    if um and not known:
         raise ValueError(
             "A node table carries the nerve head of its eye in attrs['anat'] (disc and "
             "disc_radius), as geometry.vessel_nodes and network.load_network give them: "
-            "the drawn vessels of a field with side trees wind and are turned about places of "
-            "the tissue, and there they stay where they are. This table has none."
+            "the drawn vessels of a field with side trees wind, and there they stay where they "
+            "are. This table has none."
         )
     return Meander(
         tissue.seed_key(layers.seed),
@@ -1307,12 +1175,6 @@ def _meander(nodes: pd.DataFrame, layers: Layers, p: dict[str, Any]) -> Meander:
         layers,
         (disc_x, disc_y),
         disc_radius,
-        p["side_tree_away"],
-        p["side_tree_away_mm"],
-        eddy,
-        p["side_tree_eddy_mm"],
-        p["side_tree_eddy_every"],
-        p["side_tree_eddy_within"],
     )
 
 
@@ -1619,27 +1481,6 @@ def _usual_change(um: float, lengths: tuple[float, float], fade: float) -> float
     return 1e-3 * um * math.hypot(of_waves, 1.5 / fade)
 
 
-def _usual_shear(turn: float, width: float, every: float) -> float:
-    """How much the eddies of a :class:`Meander` with these numbers shear the tissue (mm a mm),
-    root mean square over the places: the sum over the eddies of r times the change of the turn
-    with r, the distance from the middle, with one eddy of the usual width in every cell of the
-    lattice. Those that are narrower beside the avascular zone and the nerve head shear less.
-    """
-    return turn * width / every * math.sqrt(4.0 * math.pi / math.sqrt(3.0))
-
-
-def _usual_shear_of_the_turn(away: float, whole: float, none: float) -> float:
-    """How much the turn about the fovea of a :class:`Meander` with these numbers shears the
-    tissue (mm a mm), root mean square over the places of the ring in which it fades, between
-    the distances ``whole`` and ``none``: r times the change of the turn with r, the distance
-    from the fovea, which is ``away`` sin 2a 6 t (1 - t) over the width of the ring, t being
-    the share of the way through it."""
-    over = none - whole
-    # the integrals of r^3 t^2 (1 - t)^2 and of r over t from 0 to 1, r = whole + t over
-    of_the_slope = whole**3 / 30 + whole**2 * over / 20 + whole * over**2 / 35 + over**3 / 168
-    return away / over * math.sqrt(0.5 * 36.0 * of_the_slope / (whole + 0.5 * over))
-
-
 def side_tree_numbers(params: dict[str, Any] | None = None) -> dict[str, Any]:
     """The parameters of the beds in force, for the drawn vessels of a field with side
     trees; or an error that names the parameter for those with which their rule
@@ -1656,7 +1497,6 @@ def side_tree_numbers(params: dict[str, Any] | None = None) -> dict[str, Any]:
     at_the_end, per_mm = p["side_tree_taper_um"]
     meander, fade = p["side_tree_meander_um"], p["side_tree_meander_fade"]
     shorter, longer = p["side_tree_meander_lengths"]
-    every, within = p["side_tree_eddy_every"], p["side_tree_eddy_within"]
     near = _FARTHEST_BESIDE
     for name, holds, what in (
         ("side_tree_knee_um", p["side_tree_knee_um"] > 0.0, "a lumen above 0 um"),
@@ -1684,39 +1524,6 @@ def side_tree_numbers(params: dict[str, Any] | None = None) -> dict[str, Any]:
             f"a bending length from 0 to {_LONGEST_BEND:g} mm",
         ),
         ("side_tree_course_um", p["side_tree_course_um"] >= 0.0, "a lumen from 0 um up"),
-        (
-            "side_tree_away",
-            0.0 <= p["side_tree_away"] < _TURN_FOLDS,
-            f"a turn from 0 to below {_TURN_FOLDS} radians, with which the map of the drawn "
-            "vessels does not fold",
-        ),
-        (
-            "side_tree_away_mm",
-            0.0 <= p["side_tree_away_mm"][0] < p["side_tree_away_mm"][1],
-            "two distances from 0 mm up, the shorter first",
-        ),
-        (
-            "side_tree_eddy",
-            0.0 <= p["side_tree_eddy"] <= _GREATEST_EDDY,
-            f"a turn from 0 to {_GREATEST_EDDY} radians",
-        ),
-        (
-            "side_tree_eddy_mm",
-            p["side_tree_eddy_mm"] >= _EDDY_LEAST,
-            f"a width of at least {_EDDY_LEAST} mm, the narrowest that an eddy has",
-        ),
-        (
-            "side_tree_eddy_within",
-            0.0 <= within <= _FARTHEST_EDDY,
-            f"a distance from 0 to {_FARTHEST_EDDY:g} mm, the radius of the retina of the "
-            "growth engine",
-        ),
-        (
-            "side_tree_eddy_every",
-            every > 0.0 and within <= _MOST_SPACINGS * every,
-            f"a spacing above 0 mm of which at most {_MOST_SPACINGS:g} lie within "
-            f"'side_tree_eddy_within' ({within} mm)",
-        ),
         ("side_tree_keep_um", p["side_tree_keep_um"] >= 0.0, "a lumen from 0 um up"),
         (
             "side_tree_end_apart",
@@ -1775,27 +1582,6 @@ def side_tree_numbers(params: dict[str, Any] | None = None) -> dict[str, Any]:
             f"than {_FOLDS_IN_EVERY_EYE} the map of the tissue folds, and vessels that do "
             "not cross come to cross."
         )
-    eddy, width = p["side_tree_eddy"], p["side_tree_eddy_mm"]
-    shear = _usual_shear(eddy, width, every)
-    if not shear <= _SHEARED_APART:
-        raise ValueError(
-            f"Parameter 'side_tree_eddy' of the capillary beds is {eddy}: with eddies of "
-            f"{width} mm ('side_tree_eddy_mm') in a lattice of {every} mm "
-            f"('side_tree_eddy_every') the tissue is sheared by {shear:.3g} mm a mm in the "
-            f"root mean square. With more than {_SHEARED_APART:g} drawn vessels, which are "
-            "straight from row to row, come to cross others of their type."
-        )
-    away, (whole, none) = p["side_tree_away"], p["side_tree_away_mm"]
-    turn = _usual_shear_of_the_turn(away, whole, none)
-    if not math.hypot(turn, shear) <= _SHEARED_APART:
-        raise ValueError(
-            f"Parameter 'side_tree_away_mm' of the capillary beds is {(whole, none)}: a turn "
-            f"of {away} radians ('side_tree_away') that fades between these distances shears "
-            f"the tissue there by {turn:.3g} mm a mm in the root mean square, and with the "
-            f"eddies ('side_tree_eddy'), which shear it by {shear:.3g}, by "
-            f"{math.hypot(turn, shear):.3g}. With more than {_SHEARED_APART:g} drawn vessels, "
-            "which are straight from row to row, come to cross others of their type."
-        )
     return p
 
 
@@ -1815,25 +1601,20 @@ def drawn_with_side_trees(
     ends and towards the avascular zone.
 
     The arguments are those of every rule; of the parameters it reads those of
-    :func:`drawn_table` but for ``keep_um`` and ``keep_radii``, and 24 of its own. Like that
-    rule it is made for the whole eye. What is random in it, the eddies and the two noises of
-    the second step, is fixed in the tissue of the eye. Where a drawn vessel ends a side tree
+    :func:`drawn_table` but for ``keep_um`` and ``keep_radii``, and 18 of its own. Like that
+    rule it is made for the whole eye. What is random in it, the two noises of the second step,
+    is fixed in the tissue of the eye. Where a drawn vessel ends a side tree
     goes on, so this rule says where that is and how wide the vessel is there. In this order:
 
     1. **Lumens.** Every row of the node table gets the lumen that the law of
        :func:`steepened` makes of its own: ``side_tree_knee_powers`` about the knee
        ``side_tree_knee_um``, held within ``side_tree_held_um``. Everything below reads
        these lumens, and nothing the lumens of the node table.
-    2. **Places.** Every row of the node table is moved by a :class:`Meander`: turned about
-       the fovea away from the horizontal by ``side_tree_away``, whole and none at the two
-       distances ``side_tree_away_mm``; turned about places of the tissue, which lie in a
-       lattice of the spacing ``side_tree_eddy_every`` out to ``side_tree_eddy_within`` from
-       the fovea, by turns of the standard deviation ``side_tree_eddy`` that fall off over
-       about ``side_tree_eddy_mm``; and then displaced by two smooth noises of
-       ``side_tree_meander_um`` and of waves between the two ``side_tree_meander_lengths``,
-       which fade to nothing over ``side_tree_meander_fade`` towards the avascular zone and
-       the nerve head. With ``side_tree_away``, ``side_tree_eddy`` and
-       ``side_tree_meander_um`` 0 the rows stay where they are.
+    2. **Places.** Every row of the node table is moved by a :class:`Meander`: displaced by two
+       smooth noises of ``side_tree_meander_um`` and of waves between the two
+       ``side_tree_meander_lengths``, which fade to nothing over ``side_tree_meander_fade``
+       towards the avascular zone and the nerve head. With ``side_tree_meander_um`` 0 the rows
+       stay where they are.
     3. **Courses** (:func:`ironed`). The vessels with a lumen of at most
        ``side_tree_course_um`` are ironed: each is an elastic rod of the bending length
        ``side_tree_course_mm``, which the tissue holds at these places. The roots, what lies
@@ -1881,9 +1662,9 @@ def drawn_with_side_trees(
 
     The record in ``attrs["drawn"]`` has the ``rule`` "stems with side trees", the four
     counts of every record, and ``meander`` (``farthest_mm``, how far a row of the node table
-    is moved at the most, by the turn, the eddies, the displacement and the ironing together;
-    ``eddies``, how many there are; and ``greatest_change``, :meth:`Meander.change` at the node
-    at which it is greatest, wherever in the eye that lies), ``ends_that_went`` (how many ends
+    is moved at the most, by the displacement and the ironing together; and
+    ``greatest_change``, :meth:`Meander.change` at the node at which it is greatest, wherever in
+    the eye that lies), ``ends_that_went`` (how many ends
     went, in part or whole, by the reason: ``met``; ``turned``, those that leave their vessel
     backwards among them; ``beside``), ``rows_of_those_ends``,
     ``rows_wider_where_a_branch_went``, ``rows_thinner_towards_an_end``,
@@ -1891,9 +1672,9 @@ def drawn_with_side_trees(
 
     Raises ``ValueError`` for what :func:`drawn_table` refuses, for ``stems`` 0, for a number
     of this rule with which it says nothing (:func:`side_tree_numbers`), and for a node table
-    that does not say where the nerve head lies (not with ``side_tree_meander_um`` and
-    ``side_tree_eddy`` 0). An eye whose vessels could come to cross by the displacement is
-    refused by its plan (:class:`EyePlan`), which knows where a field can lie.
+    that does not say where the nerve head lies (not with ``side_tree_meander_um`` 0). An eye
+    whose vessels could come to cross by the displacement is refused by its plan
+    (:class:`EyePlan`), which knows where a field can lie.
     """
     p = side_tree_numbers(params)
     tree, factors = _vessels(nodes, layers)
@@ -1948,7 +1729,6 @@ def drawn_with_side_trees(
         **_counted(kept, laid, stems),
         "meander": {
             "farthest_mm": farthest,
-            "eddies": len(meander.eddies),
             "greatest_change": float(change.max(initial=0.0)),
         },
         "ends_that_went": went,

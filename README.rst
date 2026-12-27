@@ -24,10 +24,10 @@ hand the drawings above them borrow. A simulated eye is not a copy of the eye be
 ``docs/vnv/contact_sheet_av.png`` shows the same eyes with arteries in red and veins in blue.
 
 .. image:: docs/vnv/growth.gif
-   :alt: The default eye developing from day 0 to day 231
+   :alt: The default eye developing from day 0 to day 233
    :width: 480
 
-The default eye (seed 123456) from day 0 to day 231 of development: arteries red, veins blue,
+The default eye (seed 123456) from day 0 to day 233 of development: arteries red, veins blue,
 tissue that the plexus has not reached as grey dots; the dashed circle is the field of a fundus
 photograph. On day 0 the eye has the vessels of its nerve head and nothing else.
 
@@ -68,7 +68,7 @@ The model is described by one specification,
 
 It grows one eye, the one of seed 123456. Without a window that takes about 12 seconds on a
 four-core machine, and drawing the pictures adds 4 to 7 seconds. One time step is one day of
-development. Development is complete on day 231 for this seed; the log says so, and the
+development. Development is complete on day 233 for this seed; the log says so, and the
 remaining time steps to the end of the simulation on day 320 change nothing.
 
 **With a display**, a window titled "Retinal vasculature, seed 123456" shows the retina while it
@@ -102,7 +102,7 @@ command above (``~/vivarium_results/...`` without ``-o``):
   the version of the installed package (which is that of the code only if the package was
   installed again after the last pull or change), the units, the landmarks of this eye (optic
   disc, optic cup and fovea) and its traits (how wide its vessels and its veins are, the size
-  of its avascular zone, the demand of its macula), and a summary of the network (3,414 mm of
+  of its avascular zone, the demand of its macula), and a summary of the network (3,412 mm of
   vessel in two trees for this seed).
 - ``simulation.log`` and ``metadata.yaml``, written by Vivarium, and, in the directory given
   with ``-o`` (here ``results/``), ``model_specification.yaml``, the complete specification as
@@ -183,7 +183,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   specification lists the spacing of the tissue sites (``h``, 0.20 mm; ``h_macula``, 0.118 mm
   in the mean of eyes), the speed of the plexus front (``front_speed_mm_per_day``) and the mean
   position of the optic disc (``disc``). Any other parameter of the growth engine can be added
-  there (it has 124; one of them, ``dt``, follows from the time step and cannot be set), for
+  there (it has 127; one of them, ``dt``, follows from the time step and cannot be set), for
   example ``faz_radius`` (the radius of the avascular zone round the fovea in the median eye,
   0.42 mm) or ``eye_caliber_sd`` (how much the caliber of all vessels differs from eye to eye;
   with 0 here and for ``eye_vein_to_artery_sd``, which does the same for the veins alone, every
@@ -193,7 +193,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (79
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (425 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (419 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table, and the side trees, the
   crowns and the lines of the other kind of field). The growth of the eye reads neither; they take
   effect where ``vessel_network_observer.capillary_fields`` lists a field.
@@ -228,16 +228,16 @@ network.
    state = plexus.run(seed)                        # the eye, about 7 seconds
    table = network.vessel_network(state, seed)     # its node table
    nodes, segments, meta, layer_grid = capillaries.network(state, table, (0.0, 0.0), 3.0)
-   interchange.save("eye_fovea", nodes, segments, meta, layer_grid)    # four files, 9.0 MB
+   interchange.save("eye_fovea", nodes, segments, meta, layer_grid)    # four files, 8.9 MB
    nodes, segments, meta, layer_grid = interchange.load("eye_fovea")
 
-   len(nodes), len(segments)                       # 141,131 nodes and 148,525 pieces of vessel
-   (segments["kind"] == 3).sum()                   # 133,139 of the pieces are capillaries
+   len(nodes), len(segments)                       # 137,688 nodes and 144,819 pieces of vessel
+   (segments["kind"] == 3).sum()                   # 129,211 of the pieces are capillaries
    nodes["depth"].max()                            # 0.170 mm below the inner limiting membrane
 
 ``capillaries.network(state, table, centre, side)`` builds the field of ``side`` mm about
 ``centre`` (mm; the fovea is the origin) in 10 to 15 seconds, here without side trees: the field
-has 141,131 nodes and 148,525 pieces of vessel in 9.0 MB. ``interchange.save`` writes it
+has 137,688 nodes and 144,819 pieces of vessel in 8.9 MB. ``interchange.save`` writes it
 as four files whose names begin alike: the nodes (``x``, ``y`` and ``depth`` in mm, and a
 ``pressure``), the segments (one row per straight piece: its two nodes, the ``radius`` of its
 lumen, its ``kind``: 1 artery, 2 vein, 3 capillary; its ``bed``: 0 to 3, or 4 between beds; its
@@ -253,7 +253,7 @@ What a field is, and what it is not:
   photograph shows, with short stems for the thinner ones (``stems: 1``; with ``stems: 0`` every
   row of the node table). This is the kind that was measured row by row on networks. *With side
   trees* (``capillaries.network(state, table, centre, side, {"side_trees": 1})``) the drawn
-  vessels wind, run round the fovea as well as towards it, make a small corner where a branch
+  vessels wind, make a small corner where a branch
   leaves them (devices of the drawing, and no findings about how vessels grow), are thinner
   towards their ends and branch on down to capillaries, and the beds are laid in lines, fine
   vessels at an even distance from each other: in the superficial bed they run from the arteries
@@ -287,7 +287,7 @@ What a field is, and what it is not:
   ``vessel_dataset``; and a command that writes the networks of a whole eye
   (``octa_dataset`` writes those of its scenes, and a simulation those of the
   fields that its specification lists). A field lies on the finely meshed part of the retina,
-  and the largest that was built so far has 12 mm, at the fovea (1,255,670 nodes, in a minute
+  and the largest that was built so far has 12 mm, at the fovea (1,256,253 nodes, in a minute
   and 1.5 GB).
 
 The modules, all in ``vivarium_eye_vessels.retina``: ``tissue`` (random numbers that are fixed in
@@ -295,7 +295,7 @@ the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avas
 capillaries, where each bed lies and how much of it is asked for, and the depth of a drawn
 vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the pressures of
 a network), ``interchange`` (the files of a network and the rules that make a network of them),
-``bed_params`` (the 425 parameters of the beds), ``wiring`` (what a field draws of the node table,
+``bed_params`` (the 419 parameters of the beds), ``wiring`` (what a field draws of the node table,
 and which beds the end of a tree feeds or drains), ``fields`` (what the beds read of an eye in one
 box), ``beds`` (the growth of one bed), ``side_trees`` (the side trees of the drawn vessels of an
 eye), ``crowns`` (the small venule trees by which a deep bed in lines drains), ``lines`` (a bed in
@@ -342,7 +342,7 @@ deep slab come near to published ones of a PLEX Elite 9000, five of the superfic
 the deep slab. Readers that were AI vision models, not graders and not ophthalmologists, said of
 pictures side by side which are real, in the last tests of nine eyes whose dark middle is as
 large in the deep slab as in those pictures, as about one eye in five has it. A single picture of
-the model among the four published ones was held the least real by 3 of 16 readers in the
+the model among the four published ones was held the least real by 4 of 16 readers in the
 superficial slab and by 4 of 16 in the deep one, whose pictures had the superficial vessels of an
 earlier version, where chance gives 3.2; eight pictures of an earlier version beside the four
 were told from them nearly every time, and nobody has seen several of the present numbers beside
@@ -458,7 +458,7 @@ An eye that the command grows is scanned without a solved flow, so that every ve
 full signal, and ``--flow`` is for networks that are given. The data set says which of its
 scenes have a network with side trees, in the column ``side_trees`` of its scans and in its
 README, with what is known of such networks and of pictures of them. One eye (``octa_dataset
-scans --eyes 12``) took 145 seconds, 113 of them for its network, and 0.7 GB on a four-core
+scans --eyes 12``) took 160 seconds, 129 of them for its network, and 0.7 GB on a four-core
 machine that other jobs shared, and wrote 18.2 MB.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
@@ -510,40 +510,43 @@ temporal arcades round a vessel-free centre, alternating arterioles and venules,
 that are right in the mean, the nasal trunks excepted, and differ from eye to eye, those of the
 arterioles about two thirds as much as in real eyes and those of the venules four fifths as much
 or more) and, drawn the way an expert labels a photograph, they agree with 15 real eyes on most
-of what was measured. With the eight seeds of the report (101 to 108), 32 of 49 anatomical
-quantities lie within one tolerance of their target in the mean and 4 lie more than two
-tolerances away (32 and 4 with thirty seeds, the eight among them), and the mean of every one
-of the 31 image statistics lies inside the range of the real eyes. These counts depend on the
-eyes that are drawn: one statistic, the distance from the fovea to the nearest wide vessel,
-sits at the edge of the real range, and another eight seeds (1 to 8) give 33 quantities within
-one tolerance, 6 beyond two and 29 of 31 statistics. A single simulated eye falls outside the
-real range in 6.1 of the 31 statistics with the eight seeds of the report, which happen to be
-a wide draw of the caliber trait, and in 3.6 with thirty eyes, where a single real eye does in
+of what was measured. With the eight seeds of the report (101 to 108), 31 of 49 anatomical
+quantities lie within one tolerance of their target in the mean and 3 lie more than two
+tolerances away (32 and 3 with thirty seeds, the eight among them), and the mean of 30 of the 31
+image statistics lies inside the range of the real eyes (of all 31 with thirty seeds). These
+counts depend on the eyes that are drawn: another eight seeds (1 to 8) give 30 quantities within
+one tolerance, 5 beyond two and 29 of 31 statistics. A single simulated eye falls outside the
+real range in 6.3 of the 31 statistics with the eight seeds of the report, which happen to be a
+wide draw of the caliber trait, and in 4.3 with thirty eyes, where a single real eye does in
 3.7.
 
-They do not pass for real: in the latest of four blind panels the model of this package was
-rated 5.8 out of 10 for realism on black-and-white tiles and 5.7 on artery/vein tiles against
-7.3 and 8.4 for expert masks of real eyes, and one of its 24 ratings said "real" (one judge,
-one artery/vein tile), the only such rating among 258 ratings of simulated images in the four
-panels; the judges were AI vision models and not ophthalmologists or trained graders, so no
-human has graded these images, and in that panel 14 of their 45 ratings of real masks said
+They do not pass for real: in the latest of four blind panels the model of this package, as it
+was then, was rated 5.8 out of 10 for realism on black-and-white tiles and 5.7 on artery/vein
+tiles against 7.3 and 8.4 for expert masks of real eyes, and one of its 24 ratings said "real"
+(one judge, one artery/vein tile), the only such rating among 258 ratings of simulated images in
+the four panels; the judges were AI vision models and not ophthalmologists or trained graders,
+so no human has graded these images, and in that panel 14 of their 45 ratings of real masks said
 "simulated". What gave the simulated eyes away was, first, the optic disc (the trunks meet in
-one point as a star of straight spokes, where real trunks form an irregular knot beside a
-hollow cup), then a vessel that seems to link the superior and the inferior vessels temporal to
-the fovea, a sunburst of twigs round the macula, vessels drawn as strokes of constant width,
+one point as a star of straight spokes, where real trunks form an irregular knot beside a hollow
+cup), then a vessel that seems to link the superior and the inferior vessels temporal to the
+fovea, a sunburst of twigs round the macula, vessels drawn as strokes of constant width,
 arteries and veins that run as rails, and eyes at the thin end of the caliber trait that were
 drawn too sparse.
 
-Two things were changed in the model after that panel. How much the caliber of the vessels
-differs from eye to eye (``eye_caliber_sd``) was narrowed from 0.07 to 0.055, the value at
-which the amount of vessel in a drawing differs between simulated eyes as it does between the
-real masks. A seed is the same eye as before, with calibers nearer to those of the average
-eye; sparse and heavy drawings are rarer and still occur. The panel judged the eyes with the
-wider spread, and the eyes as they are now have not been judged by a panel. And the last step
-of development no longer cuts off a vein that cannot leave the plexus edge of an artery, which
-had cost about one eye in a hundred a part of its venous tree; none of the eyes of the panel
-was such an eye, and every other eye has the vessels that it had. The evidence, with every
-number that was missed, is in `docs/validation.md <docs/validation.md>`__.
+Four things were changed in the model after that panel. How much the caliber of the vessels
+differs from eye to eye (``eye_caliber_sd``) was narrowed from 0.07 to 0.055, the value at which
+the amount of vessel in a drawing differs between simulated eyes as it does between the real
+masks; sparse and heavy drawings are rarer and still occur. The last step of development no
+longer cuts off a vein that cannot leave the plexus edge of an artery, which had cost about one
+eye in a hundred a part of its venous tree. The vessels round the fovea sweep in from the side
+of the disc, as those of real eyes do, where they had run straight at the fovea from every side
+(``foveal_lean``); and the vessels of the upper and of the lower half meet nearer to the
+horizontal temporal of the fovea (``raphe_sep``). By the last two every seed is another eye than
+the panel saw. No panel has judged the eyes as they are now. Of drawings of the macula alone
+nine readers, AI vision models as well, called 7 of 36 real before the vessels swept in and 13
+of 36 after it; nine others called 5 of 36 real with the wider seam and 10 of 36 with the
+narrower one. Of expert masks they called 31 and 34 of 36 real. The evidence, with every number
+that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
 No human grader has judged the capillary beds. The beds **with side trees** were chosen against
 published OCT angiograms, five of the superficial and four of the deep slab, and what AI vision
@@ -552,11 +555,9 @@ name against a deep picture is that its lines have one width and one brightness 
 corners, the grain of its dark middle, which lies evenly up to the rim, a black ground between
 the lines, and places where vessels gather like a star. Against a superficial one they name a
 nearly round, smooth rim of the dark middle (most of them saw versions before this one, whose rim
-has corners), a fine net that is equally fine and bright everywhere, in strokes side by side,
-vessels of middle width that keep one width and close loops, and larger vessels that come from
-all sides. Those run straight towards the fovea above and below it, where those of real eyes
-sweep in from the side of the disc: a fault of the grown eye and of how such a field draws its
-vessels. The capillaries of one bed, the intermediate one, are thinner than those of the others,
+has corners), a fine net that is equally fine and bright everywhere, in strokes side by side, and
+vessels of middle width that keep one width, close loops and meet by fours and fives in one point.
+The capillaries of one bed, the intermediate one, are thinner than those of the others,
 for the sake of the pictures. Beds **without side trees** were measured on networks: fields of
 eight eyes, row by row, and some rows read outside their tolerance. A field draws fewer
 arterioles and venules than graders label on angiograms (2.7 mm of labelled vessel per mm^2 where
@@ -674,7 +675,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5861
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5830
 tests are skipped and the others pass. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field

@@ -1328,8 +1328,8 @@ class BedFields:
         safe = np.maximum(np.where(ok, distance, 1.0), 1e-9)
         return (
             np.where(ok, (sleeve + band - safe) / band, 0.0),
-            (x - self._sleeved_at[nearest, 0]) / safe,
-            (y - self._sleeved_at[nearest, 1]) / safe,
+            np.where(ok, (x - self._sleeved_at[nearest, 0]) / safe, 0.0),
+            np.where(ok, (y - self._sleeved_at[nearest, 1]) / safe, 0.0),
         )
 
     def _before_the_inner_edge(self, bed: int, x: np.ndarray, y: np.ndarray) -> _Triple:

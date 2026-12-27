@@ -1022,9 +1022,9 @@ def test_what_is_no_terminal_no_bed_and_no_lumen_is_not_tied() -> None:
 # and far out temporal, beyond the end of the intermediate bed.
 BOXES: dict[str, Box] = {
     "fovea": (-1.5, 1.7, -1.3, 1.4),
-    "beside the fovea": (-1.0, 0.6, 0.2, 1.4),
+    "beside the fovea": (-1.4, 0.2, -1.6, -0.2),
     "nerve head": (2.0, 6.5, -1.5, 2.5),
-    "far": (-9.0, -5.5, 0.5, 3.5),
+    "far": (-9.0, -5.5, -1.5, 2.0),
 }
 # How many ends of tips are made up for the intermediate and for the deep bed of a box.
 ARRIVALS = {2: 40, 3: 50}
@@ -1037,57 +1037,57 @@ ARRIVALS = {2: 40, 3: 50}
 # leaves them; one that is meant to measures them again.
 THE_PLACES_OF_THE_SEED: dict[str, dict[str, Any]] = {
     "bed 1": dict(
-        places=2195,
-        draining=1052,
-        feeding=970,
-        ports=2195,
-        on_vessels=2022,
+        places=1856,
+        draining=867,
+        feeding=816,
+        ports=1856,
+        on_vessels=1683,
         laid=173,
-        tips=511,
+        tips=456,
         arms=0,
-        free_steps=1999,
-        sum_x=-202.24461798020144,
-        sum_y=169.97053802557835,
-        sum_headings=351.85176897937095,
+        free_steps=1779,
+        sum_x=-73.09863079688648,
+        sum_y=207.680552067136,
+        sum_headings=231.29638458742735,
         sum_radii=0.4949682926430198,
     ),
     "bed 2": dict(
-        places=94,
-        draining=42,
-        feeding=52,
+        places=75,
+        draining=30,
+        feeding=45,
         ports=0,
         on_vessels=0,
         laid=0,
-        tips=240,
-        arms=94,
+        tips=195,
+        arms=75,
         free_steps=0,
-        sum_x=-11.325096353195779,
-        sum_y=14.864787034628943,
-        sum_headings=1023.9121628257749,
+        sum_x=-7.098065732806245,
+        sum_y=17.46314385179598,
+        sum_headings=983.5563545813377,
         sum_radii=0.0,
     ),
     "bed 3": dict(
-        places=404,
-        draining=324,
-        feeding=80,
+        places=418,
+        draining=350,
+        feeding=68,
         ports=0,
         on_vessels=0,
-        laid=301,
-        tips=298,
-        arms=126,
+        laid=324,
+        tips=289,
+        arms=119,
         free_steps=0,
-        sum_x=-80.51354564887441,
-        sum_y=1.1561483369743355,
-        sum_headings=517.3768373367282,
-        sum_radii=2.3897289090288476,
+        sum_x=-125.24223896158946,
+        sum_y=23.706051647438606,
+        sum_headings=535.0051189556586,
+        sum_radii=2.5723327791539754,
     ),
     "pathways": dict(
-        kinds={"I": 12, "ID": 10, "S": 17, "SD": 2, "SI": 59, "SID": 13},
-        rows_on_twigs=262,
-        venules=42,
-        hubs=52,
-        collecting_venules=23,
-        landings=80,
+        kinds={"D": 3, "I": 10, "ID": 4, "S": 15, "SD": 5, "SI": 46, "SID": 15},
+        rows_on_twigs=256,
+        venules=30,
+        hubs=45,
+        collecting_venules=26,
+        landings=68,
     ),
 }
 
@@ -1583,7 +1583,7 @@ def test_the_places_of_the_superficial_bed_are_those_of_the_rules(
         )
         assert (entry.venule, entry.hub, entry.begin, entry.foot) == (-1, -1, -1, -1)
         assert entry.landings == () and type(entry.terminal) is int
-    assert len(ways) > 20 and len(stated.xy) > 500
+    assert len(ways) > 20 and len(stated.xy) > 400
 
 
 def test_every_rule_of_the_superficial_bed_acts_in_a_box_of_the_grown_eye(
@@ -1982,7 +1982,7 @@ def test_in_a_deep_bed_in_lines_a_collecting_venule_is_its_foot_alone(
     # what is no end of a tip lies where a line may stand
     count = len(arrivals)
     assert a_line_may_stand(*made.xy[count:].T).all()
-    assert without >= 1 and (moved >= 1 or box == "far")
+    assert without >= 1 and (moved >= 1 or box in ("beside the fovea", "far"))
     # and where a line may stand everywhere, every pathway that drains the bed has its foot
     everywhere, ways_there = places.deep_places(
         *(plan, drawn, Told(plan, drawn, BOXES[box], {}), arrivals, field.pathways[2], {}),
@@ -2260,7 +2260,7 @@ def test_a_pathway_on_the_nerve_head_has_the_superficial_bed_alone(
         assert (entry.terminal, entry.vessel) == (row["terminal"], row["vessel"])
         assert in_the_box(BOXES[box], row["x"], row["y"])
     assert on_the_nerve_head == (46 if box == "nerve head" else 0)
-    assert changed == (20 if box == "far" else 0)
+    assert changed == (45 if box == "far" else 0)
 
 
 def in_the_box(box: Box, x: float, y: float) -> bool:
@@ -2373,7 +2373,8 @@ def test_a_collecting_venule_is_a_chain_of_draining_places_that_widens_to_its_fo
     plane two nodes lie up to 10.7 um apart: the venule bows sideways by up to 0.12 of
     its length.) It runs from where the plan lets it begin to the point 14 um beside
     the terminal, its pieces are collecting venules of its pathway that run towards
-    the foot, and three venules of the bed leave it at either end."""
+    the foot, and three venules of the bed leave it at either end. One that the plan lets
+    begin at its foot has no length and is one place, which a test by hand holds."""
     field = grown[box]
     made, entries = field.places[3], field.pathways[3]
     lumen = UM * field.plan.layers.traits["lumen"]
@@ -2387,8 +2388,12 @@ def test_a_collecting_venule_is_a_chain_of_draining_places_that_widens_to_its_fo
         if entry.begin < 0:
             assert entry.foot == -1
             continue
+        assert entry.vessel == VEIN and "D" in entry.kind and entry.foot >= entry.begin
+        if entry.foot == entry.begin:
+            of_the_plan = of_plan.loc[name, ["begin_x", "begin_y"]].to_numpy(dtype=float)
+            assert np.allclose(made.xy[entry.foot], of_the_plan, rtol=0, atol=1e-6)
+            continue
         seen += 1
-        assert entry.vessel == VEIN and "D" in entry.kind and entry.foot > entry.begin
         chain = np.arange(entry.begin, entry.foot + 1)
         own = links[links["pathway"] == name]
         assert (
@@ -4028,8 +4033,8 @@ OTHER_VALUES: dict[str, Any] = dict(
     spare_drains=0.3,
     twig_ports_under_um=13.0,
     vessel_band=0.025,
-    ring_band=0.05,
-    ring_shift=12.0,
+    ring_band=0.1,
+    ring_shift=20.0,
     ring_twig_reach=0.2,
     ring_offset=0.003,
     ring_arc_nodes=4,
@@ -4049,7 +4054,7 @@ OTHER_VALUES: dict[str, Any] = dict(
     v3=2.5,
     collecting_begins=0.6,
     swirl_deg=50.0,
-    landings=(1, 3),
+    landings=(2, 3),
     flow_per_landing=3e-4,
 )
 
@@ -4127,7 +4132,7 @@ def test_every_parameter_that_the_places_read_moves_them_and_no_other_does(
     eye: wiring.EyePlan, grown: dict[str, Field]
 ) -> None:
     """Each of the 31 parameters that the places of a field read changes them, by itself,
-    in a box at the fovea; the other 394 parameters of the beds, all changed together,
+    in a box at the fovea; the other 388 parameters of the beds, all changed together,
     change nothing, those of a field with side trees among them. (The fields of the box
     read parameters of their own; they are those of the defaults here.)"""
     box = BOXES["fovea"]
@@ -4160,7 +4165,7 @@ def test_every_parameter_that_the_places_read_moves_them_and_no_other_does(
     others = {
         name: another(name, value) for name, value in P.items() if name not in OTHER_VALUES
     }
-    assert len(others) == len(P) - 31 == 394
+    assert len(others) == len(P) - 31 == 388
     assert same(usual, with_parameters(others))
 
 

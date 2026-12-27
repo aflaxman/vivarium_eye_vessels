@@ -67,8 +67,8 @@ by flow of the channels that become arterioles and venules:
    young it selects that channel again and again from the pressures of its neighbours, and
    because a channel conducts the better the more flow it carries, the flow sorts itself into
    trunks, branches and twigs. With age a channel consolidates and stays. Where the tissue has a
-   **template** for vessels to follow (out of the disc radially, towards the fovea round the
-   macula), a channel along it conducts better than one across it.
+   **template** for vessels to follow (out of the disc radially, and round the macula to the
+   fovea from the side of the disc), a channel along it conducts better than one across it.
 5. The two systems shape each other: at the small scale they **avoid** each other, next to the
    disc their trunks run as **couples**, and each has its own **watershed** temporal to the
    fovea that capillaries cross and vessels do not.
@@ -82,7 +82,7 @@ tensions balance, and every vessel takes the **path** of an elastic rod held by 
 grew in, so that trunks run in long arcs and twigs stay crooked. Forks of comparable daughters
 are opened, and the gap between an artery and a vein that run side by side varies along their
 course. The output is a table of about 61,000 vessel nodes (3.4 m of vessel, from 7 to 10 um
-wide at its thinnest to 145 to 220 um on the nerve head, depending on the eye), each with its
+wide at its thinnest to 145 to 225 um on the nerve head, depending on the eye), each with its
 position, its upstream node, its lumen radius, its type and its flow.
 
 The eye that development leaves has one layer of vessels, no capillaries as vessels, no
@@ -104,7 +104,7 @@ else that this page describes before section 12 are what they were before the pa
 
 ![Growth of the default eye](vnv/growth.gif)
 
-*The default eye (seed 123456) from day 0 to day 231 of development, a frame every 4 days:
+*The default eye (seed 123456) from day 0 to day 233 of development, a frame every 4 days:
 arteries red, veins blue, tissue that the plexus has not reached as grey dots, the rim of the
 optic disc and a cross on the fovea; the dashed circle is the field of a fundus photograph. On
 day 0 the eye has the vessels of its nerve head and nothing else. The film is what
@@ -156,28 +156,28 @@ scorecard, misses included, is in validation.md.
 | Fovea below the disc centre | 7.76 ± 3.63 degrees in 6043 eyes (Jonas RA et al. 2015b); 0.53 ± 0.34 mm (Jonas JB et al. 1989) | prescribed, by the same two parameters | 5.4 degrees (-0.3 to 11.8) |
 | Optic disc | 1.92 mm vertical by 1.76 mm horizontal (Jonas JB et al. 1988); disc-fovea distance 2.65 ± 0.30 disc diameters (Jonas RA et al. 2015a) | prescribed: a round disc, `disc_radius` 0.90 mm ± 5 % | ratio 2.63 |
 | Optic cup, and where the central vessels emerge | HRF photographs: the pale pit of the disc has an equivalent radius of 0.55 ± 0.055 disc radii (0.46 to 0.67) and its centre lies 0.27 disc radii temporal of the disc centre. The vessel origin published with the dataset lies on the nasal edge of the pit, 0.39 ± 0.11 disc radii nasal of the disc centre (0.19 to 0.57) | prescribed to those measurements: `cup_rel`, `cup_offset`, `hub_margin` | cup radius 0.46 to 0.63 disc radii; the central vessels surface 0.38 ± 0.15 disc radii nasal of the disc centre (0.07 to 0.66; 30 seeds) |
-| Foveal avascular zone | area 0.25 to 0.28 mm^2 (sd 0.10) in four OCT angiography series (Samara et al. 2015; Coscas et al. 2016; Garrity et al. 2017; Lavia et al. 2019); effective diameter 0.62 to 0.63 mm by adaptive optics, and 0.05 to 1.05 mm^2 across 42 subjects (Tam et al. 2010; Chui et al. 2012; Dubis et al. 2012) | prescribed per eye: no tissue site inside an outline of radius `faz_radius` (0.42 mm in the median eye, sd of its logarithm 0.12), a little elongated and lobed | radius 0.33 to 0.53 mm; nearest vessel of any caliber 0.32 to 0.55 mm from the fovea (mean 0.43; 30 seeds) |
-| Main trunks | the central retinal artery "has 4 main branches" (Kolb, Webvision); HRF labels: 4.4 ± 1.2 arteries and 4.5 ± 0.9 veins wider than 78 um cross a circle 0.4 DFD from the disc centre | a plan on the nerve head, drawn for every eye: at either pole a temporal and a nasal main branch per system, of unequal conductance; grown beyond the disc | 3.6 and 4.8 |
-| Calibers at the disc | central retinal arteriolar and venular equivalents (Knudtson et al. 2003) 144 ± 14 and 214 ± 22 um in 5979 adults aged 45 to 84 (Wong et al. 2006); HRF labels by the same formula 162 ± 15 and 241 ± 22 um; ratio 0.67 in both | caliber is a function of flow fixed by anchors (`artery_trunk`, `vein_trunk`), times the two caliber traits of the eye; the flows are grown | 162 and 237 um, ratio 0.69; single eyes 146 to 179 and 200 to 283 um |
-| Central retinal artery | 163 ± 17 um in 24 healthy young men, computed from flow and velocity (Dorner et al. 2002) | the artery law continued beyond its trunk anchor | 159 um for the whole arterial flow of an eye of average caliber; the widest arterial segment that is drawn, on the nerve head, is 130 um in the default eye |
-| Vessels near the disc | measurable arteries 39 to 134 um, veins 64 to 177 um (Riva et al. 1985); HRF labels: widest artery 118 ± 16 um, widest vein 154 ± 18 um | the same anchors and traits | 121 and 148 um |
-| Temporal arcades | HRF labels: the arcade vein passes 0.96 ± 0.17 DFD above and 0.85 ± 0.18 DFD below the disc-fovea axis at the fovea | grown: the plexus goes round a prescribed late field | 0.91 and 0.83 DFD |
+| Foveal avascular zone | area 0.25 to 0.28 mm^2 (sd 0.10) in four OCT angiography series (Samara et al. 2015; Coscas et al. 2016; Garrity et al. 2017; Lavia et al. 2019); effective diameter 0.62 to 0.63 mm by adaptive optics, and 0.05 to 1.05 mm^2 across 42 subjects (Tam et al. 2010; Chui et al. 2012; Dubis et al. 2012) | prescribed per eye: no tissue site inside an outline of radius `faz_radius` (0.42 mm in the median eye, sd of its logarithm 0.12), a little elongated and lobed | radius 0.33 to 0.53 mm; nearest vessel of any caliber 0.29 to 0.54 mm from the fovea (mean 0.43; 30 seeds) |
+| Main trunks | the central retinal artery "has 4 main branches" (Kolb, Webvision); HRF labels: 4.4 ± 1.2 arteries and 4.5 ± 0.9 veins wider than 78 um cross a circle 0.4 DFD from the disc centre | a plan on the nerve head, drawn for every eye: at either pole a temporal and a nasal main branch per system, of unequal conductance; grown beyond the disc | 3.9 and 4.8 |
+| Calibers at the disc | central retinal arteriolar and venular equivalents (Knudtson et al. 2003) 144 ± 14 and 214 ± 22 um in 5979 adults aged 45 to 84 (Wong et al. 2006); HRF labels by the same formula 162 ± 15 and 241 ± 22 um; ratio 0.67 in both | caliber is a function of flow fixed by anchors (`artery_trunk`, `vein_trunk`), times the two caliber traits of the eye; the flows are grown | 163 and 237 um, ratio 0.69; single eyes 146 to 179 and 199 to 283 um |
+| Central retinal artery | 163 ± 17 um in 24 healthy young men, computed from flow and velocity (Dorner et al. 2002) | the artery law continued beyond its trunk anchor | 159 um for the whole arterial flow of an eye of average caliber; the widest arterial segment that is drawn, on the nerve head, is 131 um in the default eye |
+| Vessels near the disc | measurable arteries 39 to 134 um, veins 64 to 177 um (Riva et al. 1985); HRF labels: widest artery 118 ± 16 um, widest vein 154 ± 18 um | the same anchors and traits | 120 and 147 um |
+| Temporal arcades | HRF labels: the arcade vein passes 0.96 ± 0.17 DFD above and 0.85 ± 0.18 DFD below the disc-fovea axis at the fovea | grown: the plexus goes round a prescribed late field | 0.96 and 0.80 DFD |
 | Nasal vessels | run out from the disc nearly radially, without an arcade. HRF labels: vessels nasal of the disc lie 18.7 ± 5.1 degrees off the radius from the disc ([4.9](#49-what-the-rules-of-the-nerve-head-the-template-and-the-demand-were-set-against)) | a template: nasal of the disc a channel along the radius conducts better than one across it (`fibre_gain`); the vessels are grown | 15.2 ± 2.1 degrees on drawings of six eyes (4.9); not in the scorecard. Their trunks are a fifth to a quarter thinner than real ones ([section 10](#10-known-differences-from-real-eyes), item 11) |
-| Temporal raphe | the raphe makes 170.3 ± 3.6 degrees with the line from the fovea to the disc (Huang et al. 2014); HRF labels: no vessel wider than 40 um crosses it in any of the 15 eyes | prescribed: a watershed line per system, displaced from the horizontal meridian; grown: what crosses it | a vessel over 40 um crosses it in none of the 8 eyes and in 4 of 30; 3.8 labelled vessels cross it in all (HRF 2.4 ± 1.5) |
-| Arteries and veins | HRF labels: arteries are 0.50 ± 0.02 of the labelled length; around the disc 0.77 ± 0.12 of neighbouring trunks are of the other type | grown: both systems drain the same tissue and avoid each other | 0.50; 0.92 |
+| Temporal raphe | the raphe makes 170.3 ± 3.6 degrees with the line from the fovea to the disc (Huang et al. 2014); HRF labels: no vessel wider than 40 um crosses it in any of the 15 eyes | prescribed: a watershed line per system, displaced from the horizontal meridian; grown: what crosses it | a vessel over 40 um crosses it in none of 30 eyes; 1.6 labelled vessels cross it in all, and 2.0 over the 30 eyes (HRF 2.4 ± 1.5) |
+| Arteries and veins | HRF labels: arteries are 0.50 ± 0.02 of the labelled length; around the disc 0.77 ± 0.12 of neighbouring trunks are of the other type | grown: both systems drain the same tissue and avoid each other | 0.51; 0.92 |
 | No artery crosses an artery, no vein a vein | anatomy | by construction: the mesh is planar and a system uses an edge at most once | 0 same-type crossings in every eye |
-| Junction exponent x in d0^x = d1^x + d2^x | arteries 2.65 ± 0.18 (SEM; Stanton et al. 1995) and 2.59 to 2.7 (Luo et al. 2017); veins 1.95 to 2.1 (Luo et al. 2017) | not aimed at: the exponents follow from the caliber anchors (3.69 for arteries, 3.25 for veins) | 3.21 and 2.74: missed |
-| Angle between the daughters of a junction | 84 ± 3 degrees (SEM; Stanton et al. 1995); 78 degrees, SD 18 (Luo et al. 2017); HRF labels 81.4 ± 3.1 | grown, and then shaped by the path model, which opens forks of comparable daughters | 72.1 degrees: missed |
+| Junction exponent x in d0^x = d1^x + d2^x | arteries 2.65 ± 0.18 (SEM; Stanton et al. 1995) and 2.59 to 2.7 (Luo et al. 2017); veins 1.95 to 2.1 (Luo et al. 2017) | not aimed at: the exponents follow from the caliber anchors (3.69 for arteries, 3.25 for veins) | 3.23 and 2.78: missed |
+| Angle between the daughters of a junction | 84 ± 3 degrees (SEM; Stanton et al. 1995); 78 degrees, SD 18 (Luo et al. 2017); HRF labels 81.4 ± 3.1 | grown, and then shaped by the path model, which opens forks of comparable daughters | 71.6 degrees: missed |
 | Cilioretinal artery | present in 32 % of 2000 eyes (Justice and Lehmann 1976) | in 30 % of eyes the plan of the nerve head has a wide branch of the central artery across the cup to the temporal rim; the model has no ciliary circulation | not reproduced: in the two eyes of six examined that had the branch it stayed thinner than a photograph shows ([4.3](#43-the-nerve-head-_nerve_head_vessels-init_state)) |
 | Order of development | vessels spread from the disc; at 26 weeks of gestation the vessel-free region round the fovea is still open temporally along the horizontal meridian, at 37 weeks it is a closed circle, and the fovea is never vascularised (Provis and Hendrickson 2008) | prescribed fields of competence; the timing is grown | the plexus leaves the disc at its poles, grows round the macula and closes on the fovea last |
-| Speed of the front | macaque: about 225 um per day; human rates "comparable" by the same paper (Gariano et al. 1994), while the textbook weeks of onset and of arrival at the periphery imply about 0.1 mm per day: unresolved between 0.1 and 0.2 mm per day | prescribed: `front_speed_mm_per_day` 0.2 | development complete on day 206 to 252 (30 seeds) |
+| Speed of the front | macaque: about 225 um per day; human rates "comparable" by the same paper (Gariano et al. 1994), while the textbook weeks of onset and of arrival at the periphery imply about 0.1 mm per day: unresolved between 0.1 and 0.2 mm per day | prescribed: `front_speed_mm_per_day` 0.2 | development complete on day 205 to 252 (30 seeds) |
 
 Four remarks on this table.
 
 - The avascular zone of the model differs from eye to eye and is larger than the capillary-free
   zone of angiography, which is about 0.6 mm across. Its median radius is the one the engine had
   for every eye before it had traits; that had been set so that the nearest vessel which a
-  fundus label shows lies where it does in the HRF masks (now 0.107 DFD against 0.105 ± 0.020),
+  fundus label shows lies where it does in the HRF masks (now 0.121 DFD against 0.105 ± 0.020),
   not to the size of the zone of angiography.
 - The calibers of the widest trunks at the disc are right because the caliber law is anchored
   on them, and the junction exponents are wrong for the same reason: one power law per system
@@ -257,7 +257,7 @@ N below. All of this section is drawn before anything else of the eye, and
   within 40 degrees of the horizontal. An eye has 25 to 35 planned vessels (30 seeds), and
   every eye has a plan of its own.
 - **Watersheds** (`_watersheds`). For each system a line temporal to the fovea,
-  `y = s + three sinusoids of x`, with s = ± 0.70 mm (times 0.8 to 1.2), on opposite sides of the
+  `y = s + three sinusoids of x`, with s = ± 0.35 mm (times 0.8 to 1.2), on opposite sides of the
   horizontal meridian for arteries and veins (which side is a coin toss), and undulations of
   0.13 to 0.25 mm at wavelengths of 1.7, 2.9 and 4.6 mm, drawn separately for the two systems.
 
@@ -303,26 +303,57 @@ never cross.
 
 **The template** (`_direction_field`). The channels are not all alike: where the tissue has a
 direction for vessels to follow, a channel along it conducts better than one across it. With phi
-the angle between an edge and the radius from the disc centre, or from the fovea, the hydraulic
-length of the edge is multiplied by
+the angle between an edge and that direction, the radius from the disc centre or, round the
+fovea, the one given below, the hydraulic length of the edge is multiplied by
 
     exp( gain x weight x (1 - 2 cos^2 phi) )
 
-| Where | Gain | An edge along the radius / across it | Weight |
+| Where | Gain | An edge along the direction / across it | Weight |
 |---|---|---|---|
 | Nasal of the disc | `fibre_gain` = 0.22 | x 0.80 / x 1.25 | 1 within 55 degrees of the nasal horizontal as seen from the disc centre, 0 beyond 95 degrees (`fibre_sector`); rising over the first 0.5 mm outside the rim of the disc, and with no outer limit |
 | A collar round the whole disc | `collar_gain` = 0.35 | x 0.70 / x 1.42 | rising over the first 0.3 mm outside the rim, 1 up to 0.5 mm and 0 from 1.4 mm (`collar_reach`) |
-| Round the fovea | `foveal_gain` = 0.45 | x 0.64 / x 1.57 | 1 within 1.5 mm of the fovea, 0 from 2.4 mm (`foveal_reach`) |
+| Round the fovea | `foveal_gain` = 0.50 | x 0.61 / x 1.65 | temporal of the fovea 1 within 2.0 mm of it and 0 from 3.0 mm (`foveal_reach`), towards the disc 1 within 1.0 mm and 0 from 2.0 mm (`foveal_reach_nasal`), and between the two a share of each, half of each above and below the fovea |
 
 Where the first two overlap the stronger one holds; the third is added. The field is there
-before any vessel and does not change. The reason given for it: in the human fetal retina
-astrocytes lie along the optic axons and with the developing vessels and run ahead of the
-vessels by 150 um to a few hundred um (Provis et al. 1997; Provis 2001), committed astrocytes
-are found with formed vessels and nerve fibre bundles (Chan-Ling et al. 2004), and vessels
-develop along the densest regions of axons (Hood et al. 2008); the nerve fibres leave the disc
-radially. The model has no astrocytes and no nerve fibre layer, only this field. Its gains were
-set on drawings (4.9); what it does to the direction of vessels is in
-[section 6](#6-parameters).
+before any vessel and does not change.
+
+**Round the fovea the template leans.** Its direction is the way to the fovea, turned towards
+the side of the disc. Straight above and below the fovea the turn is 20 degrees at 0.5 mm from
+it and 60 degrees from 2.5 mm on, and lies in between at the distances between (`foveal_lean`).
+On the side of the disc it grows with the angle from the horizontal, from nothing there; on the
+other side it goes over to 90 degrees on the horizontal (`foveal_lean_temporal`), so that the
+best channels stand across the raphe. That is how vessels lie in real eyes. In the expert labels
+of the 15 healthy eyes of HRF the vessels above and below the fovea lean from the upright
+towards the disc by 23, 23, 36 and 51 degrees at 0.5 to 1, 1 to 1.5, 1.5 to 2.2 and 2.2 to 3 mm
+from it. In thirty eyes of the model (seeds 3201 to 3230; vessels of 24 um and more) they lean
+by 30, 29, 36 and 41 degrees. In the quarter temporal of the fovea the vessels of the labels run
+across the way to it: the mean of cos 2a, with a the angle from that way, is -0.07, -0.39, -0.47
+and -0.29 at the four distances, and -0.26, -0.18, -0.30 and -0.30 in the model. The two angles,
+the two reaches and the gain were chosen by such counts of the labels, so this is no test of
+them. Readers that are AI vision models, who did not know which was which, took drawings of the
+macula for real 13 times of 36 with a template that leans and 7 times with one that does not,
+and drawings of real eyes 31 times ([validation.md](validation.md), section 4.9).
+
+**What the engine was before.** Until this rule the template pointed straight at the fovea and
+the watersheds of 4.1 lay twice as far apart. With `foveal_gain` 0.45, `foveal_lean` (0, 0),
+`foveal_lean_temporal` 0, both reaches (1.5, 2.4) and `raphe_sep` 0.70 mm the engine still grows
+those eyes, to the last bit, which a test holds. They are the eyes that the blind panels saw,
+but for their calibers (5.2), and on them stand these numbers of the two documents, which were
+not measured again: the calibration of the calibers (5.2; validation.md, 3.7), the screens for a
+shared edge (4.7), what the forks, the couples and the drawings were set against (4.9, 5.5,
+5.6), the comparison with the engine that the package had before the last blind panel
+(validation.md, 3.8), the rows of the capillary beds without side trees (validation.md, 3.9),
+most of what section 12 says of fields without side trees (it says there which numbers are of
+the eyes as they are now), what section 13 says of eyes of the model where it does not say
+otherwise, and the comparison with the scans of a public set (validation.md, 7.8).
+
+The reason given for the template: in the human fetal retina astrocytes lie along the optic
+axons and with the developing vessels and run ahead of the vessels by 150 um to a few hundred um
+(Provis et al. 1997; Provis 2001), committed astrocytes are found with formed vessels and nerve
+fibre bundles (Chan-Ling et al. 2004), and vessels develop along the densest regions of axons
+(Hood et al. 2008); the nerve fibres leave the disc radially. The model has no astrocytes and no
+nerve fibre layer, only this field. Its gains near the disc were set on drawings (4.9); what it
+does to the direction of vessels is in [section 6](#6-parameters).
 
 ### 4.3 The nerve head (`_nerve_head_vessels`, `init_state`)
 
@@ -474,14 +505,14 @@ site is *on a vessel* of the other system when that system carries at least `q_v
   touch penalty is off and it reaches its full value at 2.5 mm (`disc_relief`): at the nerve head
   the trunks are bundled and cannot keep out of each other's way. The rule acts between
   vessels, that is from `q_vessel` up. The node table holds channels from `q_min` = 0.07 mm^2,
-  and most of its length is thinner than `q_vessel`: outside the nerve head 620 to 750 plexus
-  edges of a default eye, 13 to 15 % of the vessel length between sites, hold a vessel of the
+  and most of its length is thinner than `q_vessel`: outside the nerve head 600 to 720 plexus
+  edges of a default eye, 13 to 14 % of the vessel length between sites, hold a vessel of the
   table of each system, at least one of the two below `q_vessel` (the 30 eyes of the
-  evaluation; drawn 23 to 34 um apart in the median). In 19 to 46 of them per eye the vein is
-  a vessel in the sense of the rule (up to 110 um wide) and in 16 to 44 the artery (up to
-  85 um): a thin channel had settled in the edge before the other system's vessel grew past
+  evaluation; drawn 24 to 35 um apart in the median). In 16 to 40 of them per eye the vein is
+  a vessel in the sense of the rule (up to 122 um wide) and in 13 to 45 the artery (up to
+  81 um): a thin channel had settled in the edge before the other system's vessel grew past
   `q_vessel`. On the nerve head, where the planned vessels do not move, 10 to 37 further edges
-  per eye hold a vessel of each system: a trunk of up to 181 um (vein) or 133 um (artery) in
+  per eye hold a vessel of each system: a trunk of up to 180 um (vein) or 134 um (artery) in
   up to 18 and 13 of them, with a thin channel of the other system.
 - **Couples.** Next to the disc the opposite holds for trunks. An edge in the lane beside a trunk
   of the other system (a channel carrying at least `q_pair` = 18 mm^2, a vessel of 63 to 71 um)
@@ -497,12 +528,17 @@ site is *on a vessel* of the other system when that system carries at least `q_v
   ordinary edge. At capillary-level flow the factor is 12, enough to hold the watershed of each
   system on its line. It rises steeply with flow (14 at the flow of the thinnest visible twig, 28
   at 1 mm^2, about 2,000 at 5 mm^2), so twigs end across the line and vessels of 40 um or more
-  do not cross it. Because the two lines lie on
-  opposite sides of the meridian, the end twigs of the arterial tree from one side and of the
-  venous tree from the other overlap in the band between them, and the meridian is not a
-  vessel-free stripe. The two lines are a device: what can be defended is that the watersheds of
-  the two systems need not coincide, not these particular lines. What the judges of the
-  fourth panel saw in that band is in [section 10](#10-known-differences-from-real-eyes).
+  do not cross it. Because the two lines lie on opposite sides of the meridian, the end twigs of
+  the arterial tree from one side and of the venous tree from the other overlap in the band
+  between them, and the meridian is not a vessel-free stripe. How far apart they lie says how
+  empty that band is. In drawings of 15 real eyes a band of 0.5 mm along the raphe holds 0.28 of
+  the vessel length per area that lies beside it (standard deviation 0.21). In drawings of twelve
+  eyes of the model it holds 0.07 of it with the two lines on the meridian, 0.18 with 0.20 mm,
+  0.28 with 0.35 mm, which was therefore taken, and 0.60 with the 0.70 mm that the engine had
+  before; on twelve other eyes it held 0.28 with 0.35 mm and 0.67 with 0.70 mm. The two lines are
+  a device: what can be defended is that the watersheds of the two systems need not coincide, not
+  these particular lines. What the judges of the fourth panel saw in the wider band is in
+  [section 10](#10-known-differences-from-real-eyes).
 
 Within a step the plexus spreads first; then each system in turn (the artery first in odd steps,
 the vein first in even ones) senses the other, attaches the sites that the plexus has entered
@@ -518,22 +554,22 @@ resistance that drives it out of the edge. One that cannot leave stays where it 
 everything it drains: a planned vessel of the nerve head never moves, and its edge is cheap
 for the other system too. The number of edges left so is `shared_edges_left` in the state and
 in the output (`geometry_stats`), and the simulation logs a warning when it is not 0. Where
-the rounds ran (in one of the 30 eyes of the evaluation, seed 103, in which the vein left its
-edge), the venous pressures are computed once more under the rules of development, so the
+the rounds ran, the venous pressures are computed once more under the rules of development, so the
 state does not keep those of the resistance of the rounds.
 
 It is 0 in every eye of the scorecards, of the figures and of the panels, and 1, seldom 2, in
-about one default eye in a hundred. Two screens of 1,000 seeds in all (30000 to 30599 and 40000
-to 40399; seed 30086 is one) found 11 such eyes, every one with the edge on its nerve head: in
+about one default eye in a hundred (2 of the 217 eyes of section 4.8: the seeds 35 and 73). Two
+screens of 1,000 seeds in all of the engine with its earlier numbers (30000 to 30599 and 40000
+to 40399; seed 30086 was one) found 11 such eyes, every one with the edge on its nerve head: in
 the seven that were looked at closely, an edge of 0.07 to 0.13 mm there holds an artery and a
-vein at once, drawn 17 to 150 um apart at its ends. The screens followed only eyes that had
-such an edge early in development, so they are a lower bound. Of the 120 eyes of the
-calibration (validation.md, section 3.7), all checked when they were complete, one keeps an
-edge of another kind (seed 45234): 0.12 mm long and 1.9 mm from the fovea, between a vein of
-26 um and an artery of 24 um that are both just wide enough to count as vessels. Until this step was
-corrected it cut such a vein back to capillary level with everything it drained, without a
-warning: the eleven eyes lost 10 to 48 % of their venous tree, most of them a whole temporal
-arcade, and the eye of the calibration a twig of 1 mm.
+vein at once, drawn 17 to 150 um apart at its ends. The screens followed only eyes that had such
+an edge early in development, so they are a lower bound. Of the 120 eyes of the calibration
+(validation.md, section 3.7), all checked when they were complete, one keeps an edge of another
+kind (seed 45234): 0.12 mm long and 1.9 mm from the fovea, between a vein of 26 um and an artery
+of 24 um that are both just wide enough to count as vessels. Until this step was corrected it
+cut such a vein back to capillary level with everything it drained, without a warning: the
+eleven eyes lost 10 to 48 % of their venous tree, most of them a whole temporal arcade, and the
+eye of the calibration a twig of 1 mm.
 
 ### 4.8 The timeline of a default eye
 
@@ -542,15 +578,15 @@ Measured on six seeds (11, 15, 202, 909, 4242, 123456) with the engine at its de
 | Event | Day of development |
 |---|---|
 | A quarter of the retinal sites entered | 47 to 51 |
-| Half | 77 to 86 |
+| Half | 78 to 86 |
 | Three quarters | 112 to 123 |
-| The late field opens | 117 to 130 |
-| The foveal core opens | 152 to 180 |
-| Last site entered | 199 to 230 |
-| Development complete | 217 to 248 |
+| The late field opens | 115 to 132 |
+| The foveal core opens | 152 to 179 |
+| Last site entered | 199 to 227 |
+| Development complete | 217 to 245 |
 
-Over 30 seeds development is complete on day 206 to 252 (mean 229, one step a day), and over
-220 eyes on day 193 to 266; the default specification runs to day 320.
+Over 30 seeds development is complete on day 205 to 252 (mean 229, one step a day), and over
+217 eyes on day 200 to 259; the default specification runs to day 320.
 
 ### 4.9 What the rules of the nerve head, the template and the demand were set against
 
@@ -594,9 +630,9 @@ vessel. The rest is the capillary bed, which is not output. Within 7 mm of the f
 stands for 0.0346 mm^2, so a vessel there carries the demand of at least three sites
 (0.104 mm^2, 10.6 um in an eye of average caliber); further out, where a site stands for less,
 the thinnest vessels carry just over `q_min` (8.6 um). With the caliber traits of the eye the
-thinnest vessel is 7.3 to 9.6 um wide (30 seeds). Of the 3,414 mm of vessel of the default eye,
-66.5 % is thinner than the 23.5 um that a fundus photograph begins to show, 18.7 % is 23.5 to
-40 um wide, 12.4 % is 40 to 80 um and 2.4 % is wider.
+thinnest vessel is 7.3 to 9.6 um wide (30 seeds). Of the 3,412 mm of vessel of the default eye,
+66.5 % is thinner than the 23.5 um that a fundus photograph begins to show, 19.0 % is 23.5 to
+40 um wide, 12.4 % is 40 to 80 um and 2.2 % is wider.
 
 ### 5.2 Calibers from flow (`diameter_um`)
 
@@ -672,9 +708,9 @@ On the plexus a side branch leaves at a site of its trunk, at the angle of a mes
 model the junction slides along the trunk to where three wall tensions balance, the tension of a
 vessel being its caliber to the power `tension_exponent` = 1.25. A new node is put on the trunk
 there (at most 0.45 of the trunk's plexus edge and 0.2 mm away, feet at least 0.03 mm apart). A
-moved branch that would cross another vessel goes back to its site. Per tree 1,330 to 1,460
-feet are moved and 7 to 26 sent back in the 30 seeds of the evaluation (1,284 moved, and 5
-and 29 sent back, in other eyes). Junctions on the nerve head stay where they are.
+moved branch that would cross another vessel goes back to its site. Per tree 1,320 to 1,450
+feet are moved and 5 to 27 sent back in the 30 seeds of the evaluation. Junctions on the nerve
+head stay where they are.
 
 ### 5.4 Paths (`_prepare`, `_energy`, `vessel_nodes`)
 
@@ -717,7 +753,7 @@ At branch points:
 
 The energy is quadratic, so the balance is one sparse linear system for all nodes of both trees,
 factorised once and solved directly. Roots and tips are pinned. The largest displacement of a
-node from the plexus is 0.16 to 0.32 mm in the 30 seeds (0.34 mm in another eye).
+node from the plexus is 0.18 to 0.32 mm in the 30 seeds.
 
 ### 5.5 Forks open (`_fork_shift`)
 
@@ -745,7 +781,7 @@ it: 5 of the 11 and 7 of the 25 degrees that the two upper classes lacked. Measu
 of 0.5 mm instead of 0.16 mm, the real forks were still 84 to 87 degrees apart and those of the
 model before the rule 67: real daughters keep diverging, so most of what is missing is where
 the plexus sends the daughters, not how the corner is drawn. In the scorecard of the package
-the angle between daughters is 72.1 degrees against 81.4; in four eyes the rule accounts for
+the angle between daughters is 71.6 degrees against 81.4; in four eyes the rule accounts for
 1.6 degrees of it ([section 6](#6-parameters)).
 
 ### 5.6 An artery and a vein side by side (`_couples`)
@@ -768,7 +804,7 @@ midway between the two vessels. The gap therefore breathes along a couple: it cl
 walls touch (on about 9 % of the length, where n is below -1.33) and opens to three times its
 width, and the two courses are not copies of each other. The factor is never negative, so the
 artery keeps its side and the breathing neither makes nor removes a crossing. An eye has 1,200
-to 2,800 ties, 150 to 540 of them between the vessels of a couple (30 seeds).
+to 2,600 ties, 180 to 420 of them between the vessels of a couple (30 seeds).
 
 Measured on the nine artery/vein labels where an artery wider than 45 um has a vein alongside,
 the gap between the walls is 19, 58, 120, 183 and 224 um at the 10th, 25th, 50th, 75th and 90th
@@ -791,19 +827,18 @@ each other; the plain springs on their offset still act.
 **Crossings.** The places on the plexus are planar. Where the balance has made two vessels of
 one system cross, the thinner one first follows the displacement of the larger one; if that
 does not help, the nodes involved fall back to their places on the plexus, and then their
-neighbours. In 30 eyes this touches 0 to 50 nodes per eye (median 12.5, mean 13.5; 0 to 50 in
-the arteries and 0 to 24 in the veins), more than with the engine before (median 0, mean 2.2,
-at most 17). In six eyes that were examined, five of them among the seven with the most such
-nodes, the count fell from 159 nodes in all to 139 without the opening of forks, 124 without
-the breathing of couples, 102 without either and 86 without any tie between arteries and
-veins: each of these rules moves vessels towards their neighbours. Where nodes fall back, a
-vessel takes the corners of the plexus again: in seed 107 that left four corners of 47 to 75
-degrees in an arcade artery of 116 um (validation.md, section 3.4). No eye of any evaluation
-has a crossing within a system.
+neighbours. In 30 eyes this touches 0 to 43 nodes per eye (median 10.5, mean 14.1; 0 to 43 in
+the arteries and 0 to 41 in the veins). In six eyes of the engine with its earlier numbers (4.2)
+that were examined, five of them among the seven with the most such nodes, the count fell from
+159 nodes in all to 139 without the opening of forks, 124 without the breathing of couples, 102
+without either and 86 without any tie between arteries and veins: each of these rules moves
+vessels towards their neighbours. Where nodes fall back, a vessel takes the corners of the plexus
+again: in seed 107 that left four corners of 52 to 100 degrees in an arcade artery of 113 um
+(validation.md, section 3.4). No eye of any evaluation has a crossing within a system.
 
 ## 6. Parameters
 
-`plexus.PARAMS` has 124 parameters and `geometry.GEOMETRY_PARAMS` 42; each has a comment with
+`plexus.PARAMS` has 127 parameters and `geometry.GEOMETRY_PARAMS` 42; each has a comment with
 its unit and meaning in the code. Every one is a number or a flat tuple of numbers, and every
 one can be set in a model specification under `retinal_vasculature.plexus` and
 `retinal_vasculature.geometry`, or given to the functions of the `retina` package as a
@@ -815,11 +850,11 @@ specification: `dt`, which follows from the step size (section 7).
 
 The capillary beds of a field have parameters of their own in two more dictionaries:
 `layers.LAYER_PARAMS` (79 parameters of the layers of the retina and of where its beds lie,
-section 12.2) and `bed_params.PARAMS` (425 parameters of the beds, section 12.5, 258 of them of
+section 12.2) and `bed_params.PARAMS` (419 parameters of the beds, section 12.5, 252 of them of
 side trees, of crowns and of beds in lines). A specification sets them under
 `retinal_vasculature.layers` and `retinal_vasculature.capillaries`, and the same checks hold for
 them. The growth of the eye reads neither: they say how the network of a field is built and take
-effect only where one is built (section 7). A specification can thus set 669 parameters of the
+effect only where one is built (section 7). A specification can thus set 666 parameters of the
 model, and `geometry_interval`.
 
 The parameters of the eye that a user is most likely to change:
@@ -837,7 +872,9 @@ The parameters of the eye that a user is most likely to change:
 | `plexus.exit_temporal`, `exit_nasal`, `exit_gap`, `division_apart`, `division_fork` | (14, 9); (42, 10); (8, 24) degrees; 0.45; 0.30 | The main branches on the nerve head: where they cross the rim, how far the artery and the vein of an exit are apart, and how often the two branches of a pole start apart or as a stem that forks. |
 | `plexus.side_branches`, `papillomacular`, `nasal_twigs`, `fine_twigs`, `cilioretinal` | (0, 1); (1, 3); (2, 4); (3, 6); 0.3 | Numbers of the smaller planned vessels. Weak levers: most of them stay capillary paths (4.3). |
 | `plexus.papillary_resistance`, `trunk_resistance_sd` | 0.1; 0.5 | Resistance of the planned stems and main branches relative to a plexus edge, and how unequal the main branches are. Near 1 the trunks leave the disc elsewhere. |
-| `plexus.fibre_gain`, `collar_gain`, `foveal_gain` | 0.22; 0.35; 0.45 | Strength of the template of directions nasal of the disc, round the disc and round the fovea. 0 switches one off. |
+| `plexus.fibre_gain`, `collar_gain`, `foveal_gain` | 0.22; 0.35; 0.50 | Strength of the template of directions nasal of the disc, round the disc and round the fovea. 0 switches one off. |
+| `plexus.foveal_lean`, `foveal_lean_temporal` | (20, 60) degrees; 90 degrees | By how much the template round the fovea turns from the way to it towards the side of the disc: above and below it at 0.5 and at 2.5 mm, and on the horizontal temporal of it. With 0 it points at the fovea (4.2). |
+| `plexus.foveal_reach`, `foveal_reach_nasal` | (2.0, 3.0) mm; (1.0, 2.0) mm | How far from the fovea that template holds whole and at all, temporal of it and towards the disc. |
 | `plexus.polar_bias`, `polar_bias_nasal`, `polar_reach_nasal`, `pole_lean` | 0.6; 0.65; 1.5 mm; 14 degrees | How strongly, how far out and leaning which way the plexus leaves the disc at its poles first. |
 | `plexus.zone_temporal`, `slow_axis_y`, `slow_kappa`, `outer_early` | -4.25 mm; 3.0 mm; 0.92; 0.35 | Extent and strength of the late field, around which the arcades form. With `outer_early` 1 the field is open from the start. |
 | `plexus.core_axes`, `macula_speed`, `macula_wave`, `wave_roughness` | (1.5, 1.15) mm; 0.3; 0.3; 0.35 mm | The foveal core, which is closed until encircled and then fills towards the fovea, irregularly. |
@@ -845,7 +882,7 @@ The parameters of the eye that a user is most likely to change:
 | `plexus.plastic_age`, `plastic_age_vessel`, `plastic_age_field`, `plastic_age_proximal`, `plastic_age_macula` | 3.5; 1.5; 8; 10; 1.3 mm | How long sites keep selecting their channel: in general, on vessels, in the late field, next to the disc, in the core. |
 | `plexus.beta_touch`, `beta_share` | 0.9; 40 | Avoidance of the other system's vessels: on contact, and along them. |
 | `plexus.pair_gain`, `q_pair`, `pair_reach`, `pair_reach_sd` | 0.66; 18 mm^2; (1.5, 4.0) mm; 0.2 | Lanes beside the trunks of the other system next to the disc, and how far they reach, a trait of the eye. 0 switches them off. |
-| `plexus.raphe_sep`, `raphe_sys_wave`, `raphe_base` | 0.70 mm; 0.25 mm; 12 | The watershed of each system temporal to the fovea: displacement, undulation and strength. |
+| `plexus.raphe_sep`, `raphe_sys_wave`, `raphe_base` | 0.35 mm; 0.25 mm; 12 | The watershed of each system temporal to the fovea: displacement, undulation and strength. The displacement says how empty the band along the raphe is (4.6). |
 | `plexus.eye_caliber_sd`, `eye_vein_to_artery_sd` | 0.055; 0.06 | Spread between eyes of the two caliber traits (5.2). With both at 0 every eye has the calibers of the average eye and the same tree as before; with the first at 0.07 the eyes are those that the fourth blind panel saw. |
 | `plexus.front_speed_mm_per_day` with `time.step_size` | 0.2; 1 day | Their product is the front advance per step. The engine is calibrated for 0.2 mm; see section 7. |
 | `geometry.q_min` | 0.07 mm^2 | The thinnest channel that is output as a vessel. |
@@ -862,59 +899,61 @@ The parameters of the eye that a user is most likely to change:
 Each row is the mean over seeds 101 to 104 of eyes grown with one setting changed and read by
 the anatomy scorecard ([validation.md](validation.md), section 3). A change to a growth parameter
 also changes the realisation of the eye, and four eyes differ among themselves (the four default
-eyes have 31 to 63 artery-vein crossings), so only large effects can be read off this table.
+eyes have 33 to 59 artery-vein crossings), so only large effects can be read off this table.
 The geometry settings of the last rows, and the row without caliber traits, act on the same
 four growth states as the default row.
 
 | Setting | Steps | Labelled centreline, DFD per DFD^2 | Artery-vein crossings | Artery to nearest vein, DFD | What else changes |
 |---|---|---|---|---|---|
 | HRF labels | | 9.43 ± 0.84 | 44.4 ± 8.3 | 0.080 ± 0.008 | |
-| default | 227 | 10.53 | 48 | 0.082 | |
-| `plexus.eye_caliber_sd` 0 and `eye_vein_to_artery_sd` 0 (no caliber traits) | 227 | 10.85 | 49 | 0.079 | the four eyes become alike: centreline density 10.5 to 11.0 instead of 9.2 to 11.5, crossings 43 to 52 instead of 31 to 63, arteriolar equivalent 158 to 161 um instead of 147 to 179, venular 232 to 238 instead of 200 to 245, thinnest vessel 8.6 um in each |
-| `plexus.pair_gain` 0 (no lanes beside trunks) | 230 | 10.58 | 46 | 0.079 | nothing that stands out of the noise; ties between the vessels of a couple 244 per eye against 247 |
-| `plexus.beta_touch` 0 (no avoidance on contact) | 229 | 11.01 | 94 | 0.059 | alternation of arteries and veins round the disc 0.85 instead of 0.90; ties between arteries and veins 2,450 per eye instead of 1,620 |
-| `plexus.raphe_base` 1 (watershed without a barrier) | 226 | 10.59 | 48 | 0.080 | labelled vessels crossing the raphe 2.5 instead of 3.5: five fewer in one of the four eyes and one more in another |
-| `plexus.outer_early` 1 (late field open from the start) | 194 | 10.44 | 45 | 0.084 | the superior arcade vein passes 0.84 instead of 0.96 DFD from the axis at the fovea and 0.31 instead of 0.47 DFD next to the disc; vessels over 60 um come within 0.36 instead of 0.48 DFD of the fovea: arcades run through the upper macula |
-| `plexus.supply_beta` 0 (front not limited by supply) | 212 | 10.53 | 45 | 0.081 | nothing else that stands out of the noise |
-| `plexus.faz_radius` 0.35 mm | 234 | 10.65 | 50 | 0.082 | nearest vessel 0.39 mm from the fovea instead of 0.44; nearest labelled vessel 0.105 DFD instead of 0.106 |
-| `plexus.faz_radius` 0.50 mm | 223 | 10.65 | 53 | 0.077 | 0.54 mm; 0.137 DFD |
-| `plexus.h_macula` 0.13 mm | 231 | 10.44 | 49 | 0.080 | total demand 560 mm^2 instead of 570; nearest vessel 0.47 mm from the fovea; labelled vessels crossing the raphe 2.5 instead of 3.5, fewer in three of the four eyes |
-| `plexus.h` 0.25 mm | 217 | 10.89 | 48 | 0.074 | 8,770 sites instead of 11,860; 4.1 s instead of 5.9 s of growth per eye; total demand 598 mm^2 instead of 570; daughters of a junction 76.7 degrees apart instead of 70.7 |
-| `plexus.fibre_gain`, `collar_gain`, `foveal_gain` 0 (no template) | 227 | 10.48 | 52 | 0.080 | no quantity of the scorecard stands out; the directions of the vessels change (next table) |
-| `plexus.disc_demand` 0 | 229 | 10.61 | 48 | 0.078 | total demand 562 mm^2 instead of 570 |
-| `plexus.demand_fall` (30, 31) and `nasal_fall` (2.2, 4.6, 0) (uniform demand) | 233 | 10.62 | 52 | 0.079 | total demand 615 mm^2; 62,300 nodes and 3,458 mm of vessel instead of 60,900 and 3,404; veins over 78 um at the disc 6.5 instead of 4.25 |
-| `geometry.twig` 22.0 um | 227 | 9.80 | 42 | 0.088 | 407 mm of labelled vessel in a photograph's field instead of 437; unbranched runs 0.135 DFD instead of 0.117 |
-| `geometry.twig` 25.0 um | 227 | 11.22 | 52 | 0.076 | 465 mm; unbranched runs 0.103 DFD |
-| `geometry.q_min` 0.2 mm^2 | 227 | 10.49 | 46 | 0.082 | 34,900 nodes and 1,880 mm instead of 60,900 and 3,404; thinnest vessel 13 to 15 um; one geometry computation 0.31 s instead of 0.77 s; nothing that a label shows changes |
-| `geometry.fork_open` 0 and `fork_open_main` 0 (forks not opened) | 227 | 10.45 | 47 | 0.083 | daughters of a junction 69.1 degrees apart instead of 70.7 (HRF 81.4); arc over chord of thin vessels 1.031 instead of 1.035 (HRF 1.028); the removal of crossings touches 14 nodes per eye instead of 18 |
-| `geometry.couple_breath` 0 (constant gap) | 227 | 10.52 | 48 | 0.082 | no quantity of the scorecard responds; the removal of crossings touches 12 nodes per eye |
-| `geometry.couple_spread` 1.3 | 227 | 10.54 | 48 | 0.082 | no quantity of the scorecard responds; the removal of crossings touches 31 nodes per eye |
+| default | 228 | 10.68 | 50 | 0.077 | |
+| `plexus.eye_caliber_sd` 0 and `eye_vein_to_artery_sd` 0 (no caliber traits) | 228 | 10.99 | 51 | 0.074 | the four eyes become alike: centreline density 10.5 to 11.2 instead of 9.2 to 11.7, crossings 47 to 56 instead of 33 to 59, arteriolar equivalent 158 to 162 um instead of 146 to 179, venular 232 to 238 instead of 199 to 245, thinnest vessel 8.6 um in each |
+| `plexus.pair_gain` 0 (no lanes beside trunks) | 227 | 10.73 | 51 | 0.078 | ties between the vessels of a couple 255 per eye instead of 311; labelled vessels crossing the raphe 2.5 instead of 1.5 |
+| `plexus.beta_touch` 0 (no avoidance on contact) | 228 | 11.07 | 94 | 0.058 | alternation of arteries and veins round the disc 0.84 instead of 0.88; ties between arteries and veins 2,550 per eye instead of 1,730 |
+| `plexus.raphe_base` 1 (watershed without a barrier) | 227 | 10.71 | 51 | 0.078 | labelled vessels crossing the raphe 3.0 instead of 1.5 |
+| `plexus.raphe_sep` 0.70 mm (watersheds twice as far apart) | 229 | 10.72 | 50 | 0.077 | labelled vessels crossing the raphe 5.25 instead of 1.5 |
+| `plexus.foveal_lean` (0, 0) and `foveal_lean_temporal` 0 (the template points at the fovea) | 228 | 10.68 | 51 | 0.077 | labelled vessels crossing the raphe 2.75 instead of 1.5; nearest labelled vessel 0.144 DFD from the fovea instead of 0.122 |
+| `plexus.outer_early` 1 (late field open from the start) | 195 | 10.46 | 44 | 0.084 | the superior arcade vein passes 0.75 instead of 1.00 DFD from the axis at the fovea; vessels over 60 um come within 0.38 instead of 0.46 DFD of the fovea: arcades run through the upper macula |
+| `plexus.supply_beta` 0 (front not limited by supply) | 212 | 10.51 | 47 | 0.080 | nothing else that stands out of the noise |
+| `plexus.faz_radius` 0.35 mm | 235 | 10.62 | 48 | 0.080 | nearest vessel 0.40 mm from the fovea instead of 0.49; nearest labelled vessel 0.112 DFD instead of 0.122 |
+| `plexus.faz_radius` 0.50 mm | 224 | 10.49 | 49 | 0.080 | 0.53 mm; 0.136 DFD |
+| `plexus.h_macula` 0.13 mm | 229 | 10.52 | 49 | 0.078 | total demand 560 mm^2 instead of 570 |
+| `plexus.h` 0.25 mm | 215 | 10.96 | 48 | 0.074 | 8,770 sites instead of 11,860; 3.8 s instead of 5.2 s of growth per eye; total demand 598 mm^2 instead of 570; daughters of a junction 75.8 degrees apart instead of 71.5; labelled vessels crossing the raphe 3.75 instead of 1.5 |
+| `plexus.fibre_gain`, `collar_gain`, `foveal_gain` 0 (no template) | 228 | 10.49 | 50 | 0.080 | labelled vessels crossing the raphe 2.75 instead of 1.5; the directions of the vessels change (next table) |
+| `plexus.disc_demand` 0 | 228 | 10.73 | 48 | 0.079 | total demand 562 mm^2 instead of 570 |
+| `plexus.demand_fall` (30, 31) and `nasal_fall` (2.2, 4.6, 0) (uniform demand) | 232 | 10.64 | 50 | 0.079 | total demand 615 mm^2; 62,400 nodes and 3,462 mm of vessel instead of 60,800 and 3,399; veins over 78 um at the disc 6.25 instead of 4.25 |
+| `geometry.twig` 22.0 um | 228 | 9.91 | 43 | 0.084 | unbranched runs 0.126 DFD instead of 0.115 |
+| `geometry.twig` 25.0 um | 228 | 11.35 | 60 | 0.073 | unbranched runs 0.107 DFD |
+| `geometry.q_min` 0.2 mm^2 | 228 | 10.64 | 50 | 0.078 | 35,100 nodes and 1,891 mm instead of 60,800 and 3,399; thinnest vessel 13 to 15 um; one geometry computation 0.33 s instead of 0.69 s; nothing that a label shows changes |
+| `geometry.fork_open` 0 and `fork_open_main` 0 (forks not opened) | 228 | 10.60 | 49 | 0.078 | daughters of a junction 69.9 degrees apart instead of 71.5 (HRF 81.4); arc over chord of thin vessels 1.031 instead of 1.036 (HRF 1.028); the removal of crossings touches 12 nodes per eye instead of 20 |
+| `geometry.couple_breath` 0 (constant gap) | 228 | 10.67 | 50 | 0.077 | no quantity of the scorecard responds; the removal of crossings touches 16 nodes per eye |
+| `geometry.couple_spread` 1.3 | 228 | 10.69 | 50 | 0.078 | no quantity of the scorecard responds; the removal of crossings touches 30 nodes per eye |
 
 What the template does is not in the scorecard. In the same four eyes, the mean angle between a
-vessel and the radius from the disc centre or from the fovea (45 degrees would be no
-preference), for vessels of 23.5 um or more:
+vessel and the direction of the template there (45 degrees would be no preference), for vessels
+of 23.5 um or more:
 
 | Region | Default | That field off | No template |
 |---|---|---|---|
-| Nasal of the disc, within the sector of `fibre_gain` | 18.4 | 21.4 | 25.3 |
-| The collar, 0.3 to 1.0 mm outside the rim of the disc | 17.2 | 23.7 | 27.1 |
-| Round the fovea, 0.5 to 1.5 mm from it (vessels of 10 um or more) | 33.8 | 40.8 | 39.7 |
+| Nasal of the disc, within 55 degrees of the horizontal, from 0.5 mm outside its rim to 5 mm from its centre | 17.8 | 21.3 | 25.3 |
+| The collar, 0.3 to 1.0 mm outside the rim of the disc | 17.4 | 23.3 | 27.1 |
+| Round the fovea, 0.5 to 1.5 mm from it (vessels of 10 um or more) | 30.4 | 40.0 | 40.9 |
+| 1.5 to 2.5 mm from it (vessels of 10 um or more) | 35.8 | 42.6 | 40.8 |
 
 Four things in these tables deserve a remark.
 
 - **The caliber traits are the largest lever on the drawings.** They do not touch the tree, and
-  they spread the labelled centreline density of four eyes from 10.5 to 11.0 out to 9.2 to
-  11.5 DFD per DFD^2 (8.8 to 11.8 with the caliber spread of 0.07 that the package had before
-  its calibration; 5.2), where the 15 real eyes have 9.43 ± 0.84.
-- **Two rules leave no mark here.** Without the lanes beside trunks (`pair_gain`) and without
-  the limitation of the front by supply (`supply_beta`) the scorecard reads the same within the
-  noise of four eyes. The supply limitation was introduced in the expectation that feedback from
-  supply to growth would thin out the trunks at the disc; it did not, and it is kept in a mild
-  form. Both rules are part of the engine that the fourth panel judged, and neither was changed
-  after that panel.
+  they spread the labelled centreline density of four eyes from 10.5 to 11.2 out to 9.2 to
+  11.7 DFD per DFD^2, where the 15 real eyes have 9.43 ± 0.84.
+- **Two rules leave hardly a mark here.** Without the lanes beside trunks (`pair_gain`) and
+  without the limitation of the front by supply (`supply_beta`) the scorecard reads the same
+  within the noise of four eyes, but for the count of vessels across the raphe without the lanes.
+  The supply limitation was introduced in the expectation that feedback from supply to growth
+  would thin out the trunks at the disc; it did not, and it is kept in a mild form. Both rules are
+  part of the engine that the fourth panel judged, and neither was changed after that panel.
 - **The twig anchor.** With the anchor at 22.0 um the two quantities of this kind that the
   default model misses by more than one tolerance (labelled centreline density and unbranched
-  runs) come to within 0.5 tolerances of their targets in these four eyes. The default of
+  runs) come to within 0.6 and 0.9 tolerances of their targets in these four eyes. The default of
   23.5 um was chosen on drawings (5.2); the scorecard counts differently (it applies one
   threshold of 22.6 um to the network, without a drawing). Which of the two makes the better
   picture has not been judged, and a scorecard is not the judge of that
@@ -958,23 +997,23 @@ field, `layer_params` and `capillary_params`, the two dictionaries in force.
 
 **Time.** One simulation step is one engine step, and the front advance per step is
 `front_speed_mm_per_day` times `time.step_size`. The rules of the engine are calibrated for an
-advance of 0.2 mm, the spacing of the tissue sites, which at 0.2 mm per day is a step of one day:
-the step of the default specification. The engine is not invariant to the step. For the default
-seed, development takes 205, 216, 231, 234 and 262 days at steps of 0.5, 0.75, 1, 1.5 and 2 days
-(for seed 11: 195, 203, 217, 222 and 244), and each is another eye. The front cannot enter more than
-one site per step, so a step beyond the site spacing falls behind the clock; the component warns
-about that at setup. The engine takes `max_steps` = 420 steps at most. At half the step the default
-eye needs 409 of them, and the eyes that develop slowest are ended by the limit before their
-remodelling has settled (seeds 202 and 909, in which all tissue had been entered by then); the
-component warns when development is ended by `max_steps`. Several rules count in steps (sweeps per
-step, the cycle of look-ahead levels, `max_steps`), so a much smaller step is not a more accurate
-model either. Once development is complete the network no longer changes, whatever the end time of
-the simulation.
+advance of 0.2 mm, the spacing of the tissue sites, which at 0.2 mm per day is a step of one
+day: the step of the default specification. The engine is not invariant to the step. For the
+default seed, development takes 204, 218, 233, 236 and 262 days at steps of 0.5, 0.75, 1, 1.5
+and 2 days (for seed 11: 195, 200, 217, 219 and 246), and each is another eye. The front cannot
+enter more than one site per step, so a step beyond the site spacing falls behind the clock; the
+component warns about that at setup. The engine takes `max_steps` = 420 steps at most. At half
+the step the default eye needs 408 of them, and the eyes that develop slowest are ended by the
+limit before their remodelling has settled (seeds 202, 909 and 4242, in which all tissue had
+been entered by then); the component warns when development is ended by `max_steps`. Several
+rules count in steps (sweeps per step, the cycle of look-ahead levels, `max_steps`), so a much
+smaller step is not a more accurate model either. Once development is complete the network no
+longer changes, whatever the end time of the simulation.
 
 **Geometry is computed at setup, then every 30 steps and when development is complete**, not
 every step, because one computation on the grown network costs as much as about 35 engine steps
 (0.8 s against 22 ms). For the default eye that is nine computations: steps 0, 30, ..., 210 and
-231. While the eye develops, the `radius` column and the vessels in the viewer's window are
+233. While the eye develops, the `radius` column and the vessels in the viewer's window are
 those of the last computation (the status line of the window says of which step).
 `vessel_nodes()` always returns the table of the present step, computing it if need be; the
 files of the observer and the finished network are always current. With `geometry_interval` 0
@@ -1040,14 +1079,15 @@ node id): one row per vessel node.
 | `site` | tissue site of the node; -1 for nodes inserted between sites and at the feet of moved side branches |
 | `layer`, `link` | 0 and -1 throughout: one layer, no anastomoses |
 
-Each system is one tree with one root, where its central vessel surfaces on the disc. The root
-is a row at every step, with the radius that its flow gives; until a vessel leaves it, it is a
-node without a segment. In the 30 seeds of the evaluation a default eye has 60,300 to 61,900
-nodes, 3,500 to 3,660 branch points, 3,530 to 3,690 terminals and 3,370 to 3,450 mm of vessel,
-half of it arterial, and its lumen diameters run from 7.3 to 9.6 um at the thinnest to 145 to
-221 um at the widest, according to the caliber traits of the eye. Other eyes go a little
-beyond: 59,500 and 62,000 nodes, 3,411 branch points, 3,440 terminals, 3,347 mm of vessel, and
-143 and 227 um at the widest were seen among some 130 more.
+Each system is one tree with one root, where its central vessel surfaces on the disc. The root is
+a row at every step, with the radius that its flow gives; until a vessel leaves it, it is a node
+without a segment. In the 30 seeds of the evaluation a default eye has 60,300 to 62,200 nodes,
+3,500 to 3,650 branch points, 3,530 to 3,670 terminals and 3,370 to 3,450 mm of vessel, half of it
+arterial, and its lumen diameters run from 7.3 to 9.6 um at the thinnest to 146 to 224 um at the
+widest, according to the caliber traits of the eye. Other eyes go a little beyond: among 187 more
+(the seeds from 1 to 200 that are not among the thirty) there were 59,400 to 62,300 nodes, 3,385
+to 3,707 branch points, 3,418 to 3,737 terminals, 3,338 to 3,459 mm of vessel and 139 to 228 um at
+the widest.
 
 **The description** (`vessel_network_seed<seed>.json`): the seed, the step and day, whether
 development was complete, every parameter of the engine and of the geometry, the version of
@@ -1081,10 +1121,10 @@ The nodes have x, y and a depth below the inner limiting membrane; the segments 
 pieces with a lumen, a kind (artery, vein, capillary), the label of a bed and a role; the third
 file has the surfaces of the layers of the retina on a grid of 20 um, and the fourth the
 description. The files hold the field and a margin of 0.4 mm on every side. Without side trees a
-field of 3 mm at the fovea of the default eye has 141,131 nodes and 148,525 pieces, 133,139 of
-them capillaries, in files of 9.0 MB together, and one of 6 mm 438,854 nodes and 461,440 pieces in
-25.0 MB. With side trees the two fields of eye 12 have 133,412 nodes and 140,028 pieces in 8.5 MB
-and 431,199 and 452,678 in 24.4 MB; its field of 3 mm has 111,836 and 116,979 without them. A
+field of 3 mm at the fovea of the default eye has 137,688 nodes and 144,819 pieces, 129,211 of
+them capillaries, in files of 8.9 MB together, and one of 6 mm 438,922 nodes and 461,553 pieces in
+25.1 MB. With side trees the two fields of eye 12 have 133,842 nodes and 140,552 pieces in 8.6 MB
+and 432,032 and 453,751 in 24.5 MB; its field of 3 mm has 111,427 and 116,496 without them. A
 simulation writes a network without its blood: the columns `flow`, `speed` and `pressure` are NaN
 (12.12). The network of a field is the same whichever other fields are listed with it, and the two
 files of the eye are byte for byte those of a run without fields.
@@ -1210,14 +1250,16 @@ section 2), and not an image. The README of a dataset says what else they are no
 Stated here so that a user of the output knows what not to rely on. The evidence is in
 [validation.md](validation.md): the scorecards in its section 3, the blind panels in its section
 4. The judges of the panels were AI vision models, not ophthalmologists or trained graders; no
-human has graded these images (validation.md, section 4.2). In the fourth panel 23 of 24 ratings
-of drawings of this model said "simulated". That panel saw the eyes as they were before the
-spread of their calibers was calibrated (5.2): the same eyes, with calibers that differ more
-from eye to eye. No panel has judged the eyes as they are now. Items 1 to 6 are what the judges
-of that panel named, most damaging first; items 7 and 10 come from the scorecards and items 8
-and 9 from counts on the node tables. Item 11 was named by no judge and puts no quantity of a
-scorecard outside its tolerance or its range: it was read on the node tables and on the labels
-of the real eyes, across a line that the scorecard does not have (validation.md, section 3.6).
+   human has graded these images (validation.md, section 4.2). In the fourth panel 23 of 24
+   ratings of drawings of this model said "simulated". That panel saw an earlier state of the
+   engine: its calibers differed more from eye to eye (5.2), its template round the fovea did
+   not lean, and its watersheds lay twice as far apart (4.2, 4.6). No panel has judged the eyes
+   as they are now; drawings of their macula were read twice (validation.md, section 4.9). Items
+   1 to 6 are what the judges of that panel named, most damaging first; items 7 and 10 come from
+   the scorecards and items 8 and 9 from counts on the node tables. Item 11 was named by no
+   judge and puts no quantity of a scorecard outside its tolerance or its range: it was read on
+   the node tables and on the labels of the real eyes, across a line that the scorecard does not
+   have (validation.md, section 3.6).
 
 1. **The optic disc.** All trunks of a system meet in one point as straight spokes, a star of
    14 to 20 rays on a drawing, or two of them leave it as one smooth bar. Real discs show a
@@ -1228,22 +1270,23 @@ of the real eyes, across a line that the scorecard does not have (validation.md,
    show a vessel that runs on from the superior into the inferior half, thinnest mid-way, with
    thin closed meshes beside it; in colour the path changes from red to blue. In the node table
    the two systems are never connected, so what is drawn is the end of an arteriole and the end
-   of a venule that meet or overlap; the two watershed lines of 4.6 let the end twigs of the
-   two systems overlap there. In real eyes the tips of superior and inferior twigs
-   interdigitate and do not join. Why the link shows more than with the engine before has not
-   been examined.
-3. **The macula.** A sunburst of forked twigs and long straight twigs round a round free zone.
-   Real eyes show horizontal macular arterioles crossed at right angles by venules, combs of
-   short parallel twigs that face a horizontally elongated free band, and a fan of twigs
-   between disc and macula. Vessels wider than 60 um stay further from the fovea than in real
-   eyes (0.48 against 0.35 DFD; 0.51 over 30 seeds). A count says how: above and below the fovea
-   the vessels of the 15 real masks lean from the upright towards the side of the disc, by 23
-   degrees at 1 to 1.5 mm from it and by 36 at 1.5 to 2.2 mm, and those of eight eyes of the
-   model (lumen 24 um and more) by 13 and 16. On the temporal side the vessels of the masks run
-   across the horizontal: the mean of cos 2a, with a the angle from the way to the fovea, is
-   -0.39 and -0.47 there, and 0.32 and 0.29 in twelve eyes of the model, which run towards the
-   fovea. The rule that does it is the template of directions round the fovea (`foveal_gain`,
-   section 4.2), by which edges that point at the fovea conduct better.
+   of a venule that meet or overlap in the band between the two watershed lines of 4.6. In real
+   eyes the tips of superior and inferior twigs interdigitate and do not join. The two lines lie
+   half as far apart now as when the panel saw it: 2.0 labelled vessels cross the raphe in the
+   mean of 30 eyes where 3.9 did, and 2.4 do in real labels. Nobody has judged whether the link
+   still shows.
+3. **The macula.** In drawings nearly every twig there ends in a fork of two equal prongs, and
+   vessels keep their width and then break into threads. Real eyes show horizontal macular
+   arterioles crossed at right angles by venules, combs of short parallel twigs that face a
+   horizontally elongated free band, and a fan of twigs between disc and macula. Vessels wider
+   than 60 um stay further from the fovea than in real eyes (0.44 against 0.35 DFD; 0.47 over 30
+   seeds), those wider than 50 um make up a fifth of the drawn length about the macula where
+   they make up a third, and the free middle is larger (validation.md, section 4.9). Since the
+   template round the fovea leans (4.2) the vessels above and below it sweep in from the side of
+   the disc, as those of real eyes do, by about as much as far as 2.2 mm from it and by less
+   beyond (41 degrees for 51 at 2.2 to 3 mm). On the side of the disc they run more straight
+   towards it than real ones between 1 and 2.2 mm (the mean of cos 2a is 0.58 and 0.48 for 0.46
+   and 0.23).
 4. **Strokes.** On a drawing the vessels read as strokes of a few constant widths, with clean
    junctions, long unbranched stretches and trunks that kink at junctions. Width is constant
    between branch points and steps at each. Real labels do the same in the mean, but their
@@ -1267,18 +1310,20 @@ of the real eyes, across a line that the scorecard does not have (validation.md,
 6. **Couples.** Next to the disc an artery and a vein are still drawn as rails in some eyes, or
    exactly on top of each other.
 7. **Junctions.** Daughters are 72 degrees apart against 81 in real labels; side branches of
-   trunks are too small (smaller over larger daughter 0.28 against 0.43 for parents over 78 um);
-   the junction exponents are 2.74 (veins) and 3.2 (arteries) against 2.0 and 2.65; vessels
-   branch too often (unbranched runs of 0.114 against 0.138 DFD). All of this is alike in every
-   eye: what is read at junctions varies a tenth to three fifths as much as between real eyes,
+   trunks are too small (smaller over larger daughter 0.27 against 0.43 for parents over 78 um);
+   the junction exponents are 2.78 (veins) and 3.2 (arteries) against 2.0 and 2.65; vessels
+   branch too often (unbranched runs of 0.113 against 0.138 DFD). All of this is alike in every
+   eye: what is read at junctions varies a tenth to two thirds as much as between real eyes,
    because the model has one caliber law and one rule for forks.
 8. **Corners in wide vessels.** Where the removal of crossings sends nodes back to the plexus
-   (5.7), a wide vessel can keep sharp corners: a turn of more than 60 degrees from one segment
-   to the next, in a vessel of 40 um or more outside the nerve head, occurs in 14 of 30 eyes.
+   (5.7), a wide vessel can keep sharp corners: between two branches a turn of more than 60
+   degrees from one segment to the next, in a vessel of 40 um or more outside the nerve head,
+   occurs in 3 of 30 eyes, and where a branch leaves, the vessel turns by so much twice in an
+   eye.
 9. **An artery and a vein in one plexus edge.** The two systems keep out of each other's edges
    from the caliber of the thinnest vessel that a photograph shows; thinner vessels of the
-   table do not. Outside the nerve head 620 to 750 plexus edges of an eye, 13 to 15 % of its
-   vessel length between sites, hold a vessel of each system, drawn 23 to 34 um apart in the
+   table do not. Outside the nerve head 600 to 720 plexus edges of an eye, 13 to 14 % of its
+   vessel length between sites, hold a vessel of each system, drawn 24 to 35 um apart in the
    median, and in a few dozen of them one of the two is wide enough to be seen; on the nerve
    head 10 to 37 more hold a vessel of each system, in some of them a trunk with a thin
    channel of the other system (4.6). About one eye in a hundred also keeps an artery and a
@@ -1289,7 +1334,7 @@ of the real eyes, across a line that the scorecard does not have (validation.md,
 11. **Thin trunks nasal of the disc.** As many labelled vessels run to the nasal side as in a
     real eye, but they are nearly alike in caliber where about three of a real eye's are trunks.
     Across a line 0.3 DFD nasal of the disc centre, at right angles to the disc-fovea axis and
-    within 0.65 DFD of it, the widest artery is 73 ± 6 um in the node tables of the 30 eyes of
+    within 0.65 DFD of it, the widest artery is 72 ± 6 um in the node tables of the 30 eyes of
     the evaluation against 96 ± 12 um in the labels of the 15 real eyes, the widest vein
     85 ± 9 um against 113 ± 16 um, and 1.0 vessels are wider than 83 um against 3.0; on other
     lines there the widest artery and vein are a fifth to a quarter thinner than real ones. The
@@ -1301,46 +1346,44 @@ of the real eyes, across a line that the scorecard does not have (validation.md,
     at their calibers, the same seeds have 81 and 93 um, a third and a quarter of the way. What
     gathers the nasal flow of a real eye into trunks was not found (validation.md, section 3.6).
 
-Taken over the eight seeds of the report (101 to 108), and over thirty seeds that include them,
-the mean of every one of the 31 image statistics lies inside the range of the 15 real eyes.
-That depends on the eyes: the distance from the fovea to the nearest wide vessel lies at the
-edge of the real range, and other seeds put its mean, and that of the junctions per length,
-just outside (validation.md, section 3.6). A single simulated eye lies outside the real range
-in 6.1 of the 31 statistics with the eight seeds, which are a wide draw of the caliber trait,
-and in 3.6 over the thirty; a real eye held out of the other 14 does in 3.7. How evenly the
-tissue is covered, which an earlier version of this list named, is no longer among the
-differences: the statistic had been measured with the straight cuts of the frame taken for
-tissue without vessels (2.90 against 2.80 ± 0.12 now, outside the real range in 1 of 30
-eyes).
+Taken over the thirty seeds of the evaluation, the mean of every one of the 31 image statistics
+lies inside the range of the 15 real eyes; over the eight seeds of the report (101 to 108),
+which are among them, one lies just outside, the junctions per length (4.37 against 4.30 in the
+real eye with most; validation.md, section 3.6). A single simulated eye lies outside the real
+range in 6.3 of the 31 statistics with the eight seeds, which are a wide draw of the caliber
+trait, and in 4.3 over the thirty; a real eye held out of the other 14 does in 3.7. The tissue
+is covered a little less evenly than in real eyes (void heterogeneity 2.94 against 2.80 ± 0.12,
+outside the real range in 8 of 30 eyes).
 
 ### The capillary beds of a field
 
 A field is built with beds that are grown or, where `side_trees` is 1, with side trees and beds
 in lines (12.15), and what is known of the two rests on different things.
 
-**With side trees and lines** few of the quantities of [validation.md](validation.md), section 3.9,
-were read on a network, and on two eyes only (12.15). Their numbers were chosen against pictures of
-3 mm at the fovea under the preset `plex_3mm_matched`, beside published ones, five of the
-superficial and four of the deep slab. Readers, AI vision models, saw a single simulated picture
-among four published ones (section 7.9 there): in the superficial slab 3 of 16 held it the least
-real of the five, in the deep one, whose pictures had the superficial vessels of an earlier version,
-4 of 16, where chance gives 3.2. Where eight pictures of an earlier version lay beside four
-published ones they were told from them nearly every time, and nobody has seen several of the
-present numbers beside such pictures. What readers name against a superficial picture: a rim of the
-dark middle that is nearly round and smooth, with evenly spaced arcs about it (most of them saw
-versions before this one, whose rim has corners); a fine net that is equally fine and bright
-everywhere, in strokes side by side; vessels of middle width that keep one width and join their
-neighbours, where a real branch grows thin and dim and is lost in the net; and larger vessels that
-come from all four sides. By a count these stand on all sides as in the published pictures, but
-above and below the fovea they run straight towards it, where those of real eyes sweep in from the
-side of the disc: that is a fault of the grown eye (the template of directions round the fovea,
-section 4.2), and of the turn of the drawn vessels away from the horizontal (12.6). Against a deep
-one: lines of one width and one brightness, evenly spaced out to the corners; a smooth rim of the
-dark middle with the bare ends of lines; places where vessels gather like a star, where real ones
-are few and unequal and often a short trunk; a grain of the dark middle that is even up to its rim;
-and a black ground between the lines, where the published pictures have haze. Any place away from
-the fovea nobody has looked at. The lines of the intermediate bed are thinner than those of the
-others, which was chosen for the pictures (12.15).
+**With side trees and lines** few of the quantities of [validation.md](validation.md), section
+3.9, were read on a network, and on two eyes only (12.15). Their numbers were chosen against
+pictures of 3 mm at the fovea under the preset `plex_3mm_matched`, beside published ones, five of
+the superficial and four of the deep slab. Readers, AI vision models, saw a single simulated
+picture among four published ones (section 7.9 there): in the superficial slab 4 of 16 held it the
+least real of the five and 6 the most, in the deep one, whose pictures had the superficial vessels
+of an earlier version, 4 of 16, where chance gives 3.2. Where eight pictures of an earlier version
+lay beside four published ones they were told from them nearly every time, and nobody has seen
+several of the present numbers beside such pictures. What readers name against a superficial
+picture: a rim of the dark middle that is nearly round and smooth, with evenly spaced arcs about
+it (most of them saw versions before this one, whose rim has corners); a fine net that is equally
+fine and bright everywhere, in strokes side by side; vessels of middle width that keep one width
+and join their neighbours, where a real branch grows thin and dim and is lost in the net; and
+larger vessels that come from all four sides. By a count these stand on all sides as in the
+published pictures. (They ran straight towards the fovea above and below it in the versions that
+these readers saw; since the template round the fovea leans, section 4.2, they sweep in from the
+side of the disc, as those of real eyes do.) What is new against the present version: vessels of
+middle width that close into rings, four or five that meet in one point, and fine vessels as short
+parallel strokes. Against a deep one: lines of one width and one brightness, evenly spaced out to
+the corners; a smooth rim of the dark middle with the bare ends of lines; places where vessels
+gather like a star, where real ones are few and unequal and often a short trunk; a grain of the
+dark middle that is even up to its rim; and a black ground between the lines, where the published
+pictures have haze. Any place away from the fovea nobody has looked at. The lines of the
+intermediate bed are thinner than those of the others, which was chosen for the pictures (12.15).
 
 **With a grown bed** what stands in the list below comes from measurements on networks, each
 read by itself ([validation.md](validation.md), section 3.9, which has every row). "Eight eyes"
@@ -1373,10 +1416,11 @@ layers near the fovea is of rules that the two kinds of field share.
    arterial pathway meets the intermediate bed first in 36.5 ± 7.9 % of the cases where 21 %
    is the target and 14 to 28 tolerated (24.6 % with every row drawn), and the deep bed has
    2.84 ± 0.52 collecting venules per mm^2 where 3 to 5 are tolerated (3.86).
-3. **Trunks to the fovea.** Straight vessels run to the fovea at about twice the number of
+3. **Trunks to the fovea.** Straight vessels ran to the fovea at about twice the number of
    real pictures on circles of 1.0 and 1.2 mm about it (the six eyes of the prototype, read
-   on pictures). They are the sunburst of item 3 above: vessels of the node table, kept by
-   any rule that keeps what a fundus photograph shows. In the same comparison the brightest
+   on pictures). They were vessels of the node table, kept by any rule that keeps what a fundus
+   photograph shows, and followed a template that pointed at the fovea; it leans now (4.2), and
+   they have not been counted again. In the same comparison the brightest
    lines of a picture were fewer than in real pictures of one device, and the end of a stem
    reads as blunt where half of its blood has gone down. The last two are read on pictures
    that an instrument model outside the package made, at its start values; they were made
@@ -1523,8 +1567,8 @@ Measured on a four-core machine shared with other jobs, one process at a time.
 | `capillaries.network` without side trees, the field of 3 mm at the fovea of the default eye with the plan given, with or without its blood | 10 to 13 s, by how busy the machine is |
 | The same for 6 mm at the fovea | 24 to 30 s |
 | The plan of an eye with side trees (eleven eyes) | 4 to 9 s; 14 s at a load of 5 to 6 |
-| The first field with side trees of an eye, 3 mm at the fovea, in which the trees of the eye are grown, with the plan given (eye 12); another on the same plan | 144 s, 0.68 GB; 75 s, at a load of 5 |
-| The first such field of 6 mm at the fovea (eye 12) | 241 s, 1.05 GB, at a load of 5 |
+| The first field with side trees of an eye, 3 mm at the fovea, in which the trees of the eye are grown, with the plan given (eye 12); another on the same plan | 105 s, 0.67 GB; 87 s, at a load of 4 |
+| The first such field of 6 mm at the fovea (eye 12) | 245 s, 1.05 GB, at a load of 4 |
 | `simulate run` of the default specification with one field of 3 mm at the fovea listed and `side_trees` 0, the viewer drawing to memory | 35 s, where the run without the field took 21 s; 0.65 GB at its peak, where it held 0.41 GB |
 | The same run with one field of 6 mm at the fovea; with one of 12 mm | 50 s and 0.92 GB; 83 s and 1.61 GB |
 | The run for eye 12 on a busier machine (a load of 8 to 10): without a field; with that of 3 mm and side trees, as the specification has them, while the two deeper beds were grown; with it and `side_trees` 0 | 49 s and 0.38 GB; 166 s and 0.74 GB; 67 s and 0.54 GB |
@@ -1545,7 +1589,7 @@ in a process of its own.
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes.
-The test suite (5,861 tests) takes about an hour, run as the three processes that the README
+The test suite (5,830 tests) takes about an hour, run as the three processes that the README
 names, one after the other on four cores that other jobs share. It has not been timed whole
 since it got the tests of the side trees, crowns and lines of 12.15 as they are now and those of
 the forms of a preset (13.5). Before, with 4,843 tests and the data of every test cached, the
@@ -1589,7 +1633,7 @@ table, and none imports one that stands on it, which a test reads from their syn
 | `retina/layers.py` | the layers of the retina of an eye in depth, the avascular zone of its capillaries, for each of four capillary beds where it is, how much of it is asked for and how deep it lies, and the depth of a drawn vessel (12.2) |
 | `retina/hemo.py` | the viscosity of blood in a small vessel, the conductance of a vessel and the pressures of a network (12.3) |
 | `retina/interchange.py` | the files of a network: the three-dimensional vessels of one field of one eye (12.4) |
-| `retina/bed_params.py` | the 425 parameters of the beds (12.5) |
+| `retina/bed_params.py` | the 419 parameters of the beds (12.5) |
 | `retina/beds.py` | the growth of one capillary bed in a plane, from what it is told of the tissue (12.8) |
 | `retina/side_trees.py` | side trees of drawn vessels, small arterioles and venules that are grown once for an eye, for fields with `side_trees` 1 (12.15) |
 | `retina/crowns.py` | the small venule trees at the feet of the collecting venules, by which the deep bed of such a field drains (12.15) |
@@ -1615,13 +1659,21 @@ was measured with the prototype and not with the package, it says so and names t
 
 **Nothing of this changes an eye.** With the beds the growth engine got two functions,
 `plexus.eye_anatomy` (section 2) and `plexus.site_demand` (4.2), and the seed that a growth
-state holds, `state["seed"]`, became part of what code outside the engine may rely on. No
-module of the beds makes a random generator or advances one (12.1; tests read their syntax
-trees), and `plexus`, `geometry`, `network` and `dataset` import none of them. The eye of a
-seed is therefore the eye it was: the tissue, the trees and the counts of seed 11 that
-`tests/test_retina_engine.py` holds are unchanged, a growth state and its node table are read
-by a build and not changed, and the two result files of a run of the shipped specification
-are the bytes that they were before the package had the beds.
+state holds, `state["seed"]`, became part of what code outside the engine may rely on. No module
+of the beds makes a random generator or advances one (12.1; tests read their syntax trees), and
+`plexus`, `geometry`, `network` and `dataset` import none of them. So the eye of a seed does not
+hang on the beds: a growth state and its node table are read by a build and not changed, and a
+run of the shipped specification writes the same two result files whatever fields it builds and
+whatever is done to the beds.
+
+**On which eyes the numbers of this section stand.** On 27 December 2026 the template of the
+growth engine began to lean round the fovea (4.2), and with it every seed became another eye. No
+rule of a grown bed was changed with it. So the numbers of 12.2, 12.7 to 12.10, 12.13 and 12.14
+that are of one eye or of several stand on the eyes that their seeds gave before, which the
+engine still grows with its earlier numbers (4.2), and so do those of 12.11 and 12.12, all where
+nothing else is said. On the eyes as they are now were measured: the numbers of the default eye
+(12.6, 12.9 to 12.12), those of the map and of the ironing (12.6), and everything of fields with
+side trees (12.11, 12.12 and 12.15), where nothing else is said.
 
 **How far a bed is determined.** The bed of a seed is the same on one machine and numerical
 library, in every field and every process. Between machines it can differ, and by how much depends
@@ -1663,7 +1715,7 @@ with the type of its vessel, the number of a wave.
   first 64-bit word that numpy's `SeedSequence` makes of the seed. Seeds of any length are
   therefore different eyes, where a seed taken modulo 2^64 would give seed 1 and seed
   2^64 + 1 every number in common.
-- **The use.** `STREAMS` gives every use a name and a number of its own, 57 of them. Five are read
+- **The use.** `STREAMS` gives every use a name and a number of its own, 56 of them. Five are read
   by the layer model: `traits` (0), `ring_noise` (1) and `depth_noise_1` to `depth_noise_3` (8, 14
   and 20). `bed` (777) is the key of a bed, and 31 are the uses of the pattern of the beds (51001
   to 52012): the seeds of each bed, the turns, the lives and the branches of a tip, the name and
@@ -1671,14 +1723,14 @@ with the type of its vessel, the number of a wave.
   the levels of the intermediate bed, the kind of a pathway, which vessel lies on top at a
   crossing, the course of a vessel, the waviness of the tissue, and three of the bed of the nerve
   fibre layer. The numbers are not consecutive: they are those with which the pattern was built
-  and measured, so that the tissue of an eye is the tissue that was measured. The last twenty
+  and measured, so that the tissue of an eye is the tissue that was measured. The last nineteen
   are the uses of a field with side trees (12.15): four of the trees (`side_tree_port`,
   `side_tree_way`, `side_tree_child` and `side_tree_node`), thirteen of the lines (`line_noise`
-  and the others whose names begin with `line_`), two of the crowns (`crown`, `crown_way`) and one
-  of the drawn vessels (`eddy`, 12.6), with numbers from 52040 to 52060. Another number for a use
+  and the others whose names begin with `line_`) and two of the crowns (`crown`, `crown_way`),
+  with numbers from 52040 to 52060. Another number for a use
   is another tissue in every eye. A new use takes a new name and a new number, and a number that
-  has made a tissue is not given to another use: 52020 to 52024 and 52041 had uses that are no
-  more, and stay free. A hash is asked for with a number of `STREAMS`: any other number is
+  has made a tissue is not given to another use: 52020 to 52024, 52041 and 52057 had uses that are
+  no more, and stay free. A hash is asked for with a number of `STREAMS`: any other number is
   refused, unless `any_stream=True` says that it is meant.
 - **The hash.** `hash_u64(key, stream, *keys)` gives one unsigned 64-bit number for every
   entry of the whole-number arrays `keys`, which are broadcast together:
@@ -2486,12 +2538,12 @@ field that the tests build of the package is held to `validate`.
 
 ### 12.5 The parameters of the beds (`bed_params.py`)
 
-`bed_params.PARAMS` has 425 parameters, 543 numbers in all, each with its unit and its meaning in
+`bed_params.PARAMS` has 419 parameters, 536 numbers in all, each with its unit and its meaning in
 a comment and, where it was taken from a measurement, its source by author and year: 6 of the
 field that is built, 53 rules of a growing tip, 52 of what the beds read of an eye, 29 of the
 places at which the beds meet the trees, of the vessels between beds, of lumens and of the
 removal, 8 of what a network draws of the node table, 5 of the plan of an eye, 8 of the bed of the
-nerve fibre layer and 5 of blood; and, of a field with side trees (12.15), 110 of the trees and of
+nerve fibre layer and 5 of blood; and, of a field with side trees (12.15), 104 of the trees and of
 the drawn vessels under them (`side_trees` and the names that begin with `side_tree_`), 68 of the
 superficial bed in lines (`line_`) and 2 more of it (`superficial_patch_`), 54 in which the two
 deeper beds in lines differ from it (`middle_`, `deep_line_`, `deep_edge_`, `deep_patch_`), 24 of
@@ -2544,9 +2596,6 @@ The ones a user is most likely to change:
 | `side_tree_lost_taper_um` | 12 um | Where a branch went by one of these rules, its vessel keeps the lumen that it had and thins by this for every mm until it has that of its row. |
 | `side_tree_knee_um`, `side_tree_knee_powers` | 1 um; (1, 1.05) | The knee about which the lumens of the drawn vessels are drawn apart, and the powers below and above it. |
 | `side_tree_meander_um`, `side_tree_meander_lengths` | 12 um; (0.28, 0.7) mm | By how much, and in waves of which length, the drawn vessels wind; with 0 they do not. |
-| `side_tree_away`, `side_tree_away_mm` | 0.307; (2, 3.6) mm | By how many radians the drawn vessels are turned about the fovea away from the horizontal, at 45 degrees to it, and how far from the fovea the turn is whole and gone; with 0 they are not. |
-| `side_tree_eddy`, `side_tree_eddy_mm` | 0.557; 0.406 mm | By how many radians the drawn vessels are turned about places of the tissue, the standard deviation of turns to either side, and how wide such an eddy is (12.6); with 0 there are none. |
-| `side_tree_eddy_every`, `side_tree_eddy_within` | 0.9 mm; 2.6 mm | The spacing of the lattice of the eddies, one in every cell, and how far from the fovea they lie at the most. |
 | `side_tree_course_mm`, `side_tree_course_um` | 0.12 mm; 32 um | The bending length of the elastic rods as which the courses of the drawn vessels are ironed after that, and the widest lumen of the vessels that are; a wider one keeps its course (12.6). With 0 mm none is. |
 | `side_tree_bend_within` | 0.08 mm | How far along a vessel from its place a branch looks for a bend to leave from (12.15); with 0 it leaves at its place. |
 | `side_tree_pull_um`, `side_tree_pull_mm` | 16 um; 0.11 mm | By how much a branch draws the vessel that it leaves to its side, and how far from that place its pull is felt: the corners of vessels at their branches (12.15); with 0 um there are none. |
@@ -2646,13 +2695,9 @@ plan takes.
   on from them (12.15). In this order: the lumens of the node table are drawn apart about a knee
   (`side_tree_knee_um`, `side_tree_knee_powers`), by powers above 1 thin vessels thinner and wide
   ones wider, held within `side_tree_held_um`. Every row is moved by one smooth map of the plane
-  (`Meander`). It is turned about the fovea: a vessel at the angle a from the horizontal comes to
-  lie at a + `side_tree_away` sin 2a, so that fewer vessels run along the horizontal, along which
-  the engine lays more of them than pictures show; the turn is whole and gone at the two distances
-  `side_tree_away_mm` from the fovea. Then it is turned by *eddies*, about places of the tissue,
-  to the left about some and to the right about others (below). And it is displaced by two smooth
-  noises of the tissue of `side_tree_meander_um` each in the root mean square, which fade to
-  nothing towards the avascular zone and the nerve head. Then the courses of the vessels with a
+  (`Meander`), by which the vessels wind: it is displaced by two smooth noises of the tissue of
+  `side_tree_meander_um` each in the root mean square, which fade to nothing towards the avascular
+  zone and the nerve head. Then the courses of the vessels with a
   lumen of at most `side_tree_course_um` are *ironed* (below). Kept is what has an average lumen
   of `side_tree_keep_um`, near the fovea as far from it. An end of a kept vessel goes for one of
   four reasons, and no stem begins in its place: it runs into a wider vessel of the other type
@@ -2670,85 +2715,65 @@ plan takes.
   the stems, by the rule above, and the main stem at the end of a kept vessel begins with the
   lumen of that end, so that no vessel becomes thinner in one step. The corners that the vessels
   have where branches leave them are no part of this rule: a field makes them last (12.15). In eye
-  12, whose node table has 61,450 rows, 32,510 rows are kept, 9,166 are of 2,948 stems, and 517
-  ends went: 311 ran into a vessel of the other type, 193 turned round or left their vessel
-  backwards, and 13 ran beside another. 539 rows are wider for a branch that went.
+  12, whose node table has 61,698 rows, 32,236 rows are kept, 9,104 are of 2,931 stems, and 543
+  ends went: 333 ran into a vessel of the other type, 197 turned round or left their vessel
+  backwards, and 13 ran beside another. 624 rows are wider for a branch that went.
 
-**The eddies** are a device of the drawing. They were chosen because published pictures have
-larger vessels that run round the fovea as often as towards it, where those of the engine run
-towards it, and they are no finding about how vessels grow. One lies in every cell of a jittered
-triangular lattice of the spacing `side_tree_eddy_every`, as far as `side_tree_eddy_within` from
-the fovea. A place at the distance r from the middle of an eddy keeps that distance and is turned
-about the middle by the turn of the eddy times exp(-r^2 / (2 w^2)), w being its width: by all of
-it at the middle, by 0.61 of it one width away and by 0.011 of it three widths away. The turns are
-normal numbers of the standard deviation `side_tree_eddy`, a width is `side_tree_eddy_mm` times a
-factor whose logarithm is one of the standard deviation 0.2, and each is held within two of its
-standard deviations. So that the avascular zone and the nerve head stay where they are, an eddy is
-no wider than a third of the way from its middle to the nearer of the two, and one that would be
-narrower than 0.12 mm is none. What lies at their edges is moved by what is left of the turns
-there. The places, the turns and the widths are hashes of the cells of the lattice (12.1), so an
-eye has the same eddies in every field.
+Vessels that do not cross in the node table do not cross where that map brings them, as long as
+it is one-to-one. It is, as long as the displacement changes by less than 1 mm a mm. Numbers
+with which it would change by more in every eye are refused with the parameters, and an eye in
+which it reaches 1 at a row on the finely meshed part of the retina, where alone a field can
+lie, is refused where its plan is made. The pieces between two rows are straight, so vessels
+that nearly touch can change sides all the same. With the defaults a row of eleven eyes was
+moved by 0.09 to 0.11 mm at the most, by the map and the ironing together, and the displacement
+changed by 0.62 to 0.68 at the most; 0 pairs of arteries or of veins came to cross, and of 1,865
+crossings of an artery and a vein 120 went and 127 came.
 
-Vessels that do not cross in the node table do not cross where that map brings them, as long as it
-is one-to-one. The turn about the fovea is that for every `side_tree_away` below 0.5, and more is
-refused. An eddy is that whatever its turn and its width, and keeps every area, since it turns
-each circle about its middle as a whole. The displacement is, as long as it changes by less than 1
-mm a mm. Numbers with which it would be too much for every eye are refused with the parameters,
-and an eye in which it reaches 1 at a row on the finely meshed part of the retina, where alone a
-field can lie, is refused where its plan is made. The pieces between two rows are straight, so
-vessels that nearly touch can change sides all the same, and do the more often the more the eddies
-shear the tissue. With numbers that shear it by 2.0 mm a mm in the root mean square one to three
-pairs of arteries or of veins came to cross in eleven eyes, and with 2.5 there were 15 and 36
-(three settings and two, once each); more than 2 is refused. The turn about the fovea shears the
-tissue as well, in the ring in which it fades, the more the narrower that ring is, and it is held
-to the same bound: refused is a turn with which the root mean square over the ring and that of the
-eddies together, as the root of the sum of their squares, are more than 2. Beside eddies of 0.68,
-turns with which the two came to 2.04 made none, three and four pairs of one type cross in the
-eleven eyes, and such as came to 6.4 and to 9.7 made 18 and 14 (five settings, once each). With
-the defaults a row of the same eyes was moved by 0.76 to 0.96 mm at the most, and the displacement
-changed by 0.62 to 0.68 at the most. The 29 to 32 eddies of an eye moved the edge of the avascular
-zone by 24 um at the most and that of the nerve head by 20 um; 1 pair of arteries or of veins
-came to cross, and of 1,784 crossings of an artery and a vein 99 went and 112 came. (With the three
-settings of 2.0 the two edges were moved by 64 and by 57 um at the most.)
+Until 27 December 2026 the map did more: it turned the vessels about the fovea, away from the
+horizontal, and by eddies about places of the tissue. Both were devices against a fault of the
+eyes of that time, whose larger vessels ran straight at the fovea and close together temporal of
+it, where those of real eyes sweep in from the side of the disc and run across the horizontal
+there. The eye itself has that now (4.2), and the two devices are gone.
 
 **The ironing** (`wiring.ironed`). A vessel of the growth engine follows the edges of its tissue
-mesh, and the geometry of the node table pulls a wide one straight over 0.4 mm and more but lets
-a thin one keep its corners (section 6). In a picture of 3 mm such a vessel is a row of straight
+mesh, and the geometry of the node table pulls a wide one straight over 0.4 mm and more but lets a
+thin one keep its corners (section 6). In a picture of 3 mm such a vessel is a row of straight
 pieces. Before anything is kept or thinned the vessels with a lumen of at most
 `side_tree_course_um` are therefore laid anew, each as an elastic rod of the bending length L =
 `side_tree_course_mm` that the tissue holds where the map has brought it: of all places those with
 the least sum of h d^2 over the rows, d being how far a row lies from its place and h half of the
 length of the segments that meet there, and of L^4 (t' - t)^2 / l over the rows of such vessels, t
-and t' being the directions of the segments before and beyond a row and l their mean length. Beyond
-a row the course goes on in its widest child, and in the straightest of those alike, so it is smooth
-on the main way through a fork, and a side branch hangs on it by a hinge. A zigzag of the wavelength
-w keeps 1 / (1 + (2 pi L / w)^4) of its height: 0.5 % over 0.2 mm, 7 % over 0.4 mm, 56 % over 0.8
-mm. A root, what lies on the nerve head and every wider vessel stay where they are, and the thinner
-ones that leave a wide one do not pull it. (Where they did, a branch, which is stiff, drew the row
-of the wide vessel on which it hangs aside, by up to 82 um: in eleven eyes 439 rows of vessels wider
-than 32 um within 3 mm of the fovea then turned by more than 60 degrees from one segment to the
-next, and 28 do where the map brings them.) Where the balance would make two vessels of one type
-cross, or bring a row into the avascular zone, the rows there fall back to their places and those
-beside them half the way, by a row more in every round until none does. It is one sparse linear
-system, solved directly, and takes about a second for an eye. In eleven eyes the thinner rows were
-moved by 7.6 to 8.1 um in the median and by 103 um at the most. Seven pairs of arteries or of veins
-would have crossed, and none did after fewer than one row in a thousand had fallen back. An artery
-and a vein may come to cross, or cross no more; of the kept vessels of the two grown eyes of the
-tests 161 and 154 pairs do by the map alone, and as many when they are ironed.
+and t' being the directions of the segments before and beyond a row and l their mean length.
+Beyond a row the course goes on in its widest child, and in the straightest of those alike, so it
+is smooth on the main way through a fork, and a side branch hangs on it by a hinge. A zigzag of
+the wavelength w keeps 1 / (1 + (2 pi L / w)^4) of its height: 0.5 % over 0.2 mm, 7 % over 0.4 mm,
+56 % over 0.8 mm. A root, what lies on the nerve head and every wider vessel stay where they are,
+and the thinner ones that leave a wide one do not pull it. (Where they did, a branch, which is
+stiff, drew the row of the wide vessel on which it hangs aside, by up to 82 um: in eleven eyes of
+before 439 rows of vessels wider than 32 um within 3 mm of the fovea then turned by more than 60
+degrees from one segment to the next, and 28 did where the map had brought them.) Where the
+balance would make two vessels of one type cross, or bring a row into the avascular zone, the rows
+there fall back to their places and those beside them half the way, by a row more in every round
+until none does. It is one sparse linear system, solved directly, and takes about a second for an
+eye. In eleven eyes the thinner rows were moved by 7.5 to 8.1 um in the median and by 102 um at
+the most. One pair of arteries or of veins would have crossed, and none did after fewer than one
+row in a thousand had fallen back. An artery and a vein may come to cross, or cross no more; of
+the kept vessels of the two grown eyes of the tests 152 and 151 pairs do by the map alone, and 152
+and 153 when they are ironed.
 
-The numbers were set on pictures. Between two branches the larger vessels of four published
-pictures of the superficial slab turn by more than 80 degrees within 0.12 mm at 0.036, 0.023 and
-0.010 places a mm (vessels traced at three levels of brightness), those of nine eyes of the model
-at 0.054, 0.058 and 0.018 without any ironing and at 0.043, 0.019 and 0.023 with it; by more than 60
-degrees they turn at 0.090, 0.046 and 0.029 places in the published pictures and at 0.086, 0.045 and
-0.030 in the nine eyes. That wide vessels keep the corners that they have was chosen by 112 numbers
-of the texture of a picture, the energy, the unevenness and the directions of its structures of 20
-to 320 um: the larger vessels of published pictures are no smooth arcs either, and with vessels of
-every width ironed the structures of 0.1 to 0.3 mm of a picture kept one direction at a place where
-those of the published pictures have others beside it.
+The numbers were set on pictures, of the eyes of before. Between two branches the larger vessels
+of four published pictures of the superficial slab turn by more than 80 degrees within 0.12 mm at
+0.036, 0.023 and 0.010 places a mm (vessels traced at three levels of brightness), those of nine
+eyes of the model at 0.054, 0.058 and 0.018 without any ironing and at 0.043, 0.019 and 0.023 with
+it; by more than 60 degrees they turn at 0.090, 0.046 and 0.029 places in the published pictures
+and at 0.086, 0.045 and 0.030 in the nine eyes. That wide vessels keep the corners that they have
+was chosen by 112 numbers of the texture of a picture, the energy, the unevenness and the
+directions of its structures of 20 to 320 um: the larger vessels of published pictures are no
+smooth arcs either, and with vessels of every width ironed the structures of 0.1 to 0.3 mm of a
+picture kept one direction at a place where those of the published pictures have others beside it.
 
-For the default eye the node table has 60,939 rows. With kept segments and stems the drawn
-table has 41,278: 26,233 kept rows and 15,045 rows of 3,244 stems. The pattern of the beds
+For the default eye the node table has 61,285 rows. With kept segments and stems the drawn
+table has 41,377: 26,343 kept rows and 15,034 rows of 3,251 stems. The pattern of the beds
 and its numbers were set with every row drawn, and the reference test builds with it
 (12.13); the rule of kept segments and stems was chosen afterwards, on pictures of six eyes
 of the prototype, because with every row drawn a macula shows long straight vessels of 15
@@ -2760,8 +2785,8 @@ set on this pattern (12.5). Every test of a field with grown beds holds under bo
 and no child. Its twig is the last unbranched stretch of its tree: the terminal and, going
 upward, every row that has one child and is no root, up to the first row that has two
 children or more or is a root, which is not part of it. A **pathway** is a terminal with its
-twig and the vessels that will tie it to the beds; there is one for every terminal, 3,328 in
-the default eye and 3,583 with every row drawn. Its kind is the letters of the beds that it
+twig and the vessels that will tie it to the beds; there is one for every terminal, 3,333 in
+the default eye and 3,601 with every row drawn. Its kind is the letters of the beds that it
 feeds or drains, of S (superficial), I (intermediate) and D (deep). An arterial pathway
 feeds the superficial bed and goes on to the intermediate one (SI), or dives to the
 intermediate bed straight (I), which 21 % do (`artery_fed_straight`). A venous pathway
@@ -2800,7 +2825,7 @@ once more (12.15). It also keeps what is made once for its eye by whoever builds
 `EyePlan.kept(name, make)` gives what stands under a name, and calls `make` for it the first time
 alone. The module of a field keeps the side trees of the eye so (12.15), which a plan itself knows
 nothing of. The plan of one seed is held as it is (`THE_PLAN_OF_THE_SEED`,
-`tests/test_retina_wiring.py`, 79 tests), and the three rules by the 176 tests of
+`tests/test_retina_wiring.py`, 79 tests), and the three rules by the 149 tests of
 `tests/test_retina_drawn_table.py`.
 
 ### 12.7 What the beds read in a box (`fields.py`)
@@ -3051,8 +3076,8 @@ on that part like the branches of a tree. A branch goes when the box that holds 
 is at most 0.5 mm across its diagonal (`prune_reach`); a wider one is left standing and is
 listed in the description. The rule has that bound so that what it decides of a vessel
 depends on the tissue within 0.5 mm of it and on nothing farther, which lets two fields
-decide alike. In the 3 mm field at the fovea of the default eye 351 strands go, the widest
-branch among them 0.47 mm across, which is 0.46 % of the length that is not drawn in what
+decide alike. In the 3 mm field at the fovea of the default eye 402 strands go, the widest
+branch among them 0.46 mm across, which is 0.57 % of the length that is not drawn in what
 is saved, and in what is saved nothing is left standing.
 
 **The bed of the nerve fibre layer is part of that graph, and the rule takes no piece of it
@@ -3116,8 +3141,8 @@ branch that reaches the edge of what is saved.
 
 **A terminal at which nothing stands** after the removal is tied to the nearest node of
 the superficial bed within 0.08 mm, then of the intermediate, then of the deep bed
-(`bare_terminal_ties`); one with no node in reach stays bare. Of the 66 bare terminals of
-the built box of the 3 mm field at the fovea of the default eye 64 are tied.
+(`bare_terminal_ties`); one with no node in reach stays bare. Of the 58 bare terminals of
+the built box of the 3 mm field at the fovea of the default eye 56 are tied.
 
 **In a field with side trees** (12.15) no bed is grown from places. Of what `superficial_places`
 lays the field reads the terminal ring alone, laid on the rim that the arriving vessels make, and
@@ -3182,7 +3207,7 @@ sheets of this bed (12.2) is not read. The reach that the generator states, 0.69
 the defaults, does not bound what it reads: a capillary stands only when both its ends are
 joined or tied, so what stands near one end hangs on what stands at the other, a whole
 capillary and a tie away (12.11 has what was measured). In the 3 mm field at the fovea of
-the default eye the bed has 10,784 pieces of radial capillary. One bed and the candidates
+the default eye the bed has 9,995 pieces of radial capillary. One bed and the candidates
 of one tile are held as they are (`tests/test_retina_nerve_fibre.py`, 116 tests), and the
 last sentence of item 6 is held on made-up tissue: the same short capillary is none over
 one node half way between its ends and stands over two nodes of one lean.
@@ -3275,33 +3300,28 @@ drawn vessels were taken. The description of a field with side trees has one key
 `side_trees` (12.15); that of a field without them does not have it.
 
 **The default eye.** Without side trees the field of 3 mm at the fovea of seed 123456 has
-141,131 nodes and 148,525 pieces:
+137,688 nodes and 144,819 pieces:
 
 | Role | Pieces | | Role | Pieces |
 |---|---|---|---|---|
-| kept segment | 3,492 | | collecting venule of the deep bed | 776 |
-| stem | 2,002 | | capillary of a bed | 119,018 |
-| arteriole of a bed | 3,832 | | terminal ring | 305 |
-| venule of a bed | 2,823 | | innermost capillary of a deeper bed | 473 |
-| arteriole between beds | 1,845 | | radial capillary of the nerve fibre layer | 10,784 |
-| venule between beds | 616 | | capillary between beds | 2,559 |
+| kept segment | 4,005 | | collecting venule of the deep bed | 528 |
+| stem | 1,983 | | capillary of a bed | 116,042 |
+| arteriole of a bed | 4,035 | | terminal ring | 305 |
+| venule of a bed | 2,598 | | innermost capillary of a deeper bed | 429 |
+| arteriole between beds | 1,902 | | radial capillary of the nerve fibre layer | 9,995 |
+| venule between beds | 557 | | capillary between beds | 2,440 |
 
-That is 8,338 pieces of arteries, 7,048 of veins and 133,139 of capillaries, and by the
-label of the bed 10,847 (nerve fibre layer), 54,911 (superficial, the drawn vessels among
-them), 42,569 (intermediate), 35,178 (deep) and 5,020 between beds. The centres of the
-lumens lie 10 to 170 um below the inner limiting membrane, and the lumens have 3.2 to
-54.5 um. The description lists what the built box holds, the halo with it: 476 pathways,
-110 collecting venules and 38 crossings of an artery and a vein. The label of the avascular
+That is 9,139 pieces of arteries, 6,469 of veins and 129,211 of capillaries, and by the
+label of the bed 10,115 (nerve fibre layer), 52,027 (superficial, the drawn vessels among
+them), 42,948 (intermediate), 34,830 (deep) and 4,899 between beds. The centres of the
+lumens lie 10 to 170 um below the inner limiting membrane, and the lumens have 3.0 to
+60.6 um. The description lists what the built box holds, the halo with it: 492 pathways,
+101 collecting venules and 38 crossings of an artery and a vein. The label of the avascular
 zone is a polygon of 282 points, and the layer grid has 191 by 191 points. With every row
-drawn the same field has 145,621 nodes and 153,412 pieces, 10,760 of them kept segments,
-and 333 crossings in its built box. The field of 6 mm at the fovea has 438,854 nodes and
-461,440 pieces, 421,266 of them capillaries; that of 9 mm 826,073 nodes and 866,329 pieces;
-and that of 12 mm 1,255,670 nodes and 1,315,009 pieces, 1,206,386 of them capillaries. The
-field of 3 mm is as it is built now: its built box holds no seed candidate with a gap above
-0.5 mm, so the greatest gap (12.8) holds nothing in it. The three larger fields were
-counted before a gap was held and were not built again: they hold tissue where the
-intermediate bed fades, where a held gap can leave a few seeds more (below), and their
-counts are those of `greatest_gap` 0.
+drawn the same field has 140,928 nodes and 148,271 pieces, 10,944 of them kept segments,
+and 322 crossings in its built box. The field of 6 mm at the fovea has 438,922 nodes and
+461,553 pieces, 421,455 of them capillaries; that of 9 mm 828,417 nodes and 868,845 pieces;
+and that of 12 mm 1,256,253 nodes and 1,315,598 pieces, 1,206,701 of them capillaries.
 
 **What is refused**, with `ValueError`: a field that does not lie on the fine mesh; a field
 whose saved square comes so near the fovea that it holds innermost vessels of a bed while
@@ -3510,9 +3530,9 @@ makes the plan as well and holds nothing else:
 | 9 mm | 44 | 1.12 | 46.5 |
 | 12 mm | 58 | 1.48 | 72.7 |
 
-With side trees, of eye 12 and at loads of 5 to 6, the field of 3 mm took 158 s and 0.68 GB in
-such a process, 14 s of them for the plan (14 s and 0.41 GB without side trees), a second field of
-3 mm on the same plan 75 s, and the field of 6 mm 250 s and 1.05 GB: most of it goes to the trees
+With side trees, of eye 12 and at loads of 3 to 4, the field of 3 mm took 111 s and 0.67 GB in
+such a process, 6 s of them for the plan (12 s and 0.42 GB without side trees), a second field of
+3 mm on the same plan 87 s, and the field of 6 mm 252 s and 1.05 GB: most of it goes to the trees
 of the eye, which are grown once, and to the lines.
 
 The blood costs little time and up to a quarter more memory, and its three columns make
@@ -3530,7 +3550,7 @@ took 10.1 s and 0.46 GB at its peak for 3 mm at the fovea, 14.0 s and 0.53 GB fo
 nerve head and 8.9 s and 0.34 GB for 3 mm at (-4.24, 4.24).
 
 The tests of a field (`tests/test_retina_capillaries.py`, 79 tests; `_rules.py`, 22; `_flow.py`,
-46; `_side_trees.py`, 145; `_corners.py`, 23) build four fields of one eye once for the session,
+46; `_side_trees.py`, 137; `_corners.py`, 23) build four fields of one eye once for the session,
 seed 12: 3 mm at the fovea, 1.5 mm at (0.6137, -0.4051), 1.5 mm at the edge of the nerve head and
 1.5 mm at (-4.24, 4.24), under the default rule and, the first two, under the other rule as well.
 The test of the greatest gap on a field (above) is the one that builds a field of another eye than
@@ -3584,7 +3604,7 @@ The description lists under `flow` how the blood was solved and every root with 
 the pressure of its tree and the pressure that the solve needed there.
 
 **What this flow is, and is not.** It is conserved: in the 3 mm field of the default eye no node
-of the solve is out of balance by more than 2e-9 of what passes through it (6e-9 in the 6 mm
+of the solve is out of balance by more than 7e-10 of what passes through it (4e-9 in the 6 mm
 field), and the tests hold 1e-7 at every node of four fields (1e-5 at the ends of a piece shorter
 than 0.1 um, where a flow is the last digits of two pressures). In the small field with side trees
 they allow a node what the last digits of its pressures make, where that is more: a flow is the
@@ -3597,27 +3617,28 @@ tree. For the default eye:
 
 | Field and rule | Arterial roots | The solve needs there, mmHg: largest; 95th centile; median | The tree has there: largest; median | Mean by inflow: solve beside tree | Roots at which the tree lies below the solve | Not solved: parts; pieces; mm |
 |---|---|---|---|---|---|---|
-| 3 mm at the fovea, kept segments and stems | 74 | 128; 111; 78 | 56; 53 | 82.7 beside 50.9 | 97 % | 34; 551; 6.1 |
-| 6 mm at the fovea, kept segments and stems | 200 | 169; 117; 76 | 59; 53 | 81.2 beside 51.5 | 98 % | 66; 813; 8.9 |
-| 3 mm at the fovea, every row drawn | 575 | 389; 117; 54 | 55; 49 | 71.9 beside 48.0 | 68 % | 46; 438; 4.9 |
-| 6 mm at the fovea, every row drawn | 1,406 | 471; 115; 48 | 58; 49 | 71.7 beside 48.5 | 51 % | 83; 823; 9.1 |
+| 3 mm at the fovea, kept segments and stems | 85 | 124; 104; 76 | 56; 52 | 78.0 beside 52.0 | 94 % | 40; 552; 5.9 |
+| 6 mm at the fovea, kept segments and stems | 214 | 169; 110; 76 | 59; 53 | 80.1 beside 52.2 | 92 % | 71; 628; 6.9 |
+| 3 mm at the fovea, every row drawn | 575 | 586; 152; 54 | 55; 50 | 80.3 beside 49.6 | 63 % | 49; 827; 9.2 |
+| 6 mm at the fovea, every row drawn | 1,456 | 729; 123; 50 | 58; 50 | 72.4 beside 49.3 | 53 % | 64; 659; 7.4 |
 
-A pressure of 471 mmHg at the root of an arteriole is one that no eye has. With kept
-segments and stems the extremes are lower and the whole level is higher: the same inflow
-enters through 74 roots where every row drawn gives it 575. In the eight eyes 2001 to 2008
+A pressure of 729 mmHg at the root of an arteriole is one that no eye has. With kept
+segments and stems the extremes are lower and the median is higher: the same inflow
+enters through 85 roots where every row drawn gives it 575. In the eight eyes 2001 to 2008, as
+they were before the template leaned,
 (3 mm fields) the solve needs 85 ± 11 mmHg in the mean by inflow where the tree has 51 ± 2,
 and 151 ± 35 mmHg at its highest root; with every row drawn it needs 72 ± 10 where the tree
 has 49 ± 2, and 558 ± 290 at its highest root. A capillary within 0.75 mm of the fovea then
 carries 28.4 ± 8.0 pL per second at a red cell speed of 1.61 ± 0.34 mm per second with
 stems, and 17.0 ± 4.1 pL per second at 0.99 ± 0.18 mm per second with every row drawn: the
-same eyes and the same tissue, and another speed by the rule alone. With every row drawn 5 %
-of the venous roots of the default eye give blood to the beds instead of taking it; with
-stems none does.
+same eyes and the same tissue, and another speed by the rule alone. With every row drawn 6 %
+of the venous roots of the default eye give blood to the beds instead of taking it, 32 of 515;
+with stems one of 101 does.
 
-With side trees the small field of the tests (eye 12, 1.5 mm) has 208 roots, 69 of them arterial,
-where the same field without them has 59. The solve needs 54.5 mmHg at the median arterial root
-and 360 at the highest (273 without), and the pressure of a kept vein rises to 30.1 mmHg at an end
-that was made thin. 165 pieces in 15 parts are not solved, 0 of them in the field proper. So the
+With side trees the small field of the tests (eye 12, 1.5 mm) has 250 roots, 70 of them arterial,
+where the same field without them has 67. The solve needs 56.5 mmHg at the median arterial root
+and 420 at the highest (200 without), and the pressure of a kept vein rises to 28.1 mmHg at an end
+that was made thin. 178 pieces in 21 parts are not solved, 0 of them in the field proper. So the
 flow is no more the blood of an eye than it is without side trees.
 
 **A speed or a pressure of this solve is a number of the treatment and of the rule by which
@@ -3659,8 +3680,10 @@ of a measurer that is not among the source files, and cannot be made from the re
 through the three things that a build is given anyway: a layer model with the prototype's traits
 and noises, a plan with the prototype's draws, and the generator of the bed of the nerve fibre
 layer with the prototype's draws; with the parameters of the reference
-(`tests/reference/params.json`, 425, and `layer_params.json`, 79), every row drawn, no gap of a
-seed candidate held and no side trees (`stems` 0, `greatest_gap` 0, `side_trees` 0) among them.
+(`tests/reference/params.json`, 419, and `layer_params.json`, 79), every row drawn, no gap of a
+seed candidate held and no side trees (`stems` 0, `greatest_gap` 0, `side_trees` 0) among them, on
+eyes that the engine grew with its earlier numbers (4.2; `GROWTH_PARAMETERS` of
+`tests/reference/sources.py`), because the prototype built on those.
 Each of the three replaces numbers and no rule. So fed, the package builds the 3 mm field at the
 fovea of the eyes 6001, 6002 and 6003: 147,930, 137,179 and 132,259 nodes and 155,275, 143,623 and
 138,471 pieces. Where numpy computes as it did when the reference was made (numpy 2.4.6 with its
@@ -4027,14 +4050,15 @@ pictures have such corners where those of the model ran nearly straight on. That
 drawn towards its branch is also what the balance of the walls of its three vessels would do, but
 no such balance is solved here.
 
-Looked at once, with a pull of 16 um over 0.11 mm, on seven fields: 1 mm at the fovea of the eyes
-11, 12, 2001, 2002, 2003 and 6001, and the small field of the tests. By the median over the feet
-of a field a vessel turned away from its branch by 16 to 20 degrees, where it does so by 6 to 9
-without corners, and the branch stood at 61 to 67 degrees to the way on (56 to 60). A built box
-had 499 to 742 feet, of which 38 to 147 were held down by their neighbours, and no point moved by
-more than 43 um. No node of the terminal ring moved in any of them, since vessels that arrive at
-the zone have no branch near it and others keep from it; the label of the zone moved by 2.6 um at
-the most, where a line behind a gap of the ring did.
+Looked at once, with a pull of 16 um over 0.11 mm, on seven fields of eyes whose template did
+not lean yet (4.2): 1 mm at the fovea of the eyes 11, 12, 2001, 2002, 2003 and 6001, and the
+small field of the tests. By the median over the feet of a field a vessel turned away from its
+branch by 16 to 20 degrees, where it does so by 6 to 9 without corners, and the branch stood at
+61 to 67 degrees to the way on (56 to 60). A built box had 499 to 742 feet, of which 38 to 147
+were held down by their neighbours, and no point moved by more than 43 um. No node of the
+terminal ring moved in any of them, since vessels that arrive at the zone have no branch near it
+and others keep from it; the label of the zone moved by 2.6 um at the most, where a line behind
+a gap of the ring did.
 
 **A field with side trees.** It is built in the steps of 12.11, but for this:
 
@@ -4042,11 +4066,10 @@ the most, where a line behind a gap of the ring did.
   nothing else is said (`layers.SIDE_TREE_LAYERS`, 12.2): the pit is longer along the horizontal, the
   superficial bed stays in the ganglion cell layer up to the zone, the two deeper beds begin farther
   out, and the outline of the zone is half as ragged.
-- *The drawn vessels* are those of a rule of their own. They lie a little less along the horizontal
-  through the fovea than the segments of the node table, run round the fovea as well as towards it,
-  where eddies turn them, and wind beside them, are ironed to arcs where they are thin, lose ends
-  that run into others, turn round or leave their vessel backwards, keep their lumen where such an
-  end was a branch of them, and are thinner towards their ends (12.6).
+- *The drawn vessels* are those of a rule of their own. They wind a little beside the segments
+  of the node table, are ironed to arcs where they are thin, lose ends that run into others,
+  turn round or leave their vessel backwards, keep their lumen where such an end was a branch of
+  them, and are thinner towards their ends (12.6).
 - *The trees of the eye* are grown once, on the drawn vessels over the whole fine mesh, when
   the first field on a plan asks for them, and are kept with the plan (`EyePlan.kept`). Their
   nodes stand on the fine mesh less `fine_inset`, outside the declared outline of the zone and
@@ -4061,16 +4084,17 @@ the most, where a line behind a gap of the ring did.
   superficial sheet.
 - *The superficial bed* is asked for what the trees leave of the length of the layer model,
   without the dip about the zone (12.7), and is laid from 1.03 disc radii of the centre of the
-  disc outward. Of the places of a grown bed (12.9) it has the terminal ring alone. The ring lies
-  on the rim, has no capillary along the share `side_tree_ring_broken` of its length, in stretches
-  of about 0.1 mm and never where a vessel arrives, and a capillary joins it to every vessel that
-  does. A vessel that arrives passes the ring by a few um before it ends. The lumens of the bed,
-  the ring among them, go up and down from place to place by a smooth noise (`superficial_patch_sd`
-  with wavelengths of `superficial_patch_lengths`), to between 0.79 and 1.27 times what they were.
-  That is a device of the drawing: smoothed over 0.2 and 0.3 mm, and away from the wider vessels, the
-  four published pictures of the superficial slab have greys that stray over the field by 0.070 (0.055
-  to 0.090) and 0.057 (0.045 to 0.073) of their mean, nine pictures of the model by 0.070 and 0.047,
-  and those of a model with even lumens by 0.041 and 0.029.
+  disc outward. Of the places of a grown bed (12.9) it has the terminal ring alone. The ring
+  lies on the rim, has no capillary along the share `side_tree_ring_broken` of its length, in
+  stretches of about 0.1 mm and never where a vessel arrives, and a capillary joins it to every
+  vessel that does. A vessel that arrives passes the ring by a few um before it ends. The lumens
+  of the bed, the ring among them, go up and down from place to place by a smooth noise
+  (`superficial_patch_sd` with wavelengths of `superficial_patch_lengths`), to between 0.79 and
+  1.27 times what they were. That is a device of the drawing: smoothed over 0.2 and 0.3 mm, and
+  away from the wider vessels, the four published pictures of the superficial slab have greys
+  that stray over the field by 0.070 (0.055 to 0.090) and 0.057 (0.045 to 0.073) of their mean,
+  nine pictures of the model, of eyes of before, by 0.070 and 0.047, and those of a model with
+  even lumens by 0.041 and 0.029.
 - *Where a deeper bed ends.* At the fovea at its inner edge, however little is asked of it there;
   and towards the periphery where less than `least_length` is asked, farther than 1.5 mm from the
   fovea (`BedFields.ended`, 12.7). No line of the two deeper beds stands beyond that, and of the
@@ -4164,25 +4188,23 @@ the most, where a line behind a gap of the ring did.
   are places of before the courses. A data set knows such a network by this key and by nothing
   else (13.8).
 
-**What is refused**, by the name of the parameter, where a field is asked for, where it is checked
-and where its parameters are asked without an eye (`check_field`, `check_parameters`): `stems` 0,
-because the drawn vessels of such a field are kept segments and stems; a `tree_piece` above 0.017
-mm, because a tree reads the walls of the drawn vessels at their nodes; a `halo` below
-`side_tree_farthest`, one below three times `crown_longest`, `crown_clear` and 0.014 mm, from as far
-as which a venule can say what crown stands at a place, one below three times `side_tree_pull_mm`
-and 0.067 mm, from as far as which a branch can say where a vessel lies, one below three times
-`line_lumen_along` or `deep_line_lumen_along`, from as far along a line as which its lumen can
-follow; a `side_tree_pull_um` of more than 0.75 of `side_tree_pull_mm`, with which one branch alone
-would move places past each other, and a `side_tree_pull_mm` of more than 0.5 mm; and a number of
-the drawn vessels, of the trees, of the crowns, of the lines of a bed and of their lumens, of the
-depth and the edge of the deeper beds or of the ring with which nothing can be laid or with which an
-array would have no bound. A number that a deeper bed takes from another is refused by the name
-under which it stands. Three things are refused only where the plan or the field is made: a meander
-with which vessels of this eye could come to cross where a field can lie (12.6), a plan that keeps
-the trees of another fine mesh, and a box too large for the cells of the modules. Eddies that shear
-the tissue so much that vessels of one type come to cross are refused with the parameters, and so is
-a turn about the fovea that does so, alone or with them (12.6). Numbers with which a bed has no line
-are not refused.
+**What is refused**, by the name of the parameter, where a field is asked for, where it is
+checked and where its parameters are asked without an eye (`check_field`, `check_parameters`):
+`stems` 0, because the drawn vessels of such a field are kept segments and stems; a `tree_piece`
+above 0.017 mm, because a tree reads the walls of the drawn vessels at their nodes; a `halo`
+below `side_tree_farthest`, one below three times `crown_longest`, `crown_clear` and 0.014 mm,
+from as far as which a venule can say what crown stands at a place, one below three times
+`side_tree_pull_mm` and 0.067 mm, from as far as which a branch can say where a vessel lies, one
+below three times `line_lumen_along` or `deep_line_lumen_along`, from as far along a line as
+which its lumen can follow; a `side_tree_pull_um` of more than 0.75 of `side_tree_pull_mm`, with
+which one branch alone would move places past each other, and a `side_tree_pull_mm` of more than
+0.5 mm; and a number of the drawn vessels, of the trees, of the crowns, of the lines of a bed
+and of their lumens, of the depth and the edge of the deeper beds or of the ring with which
+nothing can be laid or with which an array would have no bound. A number that a deeper bed takes
+from another is refused by the name under which it stands. Three things are refused only where
+the plan or the field is made: a meander with which vessels of this eye could come to cross
+where a field can lie (12.6), a plan that keeps the trees of another fine mesh, and a box too
+large for the cells of the modules. Numbers with which a bed has no line are not refused.
 
 **What the numbers rest on.** The numbers of the drawn vessels under side trees, of the trees, of
 the lines of the superficial bed, of the layers and of the preset `plex_3mm_matched`, but for its
@@ -4208,16 +4230,17 @@ the deep dark middle of those pictures is taken for the place at which the devic
 that were AI vision models took a deep picture of the model among published ones is in
 `docs/validation.md`, section 7.9.
 
-The numbers of the turn away from the horizontal, of the eddies, of the bends at which branches
-leave and of the calm of the lines at the avascular zone, and those of the larger vessels as they
-are now, were set by later searches on five published superficial pictures of the same device,
-those of the articles of `docs/validation.md`, section 7.9. So were, by counts of those pictures,
-the ironing of the thinner drawn vessels (how often a larger vessel turns by more than 80 degrees
-within 0.12 mm between two branches) and what lies along the avascular zone: how ragged its
-outline is, how closely the lines follow it and how near to each other they lie there (which share
-of the length of the fine lines within 0.2 mm of the rim runs along it, and how far the rim strays
-from a smooth curve). They are no measurements either, and no study of a retina stands behind one
-of them.
+The numbers of the bends at which branches leave and of the calm of the lines at the avascular
+zone, and those of the larger vessels as they are now, were set by later searches on five
+published superficial pictures of the same device, on eyes whose template did not lean yet (4.2)
+and whose drawn vessels were turned by the two devices that are gone (12.6), those of the
+articles of `docs/validation.md`, section 7.9. So were, by counts of those pictures, the ironing
+of the thinner drawn vessels (how often a larger vessel turns by more than 80 degrees within
+0.12 mm between two branches) and what lies along the avascular zone: how ragged its outline is,
+how closely the lines follow it and how near to each other they lie there (which share of the
+length of the fine lines within 0.2 mm of the rim runs along it, and how far the rim strays from
+a smooth curve). They are no measurements either, and no study of a retina stands behind one of
+them.
 
 **What was built**, once and on one machine, with the defaults. Of every field: its nodes and its
 pieces, field and margin; and of the field proper the mm of vessel per mm^2 of the three beds, by
@@ -4226,26 +4249,26 @@ the deep bed with its crowns; and of the crowns alone.
 
 | Field with side trees | Nodes | Pieces | Superficial | Intermediate | Deep | Crowns |
 |---|---|---|---|---|---|---|
-| eye 11, 3 mm at the fovea | 137,804 | 144,151 | 22.0 | 19.7 | 27.9 | 5.7 |
-| eye 12, 3 mm at the fovea | 133,412 | 140,028 | 23.7 | 19.3 | 26.8 | 6.3 |
-| eye 2001, 3 mm at the fovea | 144,010 | 151,036 | 23.1 | 23.0 | 28.6 | 4.0 |
-| eye 2006, 3 mm at the fovea | 142,888 | 149,744 | 24.0 | 20.8 | 27.1 | 4.3 |
-| eye 2008, 3 mm at the fovea | 143,313 | 150,273 | 23.4 | 23.0 | 27.6 | 5.3 |
-| eye 6001, 3 mm at the fovea | 143,100 | 149,969 | 23.7 | 20.1 | 27.8 | 6.3 |
-| eye 12, 6 mm at the fovea | 431,199 | 452,678 | 22.5 | 21.0 | 29.7 | 5.7 |
-| eye 2003, 1.5 mm at (-2.4, 1.7) | 57,865 | 60,956 | 24.5 | 26.6 | 38.2 | 6.2 |
-| eye 2003, 2 mm at (4.6, 0.4), on the nerve head | 67,279 | 69,872 | 5.9 | 6.9 | 10.4 | 1.4 |
-| eye 12, 1.5 mm at (0.6137, -0.4051), the small field of the tests | 42,084 | 43,986 | 20.2 | 15.3 | 20.6 | 4.0 |
+| eye 11, 3 mm at the fovea | 138,947 | 145,511 | 22.5 | 19.7 | 28.1 | 6.2 |
+| eye 12, 3 mm at the fovea | 133,842 | 140,552 | 22.8 | 19.2 | 27.0 | 6.2 |
+| eye 2001, 3 mm at the fovea | 144,066 | 151,285 | 22.8 | 22.6 | 29.8 | 5.5 |
+| eye 2006, 3 mm at the fovea | 141,811 | 148,480 | 23.4 | 20.5 | 27.4 | 5.0 |
+| eye 2008, 3 mm at the fovea | 144,690 | 151,796 | 23.2 | 22.7 | 29.2 | 7.6 |
+| eye 6001, 3 mm at the fovea | 141,872 | 148,739 | 23.2 | 20.2 | 27.7 | 5.9 |
+| eye 12, 6 mm at the fovea | 432,032 | 453,751 | 21.9 | 20.8 | 30.2 | 6.1 |
+| eye 2003, 1.5 mm at (-2.4, 1.7) | 58,947 | 62,138 | 25.9 | 26.5 | 37.2 | 5.2 |
+| eye 2003, 2 mm at (4.6, 0.4), on the nerve head | 67,620 | 70,272 | 5.8 | 6.8 | 10.5 | 1.8 |
+| eye 12, 1.5 mm at (0.6137, -0.4051), the small field of the tests | 42,771 | 44,794 | 21.5 | 15.2 | 21.0 | 4.6 |
 
 In all of them no vessel of the field proper that is not drawn ends blind, none lies on no way
 from a drawn artery to a drawn vein, and the removal left nothing standing in what is saved. The
-forest of eye 12 has 262,342 nodes in 8,258 trees and 20,934 branches, and 6 of its vessels arrive
+forest of eye 12 has 264,586 nodes in 8,148 trees and 20,842 branches, and 4 of its vessels arrive
 at the zone.
 
 What a bed in lines holds follows what is asked of it from place to place, by the distance of its
 lines, and need not equal it. In the ring of 0.7 to 1.4 mm about the fovea of eye 12 the layer
 model asks 24.6, 19.4 and 18.9 mm per mm^2 of the superficial, the intermediate and the deep bed,
-and they hold 24.5, 21.5 and 30.4, the side trees and the crowns with them.
+and they hold 24.2, 21.6 and 30.2, the side trees and the crowns with them.
 
 **Rows of section 3.9 of [validation.md](validation.md) on two eyes.** Some of them ask whether
 the rules of such a field do what they say, or what the beds have become. They were read on the
@@ -4254,23 +4277,23 @@ fields, and two eyes are no sample.
 
 | Row | Eye 12, with side trees | Without | Eye 2001, with side trees | Without |
 |---|---|---|---|---|
-| H6, places at which two vessels of one bed cross at one depth | 12 | 5 | 14 | 4 |
-| H7, the same of a superficial and an intermediate vessel | 0 | 12 | 0 | 4 |
-| H1, length inside the lumen of a drawn vessel, mm per mm^2 | 0.024 | 0.051 | 0.043 | 0.052 |
-| I1, capillaries within 20 um of arteries of 20 to 70 um, over those farther away | 0.10 | 0.00 | 0.05 | 0.02 |
-| I2, width of the zone beside arteries of 20 to 30 um, um | 27 | 41 | 32 | 43 |
-| I2, beside arteries of 30 to 45 um, um | 31 | 45 | 24 | 36 |
-| I3, the same, of half the density, beside arterial twigs under 15 um, um | 10 | 0 | 25 | 0 |
+| H6, places at which two vessels of one bed cross at one depth | 17 | 2 | 17 | 1 |
+| H7, the same of a superficial and an intermediate vessel | 2 | 7 | 0 | 6 |
+| H1, length inside the lumen of a drawn vessel, mm per mm^2 | 0.042 | 0.072 | 0.053 | 0.086 |
+| I1, capillaries within 20 um of arteries of 20 to 70 um, over those farther away | 0.06 | 0.01 | 0.10 | 0.01 |
+| I2, width of the zone beside arteries of 20 to 30 um, um | 27 | 43 | 29 | 42 |
+| I2, beside arteries of 30 to 45 um, um | 31 | 37 | 19 | 42 |
+| I3, the same, of half the density, beside arterial twigs under 15 um, um | 15 | 5 | 15 | 0 |
 | I4, beside kept veins under 45 um, um | 10 | 0 | 10 | 0 |
-| D2, area of the avascular zone, mm^2 | 0.44 | 0.39 | 0.13 | 0.14 |
-| D2, its acircularity | 1.09 | 1.09 | 1.10 | 1.05 |
+| D2, area of the avascular zone, mm^2 | 0.43 | 0.39 | 0.15 | 0.14 |
+| D2, its acircularity | 1.30 | 1.09 | 1.07 | 1.05 |
 | D3, the deepest point of a vessel inside its label, um | 0.0 | 0.2 | 0.0 | 0.0 |
-| D7, its area on the graph over that of its label | 0.996 | 0.995 | 0.992 | 0.992 |
-| D5, the largest circle without a vessel of the intermediate bed, um | open | 708 | open | 450 |
-| D5, without one of the deep bed, um | 947 | 897 | 622 | 604 |
-| E4, collecting venules of 10 um and more, per mm^2 | 0.0 | 3.4 | 0.0 | 3.7 |
-| E6, pathways that feed, per mm^2 | 3.5 | 7.8 | 3.4 | 5.2 |
-| E6, pathways that drain, per mm^2 | 4.3 | 7.3 | 1.7 | 7.6 |
+| D7, its area on the graph over that of its label | 0.995 | 0.995 | 0.992 | 0.992 |
+| D5, the largest circle without a vessel of the intermediate bed, um | open | 724 | open | 475 |
+| D5, without one of the deep bed, um | 945 | 873 | 621 | 598 |
+| E4, collecting venules of 10 um and more, per mm^2 | 0.0 | 3.4 | 0.0 | 1.7 |
+| E6, pathways that feed, per mm^2 | 4.3 | 8.4 | 3.2 | 6.1 |
+| E6, pathways that drain, per mm^2 | 4.1 | 7.8 | 3.2 | 6.0 |
 
 The zone beside arteries is asked as that of a grown bed, and I2 reads it narrower: lines come to
 their full density at its border, where a grown bed thins out over 90 um. What stands within 20 um
@@ -4280,27 +4303,28 @@ wider ones at the fovea. E4 counts the collecting venules that are 10 um wide, a
 those that go up from the feet of the deep bed have `crown_venule` times `pathway_lumen` capillary
 lumens, 8.1 and 8.5 um in these two eyes and at most 9.0 in eleven.
 
-**The same tissue from every box** was looked at on twelve fields of the eyes 12 and 2003, of 1 to 2
-mm: at the fovea, beside it, on the nerve head and at the edges of the fine mesh. Built with a halo
-of 2.0 mm each saves what it saves with 1.5 mm. Six pairs of overlapping fields of the eyes 12,
-2001, 2003 and 2005 hold the same pieces where both are. Both were read on fields with the vessels,
-the lines and the lumens as they are now. That is a measurement and no proof. How far what is laid
-reads has these parts: the drawn vessels with their eddies and the trees with the bends from which
-they leave are made for the whole eye, and no box enters them; a crown follows from the feet within
-twice `crown_longest` and `crown_clear`, those outside the box among them; a vessel is moved by the
-branches that leave vessels within `side_tree_pull_mm` of it, by as much as the branches within
-twice that of these allow; a line reads its direction from the nearest wall within `line_sight`, and
-one of the deep bed from that of a crown within `deep_line_sight`, whose foot can lie
-`crown_longest` farther off, outside the box as well (12.11), either smoothed with the directions
-about it; a strand of a line shares the lumens of those that begin within three times
-`line_lumen_along` of its middle, and which strands those are follows from the lines at their
-junctions; a piece runs as its blood does by ways of at most 0.6 mm; parts of the superficial lines
-that hang together leave the plane by what the whole part stands on, and such a part can be longer
-than the halo is wide; and which gaps are crossed, and between which places, follows from all that
-stands about them, the capillaries across the gaps beside them among it, which are laid in turn, so
-that one gap can depend on the next. The deep bed of a field of 1 mm of eye 12, laid in boxes that
-end nearer to it, differed from itself no farther than 0.38 mm inside the border by its places and
-0.64 mm by its lumens.
+**The same tissue from every box** was looked at on twelve fields of the eyes 12 and 2003, of 1
+to 2 mm: at the fovea, beside it, on the nerve head and at the edges of the fine mesh. Built
+with a halo of 2.0 mm each saves what it saves with 1.5 mm. Six pairs of overlapping fields of
+the eyes 12, 2001, 2003 and 2005 hold the same pieces where both are. Both were read on fields
+with the vessels, the lines and the lumens as they are now. That is a measurement and no proof.
+How far what is laid reads has these parts: the drawn vessels and the trees with the bends from
+which they leave are made for the whole eye, and no box enters them; a crown follows from the
+feet within twice `crown_longest` and `crown_clear`, those outside the box among them; a vessel
+is moved by the branches that leave vessels within `side_tree_pull_mm` of it, by as much as the
+branches within twice that of these allow; a line reads its direction from the nearest wall
+within `line_sight`, and one of the deep bed from that of a crown within `deep_line_sight`,
+whose foot can lie `crown_longest` farther off, outside the box as well (12.11), either smoothed
+with the directions about it; a strand of a line shares the lumens of those that begin within
+three times `line_lumen_along` of its middle, and which strands those are follows from the lines
+at their junctions; a piece runs as its blood does by ways of at most 0.6 mm; parts of the
+superficial lines that hang together leave the plane by what the whole part stands on, and such
+a part can be longer than the halo is wide; and which gaps are crossed, and between which
+places, follows from all that stands about them, the capillaries across the gaps beside them
+among it, which are laid in turn, so that one gap can depend on the next. The deep bed of a
+field of 1 mm of eye 12, as it was before the template leaned, laid in boxes that end nearer to
+it, differed from itself no farther than 0.38 mm inside the border by its places and 0.64 mm by
+its lumens.
 
 **Tests.** `tests/test_retina_side_trees.py` (232 tests), `tests/test_retina_crowns.py` (72 tests)
 and `tests/test_retina_lines.py` (244 tests) hold the three modules on vessels and feet that are
@@ -4308,7 +4332,7 @@ placed by hand: what every step promises, the doors, that the order of rows chan
 one forest, one tissue with crowns and one bed as they are, to be measured again when a rule is
 meant to change (`THE_FOREST_OF_THE_TESTS`, `THE_CROWNS_OF_THE_TESTS`, `THE_BED_OF_THE_TISSUE`).
 These are made with numbers of their own, so a default that is set anew does not move them.
-`tests/test_retina_capillaries_side_trees.py` (145 tests) builds the small field, 1.5 mm at
+`tests/test_retina_capillaries_side_trees.py` (137 tests) builds the small field, 1.5 mm at
 (0.6137, -0.4051) of eye 12: it is a valid network, its trees are those of the forest piece for
 piece, its deep bed drains by the crowns of its feet, it is the same with its blood, from another
 process, with a halo of 2.0 mm and where a second field overlaps it, and it is pinned
@@ -4378,22 +4402,23 @@ command and no test of the package repeats either. No component and no model spe
 the instrument, and it changes nothing that sections 1 to 12 describe: the tests still hold the
 eye of seed 11 as it was, and the networks of the capillary model as they were.
 
-**What this section gives of fields with side trees**, of their scenes, scans, labels and pictures
-and of what they cost, was measured on an earlier state of them where nothing else is said: their
-two deeper beds were grown and are laid in lines since, the intermediate one began on the sheet of
-the superficial bed and begins below it since, their drawn vessels were turned by no eddies and not
-ironed, the lines of the intermediate bed were thinner and went up and down in their lumens by more,
-the two slabs of `plex_3mm_matched` did not meet, the outer noise zone held the tissue between them,
-and the deep slab lost nothing of itself to the removal of projections, was left with no copy of the
-vessels above and had no grey at the feet of the venules (12.2, 12.6, 12.15 and 13.3 have them as
-they are). The numbers of the preset were others as well (13.3). Measured again on fields as they
-are were what the two single slabs of `plex_3mm_matched` hold, where its deep slab has its first
-vessel, how many breaks its drift leaves and how its gaps bead a capillary (13.10); the parts of its
-centre lines, how often a thin vessel is dark and how much of what is called visible is black
-(13.7); and what a scan and its labels cost with the looks and the slabs of the preset (13.11). What
-the loss and that copy add to a scan (13.11) is of a state between the two. The tables of section
-7.9 of [validation.md](validation.md) and its last test of single superficial pictures are of fields
-as they are.
+**What this section gives of fields with side trees**, of their scenes, scans, labels and
+pictures and of what they cost, was measured on an earlier state of them where nothing else is
+said: their two deeper beds were grown and are laid in lines since, the intermediate one began
+on the sheet of the superficial bed and begins below it since, the eyes grew by a template that
+did not lean (4.2), their drawn vessels were not ironed, the lines of the intermediate bed were
+thinner and went up and down in their lumens by more, the two slabs of `plex_3mm_matched` did
+not meet, the outer noise zone held the tissue between them, and the deep slab lost nothing of
+itself to the removal of projections, was left with no copy of the vessels above and had no grey
+at the feet of the venules (12.2, 12.6, 12.15 and 13.3 have them as they are). The numbers of
+the preset were others as well (13.3). Measured again on fields as they are were what the two
+single slabs of `plex_3mm_matched` hold, where its deep slab has its first vessel, how many
+breaks its drift leaves and how its gaps bead a capillary (13.10); the parts of its centre
+lines, how often a thin vessel is dark and how much of what is called visible is black (13.7);
+and what a scan and its labels cost with the looks and the slabs of the preset (13.11). What the
+loss and that copy add to a scan (13.11) is of a state between the two. The tables of section
+7.9 of [validation.md](validation.md) and its last test of single superficial pictures are of
+fields as they are.
 
 | Module | What it gives | State |
 |---|---|---|
@@ -6302,31 +6327,32 @@ not been held against the labels of the public sets.
   bright lines of a scan, which lift tissue and vessel towards free flow alike and are marked by
   `bright_lines`, nor what the software of a device takes away after the composition (row offsets,
   a local background and a wide one, whether of the picture as it is or held at
-  `background_most`). Under a preset that takes much away that is no small part: 0.23 to 0.25 of
-  the pixels of `visible_superficial` are black in the picture of `plex_3mm_matched`, 0.25 to 0.26 of
-  those of the deep slab, 0.24 to 0.26 of those of the two others and 0.16 to 0.18 of those of
+  `background_most`). Under a preset that takes much away that is no small part: 0.24 to 0.26 of
+  the pixels of `visible_superficial` are black in the picture of `plex_3mm_matched`, 0.25 to 0.26
+  of those of the deep slab, 0.24 to 0.26 of those of the two others and 0.16 to 0.18 of those of
   `policy_all`; under `plex_3mm` it is 0.003 at the most (six nominal scans, two each of three
   eyes with side trees). Such a pixel lies in a stretch without a red cell, or where the speckle
   leaves little of the vessel, or where the display takes away as much as is there. Of the whole
   superficial picture 0.40 to 0.43 of the pixels are black under that preset, and of the deep one
-  0.56 to 0.57. The row of every scan of a data set has the share of each slab.
+  0.56 to 0.58. The row of every scan of a data set has the share of each slab.
 - *What two rows both read is drawn on both.* Where the walk of a drift goes back, two rows read
   the same fine rows of the eye, up to three, and a line that lies there is on both, in the label
   as in the picture. In a picture with more pixels than A-scans the end of a vessel in such a
   strip can stand a second time as a speck of a pixel: of a superficial slab of 3 mm at 1,024
-  pixels under `plex_3mm_matched` the centre lines fall into 65 and 78 parts in two scans, and
-  into 52 at rest (one eye with side trees).
-- *How often a thin vessel is dark hangs on where it lies between the rows.* The chain counts the
-  looks of blood by which a vessel has its gaps at the A-scans (13.5), so a level capillary half
-  way between two rows has more of them than one on a row. With the gaps `looks` 0.578, `power`
-  1.63 and `left` 0.0293, a beam of 12.3 um and A-scans 10 um apart the share of its places in a
-  gap is 0.52 and 0.28 for a lumen of 5 um, 0.34 and 0.13 for 6.5 um and 0.17 and 0.04 for 8 um. A
-  capillary of 5 um that runs 4 degrees off the rows is beaded so with the period of the raster,
-  14 A-scans: in the mean of 60 scans 0.48 to 0.74 of its ridge is left along its course, where
-  the label, which counts the looks on the fine grid, expects 0.71 all along. In an eye it is
-  less: for capillaries of 6.25 to 6.75 um in fields of 3 mm of three eyes with side trees the
-  share at the middle of a piece is 0.09 to 0.10 in the median, and among those within 20 degrees of
-  the rows 0.12 to 0.13 at 4 to 5 um beside a row and 0.09 to 0.10 on one.
+  pixels under `plex_3mm_matched` the centre lines fall into 69 and 82 parts in two scans, and
+  into 70 at rest (one eye with side trees).
+- *How often a thin vessel is dark hangs on where it lies between the rows.* The chain counts
+  the looks of blood by which a vessel has its gaps at the A-scans (13.5), so a level capillary
+  half way between two rows has more of them than one on a row. With the gaps `looks` 0.578,
+  `power` 1.63 and `left` 0.0293, a beam of 12.3 um and A-scans 10 um apart the share of its
+  places in a gap is 0.52 and 0.28 for a lumen of 5 um, 0.34 and 0.13 for 6.5 um and 0.17 and
+  0.04 for 8 um. A capillary of 5 um that runs 4 degrees off the rows is beaded so with the
+  period of the raster, 14 A-scans: in the mean of 60 scans 0.48 to 0.74 of its ridge is left
+  along its course, where the label, which counts the looks on the fine grid, expects 0.71 all
+  along. In an eye it is less: for capillaries of 6.25 to 6.75 um in fields of 3 mm of three
+  eyes with side trees the share at the middle of a piece is 0.09 to 0.10 in the median, and
+  among those within 20 degrees of the rows 0.12 to 0.13 at 4 to 5 um beside a row and 0.09 to
+  0.11 on one.
 - *The gaps of a scan are in no label.* A label of a preset with `gaps` knows how much they take
   of a vessel on average. Where a vessel shows a gap in one picture, the label goes on. And
   where the gaps take so much of a vessel that its mean lies below the level, `visible_<slab>`
@@ -7464,23 +7490,23 @@ and no number of a preset or of the model was changed for it. `plex_6mm` cuts it
 same rule, and no picture of it was measured. `plex_3mm_matched` begins its own 16 um above that
 place; the dark middle of its pictures, of eyes with side trees, is in
 [validation.md](validation.md), section 7.9. Of eyes with side trees, by geometry alone and once,
-the first lumen that the deep slab holds lies 627 um (585 to 744) from the centre of the avascular
-zone under `plex_3mm` and 460 um (397 to 539) under `plex_3mm_matched`, whose deep slab begins
+the first lumen that the deep slab holds lies 658 um (570 to 754) from the centre of the avascular
+zone under `plex_3mm` and 458 um (394 to 541) under `plex_3mm_matched`, whose deep slab begins
 higher (medians over the eyes 2001 to 2008, 11, 12 and 6001, with the least and the most).
 
-**What the two single slabs of `plex_3mm_matched` show of the vessels at the fovea.** They meet 16
-um above `ZEISS_IPL` (13.3). Counted once by a script on fields of 3 mm at the fovea of eleven eyes
-with side trees (2001 to 2008, 11, 12 and 6001): the share of the length of a bed at which a depth
-cell of the lumen belongs to a slab, by the rule of the labels (13.4), per cent, least to greatest
-over the eyes. The length is that in space: the vessels between two beds go down steeply, and the
-plane of a picture has 17 to 23 % of their length. The drawn vessels, the bed of the nerve fibre
-layer and the superficial bed lie in the superficial slab whole.
+**What the two single slabs of `plex_3mm_matched` show of the vessels at the fovea.** They meet
+16 um above `ZEISS_IPL` (13.3). Counted once by a script on fields of 3 mm at the fovea of
+eleven eyes with side trees (2001 to 2008, 11, 12 and 6001): the share of the length of a bed at
+which a depth cell of the lumen belongs to a slab, by the rule of the labels (13.4), per cent,
+least to greatest over the eyes. The length is that in space: the vessels between two beds go
+down steeply, and the plane of a picture has 18 to 23 % of their length. The drawn vessels, the
+bed of the nerve fibre layer and the superficial bed lie in the superficial slab whole.
 
 | Bed | In the superficial slab | In the deep slab | In both |
 |---|---|---|---|
-| intermediate | 86 to 94 | 19 to 32 | 13 to 19 |
-| deep | 5 to 8 | 95 to 98 | 3 to 4 |
-| vessels between beds | 61 to 69 | 39 to 49 | 8 to 10 |
+| intermediate | 86 to 94 | 19 to 31 | 13 to 18 |
+| deep | 4 to 10 | 94 to 98 | 3 to 4 |
+| vessels between beds | 63 to 69 | 40 to 46 | 8 to 10 |
 
 A lumen at the place where the slabs meet can lie in a depth cell of either, and is then in both.
 By the distance from the fovea, medians over the eyes:
@@ -7488,8 +7514,8 @@ By the distance from the fovea, medians over the eyes:
 | From the fovea, mm | Superficial slab, um | Deep slab, um | Intermediate bed, %: superficial, deep | Deep bed, %: superficial, deep |
 |---|---|---|---|---|
 | to 0.45 | 94 | 63 | 100, 0 | 100, 0 |
-| 0.45 to 0.8 | 129 | 78 | 100, 0 | 49, 74 |
-| 0.8 to 1.2 | 136 | 81 | 100, 6 | 0, 100 |
+| 0.45 to 0.8 | 129 | 78 | 100, 0 | 50, 75 |
+| 0.8 to 1.2 | 136 | 81 | 100, 7 | 0, 100 |
 | beyond 1.2 | 124 | 76 | 85, 38 | 0, 100 |
 
 So the superficial picture has the whole of the superficial bed and nine tenths of the intermediate
@@ -7505,13 +7531,13 @@ events of motion, 0.95 a scan, from `plex_3mm`, where it was set so that the lin
 measures ([validation.md](validation.md), section 7.1) finds as many breaks along the rows as real
 pictures have, 0.58 a picture. In the pictures of the preset it finds fewer. Counted once by a
 script, on the superficial pictures of fields of 3 mm at the fovea of four eyes with side trees
-(11, 12, 2001 and 6001), 12 nominal scans of each with 48 events in all: 24 breaks, 0.50 a
-picture, with the drift; 70, 1.46 a picture, for the same events without it; none for the drift
+(11, 12, 2001 and 6001), 12 nominal scans of each with 48 events in all: 26 breaks, 0.54 a
+picture, with the drift; 68, 1.42 a picture, for the same events without it; none for the drift
 without an event, and none in the 48 scans at rest. A break counts where the correlation of two
 neighbouring rows falls by more than six robust standard deviations of such falls over the
 picture. A drift, which displaces every row against the next, widens that spread: with it a fall
-counts from 0.47 to 0.54 on, and without it from 0.27 to 0.31 on (by eye, medians of four scans).
-So a picture of this preset has 0.50 of these breaks, where its rate was set for 0.58. The step of
+counts from 0.46 to 0.51 on, and without it from 0.24 to 0.32 on (by eye, medians of four scans).
+So a picture of this preset has 0.54 of these breaks, where its rate was set for 0.58. The step of
 the drift and the rate of the events were never set together against both numbers, and no number
 was changed for this: whoever fits the preset has to do that. `NOT_CLAIMED` has a line for it. The
 labels are not concerned: where an A-scan was read is in the record of its scan and is not looked
@@ -7652,22 +7678,22 @@ lower throughout (6.5 to 6.8 s for the first labels of a scene, 1.7 to 1.8 s for
 second scan, 2.5 to 2.6 s for those of the scan that moved), do not say what the change did to
 the time. The labels at 6 mm were not measured again.
 
-The tests hold the two processes of the scans under 0.9 and 2 GB, that of the labels at 3 mm under
-1.2 GB, and under 2 GB two scenes at the largest pattern that a data set takes (512 A-scans a side,
-pictures of 1,024 pixels, two volumes): a stand-in scene of 6 mm with its truth in depth on the 128
-depth cells that a volume may have at the most, three scans and their labels (1,495 to 1,540 MB as
-measured, below), and the scene of a grown eye as the command writes it (with side trees 1,761 and
-1,766 MB in two runs with the beds as they are now, and 1,728 to 1,862 MB in six before; without
-them 1,761 to 1,795 MB in fourteen, and up to 1,861 MB on the machines of the build on GitHub;
-below). A scan whose beam has another width than the last two, as a scan that is out of focus has,
-lays the beam again and costs as much as a first scan, and its labels cost what the first labels of
-a scene cost (11.2 s against 2.8 s at 3 mm). Thirty scans of one scene with the pattern of
-`angiovue_3mm`, each as the randomiser draws it for a clinic, eight of them out of focus, 21 with
-displaced A-scans and three with a blink, leave a process as large as three do (324 to 325 MB
-resident after the third and 321 to 322 MB after the last, in the two runs), which a test holds: a
-scene keeps what was computed for two beams and no more, and a data set has it let go of them before
-each scan that is out of focus, and between the steps of every scan where its cells take more than a
-bound for a beam (13.8).
+The tests hold the two processes of the scans under 0.9 and 2 GB, that of the labels at 3 mm
+under 1.2 GB, and under 2 GB two scenes at the largest pattern that a data set takes (512
+A-scans a side, pictures of 1,024 pixels, two volumes): a stand-in scene of 6 mm with its truth
+in depth on the 128 depth cells that a volume may have at the most, three scans and their labels
+(1,495 to 1,540 MB as measured, below), and the scene of a grown eye as the command writes it
+(with side trees 1,827 MB in one run on the eye as it is now, and 1,728 to 1,862 MB in eight
+before; without them 1,761 to 1,795 MB in fourteen, and up to 1,861 MB on the machines of the
+build on GitHub; below). A scan whose beam has another width than the last two, as a scan that
+is out of focus has, lays the beam again and costs as much as a first scan, and its labels cost
+what the first labels of a scene cost (11.2 s against 2.8 s at 3 mm). Thirty scans of one scene
+with the pattern of `angiovue_3mm`, each as the randomiser draws it for a clinic, eight of them
+out of focus, 21 with displaced A-scans and three with a blink, leave a process as large as
+three do (324 to 325 MB resident after the third and 321 to 322 MB after the last, in the two
+runs), which a test holds: a scene keeps what was computed for two beams and no more, and a data
+set has it let go of them before each scan that is out of focus, and between the steps of every
+scan where its cells take more than a bound for a beam (13.8).
 
 The data set command, on a stand-in network of 135,135 pieces in a field of 3 mm, wrote 8 scans of 2
 eyes with `angiovue_3mm` and `plex_3mm`, two scans of a scene, in 76 s by the clock and 74 s of
@@ -8094,24 +8120,26 @@ command: the nerve head of eye 2006 with its one scan took 177 s keeping (one ru
 one scan differed by up to a quarter.
 
 *The test of a grown scene* (13.8) writes the scene of the row of 1,779.8 and 1,822.3 MB with one
-scan in the place of four, its scan out of focus with 13,147 and 12,288 A-scans displaced, with the
-labels on both grids and the closing step of the command. Its process reached 1,761 to 1,784 MB in
-eight runs of the test, and the test took 172 to 193 s. In four runs of the test since, each made
-beside other work on the machine, it reached 1,776, 1,790, 1,776 and 1,795 MB, two of them more than
-the most of the eight, and the command took 217, 234, 226 and 196 s; and in two runs of
-`tests/test_octa_dataset.py` alone since, with the tests of the data sets with side trees, 1,767 MB
-and 218 s beside another job, and 1,794 MB and 305 s behind a restart of the machine, with no other
-job on it (a load of 0.9 to 1.2, the run itself): the megabytes of that run are those of the others,
-and its seconds are not. On three hosted machines of the build on GitHub, under Python 3.11, 3.12
-and 3.13, where the scene is of another network (ten pieces more can reach its fine grid), it
-reached 1,739, 1,861 and 1,815 MB, one run on each (13.8): the only megabytes of this part that are
-not of the machine that its head names. All of that is of the scene without side trees. With them,
-as the test has it now, the command took 1,835.5 MB and 426 s, 1,657 MB of it before the first scan,
-and the test 1,838 MB and 391 s (one run each, beside other jobs). Since the rules of its vessels
-were mended it took 1,832 to 1,862 MB in three runs (13.8), two of them in 294 and 295 s beside
-other jobs. Laid in lines throughout (431,413 pieces that can reach its fine grid) it took 1,728 MB
-and 404 s, and with the beds as they are now (423,905 pieces) 1,761 and 1,766 MB and 452 and 436 s
-(one and two runs of the test, beside other jobs).
+scan in the place of four, its scan out of focus with 13,147 and 12,288 A-scans displaced, with
+the labels on both grids and the closing step of the command. Its process reached 1,761 to 1,784
+MB in eight runs of the test, and the test took 172 to 193 s. In four runs of the test since, each
+made beside other work on the machine, it reached 1,776, 1,790, 1,776 and 1,795 MB, two of them
+more than the most of the eight, and the command took 217, 234, 226 and 196 s; and in two runs of
+`tests/test_octa_dataset.py` alone since, with the tests of the data sets with side trees, 1,767
+MB and 218 s beside another job, and 1,794 MB and 305 s behind a restart of the machine, with no
+other job on it (a load of 0.9 to 1.2, the run itself): the megabytes of that run are those of the
+others, and its seconds are not. On three hosted machines of the build on GitHub, under Python
+3.11, 3.12 and 3.13, where the scene is of another network (ten pieces more can reach its fine
+grid), it reached 1,739, 1,861 and 1,815 MB, one run on each (13.8): the only megabytes of this
+part that are not of the machine that its head names. All of that is of the scene without side
+trees. With them, as the test has it now, the command took 1,835.5 MB and 426 s, 1,657 MB of it
+before the first scan, and the test 1,838 MB and 391 s (one run each, beside other jobs). Since
+the rules of its vessels were mended it took 1,832 to 1,862 MB in three runs (13.8), two of them
+in 294 and 295 s beside other jobs. Laid in lines throughout (431,413 pieces that can reach its
+fine grid) it took 1,728 MB and 404 s, and with the beds as they are now (423,905 pieces) 1,761
+and 1,766 MB and 452 and 436 s (one and two runs of the test, beside other jobs). On the eye that
+the seed has since the template of the engine leans (4.2; 425,284 pieces) it took 1,827 MB and 449
+s (one run, beside other jobs).
 
 **With a drift of the eye.** Under a preset with a drift nearly every B-scan of every scan is
 displaced, and the picture of such a scan falls into as many parts as it has shifts of its own.

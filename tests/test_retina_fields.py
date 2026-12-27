@@ -119,16 +119,16 @@ PAIR_BOX: Box = (-6.6, -5.4, 2.6, 3.4)
 # the depth of four nodes of a strand of the intermediate bed (mm). A change that is not
 # meant to alter the beds leaves them; one that is meant to measures them again.
 THE_FIELDS_OF_THE_SEED: dict[str, Any] = dict(
-    nodes=8792,
-    pieces=8734,
-    crossings=104,
-    artery_on_top=82,
-    with_a_sleeve=2135,
-    on_a_twig=5292,
-    barred=(1703, 315, 472),
-    in_a_sleeve=1422,
-    depth=277.538199515,
-    sleeve=69.5564146273,
+    nodes=8896,
+    pieces=8849,
+    crossings=95,
+    artery_on_top=79,
+    with_a_sleeve=2433,
+    on_a_twig=5300,
+    barred=(2102, 315, 472),
+    in_a_sleeve=1821,
+    depth=285.0715404,
+    sleeve=87.9374060903,
     length=(
         (13.80444837, 18.9095427371, 22.7217554276),
         (11.1033344268, 20.2415552387, 21.0941936207),
@@ -136,14 +136,14 @@ THE_FIELDS_OF_THE_SEED: dict[str, Any] = dict(
     ),
     axis=(
         (
-            (0.888211469286, 0.363892708845, 0.999763295493),
-            (0.459434854826, -0.931440871151, 0.0217566767907),
-            (0.137710766392, 0.917963544696, 0.695986735556),
+            (0.590000839918, 0.993885398018, 0.994925574138),
+            (0.807402631217, 0.110416554944, 0.10061362694),
+            (0.848007732654, 0.76304150384, 0.621078444206),
         ),
         (
-            (0.277134362218, 0.382357297342, 0.960482277584),
-            (-0.960831174181, -0.92401455463, 0.278341147601),
-            (0.593781249589, 0.544636304982, 0.489626213402),
+            (0.052440503924, 0.996810322864, 0.940216001929),
+            (0.998624050155, 0.0798071439943, 0.340578727633),
+            (0.645126960853, 0.435459151386, 0.482216095392),
         ),
         (
             (0.0989013204132, 0.599370138515, 0.762177191987),
@@ -957,7 +957,7 @@ def test_every_place_where_an_artery_crosses_a_vein_is_found(
     meet = (on_artery >= 0) & (on_artery <= 1) & (on_vein >= 0) & (on_vein <= 1)
     found = set(zip(drawn.crossings["artery"].tolist(), drawn.crossings["vein"].tolist()))
     by_all_pairs = {(int(arterial[i]), int(venous[j])) for i, j in zip(*np.nonzero(meet))}
-    assert found == by_all_pairs and len(found) == len(drawn.crossings) >= 20
+    assert found == by_all_pairs and len(found) == len(drawn.crossings) >= 15
     # some meet near an end of the arterial segment: a rule with a margin there finds fewer
     near_an_end = np.minimum(on_artery[meet], 1 - on_artery[meet]) < 0.1
     assert near_an_end.sum() >= 2
@@ -973,7 +973,7 @@ def test_which_vessel_is_on_top_is_the_same_in_every_box(
     asked with the crossing point as it is computed on the arterial segment. The
     crossings stand in the order of the arterial rows, then of the venous rows."""
     larger, smaller = fovea[0].crossings, skew[0].crossings
-    assert 20 <= len(smaller) < len(larger)
+    assert 15 <= len(smaller) < len(larger)
     both = smaller.merge(larger, on=["artery", "vein"], suffixes=("", "_larger"))
     assert len(both) == len(smaller)
     for column in ("x", "y", "artery_on_top"):

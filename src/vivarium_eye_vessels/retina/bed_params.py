@@ -459,26 +459,7 @@ PARAMS: dict[str, Any] = dict(
     # mm from the avascular zone and from the rim of the nerve head outward over which the
     # displacement comes in; nearer to either there is none
     side_tree_meander_fade=0.3,
-    # radians: the drawn vessels are turned about the fovea away from the horizontal, those
-    # that lie at the angle a from it by this times sin 2a; mm from the fovea: whole out to
-    # the first of the two distances and not at all from the second on; 0: they are not
-    side_tree_away=0.307,
-    side_tree_away_mm=(2.0, 3.6),
-    # radians: and they are turned about places of the tissue, one in every cell of a lattice,
-    # about each by a turn that is whole at the place and falls off with the distance from it:
-    # the standard deviation of these turns; 0: they are not. A device of the drawing, chosen
-    # because larger vessels of published pictures run round the fovea as often as towards it
-    side_tree_eddy=0.557,
-    # mm: how far from its place a turn has fallen to 0.61 of itself, the median; less where
-    # the avascular zone or the nerve head is near, whose edges stay where they are but for
-    # some hundredths of a mm
-    side_tree_eddy_mm=0.406,
-    # mm: from cell to cell of that lattice, and as far from the fovea as such places lie.
-    # Turns so strong, so wide and so close together that vessels of one type would come to
-    # cross are refused
-    side_tree_eddy_every=0.9,
-    side_tree_eddy_within=2.6,
-    # mm: and where all that brings them the courses of the thinner drawn vessels are ironed:
+    # mm: and where that brings them the courses of the thinner drawn vessels are ironed:
     # each is an elastic rod of this bending length, which the tissue holds, so that a zigzag
     # of the wavelength w keeps the share 1 / (1 + (2 pi x this / w)^4) of its height; 0: they
     # keep the corners that the edges of the tissue mesh give them

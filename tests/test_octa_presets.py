@@ -1829,12 +1829,12 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
             "deep one begins have entries of their own."
         )
     assert held["slabs.deep.bottom"] == held["slabs.all.bottom"] == ("ZEISS_OPL", 0.0)
-    # the drift hides two thirds of the breaks that the events leave without it, and the entry
+    # the drift hides three fifths of the breaks that the events leave without it, and the entry
     # has what the line detector finds with it and without it
     of_the_events = entries["motion.event_rate"]
     assert "breaks per picture along rows: 0.365 found against 0.58" in of_the_events
     found = re.search(
-        r"Under the drift of this preset the line detector finds a third of these breaks: "
+        r"Under the drift of this preset the line detector finds two in five of these breaks: "
         r".* side trees .* with 48 events in all\) ([\d.]+) breaks per picture along rows, "
         r"where the same events without the drift give ([\d.]+) and the drift without them "
         r"none\.",
@@ -1842,7 +1842,7 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
     )
     assert found
     under_the_drift, without_it = (float(number) for number in found.groups())
-    assert 0.28 < under_the_drift / without_it < 0.38 and under_the_drift < 0.58
+    assert 0.35 < under_the_drift / without_it < 0.45 and under_the_drift < 0.58
     model = " ".join((REPOSITORY / "docs" / "model.md").read_text(encoding="utf-8").split())
     of_the_document = re.search(
         r"with 48 events in all: \d+ breaks, ([\d.]+) a picture, with the drift; \d+, "
@@ -2305,9 +2305,9 @@ def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() 
     assert of_the_table[of_the_figure] == at_that_size
     assert exports == "the preset, as it is exported"
     assert of_the_table[exports] == as_exported
-    assert "at rest" in at_rest and "without the drift such scans give 0.02 to 0.05" in step
+    assert "at rest" in at_rest and "without the drift such scans give 0.02 to 0.06" in step
     least, most = min(of_the_table[at_rest]), max(of_the_table[at_rest])
-    assert (round(least, 2), round(most, 2)) == (0.02, 0.05)
+    assert (round(least, 2), round(most, 2)) == (0.02, 0.06)
     assert "0.068 and 0.085 along the rows for k = 1 and 2, and 0.080," in statistic
     assert "across them for k = 1 to 5. The columns of the same pictures have" in statistic
     assert "size, resized to 1,024, then to 333 and then to 300 pixels: 0.0" in statistic

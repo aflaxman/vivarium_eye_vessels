@@ -61,8 +61,8 @@ BLOCK = re.compile(r"^\.\. code-block:: python\n\n((?:[ ]{3}.*\n|\n)+)", re.MULT
 
 # What the page says of the field of 3 mm at the fovea of the default eye: its nodes,
 # its pieces, the capillaries among them, and the megabytes of its four files.
-NODES_OF_THE_FIELD, PIECES_OF_THE_FIELD, CAPILLARIES_OF_THE_FIELD = 141_131, 148_525, 133_139
-MEGABYTES_OF_THE_FIELD = 9.0
+NODES_OF_THE_FIELD, PIECES_OF_THE_FIELD, CAPILLARIES_OF_THE_FIELD = 137_688, 144_819, 129_211
+MEGABYTES_OF_THE_FIELD = 8.9
 DEEPEST_LUMEN_MM = 0.170
 # A count may differ by this share between machines.
 BETWEEN_MACHINES = 0.01

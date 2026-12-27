@@ -86,15 +86,13 @@ THE_STREAMS = dict(
     line_left_out=52054,
     crown=52055,
     crown_way=52056,
-    eddy=52057,
     line_gap=52058,
     line_gap_end=52059,
     line_gap_way=52060,
 )
 # The uses of a field with side trees, which were added to the table after the others: no
 # number that the table had before them is another number for them. Four are of the trees,
-# two of the crowns, one of the drawn vessels and the others of the beds that are laid in
-# lines.
+# two of the crowns and the others of the beds that are laid in lines.
 OF_THE_SIDE_TREES = (
     "line_noise",
     "line_edge",
@@ -112,14 +110,13 @@ OF_THE_SIDE_TREES = (
     "line_left_out",
     "crown",
     "crown_way",
-    "eddy",
     "line_gap",
     "line_gap_end",
     "line_gap_way",
 )
-# The numbers of an earlier generator of side trees, and that of a use which the lines had,
-# which are not given out again.
-GIVEN_UP = (52020, 52021, 52022, 52023, 52024, 52041)
+# The numbers of an earlier generator of side trees, that of a use which the lines had and that
+# of one which the drawn vessels had: they are not given out again.
+GIVEN_UP = (52020, 52021, 52022, 52023, 52024, 52041, 52057)
 # The table as the module has it, read before any test lists a use of its own.
 THE_TABLE_OF_THE_MODULE = dict(tissue.STREAMS)
 # The uses of an earlier design of the beds, when a stream had the number of its place in
@@ -1662,14 +1659,14 @@ def test_nothing_advances_a_generator() -> None:
 
 def test_the_streams_are_the_listed_uses_with_their_numbers() -> None:
     """Name for name and number for number, in the order of the numbers, and no number
-    twice: two uses under one number would share every random number. The 20 uses of a
+    twice: two uses under one number would share every random number. The 19 uses of a
     field with side trees stand last, under numbers above every other: the 37 uses that
-    the table had before them are the uses that they were. The six numbers that were given
+    the table had before them are the uses that they were. The seven numbers that were given
     up are those of no use."""
     assert THE_TABLE_OF_THE_MODULE == THE_STREAMS
     assert list(THE_TABLE_OF_THE_MODULE) == list(THE_STREAMS)
     numbers = list(THE_TABLE_OF_THE_MODULE.values())
-    assert len(numbers) == len(set(numbers)) == 57
+    assert len(numbers) == len(set(numbers)) == 56
     assert numbers == sorted(numbers)
     assert all(type(number) is int for number in numbers)
     assert tuple(THE_TABLE_OF_THE_MODULE)[37:] == OF_THE_SIDE_TREES

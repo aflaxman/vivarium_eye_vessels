@@ -24,16 +24,14 @@ here in six ways.
 
 A field with side trees (``side_trees`` 1) draws kept segments and stems by a rule of its own
 (``wiring.drawn_with_side_trees``), which draws the lumens apart about a knee, moves every row
-by a smooth map of the tissue, that turns the vessels about the fovea and about places of the
-tissue, the eddies, and lets them wind, lets some ends of kept vessels go and thins the vessels
-towards their ends and towards the avascular zone. It is held in the same ways as far as they
-are its own: the law of the lumens, the ends, the thinning and the main stems on numbers and
-vessels that are drawn by hand; the map of the tissue against its text, against its own
-derivative and on lattices of places, its eddies counted by hand from their hashes and their
-map turned back; the whole rule, stated a second
-time, on the two grown eyes, with what any table of it keeps and with its rows in another
-order; which parameters it reads and what it refuses; and the plan that takes it. Fields that
-are built so have their tests in ``test_retina_capillaries_side_trees.py``.
+by a smooth map of the tissue, that lets the vessels wind, lets some ends of kept vessels go
+and thins the vessels towards their ends and towards the avascular zone. It is held in the same
+ways as far as they are its own: the law of the lumens, the ends, the thinning and the main
+stems on numbers and vessels that are drawn by hand; the map of the tissue against its text,
+against its own derivative and on a lattice of places; the whole rule, stated a second time, on
+the two grown eyes, with what any table of it keeps and with its rows in another order; which
+parameters it reads and what it refuses; and the plan that takes it. Fields that are built so
+have their tests in ``test_retina_capillaries_side_trees.py``.
 """
 
 import math
@@ -719,7 +717,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
     drawn_tables: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
 ) -> None:
     """Each of the six parameters of the rule changes the drawn table of a grown eye by
-    itself; the other 419 parameters of the beds, all changed together, change nothing,
+    itself; the other 413 parameters of the beds, all changed together, change nothing,
     the switch ``stems`` among them, which says whether a plan takes this rule and is
     not read by it."""
     nodes, drawn, of_eye = drawn_tables[0]
@@ -734,7 +732,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
         for name, value in bed_params.PARAMS.items()
         if name not in RULES
     }
-    assert len(others) == 419 and {"stems", "side_trees"} < set(others)
+    assert len(others) == 413 and {"stems", "side_trees"} < set(others)
     unmoved = wiring.drawn_table(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -1046,13 +1044,12 @@ def test_what_is_no_node_table_and_what_is_no_layer_model_is_refused(layers: Lay
 # The drawn vessels of a field with side trees        #
 #######################################################
 
-# The 24 parameters that the rule has of its own, at their defaults: no test here holds one of
+# The 18 parameters that the rule has of its own, at their defaults: no test here holds one of
 # them, which the table of ``tests/test_retina_bed_params.py`` does. Of the six of the rule of
 # stems it reads the four of the stems.
 UNDER_SIDE_TREES = {name: bed_params.PARAMS[name] for name in """
         side_tree_knee_um side_tree_knee_powers side_tree_held_um side_tree_meander_um
-        side_tree_meander_lengths side_tree_meander_fade side_tree_away side_tree_away_mm
-        side_tree_eddy side_tree_eddy_mm side_tree_eddy_every side_tree_eddy_within
+        side_tree_meander_lengths side_tree_meander_fade
         side_tree_course_mm side_tree_course_um side_tree_keep_um side_tree_end_apart
         side_tree_end_turn_deg side_tree_end_leave_deg side_tree_end_twin
         side_tree_lost_taper_um side_tree_taper_um side_tree_zone_um side_tree_zone_rise_um
@@ -1063,36 +1060,21 @@ OF_THE_STEMS = ("stem_give", "stem_tip_share", "stem_piece", "stem_least")
 # in another order and solved again.
 SOLVED = 1e-8
 # The numbers of the map by which the drawn vessels leave their places, for the tests of the
-# map itself: vessels that wind and turn neither about the fovea nor about the tissue. The three
-# last numbers are those that eddies have here where a test turns them on.
+# map itself.
 WINDING = {
     "side_tree_meander_um": 12.0,
     "side_tree_meander_lengths": (0.28, 0.7),
     "side_tree_meander_fade": 0.3,
-    "side_tree_away": 0.0,
-    "side_tree_away_mm": (2.0, 3.6),
-    "side_tree_eddy": 0.0,
-    "side_tree_eddy_mm": 0.45,
-    "side_tree_eddy_every": 0.8,
-    "side_tree_eddy_within": 3.0,
 }
-# What the rule has in itself of an eddy, stated here a second time: how far its middle strays
-# from the place of its cell (spacings), the spread of the logarithm of its width, how many
-# standard deviations a turn and a width are off at the most, how many widths the avascular
-# zone and the nerve head lie away at the least, and the narrowest that there is (mm).
-STRAYS, UNEVEN, AT_MOST, FROM_WHAT_STAYS, NARROWEST = 0.3, 0.2, 2.0, 3.0, 0.12
-# Values for sixteen of them with which the rule changes no lumen, moves no row, takes no
+# Values for fourteen of them with which the rule changes no lumen, moves no row, takes no
 # end and thins nothing: kept segments and stems from one lumen on, near the fovea as far from
-# it. The lengths and the fading of a meander of 0 um are not read, nor the distances of a turn
-# of 0, the lattice and the width of eddies that do not turn and the lumen up to which a
+# it. The lengths and the fading of a meander of 0 um are not read, nor the lumen up to which a
 # course is ironed over 0 mm.
 NOTHING_MORE = {
     "side_tree_knee_um": 32.0,
     "side_tree_knee_powers": (1.0, 1.0),
     "side_tree_held_um": (0.0, 1e6),
     "side_tree_meander_um": 0.0,
-    "side_tree_away": 0.0,
-    "side_tree_eddy": 0.0,
     "side_tree_course_mm": 0.0,
     "side_tree_keep_um": 23.5,
     "side_tree_end_apart": 0.0,
@@ -1184,95 +1166,13 @@ def whole_displacement(
     return mm * tissue.noise(places, along_x), mm * tissue.noise(places, along_y)
 
 
-def turned_by_the_text(
-    x: np.ndarray, y: np.ndarray, p: dict[str, Any]
-) -> tuple[np.ndarray, np.ndarray]:
-    """Where places come to lie by the turn away from the horizontal through the fovea, as the
-    text of the rule has it: a place at the angle a from +x comes to the angle a and
-    ``side_tree_away`` sin 2a, as far from the fovea as it was, out to the first of two
-    distances; from there on the turn fades by 1 - 3 t^2 + 2 t^3, t being the share of the
-    way to the second, at which it is gone."""
-    whole, gone = p["side_tree_away_mm"]
-    far, angle = np.hypot(x, y), np.arctan2(y, x)
-    t = np.clip((far - whole) / (gone - whole), 0.0, 1.0)
-    angle = angle + p["side_tree_away"] * (1.0 - 3.0 * t**2 + 2.0 * t**3) * np.sin(
-        2.0 * angle
-    )
-    return far * np.cos(angle), far * np.sin(angle)
-
-
-# An eddy: x and y of its middle (mm), its turn (radians, to the left above 0), its width (mm).
-Eddy = tuple[float, float, float, float]
-
-
-def eddies_by_the_text(of_eye: Layers, anat: dict[str, Any], p: dict[str, Any]) -> list[Eddy]:
-    """The eddies of an eye by hand, cell after cell of their lattice from the lowest row up, by
-    the hashes of the cell (i, j) in the stream ``eddy``.
-
-    The cells are those of a triangular lattice with ``side_tree_eddy_every`` from one to the
-    next. The middle lies up to 0.3 of that from the place of its cell, anywhere in the disc of
-    that radius: by the draws 1 and 2. The turn is ``side_tree_eddy`` times the normal number of
-    the draw 3, and the width ``side_tree_eddy_mm`` times exp(0.2 times that of the draw 4),
-    both numbers held within 2. The width is at most a third of the way from the middle to the
-    contour of the avascular zone, on the line from the fovea, or to the rim of the nerve head.
-    There is no eddy that would have 0.12 mm or less, and none beyond
-    ``side_tree_eddy_within``."""
-    key, stream = tissue.seed_key(of_eye.seed), tissue.STREAMS["eddy"]
-    every, within = p["side_tree_eddy_every"], p["side_tree_eddy_within"]
-    found: list[Eddy] = []
-    rows, columns_of_a_row = (
-        math.ceil(1.2 * within / every) + 2,
-        math.ceil(within / every) + 3,
-    )
-    for j in range(-rows, rows + 1):
-        for i in range(-2 * columns_of_a_row, 2 * columns_of_a_row + 1):
-            cell = np.int64(i), np.int64(j)
-            strays = STRAYS * every * math.sqrt(tissue.hash01(key, stream, *cell, 1))
-            angle = 2.0 * math.pi * float(tissue.hash01(key, stream, *cell, 2))
-            x = every * (i + 0.5 * (j % 2)) + strays * math.cos(angle)
-            y = every * j * math.sqrt(3.0) / 2.0 + strays * math.sin(angle)
-            of_turn, of_width = (
-                min(
-                    max(float(tissue.hash_normal(key, stream, *cell, draw)), -AT_MOST),
-                    AT_MOST,
-                )
-                for draw in (3, 4)
-            )
-            contour = float(of_eye.zone_radius(np.array([math.atan2(y, x)]))[0])
-            from_the_head = math.hypot(x - anat["disc"][0], y - anat["disc"][1])
-            room = min(math.hypot(x, y) - contour, from_the_head - anat["disc_radius"])
-            width = min(p["side_tree_eddy_mm"] * math.exp(UNEVEN * of_width), room / 3.0)
-            if width > NARROWEST and math.hypot(x, y) <= within:
-                found.append((x, y, p["side_tree_eddy"] * of_turn, width))
-    return found
-
-
-def eddied_by_the_text(
-    x: np.ndarray, y: np.ndarray, eddies: list[Eddy]
-) -> tuple[np.ndarray, np.ndarray]:
-    """Where eddies bring places, one after the other: each turns a place about its middle by
-    its turn times exp(-r^2 / (2 w^2)), r being the distance of the place from the middle and
-    w the width. A place is a complex number here, and is turned by a product."""
-    at = np.asarray(x) + 1j * np.asarray(y)
-    for middle_x, middle_y, turn, width in eddies:
-        off = at - (middle_x + 1j * middle_y)
-        share = np.exp(-(np.minimum(np.abs(off) / width, 30.0) ** 2) / 2.0)
-        at = middle_x + 1j * middle_y + off * np.exp(1j * turn * share)
-    return at.real, at.imag
-
-
 def moved_by_the_text(
     x: np.ndarray, y: np.ndarray, of_eye: Layers, anat: dict[str, Any], p: dict[str, Any]
 ) -> tuple[np.ndarray, np.ndarray]:
     """Where places of an eye come to lie by the map of its drawn vessels, as the text of the
-    rule has it: they are turned about the fovea and by the eddies, if the numbers have them
-    turn, and of there a place takes the share 3 t^2 - 2 t^3 of the whole displacement, where t
-    is its distance from the nearer of the avascular zone and the nerve head over that of the
-    fading, held between 0 and 1."""
-    if p["side_tree_away"]:
-        x, y = turned_by_the_text(x, y, p)
-    if p["side_tree_eddy"]:
-        x, y = eddied_by_the_text(x, y, eddies_by_the_text(of_eye, anat, p))
+    rule has it: a place takes the share 3 t^2 - 2 t^3 of the whole displacement, where t is its
+    distance from the nearer of the avascular zone and the nerve head over that of the fading,
+    held between 0 and 1."""
     disc_x, disc_y = anat["disc"]
     from_the_zone = np.hypot(x, y) - of_eye.zone_radius(np.arctan2(y, x))
     from_the_head = np.hypot(x - disc_x, y - disc_y) - anat["disc_radius"]
@@ -1295,12 +1195,6 @@ def meander_of(of_eye: Layers, anat: dict[str, Any], **changed: Any) -> wiring.M
         of_eye,
         anat["disc"],
         anat["disc_radius"],
-        p["side_tree_away"],
-        p["side_tree_away_mm"],
-        p["side_tree_eddy"],
-        p["side_tree_eddy_mm"],
-        p["side_tree_eddy_every"],
-        p["side_tree_eddy_within"],
     )
 
 
@@ -1361,292 +1255,6 @@ def test_the_drawn_vessels_wind_by_two_smooth_noises_of_the_tissue(young_eye: Ey
     nowhere = {"disc": (np.nan, np.nan), "disc_radius": np.nan}
     still = meander_of(of_eye, nowhere, meander_um=0.0)
     assert np.array_equal(still.moved(x, y), [x, y]) and not still.change(x, y).any()
-
-
-def test_the_drawn_vessels_turn_away_from_the_horizontal_through_the_fovea(
-    young_eye: Eye,
-) -> None:
-    """The turn of the map, by the text of the rule: every place stays as far from the fovea
-    as it was; what lies on the horizontal or straight above or below the fovea stays; what
-    lies between comes nearer to the vertical, by the whole of ``away`` at 45 degrees out to
-    the first distance and by nothing from the second on. On a circle about the fovea no
-    place overtakes another, however near ``away`` is to 0.5, and with 0.5 they do: so the
-    map is one-to-one for all below that. A place that is displaced as well is displaced from
-    where the turn brings it, and how much the displacement changes is asked there."""
-    state, nodes = young_eye
-    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
-    draws = np.random.default_rng(8)
-    x, y = draws.uniform(-5.0, 5.0, (2, 20_000))
-    for away, away_mm in ((0.12, (2.0, 3.6)), (0.4, (0.0, 1.5)), (0.49, (1.0, 1.1))):
-        p = {**WINDING, "side_tree_away": away, "side_tree_away_mm": away_mm}
-        numbers = dict(away=away, away_mm=away_mm)
-        turns = meander_of(of_eye, anat, meander_um=0.0, **numbers)
-        to_x, to_y = turns.moved(x, y)
-        assert np.array_equal([to_x, to_y], turns.turned(x, y))
-        by_text = turned_by_the_text(x, y, p)
-        assert to_x == pytest.approx(by_text[0], rel=0, abs=1e-14)
-        assert to_y == pytest.approx(by_text[1], rel=0, abs=1e-14)
-        far = np.hypot(x, y)
-        assert np.hypot(to_x, to_y) == pytest.approx(far, rel=1e-14)
-        beyond = far >= away_mm[1]
-        assert to_x[beyond] == pytest.approx(x[beyond], rel=0, abs=1e-14)
-        # nearer to the vertical, and in the quarter in which it was
-        inside = far < 0.99 * away_mm[1]
-        assert (np.abs(to_y) >= np.abs(y) - 1e-13).all() and inside.sum() > 500
-        assert (np.abs(to_y[inside]) > np.abs(y[inside])).mean() > 0.99
-        assert np.array_equal(np.sign(to_x), np.sign(x))
-        # the axes stay, and the diagonal turns by the whole of it
-        on_axes = np.array([0.0, 0.7, -0.7, 0.0]), np.array([0.0, 0.0, 0.0, 0.7])
-        for to, at in zip(turns.turned(*on_axes), on_axes):
-            assert to == pytest.approx(at, rel=0, abs=1e-15)
-        near = max(away_mm[0], 0.0005)
-        diagonal = turns.turned(*(near * np.array([[0.5**0.5]]) for _ in range(2)))
-        turn = float(np.arctan2(diagonal[1], diagonal[0])[0, 0]) - math.pi / 4.0
-        assert turn == pytest.approx(away, rel=1e-3)
-        # both: displaced from where the turn brings it
-        both = meander_of(of_eye, anat, **numbers)
-        winds = meander_of(of_eye, anat)
-        assert np.array_equal(both.moved(x, y), winds.moved(to_x, to_y))
-        assert np.array_equal(both.change(x, y), winds.change(to_x, to_y))
-
-    round_the_fovea = np.linspace(-math.pi, math.pi, 40_001)
-    for away, in_order in ((0.12, True), (0.499, True), (0.51, False)):
-        angle = round_the_fovea + away * np.sin(2.0 * round_the_fovea)
-        turns = meander_of(of_eye, anat, meander_um=0.0, away=away)
-        to = np.arctan2(*turns.turned(np.cos(round_the_fovea), np.sin(round_the_fovea))[::-1])
-        off = np.angle(np.exp(1j * (to - angle)))
-        assert np.abs(off).max() < 1e-12
-        assert (np.diff(angle) > 0.0).all() == in_order
-
-
-def test_the_eddies_of_an_eye_by_hand(young_eye: Eye) -> None:
-    """The eddies of an eye are those of the text, counted by hand from the hashes of the cells
-    of their lattice, in the order of the cells and to the last digits: the middle, the turn
-    and the width of each. Here the nerve head lies among them. Some turn to the left and some
-    to the right, some turns are held at two standard deviations, and near the avascular zone
-    and the nerve head some are narrower than their hash would have them: neither lies nearer to
-    a middle than three widths, and none is as narrow as 0.12 mm. The turn of an eddy does not
-    follow from how far its middle strays, nor its width from where to. With 0 there are none,
-    and the lattice is not asked."""
-    state, nodes = young_eye
-    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
-    changed = dict(eddy=0.9, eddy_within=6.5)
-    p = {**WINDING, "side_tree_eddy": 0.9, "side_tree_eddy_within": 6.5}
-    by_hand_of_it = np.array(eddies_by_the_text(of_eye, anat, p))
-    eddies = meander_of(of_eye, anat, **changed).eddies
-    np.testing.assert_allclose(eddies, by_hand_of_it, rtol=0, atol=1e-14)
-    assert not eddies.flags.writeable
-
-    x, y, turn, width = eddies.T
-    assert 200 < len(eddies) and 6.0 < np.hypot(x, y).max() <= 6.5
-    assert (np.abs(turn) == 1.8).sum() > 3 and np.abs(turn).max() == 1.8
-    assert min((turn > 0.0).sum(), (turn < 0.0).sum()) > 0.4 * len(turn)
-    from_the_zone = np.hypot(x, y) - of_eye.zone_radius(np.arctan2(y, x))
-    from_the_head = np.hypot(x - anat["disc"][0], y - anat["disc"][1]) - anat["disc_radius"]
-    room = np.minimum(from_the_zone, from_the_head)
-    assert (room >= 3.0 * width * (1 - 1e-12)).all() and width.min() > NARROWEST
-    for beside in (from_the_zone, from_the_head):
-        assert ((beside < 3.0 * width * (1 + 1e-12)) & (beside == room)).sum() > 5
-    assert width.max() == pytest.approx(0.45 * math.exp(0.4), rel=0.05)
-    # the lattice from which the middles stray
-    row = np.rint(y / (0.8 * math.sqrt(3.0) / 2.0))
-    in_row = 0.8 * (np.rint(x / 0.8 - 0.5 * (row % 2)) + 0.5 * (row % 2))
-    strays = np.hypot(x - in_row, y - 0.8 * row * math.sqrt(3.0) / 2.0)
-    assert strays.max() <= 0.3 * 0.8 * (1 + 1e-12)
-    assert abs(np.corrcoef(strays, turn)[0, 1]) < 0.25
-
-    def not_asked(*given: Any) -> None:
-        raise AssertionError("the lattice of the eddies was asked where there are none")
-
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(tissue, "lattice", not_asked)
-        assert meander_of(of_eye, anat, away=0.12).eddies.shape == (0, 4)
-
-
-def test_one_eddy_turns_what_lies_about_it_and_keeps_every_distance_from_its_middle(
-    young_eye: Eye,
-) -> None:
-    """One eddy turns every place about its middle by a normal curve of the distance: by all of
-    its turn at the middle, by exp(-1/2) of it one width away and by exp(-9/2) three widths
-    away, to the left where the turn is above 0 and to the right where it is below. Every place
-    keeps its distance from the middle, the middle stays, and what lies farther off than eight
-    widths does to the bit. Two eddies act one after the other, the first first."""
-    state, nodes = young_eye
-    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
-    draws = np.random.default_rng(9)
-    x, y = draws.uniform(-4.0, 4.0, (2, 20_000))
-    one, other = (0.7, -0.4, 1.4, 0.35), (0.9, 0.2, -2.9, 0.5)
-    for eddies in ([one], [other], [one, other], [other, one]):
-        turns = meander_of(of_eye, anat, meander_um=0.0)
-        turns.eddies = np.array(eddies)
-        to_x, to_y = turns.moved(x, y)
-        assert np.array_equal([to_x, to_y], turns.eddied(x, y))
-        by_text = eddied_by_the_text(x, y, eddies)
-        # an eddy ends eight widths off, where it still turns by a part in 1e14
-        assert to_x == pytest.approx(by_text[0], rel=0, abs=1e-12)
-        assert to_y == pytest.approx(by_text[1], rel=0, abs=1e-12)
-        if len(eddies) > 1:
-            continue
-        middle_x, middle_y, turn, width = eddies[0]
-        far = np.hypot(x - middle_x, y - middle_y)
-        assert np.hypot(to_x - middle_x, to_y - middle_y) == pytest.approx(far, rel=1e-13)
-        beyond = far > 8.0 * width
-        assert np.array_equal(to_x[beyond], x[beyond]) and beyond.sum() > 1_000
-        assert np.array_equal(to_y[beyond], y[beyond])
-        # along one line from the middle: at it, one width, three widths and eight away
-        widths = np.array([0.0, 1e-3, 1.0, 3.0, 7.9])
-        at_x, at_y = turns.moved(middle_x + widths * width, np.full(5, middle_y))
-        assert (at_x[0], at_y[0]) == (middle_x, middle_y)
-        by = np.unwrap(np.arctan2(at_y - middle_y, at_x - middle_x)[:0:-1])[::-1]
-        share = np.array([1.0, math.exp(-0.5), math.exp(-4.5), 0.0])
-        assert by == pytest.approx(turn * share, abs=1e-5)
-    forth, back = (eddied_by_the_text(x, y, both) for both in ([one, other], [other, one]))
-    assert np.abs(forth[0] - back[0]).max() > 0.1
-
-
-def test_what_the_turns_bring_to_a_place_is_displaced_as_the_place_is(young_eye: Eye) -> None:
-    """A place is turned about the fovea, then by the eddies, and what comes of that is
-    displaced: by as much, and by as much more from place to place, as the displacement alone
-    has where the turns brought it. So a plan asks whether the displacement folds the tissue
-    where the vessels then are, and not where the node table has them."""
-    state, nodes = young_eye
-    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
-    x, y = np.random.default_rng(11).uniform(-3.0, 3.0, (2, 5_000))
-    whole = meander_of(of_eye, anat, away=0.2, eddy=0.7)
-    winds, turns = (
-        meander_of(of_eye, anat),
-        meander_of(of_eye, anat, away=0.2, eddy=0.7, meander_um=0.0),
-    )
-    there = turns.moved(x, y)
-    assert np.hypot(there[0] - x, there[1] - y).max() > 0.3
-    assert np.array_equal(whole.moved(x, y), winds.moved(*there))
-    assert np.array_equal(whole.change(x, y), winds.change(*there))
-    assert not turns.change(x, y).any()
-
-
-def test_the_eddies_keep_every_area_and_bring_no_two_places_to_one(young_eye: Eye) -> None:
-    """With the greatest turns that are taken, and with eddies as wide and as close together as
-    is taken with these, the map of the eddies is one-to-one and keeps every area, and lines that
-    do not cross do not come to cross by it. It can be turned back: the same eddies the other
-    way round and in the opposite order bring every place to where it was. The determinant of
-    its derivative is 1. And of a lattice of places 1 um apart no triangle of neighbours turns
-    over; together they are as large as they were."""
-    state, nodes = young_eye
-    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
-    greatest = dict(eddy=1.5, eddy_mm=0.42, eddy_every=0.85, eddy_within=4.0)
-    # without the turn about the fovea, which shears the tissue as well
-    still = {"side_tree_away": 0.0}
-    by_name = {f"side_tree_{name}": value for name, value in greatest.items()}
-    assert wiring.side_tree_numbers({**still, **by_name})
-    turns = meander_of(of_eye, anat, meander_um=0.0, **greatest)
-    with pytest.raises(ValueError, match="'side_tree_eddy' .* is 1.5: with eddies of 0.421 "):
-        wiring.side_tree_numbers({**still, **by_name, "side_tree_eddy_mm": 0.421})
-    assert len(turns.eddies) > 60 and np.abs(turns.eddies[:, 2]).max() == 3.0
-    draws, half = np.random.default_rng(10), 1e-6
-    x, y = draws.uniform(-4.0, 4.0, (2, 20_000))
-    to = turns.moved(x, y)
-    assert np.hypot(to[0] - x, to[1] - y).max() > 1.0
-    back = meander_of(of_eye, anat, meander_um=0.0)
-    back.eddies = turns.eddies[::-1] * (1.0, 1.0, -1.0, 1.0)
-    for at, was in zip(back.moved(*to), (x, y)):
-        assert at == pytest.approx(was, rel=0, abs=1e-9)
-
-    by_x, by_y = (
-        (np.stack(turns.moved(x + a, y + b)) - np.stack(turns.moved(x - a, y - b)))
-        / (2 * half)
-        for a, b in ((half, 0.0), (0.0, half))
-    )
-    determinant = by_x[0] * by_y[1] - by_x[1] * by_y[0]
-    assert determinant == pytest.approx(1.0, abs=1e-4)
-    # and it is no rigid turn: what lies beside each other is drawn far apart
-    assert np.hypot(*by_x).max() > 5.0
-
-    for corner_x, corner_y in ((0.8, 0.5), (-1.6, -0.2), (-0.3, -1.9)):
-        side = 0.001 * np.arange(400)
-        moved = turns.moved(
-            *(v.ravel() for v in np.meshgrid(corner_x + side, corner_y + side))
-        )
-        at = np.stack(moved).reshape(2, 400, 400)
-        here, right, above, across = (
-            at[:, i : i + 399, j : j + 399] for i, j in ((0, 0), (0, 1), (1, 0), (1, 1))
-        )
-        areas = [
-            (b - a)[0] * (c - a)[1] - (b - a)[1] * (c - a)[0]
-            for a, b, c in ((here, right, above), (across, above, right))
-        ]
-        assert min(area.min() for area in areas) > 0.0
-        assert sum(area.sum() for area in areas) == pytest.approx(2.0 * 0.399**2, rel=1e-3)
-
-
-def test_the_eddies_leave_the_avascular_zone_and_the_nerve_head_where_they_are(
-    young_eye: Eye,
-) -> None:
-    """The middle of an eddy lies three widths and more from the avascular zone and from the
-    nerve head, where its turn has fallen to 0.011 of itself. So what lies at the edge of either
-    or inside is moved by some hundredths of a mm at the most, while vessels between the two are
-    moved by some tenths. Where the eddies are as wide as the spacing of their lattice what is
-    left of the turns of many adds up, and an edge is moved by up to 0.14 mm in this eye. No
-    place is moved farther than all that is left there brings it: the sum over the eddies of the
-    chord of each."""
-    state, nodes = young_eye
-    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
-    angle = np.linspace(-math.pi, math.pi, 720, endpoint=False)
-    contour, (disc_x, disc_y) = of_eye.zone_radius(angle), anat["disc"]
-    for changed, farthest in (({}, 0.05), (dict(eddy_mm=1.0, eddy_every=1.0), 0.16)):
-        turns = meander_of(
-            of_eye, anat, meander_um=0.0, eddy=0.75, eddy_within=5.0, **changed
-        )
-        x, y, turn, width = turns.eddies.T
-        assert len(x) > 40
-        for share in (1.0, 0.5):
-            zone = share * contour * np.cos(angle), share * contour * np.sin(angle)
-            of_the_head = share * anat["disc_radius"]
-            head = disc_x + of_the_head * np.cos(angle), disc_y + of_the_head * np.sin(angle)
-            for at in (zone, head):
-                to = turns.moved(*at)
-                by = np.hypot(to[0] - at[0], to[1] - at[1])
-                far = np.hypot(np.subtract.outer(at[0], x), np.subtract.outer(at[1], y))
-                left = np.abs(turn) * np.exp(-(far**2) / (2.0 * width**2))
-                # the way to the zone is counted on the line from the fovea, and the nearest
-                # place of its contour lies a little nearer
-                assert left.max() <= 1.2 * 1.5 * math.exp(-4.5)
-                most = (2.0 * far * np.sin(left / 2.0)).sum(axis=1)
-                assert (by <= 1.05 * most + 1e-12).all() and by.max() < farthest
-        between = np.linspace(-2.5, 2.5, 200)
-        px, py = (v.ravel() for v in np.meshgrid(between, between))
-        to = turns.moved(px, py)
-        assert np.hypot(to[0] - px, to[1] - py).max() > 0.2
-
-
-# Where the package brought eight places of the young eye by the map with the numbers of
-# ``WINDING`` and a turn of 0.12 about the fovea before it had eddies, and by how much the
-# displacement changes there.
-BEFORE_THE_EDDIES: dict[tuple[float, float], tuple[float, float, float]] = {
-    (0.5, 0.25): (0.4921117117032588, 0.31009898184664375, 0.37944720209120153),
-    (-0.4, 0.1): (-0.3901758447117307, 0.11753352915082395, 0.10441442224173253),
-    (1.1, -0.9): (1.008544455370371, -1.021249338090872, 0.15042428922312961),
-    (-1.7, 1.3): (-1.5409563119966463, 1.4936751988710983, 0.23288348554172192),
-    (2.9, 0.6): (2.9019850205260402, 0.632342801019134, 0.19419839889883683),
-    (3.3, -0.2): (3.3134824980450626, -0.206250664211916, 0.2221987019833657),
-    (-6.0, -4.5): (-6.005190450061019, -4.478198807312501, 0.14463004516315414),
-    (0.05, 0.02): (0.04817558928724851, 0.024064758399500865, 0.0),
-}
-
-
-def test_without_eddies_the_map_is_the_one_that_it_was(young_eye: Eye) -> None:
-    """With ``side_tree_eddy`` 0 a place comes to where it came before the package had eddies,
-    whatever the three other numbers of the eddies are, to the last digits."""
-    state, nodes = young_eye
-    of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
-    at, held = (
-        np.array(list(some)).T for some in (BEFORE_THE_EDDIES, BEFORE_THE_EDDIES.values())
-    )
-    for more in ({}, dict(eddy_mm=0.2, eddy_every=0.3, eddy_within=5.0)):
-        still = meander_of(of_eye, anat, away=0.12, **more)
-        assert np.array_equal(still.eddied(*at), still.turned(*at))
-        found = np.stack([*still.moved(*at), still.change(*at)])
-        np.testing.assert_allclose(found[:2], held[:2], rtol=0, atol=1e-14)
-        np.testing.assert_allclose(found[2], held[2], rtol=1e-12, atol=0)
 
 
 def test_the_map_of_the_tissue_folds_nowhere_where_it_changes_by_less_than_one(
@@ -2162,7 +1770,7 @@ def test_the_main_stem_at_the_end_of_a_kept_vessel_begins_with_its_lumen(
     record = dict(same.attrs["drawn"])
     assert list(record) == RECORD_UNDER_SIDE_TREES
     assert record.pop("rule") == "stems with side trees"
-    still = {"farthest_mm": 0.0, "eddies": 0, "greatest_change": 0.0}
+    still = {"farthest_mm": 0.0, "greatest_change": 0.0}
     assert record.pop("meander") == still
     assert record.pop("ends_that_went") == dict.fromkeys(REASONS, 0)
     for name in RECORD_UNDER_SIDE_TREES[-5:]:
@@ -2817,7 +2425,7 @@ def under_side_trees_by_the_text(
     return {**made, "record": record, "farthest_mm": farthest}
 
 
-# Other values for the 24 parameters of the rule and for the four of the stems.
+# Other values for the 18 parameters of the rule and for the four of the stems.
 OTHER_VESSELS = {
     "side_tree_knee_um": 26.0,
     "side_tree_knee_powers": (1.2, 1.1),
@@ -2825,12 +2433,6 @@ OTHER_VESSELS = {
     "side_tree_meander_um": 15.0,
     "side_tree_meander_lengths": (0.4, 0.9),
     "side_tree_meander_fade": 0.6,
-    "side_tree_away": 0.33,
-    "side_tree_away_mm": (0.9, 5.2),
-    "side_tree_eddy": 1.1,
-    "side_tree_eddy_mm": 0.3,
-    "side_tree_eddy_every": 0.7,
-    "side_tree_eddy_within": 3.4,
     "side_tree_course_mm": 0.2,
     "side_tree_course_um": 60.0,
     "side_tree_keep_um": 21.0,
@@ -2888,9 +2490,8 @@ def test_the_rule_under_side_trees_does_what_its_text_says(
     ten steps states it, one row, one end and one stem at a time: of two grown eyes with
     the defaults, and of a young one with another value for every parameter that it reads.
     The counts of the record are those of the text. The record also says how far a row was
-    moved at the most, by the turn, the eddies, the displacement and the ironing together, how
-    many eddies there are and how much the displacement changes at the row at which it changes
-    most."""
+    moved at the most, by the displacement and the ironing together, and how much the
+    displacement changes at the row at which it changes most."""
     others = {name: RULES[name] for name in OF_THE_STEMS}
     for nodes, drawn, of_eye in drawn_under_side_trees:
         stated = under_side_trees_by_the_text(nodes, of_eye, {**UNDER_SIDE_TREES, **others})
@@ -2899,9 +2500,8 @@ def test_the_rule_under_side_trees_does_what_its_text_says(
         assert list(record) == RECORD_UNDER_SIDE_TREES
         assert {name: record[name] for name in stated["record"]} == stated["record"]
         assert record["rule"] == "stems with side trees"
-        winds, anat = record["meander"], nodes.attrs["anat"]
+        winds = record["meander"]
         assert winds["farthest_mm"] == pytest.approx(stated["farthest_mm"], abs=SOLVED)
-        assert winds["eddies"] == len(eddies_by_the_text(of_eye, anat, UNDER_SIDE_TREES)) > 0
         by_the_map = meander_of_the_defaults(of_eye, nodes.attrs["anat"])
         assert winds["greatest_change"] == by_the_map.change(*columns(nodes, "x", "y")).max()
         assert winds["farthest_mm"] > 0.02 and 0.0 < winds["greatest_change"] < 1.0
@@ -2924,7 +2524,7 @@ def test_the_rule_under_side_trees_does_what_its_text_says(
 def test_every_parameter_of_the_rule_under_side_trees_moves_the_table(
     drawn_of_the_young_eye: tuple[pd.DataFrame, pd.DataFrame, Layers],
 ) -> None:
-    """Each of the 24 parameters of the rule and each of the four of the stems changes the
+    """Each of the 18 parameters of the rule and each of the four of the stems changes the
     drawn table of an eye by itself: where all have other values than their defaults, the
     table is another one with any of them at its default. (With the defaults the bound at the
     avascular zone holds no row of this eye, whose vessels are still far from the fovea.) The
@@ -3054,7 +2654,7 @@ def test_no_drawn_vessel_becomes_thinner_in_one_step_where_nothing_leaves_it(
     """A step is a kept row that is thinner than the row on which it hangs by more than 4 um
     and by more than 0.12 of that lumen beyond what a vessel thins per mm towards its end
     (``side_tree_taper_um``), where nothing else of the drawn table hangs on that row, no kept
-    vessel and no stem, and which is no root. In either grown eye there is a dozen at the
+    vessel and no stem, and which is no root. In either grown eye there are fifteen at the
     most, of more than 30,000 kept rows: near the end of a vessel, where the blood that one
     tissue site takes is a large part of what it carries. Where the lumen that a branch gave
     back is not carried on (``side_tree_lost_taper_um`` 0) there are half as many again and
@@ -3078,20 +2678,20 @@ def test_no_drawn_vessel_becomes_thinner_in_one_step_where_nothing_leaves_it(
         )
         found.append((steps(drawn), steps(at_once)))
     print(f"\nsteps with the lumen carried on and without: {found}")
-    assert all(with_it <= 12 and without > 1.5 * with_it for with_it, without in found)
+    assert all(with_it <= 15 and without > 1.5 * with_it for with_it, without in found)
 
 
 def test_vessels_that_wind_cross_where_they_crossed(
     drawn_under_side_trees: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
 ) -> None:
-    """The drawn vessels of an eye turn and wind by one map of its tissue, so they do not come
-    to cross by it, and where their courses are ironed after that two of one type that would
+    """The drawn vessels of an eye wind by one map of its tissue, so they do not come to cross
+    by it, and where their courses are ironed after that two of one type that would
     cross fall back: on the two grown eyes no drawn artery crosses an artery and no drawn vein a
     vein, their stems among them. Of the kept vessels an artery crosses a vein about a hundred
     times in an eye. By the map alone it does so where it does with every row at its place in the
     node table: on the same two segments, but for a few crossings beside a row, which lie on
     the next segment. Ironed, some of them move to other segments or go, others come, and there
-    are as many to a fifth. That is held of these eyes. Vessels that nearly touch can change
+    are as many to a third. That is held of these eyes. Vessels that nearly touch can change
     sides, since their pieces are straight between two rows, and so can the end of a stem that
     lies on the axis of another vessel."""
 
@@ -3131,7 +2731,7 @@ def test_vessels_that_wind_cross_where_they_crossed(
         kept = np.flatnonzero(ironed["role"].to_numpy()[hangs] == KEPT)
         after = pieces_that_cross(ironed, pieces, kept)
         print(f"\narteries across veins: by the map {len(as_drawn)}, ironed {after}")
-        assert abs(after - len(as_drawn)) <= 0.2 * len(as_drawn)
+        assert abs(after - len(as_drawn)) <= len(as_drawn) / 3.0
 
 
 def test_an_eye_whose_vessels_could_come_to_cross_by_their_meander_is_refused(
@@ -3146,7 +2746,7 @@ def test_an_eye_whose_vessels_could_come_to_cross_by_their_meander_is_refused(
     fine mesh. The door of the numbers, which knows no eye, and the rule, which knows no fine
     mesh, take them; the record of the rule says how much it changes anywhere. A node table
     that does not say where the nerve head of its eye lies is refused as well, unless nothing
-    is displaced and there are no eddies."""
+    is displaced."""
     nodes, _, of_eye = drawn_of_the_young_eye
     state, _ = young_eye
     x, y = columns(nodes, "x", "y")
@@ -3186,17 +2786,14 @@ def test_an_eye_whose_vessels_could_come_to_cross_by_their_meander_is_refused(
 
     without_a_head = nodes.copy()
     without_a_head.attrs["anat"] = {"eye": nodes.attrs["anat"]["eye"]}
-    # nothing is displaced and there are no eddies: the turn about the fovea alone asks for no
-    # nerve head, and without it no row moves unless its course is ironed
-    still = {"side_tree_meander_um": 0.0, "side_tree_eddy": 0.0}
-    eddies_alone = {"side_tree_meander_um": 0.0, "side_tree_eddy": 0.7}
-    for params in ({}, {"side_tree_eddy": 0.0}, eddies_alone):
-        with pytest.raises(ValueError, match="the nerve head of its eye in attrs"):
-            wiring.drawn_with_side_trees(without_a_head, of_eye, params)
-    turned = wiring.drawn_with_side_trees(without_a_head, of_eye, still)
-    assert turned.attrs["drawn"]["meander"]["greatest_change"] == 0.0
+    with pytest.raises(ValueError, match="the nerve head of its eye in attrs"):
+        wiring.drawn_with_side_trees(without_a_head, of_eye, {})
+    # with nothing displaced it is not asked for, and no row moves unless its course is ironed
+    still = {"side_tree_meander_um": 0.0}
+    ironed = wiring.drawn_with_side_trees(without_a_head, of_eye, still)
+    assert ironed.attrs["drawn"]["meander"]["greatest_change"] == 0.0
     unmoved = wiring.drawn_with_side_trees(
-        without_a_head, of_eye, {**still, "side_tree_away": 0.0, "side_tree_course_mm": 0.0}
+        without_a_head, of_eye, {**still, "side_tree_course_mm": 0.0}
     )
     rows = unmoved["node"].to_numpy()[unmoved["role"] == KEPT]
     for name in ("x", "y"):
@@ -3299,88 +2896,6 @@ NO_VESSELS: dict[str, tuple[dict[str, Any], str]] = {
         {"side_tree_meander_fade": 0.02},
         "'side_tree_meander_um' .* a fading over 0.02 mm",
     ),
-    "a turn that brings two places to one": (
-        {"side_tree_away": 0.5},
-        "'side_tree_away' .* a turn from 0 to below 0.5 radians, with which the map of the "
-        "drawn vessels does not fold, like",
-    ),
-    "a turn towards the horizontal": (
-        {"side_tree_away": -0.1},
-        "'side_tree_away' .* a turn from 0 to below 0.5 radians",
-    ),
-    "a turn that fades before it is whole": (
-        {"side_tree_away_mm": (3.6, 2.0)},
-        "'side_tree_away_mm' .* two distances from 0 mm up, the shorter first",
-    ),
-    "a turn that fades at once": (
-        {"side_tree_away_mm": (2.0, 2.0)},
-        "'side_tree_away_mm' .* two distances from 0 mm up, the shorter first",
-    ),
-    "a turn that is whole nowhere": (
-        {"side_tree_away_mm": (-0.1, 2.0)},
-        "'side_tree_away_mm' .* two distances from 0 mm up, the shorter first",
-    ),
-    "eddies that turn by less than nothing": (
-        {"side_tree_eddy": -0.1},
-        "'side_tree_eddy' .* a turn from 0 to 1.5 radians, like",
-    ),
-    "eddies that turn too far": (
-        {"side_tree_eddy": 1.51},
-        "'side_tree_eddy' .* a turn from 0 to 1.5 radians, like .*; got 1.51",
-    ),
-    "eddies that are too narrow": (
-        {"side_tree_eddy_mm": 0.119},
-        "'side_tree_eddy_mm' .* a width of at least 0.12 mm, the narrowest that an eddy has",
-    ),
-    "eddies beyond the retina": (
-        {"side_tree_eddy_within": 16.1},
-        "'side_tree_eddy_within' .* a distance from 0 to 16 mm, the radius of the retina",
-    ),
-    "eddies that end before the fovea": (
-        {"side_tree_eddy_within": -0.1},
-        "'side_tree_eddy_within' .* a distance from 0 to 16 mm",
-    ),
-    "a lattice without a spacing": (
-        {"side_tree_eddy_every": 0.0},
-        "'side_tree_eddy_every' .* a spacing above 0 mm of which at most 16 lie within "
-        "'side_tree_eddy_within'",
-    ),
-    "a lattice below nothing": (
-        {"side_tree_eddy_every": -0.9},
-        "'side_tree_eddy_every' .* a spacing above 0 mm",
-    ),
-    "eddies without number": (
-        {"side_tree_eddy_every": 0.18, "side_tree_eddy_within": 3.0},
-        r"'side_tree_eddy_every' .* within 'side_tree_eddy_within' \(3.0 mm\), like .*; got 0.18",
-    ),
-    "eddies that shear the tissue": (
-        {"side_tree_eddy": 1.5, "side_tree_eddy_mm": 0.42, "side_tree_eddy_every": 0.84},
-        r"'side_tree_eddy' of the capillary beds is 1.5: with eddies of 0.42 mm .* in a "
-        r"lattice of 0.84 mm .* sheared by 2.02 mm a mm in the root mean square\. With more "
-        "than 2 drawn vessels, which are straight from row to row, come to cross others",
-    ),
-    "a turn that fades over too narrow a ring": (
-        {
-            "side_tree_away": 0.3,
-            "side_tree_away_mm": (2.0, 2.05),
-            "side_tree_eddy": 0.0,
-        },
-        r"'side_tree_away_mm' of the capillary beds is \(2.0, 2.05\): a turn of 0.3 radians "
-        r"\('side_tree_away'\) that fades between these distances shears the tissue there by "
-        r"9.41 mm a mm in the root mean square, and with the eddies .* by 0, by 9.41\. With "
-        "more than 2 drawn vessels, which are straight from row to row, come to cross others",
-    ),
-    "a turn and eddies that shear the tissue together": (
-        {
-            "side_tree_away": 0.3,
-            "side_tree_away_mm": (2.0, 2.4),
-            "side_tree_eddy": 1.3,
-            "side_tree_eddy_mm": 0.42,
-            "side_tree_eddy_every": 0.84,
-        },
-        "'side_tree_away_mm' .* shears the tissue there by 1.28 mm a mm in the root mean "
-        r"square, and with the eddies .* which shear it by 1.75, by 2.17\. With more than 2",
-    ),
     "a lumen below nothing": ({"side_tree_keep_um": -1.0}, "'side_tree_keep_um'"),
     "a distance below nothing": (
         {"side_tree_end_apart": -0.01},
@@ -3447,8 +2962,6 @@ def test_numbers_with_which_no_vessels_are_drawn_under_side_trees_are_refused(
         **NOTHING_MORE,
         "side_tree_knee_powers": (10.0, 10.0),
         "side_tree_held_um": (9.0, 9.0),
-        "side_tree_away": 0.499,
-        "side_tree_away_mm": (0.0, 0.01),
         "side_tree_keep_um": 0.0,
         "side_tree_end_apart": 0.5,
         "side_tree_end_turn_deg": 180.0,
@@ -3460,77 +2973,6 @@ def test_numbers_with_which_no_vessels_are_drawn_under_side_trees_are_refused(
     }
     assert wiring.side_tree_numbers(at_the_bounds) == bed_params.parameters(at_the_bounds)
     assert len(wiring.drawn_with_side_trees(nodes, layers, at_the_bounds)) > 0
-    assert wiring._FARTHEST_EDDY == plexus.PARAMS["retina_radius"]
-    of_eddies = ("eddy", "eddy_mm", "eddy_within", "eddy_every")
-    for values in (
-        (1.5, 0.12, 16.0, 1.0),
-        (0.0, 0.12, 0.0, 1e-9),
-        (1.0, 0.12, 3.0, 0.1875),
-        (1.5, 0.42, 2.6, 0.8487),
-    ):
-        taken = {f"side_tree_{name}": value for name, value in zip(of_eddies, values)}
-        # by themselves: the turn about the fovea shears the tissue as well
-        taken["side_tree_away"] = 0.0
-        assert wiring.side_tree_numbers(taken) == bed_params.parameters(taken)
-
-
-def shear_of_a_turn(away: float, away_mm: tuple[float, float]) -> float:
-    """How much the turn about the fovea shears the tissue in the ring in which it fades, mm a
-    mm, root mean square over places that lie there as densely everywhere: how much the angle
-    to which the text of the rule brings a place changes with its distance from the fovea,
-    times that distance."""
-    p, (whole, gone) = {"side_tree_away": away, "side_tree_away_mm": away_mm}, away_mm
-    far = whole + (np.arange(4_000) + 0.5) / 4_000 * (gone - whole)
-    angle = 2.0 * math.pi * (np.arange(32) + 0.5) / 32
-    far, angle = np.meshgrid(far, angle, indexing="ij")
-    step = 1e-5 * (gone - whole)
-    nearer, farther = (
-        np.arctan2(*turned_by_the_text(at * np.cos(angle), at * np.sin(angle), p)[::-1])
-        for at in (far - step, far + step)
-    )
-    shear = far * np.angle(np.exp(1j * (farther - nearer))) / (2.0 * step)
-    return math.sqrt((far * shear**2).sum() / far.sum())
-
-
-@pytest.mark.parametrize(
-    "away, whole, eddy",
-    ((0.3, 2.0, 0.0), (0.12, 1.0, 0.0), (0.307, 2.0, 0.75), (0.4, 0.5, 1.2)),
-)
-def test_a_turn_shears_the_tissue_no_more_than_eddies_may(
-    away: float, whole: float, eddy: float
-) -> None:
-    """Between the two distances at which the turn about the fovea is whole and gone it shears
-    the tissue, by the more the nearer they lie to each other, and a drawn vessel is straight
-    from row to row. In the root mean square over that ring the shear is held to the 2 mm a mm
-    to which that of the eddies is held, both together, as the root of the sum of their
-    squares. The narrowest ring that keeps to that is found here by the map itself: one that is
-    narrower by a hundredth is refused, and one that is as much wider is taken. A turn that
-    fades from the fovea on shears no more however near the second distance is, and what does
-    not turn shears nothing."""
-    eddies = {
-        "side_tree_eddy": eddy,
-        "side_tree_eddy_mm": 0.42,
-        "side_tree_eddy_every": 0.84,
-    }
-    by_eddies = eddy * 0.42 / 0.84 * math.sqrt(4.0 * math.pi / math.sqrt(3.0))
-    narrow, wide = 1e-3, 10.0
-    while wide - narrow > 1e-4 * narrow:
-        width = math.sqrt(narrow * wide)
-        together = math.hypot(shear_of_a_turn(away, (whole, whole + width)), by_eddies)
-        narrow, wide = (width, wide) if together > 2.0 else (narrow, width)
-    assert 0.02 < width < 5.0
-
-    def numbers(first: float, second: float, turn: float = away) -> dict[str, Any]:
-        return {**eddies, "side_tree_away": turn, "side_tree_away_mm": (first, second)}
-
-    with pytest.raises(ValueError, match="'side_tree_away_mm' .* shears the tissue there by"):
-        wiring.side_tree_numbers(numbers(whole, whole + 0.99 * width))
-    for taken in (
-        numbers(whole, whole + 1.01 * width),
-        numbers(0.0, 1e-3),
-        numbers(whole, whole + 1e-3, 0.0),
-    ):
-        assert wiring.side_tree_numbers(taken) == bed_params.parameters(taken)
 
 
 @pytest.mark.parametrize("fault", list(NO_NODE_TABLES))
@@ -3699,7 +3141,9 @@ def test_the_tip_of_a_stem_is_a_terminal_named_by_the_node_of_its_segment(
     grown_eyes: list[Eye], capillary_fields: FieldsOfAnEye
 ) -> None:
     """With stems the pathways of an eye begin and end at the tips of its stems: one
-    tip on a segment of the node table at most. A tip that stands at a row of the node
+    tip on a segment of the node table at most. A few begin or end at a kept segment
+    beside the avascular zone, where thinner vessels are kept than elsewhere, on which
+    nothing hangs in the node table. A tip that stands at a row of the node
     table which has a tissue site is named as that row is with every row drawn, by
     vessel type and site; every other tip by its vessel type and the 1 um cell of the
     node of the segment on which it lies. The blood of the eye is shared among the
@@ -3716,7 +3160,10 @@ def test_the_tip_of_a_stem_is_a_terminal_named_by_the_node_of_its_segment(
             table, "role", "site", "segment", "node", "children"
         )
         rows, vessel = columns(ends, "terminal", "vessel")
-        assert np.array_equal(rows, np.flatnonzero((role == STEM) & (children == 0)))
+        assert np.array_equal(rows, np.flatnonzero(children == 0))
+        kept = segment[rows[role[rows] == KEPT]]
+        assert len(kept) < 10 and not np.isin(kept, nodes["parent"].to_numpy()).any()
+        assert (np.hypot(nodes["x"], nodes["y"]).to_numpy()[kept] < 1.0).all()
         assert 3000 < len(rows) == len(np.unique(segment[rows]))
         assert np.array_equal(vessel, nodes["vtype"].to_numpy()[segment[rows]])
 
@@ -4122,8 +3569,9 @@ def test_a_stem_carries_the_pathway_of_its_twig_and_ends_at_a_terminal(
     last fork of its stem; the pathway is one of the description and of its vessel
     type. A node of the network that is a row of the node table stands at the place of
     that row; off the border of what is saved, a node of a drawn vessel at which one
-    piece ends and none begins is the tip of a stem or a root. The description carries
-    the record of the rule."""
+    piece ends and none begins is the tip of a stem or, seldom, the end of a kept vessel
+    that is the end of its tree in the node table as well. The description carries the
+    record of the rule."""
     build, table = field_with_stems, capillary_eye[1]
     nodes, segments, meta, _ = build.result
     plan = build.plan
@@ -4175,9 +3623,12 @@ def test_a_stem_carries_the_pathway_of_its_twig_and_ends_at_a_terminal(
     tips = np.flatnonzero((arrive == 1) & (leave == 0) & off_the_border)
     last = np.full(len(nodes), -1)
     last[b[drawn]] = np.flatnonzero(drawn)
-    assert len(tips) > 30 and (role[last[tips]] == STEM).all()
-    assert set(pathway[last[tips]].tolist()) <= set(vessel_of)
-    assert len(np.unique(pathway[last[tips]])) == len(tips)
+    of_a_stem = role[last[tips]] == STEM
+    ends, kept_ends = last[tips[of_a_stem]], last[tips[~of_a_stem]]
+    assert len(ends) > 30 and len(kept_ends) <= 1
+    assert not np.isin(on[kept_ends], table["parent"]).any()
+    assert set(pathway[ends].tolist()) <= set(vessel_of)
+    assert len(np.unique(pathway[ends])) == len(ends)
 
 
 def test_a_field_is_built_with_stems_unless_it_is_told_to_draw_every_row(

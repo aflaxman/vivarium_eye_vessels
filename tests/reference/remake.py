@@ -68,9 +68,10 @@ def source_files() -> list[str]:
 
 
 def grown_as_the_generator_keeps_it(seed: int) -> Eye:
-    """The eye of a seed, grown by the package: its growth state without the random
-    generator of the engine, and its node table, as the generator caches an eye."""
-    state = plexus.run(seed)
+    """The eye of a seed, grown by the package with the numbers of the engine that the
+    reference was grown with: its growth state without the random generator of the engine, and
+    its node table, as the generator caches an eye."""
+    state = plexus.run(seed, sources.GROWTH_PARAMETERS)
     table = network.vessel_network(state, seed)
     state = dict(state)
     state.pop("rng", None)

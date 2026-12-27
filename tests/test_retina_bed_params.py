@@ -196,12 +196,6 @@ THE_TABLE = """
     side_tree_meander_um 12.0
     side_tree_meander_lengths 0.28 0.7
     side_tree_meander_fade 0.3
-    side_tree_away 0.307
-    side_tree_away_mm 2.0 3.6
-    side_tree_eddy 0.557
-    side_tree_eddy_mm 0.406
-    side_tree_eddy_every 0.9
-    side_tree_eddy_within 2.6
     side_tree_course_mm 0.12
     side_tree_course_um 32.0
     side_tree_keep_um 18.0
@@ -485,8 +479,7 @@ SWITCHES = ("dive", "stems", "side_trees")
 # and the share of their lumens that the vessels between the beds have.
 OF_THE_VESSELS_BETWEEN_SIDE_TREES = """
     side_tree_knee_um side_tree_knee_powers side_tree_held_um side_tree_meander_um
-    side_tree_meander_lengths side_tree_meander_fade side_tree_away side_tree_away_mm
-    side_tree_eddy side_tree_eddy_mm side_tree_eddy_every side_tree_eddy_within
+    side_tree_meander_lengths side_tree_meander_fade
     side_tree_course_mm side_tree_course_um side_tree_keep_um side_tree_end_apart
     side_tree_end_turn_deg side_tree_end_leave_deg side_tree_end_twin side_tree_lost_taper_um
     side_tree_taper_um side_tree_zone_um side_tree_zone_rise_um side_tree_stem_taper_um
@@ -578,7 +571,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 425
+    assert len(defaults) == 419
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -648,13 +641,12 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
 
 def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     """Entries between the plan of an eye and the bed of the nerve fibre layer, in one
-    run: the switch, the 24 numbers of the drawn vessels under side trees, those of the
+    run: the switch, the 18 numbers of the drawn vessels under side trees, those of the
     rule of the trees, those of the superficial bed in lines with the two by which its lumens
-    go up and down from place to place, those in which the
-    intermediate and the deep bed in lines differ from it, those of the crowns, and the
-    share of their lumens that the vessels between the beds have. The three rules know no
-    parameters, and their numbers stand here a second time: every
-    number of ``side_trees.Rule`` under ``side_tree_`` and its name, every number of
+    go up and down from place to place, those in which the intermediate and the deep bed in
+    lines differ from it, those of the crowns, and the share of their lumens that the vessels
+    between the beds have. The three rules know no parameters, and their numbers stand here a
+    second time: every number of ``side_trees.Rule`` under ``side_tree_`` and its name, every number of
     ``lines.Rule`` under ``line_`` and its name and every number of ``crowns.Rule`` under
     ``crown_`` and its name, with the defaults of the rules and in their kinds."""
     names = list(bed_params.PARAMS)
@@ -664,7 +656,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     prefixes = ("side_tree", "line_", "middle_", "deep_line_", "deep_edge_", "deep_patch_")
     prefixes += ("superficial_patch_", "crown_", "pathway_lumen")
     assert [name for name in names if name.startswith(prefixes)] == part
-    assert part[1:25] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
+    assert part[1:19] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
     apart = {*OF_THE_VESSELS_BETWEEN_SIDE_TREES, *OF_THE_FIELD_WITH_SIDE_TREES}
     apart |= {"crown_venule", "pathway_lumen"}
     for rule, prefix, count in (
@@ -683,7 +675,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     assert [
         n for n in part if n.startswith("superficial_")
     ] == OF_THE_SUPERFICIAL_BED_IN_LINES
-    assert len(part) == 1 + 24 + 6 + 79 + 68 + 2 + len(of_the_deeper_beds) + 23 + 2
+    assert len(part) == 1 + 18 + 6 + 79 + 68 + 2 + len(of_the_deeper_beds) + 23 + 2
 
 
 def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_again() -> None:

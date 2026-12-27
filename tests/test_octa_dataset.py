@@ -6539,7 +6539,7 @@ SIDE_TREES_ARE = (
 DRAWN_UNDER_SIDE_TREES = (
     "A network draws the arterioles and venules of its eye by the rule `stems with side "
     "trees` of the capillary model: it gives them lumens of its own, moves them off their "
-    "course in the eye, so that they wind and some of them run round the fovea (`meander` of "
+    "course in the eye, so that they wind (`meander` of "
     "the record says how far at the most) and turn a corner where a branch leaves them "
     "(which moves them by up to `corners.farthest_mm` of the entry `side_trees` more, mm), "
     "keeps the wider ones, thinner towards "
@@ -6585,22 +6585,22 @@ BESIDE_PUBLISHED_PICTURES = (
     "tests were of nine eyes (nominal scans, resized as the printed pictures were), picked "
     "so that the dark middle of their deep slab is as large as in those pictures, as about "
     "one eye in five has it; the camera was set on scans of the same eyes. A single picture "
-    "of the model among the four published ones was held the least real of the five by 3 of "
+    "of the model among the four published ones was held the least real of the five by 4 of "
     "16 readers in the superficial slab and by 4 of 16 in the deep one, where chance gives "
     "3.2; the deep pictures had the superficial vessels of an earlier version. Eight "
     "pictures of an earlier version beside the four were told from them nearly every time, "
     "and nobody has seen several of the present numbers beside such pictures. Asked how the "
     "finest vessels of a superficial picture look, from 1, a web, to 7, small arteries and "
     "veins, nine other readers gave 4.8 to pictures of the model that differ from the "
-    "present ones in the rim of the dark middle alone, and 5.1 to published pictures; nobody "
+    "present ones in the rim of the dark middle and in the way of the larger vessels, and "
+    "5.1 to published pictures; nobody "
     "was asked this of the present ones. What readers name against a superficial one: a rim "
     "of the dark middle that is nearly round and smooth (most of them saw versions before "
     "this one, which has corners there); a fine net that is equally fine and bright "
-    "everywhere, in strokes side by side; vessels of middle width that keep one width and "
-    "close loops; a grain of the dark middle that is as strong at its rim as in its middle; "
-    "and larger vessels that come from all sides. Above and below the fovea the larger "
-    "vessels of the model run straight towards it, where those of real eyes sweep in from "
-    "the side of the disc. Against a deep one: lines of one width and one brightness; a "
+    "everywhere, in strokes side by side; vessels of middle width that keep one width, "
+    "close loops and meet by fours and fives in one point; and "
+    "a grain of the dark middle that is as strong at its rim as in its middle. "
+    "Against a deep one: lines of one width and one brightness; a "
     "smooth rim with the bare ends of lines; places where vessels gather like a star; an "
     "even grain of the dark middle up to its rim; and a black ground between the lines. This "
     "says nothing of fields away from the fovea or of fields of 6 mm, and no human grader "
@@ -6745,8 +6745,8 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
             "the settings of the camera were searched on scans of these nine"
         ),
         "A single picture of the model among the four published ones was held the least real of "
-        "the five by 3 of 16 readers in the superficial slab": (
-            "| superficial, S6: as it is now | 16 | 3 | 14 |"
+        "the five by 4 of 16 readers in the superficial slab": (
+            "| superficial, S7: as it is now | 16 | 4 | 10 |"
         ),
         "and by 4 of 16 in the deep one": (
             "| deep, D3: as it is now, but for the superficial vessels | 16 | 4 | 5 |"
@@ -6768,19 +6768,15 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
         "arteries and veins, nine other readers gave 4.8 to pictures of the model": (
             "| 9 | 1.1 | 4.0 | 4.8 | 5.1 |"
         ),
-        "that differ from the present ones in the rim of the dark middle alone": (
+        "that differ from the present ones in the rim of the dark middle": (
             "S6 is S5 with another rim"
         ),
-        "nobody was asked this of the present ones": "nobody was asked this of it",
-        "the larger vessels of the model run straight towards it": (
-            "those of the model stand upright in the mean"
+        "and in the way of the larger vessels, and 5.1 to published pictures": (
+            "S7 is S6 on other eyes"
         ),
-        "where those of real eyes sweep in from the side of the disc": (
-            "The expert masks of the 15 healthy eyes of HRF (section 1) have the same lean, "
-            "towards the side of the disc"
-        ),
+        "nobody was asked this of the present ones": "nobody was asked this of them",
         "most of them saw versions before this one, which has corners there": (
-            "The rim of S6 has the corners"
+            "The rim of S6 and S7 has the corners"
         ),
         "This says nothing of fields away from the fovea": (
             "nothing about fields away from the fovea"
@@ -6799,22 +6795,20 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
     of_either = (
         {
             "a rim of the dark middle that is nearly round and smooth": (
-                "the rim of the dark middle (seven, nine): near-circular and smooth"
+                "the rim of the dark middle (seven, nine, four): near-circular and smooth"
             ),
             "a fine net that is equally fine and bright everywhere, in strokes side by side": (
-                "the fine net (seven, eight): equally fine and equally bright everywhere, in "
+                "the fine net (seven, eight, six): equally fine and equally bright everywhere, in "
                 "short strokes side by side"
             ),
-            "vessels of middle width that keep one width and close loops": (
-                "vessels of middle width (six, nine): too many, set like the side veins of a "
-                "leaf, that keep one width and end bluntly or join their neighbours, so that "
+            "vessels of middle width that keep one width, close loops and meet by fours and fives "
+            "in one point": (
+                "vessels of middle width (six, nine, four): too many, set like the side veins of "
+                "a leaf, that keep one width and end bluntly or join their neighbours, so that "
                 "they close loops"
             ),
             "a grain of the dark middle that is as strong at its rim as in its middle": (
-                "the grain of the dark middle (four, six): equally strong up to the rim"
-            ),
-            "larger vessels that come from all sides": (
-                "larger vessels that come from all four sides (two, six)"
+                "the grain of the dark middle (four, six, two): equally strong up to the rim"
             ),
         },
         {
@@ -7523,7 +7517,7 @@ def test_a_run_grows_an_eye_with_side_trees_and_says_what_its_network_holds(
     # the branches, in that of the trees, to which the README sends its reader; a node of a row
     # of the node table does not stand at its place
     winds = meta["drawn"]["meander"]
-    assert winds["farthest_mm"] > 0.02 and winds["eddies"] > 0
+    assert winds["farthest_mm"] > 0.02 and winds["greatest_change"] > 0.0
     assert row["network"]["drawn"] == meta["drawn"]
     corners = row["network"]["side_trees"]["corners"]
     assert corners == meta["side_trees"]["corners"] and corners["farthest_mm"] > 0.0

@@ -28,3 +28,15 @@ and 32 of 48 comparisons, so in every one. `readings/day_of_28_december.json` ho
   `tools/mutants.py`).
 
 The scripts name folders of the machine on which they ran. No picture is here, real or simulated.
+
+Added in the evening of 28 December:
+
+- `package_in_progress/against_0ede8960.patch` holds the documents and the tests of the new rule as
+  far as they are written; places marked `@@` wait for numbers.
+- `edits`: the replacements with which the documents and tests were changed (`tools/edit.py`).
+- `measures/pictures`: how the rows of `docs/validation.md`, 7.9, for the deep slab were read again on
+  nine pictures of the new bed (`table.md`), and `measures/boxes`: fields of one tissue built from
+  several boxes. Both are work in progress.
+- `tools/dark_next.py`: which eyes have a dark middle of the size of the published ones.
+
+In the files of this part `SCRATCH` stands for the scratch folder of the machine.

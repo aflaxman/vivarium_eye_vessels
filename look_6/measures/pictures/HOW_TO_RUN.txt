@@ -1,0 +1,28 @@
+How to run the scripts. Go to SCRATCH/agents/pictures/scripts first and write "OMP_NUM_THREADS=1 nice -n 5 /opt/vev/bin/python -B" for PY. They read the pictures named in pictures.py and write only the file that is named as OUT.
+
+The table
+  PY all_rows.py nine ../out/nine.json                    every number whose definition was found, picture by picture; "published" in the place of "nine" for the four published ones (2 seconds a picture)
+  PY ../diagnosis/first.py all_rows.py published ../out/published_first_cuts.json      the same with Singer and Zheng cut as on the first day, in memory
+  PY make_table.py ../table.md                            table.md from the three files of numbers, table_notes.txt and the printed columns of docs/validation.md
+
+Single rows (each prints its own table)
+  PY deep79.py "nine:/dev/shm/d/out/N9/pk_*_deep.png:355,357,369,377,382,384,387,393,399"      rows 1 to 8, 12, 13, 17, 20, 21
+  PY arms_count.py "nine:/dev/shm/d/out/N9/pk_*_deep.png:355,357,369,377,382,384,387,393,399"  rows 22 to 24 and the circles of 80 and 150 um (means of the family)
+  PY rows_14_18_19.py nine                                rows 14, 18, 19 ("published" for the four)
+  PY rows_27_28.py nine                                   rows 27, 28
+  PY grey_300.py nine                                     the grey of the tissue under a Gaussian of 0.3 mm
+  (row 26 is printed by all_rows.py alone)
+
+Checks
+  PY ../diagnosis/first.py SCRIPT.py ARGUMENTS            any script here with the two published pairs cut as on the first day
+  PY old_cut.py SCRATCH/proto/look_4/settings/cg8_out.json    how far the published files are the pictures of the first day; through first.py: with the old boxes
+  PY ../diagnosis/first_cut.py PICTURE                    the search for the old box of a published picture (sacconi, singer, terheyden or zheng)
+  PY ../diagnosis/first_cut_wide.py PICTURE SOURCE X Y    the same in a source that is given, about the place X Y
+  PY ../diagnosis/brightest_tenth.py                      rows 9 to 11: 9 variants, none reproduces the printed numbers
+  PY ../diagnosis/brightest_tenth_2.py                    rows 9 to 11: 27 more, none reproduces them
+  PY ../diagnosis/rows_15_25_29.py                        rows 15, 25, 29: none reproduces the printed numbers
+  PY places_by_strength.py published                      another choice of the places for row 19, rejected
+  ./bring.sh SOURCE.py [NAME.py]                          copies a script of the snapshot here and mends its paths
+
+Only imported by the scripts above: size_now, rim_runs, turns_now, stars_now, faint_now, grain_mid, haze_get, scatter, scatter_up, beads, star_ranks, blobs, cam_fit2, strokes, lean, greys2, make_wholes_jpg, haze_fit, haze_fit3, haze_lab, haze_lab2, haze_where, grain_deep, ghost_mid, psd, bed_knows, patch_now, pictures.
+Brought and read, not used for any number: belt, blob_hub, floors, haze_now, hazy_now, parts_now, patches, pieces_above, ridge_dist, ridge_ranks, seven_steps, tiers_now, under_wide, who_is_bright.

@@ -32,8 +32,7 @@ MUTANTS = [
     m("the last of two alike", "(worth > best[here])", "(worth >= best[here])"),
     m("a round less", "range((enough - 1).bit_length())", "range(max((enough - 1).bit_length() - 1, 0))"),
     m("height without a bound", "np.clip(height, -_MOST_HEIGHT, _MOST_HEIGHT)", "height"),
-    m("ways go on over a branch", "onto[flow.ends | ~allowed] = -1", "onto[~allowed] = -1"),
-    m("ways from what is not allowed", "onto[flow.ends | ~allowed] = -1", "onto[flow.ends] = -1"),
+    m("ways go on over a branch", "    onto[flow.ends] = -1\n", ""),
     m("no closing", "return (line | between) & allowed", "return line & allowed"),
     m("closing alone", "return (line | between) & allowed", "return between & allowed"),
     m("over what is not allowed", "return (line | between) & allowed", "return line | between"),
@@ -43,4 +42,6 @@ MUTANTS = [
     m("upstream without the smoothing", "_enough(self, side) + smoothed", "_enough(self, side)"),
     m("reads without the reach", "return self.reach + self.upstream(side)", "return self.upstream(side)"),
     m("no door", "        _DOOR.check(self)\n", "        pass\n"),
+    m("the rule as it is given at the first door", "    rule = _DOOR.taken(rule, Rule)\n    wide", "    rule = rule or Rule()\n    wide"),
+    m("the rule as it is given at the second door", "_enough(_DOOR.taken(rule, Rule), side)", "_enough(rule or Rule(), side)"),
 ]

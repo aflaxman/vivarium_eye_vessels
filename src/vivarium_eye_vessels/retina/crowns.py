@@ -42,8 +42,9 @@ planned with fewer than 3; the length of an arm by its root, by 1.4 at the most;
 a trunk by itself, by 1.5 at the most; what a trunk is wider than one capillary lumen by itself,
 by 1.4 at the most; and what a branch is wider where the crown hangs on it by itself, by 1.6 at
 the most. So a weak crown has a shorter trunk, which is thinner as well where trunks are wider
-than a capillary, and fewer arms than the least that the rule names, and a strong one can have
-more than the most. A trunk that is no wider than one capillary lumen is as wide in every crown.
+than a capillary, and, where the rule names more than 3 at the least, it can have fewer arms
+than that; a strong one can have more than the most. A trunk that is no wider than one
+capillary lumen is as wide in every crown.
 The bound on the lumens is no number of a crown of strength 1: it holds whatever the strength.
 
 **One crown by itself.** What grows about a foot follows from its name, from the places of the
@@ -157,16 +158,16 @@ class Rule:
     """
 
     # --- the arms
-    arms: tuple[int, int] = (9, 13)  # how many leave a foot at strength 1, whole numbers
+    arms: tuple[int, int] = (2, 4)  # how many leave a foot at strength 1, whole numbers
     fans: float = 0.9  # share of the crowns that have them on one side alone
-    long: float = 0.32  # the length of an arm, in the middle of all
+    long: float = 0.16  # the length of an arm, in the middle of all
     spread: float = 0.35  # of the logarithm of that length
     longest: float = 0.48  # no branch is longer, and none comes farther from its foot
     shortest: float = 0.045  # and one that would be shorter is none
-    unequal: float = 0.45  # spread of the logarithm of the strength of a crown
+    unequal: float = 0.8  # spread of the logarithm of the strength of a crown
     # --- the trunk
     trunks: float = 1.0  # share of the crowns that have one
-    trunk: tuple[float, float] = (0.12, 0.35)  # its length at strength 1
+    trunk: tuple[float, float] = (0.12, 0.4)  # its length at strength 1
     # --- how a branch runs
     clear: float = 0.024  # what it keeps from another crown, and 0.8 of it from a branch
     free: float = 0.05  # from its beginning, as far as which it does not

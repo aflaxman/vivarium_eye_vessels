@@ -14,6 +14,10 @@ counted against what is asked, beside an inner edge as well.
 where a line may stand and where it is cut, and every later step (leaving out short lines and
 some of the others, easing, thinning, joining ends) is counted as what it does to them.
 
+*Lines that are ways* (``WAYS``) run to the feet of the veins of a bed, which are planted here as
+small crowns of straight branches. They are counted against the ways themselves, and against
+the lines of the same bed that is told of no way.
+
 *The planted tissue* (``PLANTED``) has all that a bed can meet: arteries and veins, twigs too
 thin to say a direction at whose tips branches end, an inner edge with a chain of a ring
 about it that is laid between places, tissue under which no bed lies. On its bed the names,
@@ -51,7 +55,7 @@ from skimage.morphology import skeletonize
 
 import vivarium_eye_vessels
 from vivarium_eye_vessels import retina
-from vivarium_eye_vessels.retina import beds, interchange, lines, tissue
+from vivarium_eye_vessels.retina import beds, downhill, interchange, lines, tissue
 from vivarium_eye_vessels.retina.tissue import Box
 
 ARTERY, VEIN = retina.ARTERY, retina.VEIN
@@ -621,7 +625,7 @@ def test_beside_the_inner_edge_the_directions_stray_less() -> None:
         def angles(**changed: Any) -> np.ndarray:
             rule = numbers(**changed)
             edge = lines._edge_of(outside, fine, rule)
-            return lines._angles(BED_KEY, guides, coarse, fine, outside, edge, rule)
+            return lines._angles(BED_KEY, guides, coarse, fine, outside, edge, None, rule)
 
         straight, whole = angles(wander_deg=0.0, wiggle_deg=0.0), angles(**straying)
         np.testing.assert_allclose(whole - straight, due, rtol=0, atol=1e-12)
@@ -1660,6 +1664,211 @@ def test_what_is_left_of_a_line_that_is_thinned_as_far_as_it_may_be() -> None:
         frozenset((junction, (0.012, 0.008))),
     }
     assert line.foot[place.index(foot)] == 5 and (line.foot >= 0).sum() == 1
+
+
+##############################################
+# The ways to the feet of the veins          #
+##############################################
+
+# A crown of a collecting venule, two straight branches on one foot, and the numbers of ways
+# with which a line begins where 0.0009 mm^2 of the bed have come together and what lies more
+# than half a mm from both branches drains nowhere. The box holds much of both.
+FOOT: Point = (0.4, 0.4)
+CROWN = (
+    Vessel(VEIN, 0.006, FOOT, (0.52, 0.46)),
+    Vessel(VEIN, 0.006, FOOT, (0.30, 0.31)),
+)
+WAYS = downhill.Rule(
+    from_mm2=0.0009, road=0.7, reach=0.5, weak=0.0, weak_mm=(0.3, 1.2), edge_mm=0.1
+)
+A_LONG_BOX: Box = (0.0, 2.4, 0.0, 0.8)
+
+
+def test_where_no_vein_is_near_a_line_is_a_ridge_whatever_ways_are_told() -> None:
+    """A bed is that of the ridges, bit for bit, where it is told of no ways, or of ways of which
+    none is a line (``from_mm2`` 0), or where the branches are those of an artery. With ways it
+    is another one about the crown of a vein, and from 1.0 mm beyond the branches of that crown
+    on, twice as far as it reaches, it is that of the ridges again, piece for piece."""
+    banks, rule = banks_of(*CROWN), numbers()
+    given = dict(rule=rule, box=A_LONG_BOX)
+    on_ridges = laid(banks, **given)
+    none_is_a_line = dataclasses.replace(WAYS, from_mm2=0.0)
+    assert digest(laid(banks, **given, ways=none_is_a_line)) == digest(on_ridges)
+    of_an_artery = banks_of(*(dataclasses.replace(one, kind=ARTERY) for one in CROWN))
+    with_ways, without = (laid(of_an_artery, **given, ways=ways) for ways in (WAYS, None))
+    assert digest(with_ways) == digest(without) != digest(on_ridges)
+
+    def beyond(bed: beds.Bed, x: float) -> Pieces:
+        return {(one, other) for one, other in as_pieces(bed) if min(one[0], other[0]) > x}
+
+    drained = laid(banks, **given, ways=WAYS)
+    near, far = ((beyond(drained, x), beyond(on_ridges, x)) for x in (0.0, 1.52))
+    assert len(near[0] & near[1]) < 0.7 * len(near[1])
+    assert far[0] == far[1] and len(far[0]) > 100
+
+
+def test_the_lines_of_a_bed_that_drains_run_to_the_foot_and_join() -> None:
+    """Between 0.15 and 0.38 mm from a foot the lines that are ways run towards it, where those
+    that are ridges run anywhere. They join on the way: the nearer to the foot, the fewer they
+    are, and what is found about it is a few small trees and not many pieces. Nearly each of
+    these stands on a branch, and none holds a ring but where two ways ran so near to each other
+    that they were taken for one."""
+    rule = numbers(**AS_FOUND, wander_deg=0.0, wiggle_deg=0.0, beyond_uneven=0.0)
+    towards, parts, junctions, rings, open_ends = [], [], [], [], []
+    for ways in (None, WAYS):
+        bed = laid(banks_of(*CROWN), rule, ways=ways)
+        found = lines_of(bed)
+        x, y = found.x - FOOT[0], found.y - FOOT[1]
+        away = np.hypot(x, y)
+        some = (away > 0.15) & (away < 0.38)
+        cosine = np.abs(x * found.way_x + y * found.way_y)[some] / away[some]
+        towards.append(cosine.sum() / found.long[some].sum())
+        at, a, b, stands = graph_of(bed)
+        off = np.hypot(*(at - FOOT).T)
+        within = (off[a] < 0.38) & (off[b] < 0.38)
+        a, b = a[within], b[within]
+        pieces = np.bincount(np.r_[a, b], minlength=len(at))
+        part = parts_of(len(at), a, b)
+        held = np.unique(part[pieces > 0])
+        parts.append(len(held))
+        junctions.append(int((pieces > 2).sum()))
+        rings.append(len(a) - int((pieces > 0).sum()) + len(held))
+        open_ends.append(int(((pieces == 1) & ~stands & (off < 0.37)).sum()))
+        across = [int(((off[a] < far) != (off[b] < far)).sum()) for far in (0.10, 0.20, 0.30)]
+        if ways is not None:
+            assert across[2] > 1.3 * across[1] > 1.5 * across[0] > 20
+            on_a_branch = np.bincount(part[stands & (pieces > 0)], minlength=len(at))[held]
+            assert (on_a_branch >= 1).mean() > 0.8
+    assert towards[0] < 0.7 and towards[1] > 0.85
+    assert parts[1] < 0.2 * parts[0] and junctions[1] > 5 * junctions[0]
+    assert rings[1] <= 3 and open_ends[1] < 0.3 * open_ends[0]
+
+
+def test_a_line_that_is_a_way_stands_on_the_branch_at_which_it_ends() -> None:
+    """A way goes on until it is as near to a branch as a line has to be to stand on it, and that
+    is nearer the finer the branch is. So hardly one line ends in the open within 0.03 mm of a
+    branch, on crowns of branches 9 um wide and on the same of 6 um, and about as many lines
+    stand on the one as on the other."""
+    feet, stand = ((0.30, 0.30), (0.75, 0.50), (1.25, 0.30)), []
+    turns = [(k, k + turn) for k in range(3) for turn in (0.5, 2.4, 4.6)]
+    for radius in (0.0045, 0.0030):
+        crowns = []
+        for k, turn in turns:
+            tip = feet[k][0] + 0.13 * math.cos(turn), feet[k][1] + 0.13 * math.sin(turn)
+            crowns.append(Vessel(VEIN, radius, feet[k], tip))
+        banks = banks_of(*crowns)
+        rule = numbers(**AS_FOUND, wander_deg=0.0, wiggle_deg=0.0)
+        bed = laid(banks, rule, box=(0.0, 1.6, 0.0, 0.8), ways=WAYS)
+        at, a, b, stands = graph_of(bed)
+        in_the_open = (np.bincount(np.r_[a, b], minlength=len(at)) == 1) & ~stands
+        off = np.hypot(*(at[in_the_open][:, None] - np.column_stack([banks.x, banks.y])).T)
+        assert (off.min(axis=0) < 0.03).sum() <= 2
+        stand.append(int(stands.sum()))
+    assert min(stand) > 30 and stand[1] > 0.9 * stand[0]
+
+
+def test_a_crown_beyond_the_box_draws_lines_as_one_inside_it() -> None:
+    """A foot whose branches the box does not hold can be told beside the banks: its lines are
+    those that the same branches give as banks, piece for piece, and others than without it. Of
+    what is told so an artery says nothing of a way."""
+    beside = banks_of(Vessel(ARTERY, 0.012, (0.2, -0.1), (0.2, 0.9)))
+    crown = (Vessel(VEIN, 0.006, (0.90, 0.40), (0.99, 0.52)),)
+    given = dict(rule=numbers(), box=(0.0, 0.8, 0.0, 0.8), ways=WAYS)
+    nothing = as_pieces(laid(beside, **given))
+    told = as_pieces(laid(beside, **given, beyond=banks_of(*crown)))
+    assert told == as_pieces(laid(beside.and_those(banks_of(*crown)), **given))
+    assert len(told - nothing) > 0.3 * len(told)
+    of_an_artery = banks_of(*(dataclasses.replace(one, kind=ARTERY) for one in crown))
+    assert as_pieces(laid(beside, **given, beyond=of_an_artery)) == nothing
+
+
+def test_what_a_bed_that_drains_asks_of_its_ways(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The steps of a bed with ways, held at what each hands to the next. The flow is asked for
+    the cells of the lattice, with the nodes of the veins of the bed and those beyond it, each
+    with its parent, with the inner edge and with the numbers of the ways. Where the bed has a
+    direction in which it drains, the lines have that and what they stray from it; there the
+    noise is filtered along it by ``steer`` itself, beside a wall and the inner edge as well.
+    Elsewhere both are those of a bed without ways. A way is asked for with that direction and
+    that noise and may run where a line may stand outside the inner edge; and where a branch
+    lies within reach the lines are cells of a way, and elsewhere of a ridge."""
+    asked: dict[str, tuple[Any, ...]] = {}
+
+    def heard(module: Any, name: str) -> None:
+        of_the_module = getattr(module, name)
+
+        def step(*given: Any) -> Any:
+            asked[name] = (*given, of_the_module(*given))
+            return asked[name][-1]
+
+        monkeypatch.setattr(module, name, step)
+
+    heard(downhill, "towards_the_feet")
+    heard(downhill, "streams")
+    heard(lines, "_heights")
+
+    def outside(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.hypot(x - 1.1, y - 0.4) - 0.2
+
+    def left_of_a_line(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return x < 1.5
+
+    artery = Vessel(ARTERY, 0.012, (-0.3, 0.7), (1.9, 0.7))
+    inside = banks_of(CROWN[0], artery, CROWN[1])
+    far = banks_of(artery, Vessel(VEIN, 0.006, (0.1, 1.0), (0.2, 0.9)))
+    rule = numbers(**AS_FOUND, beyond_uneven=0.0)
+    given = dict(outside=outside, stands=left_of_a_line, beyond=far)
+    laid(inside, rule, **given)
+    without = {name: value for name, value in asked.items()}
+    assert set(without) == {"_heights"}
+    bed = laid(inside, rule, **given, ways=WAYS)
+
+    side, first, shape, x, y, parent, edge, ways, flow = asked["towards_the_feet"]
+    assert (side, first, shape) == (CELL, (0, 0), (320, 160)) and ways is WAYS
+    veins = [banks_of(CROWN[0]), banks_of(CROWN[1]), banks_of(Vessel(VEIN, *far_vein(far)))]
+    assert np.array_equal(x, np.concatenate([one.x for one in veins]))
+    assert np.array_equal(y, np.concatenate([one.y for one in veins]))
+    before = np.cumsum([0] + [len(one.x) for one in veins])
+    due = [np.where(one.parent < 0, -1, one.parent + k) for one, k in zip(veins, before)]
+    assert np.array_equal(parent, np.concatenate(due))
+    at = np.array([0.3, 1.1]), np.array([0.2, 0.4])
+    assert np.array_equal(edge(*at), outside(*at))
+
+    grid_x, grid_y = np.meshgrid(
+        CELL * (np.arange(320) + 0.5), CELL * (np.arange(160) + 0.5), indexing="ij"
+    )
+    strays = math.radians(9.14) * noise_there("line_wander", (0.50, 1.10), grid_x, grid_y)
+    strays += math.radians(6.87) * noise_there("line_wiggle", (0.10, 0.22), grid_x, grid_y)
+    _, _, angle, between, steer, _, height = asked["_heights"]
+    _, _, other_angle, other_between, other_steer, _, _ = without["_heights"]
+    assert flow.runs.any() and not flow.runs.all() and flow.drains.any()
+    np.testing.assert_allclose(
+        (angle - strays)[flow.runs], flow.angle[flow.runs], rtol=0, atol=1e-12
+    )
+    assert np.array_equal(angle[~flow.runs], other_angle[~flow.runs])
+    assert (steer[flow.runs] == rule.steer).all()
+    assert np.array_equal(steer[~flow.runs], other_steer[~flow.runs])
+    assert not np.allclose(other_steer[flow.runs], rule.steer)
+    assert np.array_equal(between, other_between)
+
+    of_flow, of_angle, of_height, allowed, of_side, of_ways, way = asked["streams"]
+    assert of_flow is flow and of_ways is WAYS and of_side == CELL
+    assert np.array_equal(of_angle, angle) and np.array_equal(of_height, height)
+    may = left_of_a_line(grid_x, grid_y) & (outside(grid_x, grid_y) > 0.0)
+    assert np.array_equal(allowed, may)
+    ridge = (height > rule.level) & may
+    line = skeletonize(np.where(flow.drains, way, ridge))
+    nodes = ~bed.of_place
+    i, j = (np.rint(v[nodes] / CELL - 0.5).astype(int) for v in (bed.x, bed.y))
+    assert line[i, j].all() and nodes.sum() > 0.85 * line.sum()
+    # and neither the ways alone nor the ridges alone are these lines
+    assert not skeletonize(way)[i, j].all() and not skeletonize(ridge)[i, j].all()
+
+
+def far_vein(banks: lines.Banks) -> tuple[float, Point, Point]:
+    """The radius, the root and the tip of the last vessel of some banks."""
+    root = int(np.flatnonzero(banks.parent < 0)[-1])
+    ends = [(float(banks.x[k]), float(banks.y[k])) for k in (root, -1)]
+    return float(banks.radius[root]), ends[0], ends[1]
 
 
 ##############################################
@@ -4339,6 +4548,15 @@ LAY_REFUSED: dict[str, tuple[dict[str, Any], str]] = {
         dict(whole=of_the_shape(np.inf)),
         f"'whole' {A_NUMBER.format('whole')}; for .* not finite",
     ),
+    "a dictionary for the ways": (
+        dict(ways={}),
+        "^The ways on which a bed in lines drains are a downhill.Rule, or None; got dict",
+    ),
+    "ways of which every cell is a line": (
+        dict(ways=downhill.Rule(from_mm2=1e-9)),
+        "^Number 'from_mm2' of the rule of the ways of the deep bed is 0, or at least 8 cells "
+        r"of the lattice of the lines, 0\.0002 mm\^2; got 1e-09\.$",
+    ),
     "a box of three": (dict(box=(0.0, 1.0, 0.0)), NO_BOX),
     "a box that is none": (dict(box=None), NO_BOX),
     "a box the wrong way round": (dict(box=(1.0, 0.0, 0.0, 1.0)), NO_BOX),
@@ -4361,12 +4579,12 @@ LAY_REFUSED: dict[str, tuple[dict[str, Any], str]] = {
 
 @pytest.mark.parametrize("what", list(LAY_REFUSED))
 def test_what_lay_cannot_use_is_refused_by_name(what: str) -> None:
-    """``lay`` refuses, with the name of the argument: numbers that are no ``Rule``, banks
-    and vessels beyond the box that are no ``Banks``, places that are none or not the banks in
-    their order, a function
-    that is none or that does not give one finite number, or one truth value, for every
-    place, a box that is not four finite numbers with x0 <= x1 and y0 <= y1 or whose lattice
-    has more than 2^24 cells, and a capillary lumen that is none."""
+    """``lay`` refuses, with the name of the argument: numbers that are no ``Rule``, numbers of
+    the ways that are no ``downhill.Rule``, banks and vessels beyond the box that are no
+    ``Banks``, places that are none or not the banks in their order, a function that is none or
+    that does not give one finite number, or one truth value, for every place, a box that is
+    not four finite numbers with x0 <= x1 and y0 <= y1 or whose lattice has more than 2^24
+    cells, and a capillary lumen that is none."""
     given, message = LAY_REFUSED[what]
     with pytest.raises(ValueError, match=message):
         laid(banks_of(*ASLANT), **{"rule": numbers(), **given})

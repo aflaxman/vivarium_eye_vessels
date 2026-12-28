@@ -545,6 +545,7 @@ COUNTED_IN_THE_MODEL = {
         "beds",
         "side_trees",
         "crowns",
+        "downhill",
         "lines",
         "places",
         "nerve_fibre",

@@ -57,11 +57,11 @@ class Rule:
     a unit that is not above 0 and a pair that falls.
     """
 
-    power: float = 0.10  # of the share of a piece in what it is wider by; 0: none is wider
+    power: float = 0.18  # of the share of a piece in what it is wider by; 0: none is wider
     unit: float = (
         0.1  # mm: a piece through which so much of the bed drains is as wide as it was
     )
-    held: tuple[float, float] = (0.65, 1.6)  # the least and the greatest factor
+    held: tuple[float, float] = (0.55, 1.9)  # the least and the greatest factor
 
     def __post_init__(self) -> None:
         _DOOR.check(self)

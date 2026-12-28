@@ -20,6 +20,7 @@ import pytest
 from vivarium_eye_vessels.retina import (
     bed_params,
     crowns,
+    downhill,
     drains,
     geometry,
     layers,
@@ -390,23 +391,23 @@ THE_TABLE = """
     deep_line_edge_between_mm 0.6
     deep_line_distance_sd 0.33
     deep_line_level 0.376
-    deep_line_steer 2.78
+    deep_line_steer 4.0
     deep_line_steer_wall 1.93
     deep_line_steer_uneven 0.586
     deep_line_way_lumen 0.7
     deep_line_sight 0.9
     deep_line_lean 1.16
     deep_line_smooth 0.113
-    deep_line_wander_deg 31.0
-    deep_line_wander_lengths 0.15 0.40
-    deep_line_wiggle_deg 10.0
+    deep_line_wander_deg 26.0
+    deep_line_wander_lengths 0.15 0.45
+    deep_line_wiggle_deg 3.0
     deep_line_edge_level 0.4
     deep_line_edge_calm 0.0
     deep_line_around 0.6
     deep_line_around_mm 2.0
     deep_line_left_out 0.05
     deep_line_left_out_most 0.0
-    deep_line_gap 0.9
+    deep_line_gap 0.75
     deep_line_gap_most 0.0
     deep_line_gap_outside 0.0
     deep_line_gap_edge 0.0
@@ -436,19 +437,26 @@ THE_TABLE = """
     deep_sway_lengths 0.12 0.40
     deep_held_um 3.0 12.0
 
-    deep_drain_power 0.10
+    deep_drain_power 0.18
     deep_drain_unit 0.1
-    deep_drain_held 0.65 1.6
+    deep_drain_held 0.55 1.9
 
-    crown_arms 9 13
+    downhill_from_mm2 0.0016
+    downhill_road 0.7
+    downhill_reach 0.9
+    downhill_weak 0.3
+    downhill_weak_mm 0.3 1.2
+    downhill_edge_mm 0.16
+
+    crown_arms 2 4
     crown_fans 0.9
-    crown_long 0.32
+    crown_long 0.16
     crown_spread 0.35
     crown_longest 0.48
     crown_shortest 0.045
-    crown_unequal 0.45
+    crown_unequal 0.8
     crown_trunks 1.0
-    crown_trunk 0.12 0.35
+    crown_trunk 0.12 0.4
     crown_clear 0.024
     crown_free 0.05
     crown_wander_deg 10.0
@@ -489,7 +497,7 @@ BY_BED = """
 """.split()
 A_PAIR_BY_BED = ("third_angle_deg", "branch_angle_deg")
 SWITCHES = ("dive", "stems", "side_trees")
-# The numbers of a field with side trees that are of none of the three rules: those of its
+# The numbers of a field with side trees that are of none of the five rules: those of its
 # drawn vessels, the share of the waviness that a node of a tree takes, how far a branch draws
 # its vessel and three of its terminal ring; what the depth of the intermediate bed, the inner
 # edge and the lumens of the deep bed do; and the lumen of a venule that goes up from a crown
@@ -589,7 +597,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 434
+    assert len(defaults) == 440
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -662,19 +670,20 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     run: the switch, the 18 numbers of the drawn vessels under side trees, those of the
     rule of the trees, those of the superficial bed in lines with the two by which its lumens
     go up and down from place to place, those in which the intermediate and the deep bed in
-    lines differ from it, those of the drainage of the deep bed, those of the crowns, and the
-    share of their lumens that the vessels between the beds have. The four rules know no
-    parameters, and their numbers stand here a second time: every number of ``side_trees.Rule``
-    under ``side_tree_`` and its name, every number of ``lines.Rule`` under ``line_`` and its
-    name, every number of ``drains.Rule`` under ``deep_drain_`` and its name and every number
-    of ``crowns.Rule`` under ``crown_`` and its name, with the defaults of the rules and in
-    their kinds."""
+    lines differ from it, those of the drainage of the deep bed, those of the ways by which
+    its lines run to the feet, those of the crowns, and the share of their lumens that the
+    vessels between the beds have. The five rules know no parameters, and their numbers stand
+    here a second time: every number of ``side_trees.Rule`` under ``side_tree_`` and its name,
+    every number of ``lines.Rule`` under ``line_`` and its name, every number of
+    ``drains.Rule`` under ``deep_drain_`` and its name, every number of ``downhill.Rule``
+    under ``downhill_`` and its name and every number of ``crowns.Rule`` under ``crown_`` and
+    its name, with the defaults of the rules and in their kinds."""
     names = list(bed_params.PARAMS)
     first, last = names.index("side_trees"), names.index("rpc_spacing_um")
     part = names[first:last]
     assert names[first - 1] == "collecting_from_terminal"
     prefixes = ("side_tree", "line_", "middle_", "deep_line_", "deep_edge_", "deep_patch_")
-    prefixes += ("deep_rim_", "deep_sway_", "deep_held_", "deep_drain_")
+    prefixes += ("deep_rim_", "deep_sway_", "deep_held_", "deep_drain_", "downhill_")
     prefixes += ("superficial_patch_", "crown_", "pathway_lumen")
     assert [name for name in names if name.startswith(prefixes)] == part
     assert part[1:19] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
@@ -684,6 +693,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
         (side_trees.Rule(), "side_tree_", 79),
         (lines.Rule(), "line_", 71),
         (drains.Rule(), "deep_drain_", 3),
+        (downhill.Rule(), "downhill_", 6),
         (crowns.Rule(), "crown_", 23),
     ):
         of_the_rule = {prefix + n: v for n, v in dataclasses.asdict(rule).items()}
@@ -697,7 +707,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     assert [
         n for n in part if n.startswith("superficial_")
     ] == OF_THE_SUPERFICIAL_BED_IN_LINES
-    assert len(part) == 1 + 18 + 6 + 79 + 71 + 2 + len(of_the_deeper_beds) + 23 + 2
+    assert len(part) == 1 + 18 + 6 + 79 + 71 + 2 + len(of_the_deeper_beds) + 6 + 23 + 2
 
 
 def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_again() -> None:

@@ -1,11 +1,12 @@
 """The door of a rule: what every one of its numbers may be.
 
-The side trees of an eye and the crowns of its deep bed are grown, that bed is given lumens by
-what drains through it, and a capillary bed is laid in lines, by a *rule*: a frozen record of
-numbers with their defaults
+The side trees of an eye and the crowns of its deep bed are grown, that bed drains on ways and
+is given lumens by what drains through it, and a capillary bed is laid in lines, by a *rule*:
+a frozen record of numbers with their defaults
 (:class:`~vivarium_eye_vessels.retina.side_trees.Rule`,
 :class:`~vivarium_eye_vessels.retina.crowns.Rule`,
 :class:`~vivarium_eye_vessels.retina.drains.Rule`,
+:class:`~vivarium_eye_vessels.retina.downhill.Rule`,
 :class:`~vivarium_eye_vessels.retina.lines.Rule`). A number with which nothing can be
 grown is refused when the record is made, by its name. What the numbers of a rule may be one
 by one stands in a :class:`Door`, a table beside the record, which is held to it here; what
@@ -48,7 +49,7 @@ class Door:
     above 0; ``any_sign`` those that may be below 0, as no other may; and ``within`` those
     that have bounds: the least, the greatest and what that is called. A number whose
     default is a pair is a pair, two numbers above 0 of which the first is not above the
-    second.
+    second; its bounds are those of both.
     """
 
     of: str
@@ -86,6 +87,10 @@ class Door:
                     f"{default!r}",
                     value,
                 )
+            if name in self.within:
+                least, most, called = self.within[name]
+                if not least <= low <= high <= most:
+                    raise self.refused(name, called, value)
             return
         number = as_float(value)
         if not -math.inf < number < math.inf:

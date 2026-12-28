@@ -1407,6 +1407,7 @@ MODULES_OF_THE_BEDS = (
     "side_trees",
     "crowns",
     "drains",
+    "downhill",
     "lines",
     "wiring",
     "fields",
@@ -1419,17 +1420,17 @@ MODULES_OF_THE_EYE = ("plexus", "geometry", "network", "dataset")
 
 def test_importing_the_module_of_the_data_sets_loads_no_module_of_the_beds() -> None:
     """A process that imports the module of the data sets, and does nothing else, has
-    loaded none of the fifteen modules of the capillary beds other than the exchange
+    loaded none of the sixteen modules of the capillary beds other than the exchange
     format: a run loads the modules that build a field by their names, where it grows an
     eye or asks the door of the parameters of a field, and a run that is given its
-    networks never does. The fifteen names are written out here, and with the exchange
+    networks never does. The sixteen names are written out here, and with the exchange
     format they are the modules that the package of the retina has beside the four that
     make an eye and a dataset of eyes: a module of the beds that is added is to be named
     here, and is then held as the others are."""
     package, format_alone = interchange.__name__.rsplit(".", 1)
     assert package == "vivarium_eye_vessels.retina" and format_alone == "interchange"
     of_the_retina = {path.stem for path in Path(interchange.__file__).parent.glob("*.py")}
-    assert len(set(MODULES_OF_THE_BEDS)) == len(MODULES_OF_THE_BEDS) == 15
+    assert len(set(MODULES_OF_THE_BEDS)) == len(MODULES_OF_THE_BEDS) == 16
     assert of_the_retina - {"__init__"} == {
         *MODULES_OF_THE_BEDS,
         format_alone,
@@ -6790,19 +6791,20 @@ BESIDE_PUBLISHED_PICTURES = (
     "draws them, but without a blink, a shadow, a defocus or a tilt, and were resized as the "
     "printed pictures were; the eyes were picked so that the dark middle of their deep slab "
     "would be as large as in those pictures, as about one eye in five has it. Of the "
-    "superficial slab the readers called 19 of 32 pictures of the model real and 20 of 32 "
+    "superficial slab the readers called 22 of 32 pictures of the model real and 18 of 32 "
     "published ones: they did not know which kind is the real one, though they saw that there "
-    "are two. Of the deep slab they called 5 of 32 pictures of the model real and 31 of 32 "
-    "published ones; a test before, on nine other eyes, had given 20 and 16 of 32 there. "
-    "What sets a superficial picture of the model apart, as two of these readers name it who "
-    "parted the kinds without a miss: a fine net of one width and one brightness; branches of "
-    "middle width in arcs at even distances, two of one trunk of which can close a ring; and a "
-    "rim of the dark middle with straight sides and corners. What sets a deep one apart: "
-    "places where vessels gather that are too many and too alike, small stars with short "
-    "straight arms; a rim that is a smooth oval at which vessels stop at full brightness; one "
-    "brightness and one density from there to the corners; vessels in short, kinked pieces; "
-    "and a grain of the dark middle that is as strong at its rim. This says nothing of fields away "
-    "from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
+    "are two. Of the deep slab they called 1 of 32 pictures of the model real and 29 of 32 "
+    "published ones: there they knew it. "
+    "What sets a superficial picture of the model apart, as three of these readers name it who "
+    "were mostly right: branches of one trunk side by side with none of the other kind between "
+    "them; trunks of one width and a flat white; branches that end bluntly, with few vessels "
+    "of a size between them and a capillary; a fine net of short strokes; and a dark middle "
+    "that ends sharply. What sets a deep one apart, as nearly all name it: places where vessels "
+    "gather that are too many and too alike, nearly all full stars; a rim of the dark middle "
+    "at which vessels stop at full brightness; waves of one length and neighbours at one "
+    "distance; one brightness and one width; and a grain of the dark middle that is as strong "
+    "at its rim. This says nothing of fields away from the fovea or of fields of 6 mm, and no "
+    "human grader has seen such pictures in a "
     "blind test (in the repository of the package, `docs/validation.md`, section 7.9, has the "
     "pictures and the numbers)."
 )
@@ -6817,12 +6819,13 @@ BESIDE_EXPORTS = (
     "that of the printed pictures by which `plex_3mm_matched` was set. In the rows that the "
     "section named below gives, the medians of pictures of `plex_3mm_export` are near those of "
     "the scans, but for some that are named there. The main one is that the superficial picture "
-    "is walled in: at equal length of line closed cells hold 13 to 15 % of its dark ground, where "
+    "is walled in: at equal length of line closed cells hold 14 to 15 % of its dark ground, where "
     "the real scans have 7 %. That the others are near is what the numbers were fitted for, and "
     "nothing is said of scans that were not in the fit, of another field or of another device. "
     "Readers who did not know which was which, AI vision models and not graders, eight for either "
     "slab, saw four scans of nine eyes each beside the four published pictures. The scans were "
-    "drawn as this command draws them, but without a blink, a shadow, a defocus or a tilt, and "
+    "drawn as this command draws them, but without a blink, a shadow, a defocus or a tilt, the "
+    "two deeper beds were laid by the rule of before 28 December 2026, and "
     "the eyes were picked for a dark middle as large as that of those pictures, as about one eye "
     "in five has it. Every reader told the two kinds apart. In the superficial slab they called "
     "24 of 32 scans of the model real and 8 of 32 published pictures, in the deep slab 0 of 32 "
@@ -6836,9 +6839,9 @@ BESIDE_EXPORTS = (
 # What it gives of the share of vessel pixels on networks with side trees.
 DENSITY_WITH_SIDE_TREES = (
     "On networks with side trees the share was larger still under `plex_3mm` and under "
-    "`plex_3mm_matched`, 0.392 and 0.389 in the superficial slab and 0.138 and 0.137 in the "
+    "`plex_3mm_matched`, 0.393 and 0.389 in the superficial slab and 0.134 and 0.139 in the "
     "deep one (`docs/validation.md`, section 7.10, which did not read the slab of the whole "
-    "retina), and under `plex_3mm_export` it was 0.303, 0.419 and 0.074 in the three slabs "
+    "retina), and under `plex_3mm_export` it was 0.297, 0.410 and 0.076 in the three slabs "
     "(`docs/validation.md`, section 7.11, says which of these are near the real ones)."
 )
 A_PIECE_OF_A_SIDE_TREE = (
@@ -7002,29 +7005,30 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
             "Of the eyes 0 to 199 the same traits foretold such a size for 44"
         ),
         (
-            "Of the superficial slab the readers called 19 of 32 pictures of the model real and "
-            "20 of 32 published ones"
+            "Of the superficial slab the readers called 22 of 32 pictures of the model real and "
+            "18 of 32 published ones"
         ): (
-            "| superficial | scans as the package draws them, the net filled | the nine of the "
-            "tables | 19 of 32 | 20 of 32 |"
+            "| superficial | scans as the package draws them, the deeper beds of now | nine more "
+            "(400 to 431) | 22 of 32 | 18 of 32 |"
         ),
         (
-            "Of the deep slab they called 5 of 32 pictures of the model real and 31 of 32 "
+            "Of the deep slab they called 1 of 32 pictures of the model real and 29 of 32 "
             "published ones"
         ): (
-            "| deep | scans as the package draws them | the nine of the tables | 5 of 32 "
-            "| 31 of 32 |"
-        ),
-        ("a test before, on nine other eyes, had given 20 and 16 of 32 there"): (
-            "| deep | scans as the package draws them | the same nine (302 to 339) | 20 of 32 "
-            "| 16 of 32 |"
+            "| deep | scans as the package draws them, the bed of now | the same nine (400 to "
+            "431) | 1 of 32 | 29 of 32 |"
         ),
         ("they did not know which kind is the real one"): (
             "readers do not know which kind of superficial picture is the real one"
         ),
         ("though they saw that there are two"): ("They still see that there are two kinds."),
-        ("as two of these readers name it who parted the kinds without a miss"): (
-            "The two who parted them without a miss wrote of the pictures of the model"
+        ("there they knew it"): ("**Of the deep slab they do know it.**"),
+        ("as three of these readers name it who were mostly right"): (
+            "three of the eight had six or seven of their eight calls right. They wrote of the "
+            "pictures of the model"
+        ),
+        ("as nearly all name it"): (
+            "with the number for how many of the eight: 1. the places where vessels gather (eight)"
         ),
         ("This says nothing of fields away from the fovea"): (
             "nothing about fields away from the fovea"
@@ -7042,42 +7046,47 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
     documents = of_the_document.split("*In the deep slab*")
     of_either = (
         {
-            ("a fine net of one width and one brightness"): (
-                "1. the fine net: strokes of one width and one white, equally dense everywhere"
+            ("branches of one trunk side by side with none of the other kind between them"): (
+                "1. how larger vessels lie to each other: two to six branches of one trunk "
+                "side by side with none of the other kind between them"
             ),
-            ("branches of middle width in arcs at even distances"): (
-                "2. the branches of middle width: too many, of one width and in arcs at even "
-                "distances"
+            ("trunks of one width and a flat white"): (
+                "2. the trunks: too many, of one width, a flat white with clean edges"
             ),
-            ("two of one trunk of which can close a ring"): (
-                "3. where branches meet: two of one trunk that bend towards each other and close "
-                "a ring"
+            (
+                "branches that end bluntly, with few vessels of a size between them and a "
+                "capillary"
+            ): ("3. what lies between a trunk and a capillary: branches that end bluntly"),
+            ("a fine net of short strokes"): (
+                "4. the fine net: strokes of 0.05 to 0.13 mm of one white"
             ),
-            ("a rim of the dark middle with straight sides and corners"): (
-                "4. the rim of the dark middle: straight sides with corners"
+            ("a dark middle that ends sharply"): (
+                "5. the dark middle (two of the three): a disc of light grey that ends sharply "
+                "at the rim"
             ),
         },
         {
             (
-                "places where vessels gather that are too many and too alike, small stars with "
-                "short straight arms"
+                "places where vessels gather that are too many and too alike, nearly all full "
+                "stars"
             ): (
-                "1. the places where vessels gather (eight): too many and too alike, small stars"
+                "1. the places where vessels gather (eight): seven to sixteen in a picture, 0.4 "
+                "to 0.8 mm apart, some of them in a ring about the dark middle, and nearly all "
+                "full stars"
             ),
-            ("a rim that is a smooth oval at which vessels stop at full brightness"): (
-                "2. the rim of the dark middle (eight): one smooth oval at which vessels stop at "
-                "full brightness"
+            ("a rim of the dark middle at which vessels stop at full brightness"): (
+                "2. the rim of the dark middle (eight): vessels stop there at full brightness"
             ),
-            ("one brightness and one density from there to the corners"): (
-                "3. evenness (eight): one brightness, one width and one density from the rim to "
-                "the corners"
+            ("waves of one length and neighbours at one distance"): (
+                "3. the course of a vessel (eight): waves of one length, about 0.1 mm, "
+                "neighbours side by side at one distance"
             ),
-            ("vessels in short, kinked pieces"): (
-                "4. the single vessel (six): short pieces of 0.05 to 0.17 mm with a kink every"
+            ("one brightness and one width"): (
+                "4. evenness (seven): one brightness and one width of nearly all vessels"
             ),
             ("a grain of the dark middle that is as strong at its rim"): (
-                "5. the grain of the dark middle (seven; the first sign for one, among the last "
-                "for the others): separate dots, as strong at the rim as in the middle"
+                "5. the grain of the dark middle (seven): separate dots, some of them bright, as "
+                "strong at the rim as in the middle"
             ),
         },
     )
@@ -7116,8 +7125,8 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
             "By the rule of 7.1 these rows are not near on the eyes of the fit."
         ),
         "the superficial picture is walled in": "**The superficial picture is walled in.**",
-        "closed cells hold 13 to 15 % of its dark ground, where the real scans have 7 %": (
-            "13 to 15 % of its dark ground lies in closed cells, twice as much as in the real "
+        "closed cells hold 14 to 15 % of its dark ground, where the real scans have 7 %": (
+            "14 to 15 % of its dark ground lies in closed cells, twice as much as in the real "
             "scans"
         ),
         "That the others are near is what the numbers were fitted for": (
@@ -7129,6 +7138,9 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
         ),
         "AI vision models and not graders, eight for either slab": (
             "with sixteen new readers, AI vision models, eight for either slab"
+        ),
+        "the two deeper beds were laid by the rule of before 28 December 2026": (
+            "before the two deeper beds got their ways"
         ),
         "saw four scans of nine eyes each beside the four published pictures": (
             "Each saw four scans of nine eyes picked in the same way (302 to 339)"
@@ -7169,7 +7181,7 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
     ((of_the_fit, of_others, real),) = re.findall(
         r"\(`closed_share`\) \| superficial \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \|", reported
     )
-    of_the_model = (100 * float(of_the_fit), 100 * float(of_others))
+    of_the_model = sorted((100 * float(of_the_fit), 100 * float(of_others)))
     assert "hold {:.0f} to {:.0f} % of its dark ground".format(*of_the_model) in said
     assert f"the real scans have {100 * float(real):.0f} %" in said
     # and what it gives of the share of vessel pixels is that of the two sections
@@ -7261,14 +7273,14 @@ def test_a_data_set_of_the_look_of_the_exports_says_what_it_was_fitted_on(
         "the amount 1 scans of eyes of the model with side trees lay about as far apart as 79 "
         "real scans of AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0) do "
         "(`docs/validation.md`, section 7.11). In the median over 81 rows of that section their "
-        "spread is 0.94 of the real one. That was aimed at, and it does not hold row by row."
+        "spread is 0.92 of the real one. That was aimed at, and it does not hold row by row."
         in forms
     )
     reported = said_in("validation.md", THE_EXPORTS_READ)
     assert "in the median over the 81 rows of the two single slabs" in reported
     assert (
         "It was 0.96 of it with the vessels of before, where nominal scans of the same eyes had "
-        "0.56, and is 0.94 of it now." in reported
+        "0.56, and is 0.92 of it now." in reported
     )
     assert "`plex_3mm_matched` has `clusters` of the noise" in forms
     assert (
@@ -7344,7 +7356,7 @@ def test_a_readme_says_how_the_spreads_of_the_exports_were_set_and_which_a_run_r
         f"lay about as far apart as 79 real scans of {AROMA} do (`docs/validation.md`, section "
         "7.11)"
     )
-    how_near = "their spread is 0.94 of the real one"
+    how_near = "their spread is 0.92 of the real one"
     not_read = "how far its own scans lie apart was not read"
 
     plain = said_of({})

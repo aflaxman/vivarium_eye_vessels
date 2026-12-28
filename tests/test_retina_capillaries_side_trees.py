@@ -4,9 +4,10 @@ With the parameter ``side_trees`` at 1 a field draws the vessels of the node tab
 of its own, takes the side trees of its eye, the small arterioles and venules that
 ``retina/side_trees.py`` grows once for an eye, keeps those of its box, and has its three beds
 laid in lines by ``retina/lines.py``: the superficial one between the side trees, the deep one
-about the crowns that ``retina/crowns.py`` grows at the feet of the collecting venules. What a
-forest is, what a crown is and what a bed in lines is, the tests of the three modules hold
-(``test_retina_side_trees.py``, ``test_retina_crowns.py``, ``test_retina_lines.py``), how a
+on the ways that ``retina/downhill.py`` finds to the crowns that ``retina/crowns.py`` grows at
+the feet of the collecting venules. What a forest is, what a crown is, what a way is and what a
+bed in lines is, the tests of the four modules hold (``test_retina_side_trees.py``,
+``test_retina_crowns.py``, ``test_retina_downhill.py``, ``test_retina_lines.py``), how a
 branch draws its vessel to its side ``test_retina_capillaries_corners.py``, and what the drawn
 table, the plan, the fields, the places and the layers make of side trees those of these
 modules (``test_retina_drawn_table.py``, ``test_retina_wiring.py``, ``test_retina_fields.py``,
@@ -45,6 +46,7 @@ import copy
 import dataclasses
 import inspect
 import json
+import math
 import os
 import pickle
 import subprocess
@@ -96,6 +98,7 @@ from vivarium_eye_vessels.retina import (
     beds,
     capillaries,
     crowns,
+    downhill,
     drains,
     fields,
     interchange,
@@ -172,7 +175,7 @@ OF_THE_TREES, OF_THE_LINES, OF_THE_DEEPER_BEDS, OF_THE_CROWNS = (
         ("line_", "superficial_patch_"),
         (
             *("middle_", "deep_line_", "deep_edge_", "deep_patch_", "pathway_lumen"),
-            *("deep_rim_", "deep_drain_", "deep_sway_", "deep_held_"),
+            *("deep_rim_", "deep_drain_", "deep_sway_", "deep_held_", "downhill_"),
         ),
         ("crown_",),
     )
@@ -210,10 +213,11 @@ LITTLE_MESH = (1.3, 1.2)
 LITTLE_FIELD = ((0.25, 0.1), 0.4)
 LITTLE_PARAMS = {
     **dict(side_trees=1, margin=0.1, halo=0.5, side_tree_farthest=0.5),
-    # small crowns, corners and lines, so that the little halo is as wide as they ask
+    # small crowns, corners and lines and ways that begin early, so that the little halo is as
+    # wide as they ask, and lines that see less far than their ways read
     **dict(crown_longest=0.14, crown_shortest=0.04, crown_clear=0.025, crown_free=0.03),
     **dict(side_tree_pull_um=14.0, side_tree_pull_mm=0.1, line_lumen_along=0.1),
-    "deep_line_lumen_along": 0.1,
+    **dict(deep_line_lumen_along=0.1, downhill_from_mm2=0.0007, deep_line_sight=0.6),
 }
 # A field of half a millimetre that is built without side trees.
 A_PLAIN_FIELD = ((2.0, 0.6), 0.5)
@@ -617,22 +621,27 @@ def a_little_other(rule: Any, name: str) -> Any:
         (side_trees.Rule(), "side_tree_", capillaries._tree_rule),
         (lines.Rule(), "line_", capillaries._line_rule),
         (crowns.Rule(), "crown_", capillaries._crown_rule),
+        (downhill.Rule(), "downhill_", capillaries._way_rule),
         (drains.Rule(), "deep_drain_", capillaries._drainage_rule),
     ],
-    ids=["the trees", "the lines", "the crowns", "the drainage"],
+    ids=["the trees", "the lines", "the crowns", "the ways", "the drainage"],
 )
-def test_every_number_of_the_four_rules_is_the_parameter_of_its_name(
+def test_every_number_of_the_five_rules_is_the_parameter_of_its_name(
     rule: Any, prefix: str, made: Callable[[dict[str, Any]], Any]
 ) -> None:
-    """The module of the trees, that of the lines, that of the crowns and that of the drainage
-    know no parameters: a field makes their rules of the parameters of the beds, every number
-    of the one of the rule that follows ``side_tree_``, ``line_``, ``crown_`` or
-    ``deep_drain_`` in its name. With the defaults the four rules are those of the modules as
-    they stand; and another value of one parameter is another value of that number of the rule
-    and of no other."""
+    """The module of the trees, that of the lines, that of the crowns, that of the ways and
+    that of the drainage know no parameters: a field makes their rules of the parameters of the
+    beds, every number of the one of the rule that follows ``side_tree_``, ``line_``,
+    ``crown_``, ``downhill_`` or ``deep_drain_`` in its name. With the defaults the five rules
+    are those of the modules as they stand; and another value of one parameter is another value
+    of that number of the rule and of no other."""
     assert made(capillaries.parameters()) == rule
     names = [entry.name for entry in dataclasses.fields(rule)]
-    assert len(names) > 20 or names == ["power", "unit", "held"]
+    of_a_few = {
+        "deep_drain_": ["power", "unit", "held"],
+        "downhill_": ["from_mm2", "road", "reach", "weak", "weak_mm", "edge_mm"],
+    }
+    assert names == of_a_few[prefix] if prefix in of_a_few else len(names) > 20
     for name in names:
         other = a_little_other(rule, name)
         moved = made(capillaries.parameters({prefix + name: other}))
@@ -707,20 +716,21 @@ def test_the_deeper_beds_have_a_calm_and_whole_lines_of_their_own() -> None:
         assert [rule.edge_calm_mm for rule in rules] == [0.31] * 3
 
 
-def test_with_the_numbers_that_switch_them_off_five_rules_are_asked_nothing(
+def test_with_the_numbers_that_switch_them_off_six_rules_are_asked_nothing(
     little: Little, capillary_eye: Eye, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Five rules have a number with which they are off: the bend at which a branch leaves its
+    """Six rules have a number with which they are off: the bend at which a branch leaves its
     vessel (``side_tree_bend_within``), the calm of the lines at the inner edge of their bed
     (``line_edge_calm``, and ``deep_line_edge_calm`` of the two deeper ones), the corners that
     vessels make at their branches (``side_tree_pull_um``), the lumens that whole lines have in
-    common (``line_lumen_along`` 0 and ``line_lumen_tie`` 1, and those of the deeper beds) and
-    the fine capillaries across gaps (``line_gap`` and ``deep_line_gap``; a ``line_gap_most``
-    above 0 does nothing then). With all of them so the little field
-    is built without a place being weighed as a bend, without a foot of a branch being looked
-    for, without a line being followed through a junction and without a gap being looked for, no
-    bed is told of a calm, and it is a network, another one than with the rules. Its courses
-    are, to the bit, those that the waviness of the tissue leaves.
+    common (``line_lumen_along`` 0 and ``line_lumen_tie`` 1, and those of the deeper beds), the
+    fine capillaries across gaps (``line_gap`` and ``deep_line_gap``; a ``line_gap_most``
+    above 0 does nothing then) and the ways of the deep bed (``downhill_from_mm2``). With all of
+    them so the little field is built without a place being weighed as a bend, without a foot of
+    a branch being looked for, without a line being followed through a junction, without a gap
+    being looked for and without a way being laid, no bed is told of a calm, and it is a
+    network, another one than with the rules. Its courses are, to the bit, those that the
+    waviness of the tissue leaves.
 
     That such a field is, to the last bit, the one that was built before there were these rules
     is held rule by rule, with numbers that no default moves and by pins that are older than the
@@ -732,6 +742,7 @@ def test_with_the_numbers_that_switch_them_off_five_rules_are_asked_nothing(
         **dict.fromkeys(("line_lumen_along", "deep_line_lumen_along"), 0.0),
         **dict.fromkeys(("line_lumen_tie", "deep_line_lumen_tie"), 1.0),
         **dict.fromkeys(("side_tree_pull_um", "line_gap", "deep_line_gap"), 0.0),
+        "downhill_from_mm2": 0.0,
     }
     assert capillaries.PARAMS["line_gap_most"] > 0.0
 
@@ -743,6 +754,8 @@ def test_with_the_numbers_that_switch_them_off_five_rules_are_asked_nothing(
     monkeypatch.setattr(capillaries, "_feet_of_branches", not_to_be_asked)
     monkeypatch.setattr(lines._Strands, "of", not_to_be_asked)
     monkeypatch.setattr(lines, "_across_the_gaps", not_to_be_asked)
+    monkeypatch.setattr(downhill, "towards_the_feet", not_to_be_asked)
+    monkeypatch.setattr(downhill, "streams", not_to_be_asked)
     monkeypatch.setattr(lines, "lay", noted(lines.lay, laid))
     plan = wiring.eye_plan(little.state, capillary_eye[1], {**LITTLE_PARAMS, **off})
     build = capillaries._built(little.state, capillary_eye[1], *LITTLE_FIELD, plan=plan)
@@ -2189,7 +2202,7 @@ def test_the_intermediate_bed_is_laid_in_lines_between_the_points_of_the_pathway
     assert little.asked["lay"][0]["thins"] is None
 
 
-def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Little) -> None:
+def test_the_deep_bed_is_laid_on_the_ways_to_the_crowns_of_its_feet(little: Little) -> None:
     """The places of the deep bed are the ends of the lines that left the intermediate bed, the
     feet of the collecting venules and the landings of the arterial pathways, the last two only
     where a line of the bed may stand: off the nerve head and outside the inner edge of its
@@ -2198,8 +2211,10 @@ def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Litt
     parameters make, where a line may stand and 0.01 mm outside that edge. They are told the
     feet of the other pathways of the eye, as far outside the box as one says what stands about
     a foot that is asked: twice ``crown_longest`` and ``crown_clear``. In a second call the
-    crowns of those of them are grown that say something of the direction of a line that is
-    saved: they come to the lines as vessels beyond the box, on which none stands.
+    crowns of those of them are grown that say something of a line that is saved, of its
+    direction or of the ways that lead to it: they come to the lines as vessels beyond the box,
+    each with the node before it, on which no line stands. Of the three beds the deep one alone
+    is given the numbers of its ways.
 
     The lines stand on the points, which say nothing of the direction of a line, and on the
     nodes of the crowns, which are veins: a foot is both. A node of a crown has the wall of its
@@ -2236,8 +2251,14 @@ def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Litt
     assert 0.1 < may.mean() < 0.9
     np.testing.assert_allclose(laid["outside"](x, y), outside, rtol=0, atol=1e-12)
     others = grown["others"]
-    # how far from what is saved the foot of a crown can lie that a line of it reads
-    reads = p["deep_line_sight"] + p["crown_longest"] + 6.5 * p["deep_line_smooth"]
+    # how far from what is saved the foot of a crown can lie that a line of it reads: by its
+    # direction, and by the ways that lead to it
+    ways = capillaries._way_rule(p)
+    assert [call["ways"] for call in little.asked["lay"]] == [None, None, ways]
+    of_the_direction = p["deep_line_sight"] + 6.5 * p["deep_line_smooth"]
+    of_the_ways = ways.reads(laid["rule"].cell)
+    assert of_the_ways > of_the_direction
+    reads = of_the_ways + p["crown_longest"]
     names_of_others, told = places.feet_of_others(
         *(build.plan, build.drawn, of_box, build.pathways, p),
         lambda px, py: outside_the_deep_lines(build, px, py) > 0.0,
@@ -2263,7 +2284,7 @@ def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Litt
     assert (grown_beyond["lumen"], grown_beyond["rule"]) == (grown["lumen"], grown["rule"])
     assert np.array_equal(grown_beyond["allowed"](x, y), may)
     made_beyond, beyond = grown_beyond["returned"], laid["beyond"]
-    for name in ("x", "y", "along_x", "along_y"):
+    for name in ("x", "y", "along_x", "along_y", "parent"):
         assert np.array_equal(getattr(beyond, name), getattr(made_beyond, name)), name
     assert np.array_equal(beyond.radius, 0.5 * made_beyond.lumen)
     assert (beyond.vtype == VEIN).all() and len(beyond.x) > 100
@@ -2305,14 +2326,16 @@ def test_the_deep_bed_is_laid_in_lines_about_the_crowns_of_its_feet(little: Litt
 
 
 def test_a_line_that_is_saved_reads_the_crowns_that_the_eye_has_there(little: Little) -> None:
-    """A line of the deep bed takes its direction from the nearest crown within
-    ``deep_line_sight``, smoothed with the directions about it over ``deep_line_smooth``. So
+    """A line of the deep bed that is no way takes its direction from the nearest crown within
+    ``deep_line_sight``, smoothed with the directions about it over ``deep_line_smooth``; and
+    whether a way is a line follows from the crowns to which the bed drains upstream of it. So
     what the lines of a field are told of crowns, those of its banks and those beyond its box,
-    has to be what the eye has: at every place as near to what is saved as 6.5 widths of that
+    has to be what the eye has. At every place as near to what is saved as 6.5 widths of that
     smoothing the nearest wall of a crown is the one that is the nearest of the crowns of all
-    feet of the eye, grown together. The halo of the little field is narrower than a line reads,
-    and without the crowns beyond its box the nearest wall is another at many of these
-    places."""
+    feet of the eye, grown together. And in every cell of the lattice of the lines from which a
+    way can bring enough into what is saved the bed drains as it does to all these crowns, in
+    the same direction. The halo of the little field is narrower than a line reads, and without
+    the crowns beyond its box both are otherwise at many of these places."""
     build, laid = little.build, little.asked["lay"][2]
     p, banks, beyond = build.params, laid["banks"], laid["beyond"]
     names, feet = places.feet_of_others(
@@ -2348,6 +2371,31 @@ def test_a_line_that_is_saved_reads_the_crowns_that_the_eye_has_there(little: Li
     truth = beyond_the_walls((of_the_eye.x, of_the_eye.y, 0.5 * of_the_eye.lumen))
     assert known == pytest.approx(truth, rel=0, abs=1e-12)
     assert (np.abs(beyond_the_walls(in_the_box) - truth) > 1e-6).mean() > 0.05
+
+    # the ways: what lies about the saved square as far as a way of enough cells is long, with
+    # as much again about it as the directions of these cells are smoothed over
+    side, enough = laid["rule"].cell, round(p["downhill_from_mm2"] / laid["rule"].cell ** 2)
+    along, about = math.sqrt(2.0) * side * enough, 0.3
+    low = [int(np.floor((v - along - about) / side)) for v in (x0, y0)]
+    high = [int(np.ceil((v + along + about) / side)) for v in (x1, y1)]
+    lattice = (side, tuple(low), tuple(j - i for i, j in zip(low, high)))
+    within = 2 * (slice(int(about / side), -int(about / side)),)
+
+    def draining_to(vessels: Any) -> tuple[np.ndarray, ...]:
+        """How the bed drains to some vessels, in the cells from which a way can come."""
+        nodes = (vessels.x, vessels.y, vessels.parent)
+        rule = capillaries._way_rule(p)
+        flow = downhill.towards_the_feet(*lattice, *nodes, laid["outside"], rule)
+        way = np.where(flow.runs, np.exp(1j * flow.angle), 0.0)
+        return way[within], flow.drains[within]
+
+    told = banks.and_those(beyond)
+    way, drains_there = draining_to(told.taken(told.vtype == VEIN))
+    way_of_the_eye, drains_in_the_eye = draining_to(of_the_eye)
+    assert min(way.shape) > 150 and np.abs(way - way_of_the_eye).max() < 1e-9
+    assert np.array_equal(drains_there, drains_in_the_eye)
+    in_the_box_alone, _ = draining_to(banks.taken(of_veins))
+    assert (np.abs(in_the_box_alone - way_of_the_eye) > 1e-6).mean() > 0.05
 
 
 def test_of_two_nodes_at_one_distance_a_capillary_between_beds_takes_the_smaller_x() -> None:
@@ -2862,6 +2910,7 @@ def like(name: str) -> str:
 OF_THE_BEDS = "of the capillary beds is"
 OF_THE_CROWN = "of the rule of the crowns of the deep bed is"
 OF_THE_DRAINAGE = "of the rule of the drainage of the deep bed is"
+OF_THE_WAYS = "of the rule of the ways of the deep bed is"
 A_REACH = 3 * 0.5 + bed_params.PARAMS["crown_clear"] + A_FOOT_BESIDE
 REFUSED: list[tuple[str, Any, str]] = [
     ("tree_piece", 0.018, f"'tree_piece' {OF_THE_BEDS} at most 0.017 mm where a field is"),
@@ -3026,6 +3075,34 @@ REFUSED: list[tuple[str, Any, str]] = [
     ("deep_drain_power", 1.1, f"'deep_drain_power' {OF_THE_DRAINAGE} a power from 0 to 1"),
     ("deep_drain_unit", 0.0, f"'deep_drain_unit' {OF_THE_DRAINAGE} above 0; got 0.0"),
     ("deep_drain_held", (1.6, 0.6), f"'deep_drain_held' {OF_THE_DRAINAGE} "),
+    (
+        "downhill_from_mm2",
+        0.0043,
+        f"'halo' {OF_THE_BEDS} 1.5 mm, and whether a line of the deep bed runs at a place "
+        "follows from the ways up to 1.516 mm from it ('downhill_from_mm2', 0.0043 mm^2)",
+    ),
+    ("downhill_from_mm2", 0.021, f"'downhill_from_mm2' {OF_THE_WAYS} at most 0.02 mm^2"),
+    (
+        "downhill_from_mm2",
+        1e-9,
+        f"'downhill_from_mm2' {OF_THE_WAYS} 0, or at least 8 cells of the lattice of the lines, "
+        "0.0002 mm^2; got 1e-09",
+    ),
+    ("downhill_road", 1.1, f"'downhill_road' {OF_THE_WAYS} a share from 0 to 1; got 1.1"),
+    ("downhill_reach", 0.0, f"'downhill_reach' {OF_THE_WAYS} above 0; got 0.0"),
+    ("downhill_weak", 3.1, f"'downhill_weak' {OF_THE_WAYS} at most 3 mm; got 3.1"),
+    ("downhill_weak_mm", (1.2, 0.3), f"'downhill_weak_mm' {OF_THE_WAYS} two finite numbers"),
+    (
+        "downhill_weak_mm",
+        (0.3, 101.0),
+        f"'downhill_weak_mm' {OF_THE_WAYS} two lengths of at most 100 mm; got (0.3, 101.0)",
+    ),
+    ("downhill_edge_mm", 0.0, f"'downhill_edge_mm' {OF_THE_WAYS} above 0; got 0.0"),
+    (
+        "downhill_edge_mm",
+        3.1,
+        f"'downhill_edge_mm' {OF_THE_WAYS} from 0.001 to 3 mm; got 3.1",
+    ),
     ("deep_line_lumen", 0.0, "'deep_line_lumen' of the rule of a bed in lines is above 0"),
     ("middle_line_lean", -1.0, "'middle_line_lean' of the rule of a bed in lines is 0 or"),
     (
@@ -3104,8 +3181,10 @@ def test_a_field_with_side_trees_refuses_what_nothing_can_be_built_with(
     inside its edge or more than 0.5 mm outside it, vessels of that bed that are narrower at
     the edge than elsewhere, two bounds of a lumen that are turned or 0, waves that are turned
     and a venule without a lumen; and every number that the rule of the drawn vessels, that of
-    the trees, that of the lines of a bed, that of the crowns or that of the drainage refuses,
-    with the names of the numbers of these rules given as those of their parameters. Without
+    the trees, that of the lines of a bed, that of the crowns, that of the ways or that of the
+    drainage refuses, with the names of the numbers of these rules given as those of their
+    parameters; and a line that begins where so much has come together that a halo does not
+    hold what lies upstream of it. Without
     side trees none of them is asked, and the same value is taken."""
     state, table = capillary_eye
     asked = {**WITH_SIDE_TREES, name: value}
@@ -3123,15 +3202,17 @@ def test_a_field_with_side_trees_refuses_what_nothing_can_be_built_with(
     assert capillaries.check_field(state, *SMALL_FIELD, {name: value}) > 0.0
 
 
-def test_a_halo_holds_what_a_corner_and_the_lumen_of_a_vessel_read(
+def test_a_halo_holds_what_a_corner_a_lumen_and_a_way_read(
     capillary_eye: Eye,
 ) -> None:
     """With small trees and small crowns a field may have a small halo, but none below three
     times ``side_tree_pull_mm`` and the beginning of a branch, 0.067 mm with the pieces of the
     defaults, below three times the distance over which the strands of a line share their
-    lumens, in whichever bed, or, where the vessels of the deep bed are wider for what drains
-    through them, below the 1.3 mm that this was seen to follow from. It is refused by its own
-    name, with the number that asks for more, and one that is just as wide is taken."""
+    lumens, in whichever bed, below the way of as many cells as have to drain through one for a
+    line to run there, from corner to corner, and the 0.3 mm over which directions are smoothed,
+    or, where the vessels of the deep bed are wider for what drains through them, below the 1.5
+    mm that this was seen to follow from. It is refused by its own name, with the number that
+    asks for more, and one that is just as wide is taken."""
     small = {
         **WITH_SIDE_TREES,
         **{name: value for name, value in LITTLE_PARAMS.items() if name != "margin"},
@@ -3146,7 +3227,12 @@ def test_a_halo_holds_what_a_corner_and_the_lumen_of_a_vessel_read(
             0.6,
             "'line_lumen_along' or 'deep_line_lumen_along'",
         ),
-        ({"deep_drain_power": 0.01}, 1.3, "drains through it ('deep_drain_power' 0.01)"),
+        (
+            {"downhill_from_mm2": 0.0016},
+            0.3 + math.sqrt(2.0) * 0.005 * 64,
+            "('downhill_from_mm2', 0.0016 mm^2)",
+        ),
+        ({"deep_drain_power": 0.01}, 1.5, "drains through it ('deep_drain_power' 0.01)"),
     ):
         asked = {**small, **changed}
         with pytest.raises(ValueError) as refused:
@@ -3194,9 +3280,10 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
     bounds of a lumen that are one number or that hold every vessel, no bend and no calm of the
     lines, lines that do not stray at all at the inner edge, branches that do not draw their
     vessel or as far as one may, lines whose strands have nothing in common or as much as may
-    be, and the defaults. The door of the parameters builds nothing and returns nothing: no
-    plan is made, no drawn vessel is cut, no forest and no crown is grown and no bed is laid
-    or grown."""
+    be, a deep bed without ways or with lines that begin as late as the halo allows, ways to
+    which all crowns are alike, and the defaults. The door of the parameters builds nothing and
+    returns nothing: no plan is made, no drawn vessel is cut, no forest and no crown is grown,
+    no way is looked for and no bed is laid or grown."""
     state, _ = capillary_eye
 
     def not_to_be_asked(*given: Any, **more: Any) -> None:
@@ -3208,6 +3295,7 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
         (fields, "drawn"),
         (side_trees, "grow"),
         (crowns, "grow"),
+        (downhill, "towards_the_feet"),
         (lines, "lay"),
         (beds, "grow_bed"),
     ):
@@ -3223,7 +3311,7 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
         {"tree_piece": LONGEST_DRAWN_PIECE},
         {"halo": farthest, **little_ones},
         {"halo": 1.0, "side_tree_farthest": 1.0, **little_ones},
-        {"halo": 1.3, "side_tree_farthest": 1.0, **even},
+        {"halo": 1.5, "side_tree_farthest": 1.0, **even},
         {"halo": of_crowns, "side_tree_farthest": of_crowns, **little_ones},
         {"middle_level_um": 0.0, "deep_edge_rough": 0.0, "deep_patch_sd": 0.0},
         {"deep_rim_wider": 0.0, "deep_drain_power": 0.0, "deep_sway_sd": 0.0},
@@ -3242,6 +3330,10 @@ def test_what_a_field_with_side_trees_takes_at_its_bounds(
         {"side_tree_pull_mm": 0.47},
         {"line_lumen_along": 0.0, "line_lumen_tie": 1.0},
         {"line_lumen_along": 0.5, "line_lumen_tie": 5.0, "deep_line_lumen_along": 0.5},
+        {"downhill_from_mm2": 0.0},
+        {"downhill_from_mm2": 0.0042},
+        {"downhill_road": 1.0, "downhill_weak": 0.0, "downhill_weak_mm": (0.5, 0.5)},
+        {"downhill_road": 0.0, "downhill_reach": 3.0, "downhill_weak": 3.0},
     ):
         asked = {**taken, **WITH_SIDE_TREES}
         assert capillaries.check_parameters(asked) is None
@@ -3476,23 +3568,23 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
 # ``test_retina_capillaries.py``. To be measured again, and said to be, when a rule or a
 # number of a field with side trees or of the beds is meant to change.
 THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
-    "whole": "74a86f168579f4cf88bb805f4e435850c07ea4ef33f839219a61bdac481641ba",
-    "nodes": 45369,
-    "pieces_by_role": [1311, 301, 2113, 6910, 503, 168, 0, 29948, 192, 0, 1123, 5093],
-    "length_by_bed_mm": [13.4221424, 165.486857, 79.7556404, 132.099179, 64.1364737],
+    "whole": "a0de805b254ec247e0307f8aab9f1d440976684986825824333f8157a76d4739",
+    "nodes": 44123,
+    "pieces_by_role": [1311, 301, 2113, 4370, 513, 168, 0, 32245, 192, 0, 1123, 3962],
+    "length_by_bed_mm": [13.4221424, 165.197793, 78.6347636, 125.532988, 51.5148391],
     "radius_by_role_um": [
         15.5378858,
         6.09518735,
         4.99596136,
-        4.055977,
-        3.55632967,
+        4.57036948,
+        3.54657119,
         3.57444615,
         0.0,
-        3.07954455,
+        3.09635238,
         3.48783961,
         0.0,
         3.22925049,
-        3.24358903,
+        3.23225017,
     ],
 }
 # ``sampled`` of that field: two pieces of every role, the places of their nodes to a
@@ -3504,20 +3596,20 @@ PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES = """
 +1.0733833390 -0.7687391978 +0.0186722632 +1.0659223144 -0.7653336046 +0.0185473428 0.0108700663579 1 1 1
 +0.4327300015 -1.3804377422 +0.0578583439 +0.4391264298 -1.3834890920 +0.0631221837 0.0043434836660 2 1 1
 +0.8205223034 -0.1193085799 +0.0480275907 +0.8277565608 -0.1168018052 +0.0482200773 0.0034811997330 2 1 1
-+0.4380503860 -0.8987275296 +0.1479898743 +0.4386693923 -0.8882432024 +0.1470330981 0.0031042685360 3 3 2
-+1.1771304055 +0.0683659287 +0.1557360439 +1.1854434442 +0.0712182302 +0.1563690768 0.0037117495897 3 3 2
-+0.5511332524 -1.2921230096 +0.0871709481 +0.5523143313 -1.2914631890 +0.0759385788 0.0042547996737 4 4 1
-+1.0359787267 -0.7472391029 +0.0528424484 +1.0368827265 -0.7462903759 +0.0644609732 0.0042547996737 4 4 1
++0.3993513382 -0.1185895525 +0.0060382976 +0.4052880267 -0.1222820200 +0.0062257245 0.0040875997330 3 1 2
++1.1893807697 +0.0845220512 +0.0678472275 +1.1898820464 +0.0775291691 +0.0742685269 0.0041218886237 3 1 2
++0.5458819770 +0.4072769713 +0.0266819734 +0.5475920687 +0.4089529404 +0.0149125765 0.0042547996737 4 4 1
++1.0327720888 -0.7494692652 +0.0179868740 +1.0338822471 -0.7487730204 +0.0296053988 0.0042547996737 4 4 1
 +0.7342502746 +0.5386113314 +0.0476673271 +0.7358151910 +0.5377251738 +0.0591417859 0.0033844997404 5 4 2
 +1.2740648536 +0.5949542254 +0.1326999638 +1.2749311616 +0.5932339534 +0.1203874768 0.0033844997404 5 4 2
-+0.4760121655 -0.7848341560 +0.0650958227 +0.4873919499 -0.7873755452 +0.0637622132 0.0028915659186 7 1 3
-+1.1754112922 -0.6503857415 +0.1544975682 +1.1856786727 -0.6479307934 +0.1546582012 0.0029758746612 7 3 3
++0.5016386395 -0.7253575453 +0.0285613560 +0.5036648106 -0.7172842823 +0.0255937778 0.0037941693682 7 1 3
++1.1821725740 -0.0097551595 +0.1549202248 +1.1824128763 -0.0194498010 +0.1547756205 0.0015000000000 7 3 3
 -0.0294494060 +0.3795617148 +0.0115954138 -0.0199278654 +0.3839143858 +0.0137905801 0.0040494493842 8 1 3
 +0.2362642048 +0.2800061608 +0.0064588652 +0.2446757441 +0.2750398005 +0.0063823329 0.0032377941590 8 1 3
 +1.2466443087 +0.7109493807 +0.0100000000 +1.2575962511 +0.7105871576 +0.0100000000 0.0030245310365 10 0 3
 +1.5369302940 -1.4058728609 +0.0199441330 +1.5507263931 -1.4017320942 +0.0199790017 0.0030590497421 10 0 3
-+0.6544019138 +0.5741904502 +0.0682026793 +0.6544019138 +0.5741904502 +0.0800709330 0.0034324090760 11 4 3
-+1.2242277665 +0.4530658185 +0.0987625879 +1.2242277665 +0.4530658185 +0.1103888513 0.0032190259632 11 4 3
++0.6098608122 +0.2183733730 +0.1042140180 +0.6112120478 +0.2203267108 +0.0959720600 0.0030074107342 11 4 3
++1.2059323077 +0.2154959072 +0.1410387106 +1.2059323077 +0.2154959072 +0.1499152273 0.0035003091938 11 4 3
 """
 
 

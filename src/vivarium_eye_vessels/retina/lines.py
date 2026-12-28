@@ -2,9 +2,10 @@
 them.
 
 The lines of such a bed keep the direction of the tissue, lie at an even distance from each
-other and stand on the vessels beside them like the barbs of a feather. :func:`lay` makes
-one bed in a plane and returns it as a ``beds.Bed``, as the growth of a bed does, so that
-whatever reads a grown bed reads this one.
+other and stand on the vessels beside them like the barbs of a feather. In a bed that drains
+at points they can run to these points instead, one joining another on the way. :func:`lay`
+makes one bed in a plane and returns it as a ``beds.Bed``, as the growth of a bed does, so
+that whatever reads a grown bed reads this one.
 
     bed = lay(key, 1, box, length, depth, stands, banks, places, lumen, rule)
 
@@ -13,8 +14,8 @@ The module knows nothing of the retina. It is told the vessels on which the line
 crowns of the collecting venules and the places at which a vessel comes to the bed); by
 functions of the place how much vessel is asked for, how deep the bed lies, where a line may
 stand, how far outside its inner edge a place lies and where a bed below stands; and the
-numbers of the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds`` and
-``doors`` alone.
+numbers of the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds``,
+``downhill`` and ``doors`` alone.
 
 A bed is made in this order:
 
@@ -30,6 +31,13 @@ A bed is made in this order:
    middle of a ridge is a line. Where the ways spread, lines split; where they run together,
    lines end. The filter knows nothing of the vessels: the lines run into them and are cut
    a little outside their walls.
+   A bed that is given the numbers of its ways (``ways`` of :func:`lay`) has other lines
+   wherever a branch of one of its veins lies within their reach. Its directions are those in
+   which it drains to the feet of these veins, whatever step 1 says there; the noise is
+   filtered along them by the same number (``steer``) beside a wall or the inner edge as
+   anywhere; and a line runs where enough of the bed drains through a cell
+   (:mod:`~vivarium_eye_vessels.retina.downhill`). Such lines keep to the ridges, but no
+   ridge is a line by itself, and they join on their way to a foot and do not split.
 3. *Feet.* A line that was cut at a wall stands on that vessel, at the node of its axis at
    whose wall it was cut. A wide artery can keep a zone beside it free of lines
    (``Banks.free``): a line that comes to that zone ends there, in the open.
@@ -55,15 +63,16 @@ A bed is made in this order:
    the inner edge, near which they lie farther apart. Beside a crowd of branches, which
    bring much of what is asked, the lines lie far apart; so one counts as well whose radius
    is above a length (``gap_most``) and above that share of the distance that the lines
-   would have if they brought all that is asked. A gap in the zone that an artery keeps free stays open, and so
-   does one where lines are left out because less is asked for than they hold at their
-   greatest distance, and one near the inner edge (``gap_outside``), where the dark between
-   the lines along it belongs to the look of the place, unless its radius is above a length
-   of its own (``gap_edge``). The capillary runs through the middle of the gap, from a node
-   beside it to one on the other side, with a bow and a swing of its own, and crosses nothing
-   that stands. Its ends are nodes on which something of the bed stood before its gaps were
-   crossed, or that a capillary across another gap brought; where a gap has no two of them,
-   as one that lies between branches alone, it can end on a bare vessel too.
+   would have if they brought all that is asked. A gap in the zone that an artery keeps free
+   stays open, and so does one where lines are left out because less is asked for than they
+   hold at their greatest distance, and one near the inner edge (``gap_outside``), where the
+   dark between the lines along it belongs to the look of the place, unless its radius is
+   above a length of its own (``gap_edge``). The capillary runs through the middle of the
+   gap, from a node beside it to one on the other side, with a bow and a swing of its own,
+   and crosses nothing that stands. Its ends are nodes on which something of the bed stood
+   before its gaps were crossed, or that a capillary across another gap brought; where a gap
+   has no two of them, as one that lies between branches alone, it can end on a bare vessel
+   too.
    The gaps that are left, those on the two sides of such a capillary among them, are looked
    at again a few times. A fine capillary has a lumen of its own, and the lumens of the
    lines are what they are without it.
@@ -83,9 +92,11 @@ places, and the lines stand in the order of the cells. What a place holds follow
 the banks within ``sight``, from the directions about it, which the diffusion smooths
 over ``smooth``, from the filtered noise within 0.24 mm, from the lines that are joined
 to those about it, as far as they run, and from the gaps about it, each of which can
-follow from what crosses the one beside it. How much room that is together is measured
-on fields and is not proven. A vessel that says a direction and that the box does not
-hold can be told beside the banks (``beyond`` of :func:`lay`).
+follow from what crosses the one beside it; and in a bed that drains by ways from the
+crowns of veins within ``downhill.Rule.reads``, each as a whole, and from the filtered
+noise within ``upstream``, which reads 0.24 mm more. How much room that is together is
+measured on fields and is not proven. A vessel that says a direction and that the box does
+not hold can be told beside the banks (``beyond`` of :func:`lay`).
 
 **The last digit.** The pattern computes with Fourier transforms, exponentials, logarithms
 and arc tangents, whose last digits can differ between numerical libraries and processors. A
@@ -113,7 +124,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from skimage.morphology import skeletonize
 
-from vivarium_eye_vessels.retina import beds, tissue
+from vivarium_eye_vessels.retina import beds, downhill, tissue
 from vivarium_eye_vessels.retina.doors import Door, as_float
 from vivarium_eye_vessels.retina.tissue import Box
 
@@ -218,10 +229,10 @@ class Rule:
     ``direction_sd_deg`` from 0.1 to 180); directions that are not from 1 to 64; a line that
     keeps so closely to its direction that none of the filters answers it; gaps that are
     crossed from less than 0.4 of the distance of the lines on, or from a radius of less than
-    0.01 mm on; a smoothing of more than 10,000 steps of diffusion; more than 1,000 rounds of easing; ends or ties that reach
-    farther than 0.5 mm, and lumens that are shared over more than that along a line; ties of
-    more than five times the lumen of a line; and lines that leave the plane more than once in
-    a cell of their length.
+    0.01 mm on; a smoothing of more than 10,000 steps of diffusion; more than 1,000 rounds of
+    easing; ends or ties that reach farther than 0.5 mm, and lumens that are shared over more
+    than that along a line; ties of more than five times the lumen of a line; and lines that
+    leave the plane more than once in a cell of their length.
     """
 
     cell: float = 0.005  # a cell of the lattice on which lines are found
@@ -862,13 +873,17 @@ def _angles(
     fine: _Lattice,
     outside: Field | None,
     edge: _Edge | None,
+    flow: downhill.Flow | None,
     rule: Rule,
 ) -> np.ndarray:
     """The angle of the lines in the cells of the fine lattice (radians, from +x towards
-    +y): that of the directions, and what they stray from it over a long way and over a short
-    one. Of both strayings the share ``edge_calm`` is missing at the inner edge, and less of
-    them outside it, by a bell of ``edge_calm_mm``."""
+    +y): that of the directions, or of the way on which the bed drains where it has one, and
+    what they stray from it over a long way and over a short one. Of both strayings the share
+    ``edge_calm`` is missing at the inner edge, and less of them outside it, by a bell of
+    ``edge_calm_mm``."""
     angle = _on_the_fine(_directions(key, guides, coarse, outside, rule), coarse, fine)
+    if flow is not None:
+        angle = np.where(flow.runs, flow.angle, angle)
     strays = np.ones(fine.shape)
     if edge is not None and rule.edge_calm > 0.0:
         beyond = np.maximum(edge.outside, 0.0) / rule.edge_calm_mm
@@ -1586,20 +1601,32 @@ def _found_lines(
     outside: Field | None,
     whole: Field | None,
     rule: Rule,
+    veins: Banks | None,
+    ways: downhill.Rule | None,
 ) -> tuple[_Lines, _Ground]:
     """The lines of a bed as they are found on its lattice, cut before the vessels:
-    directions, distances, filtered noise, ridges and their middles. With them the ground on
-    which they were found."""
-    edge = _edge_of(outside, fine, rule)
-    angle = _angles(key, guides, coarse, fine, outside, edge, rule)
+    directions, distances, filtered noise, ridges and their middles. Where the bed drains to
+    ``veins`` by the numbers ``ways``, a line is a way through which enough of it drains. With
+    the lines the ground on which they were found."""
+    edge, flow = _edge_of(outside, fine, rule), None
+    if veins is not None and ways is not None:
+        at = (fine.side, (fine.i0, fine.j0), fine.shape, veins.x, veins.y, veins.parent)
+        flow = downhill.towards_the_feet(*at, outside, ways)
+    angle = _angles(key, guides, coarse, fine, outside, edge, flow, rule)
     between = _distances(key, fine, length, edge, rule)
     beyond, _ = walls.nearest(*fine.centres(), 4 * rule.steer_wall_mm)
     steer = _steering(key, fine, beyond, edge, rule)
+    if flow is not None:
+        steer = np.where(flow.runs, rule.steer, steer)
     height = _heights(key, fine, angle, between, steer, rule)
     allowed = stands(*fine.centres())
     if edge is not None:
         allowed = allowed & (edge.outside > 0.0)
-    line = skeletonize((height > rule.level) & allowed)
+    line = (height > rule.level) & allowed
+    if flow is not None and ways is not None:
+        way = downhill.streams(flow, angle, height, allowed, fine.side, ways)
+        line = np.where(flow.drains, way, line)
+    line = skeletonize(line)
     open_, stands_on = _cut_before_the_vessels(key, line, fine, banks, walls, rule)
     far_in = np.full(fine.shape, np.inf) if edge is None else edge.outside
     usual = between if edge is None else _distances(key, fine, length, None, rule)
@@ -2568,6 +2595,7 @@ def lay(
     thins: Field | None = None,
     beyond: Banks | None = None,
     whole: Field | None = None,
+    ways: downhill.Rule | None = None,
 ) -> beds.Bed:
     """Lay the bed ``bed`` of an eye in lines.
 
@@ -2594,7 +2622,14 @@ def lay(
     lines in it take their directions. ``whole(x, y)`` is what the bed is asked for with all
     that its branches bring, of which ``length`` is what they leave to the lines: a gap wider
     than ``gap_most`` stays open where the bed as a whole is asked for so little that it is
-    none. Without it every such gap is crossed.
+    none. Without it every such gap is crossed. ``ways`` are the numbers by which the bed drains
+    to the veins among its banks and those ``beyond``, each to the root that its ``parent``
+    leads to: with them a line is a way through which enough of the bed drains, wherever a node
+    of such a vein lies within their ``reach``. There the directions come from the ways, and
+    nothing is read of what the rule has for them (``sight``, ``way_lumen``, ``lean``,
+    ``smooth``, ``around``, ``edge_mm`` and their like), nor of its ``level`` and of what makes
+    the steering another beside a wall, at the edge or from place to place. Elsewhere, and
+    everywhere without them or with a ``from_mm2`` of 0, a line is the middle of a ridge.
 
     ``banks`` are the vessels on which the lines stand, and ``places`` the same nodes as the
     places of the bed: one for each bank, in their order. Of the places are read ``what`` a
@@ -2639,6 +2674,13 @@ def lay(
             "The vessels beyond the box of a bed in lines are a lines.Banks, or None; got "
             f"{type(beyond).__name__}."
         )
+    if ways is not None and not isinstance(ways, downhill.Rule):
+        raise ValueError(
+            "The ways on which a bed in lines drains are a downhill.Rule, or None; got "
+            f"{type(ways).__name__}."
+        )
+    if ways is not None:
+        ways.check_cells(float(rule.cell))
     if not 0.0 < as_float(lumen) < math.inf:
         raise ValueError(
             "The capillary lumen of an eye is one finite number above 0 mm; got "
@@ -2657,12 +2699,25 @@ def lay(
     bed_key = tissue.hash_u64(key, tissue.STREAMS["bed"], bed)
     with np.errstate(all="ignore"):
         walls = _Walls(banks, np.ones(len(banks.x), dtype=bool))
-        guides = banks if beyond is None else banks.and_those(beyond)
-        guides = guides.taken(
-            (guides.vtype > 0) & (guides.radius >= 0.5 * lumen * rule.way_lumen)
+        known = banks if beyond is None else banks.and_those(beyond)
+        guides = known.taken(
+            (known.vtype > 0) & (known.radius >= 0.5 * lumen * rule.way_lumen)
         )
+        drains = ways is not None and ways.from_mm2 > 0.0
         lines, ground = _found_lines(
-            bed_key, coarse, fine, length, stands, banks, walls, guides, outside, whole, rule
+            bed_key,
+            coarse,
+            fine,
+            length,
+            stands,
+            banks,
+            walls,
+            guides,
+            outside,
+            whole,
+            rule,
+            known.taken(known.vtype == VEIN) if drains else None,
+            ways,
         )
         _without_the_short(lines, rule.shortest)
         too_close = _too_close(bed_key, lines, length, thins, rule)

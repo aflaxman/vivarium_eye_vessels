@@ -1842,9 +1842,9 @@ STATISTICS = {
         "eyes the distance by the 500 numbers is 0.87 of those spreads, where the numbers that "
         "this preset had before give 1.13 on the same scans. Those numbers and the deep bed of "
         "before gave 0.81 together, and readers, AI vision models, called none of 24 of their "
-        "pictures real and 7 of 24 of those of now, where both lay beside published ones "
-        "(docs/validation.md, 7.9): the distance chooses the camera of a bed and does not say "
-        "how real a picture looks."
+        "pictures real and 7 of 24 of those of this camera with the deep bed of 27 December, "
+        "where both lay beside published ones (docs/validation.md, 7.9): the distance chooses "
+        "the camera of a bed and does not say how real a picture looks."
     ),
 }
 # What stands behind every entry that speaks of the nine eyes of those experiments, and behind
@@ -1948,12 +1948,12 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
             "deep one begins have entries of their own."
         )
     assert held["slabs.deep.bottom"] == held["slabs.all.bottom"] == ("ZEISS_OPL", 0.0)
-    # the drift hides nearly two thirds of the breaks that the events leave without it, and the
-    # entry has what the line detector finds with it and without it
+    # the drift hides seven tenths of the breaks that the events leave without it, and the entry
+    # has what the line detector finds with it and without it
     of_the_events = entries["motion.event_rate"]
     assert "breaks per picture along rows: 0.365 found against 0.58" in of_the_events
     found = re.search(
-        r"Under the drift of this preset the line detector finds a good third of these breaks: "
+        r"Under the drift of this preset the line detector finds three in ten of these breaks: "
         r".* side trees .* with 48 events in all\) ([\d.]+) breaks per picture along rows, "
         r"where the same events without the drift give ([\d.]+) and the drift without them "
         r"none\.",
@@ -1961,7 +1961,7 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
     )
     assert found
     under_the_drift, without_it = (float(number) for number in found.groups())
-    assert 1 / 3 < under_the_drift / without_it < 0.4 and under_the_drift < 0.58
+    assert 0.27 < under_the_drift / without_it < 0.33 and under_the_drift < 0.58
     model = " ".join((REPOSITORY / "docs" / "model.md").read_text(encoding="utf-8").split())
     of_the_document = re.search(
         r"with 48 events in all: \d+ breaks, ([\d.]+) a picture, with the drift; \d+, "
@@ -2451,7 +2451,7 @@ def test_what_the_matched_preset_says_of_readers_and_of_dark_scans_is_in_the_doc
 ):
     """What the preset must not be taken to claim names how often readers called its scans and
     published pictures real, in either slab: the numbers of the last test of each in the table
-    of docs/validation.md, 7.9, which is of the package as it is. And the greys of two scans
+    of docs/validation.md, 7.9, which is of the package as it is and of eyes of its own. And the greys of two scans
     that were too dark, beside those of the published pictures, which the entry of its least
     gain has, stand in docs/model.md, 13.6."""
     documents = {
@@ -2469,12 +2469,14 @@ def test_what_the_matched_preset_says_of_readers_and_of_dark_scans_is_in_the_doc
         line,
     )
     of_the_table = re.findall(
-        r"\| (superficial|deep) \| scans as the package draws them[^|]*\| the nine of the tables "
+        r"\| (superficial|deep) \| scans as the package draws them([^|]*)\| ([^|]+) "
         r"\| (\d+) of 32 \| (\d+) of 32 \|",
         documents["validation.md"],
     )
-    assert said and [slab for slab, *_ in of_the_table] == ["superficial", "deep"]
-    of_the_model, published = zip(*(called for _, *called in of_the_table))
+    last = of_the_table[-2:]
+    assert said and [slab for slab, *_ in last] == ["superficial", "deep"]
+    assert all("of now" in what and "(400 to 431)" in eyes for _, what, eyes, *_ in last)
+    of_the_model, published = zip(*(row[-2:] for row in last))
     assert said.groups() == (*of_the_model, *published)
 
     entry = presets.RANDOMISER_EVIDENCE["plex_3mm_matched"]["display_gain_least"]
@@ -2856,15 +2858,16 @@ def test_what_is_said_of_the_preset_of_the_exports_follows_from_its_table() -> N
     slabs both spreads are known and what the one is over the other in the median, which the
     evidence of the spreads says; the greatest and the least of these quotients that the text
     names; how much of the dark ground closed cells hold, which the preset does not claim to be
-    like a real picture; and which rows are not near by the rule of 7.1, two robust standard
-    deviations or a tenth of the real median. The rows are those that 7.8 has."""
+    like a real picture; which rows are not near by the rule of 7.1, two robust standard
+    deviations or a tenth of the real median, on the eyes of the fit and on the twelve others;
+    and which are near by little. The rows are those that 7.8 has."""
     rows = the_rows_of_the_exports()
     assert len(rows) == 141 and all(len(numbers) == 5 for _, _, numbers in rows)
     single = [row for row in rows if row[1] != "whole retina" and row[2][4] > 0]
     quotients = {(name, slab): of[3] / of[4] for name, slab, of in single}
     assert len(single) == len(quotients) == 81
     in_the_median = round(sorted(quotients.values())[40], 2)
-    assert in_the_median == 0.94
+    assert in_the_median == 0.92
     for number in ("display_gain_sd", "speckle_sd"):
         entry = {**EVIDENCE[THE_EXPORT], **presets.RANDOMISER_EVIDENCE[THE_EXPORT]}[number]
         assert (
@@ -2881,11 +2884,18 @@ def test_what_is_said_of_the_preset_of_the_exports_follows_from_its_table() -> N
         ),
         ("gap_distance_p90_um", "and {:.1f} times at the 90th percentile"),
         ("grey_p25", "the 25th percentile of its grey {:.1f} times"),
-        ("ridge_brightness_rel", "the brightness of its ridges varies {:.1f} times as much"),
+        (
+            "ridge_brightness_rel",
+            "the brightness of its ridges varies {:.1f} times as much, and so does the width of "
+            "the superficial ones",
+        ),
     ):
         assert words.format(quotients[name, "deep"]) in said, name
     assert max(quotients, key=quotients.__getitem__) == ("gap_distance_p90_um", "deep")
-    assert min(quotients, key=quotients.__getitem__) == ("ridge_brightness_rel", "deep")
+    least_of_them = ("ridge_fwhm_um", "superficial")
+    assert min(quotients, key=quotients.__getitem__) == least_of_them
+    of_the_two = (quotients[least_of_them], quotients["ridge_brightness_rel", "deep"])
+    assert len({f"{quotient:.1f}" for quotient in of_the_two}) == 1
 
     (closed,) = [
         of for name, slab, of in rows if (name, slab) == ("closed_share", "superficial")
@@ -2897,34 +2907,153 @@ def test_what_is_said_of_the_preset_of_the_exports_follows_from_its_table() -> N
         line,
     )
     assert shares
-    of_the_fit, of_others, real, least, most = (int(share) for share in shares.groups())
-    assert (of_the_fit, of_others) == (round(100 * closed[0]), round(100 * closed[1]))
+    fewer, more, real, least, most = (int(share) for share in shares.groups())
+    assert [fewer, more] == sorted(round(100 * share) for share in closed[:2])
     assert real == round(100 * closed[2])
+    assert f"At equal length of line {fewer} to {more} % of its dark ground lies in" in said
     assert "The five published superficial pictures have 1, 2, 3, 4 and 8 %" in said
     assert (least, most) == (1, 8)
 
-    def is_near(value: float, real: float, spread: float) -> bool:
-        return abs(value - real) <= max(0.1 * abs(real), 2.0 * spread)
-
-    not_near = [
-        (name, slab)
-        for name, slab, (of_the_fit, _, real, _, spread) in rows
-        if not math.isnan(spread) and not is_near(of_the_fit, real, spread)
+    # the two columns of the model: the eyes of the fit, and the twelve others
+    of_both = {}
+    for column in (0, 1):
+        distances = {
+            (name, slab): (abs(of[column] - of[2]) / of[4], abs(of[column] - of[2]) / of[2])
+            for name, slab, of in rows
+            if not math.isnan(of[4]) and of[2] != 0.0
+        }
+        # a median of 0 has no tenth: the one such row whose spread is known and not alike
+        distances["zone_black_share", "whole retina"] = (
+            next(
+                of[column] / of[4]
+                for name, slab, of in rows
+                if (name, slab) == ("zone_black_share", "whole retina")
+            ),
+            math.inf,
+        )
+        of_both[column] = distances
+    far = [
+        {
+            row
+            for row, (spreads, share) in of_both[column].items()
+            if min(spreads / 2, share * 10) > 1
+        }
+        for column in (0, 1)
     ]
-    assert sorted(not_near) == [
+    closed_cells, black = ("closed_share", "superficial"), (
+        "zone_black_share",
+        "whole retina",
+    )
+    assert far[0] == {closed_cells, black}
+    assert far[1] == {
+        closed_cells,
+        ("closed_share", "whole retina"),
+        black,
+        ("ends_per_mm", "whole retina"),
+        ("spectrum_band_0_2", "whole retina"),
+        ("spectrum_band_10_12.5", "whole retina"),
+        ("spectrum_band_12.5_15", "whole retina"),
+        ("largest_piece_share", "deep"),
+        ("zone_area_mm2", "superficial"),
+        ("zone_area_mm2", "whole retina"),
+        ("gap_distance_p90_um", "deep"),
+    }
+    by_little = {
+        row: spreads
+        for row, (spreads, share) in of_both[0].items()
+        if share > 0.1 and 1.75 < spreads <= 2.0
+    }
+    assert set(by_little) == {
         ("density", "whole retina"),
         ("grey_mean_rel", "whole retina"),
-        ("pair_correlation", "deep"),
-        ("zone_black_share", "whole retina"),
-    ]
-    assert "At the border, as in 7.8, is the mean grey of the whole retina over V" in said
-    # the closed cells are near on the eyes of the fit alone, by the spread of the real scans
-    assert is_near(closed[0], closed[2], closed[4]) and not is_near(
-        closed[1], closed[2], closed[4]
-    )
+        ("ridge_brightness_rel", "whole retina"),
+        ("ring_black_share", "superficial"),
+    }
     assert (
-        "0.128 of the dark ground for 0.073, are near by the wide spread of the real" in said
+        f"Four rows are near by little, {min(by_little.values()):.1f} to "
+        f"{max(by_little.values()):.1f} standard deviations off" in said
     )
+    # and the numbers of the text are those of the table
+    table = {(name, slab): of for name, slab, of in rows}
+    for words, *of_the_table in (
+        (
+            "Closed cells hold {:.3f} of the dark ground of the superficial slab, for {:.3f} in",
+            (*closed_cells, 0),
+            (*closed_cells, 2),
+        ),
+        (
+            "In the slab of the whole retina {:.3f} of the background of the dark middle is",
+            (*black, 0),
+        ),
+        (
+            "is vessel by the fixed rule ({:.3f} for {:.3f})",
+            ("density", "whole retina", 0),
+            ("density", "whole retina", 2),
+        ),
+        (
+            "its mean grey over V ({:.3f} for {:.3f})",
+            ("grey_mean_rel", "whole retina", 0),
+            ("grey_mean_rel", "whole retina", 2),
+        ),
+        (
+            "capillary ridges over V ({:.2f} for {:.2f})",
+            ("ridge_brightness_rel", "whole retina", 0),
+            ("ridge_brightness_rel", "whole retina", 2),
+        ),
+        (
+            "the ring about the dark middle ({:.3f} for {:.3f})",
+            ("ring_black_share", "superficial", 0),
+            ("ring_black_share", "superficial", 2),
+        ),
+        (
+            "On the twelve other eyes closed cells hold {:.3f} of the dark ground of the "
+            "superficial picture and {:.3f} of that of the whole retina, for {:.3f} and {:.3f}",
+            (*closed_cells, 1),
+            ("closed_share", "whole retina", 1),
+            (*closed_cells, 2),
+            ("closed_share", "whole retina", 2),
+        ),
+        (
+            "the lines have fewer free ends, {:.1f} a mm for {:.1f}",
+            ("ends_per_mm", "whole retina", 1),
+            ("ends_per_mm", "whole retina", 2),
+        ),
+        (
+            "{:.3f} of it below 2 cycles per mm, for {:.3f}",
+            ("spectrum_band_0_2", "whole retina", 1),
+            ("spectrum_band_0_2", "whole retina", 2),
+        ),
+        (
+            "{:.3f} and {:.3f} in the bands from 10 and from 12.5 cycles, for {:.3f} and {:.3f}",
+            ("spectrum_band_10_12.5", "whole retina", 1),
+            ("spectrum_band_12.5_15", "whole retina", 1),
+            ("spectrum_band_10_12.5", "whole retina", 2),
+            ("spectrum_band_12.5_15", "whole retina", 2),
+        ),
+        (
+            "the largest connected piece has {:.3f} of the length of the lines, for {:.3f}",
+            ("largest_piece_share", "deep", 1),
+            ("largest_piece_share", "deep", 2),
+        ),
+        (
+            "its area, {:.2f} mm2 for {:.2f}",
+            ("zone_area_mm2", "superficial", 1),
+            ("zone_area_mm2", "superficial", 2),
+        ),
+        (
+            "{:.0f} um for {:.0f} in the deep slab and {:.0f} for {:.0f} in the superficial one",
+            ("gap_distance_p90_um", "deep", 1),
+            ("gap_distance_p90_um", "deep", 2),
+            ("gap_distance_p90_um", "superficial", 1),
+            ("gap_distance_p90_um", "superficial", 2),
+        ),
+    ):
+        numbers = [table[name, slab][column] for name, slab, column in of_the_table]
+        assert words.format(*numbers) in said, words
+    assert table["zone_black_share", "whole retina"][0] == pytest.approx(
+        table["zone_black_share", "whole retina"][1], abs=0.002
+    )
+    assert "as much of the dark middle is black as on the eyes of the fit" in said
 
 
 def test_what_two_slabs_show_is_the_same_in_the_module_and_in_the_document() -> None:

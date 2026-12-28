@@ -431,15 +431,14 @@ PARAMS: dict[str, Any] = dict(
     collecting_from_terminal=0.26,
     # --- side trees: the drawn vessels under them -----------------------------------------
     # side_tree_*, line_*, middle_*, crown_*, deep_line_*, deep_edge_*, deep_rim_*,
-    # deep_sway_*, deep_drain_* and *_patch_*: the numbers of a field with side trees, none of
-    # which is read while the switch is 0. While it is 1 the three beds are laid in lines: no
-    # arm (arms_*), no v3 and no bridges_edge is read, and of the rules of a tip three alone.
-    # least_length says where a deeper bed stands; step is the distance of the nodes of the
-    # terminal ring and enters the chance by which the capillaries between beds are chosen;
-    # and ring_depth says whether a halo is
-    # wide enough for a field beside the fovea. a1 and v1 are read as in every field: they are
-    # the lumens of the ties of bare terminals and of the ends of the capillaries of the nerve
-    # fibre layer that stand on a drawn vessel.
+    # deep_sway_*, deep_drain_*, downhill_* and *_patch_*: the numbers of a field with side
+    # trees, none of which is read while the switch is 0. While it is 1 the three beds are laid
+    # in lines: no arm (arms_*), no v3 and no bridges_edge is read, and of the rules of a tip
+    # three alone. least_length says where a deeper bed stands; step is the distance of the
+    # nodes of the terminal ring and enters the chance by which the capillaries between beds are
+    # chosen; and ring_depth says whether a halo is wide enough for a field beside the fovea. a1
+    # and v1 are read as in every field: they are the lumens of the ties of bare terminals and
+    # of the ends of the capillaries of the nerve fibre layer that stand on a drawn vessel.
     #
     # a switch: 1 builds a field with the side trees of its eye, branches of the drawn vessels
     # down to capillaries that are grown once for the eye, lays the capillaries of the
@@ -771,7 +770,7 @@ PARAMS: dict[str, Any] = dict(
     # the lines that lie more than 0.5 mm outside the dark middle and 70 to 260 um from the
     # nearest vessel that is 1.75 times as bright as the mean, the mean of cos 2a is 0.05 to
     # 0.07 with a the angle from the circle about the fovea, and 0.03 to 0.06 with a that from
-    # the way across. In nine pictures of the model it is 0.04 to 0.08 and 0.03 to 0.05
+    # the way across. In nine pictures of the model it is 0.03 to 0.06 and 0.02 to 0.05
     # (docs/validation.md, section 7.9). With a weight of 1.5 that faded over 2 mm, and
     # directions that strayed by 26 and 20 degrees, few lines ran across: 0.02
     line_around=1.24,
@@ -919,8 +918,18 @@ PARAMS: dict[str, Any] = dict(
     # deep one, and what a deep slab holds of it there would lie in short pieces inside the
     # rim of the dark middle, of which published pictures have few
     middle_edge_farther=0.13,
-    # the deep bed: the distance between lines, times the mm of vessel per mm^2 that the bed
-    # is asked for, and standard deviation of its logarithm from place to place
+    # the lines of the deep bed, and those of the intermediate one where it has no number of its
+    # own above. Where the deep bed drains on ways (downhill_*, below), as it does wherever a
+    # branch of a crown lies within their reach, its lines take their course from these. Then
+    # deep_line_level, _steer_wall, _steer_uneven, _way_lumen, _sight, _lean, _smooth, _around
+    # and _around_mm say nothing of it. They are read for the intermediate bed, but for _lean, of
+    # which that bed has a number of its own, and all of them for the deep one with a
+    # downhill_from_mm2 of 0.
+    #
+    # the distance between lines, times the mm of vessel per mm^2 that the bed is asked for,
+    # and standard deviation of its logarithm from place to place. For the deep bed that is the
+    # distance in the noise by which its ways go, and from which its gaps are measured; how far
+    # its lines lie apart follows from downhill_from_mm2 as well
     deep_line_amount=0.92,
     deep_line_uneven=0.12,
     # mm: the distance between lines at the inner edge of the bed, and mm outside the edge
@@ -933,7 +942,7 @@ PARAMS: dict[str, Any] = dict(
     deep_line_level=0.376,
     # how closely a line keeps to the direction of its place, and relative: by so much more
     # closely at a wall
-    deep_line_steer=2.78,
+    deep_line_steer=4.0,
     deep_line_steer_wall=1.93,
     # standard deviation of the logarithm of that from place to place. Like the numbers of the
     # way round the fovea and of the foot below, it stands here so that the two deeper beds
@@ -949,11 +958,12 @@ PARAMS: dict[str, Any] = dict(
     deep_line_smooth=0.113,
     # degrees: standard deviation by which the directions stray over a long way, mm: the
     # wavelengths of that, and degrees: the same over a short way
-    deep_line_wander_deg=31.0,
-    deep_line_wander_lengths=(0.15, 0.40),
-    deep_line_wiggle_deg=10.0,
-    # share of the inner edge along which lines run, and weight of the direction round the
-    # fovea farther out
+    deep_line_wander_deg=26.0,
+    deep_line_wander_lengths=(0.15, 0.45),
+    deep_line_wiggle_deg=3.0,
+    # share of the inner edge along which lines run, where beside the rest of it they lie closer
+    # (ways turn along all of the edge, so that of the deep bed it says the second alone), and
+    # weight of the direction round the fovea farther out
     deep_line_edge_level=0.4,
     # share of their straying that the directions do without at the inner edge of the bed; it
     # stands here so that the two deeper beds do not take that of the superficial bed
@@ -966,7 +976,7 @@ PARAMS: dict[str, Any] = dict(
     deep_line_left_out_most=0.0,
     # share of the distance of the lines: from this radius on a gap is crossed by a fine
     # capillary
-    deep_line_gap=0.9,
+    deep_line_gap=0.75,
     # mm: it is measured by that share alone, and as near to the inner edge as anywhere, and
     # capillary lumens: its capillary is finer than one of the superficial bed. They stand here
     # so that the two deeper beds do not take those of the superficial bed
@@ -1027,8 +1037,8 @@ PARAMS: dict[str, Any] = dict(
     # to 250, 250 to 450, 450 to 700, 700 to 1,000 and 1,000 to 1,500 um outside its rim have
     # 1.19, 1.20, 1.05, 0.85 and 0.73 times their share of the brightest tenth of all lines, in
     # the mean. Nine of the model had 1.08, 1.07, 1.04, 0.97 and 0.88 times before this and what
-    # was changed with it, and have 1.36, 1.13, 0.93, 0.88 and 0.91 since; the nine others of
-    # docs/validation.md, 7.9, have 1.21, 1.16, 0.98, 0.90 and 0.89
+    # was changed with it, and 1.36, 1.13, 0.93, 0.88 and 0.91 with it. That was read while the
+    # lines of the bed were no ways yet (downhill_*, below), and not again since
     deep_rim_wider=0.35,
     deep_rim_wider_mm=0.8,
     # standard deviation of the logarithm of a factor that makes a vessel of the deep and of the
@@ -1037,16 +1047,17 @@ PARAMS: dict[str, Any] = dict(
     # junction to junction every bright vessel of a picture stayed bright for long. Of the lines
     # 1.2 times as bright as the picture is in the mean, 0.45 to 0.49 of the length lay in
     # connected pieces of more than 0.6 mm in four published pictures, 0.50 to 0.60 in nine of
-    # the model before this and 0.42 to 0.58 with it, and 0.50 to 0.58 in the nine others of
-    # docs/validation.md, 7.9
+    # the model before this and 0.42 to 0.58 with it. That was read while the lines of the deep
+    # bed were no ways yet (downhill_*, below), and not again since
     deep_sway_sd=0.30,
     deep_sway_lengths=(0.12, 0.40),
     # um: no vessel of the two deeper beds, those of the crowns among them, is thinner or wider
     # than this, whatever the factors above and that of what drains through it come to. Chosen,
-    # so that these beds hold capillaries and no wide vessels: the factors alone made some of
-    # them 0.7 and 40 um wide, 6 % of the length of the deep bed below 3 um and 6 % above 12,
-    # and 7 and 2 % of that of the intermediate one (eleven eyes). In pictures of nine eyes
-    # nothing is to be seen of the bounds
+    # so that these beds hold capillaries and no wide vessels: the factors alone would make some
+    # of them 0.6 and 51 um wide. The bounds hold 11 % of the length of the deep bed at 3 um and
+    # 11 % at 12, and 6 and 3 % of that of the intermediate one (the median of eleven eyes). While
+    # the lines of the deep bed were no ways yet it was 6 and 6 % of it, and in pictures of nine
+    # eyes nothing was to be seen of the bounds
     deep_held_um=(3.0, 12.0),
     # --- the drainage of the deep bed -------------------------------------------------------
     # A vessel of the deep bed is the wider the more of the bed drains through it on the way
@@ -1055,33 +1066,58 @@ PARAMS: dict[str, Any] = dict(
     # line or the crown gives it. A power of 0 leaves every lumen as it is. So what gathers at a
     # foot is a small tree, with a stem and with branches that come in one after another.
     # Readers of pictures without this, AI vision models, had seen stars of equal spokes and
-    # lines of one brightness everywhere; those of pictures with it still named some such stars.
-    # The numbers were chosen by pictures; no lumens of a retina were measured for them
-    deep_drain_power=0.10,
+    # lines of one brightness everywhere. The numbers were chosen by pictures; no lumens of a
+    # retina were measured for them
+    deep_drain_power=0.18,
     deep_drain_unit=0.1,
-    deep_drain_held=(0.65, 1.6),
+    deep_drain_held=(0.55, 1.9),
+    # --- the ways of the deep bed: how its lines run to the feet ------------------------------
+    # From every cell of the lattice of the lines a way runs downhill to the foot of a
+    # collecting venule, by the crown of that foot, and two ways that meet are one from there
+    # on; a line is a way on which enough of the bed drains. So fine vessels join one after
+    # another and gather like the twigs of a small tree, where the ridges of a noise pass and
+    # cross each other like the threads of a web. The numbers were chosen by readers, AI vision
+    # models, who ordered versions of the same eyes by their likeness to four published pictures
+    # (docs/validation.md, 7.9). None was measured on a retina.
+    #
+    # mm^2: a line begins where so much of the bed drains through one cell; with 0 no line is
+    # such a way, and each is the middle of a ridge
+    downhill_from_mm2=0.0016,
+    # a mm along a branch of a crown costs so much of one beside it: a way meets a branch at
+    # the angle whose cosine this is
+    downhill_road=0.7,
+    # mm: what lies farther from every branch drains nowhere, and its lines are ridges
+    downhill_reach=0.9,
+    # mm: so much more costs a crown whose branches together are no longer than the first of
+    # the two mm below it, and nothing more one from the second on: so a strong crown takes
+    # more of the bed than a weak one beside it
+    downhill_weak=0.3,
+    downhill_weak_mm=(0.3, 1.2),
+    # mm: the width of the bell in which the ways turn along the inner edge of the bed
+    downhill_edge_mm=0.16,
     # --- the crowns of the deep bed: what gathers at the foot of a collecting venule --------
     # The numbers of the arms, of their length, of a trunk and of what is wider for the crown
     # that hangs on it are those of a crown of strength 1 (crown_unequal). A crown has each
     # times its own strength s, or the root of it, held as is said there: none of the bounds
-    # here binds a weak or a strong one. A crown is a brush: arms on one side of the foot and
-    # along a trunk that goes out from it, as many, and that fork so soon and so often, that the
-    # lines which cross a circle of 0.05, 0.08, 0.11, 0.15 and 0.2 mm about a gathering place
-    # are 4.1, 5.4, 7.5, 9.0 and 11.2 in the mean of nine pictures of the model, and 3.6, 5.6,
-    # 8.0, 10.0 and 11.2 in that of four published pictures of the deep slab (docs/validation.md,
-    # 7.9). On how many sides the arms stand and how far they bend was chosen by readers, AI
-    # vision models, who ordered versions of the same eyes by their likeness to these pictures.
-    # Every crown has a trunk since they wrote of stars of equal spokes where the published
-    # pictures have small trees.
+    # here binds a weak or a strong one. A crown is a small tree: a trunk that goes out from the
+    # foot and a few arms, most often on one side of it, that fork soon and often, and the ways
+    # of the bed (above) run to them. How many arms there are, on how many sides they stand, how
+    # long they are, how far they bend and how unequal the crowns are was chosen by readers, AI
+    # vision models, who ordered versions of the same eyes by their likeness to four published
+    # pictures of the deep slab (docs/validation.md, 7.9). Every crown has a trunk since they
+    # wrote of stars of equal spokes where those pictures have small trees. A count that was no
+    # target of that: the lines which cross a circle of 0.05, 0.08, 0.11, 0.15 and 0.2 mm about
+    # a gathering place are 4.0, 6.3, 8.3, 10.2 and 12.2 in the mean of nine pictures of the
+    # model, and 3.6, 5.6, 8.0, 10.0 and 11.2 in that of the published ones.
     #
     # how many arms leave a foot, the least and the most at strength 1; times the root of s, by
     # 1.3 at the most, and never planned fewer than 3
-    crown_arms=(9, 13),
+    crown_arms=(2, 4),
     # share of the crowns that have their arms on one side of the foot alone
     crown_fans=0.9,
     # mm: the usual length of an arm at strength 1, times the root of s, by 1.4 at the most;
     # and standard deviation of its logarithm
-    crown_long=0.32,
+    crown_long=0.16,
     crown_spread=0.35,
     # mm: no branch is longer, and none comes farther from its foot; the halo of a field is
     # not below three times this and crown_clear
@@ -1090,11 +1126,11 @@ PARAMS: dict[str, Any] = dict(
     crown_shortest=0.045,
     # standard deviation of the logarithm of the strength of a crown, a normal number that is
     # not held: a strong one has more and longer arms, and wider ones with crown_more above 0
-    crown_unequal=0.45,
+    crown_unequal=0.8,
     # share of the crowns with a trunk, a vessel with arms at its side and at its end, and mm:
     # the least and the greatest length of one at strength 1; times s, by 1.5 at the most
     crown_trunks=1.0,
-    crown_trunk=(0.12, 0.35),
+    crown_trunk=(0.12, 0.4),
     # mm that a crown keeps from that of another foot, and that a branch looks to keep from
     # other branches of its own: where no way does it takes the farthest that it finds, and it
     # ends below 0.8 of this. And mm from its beginning, as far as which a branch keeps

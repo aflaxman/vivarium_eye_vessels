@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code), and to whoever else works in this repository. It is read whole at the start of every session, so it stays below 35,000 bytes, which a test holds. It says what is where, what a change must not break and what is not to be done, and names the section that has the rest: `docs/model.md` describes the model and the instrument, `docs/validation.md` the real data, the measurements, the blind readings and how each is repeated, and the docstring of a module what it gives and refuses. Read the section named before you change what it describes, and change it with the code.
+This file provides guidance to Claude Code (claude.ai/code), and to whoever else works in this repository. It is read whole at every start: below 35,000 bytes, as a test holds. It says what is where, what a change must not break and what is not to be done, and names the section that has the rest: `docs/model.md` describes the model and the instrument, `docs/validation.md` the real data, the measurements, the blind readings and how each is repeated, and the docstring of a module what it gives and refuses. Read the section named before you change what it describes, and change it with the code.
 
 ## What the package is
 
@@ -11,7 +11,7 @@ A Vivarium (4.x) simulation of the development of the human retinal vasculature,
 3. **A model of an OCT angiography (OCTA) instrument** (`docs/model.md`, 13). It takes a network and gives the en face pictures that a device makes of it, by one of eight presets; the labels of a picture, drawn from the network and never detected in the picture; and the truth in depth of a scene. `octa_dataset` writes data sets of all that.
 4. **The validation** (`docs/validation.md`): scorecards and blind panels for the eyes, measurements row by row for the beds, one code that measures real and rendered OCTA pictures alike.
 
-How real it looks: all readers were AI vision models, no clinicians or graders. Drawn as experts label a fundus photograph, the eyes of before (`docs/model.md`, 4.2) were rated 5.7 of 10 in the last of four blind panels, masks of real eyes 7.7 (`docs/validation.md`, 4). The numbers of the side trees, the lines and `plex_3mm_matched` were chosen against nine published pictures of 3 mm at the fovea; in the last tests (drawn scans of eyes picked by their dark middle) readers called 19 of 32 superficial and 5 of 32 deep ones real, of the published ones 20 and 31, and saw two kinds (`docs/validation.md`, 7.9). Of `plex_3mm_export`, fitted on the medians of 79 saved scans, it was 24 and 0, of published ones 8 and 32, and all of them sorted the kinds (7.11). No reader has judged another field. The instrument is not validated: no preset is fitted on scans of its device and held against others, and no rule of a label is calibrated (7.7). What differs: `docs/model.md`, 9, 10, 12.14, 12.15, 13.10.
+How real it looks: all readers were AI vision models, no clinicians or graders. Drawn as experts label a fundus photograph, the eyes of before (`docs/model.md`, 4.2) were rated 5.7 of 10 in the last of four blind panels, masks of real eyes 7.7 (`docs/validation.md`, 4). The numbers of the side trees, the lines and `plex_3mm_matched` were chosen against nine published pictures of 3 mm at the fovea; in the last tests (drawn scans of eyes picked by their dark middle) readers called 22 of 32 superficial and 1 of 32 deep ones real, of the published ones 18 and 29 (`docs/validation.md`, 7.9). Of `plex_3mm_export`, fitted on the medians of 79 saved scans, it was 24 and 0, of published ones 8 and 32, with other deep beds (7.11). No reader has judged another field. The instrument is not validated: no preset is fitted on scans of its device and held against others, and no rule of a label is calibrated (7.7). What differs: `docs/model.md`, 9, 10, 12.14, 12.15, 13.10.
 
 The model that the package held before is in the git history (last complete at 091564c); `docs/comprehensive_review.md` says why it was replaced.
 
@@ -20,26 +20,26 @@ The model that the package held before is in the git history (last complete at 0
 ### Tests
 ```bash
 pip install -e ".[dev]"  # the package in place, with pytest, black and isort
-pytest  # all tests (5989): about an hour on four cores that other jobs share
+pytest  # all tests (6077): about an hour on four shared cores
 pytest tests/test_retina_engine.py  # one file
 pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2355): 40 minutes
 ```
-- In one process the suite takes 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3185 tests). `tests/test_documents.py` collects the three as they stand here.
+- In one process the suite takes 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3273 tests). `tests/test_documents.py` collects the three as they stand here.
 - After a change run the file of the module (`tests/test_<package>_<module>.py`), the seams (`tests/test_retina_bed_modules.py`, `tests/test_octa_package.py`) and `tests/test_documents.py`; before it is handed on, all.
 - No test downloads anything, opens a window or writes into the data directory (`~/.cache/vivarium_eye_vessels`, or `VEV_DATA_DIR`). About 140 tests need data that is not distributed (the HRF masks, the networks of `octa_gate/` and `capillary_networks/`, the reference of the beds in `capillary_reference/`) and are skipped without it; those that run the prototype also need `networkx`, which the package does not require. The build runs the suite with an empty data directory.
-- Vivarium sets numpy to raise for the whole process when it is imported, underflow included, and pytest imports every test file first. Code that means 0 or NaN there wraps that arithmetic in `np.errstate`. The test files of the instrument, the side trees, the crowns and the lines set numpy to raise for themselves (`numpy_raises`); another file that passes alone can fail in a run of all.
+- Vivarium sets numpy to raise for the whole process when it is imported, underflow included, and pytest imports every test file first. Code that means 0 or NaN there wraps that arithmetic in `np.errstate`. The test files of the instrument, the side trees, the crowns, the ways and the lines set numpy to raise for themselves (`numpy_raises`); another file that passes alone can fail in a run of all.
 - No test may fail for want of AVX-512 or for another numpy. A pin holds what does not hang on the numerical environment, counts with a tolerance, or asks for bytes only where numbers are computed as where it was made (`docs/model.md`, 12.13).
 - What test files share lies in `tests/conftest.py` (the grown eyes of the seeds 11 and 12 and the fields of 12, for the session), `tests/octa_helpers.py`, `tests/octa_presets_noncommercial.py` and `tests/reference/`. No test file of the instrument imports another. A test of memory runs its subject in a process of its own (`conftest.PEAK_OF_A_PROCESS`). Of two tests of one name in a file pytest runs the second only.
 
 ### Format, run, write, measure
 ```bash
 black . && isort .  # line length 94; the versions are pinned in setup.py, the build checks both
-simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml -o OUT   # one eye, 12 s
+simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml -o OUT  # one eye, 12 s
 
 vessel_dataset OUT --seeds 2001-2012  # eyes as graphs and as masks in four fields of view
-octa_dataset OUT --eyes 0-9           # grows the eyes, with side trees; scans of 3 mm at the fovea, plex_3mm_matched
+octa_dataset OUT --eyes 0-9  # grows the eyes, with side trees; scans of 3 mm at the fovea, plex_3mm_matched
 octa_dataset OUT --eyes 0-99 --presets plex_3mm,plex_6mm --fields fovea,disc --networks DIR   # networks that are given
-octa_dataset OUT --finish             # the closing step alone
+octa_dataset OUT --finish  # the closing step alone
 
 vnv_report [MODEL_SPEC]  # scorecard and image statistics of eight seeds -> vnv_report/
 vnv_contact_sheet [MODEL_SPEC]  # and vnv_growth_gif: the figures of docs/vnv/, which they overwrite
@@ -48,7 +48,7 @@ vnv_capillary_report  # the beds of eight eyes, without side trees, row by row; 
 ```
 - `simulate run` opens a window where there is a display and waits until it is closed; `SDL_VIDEODRIVER=dummy` or `vessel_visualizer.open_window: false` lets it run through. It writes `vessel_network_seed<seed>.parquet` and `.json`, and four files for every field that `vessel_network_observer.capillary_fields` lists; the shipped specification lists none.
 - `octa_dataset` takes parameters from a YAML file (`--params`; its sections are `plexus`, `geometry`, `layers`, `capillaries`, `presets`, `randomise` and `labels`): `capillaries: {side_trees: 0}` gives the older bed. `OUT` does not exist yet, is empty, or holds a data set with the same settings, which is taken up again; several commands with eyes of their own may fill one `OUT`, each with `--no-finish` (`docs/model.md`, 13.8).
-- What the commands write is data and stays out of the repository. An eye takes 7 s, a field of 3 mm 10 to 15 s without side trees and one to two and a half minutes with them; it holds 0.4 to 0.8 GB (`docs/model.md`, 11, 12.11 and 13.11).
+- What the commands write is data and stays out of the repository. An eye takes 7 s, a field of 3 mm 10 to 15 s without side trees and one to two and a half minutes with them; it holds 0.4 to 0.9 GB (`docs/model.md`, 11, 12.11 and 13.11).
 
 ## Where things are
 
@@ -61,7 +61,7 @@ Paths are under `src/vivarium_eye_vessels/`. The docstrings of `retina/__init__.
 - `network.py`: works on the node table: `generate(seed)`, files, voxel volume, provenance.
 - `dataset.py`: `vessel_dataset`: tables and masks of finished eyes.
 
-Sixteen build the beds of a field. They stand on each other in this order, and none imports one below it (`tests/test_retina_bed_modules.py` reads the imports):
+Seventeen build the beds of a field. They stand on each other in this order, and none imports one below it (`tests/test_retina_bed_modules.py` reads the imports):
 
 - `doors.py`: what the numbers of a rule may be.
 - `tissue.py`: random numbers that are fixed in the tissue of an eye: hashes, jittered lattices, smooth noise, and `STREAMS`, a number for every use.
@@ -73,7 +73,8 @@ Sixteen build the beds of a field. They stand on each other in this order, and n
 - `side_trees.py`: the branches by which drawn vessels go on down to capillaries, grown once for an eye.
 - `crowns.py`: small venule trees at the feet of the collecting venules of a deep bed in lines.
 - `drains.py`: how much of such a bed drains through each of its vessels, which widens it.
-- `lines.py`: a bed laid in lines, fine vessels at an even distance.
+- `downhill.py`: the ways on which such a bed drains to its feet, joining like streams.
+- `lines.py`: a bed laid in lines, fine vessels at an even distance or along those ways.
 - `wiring.py`: the plan of an eye: what a network draws of the node table, by one of three rules, and which beds the end of a vessel feeds or drains.
 - `fields.py`: what the beds read of an eye in one box.
 - `nerve_fibre.py`: the bed of the nerve fibre layer, behind an interface through which it can be exchanged.
@@ -135,13 +136,13 @@ Sixteen build the beds of a field. They stand on each other in this order, and n
 - *A whole network.* A field is a network that `interchange.validate` takes. In the field proper no vessel but a drawn one ends blind, and none lies on no way from a drawn artery to a drawn vein: tests hold that on the fields of one eye, and no rule promises it of every field (12.9, 12.11).
 - *The pattern of the grown beds is the prototype's*, and the reference test is its judge (12.13).
 - *Arithmetic is part of a pattern.* Growth turns a last digit into another course of a few capillaries. Where a number is saved or enters growth its operations keep their order, which tests hold bit for bit. The bed of a seed is the same on one machine with one set of libraries, and no document promises more; elsewhere a field with side trees can differ in whole branches.
-- *Side trees* (12.15). `side_trees` stays 0 in `bed_params.PARAMS`. With 1 a field needs `stems` 1, takes the layer model of `layers.SIDE_TREE_LAYERS` unless layers are given, and keeps the forest of the eye with its plan. A number of the intermediate bed without a `middle_line_*` is the `deep_line_*`, and one of the deep bed without that the `line_*`. The halo holds what a crown, a corner and a lumen read (`check_parameters`), and a field is told the feet beyond it (12.11). A map of the tissue moves its drawn vessels off the node table (`wiring.Meander`), and branches draw corners into them: devices, no findings. One eye is one retina: a data set holds all networks of an eye with side trees or all without.
+- *Side trees* (12.15). `side_trees` stays 0 in `bed_params.PARAMS`. With 1 a field needs `stems` 1, takes the layer model of `layers.SIDE_TREE_LAYERS` unless layers are given, and keeps the forest of the eye with its plan. A number of the intermediate bed without a `middle_line_*` is the `deep_line_*`, and one of the deep bed without that the `line_*`. The halo holds what a crown, a way, a corner and a lumen read (`check_parameters`), and a field is told the feet beyond it (12.11). A map of the tissue moves its drawn vessels off the node table (`wiring.Meander`), and branches draw corners into them: devices, no findings. One eye is one retina: a data set holds all networks of an eye with side trees or all without.
 - *The flow is a diagnostic of a build, not the blood of an eye* (12.12). No vessel, lumen or label follows from it, and no picture is made with its speeds: whatever builds networks for pictures leaves `flow` False.
 - *Which numbers were read on which beds.* The measurements of the beds (`docs/validation.md`, 3.9), the first measurement of rendered pictures (7.8) and the counts of the truth in depth (`docs/model.md`, 13.7) are of fields without side trees; the choice of the side trees and of `plex_3mm_matched` (7.9) and what came later (7.10, 7.11) are of fields with them. No document gives a number of the one for the other.
 
 **The instrument** (`docs/model.md`, 13).
 
-- *Every number has its evidence* (13.3): `presets.EVIDENCE`, `presets.RANDOMISER_EVIDENCE`, `randomise.EVIDENCE`, `labels.POLICY_EVIDENCE`. An entry begins with its kind (P published, D derived, F read or fitted on real pictures, E a start value from an experiment, A assumed) and names the set, the part and the statistic. No number of a preset changes without a fit that returned it together with the numbers that it depends on, and no form is switched alone. The forms stand in one table, `presets.FORMS`. The numbers of the last two presets belong to the vessels with side trees with which they were found. A preset is code: it reads no file, and importing `octa` opens none.
+- *Every number has its evidence* (13.3): `presets.EVIDENCE`, `presets.RANDOMISER_EVIDENCE`, `randomise.EVIDENCE`, `labels.POLICY_EVIDENCE`. An entry begins with its kind (P published, D derived, F read or fitted on real pictures, E a start value from an experiment, A assumed) and names the set, the part and the statistic. No number of a preset changes without a fit that returned it together with the numbers that it depends on, and no form is switched alone. The forms stand in one table, `presets.FORMS`. The numbers of the last two presets belong to vessels with side trees. A preset is code: it reads no file, and importing `octa` opens none.
 - *A seed is one scan* (13.6). Streams are numbered once, in `randomise.STREAMS` and `dataset.DATASET_STREAMS`. `randomise.draw` makes every draw first, in a fixed order; a new draw goes to its end. A seed is the same scan, only weaker, at every `amount` and `motion`. No global generator is read.
 - *One convention for a displacement* (13.5). `motion.shifts` is the one place where a shift is computed: an A-scan with the shift (sx, sy) reads sx fine columns to the right of its place and sy fine rows above it, and the picture, the labels and what a scan could show take that array. A shot of another scene is refused (`acquire.check_shot`).
 - *A scene is never changed*, and no result depends on what it keeps for later scans or when it lets go of it (13.4). Each slab has two bounds of its own, and its noise zone the same: under the params of a run tissue can lie between two, or in both.

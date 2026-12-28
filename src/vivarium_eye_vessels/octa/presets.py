@@ -2294,8 +2294,9 @@ _BY_THE_DEEP_CAMERA = (
     "500 numbers is 0.87 of those spreads, where the numbers that this preset had before give "
     "1.13 on the same scans. Those numbers and the deep bed of before gave 0.81 together, and "
     "readers, AI vision models, called none of 24 of their pictures real and 7 of 24 of those "
-    "of now, where both lay beside published ones (docs/validation.md, 7.9): the distance "
-    "chooses the camera of a bed and does not say how real a picture looks."
+    "of this camera with the deep bed of 27 December, where both lay beside published ones "
+    "(docs/validation.md, 7.9): the distance chooses the camera of a bed and does not say how "
+    "real a picture looks."
 )
 # What was done for a number that one count set: no search looked for it.
 _BY_A_COUNT = (
@@ -2702,10 +2703,10 @@ _OF_THE_LOOKS = {
 # What the drift does to a number that the preset carries.
 _UNDER_THE_DRIFT = {
     "motion.event_rate": (
-        " Under the drift of this preset the line detector finds a good third of these breaks: on "
+        " Under the drift of this preset the line detector finds three in ten of these breaks: on "
         "fields of 3 mm at the fovea with side trees (the eyes 11, 12, 2001 and 6001, 12 "
-        "nominal scans of each with 48 events in all) 0.56 breaks per picture along rows, "
-        "where the same events without the drift give 1.48 and the drift without them none. "
+        "nominal scans of each with 48 events in all) 0.44 breaks per picture along rows, "
+        "where the same events without the drift give 1.44 and the drift without them none. "
         "So the pictures of this preset have fewer breaks than those for which the rate was "
         "set."
     )
@@ -2849,15 +2850,15 @@ _BY_THE_SPREAD_OF_EXPORTS = (
     f"four drawn scans of each of eleven eyes of the model with side trees. Data: {_THE_EXPORTS}. "
     "Statistic: the robust standard deviation between scans of the rows of that section over "
     "that between the real scans, 0.96 in the median over 81 rows with the vessels on which "
-    "they were tried, where nominal scans of the eyes gave 0.56, and 0.94 with those of now."
+    "they were tried, where nominal scans of the eyes gave 0.56, and 0.92 with those of now."
 )
 
 
 _BREAKS_ON_EXPORTS = (
     "Under the drift of this preset the line detector finds half of these breaks: on fields of 3 "
     "mm at the fovea with side trees (the eyes 11, 12, 2001 to 2008 and 6001, 8 nominal scans of "
-    "each) 0.47 breaks per superficial picture along rows, 0.64 with a drift of 1.0 um and 0.85 "
-    "without one, where the 79 scans have 0.61."
+    "each) 42 breaks along the rows of 88 superficial pictures, 0.48 a picture, 55 with a drift "
+    "of 1.0 um and 87, 0.99 a picture, without one, where the 79 scans have 0.61 a picture."
 )
 _CARRIED = f"Carried from {_MATCHED_FROM}."
 
@@ -3129,8 +3130,8 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that its likeness to those pictures says anything of others: its numbers were "
         "chosen for it, on nominal scans of eyes with side trees. Readers, AI vision models, "
-        "called 19 of 32 superficial and 5 of 32 deep scans of other such eyes real, and 20 "
-        "and 31 of 32 published pictures of the two slabs, and told the two kinds apart; "
+        "called 22 of 32 superficial and 1 of 32 deep scans of other such eyes real, and 18 "
+        "and 29 of 32 published pictures of the two slabs, and told the two kinds apart; "
         "and they gave the finest vessels of pictures that differ from its own in the rim of "
         "the dark middle, in the way of the larger vessels and in how far the net between them "
         "is filled 4.8 on a scale from 1, a web, "
@@ -3148,8 +3149,8 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "that either of its two single slabs shows one bed. In fields of 3 mm at the fovea "
-        "of eleven eyes with side trees 77 to 88 % of the length of the intermediate bed is "
-        "in the superficial slab and 30 to 42 % in the deep one, and 16 to 19 % in both, "
+        "of eleven eyes with side trees 76 to 87 % of the length of the intermediate bed is "
+        "in the superficial slab and 32 to 42 % in the deep one, and 16 to 20 % in both, "
         "where a lumen lies on the border; of the deep bed 5 to 9 % is in the superficial "
         "slab, all of it about the fovea, and 95 to 98 % in the deep one (docs/model.md, "
         "section 13.10). The slabs all and retina hold all beds.",
@@ -3173,7 +3174,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that the breaks of its events of motion can all be told in its pictures, or are as many "
         "as in real ones: under its drift the line detector finds a part of the breaks that the "
-        "same events give without it, a good third under plex_3mm_matched and half under "
+        "same events give without it, three in ten under plex_3mm_matched and half under "
         "plex_3mm_export, and their rate was set for plex_3mm (docs/model.md, section 13.10).",
         _WITH_THE_FORMS,
     ),
@@ -3200,7 +3201,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "that the superficial picture of an eye with side trees is as open as a real one: at "
-        "equal length of line closed cells hold 13 to 15 % of its dark ground, where the 79 scans "
+        "equal length of line closed cells hold 14 to 15 % of its dark ground, where the 79 scans "
         "have 7 % and five published pictures 1 to 8 % (docs/validation.md, section 7.11).",
         (_EXPORT,),
     ),

@@ -81,9 +81,9 @@ the module states, with a flow that is conserved and uneven.
   told by functions of the place, and ``rules(params, bed)`` gives it the rules of a tip in
   one bed.
 - :mod:`~vivarium_eye_vessels.retina.doors` is the door of a rule, by which the side trees
-  and the crowns are grown, a bed is laid in lines and the deep one is given lumens: a
-  ``Door`` says what every number of such a record may be and refuses a number that is not
-  that, by its name.
+  and the crowns are grown, a bed is laid in lines and the deep one drains and is given
+  lumens: a ``Door`` says what every number of such a record may be and refuses a number that
+  is not that, by its name.
 - :mod:`~vivarium_eye_vessels.retina.side_trees` is a generator of side trees of drawn
   vessels, the branches by which arterioles and venules go on down to capillaries, grown
   once for an eye. ``grow`` makes a forest (``Forest``) of plain arrays: the drawn
@@ -106,13 +106,20 @@ the module states, with a flow that is conserved and uneven.
   is wider for that (``wider``); ``Rule`` holds the numbers. The module is given a bed as a
   graph and knows nothing of the retina. In a field with side trees the lumens of the deep bed
   are made so, those of its crowns among them, and of no other bed.
+- :mod:`~vivarium_eye_vessels.retina.downhill` is the ways on which a bed in lines drains to
+  the feet of its veins, joining each other as small streams do. ``towards_the_feet`` gives
+  the direction in which every cell of a lattice drains (``Flow``), of the branches that
+  gather at the feet, and ``streams`` the cells through which enough of the bed drains for a
+  line; ``Rule`` holds the numbers. The module knows nothing of the retina. ``lines`` lays a
+  bed so where it is told to, which is the deep bed of a field with side trees.
 - :mod:`~vivarium_eye_vessels.retina.lines` is a capillary bed in lines: fine vessels
   that run from the arteries to the veins beside them, at an even distance from each
   other. ``lay`` makes one bed of the vessels on which its lines stand (``Banks``), some of
   which can keep a zone beside them free of lines, and of functions of the place, and
   returns it as a ``beds.Bed``, as the growth of a bed does; ``Rule`` holds the numbers of
-  the pattern. It knows nothing of the retina. In a field with side trees the superficial,
-  the intermediate and the deep bed are laid so, and nowhere else is a bed.
+  the pattern. With the numbers of its ways (``downhill.Rule``) the lines of a bed run to the
+  feet of its veins instead. It knows nothing of the retina. In a field with side trees the
+  superficial, the intermediate and the deep bed are laid so, and nowhere else is a bed.
 - :mod:`~vivarium_eye_vessels.retina.wiring` is the plan of an eye, made once of a growth
   state and its node table and before any field: ``eye_plan(state, nodes)`` has the drawn
   table (what a network draws of the node table, by a rule), the terminals with their twigs,

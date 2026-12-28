@@ -264,8 +264,9 @@ written; the command makes a usage error of it. Among it:
   longest piece that is no length and, unless the section says ``side_trees`` 0,
   every row of the node table drawn (``stems`` 0), drawn pieces of more than 0.017 mm
   (``tree_piece``), a halo below the reach of a side tree (``side_tree_farthest``) or
-  below what a crown of the deep bed reads, and a number of the side trees, of the drawn
-  vessels under them, of the crowns or of the lines with which nothing is built;
+  below what a crown, a way or the drainage of the deep bed reads, and a number of the side
+  trees, of the drawn vessels under them, of the crowns, of the ways or of the lines with
+  which nothing is built;
 - a run that is to grow its eyes with a solved flow (``flow``).
 
 A directory that cannot take the data set is an
@@ -403,21 +404,22 @@ _MOST_SCANS = 1000
 # 1,621 to 1,664 MB in eight runs, in the labels of its scan out of focus). The other
 # holds the scene of a grown eye as the command writes it, the nerve head of eye 2003
 # with one scan out of focus in which A-scans are displaced in both volumes and with its
-# labels on both grids: with side trees, as the command grows an eye, 1,827 MB in one run,
-# and 1,728 to 1,862 MB in eight on the eye that the seed gave before the template of the
-# growth engine leaned; 1,761 to 1,795 MB in fourteen runs without. Whatever else is said
-# here of a grown eye is of one without side trees. Three things hold a grown scene
-# there: the labels of a scan let go of what they read no more, what a scan could show
-# is read before its labels, and a scene whose cells take more than `_MOST_KEPT_MB` for
-# a beam keeps nothing for beams from one step of a scan to the next. Before them the
-# field of 6 mm on the nerve head of eye 2006, with one scan in focus in which no A-scan
-# was displaced, took 2.1 GB at the bounds (2,113 to 2,129 MB in four runs), in the
-# labels of its scan; it takes 1,525.4 and 1,534.5 MB. Measured at the bounds with a
-# device of two volumes and held by no test: scenes of 6 mm of the eyes 2003 and 2006,
-# on the nerve heads, at the fovea and far temporal of it, with one to four scans, took
-# 1,499.6 to 1,822.3 MB (fifteen runs of eight commands), the most in what a scan with
-# A-scans displaced in both volumes could show. With `plex_6mm`, a device of one volume,
-# on 512 A-scans with pictures of 512 pixels the nerve head of eye 2006 took 1,550.0 and
+# labels on both grids: with side trees, as the command grows an eye, 1,787 and 1,800 MB
+# in two runs, and 1,728 to 1,862 MB in ten before the lines of the deep bed were ways,
+# eight of them on the eye that the seed gave before the template of the growth engine
+# leaned; 1,761 to 1,795 MB in fourteen runs without. Whatever else is said here of a
+# grown eye is of one without side trees. Three things hold a grown scene there: the
+# labels of a scan let go of what they read no more, what a scan could show is read
+# before its labels, and a scene whose cells take more than `_MOST_KEPT_MB` for a beam
+# keeps nothing for beams from one step of a scan to the next. Before them the field of
+# 6 mm on the nerve head of eye 2006, with one scan in focus in which no A-scan was
+# displaced, took 2.1 GB at the bounds (2,113 to 2,129 MB in four runs), in the labels
+# of its scan; it takes 1,525.4 and 1,534.5 MB. Measured at the bounds with a device of
+# two volumes and held by no test: scenes of 6 mm of the eyes 2003 and 2006, on the
+# nerve heads, at the fovea and far temporal of it, with one to four scans, took 1,499.6
+# to 1,822.3 MB (fifteen runs of eight commands), the most in what a scan with A-scans
+# displaced in both volumes could show. With `plex_6mm`, a device of one volume, on 512
+# A-scans with pictures of 512 pixels the nerve head of eye 2006 took 1,550.0 and
 # 1,601.6 MB with four scans. Not measured: another eye, another scene with side trees,
 # and a nerve head with lumen in more than 102 depth cells or a truth on more than 112.
 # So the bounds are not shown to keep every scene of every eye under 2 GB, and a process
@@ -453,7 +455,8 @@ _SECTIONS = (*_OF_THE_EYE, "presets", "randomise", "labels")
 # key and by nothing else, and the key counts only as what that model writes under it, a
 # mapping that is not empty. The parameters of the capillary model whose names begin so
 # are the numbers of the side trees, with those of the drawn vessels under them, of the
-# three beds in lines, of the crowns of the deep one and of the vessels between the beds.
+# three beds in lines, of the ways and of the crowns of the deep one and of the vessels
+# between the beds.
 _SIDE_TREES = "side_trees"
 _NUMBERS_OF_SIDE_TREES = (
     "side_tree_",
@@ -467,6 +470,7 @@ _NUMBERS_OF_SIDE_TREES = (
     "deep_sway_",
     "deep_held_",
     "deep_drain_",
+    "downhill_",
     "crown_",
     "pathway_lumen",
 )
@@ -668,20 +672,20 @@ _BESIDE_PUBLISHED_PICTURES = (
     "draws them, but without a blink, a shadow, a defocus or a tilt, and were resized as the "
     "printed pictures were; the eyes were picked so that the dark middle of their deep slab "
     "would be as large as in those pictures, as about one eye in five has it. Of the "
-    "superficial slab the readers called 19 of 32 pictures of the model real and 20 of 32 "
+    "superficial slab the readers called 22 of 32 pictures of the model real and 18 of 32 "
     "published ones: they did not know which kind is the real one, though they saw that there "
-    "are two. Of the deep slab they called 5 of 32 pictures of the model real and 31 of 32 "
-    "published ones; a test before, on nine other eyes, had given 20 and 16 of 32 there. "
-    "What sets a superficial picture of the model apart, as two of these readers name it who "
-    "parted the kinds without a miss: a fine net of one width and one brightness; branches of "
-    "middle width in arcs at even distances, two of one trunk of which can close a ring; and a "
-    "rim of the dark middle with straight sides and corners. What sets a deep one apart: "
-    "places where vessels gather that are too many and too alike, small stars with short "
-    "straight arms; a rim that is a smooth oval at which vessels stop at full brightness; one "
-    "brightness and one density from there to the corners; vessels in short, kinked pieces; "
-    "and a grain of the dark middle that is as strong at its rim. This says nothing of fields away "
-    "from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
-    "blind test"
+    "are two. Of the deep slab they called 1 of 32 pictures of the model real and 29 of 32 "
+    "published ones: there they knew it. "
+    "What sets a superficial picture of the model apart, as three of these readers name it who "
+    "were mostly right: branches of one trunk side by side with none of the other kind between "
+    "them; trunks of one width and a flat white; branches that end bluntly, with few vessels "
+    "of a size between them and a capillary; a fine net of short strokes; and a dark middle "
+    "that ends sharply. What sets a deep one apart, as nearly all name it: places where vessels "
+    "gather that are too many and too alike, nearly all full stars; a rim of the dark middle "
+    "at which vessels stop at full brightness; waves of one length and neighbours at one "
+    "distance; one brightness and one width; and a grain of the dark middle that is as strong "
+    "at its rim. This says nothing of fields away from the fovea or of fields of 6 mm, and no "
+    "human grader has seen such pictures in a blind test"
 )
 # The same for the preset whose look was fitted on scans as the device exports them.
 _EXPORTS_READ = "`docs/validation.md`, section 7.11,"
@@ -693,12 +697,13 @@ _BESIDE_EXPORTS = (
     f"that of the printed pictures by which `{_READ_UNDER}` was set. In the rows that the "
     f"section named below gives, the medians of pictures of `{_FITTED_UNDER}` are near those of "
     "the scans, but for some that are named there. The main one is that the superficial picture "
-    "is walled in: at equal length of line closed cells hold 13 to 15 % of its dark ground, where "
+    "is walled in: at equal length of line closed cells hold 14 to 15 % of its dark ground, where "
     "the real scans have 7 %. That the others are near is what the numbers were fitted for, and "
     "nothing is said of scans that were not in the fit, of another field or of another device. "
     "Readers who did not know which was which, AI vision models and not graders, eight for either "
     "slab, saw four scans of nine eyes each beside the four published pictures. The scans were "
-    "drawn as this command draws them, but without a blink, a shadow, a defocus or a tilt, and "
+    "drawn as this command draws them, but without a blink, a shadow, a defocus or a tilt, the "
+    "two deeper beds were laid by the rule of before 28 December 2026, and "
     "the eyes were picked for a dark middle as large as that of those pictures, as about one eye "
     "in five has it. Every reader told the two kinds apart. In the superficial slab they called "
     "24 of 32 scans of the model real and 8 of 32 published pictures, in the deep slab 0 of 32 "
@@ -711,9 +716,9 @@ _BESIDE_EXPORTS = (
 # The share of vessel pixels on networks with side trees, as the documents report it.
 _DENSITY_WITH_SIDE_TREES = (
     "On networks with side trees the share was larger still under `plex_3mm` and under "
-    f"`{_READ_UNDER}`, 0.392 and 0.389 in the superficial slab and 0.138 and 0.137 in the deep "
+    f"`{_READ_UNDER}`, 0.393 and 0.389 in the superficial slab and 0.134 and 0.139 in the deep "
     "one (`docs/validation.md`, section 7.10, which did not read the slab of the whole retina), "
-    f"and under `{_FITTED_UNDER}` it was 0.303, 0.419 and 0.074 in the three slabs ({_EXPORTS_READ} "
+    f"and under `{_FITTED_UNDER}` it was 0.297, 0.410 and 0.076 in the three slabs ({_EXPORTS_READ} "
     "says which of these are near the real ones)"
 )
 _SIDE_TREES_ARE = (
@@ -2740,9 +2745,10 @@ def _refused_by_its_model(section: str, values: Mapping[str, Any]) -> str | None
     builds nothing and refuses the values with which no field is built, with side trees
     or without: a margin or a halo below 0, a longest piece that is no length, side trees
     with every row of the node table drawn, drawn pieces that are too long for side
-    trees, a halo below the reach of a side tree or below what a crown reads and a number of
-    the side trees, of the drawn vessels under them, of the crowns or of the lines with which
-    nothing is built. The modules are loaded by their names."""
+    trees, a halo below the reach of a side tree or below what a crown, a way or the drainage
+    of the deep bed reads and a number of the side trees, of the drawn vessels under them, of
+    the crowns, of the ways or of the lines with which nothing is built. The modules are loaded
+    by their names."""
     asked = importlib.import_module(f"vivarium_eye_vessels.retina.{_PARAMETERS_OF[section]}")
     try:
         asked.parameters(dict(values))
@@ -6866,7 +6872,7 @@ def _of_the_spreads_of_exports(name: str, of_device: Mapping[str, Any]) -> str:
             "apart was not read."
         )
     return (
-        f"{text}. In the median over 81 rows of that section their spread is 0.94 of the real "
+        f"{text}. In the median over 81 rows of that section their spread is 0.92 of the real "
         "one. That was aimed at, and it does not hold row by row."
     )
 

@@ -12,14 +12,15 @@ drawn vessels (``nerve_fibre``). The order in which the modules stand on each ot
 read from their syntax trees, the module of the places (``places``) and that of a field
 (``capillaries``) among them, and so is what stands apart from all of them: the modules
 that make the eye of a seed, its node table and a dataset import none. The first of them
-(``doors``) knows of nothing: it says what the numbers of a rule may be, for the four rules
+(``doors``) knows of nothing: it says what the numbers of a rule may be, for the five rules
 of a field with side trees. The module of the side trees (``side_trees``), that of the
-crowns (``crowns``), that of the drainage of a bed (``drains``) and that of a bed in lines
-(``lines``) stand in that order between the growth of a bed and the plan of an eye, and of
-the package the module of a field alone imports the four: a field is built with side trees
-and with its three beds in lines, the deep one about the crowns and with the lumens that its
-drainage gives it, where the parameter ``side_trees`` asks for them, and no other module
-reads one of the four or loads one by its name.
+crowns (``crowns``), that of the drainage of a bed (``drains``), that of the ways on which it
+drains (``downhill``) and that of a bed in lines (``lines``) stand in that order between the
+growth of a bed and the plan of an eye, and of the package the module of a field alone
+imports the five, but for the ways, by which a bed in lines is laid: a field is built with
+side trees and with its three beds in lines, the deep one on the ways to its crowns and with
+the lumens that its drainage gives it, where the parameter ``side_trees`` asks for them, and
+no other module reads one of the five or loads one by its name.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
@@ -88,6 +89,7 @@ ORDER = (
     "side_trees",
     "crowns",
     "drains",
+    "downhill",
     "lines",
     "wiring",
     "fields",
@@ -106,7 +108,8 @@ IMPORTS = {
     "side_trees": {"doors", "tissue"},
     "crowns": {"doors", "tissue"},
     "drains": {"doors"},
-    "lines": {"doors", "tissue", "beds"},
+    "downhill": {"doors"},
+    "lines": {"doors", "tissue", "beds", "downhill"},
     "wiring": {"tissue", "layers", "bed_params"},
     "fields": {"tissue", "layers", "bed_params", "wiring"},
     "nerve_fibre": {"tissue", "layers", "bed_params", "wiring", "fields"},
@@ -121,6 +124,7 @@ IMPORTS = {
         "side_trees",
         "crowns",
         "drains",
+        "downhill",
         "lines",
         "wiring",
         "fields",
@@ -336,18 +340,43 @@ def test_the_drainage_of_a_bed_knows_of_no_tissue_and_a_field_alone_reads_it() -
         assert not strings_with(source, "retina.drains"), source.name
 
 
+def test_the_ways_of_a_bed_know_of_no_tissue_and_a_bed_in_lines_is_laid_by_them() -> None:
+    """The module of the ways on which a bed drains is given a lattice, nodes and a filtered
+    noise and draws nothing at random: of the package it imports the door of its rule and
+    nothing beside it, neither the tissue nor the crowns to which the ways lead, and it names
+    no random generator. Of the package the module of a bed in lines imports it, which lays
+    a bed by it, and that of a field, which has its numbers among the parameters of the beds;
+    and no string of a source is the name by which it could be loaded."""
+    assert ORDER.index("doors") < ORDER.index("downhill") < ORDER.index("lines")
+    path = Path(retina.__file__).with_name("downhill.py")
+    assert from_the_package(path) == {f"{retina.__name__}.doors.Door"}
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+    names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
+    assert len(names) > 100, "the module of the ways was not read"
+    assert not names & {"random", "default_rng", "RandomState", "Generator", "SeedSequence"}
+    root = Path(vivarium_eye_vessels.__file__).parent
+    read_by = {path.with_name("lines.py"), Path(capillaries.__file__)}
+    for source in sorted(root.rglob("*.py")):
+        full = f"{retina.__name__}.downhill"
+        assert (full in from_the_package(source)) == (source in read_by), source.name
+        assert not strings_with(source, "retina.downhill"), source.name
+
+
 def test_a_bed_in_lines_knows_of_the_growth_of_a_bed_and_a_field_alone_lays_one() -> None:
     """The module of a bed in lines stands on the growth of a bed, whose record of a bed
-    it fills and whose strands and ways it reads, and on the tissue: of the package it
-    imports the two and the door of its rule and nothing beside them, and it makes no
-    random generator and names none. Of the package the module of a field alone imports
-    it, and no string of a source is the name by which it could be loaded."""
+    it fills and whose strands and ways it reads, on the ways on which a bed drains and on
+    the tissue: of the package it imports the three and the door of its rule and nothing
+    beside them, and it makes no random generator and names none. Of the package the module
+    of a field alone imports it, and no string of a source is the name by which it could be
+    loaded."""
     assert ORDER.index("beds") < ORDER.index("lines") < ORDER.index("wiring")
     path = Path(retina.__file__).with_name("lines.py")
     assert from_the_package(path) == {
         f"{retina.__name__}.beds",
         f"{retina.__name__}.doors.Door",
         f"{retina.__name__}.doors.as_float",
+        f"{retina.__name__}.downhill",
         f"{retina.__name__}.tissue",
         f"{retina.__name__}.tissue.Box",
     }

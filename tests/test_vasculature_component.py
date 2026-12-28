@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 434
+    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 440
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -1662,14 +1662,15 @@ def test_the_side_trees_of_an_eye_serve_all_of_its_fields(tmp_path: Path) -> Non
     ``capillaries.network`` builds of that field with the same parameters and layers, of the
     growth state and the node table of the eye and with a forest that is grown anew. The eye
     has a fine mesh with half axes of 1.8 and 1.6 mm about its fovea, so that its side trees
-    are few, and its fields a halo that is just as wide as a side tree reaches, with crowns
-    so small, corners so narrow, lumens shared over so little and nothing wider for what
-    drains through it that it holds what they read.
+    are few, and its fields a halo of 0.6 mm, just as wide as a side tree reaches, with crowns
+    so small, corners so narrow, lines of the deep bed that begin where so little has come
+    together, lumens shared over so little and nothing wider for what drains through it that
+    it holds what they read.
     """
     fields_listed = [0.1, 0.0, 0.4, 0.9, 0.5, 0.3]
     of_beds = {"side_trees": 1, "margin": 0.1, "halo": 0.6, "side_tree_farthest": 0.6}
     of_beds.update(crown_longest=0.18, side_tree_pull_mm=0.1, line_lumen_along=0.1)
-    of_beds.update(deep_line_lumen_along=0.1, deep_drain_power=0.0)
+    of_beds.update(deep_line_lumen_along=0.1, deep_drain_power=0.0, downhill_from_mm2=0.0007)
     sim, vasculature = build(
         plexus_parameters={**COARSE_PLEXUS, "fine_axes": [1.8, 1.6]},
         observer={"output_directory": str(tmp_path), "capillary_fields": fields_listed},

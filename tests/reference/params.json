@@ -664,6 +664,15 @@
   0.65,
   1.6
  ],
+ "downhill_from_mm2": 0.0,
+ "downhill_road": 0.7,
+ "downhill_reach": 0.9,
+ "downhill_weak": 0.3,
+ "downhill_weak_mm": [
+  0.3,
+  1.2
+ ],
+ "downhill_edge_mm": 0.16,
  "crown_arms": [
   6,
   10

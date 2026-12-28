@@ -28,6 +28,7 @@ class Rule:
     share: float = 0.25  # from 0 to 1
     long: float = 2.0  # 0 or more
     between: tuple[float, float] = (1.0, 2.0)  # two numbers above 0 that do not fall
+    near: tuple[float, float] = (0.2, 0.4)  # and two that have bounds as well
 
 
 DOOR = doors.Door(
@@ -35,7 +36,10 @@ DOOR = doors.Door(
     whole={"rounds": (0, 5)},
     above_0=("step",),
     any_sign=("level",),
-    within={"share": (0.0, 1.0, "a share from 0 to 1")},
+    within={
+        "share": (0.0, 1.0, "a share from 0 to 1"),
+        "near": (0.1, 3.0, "two lengths from 0.1 to 3 mm"),
+    },
 )
 NO_NUMBER = ("1", None, True, [1.0], np.nan, np.inf, -np.inf, 10**400, -(10**400))
 
@@ -88,6 +92,12 @@ def test_one_number_as_a_number_of_python_and_infinity_for_what_is_none(
             ((2.0, 1.0), (0.0, 1.0), (1.0, np.inf), (1.0,), (1.0, 2.0, 3.0), 1.0, "ab"),
             r"two finite numbers above 0, the first not above the second, like \(1.0, 2.0\)",
         ),
+        (
+            "near",
+            ((0.4, 0.2), (0.0, 0.2)),
+            r"two finite numbers above 0, the first not above the second, like \(0.2, 0.4\)",
+        ),
+        ("near", ((0.09, 0.2), (0.2, 3.1), (4.0, 5.0)), "two lengths from 0.1 to 3 mm"),
     ),
 )
 def test_a_number_that_cannot_be_what_it_is_is_refused_by_its_name(
@@ -117,7 +127,8 @@ def test_what_a_door_takes_comes_out_as_numbers_of_python() -> None:
     whole and a pair a tuple; the defaults where none is given; and nothing that is no rule
     of the kind that is asked."""
     at_the_bounds = Rule(rounds=0, level=-3.0, share=1.0, long=0.0, between=(1.0, 1.0))
-    assert DOOR.check(at_the_bounds) is None and DOOR.check(Rule(rounds=5, share=0.0)) is None
+    assert DOOR.check(at_the_bounds) is None
+    assert DOOR.check(Rule(rounds=5, share=0.0, near=(0.1, 3.0))) is None
     of_numpy = Rule(
         rounds=np.int16(4),
         step=np.float32(0.1),
@@ -125,11 +136,12 @@ def test_what_a_door_takes_comes_out_as_numbers_of_python() -> None:
         share=np.float64(0.5),
         long=np.int8(3),
         between=np.array([1.5, 2.5], dtype=np.float32),
+        near=[0.25, 0.5],
     )
     taken = DOOR.taken(of_numpy, Rule)
-    assert taken == Rule(4, float(np.float32(0.1)), 1.0, 0.5, 3.0, (1.5, 2.5))
+    assert taken == Rule(4, float(np.float32(0.1)), 1.0, 0.5, 3.0, (1.5, 2.5), (0.25, 0.5))
     kinds = [type(getattr(taken, entry.name)) for entry in dataclasses.fields(Rule)]
-    assert kinds == [int, float, float, float, float, tuple]
+    assert kinds == [int, float, float, float, float, tuple, tuple]
     assert DOOR.taken(None, Rule) == Rule()
     for other in ({"step": 1.0}, 3, Rule):
         with pytest.raises(ValueError) as refused:

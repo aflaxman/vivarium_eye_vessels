@@ -29,14 +29,43 @@ def as_it_stands(speed, radius, preset, *rest):  # the column "speed" is the wei
     speed = np.asarray(speed, float); return np.broadcast_to(np.where(np.isnan(speed), 1.0, speed), np.broadcast_shapes(speed.shape, np.shape(radius))).copy()
 
 
+def chains(x, y, a, b, strand, bed, spec, rng):
+    """A name for every piece: strands that run on into each other at a place where strands meet, by an angle of at least ``angle`` degrees between them, are one line; a line is cut at such places by chance, so that its mean length is about ``cut`` mm."""
+    use = np.flatnonzero(strand >= 0); order = use[np.argsort(strand[use], kind="stable")]; first = np.flatnonzero(np.r_[True, np.diff(strand[order]) != 0]); parts = np.split(order, first[1:]); ends = {}; length = np.empty(len(parts)); parent = np.arange(len(parts))
+    for i, rows in enumerate(parts):
+        pa, pb = a[rows], b[rows]; length[i] = np.hypot(x[pa] - x[pb], y[pa] - y[pb]).sum(); near = {}
+        for q, r in zip(pa.tolist(), pb.tolist()): near.setdefault(q, []).append(r); near.setdefault(r, []).append(q)
+        for q, others in near.items():
+            if len(others) != 1: continue
+            back, here, gone = q, others[0], np.hypot(x[q] - x[others[0]], y[q] - y[others[0]])
+            while gone < 0.025 and len(near[here]) == 2: back, here = here, near[here][0] if near[here][1] == back else near[here][1]; gone += np.hypot(x[back] - x[here], y[back] - y[here])
+            ends.setdefault((q, int(bed[rows[0]])), []).append((i, np.arctan2(y[here] - y[q], x[here] - x[q])))
+    def root(i):
+        while parent[i] != i: parent[i] = parent[parent[i]]; i = parent[i]
+        return i
+    least = np.radians(spec["angle"])
+    for place in sorted(ends):
+        them = ends[place]
+        pairs = sorted(((-abs(np.angle(np.exp(1j * (them[p][1] - them[q][1])))), p, q) for p in range(len(them)) for q in range(p)), key=lambda t: t[0]); taken = set()
+        for minus, p, q in pairs:
+            if -minus < least or p in taken or q in taken: continue
+            taken |= {p, q}; i, j = them[p][0], them[q][0]
+            if rng.uniform() < np.exp(-0.5 * (length[i] + length[j]) / spec["cut"]): parent[root(i)] = root(j)
+    name = np.full(len(strand), -1); 
+    for i, rows in enumerate(parts): name[rows] = root(i)
+    if spec.get("say"): L = np.bincount([root(i) for i in range(len(parts))], length); L = L[L > 0]; print("lines", len(L), "mean", L.mean().round(3), "weighted by length", ((L**2).sum() / L.sum()).round(3), "p90", np.percentile(L, 90).round(3), flush=True)
+    return name
+
+
 def strand_weights(nd, sg, e, spec):
     """The share of its signal that every piece gives. low + (1 - low) u^power, u drawn for the strand: ``fine`` [low, power] for the capillaries of ``beds``, ``crown`` for the small venules of the deep bed; ``feet`` [low, power, mm]: one more factor for the places of gathering, drawn for the foot, of a piece the mean over the feet about it with the weight exp(-(distance / mm)^2); ``patch`` [low, mm]: one that is smooth in the tissue; ``scale``: all of it once more."""
     rng = np.random.default_rng([e, 77]); kind, bed, role, strand = (sg[k].to_numpy() for k in ("kind", "bed", "role", "strand")); beds = spec.get("beds", [2, 3])
     x, y = nd.x.to_numpy(), nd.y.to_numpy(); a, b = sg.a.to_numpy(), sg.b.to_numpy(); mid = np.c_[(x[a] + x[b]) / 2, (y[a] + y[b]) / 2]
     w = np.full(len(sg), np.nan); fine = (kind == 3) & np.isin(bed, beds); crown = (kind == 2) & (bed == 3)
-    ids, at = np.unique(strand, return_inverse=True); u = rng.uniform(size=len(ids))[at]
-    for which, name in ((fine, "fine"), (crown, "crown")):
-        if name in spec: low, power = spec[name]; w = np.where(which, low + (1 - low) * u**power, w)
+    name = strand if "chain" not in spec else chains(x, y, a, b, np.where(fine | crown, strand, -1), bed, spec["chain"], rng)
+    ids, at = np.unique(name, return_inverse=True); u = rng.uniform(size=len(ids))[at]
+    for which, part in ((fine, "fine"), (crown, "crown")):
+        if part in spec: low, power = spec[part]; w = np.where(which, low + (1 - low) * u**power, w)
     if "feet" in spec:
         low, power, mm = spec["feet"]; ends = np.concatenate([a[np.isin(role, (5, 6))], b[np.isin(role, (5, 6))]]); deep = np.zeros(len(nd), bool); deep[a[bed == 3]] = deep[b[bed == 3]] = True
         feet = np.unique(ends[deep[ends]]); f = low + (1 - low) * rng.uniform(size=len(feet)) ** power; at = np.c_[x[feet], y[feet]]
@@ -51,6 +80,19 @@ def strand_weights(nd, sg, e, spec):
     return w
 
 
+AS_IT_WAS = acquire._series_of_cell
+
+
+def by_the_beam(alike):
+    """The normal numbers of the speckle of a cell alike along the rows as far as the beam reaches: the likeness of neighbours is ``alike``, that of A-scans m apart alike^(m^2), for a Gaussian beam, and not alike^m."""
+    from scipy.ndimage import gaussian_filter1d
+    sigma = np.sqrt(-0.25 / np.log(alike))
+    def series(seed, stream, volume, cell, shape, corr):
+        drawn = AS_IT_WAS(seed, stream, volume, cell, shape, 0); along = acquire._array_axis_of_fast_axis(volume); away = np.arange(-6, 7); w = np.exp(-0.5 * (away / sigma) ** 2)
+        return gaussian_filter1d(drawn, sigma, axis=along, mode="wrap", radius=6) * w.sum() / np.sqrt((w**2).sum())
+    return series
+
+
 def one(job):
     e, versions, IN, OUT = job
     nd, sg, meta, grid = pickle.load(open(f"{IN}/pk_{e}.pkl", "rb"))
@@ -58,12 +100,12 @@ def one(job):
     base = presets.PRESETS["plex_3mm_matched"]
     sg0 = sg
     for name, numbers in versions:
-        numbers = dict(numbers); weight = numbers.pop("weight", None); p = changed(base, numbers); sg = sg0
+        numbers = dict(numbers); weight = numbers.pop("weight", None); gain = numbers.pop("gain", 1.0); beam = numbers.pop("beam", None); acquire._series_of_cell = by_the_beam(beam) if beam else AS_IT_WAS; p = changed(base, numbers); sg = sg0
         if weight: sg = sg0.assign(speed=strand_weights(nd, sg0, e, weight)); scene.flow_weight = as_it_stands
         s = scene.build_scene(nd, sg, meta, surfaces.from_layer_grid(grid), p, tuple(float(v) for v in meta["field"]["centre"]))
         im = acquire.acquire(s, 7000 + e, Acquisition(), slabs=("superficial", "deep")).images
         os.makedirs(f"{OUT}/{name}", exist_ok=True)
-        for slab, tail in (("superficial", ""), ("deep", "_deep")): Image.fromarray(as_print3(im[slab], e * 2)).save(f"{OUT}/{name}/pk_{e}{tail}.png")
+        for slab, tail in (("superficial", ""), ("deep", "_deep")): Image.fromarray(as_print3(im[slab] if slab == "superficial" or gain == 1.0 else np.clip(np.rint(np.asarray(im[slab], float) * gain), 0, 255).astype(np.uint8), e * 2)).save(f"{OUT}/{name}/pk_{e}{tail}.png")
     print(e, "done", flush=True)
 
 

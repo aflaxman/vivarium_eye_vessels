@@ -1,0 +1,790 @@
+--- a/src/vivarium_eye_vessels/retina/capillaries.py
++++ b/src/vivarium_eye_vessels/retina/capillaries.py
+@@ -2034,6 +2034,17 @@
+         feet[feet >= 0],
+         _drainage_rule(build.params),
+     )
++    route = lines.ROUTE or {}
++    if route.get("strength") and len(feet[feet >= 0]):  # TRIAL: few feet are strong
++        low, high, power = route["strength"]
++        at = feet[feet >= 0]
++        nearest = cKDTree(np.column_stack([bed.x[at], bed.y[at]])).query(
++            np.column_stack([0.5 * (bed.x[a] + bed.x[b]), 0.5 * (bed.y[a] + bed.y[b])])
++        )[1]
++        u = tissue.hash01(
++            build.key, tissue.STREAMS["line_left_out"], np.int64(77), *tissue.cell_names(bed.x[at], bed.y[at])
++        )
++        factor = factor ** (low + (high - low) * u**power)[nearest]
+     return dataclasses.replace(bed, radius=bed.radius * factor[stands_for])
+ 
+ 
+@@ -2189,12 +2200,15 @@
+     return stands
+ 
+ 
++EDGE_IN = [0.0]  # TRIAL
++
++
+ def _outside_the_edge(build: _Build, label: int) -> beds.Field:
+     """How far places lie outside the inner edge of the lines of a bed, mm, below 0 inside
+     it, whatever the box. The lines of every bed are told it in every box: they lean round
+-    the fovea far outside the edge (``line_around_mm``, and ``deep_line_around_mm`` of the
+-    intermediate bed, and of the deep one where it has no ways), and those of a deeper bed can
+-    begin farther outside the edge of their bed than the rules of the fovea reach (``fields``).
++    the fovea far outside the edge (``line_around_mm``, and ``deep_line_around_mm`` of the two
++    deeper beds), and those of a deeper bed can begin farther outside the edge of their bed
++    than the rules of the fovea reach (``fields``).
+ 
+     Of the superficial bed it is the inner edge of the bed as the fields have it. The lines of
+     the intermediate bed begin ``middle_edge_farther`` outside the edge of theirs. Those of the
+@@ -2213,7 +2227,7 @@
+         # 0 at the fovea itself, which has no angle
+         beside = x * x / np.maximum(x * x + y * y, _NO_RADIUS**2)
+         begins = p["deep_edge_farther"] + p["deep_edge_wide"] * beside
+-        return outside(x, y) - (begins + p["deep_edge_rough"] * ragged(x, y))
++        return outside(x, y) - (begins + p["deep_edge_rough"] * ragged(x, y)) + EDGE_IN[0]
+ 
+     return beyond
+ 
+@@ -2424,10 +2438,12 @@
+         _made(build.fields),
+         _made(build.pathways),
+         build.params,
+-        _where_lines_of_the_deep_bed_stand(build),
++        _where_lines_of_the_deep_bed_stand(build, float((lines.ROUTE or {}).get("feet_from_edge", 0.0))),
+         max(reads - build.params["halo"], 0.0) + rule.apart + 2.0 * places.BESIDE,
+     )
+-    may_stand = _where_lines_of_the_deep_bed_stand(build, _CROWNS_FROM_THE_EDGE)
++    may_stand = _where_lines_of_the_deep_bed_stand(
++        build, float((lines.ROUTE or {}).get("crowns_from_edge", _CROWNS_FROM_THE_EDGE))  # TRIAL
++    )
+ 
+     def about(names: np.ndarray, at: np.ndarray, others: np.ndarray) -> crowns.Crowns:
+         """The crowns of the pathways ``names`` about their feet ``at``."""
+@@ -2514,9 +2530,12 @@
+     on the way to a foot (:func:`_wider_towards_the_feet`)."""
+     p = build.params
+     neither = np.zeros(len(standing.xy), dtype=np.int64)
++    EDGE_IN[0] = 0.0  # TRIAL
+     banks, at, beyond = _with_crowns(
+         build, _points_of_a_bed(build, _DEEP, standing, neither), standing
+     )
++    route = lines.ROUTE or {}
++    EDGE_IN[0] = float(route.get("edge_in", 0.0))  # TRIAL: the lines go so much farther in
+     patch = _wave(build, "patch", p["deep_patch_lengths"], _LUMENS_OF_THE_DEEP_LINES)
+     feet = [pathway.foot for pathway in _made(build.pathways).values() if pathway.foot >= 0]
+     outside = _outside_the_edge(build, _DEEP)
+@@ -2526,8 +2545,17 @@
+         # beyond so many widths of the bell nothing is left of it
+         off = np.clip(outside(x, y) / p["deep_rim_wider_mm"], 0.0, 8.0)
+         of_the_rim = 1.0 + p["deep_rim_wider"] * np.exp(-(off**2))
++        if lines.ROUTE is not None and "rim_wider" in lines.ROUTE:  # TRIAL
++            off = np.clip(outside(x, y) / lines.ROUTE["rim_wider_mm"], 0.0, 8.0)
++            of_the_rim = 1.0 + lines.ROUTE["rim_wider"] * np.exp(-(off**2))
++        if "fade" in route:  # TRIAL: the finest vessels are at the very edge
++            least, mm, spread = route["fade"]
++            wide = mm * np.exp(spread * fades(x, y))
++            s = np.clip(outside(x, y) / wide, 0.0, 1.0)
++            of_the_rim = of_the_rim * (least + (1.0 - least) * s * s * (3.0 - 2.0 * s))
+         return of_the_rim * np.exp(p["deep_patch_sd"] * patch(x, y))
+ 
++    fades = _wave(build, "strand_sway", (0.12, 0.5), 7)  # TRIAL
+     _deeper_bed_in_lines(
+         build,
+         _DEEP,
+@@ -2556,7 +2584,9 @@
+         dives,
+         _made(build.pathways),
+         build.params,
+-        _where_lines_of_the_deep_bed_stand(build) if with_side_trees else None,
++        _where_lines_of_the_deep_bed_stand(build, float((lines.ROUTE or {}).get("feet_from_edge", 0.0)))
++        if with_side_trees
++        else None,
+     )
+     if with_side_trees:
+         _deep_bed_in_lines(build, standing)
+--- /dev/null
++++ b/src/vivarium_eye_vessels/retina/cheapest.py
+@@ -0,0 +1,261 @@
++"""TRIAL: the ways on which a bed drains as the cheapest ways through an uneven tissue."""
++from __future__ import annotations
++
++import numpy as np
++from scipy import ndimage
++from skimage.graph import MCP_Geometric
++
++from vivarium_eye_vessels.retina import tissue
++
++# the numbers of the trial; deep_server sets lines.ROUTE to overrides of these
++NUMBERS = dict(
++    ridges=1.0,  # how much cheaper a ridge of the noise at the distance of the lines is
++    rough=0.6, rough_mm=(0.10, 0.30),  # a smooth noise of the cost
++    far=0.0, far_mm=(0.5, 1.5),  # and one over a long way
++    road=0.25,  # what a mm along a branch of a crown costs
++    foot=0.0,  # mm: up to so much more costs a foot, by a random number of its own
++    foot_power=1.0,  # u ** this
++    weak=0.3, weak_mm=(0.3, 1.2),  # mm: so much more costs a foot with a small crown
++    rounds=3, gather=0.35, gather_mm2=0.002,  # rounds in which a way through which much drains gets cheaper
++    from_mm2=0.0016,
++    rim_cheap=0.0, rim_mm=0.03, rim_wide=0.03, rim_level=0.2, rim_contrast=0.6, rim_lengths=(0.35, 0.8),
++    rim_dear=0.0, rim_dear_mm=0.15,  # radially outward costs more near the rim (not used)
++    from_unequal=0.0, from_mm=(0.3, 0.9),  # the area before a line begins, uneven from place to place
++)
++
++
++def ways(key, fine, height, veins, outside, allowed, noise_over, route):
++    """The cells in which a line runs, and how much of the bed (mm^2) drains through every cell."""
++    n = {**NUMBERS, **{k: v for k, v in (route or {}).items() if k in NUMBERS}}
++    side, shape = fine.side, fine.shape
++    cost = np.exp(-n["ridges"] * np.clip(height, -2.0, 2.0))
++    if n["rough"]:
++        cost = cost * np.exp(n["rough"] * noise_over(key, "line_wander", n["rough_mm"], fine))
++    if n["far"]:
++        cost = cost * np.exp(n["far"] * noise_over(key, "line_patch", n["far_mm"], fine))
++    if outside is not None and n["rim_cheap"]:
++        x, y = fine.centres()
++        turn = np.arctan2(y, x)
++        waves = tissue.waves(key, tissue.STREAMS["line_edge"], n["rim_lengths"], component=1)
++        at = np.stack([0.45 * np.cos(turn).ravel(), 0.45 * np.sin(turn).ravel()], axis=-1)
++        some = np.clip(n["rim_level"] + n["rim_contrast"] * tissue.noise(at, waves), 0.0, 1.0).reshape(shape)
++        band = np.exp(-(((outside - n["rim_mm"]) / n["rim_wide"]) ** 2))
++        cost = cost * np.exp(-n["rim_cheap"] * some * band)
++    # the branches and their feet
++    i, j = (np.floor(v / side).astype(np.int64) - k for v, k in zip((veins.x, veins.y), (fine.i0, fine.j0)))
++    held = (i >= 0) & (i < shape[0]) & (j >= 0) & (j < shape[1])
++    parent = veins.parent
++    count = len(parent)
++    onto = np.where(parent >= 0, parent, np.arange(count))
++    own = np.hypot(veins.x - veins.x[onto], veins.y - veins.y[onto])
++    root = onto.copy()
++    for _ in range(max(count, 1).bit_length()):
++        root = root[root]
++    crown = np.bincount(root, weights=own, minlength=count)
++    branch = np.zeros(shape, dtype=bool)
++    # the cells of the pieces of the branches, not of their nodes alone
++    for share in (0.0, 0.25, 0.5, 0.75):
++        px = (1 - share) * veins.x + share * veins.x[onto]
++        py = (1 - share) * veins.y + share * veins.y[onto]
++        a, b = np.floor(px / side).astype(np.int64) - fine.i0, np.floor(py / side).astype(np.int64) - fine.j0
++        ok = (a >= 0) & (a < shape[0]) & (b >= 0) & (b < shape[1])
++        branch[a[ok], b[ok]] = True
++    cost = np.where(allowed | branch, cost, -1.0)
++    cost[branch] = n["road"]
++    feet = np.flatnonzero((parent < 0) & held)
++    low, high = n["weak_mm"]
++    weak = n["weak"] * np.clip((high - crown[feet]) / (high - low), 0.0, 1.0)
++    u = tissue.hash01(key, tissue.STREAMS["line_left_out"], *tissue.cell_names(veins.x[feet], veins.y[feet]))
++    more = weak + n["foot"] * u ** n["foot_power"]
++    starts = np.column_stack([i[feet], j[feet]])
++    at_feet = np.maximum(2.0 * more / side, n["road"])
++    area = None
++    for r in range(int(n["rounds"]) + 1):
++        now = cost
++        if area is not None:
++            now = np.where((cost > 0) & ~branch, cost * (1.0 + area / n["gather_mm2"]) ** -n["gather"], cost)
++        now = now.copy()
++        now[starts[:, 0], starts[:, 1]] = at_feet
++        find = MCP_Geometric(now, fully_connected=True)
++        total, trace = find.find_costs([tuple(s) for s in starts])
++        offsets = np.array(find.offsets)
++        trace = np.asarray(trace).astype(np.int64)
++        number = np.arange(shape[0] * shape[1]).reshape(shape)
++        step = offsets @ np.array([shape[1], 1])
++        leads = trace >= 0
++        to = np.where(leads, number - step[np.maximum(trace, 0)], -1).ravel()
++        cells = (allowed & np.isfinite(total)).ravel().astype(np.float64)
++        far = to.copy()
++        for _ in range(16):
++            has = np.flatnonzero(far >= 0)
++            if not len(has):
++                break
++            cells = cells + np.bincount(far[has], cells[has], minlength=len(cells))
++            nxt = np.full(len(far), -1, dtype=np.int64)
++            nxt[has] = far[far[has]]
++            far = nxt
++        area = cells.reshape(shape) * side**2
++    least = np.full(shape, n["from_mm2"])
++    if n["from_unequal"]:
++        least = least * np.exp(n["from_unequal"] * noise_over(key, "line_patch", n["from_mm"], fine))
++    line = (area >= least) & allowed
++    between = ndimage.binary_closing(line, np.ones((3, 3), dtype=bool))
++    return (line | between) & allowed, area, np.isfinite(total)
++
++
++FIELD = dict(
++    rough=0.6, rough_mm=(0.12, 0.40),  # a smooth noise of the cost of a mm
++    far=0.3, far_mm=(0.5, 1.5),
++    road=0.6,  # what a mm along a branch of a crown costs
++    foot=0.4, foot_power=1.0,  # mm: up to so much more costs a foot, by a number of its own
++    weak=0.3, weak_mm=(0.3, 1.2),
++    rounds=3, gather=0.3, gather_mm2=0.01, cheapest=0.5,  # a way through which much drains gets cheaper, down to this
++    rim_cheap=0.7, rim_mm=0.05, rim_wide=0.05, rim_level=0.3, rim_contrast=0.8, rim_lengths=(0.35, 0.9),
++    turn=1.0,  # share of the turn along the edge of the present rule
++    smooth_cost=0.03, smooth_way=0.03, moves=2,
++)
++
++
++from scipy.sparse import coo_matrix
++from scipy.sparse.csgraph import dijkstra
++
++
++def cheapest(cost, starts, start_cost, side):
++    """The least cost of a way from every cell to a start, and the cell to which it goes on: ways of 16 directions."""
++    n, m = cost.shape
++    number = np.arange(n * m).reshape(n, m)
++    a_, b_, w_ = [], [], []
++
++    def cut(d, size):
++        return slice(max(-d, 0), size - max(d, 0))
++
++    for i, j in ((0, 1), (1, 0), (1, 1), (1, -1), (1, 2), (2, 1), (1, -2), (2, -1)):
++        here, there = (cut(i, n), cut(j, m)), (cut(-i, n), cut(-j, m))
++        c = 0.5 * (cost[here] + cost[there])
++        if max(abs(i), abs(j)) == 2:
++            # the two cells between which the step passes
++            s, t = np.sign(i), np.sign(j)
++            one = (s, 0) if abs(i) == 2 else (0, t)
++            ii, jj = np.indices(c.shape)
++            ii, jj = ii + here[0].start, jj + here[1].start
++            c = 0.5 * c + 0.25 * (cost[ii + one[0], jj + one[1]] + cost[ii + s, jj + t])
++        w = c * np.hypot(i, j) * side
++        ok = np.isfinite(w)
++        a_.append(number[here][ok]); b_.append(number[there][ok]); w_.append(w[ok])
++    first = n * m
++    a_.append(np.full(len(starts), first)); b_.append(number[starts[:, 0], starts[:, 1]]); w_.append(np.maximum(start_cost, 1e-6))
++    a_, b_, w_ = map(np.concatenate, (a_, b_, w_))
++    graph = coo_matrix((w_, (a_, b_)), shape=(first + 1, first + 1)).tocsr()
++    total, onto = dijkstra(graph, directed=False, indices=first, return_predecessors=True)
++    onto = np.where((onto < 0) | (onto == first), -1, onto).astype(np.int64)
++    return total[:first].reshape(n, m), onto[:first]
++
++
++def drained(total, onto, allowed, side):
++    """How much of the bed (mm^2) drains through every cell."""
++    cells, far = (allowed & np.isfinite(total)).ravel().astype(np.float64), onto.copy()
++    for _ in range(16):
++        has = np.flatnonzero(far >= 0)
++        if not len(has):
++            break
++        cells = cells + np.bincount(far[has], cells[has], minlength=len(cells))
++        nxt = np.full(len(far), -1, dtype=np.int64)
++        nxt[has] = far[far[has]]
++        far = nxt
++    return cells.reshape(total.shape) * side**2
++
++
++def _drained(total, trace, offsets, allowed, side):
++    shape = total.shape
++    number = np.arange(shape[0] * shape[1]).reshape(shape)
++    step = np.array(offsets) @ np.array([shape[1], 1])
++    trace = np.asarray(trace).astype(np.int64)
++    far = np.where(trace >= 0, number - step[np.maximum(trace, 0)], -1).ravel()
++    cells = (allowed & np.isfinite(total)).ravel().astype(np.float64)
++    for _ in range(16):
++        has = np.flatnonzero(far >= 0)
++        if not len(has):
++            break
++        cells = cells + np.bincount(far[has], cells[has], minlength=len(cells))
++        nxt = np.full(len(far), -1, dtype=np.int64)
++        nxt[has] = far[far[has]]
++        far = nxt
++    return cells.reshape(shape) * side**2
++
++
++def field(key, coarse, fine, veins, outside, stands, noise_over, rule, route):
++    """How the bed drains (a downhill.Flow) by the cheapest ways through a tissue in which a mm does not cost the same everywhere."""
++    from vivarium_eye_vessels.retina import downhill
++
++    n = {**FIELD, **{k: v for k, v in (route or {}).items() if k in FIELD}}
++    coarse = type(coarse)(2 * coarse.side, coarse.i0 // 2, coarse.j0 // 2, (coarse.shape[0] // 2, coarse.shape[1] // 2))
++    side, shape = coarse.side, coarse.shape
++    x, y = coarse.centres()
++    allowed = stands(x, y)
++    away = None if outside is None else outside(x, y)
++    if away is not None:
++        allowed = allowed & (away > 0.0)
++    cost = np.exp(n["rough"] * noise_over(key, "line_wander", n["rough_mm"], coarse))
++    if n["far"]:
++        cost = cost * np.exp(n["far"] * noise_over(key, "line_patch", n["far_mm"], coarse))
++    if away is not None and n["rim_cheap"]:
++        turn = np.arctan2(y, x)
++        waves = tissue.waves(key, tissue.STREAMS["line_edge"], n["rim_lengths"], component=1)
++        at = np.stack([0.45 * np.cos(turn).ravel(), 0.45 * np.sin(turn).ravel()], axis=-1)
++        some = np.clip(n["rim_level"] + n["rim_contrast"] * tissue.noise(at, waves), 0.0, 1.0).reshape(shape)
++        cost = cost * np.exp(-n["rim_cheap"] * some * np.exp(-(((away - n["rim_mm"]) / n["rim_wide"]) ** 2)))
++    parent, count = veins.parent, len(veins.parent)
++    onto = np.where(parent >= 0, parent, np.arange(count))
++    own = np.hypot(veins.x - veins.x[onto], veins.y - veins.y[onto])
++    root = onto.copy()
++    for _ in range(max(count, 1).bit_length()):
++        root = root[root]
++    crown = np.bincount(root, weights=own, minlength=count)
++    branch = np.zeros(shape, dtype=bool)
++    for share in (0.0, 0.33, 0.67):
++        a = np.floor(((1 - share) * veins.x + share * veins.x[onto]) / side).astype(np.int64) - coarse.i0
++        b = np.floor(((1 - share) * veins.y + share * veins.y[onto]) / side).astype(np.int64) - coarse.j0
++        ok = (a >= 0) & (a < shape[0]) & (b >= 0) & (b < shape[1])
++        branch[a[ok], b[ok]] = True
++    i, j = (np.floor(v / side).astype(np.int64) - k for v, k in zip((veins.x, veins.y), (coarse.i0, coarse.j0)))
++    held = (i >= 0) & (i < shape[0]) & (j >= 0) & (j < shape[1])
++    feet = np.flatnonzero((parent < 0) & held)
++    low, high = n["weak_mm"]
++    weak = n["weak"] * np.clip((high - crown[feet]) / (high - low), 0.0, 1.0)
++    u = tissue.hash01(key, tissue.STREAMS["line_left_out"], *tissue.cell_names(veins.x[feet], veins.y[feet]))
++    at_feet = weak + n["foot"] * u ** n["foot_power"]
++    cost = np.where(allowed | branch, cost, np.inf)
++    cost[branch] = np.minimum(cost[branch], n["road"])
++    starts, area = np.column_stack([i[feet], j[feet]]), None
++    for _ in range(int(n["rounds"]) + 1):
++        now = cost.copy()
++        if area is not None:
++            less = np.maximum((1.0 + area / n["gather_mm2"]) ** -n["gather"], n["cheapest"])
++            now = np.where(~branch, cost * less, cost)
++        total, onto_ = cheapest(now, starts, at_feet, side)
++        area = drained(total, onto_, allowed, side)
++    reached = np.isfinite(total)
++    # where nothing stands the cost is that of the nearest place where something may
++    near = ndimage.distance_transform_edt(~reached, return_distances=False, return_indices=True)
++    total = total[tuple(near)]
++    smooth = ndimage.gaussian_filter(total, n["smooth_cost"] / side, truncate=4.0)
++    way_x, way_y = downhill._of_length_1(*(-slope for slope in np.gradient(smooth, side)))
++    if away is not None and n["turn"]:
++        tx, ty = downhill._along_the_edge(way_x, way_y, away, side, rule)
++        way_x, way_y = downhill._of_length_1(way_x + n["turn"] * (tx - way_x), way_y + n["turn"] * (ty - way_y))
++    among = np.meshgrid(*((np.arange(f, f + c) + 0.5) / 4 - 0.5 - k for f, c, k in zip((fine.i0, fine.j0), fine.shape, (coarse.i0, coarse.j0))), indexing="ij")
++    way_x, way_y = (
++        ndimage.map_coordinates(ndimage.gaussian_filter(w, n["smooth_way"] / side, truncate=4.0), among, order=1, mode="nearest")
++        for w in (way_x, way_y)
++    )
++    runs = np.hypot(way_x, way_y) > 0.05
++    ends = np.zeros(fine.shape, dtype=bool)
++    i, j = (np.floor(v / fine.side).astype(np.int64) - k for v, k in zip((veins.x, veins.y), (fine.i0, fine.j0)))
++    held = (i >= 0) & (i < fine.shape[0]) & (j >= 0) & (j < fine.shape[1])
++    ends[i[held], j[held]] = True
++    return downhill.Flow(
++        angle=np.where(runs, np.arctan2(way_y, way_x), 0.0),
++        runs=runs,
++        drains=np.ones(fine.shape, dtype=bool),
++        ends=ndimage.binary_dilation(ends, iterations=1),
++    ), (total, area, cost)
+--- a/src/vivarium_eye_vessels/retina/downhill.py
++++ b/src/vivarium_eye_vessels/retina/downhill.py
+@@ -57,6 +57,7 @@
+ from vivarium_eye_vessels.retina.doors import Door
+ 
+ Field = Callable[[np.ndarray, np.ndarray], np.ndarray]
++TRIAL = None  # TRIAL: numbers of a trial, set by lines
+ 
+ # Numbers that stand in the rule itself: a change of one is a change of the rule.
+ # The slope is read on a lattice whose cells have so many sides of a cell of the lines.
+@@ -72,10 +73,8 @@
+ # A cell lies ahead from this cosine to the direction of its place on; and by so much times
+ # that cosine it counts as higher. A height counts no further than the third number.
+ _AHEAD, _STRAIGHT, _MOST_HEIGHT = 0.2, 0.6, 2.0
+-# Cells beside the cell of a node in which a way ends as well. With none the ways slip through
+-# between two nodes; with more of them a line comes to its end before it is near enough to a fine
+-# branch to stand on it (within some 7 um of a node). That holds of cells of about 5 um: of wider
+-# ones fewer lines stand on the branches.
++# Cells beside the cell of a node in which a way ends as well. With more of them a line would come
++# to its end before it is near enough to a fine branch to stand on it.
+ _ENDS_WITHIN = 1
+ # So many cells have to drain through one at the least for a line to run there. With one or two
+ # every cell is a line, and a plane of lines has no middle: the bed would be left empty.
+@@ -186,8 +185,19 @@
+     return far, np.bincount(onto, weights=own, minlength=count)[onto]
+ 
+ 
++def _heads(x, y, parent):
++    """TRIAL: the foot of every node, and for every node the way (a unit vector) in which the crown of its foot lies."""
++    count = len(x)
++    onto = np.where(parent >= 0, parent, np.arange(count))
++    for _ in range(max(count, 1).bit_length()):
++        onto = onto[onto]
++    mx, my = (np.bincount(onto, weights=v - v[onto], minlength=count) for v in (x, y))
++    size = np.maximum(np.hypot(mx, my), 1e-9)
++    return onto, (mx / size)[onto], (my / size)[onto]
++
++
+ def _costs(
+-    x: np.ndarray, y: np.ndarray, parent: np.ndarray, places: np.ndarray, rule: Rule
++    x: np.ndarray, y: np.ndarray, parent: np.ndarray, places: np.ndarray, rule: Rule, k: float = 1.0
+ ) -> tuple[np.ndarray, np.ndarray]:
+     """What it costs (mm) to drain from every one of some ``places``, (n, 2), and whether a
+     branch lies within reach of it. No place costs more than one out of reach."""
+@@ -198,13 +208,40 @@
+     of_node = np.r_[rule.road * along + rule.weak * weak, 0.0]
+     most = 2.0 * rule.reach + rule.weak
+     cost, near = np.full(len(places), most), np.zeros(len(places), dtype=bool)
++    one_side = 0.0 if TRIAL is None else float(TRIAL.get("one_side", 0.0))
++    asked = places
++    if len(x):  # TRIAL
++        foot, head_x, head_y = _heads(x, y, parent)
++        foot_x, foot_y = x[foot], y[foot]
++        if TRIAL is not None and TRIAL.get("strong"):  # so much more costs a foot, by a number of its own
++            u = TRIAL["_u"](foot_x, foot_y)
++            of_node[:-1] += float(TRIAL["strong"][0]) * u ** float(TRIAL["strong"][1])
++            most += float(TRIAL["strong"][0])
++            cost[:] = most
++    if len(x) and k != 1.0:  # TRIAL: a way round the fovea counts k times: a cone laid flat
++        def flat(px, py, turn=0.0):
++            r, a = np.hypot(px, py), k * (np.arctan2(py, px) + turn)
++            return np.column_stack([r * np.cos(a), r * np.sin(a)]), np.abs(a) <= math.pi
++        copies = [flat(x, y, turn) for turn in (0.0, -2 * math.pi, 2 * math.pi)]
++        foot_x, foot_y, head_x, head_y = (
++            np.concatenate([v[on] for _, on in copies]) for v in (foot_x, foot_y, head_x, head_y)
++        )
++        of_node = np.r_[np.concatenate([of_node[:-1][on] for _, on in copies]), 0.0]
++        laid = np.vstack([at[on] for at, on in copies])
++        x, y = laid.T
++        places = flat(places[:, 0], places[:, 1])[0]
+     if len(x):
+         tree = cKDTree(np.column_stack([x, y]))
+-        nearest = np.arange(1, min(_NEAREST, len(x)) + 1)
++        nearest = np.arange(1, min(_NEAREST if one_side == 0.0 else 4 * _NEAREST, len(x)) + 1)
+         for k in range(0, len(places), _AT_ONCE):
+             some = slice(k, k + _AT_ONCE)
+             away, node = tree.query(places[some], k=nearest, distance_upper_bound=rule.reach)
+             near[some] = np.isfinite(away[:, 0])
++            if one_side > 0.0:  # TRIAL: from behind its crown a foot is farther
++                fx, fy, hx, hy = (np.r_[v, 0.0][node] for v in (foot_x, foot_y, head_x, head_y))
++                dx, dy = asked[some][:, :1] - fx, asked[some][:, 1:] - fy
++                ahead = (dx * hx + dy * hy) / np.maximum(np.hypot(dx, dy), 1e-6)
++                away = away * (1.0 + 0.5 * one_side * (1.0 - ahead))
+             cost[some] = np.minimum((away + of_node[node]).min(axis=1), most)
+     return cost, near
+ 
+@@ -264,9 +301,23 @@
+     at = [wide * (k + np.arange(n) + 0.5) for k, n in zip(low, count)]
+     at_x, at_y = np.meshgrid(*at, indexing="ij")
+     places = np.column_stack([at_x.ravel(), at_y.ravel()])
+-    cost, near = (v.reshape(count) for v in _costs(x, y, parent, places, rule))
+-    smooth = ndimage.gaussian_filter(cost, _SMOOTH_COST / wide, truncate=_BELLS)
+-    way_x, way_y = _of_length_1(*(-slope for slope in np.gradient(smooth, wide)))
++    def ways_of(k):  # TRIAL
++        cost, near = (v.reshape(count) for v in _costs(x, y, parent, places, rule, k))
++        smooth = ndimage.gaussian_filter(cost, _SMOOTH_COST / wide, truncate=_BELLS)
++        slope_x, slope_y = np.gradient(smooth, wide)
++        if k != 1.0:
++            r = np.maximum(np.hypot(at_x, at_y), 1e-6)
++            rx, ry = at_x / r, at_y / r
++            out, about = slope_x * rx + slope_y * ry, (slope_y * rx - slope_x * ry) / k**2
++            slope_x, slope_y = out * rx - about * ry, out * ry + about * rx
++        return (*_of_length_1(-slope_x, -slope_y), near)
++
++    way_x, way_y, near = ways_of(1.0 if TRIAL is None else float(TRIAL.get("around", 1.0)))
++    if outside is not None and TRIAL is not None and TRIAL.get("around_rim"):
++        k_rim, rim_mm = TRIAL["around_rim"]
++        rim_x, rim_y, _ = ways_of(float(k_rim))
++        bell = np.exp(-(np.clip(outside(at_x, at_y) / rim_mm, 0.0, 16.0) ** 2))
++        way_x, way_y = _of_length_1(way_x + bell * (rim_x - way_x), way_y + bell * (rim_y - way_y))
+     if outside is not None:
+         way_x, way_y = _of_length_1(
+             *_along_the_edge(way_x, way_y, outside(at_x, at_y), wide, rule)
+@@ -344,6 +395,7 @@
+     allowed: np.ndarray,
+     side: float,
+     rule: Rule,
++    more: np.ndarray | None = None,
+ ) -> np.ndarray:
+     """The cells of the lattice in which a line runs because enough of the bed drains through
+     them; the lines are as wide as the ways that lie beside each other.
+@@ -359,7 +411,18 @@
+     way_x, way_y = (np.where(flow.runs, of(angle), 0.0) for of in (np.cos, np.sin))
+     onto = _onto(way_x, way_y, np.clip(height, -_MOST_HEIGHT, _MOST_HEIGHT), allowed)
+     onto[flow.ends] = -1
+-    line = _gathered(onto, allowed, enough) >= enough
++    if more is None:
++        line = _gathered(onto, allowed, enough) >= enough
++    else:  # TRIAL: so many times as much has to come together; a line that has begun goes on
++        need = enough * more
++        line = (_gathered(onto, allowed, int(math.ceil(need.max()))) >= need).ravel()
++        to_, front = onto.ravel(), np.flatnonzero(line)
++        while len(front):
++            to = to_[front]
++            to = np.unique(to[to >= 0])
++            front = to[~line[to]]
++            line[front] = True
++        line = line.reshape(allowed.shape)
+     # two ways with no more than two cells between them are one line
+     between = ndimage.binary_closing(line, np.ones((3, 3), dtype=bool))
+     return (line | between) & allowed
+--- a/src/vivarium_eye_vessels/retina/lines.py
++++ b/src/vivarium_eye_vessels/retina/lines.py
+@@ -124,12 +124,13 @@
+ from scipy.spatial import cKDTree
+ from skimage.morphology import skeletonize
+ 
+-from vivarium_eye_vessels.retina import beds, downhill, tissue
++from vivarium_eye_vessels.retina import beds, cheapest, downhill, tissue
+ from vivarium_eye_vessels.retina.doors import Door, as_float
+ from vivarium_eye_vessels.retina.tissue import Box
+ 
+ ARTERY, VEIN = 1, 2
+ Field = Callable[[np.ndarray, np.ndarray], np.ndarray]
++ROUTE = None  # TRIAL
+ 
+ # The kind and the role of a line in the files of a network: a capillary of a bed.
+ _CAPILLARY, _CAPILLARY_OF_A_BED = 3, 7
+@@ -1274,6 +1275,188 @@
+         lines.y = lines.y + pull * (middle @ lines.y - lines.y)
+ 
+ 
++def _woven(lines: _Lines, key: np.uint64, banks: Banks, links: pd.DataFrame, n: dict) -> dict:
++    """TRIAL: links between lines that run side by side, one asked for in a cell of ``pitch`` mm with the chance
++    ``links``, over ``apart`` mm; and of the strands between two such links the share ``cut`` is taken out, so that the
++    way goes on over a link to the line beside it."""
++    pitch, share, cut = float(n.get("pitch", 0.10)), float(n.get("links", 0.8)), float(n.get("cut", 0.5))
++    low, high = n.get("apart", (0.02, 0.075))
++    from_foot = float(n.get("from_foot", 0.0))
++    count = len(lines.x)
++    if not count or share <= 0.0:
++        return {}
++    stream = tissue.STREAMS["line_left_out"]
++    at = np.column_stack([lines.x, lines.y])
++    name = tissue.hash_u64(key, stream, *tissue.cell_names(lines.x, lines.y))
++    rank = tissue.hash01(name, stream, np.int64(11))
++    degree = lines.pieces_at()
++    strand, strands, _, _, _ = beds.chains(count, lines.a, lines.b, lines.foot >= 0)
++    of_node = np.full(count, -1, dtype=np.int64)
++    of_node[lines.a] = strand
++    of_node[lines.b] = strand
++    way_x, way_y = _ways_of_the_nodes(lines)
++    free = np.flatnonzero((degree == 2) & (lines.foot < 0))
++    if from_foot > 0.0:
++        feet = np.flatnonzero((banks.parent < 0) & (banks.vtype == VEIN))
++        off = cKDTree(np.column_stack([banks.x[feet], banks.y[feet]])).query(at[free])[0]
++        free = free[off > from_foot]
++    ci, cj = np.floor(lines.x[free] / pitch).astype(np.int64), np.floor(lines.y[free] / pitch).astype(np.int64)
++    order = np.lexsort((rank[free], cj, ci))
++    first = np.r_[True, (np.diff(ci[order]) != 0) | (np.diff(cj[order]) != 0)]
++    asks = free[order[first]]
++    asks = asks[tissue.hash01(name[asks], stream, np.int64(12)) < share]
++    asks = asks[np.lexsort((lines.y[asks], lines.x[asks]))]
++    tree = cKDTree(at)
++    near = tree.query_ball_point(at[asks], high)
++    lots, ends = [], []
++    for end, some in zip(asks.tolist(), near):
++        some = np.array(sorted(some), dtype=np.int64)
++        some = some[(degree[some] == 2) & (lines.foot[some] < 0) & (of_node[some] != of_node[end])]
++        to = at[some] - at[end]
++        far = np.hypot(to[:, 0], to[:, 1])
++        along = np.abs(to[:, 0] * way_x[end] + to[:, 1] * way_y[end]) / np.maximum(far, 1e-9)
++        beside = np.abs(way_x[some] * way_x[end] + way_y[some] * way_y[end])
++        slant = 0.25 + 0.5 * float(tissue.hash01(name[end], stream, np.int64(13)))
++        cost = far * (1.0 + 2.0 * np.abs(along - slant))
++        cost = np.where((far >= low) & (along < 0.85) & (beside > 0.5), cost, np.inf)
++        lots.append((np.broadcast_to(at[end], to.shape), at[some], cost)); ends.append((end, some))
++    standing = _Standing.of(lines, banks, links)
++    ways = standing.lay(lots)
++    new_x, new_y, new_a, new_b, taken = [], [], [], [], np.zeros(count, dtype=bool)
++    number = count
++    for (end, some), way in zip(ends, ways):
++        if way < 0 or taken[end] or taken[some[way]]:
++            continue
++        other = int(some[way]); taken[end] = taken[other] = True
++        parts = max(int(round(np.hypot(*(at[other] - at[end])) / 0.006)), 2)
++        t = np.arange(1, parts) / parts
++        new_x.append((1 - t) * at[end, 0] + t * at[other, 0]); new_y.append((1 - t) * at[end, 1] + t * at[other, 1])
++        ids = np.r_[end, number + np.arange(parts - 1), other]; number += parts - 1
++        new_a.append(ids[:-1]); new_b.append(ids[1:])
++    if not new_x:
++        return {}
++    lines.x, lines.y = np.r_[lines.x, np.concatenate(new_x)], np.r_[lines.y, np.concatenate(new_y)]
++    lines.foot = np.r_[lines.foot, np.full(number - count, _NONE, dtype=np.int64)]
++    lines.add(np.concatenate(new_a), np.concatenate(new_b))
++    is_link = np.r_[np.zeros(len(strand), dtype=bool), np.ones(sum(map(len, new_a)), dtype=bool)]
++    taken = np.r_[taken, np.zeros(number - count, dtype=bool)]
++    gone = 0
++    if cut > 0.0:
++        strand, strands, _, _, _ = beds.chains(len(lines.x), lines.a, lines.b, lines.foot >= 0)
++        degree = lines.pieces_at()
++        marks = np.zeros((strands, 2), dtype=np.int64)
++        joint = np.r_[lines.a, lines.b]; its = np.r_[strand, strand]
++        at_joint = taken[joint] & (degree[joint] >= 3)
++        ends_of = [[] for _ in range(strands)]
++        for s, j in zip(its[at_joint].tolist(), joint[at_joint].tolist()):
++            ends_of[s].append(j)
++        linkish = np.zeros(strands, dtype=bool); linkish[strand[is_link]] = True
++        long = np.bincount(strand, weights=lines.lengths(), minlength=strands)
++        mid_x = np.bincount(strand, weights=0.5 * (lines.x[lines.a] + lines.x[lines.b]), minlength=strands) / np.maximum(np.bincount(strand, minlength=strands), 1)
++        mid_y = np.bincount(strand, weights=0.5 * (lines.y[lines.a] + lines.y[lines.b]), minlength=strands) / np.maximum(np.bincount(strand, minlength=strands), 1)
++        chance = tissue.hash01(tissue.hash_u64(key, stream, *tissue.cell_names(mid_x, mid_y)), stream, np.int64(14))
++        used, goes = set(), np.zeros(strands, dtype=bool)
++        for s in np.argsort(chance, kind="stable").tolist():
++            if chance[s] >= cut:
++                break
++            j = ends_of[s]
++            if linkish[s] or len(j) != 2 or j[0] == j[1] or j[0] in used or j[1] in used or long[s] > float(n.get("longest", 0.3)):
++                continue
++            used.update(j); goes[s] = True
++        stay = ~goes[strand]
++        lines.a, lines.b = lines.a[stay], lines.b[stay]
++        lines.keep(lines.pieces_at() > 0)
++        gone = int(goes.sum())
++    return {"links": len(new_x), "cut": gone}
++
++
++def _arcades(lines: _Lines, key: np.uint64, banks: Banks, links: pd.DataFrame, outside: Field, n: dict) -> dict:
++    """TRIAL: ends in the open near the inner edge of the bed go on along that edge, in an arc, to the end of another
++    line or to a line: of the ends within ``within`` mm of the edge the share ``share``, over ``span`` mm."""
++    within, share = float(n.get("within", 0.12)), float(n.get("share", 0.6))
++    low, high = n.get("span", (0.05, 0.25))
++    along_least, bow = float(n.get("along", 0.5)), float(n.get("bow", 0.5))
++    ends = np.flatnonzero((lines.pieces_at() == 1) & (lines.foot < 0))
++    if not len(ends):
++        return {}
++    off = outside(lines.x[ends], lines.y[ends])
++    ends = ends[(off > 0.0) & (off < within)]
++    asked = len(ends)
++    stream = tissue.STREAMS["line_left_out"]
++    chance = tissue.hash01(key, stream, np.int64(21), *tissue.cell_names(lines.x[ends], lines.y[ends]))
++    ends = ends[np.argsort(chance, kind="stable")]
++    strand, _, _, _, _ = beds.chains(len(lines.x), lines.a, lines.b)
++    of_node = np.full(len(lines.x), _NONE, dtype=np.int64)
++    of_node[lines.a] = strand
++    of_node[lines.b] = strand
++    degree = lines.pieces_at()
++    way_x, way_y = _ways_of_the_nodes(lines)
++    at = np.column_stack([lines.x, lines.y])
++    tree = cKDTree(at)
++    h = 0.01
++    def away(x, y):
++        gx = outside(x + h, y) - outside(x - h, y); gy = outside(x, y + h) - outside(x, y - h)
++        size = np.maximum(np.hypot(gx, gy), 1e-12)
++        return gx / size, gy / size
++    standing = _Standing.of(lines, banks, links)
++    head_x, head_y = _headings(lines, np.arange(len(lines.x)))
++    is_end = np.zeros(len(lines.x), dtype=bool); is_end[ends] = True
++    taken = np.zeros(len(lines.x), dtype=bool)
++    new_x, new_y, new_a, new_b, number, laid, to_ends = [], [], [], [], len(lines.x), 0, 0
++    wanted = int(round(share * asked))
++    for end in ends.tolist():
++        if laid + to_ends >= wanted:
++            break
++        if taken[end]:
++            continue
++        p = at[end]
++        nx, ny = (float(v[0]) for v in away(p[:1], p[1:]))
++        tx, ty = -ny, nx
++        some = np.array(sorted(tree.query_ball_point(p, high)), dtype=np.int64)
++        some = some[(of_node[some] != of_node[end]) & (lines.foot[some] < 0) & ~taken[some] & ((degree[some] == 2) | is_end[some])]
++        if not len(some):
++            continue
++        to = at[some] - p
++        far = np.hypot(to[:, 0], to[:, 1])
++        along = (to[:, 0] * tx + to[:, 1] * ty) / np.maximum(far, 1e-9)
++        sign = np.where(along >= 0, 1.0, -1.0)
++        with_head = (head_x[end] * tx + head_y[end] * ty) * sign  # a tip does not turn back
++        ok = (far >= low) & (np.abs(along) >= along_least) & (with_head > -0.5) & (outside(at[some, 0], at[some, 1]) < 2.0 * within)
++        cost = np.where(ok, far * (1.0 + 0.5 * (1.0 - np.abs(along)) + 0.4 * (1.0 - with_head)) * np.where(is_end[some], 0.6, 1.0), np.inf)
++        for k in np.argsort(cost, kind="stable")[:12].tolist():
++            if not np.isfinite(cost[k]):
++                break
++            other = int(some[k]); q = at[other]; d = far[k]
++            out = np.array([head_x[end], head_y[end]]) * (1 - 0.35) + 0.35 * sign[k] * np.array([tx, ty])
++            if is_end[other]:
++                into = -(np.array([head_x[other], head_y[other]]) * (1 - 0.35) - 0.35 * sign[k] * np.array([tx, ty]))
++            else:
++                w = np.array([way_x[other], way_y[other]]); chord = (q - p) / d
++                into = chord * 0.7 + 0.3 * w * np.sign(w @ chord if w @ chord else 1.0)
++            out, into = out / max(np.hypot(*out), 1e-9), into / max(np.hypot(*into), 1e-9)
++            parts = max(int(round(1.15 * d / 0.006)), 3)
++            t = (np.arange(parts + 1) / parts)[:, None]
++            m0, m1 = out * d * 2 * bow, into * d * 2 * bow
++            curve = (2 * t**3 - 3 * t**2 + 1) * p + (t**3 - 2 * t**2 + t) * m0 + (-2 * t**3 + 3 * t**2) * q + (t**3 - t**2) * m1
++            if (outside(curve[:, 0], curve[:, 1]) <= 0.004).any():
++                continue
++            if standing._crossed(curve[:-1], curve[1:]).any():
++                continue
++            standing._add(curve[:-1], curve[1:])
++            new_x.append(curve[1:-1, 0]); new_y.append(curve[1:-1, 1])
++            ids = np.r_[end, number + np.arange(parts - 1), other]; number += parts - 1
++            new_a.append(ids[:-1]); new_b.append(ids[1:])
++            taken[end] = taken[other] = True
++            laid += 1; to_ends += int(is_end[other])
++            break
++    if new_x:
++        count = len(lines.x)
++        lines.x, lines.y = np.r_[lines.x, np.concatenate(new_x)], np.r_[lines.y, np.concatenate(new_y)]
++        lines.foot = np.r_[lines.foot, np.full(number - count, _NONE, dtype=np.int64)]
++        lines.add(np.concatenate(new_a), np.concatenate(new_b))
++    return {"ends_near_the_edge": asked, "arcs": laid, "of_them_between_two_ends": to_ends}
++
++
+ def _thinned(lines: _Lines, key: np.uint64, piece: float) -> None:
+     """Take nodes between two pieces out of the lines until no two pieces that follow each
+     other are together as short as ``piece``.
+@@ -1611,20 +1794,58 @@
+     edge, flow = _edge_of(outside, fine, rule), None
+     if veins is not None and ways is not None:
+         at = (fine.side, (fine.i0, fine.j0), fine.shape, veins.x, veins.y, veins.parent)
++        if ROUTE is not None and ROUTE.get("field"):
++            flow, _ = cheapest.field(key, coarse, fine, veins, outside, stands, _noise_over, ways, ROUTE)
++        else:
++            downhill.TRIAL = None if ROUTE is None else {  # TRIAL
++                **ROUTE,
++                "_u": lambda px, py: tissue.hash01(
++                    key, tissue.STREAMS["line_left_out"], *tissue.cell_names(px, py)
++                ),
++            }
+         flow = downhill.towards_the_feet(*at, outside, ways)
+     angle = _angles(key, guides, coarse, fine, outside, edge, flow, rule)
++    far = None  # TRIAL: how far from every foot a cell lies, 0 near one, 1 far from all
++    if flow is not None and ROUTE is not None and ROUTE.get("far_from"):
++        feet = np.flatnonzero(veins.parent < 0)
++        at_x, at_y = fine.centres()
++        away = cKDTree(np.column_stack([veins.x[feet], veins.y[feet]])).query(
++            np.column_stack([at_x.ravel(), at_y.ravel()])
++        )[0]
++        low, high = ROUTE["far_from"]
++        far = np.clip((away.reshape(fine.shape) - low) / (high - low), 0.0, 1.0)
++        far = far * far * (3.0 - 2.0 * far)
++        if ROUTE.get("far_wander_deg"):
++            angle = angle + far * math.radians(ROUTE["far_wander_deg"]) * _noise_over(
++                key, "line_left_out", tuple(ROUTE.get("far_lengths", (0.08, 0.3))), fine
++            )
+     between = _distances(key, fine, length, edge, rule)
+     beyond, _ = walls.nearest(*fine.centres(), 4 * rule.steer_wall_mm)
+     steer = _steering(key, fine, beyond, edge, rule)
+     if flow is not None:
+         steer = np.where(flow.runs, rule.steer, steer)
++        if far is not None and ROUTE.get("far_steer"):
++            steer = np.where(flow.runs, rule.steer + far * (ROUTE["far_steer"] - rule.steer), steer)
+     height = _heights(key, fine, angle, between, steer, rule)
+     allowed = stands(*fine.centres())
+     if edge is not None:
+         allowed = allowed & (edge.outside > 0.0)
+     line = (height > rule.level) & allowed
+-    if flow is not None and ways is not None:
+-        way = downhill.streams(flow, angle, height, allowed, fine.side, ways)
++    if flow is not None and ways is not None and ROUTE is not None and ROUTE.get("ways_cheapest"):
++        free = _heights(key, fine, angle, between, np.full(fine.shape, float(ROUTE.get("steer", 0.0))), rule)
++        way, _, reached = cheapest.ways(
++            key, fine, free, veins, None if edge is None else edge.outside, allowed, _noise_over, ROUTE
++        )
++        line = np.where(reached, way, line)
++    elif flow is not None and ways is not None:
++        more = None
++        if ROUTE is not None and ROUTE.get("rim_from") and edge is not None:  # TRIAL
++            factor, wide_mm = ROUTE["rim_from"]
++            if ROUTE.get("rim_uneven"):
++                sd, lengths = ROUTE["rim_uneven"]
++                factor = np.maximum(factor * np.exp(sd * _noise_over(key, "line_patch", tuple(lengths), fine)), 1.0)
++            more = 1.0 + (factor - 1.0) * np.exp(-((np.maximum(edge.outside, 0.0) / wide_mm) ** 2))
++        way = downhill.streams(flow, angle, height, allowed, fine.side, ways, more)
+         line = np.where(flow.drains, way, line)
+     line = skeletonize(line)
+     open_, stands_on = _cut_before_the_vessels(key, line, fine, banks, walls, rule)
+@@ -2724,6 +2945,12 @@
+         left_out = _without_the_left_out(
+             lines, bed_key, rule.left_out, rule.left_out_most, too_close
+         )
++        if ROUTE is not None and ROUTE.get("weave") and drains:  # TRIAL
++            _eased(lines, 10, rule.ease)
++            print("woven", _woven(lines, bed_key, banks, places.links, ROUTE["weave"]), flush=True)
++        if ROUTE is not None and ROUTE.get("arcade") and drains and outside is not None:  # TRIAL
++            _eased(lines, 10, rule.ease)
++            print("arcades", _arcades(lines, bed_key, banks, places.links, outside, ROUTE["arcade"]), flush=True)
+         _eased(lines, rule.ease_rounds, rule.ease)
+         _thinned(lines, bed_key, rule.piece)
+         below = lies_below(lines.x, lines.y)

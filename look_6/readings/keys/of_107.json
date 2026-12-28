@@ -1,0 +1,1346 @@
+[
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "207",
+  "version": "FS11"
+ },
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "207",
+  "version": "N3"
+ },
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "207",
+  "version": "FS11G"
+ },
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "207",
+  "version": "FS8"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "203",
+  "version": "FS11"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "203",
+  "version": "FS11G"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "203",
+  "version": "FS8"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "203",
+  "version": "N3"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "205",
+  "version": "FS11"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "205",
+  "version": "FS11G"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "205",
+  "version": "N3"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "205",
+  "version": "FS8"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "215",
+  "version": "FS8"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "215",
+  "version": "FS11G"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "215",
+  "version": "FS11"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "215",
+  "version": "N3"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "197",
+  "version": "N3"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "197",
+  "version": "FS11G"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "197",
+  "version": "FS8"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "197",
+  "version": "FS11"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "201",
+  "version": "FS8"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "201",
+  "version": "FS11G"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "201",
+  "version": "FS11"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "201",
+  "version": "N3"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "203",
+  "version": "FS8"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "203",
+  "version": "FS11"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "203",
+  "version": "N3"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "203",
+  "version": "FS11G"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "207",
+  "version": "FS8"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "207",
+  "version": "FS11"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "207",
+  "version": "FS11G"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "207",
+  "version": "N3"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "201",
+  "version": "FS11"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "201",
+  "version": "FS8"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "201",
+  "version": "FS11G"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "201",
+  "version": "N3"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "215",
+  "version": "N3"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "215",
+  "version": "FS11G"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "215",
+  "version": "FS11"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "215",
+  "version": "FS8"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "197",
+  "version": "FS8"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "197",
+  "version": "FS11G"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "197",
+  "version": "FS11"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "197",
+  "version": "N3"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "205",
+  "version": "FS8"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "205",
+  "version": "FS11G"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "205",
+  "version": "N3"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "205",
+  "version": "FS11"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "207",
+  "version": "N3"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "207",
+  "version": "FS11G"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "207",
+  "version": "FS11"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "207",
+  "version": "FS8"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "201",
+  "version": "FS11G"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "201",
+  "version": "N3"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "201",
+  "version": "FS8"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "201",
+  "version": "FS11"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "205",
+  "version": "N3"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "205",
+  "version": "FS11"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "205",
+  "version": "FS11G"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "205",
+  "version": "FS8"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "197",
+  "version": "N3"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "197",
+  "version": "FS8"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "197",
+  "version": "FS11"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "197",
+  "version": "FS11G"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "215",
+  "version": "FS8"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "215",
+  "version": "FS11G"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "215",
+  "version": "N3"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "215",
+  "version": "FS11"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "203",
+  "version": "N3"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "203",
+  "version": "FS8"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "203",
+  "version": "FS11G"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "203",
+  "version": "FS11"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "203",
+  "version": "FS11"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "203",
+  "version": "FS11G"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "203",
+  "version": "N3"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "203",
+  "version": "FS8"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "207",
+  "version": "N3"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "207",
+  "version": "FS8"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "207",
+  "version": "FS11"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "207",
+  "version": "FS11G"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "197",
+  "version": "FS11"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "197",
+  "version": "FS8"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "197",
+  "version": "FS11G"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "197",
+  "version": "N3"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "215",
+  "version": "N3"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "215",
+  "version": "FS11G"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "215",
+  "version": "FS8"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "215",
+  "version": "FS11"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "201",
+  "version": "N3"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "201",
+  "version": "FS11"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "201",
+  "version": "FS8"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "201",
+  "version": "FS11G"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "205",
+  "version": "FS11"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "205",
+  "version": "FS11G"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "205",
+  "version": "FS8"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "205",
+  "version": "N3"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "215",
+  "version": "N3"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "215",
+  "version": "FS11"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "215",
+  "version": "FS11G"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "215",
+  "version": "FS8"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "207",
+  "version": "FS8"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "207",
+  "version": "FS11"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "207",
+  "version": "N3"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "207",
+  "version": "FS11G"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "203",
+  "version": "FS11"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "203",
+  "version": "N3"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "203",
+  "version": "FS8"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "203",
+  "version": "FS11G"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "197",
+  "version": "FS11"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "197",
+  "version": "FS11G"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "197",
+  "version": "FS8"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "197",
+  "version": "N3"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "205",
+  "version": "FS11G"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "205",
+  "version": "N3"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "205",
+  "version": "FS8"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "205",
+  "version": "FS11"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "201",
+  "version": "FS8"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "201",
+  "version": "FS11G"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "201",
+  "version": "FS11"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "201",
+  "version": "N3"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "215",
+  "version": "N3"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "215",
+  "version": "FS11"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "215",
+  "version": "FS11G"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "215",
+  "version": "FS8"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "207",
+  "version": "FS8"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "207",
+  "version": "FS11"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "207",
+  "version": "N3"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "207",
+  "version": "FS11G"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "197",
+  "version": "FS11G"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "197",
+  "version": "FS11"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "197",
+  "version": "FS8"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "197",
+  "version": "N3"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "203",
+  "version": "FS11"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "203",
+  "version": "FS11G"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "203",
+  "version": "N3"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "203",
+  "version": "FS8"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "205",
+  "version": "FS8"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "205",
+  "version": "FS11"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "205",
+  "version": "N3"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "205",
+  "version": "FS11G"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "201",
+  "version": "FS8"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "201",
+  "version": "FS11"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "201",
+  "version": "FS11G"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "201",
+  "version": "N3"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "205",
+  "version": "FS8"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "205",
+  "version": "N3"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "205",
+  "version": "FS11"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "205",
+  "version": "FS11G"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "197",
+  "version": "FS8"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "197",
+  "version": "N3"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "197",
+  "version": "FS11"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "197",
+  "version": "FS11G"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "203",
+  "version": "N3"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "203",
+  "version": "FS8"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "203",
+  "version": "FS11G"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "203",
+  "version": "FS11"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "215",
+  "version": "FS11G"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "215",
+  "version": "N3"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "215",
+  "version": "FS8"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "215",
+  "version": "FS11"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "201",
+  "version": "FS11"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "201",
+  "version": "FS11G"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "201",
+  "version": "FS8"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "201",
+  "version": "N3"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "207",
+  "version": "N3"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "207",
+  "version": "FS8"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "207",
+  "version": "FS11G"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "207",
+  "version": "FS11"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "215",
+  "version": "FS11G"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "215",
+  "version": "N3"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "215",
+  "version": "FS8"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "215",
+  "version": "FS11"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "207",
+  "version": "N3"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "207",
+  "version": "FS8"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "207",
+  "version": "FS11"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "207",
+  "version": "FS11G"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "201",
+  "version": "FS11"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "201",
+  "version": "FS11G"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "201",
+  "version": "FS8"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "201",
+  "version": "N3"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "197",
+  "version": "N3"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "197",
+  "version": "FS11"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "197",
+  "version": "FS11G"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "197",
+  "version": "FS8"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "203",
+  "version": "N3"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "203",
+  "version": "FS8"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "203",
+  "version": "FS11G"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "203",
+  "version": "FS11"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "205",
+  "version": "FS11"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "205",
+  "version": "FS8"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "205",
+  "version": "FS11G"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "205",
+  "version": "N3"
+ }
+]

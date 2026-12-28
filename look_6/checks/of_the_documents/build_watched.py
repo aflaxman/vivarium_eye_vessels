@@ -37,6 +37,7 @@ def said(centre, half, margin=0.4):
         far = half + margin
         saved = (np.abs(0.5 * (x[a] + x[b]) - centre[0]) <= far) & (np.abs(0.5 * (y[a] + y[b]) - centre[1]) <= far)
         long, wide = np.hypot(x[a] - x[b], y[a] - y[b])[saved], 2000.0 * r[saved]
+        if not len(long): continue  # no vessel of this bed stands there
         out[f"bed {label}"] = dict(least=float(wide.min()), most=float(wide.max()), below_3=float(long[wide < 3].sum() / long.sum()), above_12=float(long[wide > 12].sum() / long.sum()))
     if "flow" in seen:
         side, first, shape, drains, runs, outside = seen["flow"]

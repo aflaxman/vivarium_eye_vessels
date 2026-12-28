@@ -61,3 +61,16 @@ Added in the night of 28 December:
 - `package_in_progress/against_0ede8960.patch`: with these results in the documents. Places marked `@@`
   still wait for numbers, and the counts of tests are not brought up to date.
 - `checks/of_the_documents`: more of the scripts that read the numbers of the documents again.
+
+Added in the night of 28 December, after the new deep layer went into the package (14d49103 of the
+development branch):
+
+- `trial_of_the_next_round/against_14d49103.patch`: a trial of further rules for the deep layer, over
+  that commit; `versions.json`, the numbers of its versions (`route` holds the numbers of the trial
+  that are no parameters of the package).
+- `readings/counts/of_104.txt` to `of_109.txt`: six comparisons, eight readers each, six eyes, four
+  versions beside four published pictures; `readings/keys` the orders. The readers are AI models.
+  What was put first most often: `N3` before the bed of the package (`W3`) in 41 of 48 orders, `P2`
+  before `N3` in 31 of 47. Nothing of it is in the package yet.
+- `tools/of_pictures`: what measures the pictures and draws them again with other numbers of the
+  instrument. The measures are a guide for what to give to readers; they judge no version.

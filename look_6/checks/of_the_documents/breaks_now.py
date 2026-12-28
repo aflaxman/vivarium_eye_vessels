@@ -12,6 +12,8 @@ def other(p, **new): return dataclasses.replace(p, motion=dataclasses.replace(p.
 M, X = presets.PRESETS["plex_3mm_matched"], presets.PRESETS["plex_3mm_export"]
 RUNS = [("matched, as it is", M, 12, 1.0), ("matched, no drift", other(M, drift_um=0.0), 12, 1.0), ("matched, no events", other(M, event_rate=0.0), 12, 1.0), ("matched, at rest", M, 12, 0.0),
         ("export, as it is", X, 8, 1.0), ("export, a drift of 1.0 um", other(X, drift_um=1.0), 8, 1.0), ("export, no drift", other(X, drift_um=0.0), 8, 1.0)]
+import os
+RUNS = [r for r in RUNS if r[0].startswith(os.environ.get("ONLY", ""))]
 print("drift of the two", M.motion.drift_um, X.motion.drift_um, "events", M.motion.event_rate, X.motion.event_rate)
 total = {}
 for eye in eyes:

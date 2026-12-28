@@ -1,0 +1,94 @@
+--- wt/src/vivarium_eye_vessels/retina/lines.py	2026-12-28 17:42:26.205416410 +0000
++++ exp/src/vivarium_eye_vessels/retina/lines.py	2026-12-28 17:19:57.821880700 +0000
+@@ -2,10 +2,9 @@
+ them.
+ 
+ The lines of such a bed keep the direction of the tissue, lie at an even distance from each
+-other and stand on the vessels beside them like the barbs of a feather. In a bed that drains
+-at points they can run to these points instead, one joining another on the way. :func:`lay`
+-makes one bed in a plane and returns it as a ``beds.Bed``, as the growth of a bed does, so
+-that whatever reads a grown bed reads this one.
++other and stand on the vessels beside them like the barbs of a feather. :func:`lay` makes
++one bed in a plane and returns it as a ``beds.Bed``, as the growth of a bed does, so that
++whatever reads a grown bed reads this one.
+ 
+     bed = lay(key, 1, box, length, depth, stands, banks, places, lumen, rule)
+ 
+@@ -14,8 +13,8 @@
+ crowns of the collecting venules and the places at which a vessel comes to the bed); by
+ functions of the place how much vessel is asked for, how deep the bed lies, where a line may
+ stand, how far outside its inner edge a place lies and where a bed below stands; and the
+-numbers of the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds``,
+-``downhill`` and ``doors`` alone.
++numbers of the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds`` and
++``doors`` alone.
+ 
+ A bed is made in this order:
+ 
+@@ -31,13 +30,6 @@
+    middle of a ridge is a line. Where the ways spread, lines split; where they run together,
+    lines end. The filter knows nothing of the vessels: the lines run into them and are cut
+    a little outside their walls.
+-   A bed that is given the numbers of its ways (``ways`` of :func:`lay`) has other lines
+-   wherever a branch of one of its veins lies within their reach. Its directions are those in
+-   which it drains to the feet of these veins, whatever step 1 says there; the noise is
+-   filtered along them by the same number (``steer``) beside a wall or the inner edge as
+-   anywhere; and a line runs where enough of the bed drains through a cell
+-   (:mod:`~vivarium_eye_vessels.retina.downhill`). Such lines keep to the ridges, but no
+-   ridge is a line by itself, and they join on their way to a foot and do not split.
+ 3. *Feet.* A line that was cut at a wall stands on that vessel, at the node of its axis at
+    whose wall it was cut. A wide artery can keep a zone beside it free of lines
+    (``Banks.free``): a line that comes to that zone ends there, in the open.
+@@ -63,11 +55,11 @@
+    the inner edge, near which they lie farther apart. Beside a crowd of branches, which
+    bring much of what is asked, the lines lie far apart; so one counts as well whose radius
+    is above a length (``gap_most``) and above that share of the distance that the lines
+-   would have if they brought all that is asked. A gap in the zone that an artery keeps free
+-   stays open, and so does one where lines are left out because less is asked for than they
+-   hold at their greatest distance, and one near the inner edge (``gap_outside``), where the
+-   dark between the lines along it belongs to the look of the place, unless its radius is
+-   above a length of its own (``gap_edge``). The capillary runs through the middle of the gap, from a node
++   would have if they brought all that is asked. A gap in the zone that an artery keeps free stays open, and so
++   does one where lines are left out because less is asked for than they hold at their
++   greatest distance, and one near the inner edge (``gap_outside``), where the dark between
++   the lines along it belongs to the look of the place, unless its radius is above a length
++   of its own (``gap_edge``). The capillary runs through the middle of the gap, from a node
+    beside it to one on the other side, with a bow and a swing of its own, and crosses nothing
+    that stands. Its ends are nodes on which something of the bed stood before its gaps were
+    crossed, or that a capillary across another gap brought; where a gap has no two of them,
+@@ -91,8 +83,7 @@
+ the banks within ``sight``, from the directions about it, which the diffusion smooths
+ over ``smooth``, from the filtered noise within 0.24 mm, from the lines that are joined
+ to those about it, as far as they run, and from the gaps about it, each of which can
+-follow from what crosses the one beside it; and in a bed that drains by ways from the
+-veins and from the noise that these read (``downhill.Rule.reads``, ``upstream``). How much room that is together is measured
++follow from what crosses the one beside it. How much room that is together is measured
+ on fields and is not proven. A vessel that says a direction and that the box does not
+ hold can be told beside the banks (``beyond`` of :func:`lay`).
+ 
+@@ -126,6 +117,8 @@
+ from vivarium_eye_vessels.retina.doors import Door, as_float
+ from vivarium_eye_vessels.retina.tissue import Box
+ 
++ROUTE: dict = {}
++
+ ARTERY, VEIN = 1, 2
+ Field = Callable[[np.ndarray, np.ndarray], np.ndarray]
+ 
+@@ -1615,14 +1608,14 @@
+     beyond, _ = walls.nearest(*fine.centres(), 4 * rule.steer_wall_mm)
+     steer = _steering(key, fine, beyond, edge, rule)
+     if flow is not None:
+-        steer = np.where(flow.runs, rule.steer, steer)
++        steer = np.where(flow.drains, rule.steer, ROUTE.get('steer_out', steer))
+     height = _heights(key, fine, angle, between, steer, rule)
+     allowed = stands(*fine.centres())
+     if edge is not None:
+         allowed = allowed & (edge.outside > 0.0)
+     line = (height > rule.level) & allowed
+     if flow is not None and ways is not None:
+-        way = downhill.streams(flow, angle, height, allowed, fine.side, ways)
++        way = downhill.streams(flow, angle, height, allowed, fine.side, ways, line & ~flow.drains)
+         line = np.where(flow.drains, way, line)
+     line = skeletonize(line)
+     open_, stands_on = _cut_before_the_vessels(key, line, fine, banks, walls, rule)

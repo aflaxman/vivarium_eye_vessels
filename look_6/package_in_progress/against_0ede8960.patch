@@ -1,26 +1,212 @@
+diff --git a/src/vivarium_eye_vessels/retina/__init__.py b/src/vivarium_eye_vessels/retina/__init__.py
+index 123dd4a9..71b18c3d 100644
+--- a/src/vivarium_eye_vessels/retina/__init__.py
++++ b/src/vivarium_eye_vessels/retina/__init__.py
+@@ -81,9 +81,9 @@ the module states, with a flow that is conserved and uneven.
+   told by functions of the place, and ``rules(params, bed)`` gives it the rules of a tip in
+   one bed.
+ - :mod:`~vivarium_eye_vessels.retina.doors` is the door of a rule, by which the side trees
+-  and the crowns are grown, a bed is laid in lines and the deep one is given lumens: a
+-  ``Door`` says what every number of such a record may be and refuses a number that is not
+-  that, by its name.
++  and the crowns are grown, a bed is laid in lines and the deep one drains and is given
++  lumens: a ``Door`` says what every number of such a record may be and refuses a number that
++  is not that, by its name.
+ - :mod:`~vivarium_eye_vessels.retina.side_trees` is a generator of side trees of drawn
+   vessels, the branches by which arterioles and venules go on down to capillaries, grown
+   once for an eye. ``grow`` makes a forest (``Forest``) of plain arrays: the drawn
+@@ -106,13 +106,20 @@ the module states, with a flow that is conserved and uneven.
+   is wider for that (``wider``); ``Rule`` holds the numbers. The module is given a bed as a
+   graph and knows nothing of the retina. In a field with side trees the lumens of the deep bed
+   are made so, those of its crowns among them, and of no other bed.
++- :mod:`~vivarium_eye_vessels.retina.downhill` is the ways on which a bed in lines drains to
++  the feet of its veins, joining each other as small streams do. ``towards_the_feet`` gives
++  the direction in which every cell of a lattice drains (``Flow``), of the branches that
++  gather at the feet, and ``streams`` the cells through which enough of the bed drains for a
++  line; ``Rule`` holds the numbers. The module knows nothing of the retina. ``lines`` lays a
++  bed so where it is told to, which is the deep bed of a field with side trees.
+ - :mod:`~vivarium_eye_vessels.retina.lines` is a capillary bed in lines: fine vessels
+   that run from the arteries to the veins beside them, at an even distance from each
+   other. ``lay`` makes one bed of the vessels on which its lines stand (``Banks``), some of
+   which can keep a zone beside them free of lines, and of functions of the place, and
+   returns it as a ``beds.Bed``, as the growth of a bed does; ``Rule`` holds the numbers of
+-  the pattern. It knows nothing of the retina. In a field with side trees the superficial,
+-  the intermediate and the deep bed are laid so, and nowhere else is a bed.
++  the pattern. With the numbers of its ways (``downhill.Rule``) the lines of a bed run to the
++  feet of its veins instead. It knows nothing of the retina. In a field with side trees the
++  superficial, the intermediate and the deep bed are laid so, and nowhere else is a bed.
+ - :mod:`~vivarium_eye_vessels.retina.wiring` is the plan of an eye, made once of a growth
+   state and its node table and before any field: ``eye_plan(state, nodes)`` has the drawn
+   table (what a network draws of the node table, by a rule), the terminals with their twigs,
 diff --git a/src/vivarium_eye_vessels/retina/bed_params.py b/src/vivarium_eye_vessels/retina/bed_params.py
-index 8ef525af..63875ef4 100644
+index 8ef525af..a454ae7f 100644
 --- a/src/vivarium_eye_vessels/retina/bed_params.py
 +++ b/src/vivarium_eye_vessels/retina/bed_params.py
-@@ -1060,6 +1060,13 @@ PARAMS: dict[str, Any] = dict(
-     deep_drain_power=0.10,
+@@ -431,15 +431,14 @@ PARAMS: dict[str, Any] = dict(
+     collecting_from_terminal=0.26,
+     # --- side trees: the drawn vessels under them -----------------------------------------
+     # side_tree_*, line_*, middle_*, crown_*, deep_line_*, deep_edge_*, deep_rim_*,
+-    # deep_sway_*, deep_drain_* and *_patch_*: the numbers of a field with side trees, none of
+-    # which is read while the switch is 0. While it is 1 the three beds are laid in lines: no
+-    # arm (arms_*), no v3 and no bridges_edge is read, and of the rules of a tip three alone.
+-    # least_length says where a deeper bed stands; step is the distance of the nodes of the
+-    # terminal ring and enters the chance by which the capillaries between beds are chosen;
+-    # and ring_depth says whether a halo is
+-    # wide enough for a field beside the fovea. a1 and v1 are read as in every field: they are
+-    # the lumens of the ties of bare terminals and of the ends of the capillaries of the nerve
+-    # fibre layer that stand on a drawn vessel.
++    # deep_sway_*, deep_drain_*, downhill_* and *_patch_*: the numbers of a field with side
++    # trees, none of which is read while the switch is 0. While it is 1 the three beds are laid
++    # in lines: no arm (arms_*), no v3 and no bridges_edge is read, and of the rules of a tip
++    # three alone. least_length says where a deeper bed stands; step is the distance of the
++    # nodes of the terminal ring and enters the chance by which the capillaries between beds are
++    # chosen; and ring_depth says whether a halo is wide enough for a field beside the fovea. a1
++    # and v1 are read as in every field: they are the lumens of the ties of bare terminals and
++    # of the ends of the capillaries of the nerve fibre layer that stand on a drawn vessel.
+     #
+     # a switch: 1 builds a field with the side trees of its eye, branches of the drawn vessels
+     # down to capillaries that are grown once for the eye, lays the capillaries of the
+@@ -933,7 +932,7 @@ PARAMS: dict[str, Any] = dict(
+     deep_line_level=0.376,
+     # how closely a line keeps to the direction of its place, and relative: by so much more
+     # closely at a wall
+-    deep_line_steer=2.78,
++    deep_line_steer=4.0,
+     deep_line_steer_wall=1.93,
+     # standard deviation of the logarithm of that from place to place. Like the numbers of the
+     # way round the fovea and of the foot below, it stands here so that the two deeper beds
+@@ -949,9 +948,9 @@ PARAMS: dict[str, Any] = dict(
+     deep_line_smooth=0.113,
+     # degrees: standard deviation by which the directions stray over a long way, mm: the
+     # wavelengths of that, and degrees: the same over a short way
+-    deep_line_wander_deg=31.0,
+-    deep_line_wander_lengths=(0.15, 0.40),
+-    deep_line_wiggle_deg=10.0,
++    deep_line_wander_deg=26.0,
++    deep_line_wander_lengths=(0.15, 0.45),
++    deep_line_wiggle_deg=3.0,
+     # share of the inner edge along which lines run, and weight of the direction round the
+     # fovea farther out
+     deep_line_edge_level=0.4,
+@@ -966,7 +965,7 @@ PARAMS: dict[str, Any] = dict(
+     deep_line_left_out_most=0.0,
+     # share of the distance of the lines: from this radius on a gap is crossed by a fine
+     # capillary
+-    deep_line_gap=0.9,
++    deep_line_gap=0.75,
+     # mm: it is measured by that share alone, and as near to the inner edge as anywhere, and
+     # capillary lumens: its capillary is finer than one of the superficial bed. They stand here
+     # so that the two deeper beds do not take those of the superficial bed
+@@ -1057,9 +1056,33 @@ PARAMS: dict[str, Any] = dict(
+     # Readers of pictures without this, AI vision models, had seen stars of equal spokes and
+     # lines of one brightness everywhere; those of pictures with it still named some such stars.
+     # The numbers were chosen by pictures; no lumens of a retina were measured for them
+-    deep_drain_power=0.10,
++    deep_drain_power=0.18,
      deep_drain_unit=0.1,
-     deep_drain_held=(0.65, 1.6),
+-    deep_drain_held=(0.65, 1.6),
++    deep_drain_held=(0.55, 1.9),
 +    # --- the ways of the deep bed: how its lines run to the feet ------------------------------
++    # From every cell of the lattice of the lines a way runs downhill to the foot of a
++    # collecting venule, by the crown of that foot, and two ways that meet are one from there
++    # on; a line is a way on which enough of the bed drains. So fine vessels join one after
++    # another and gather like the twigs of a small tree, where the ridges of a noise pass and
++    # cross each other like the threads of a web. The numbers were chosen by readers, AI vision
++    # models, who ordered versions of the same eyes by their likeness to four published pictures
++    # (docs/validation.md, 7.9). None was measured on a retina.
++    #
++    # mm^2: a line begins where so much of the bed drains through one cell; with 0 no line is
++    # such a way, and each is the middle of a ridge
 +    downhill_from_mm2=0.0016,
++    # a mm along a branch of a crown costs so much of one beside it: a way meets a branch at
++    # the angle whose cosine this is
 +    downhill_road=0.7,
++    # mm: what lies farther from every branch drains nowhere, and its lines are ridges
 +    downhill_reach=0.9,
++    # mm: so much more costs a crown whose branches together are no longer than the first of
++    # the two mm below it, and nothing more one from the second on: so a strong crown takes
++    # more of the bed than a weak one beside it
 +    downhill_weak=0.3,
 +    downhill_weak_mm=(0.3, 1.2),
++    # mm: the width of the bell in which the ways turn along the inner edge of the bed
 +    downhill_edge_mm=0.16,
      # --- the crowns of the deep bed: what gathers at the foot of a collecting venule --------
      # The numbers of the arms, of their length, of a trunk and of what is wider for the crown
      # that hangs on it are those of a crown of strength 1 (crown_unequal). A crown has each
+@@ -1076,12 +1099,12 @@ PARAMS: dict[str, Any] = dict(
+     #
+     # how many arms leave a foot, the least and the most at strength 1; times the root of s, by
+     # 1.3 at the most, and never planned fewer than 3
+-    crown_arms=(9, 13),
++    crown_arms=(2, 4),
+     # share of the crowns that have their arms on one side of the foot alone
+     crown_fans=0.9,
+     # mm: the usual length of an arm at strength 1, times the root of s, by 1.4 at the most;
+     # and standard deviation of its logarithm
+-    crown_long=0.32,
++    crown_long=0.16,
+     crown_spread=0.35,
+     # mm: no branch is longer, and none comes farther from its foot; the halo of a field is
+     # not below three times this and crown_clear
+@@ -1090,11 +1113,11 @@ PARAMS: dict[str, Any] = dict(
+     crown_shortest=0.045,
+     # standard deviation of the logarithm of the strength of a crown, a normal number that is
+     # not held: a strong one has more and longer arms, and wider ones with crown_more above 0
+-    crown_unequal=0.45,
++    crown_unequal=0.8,
+     # share of the crowns with a trunk, a vessel with arms at its side and at its end, and mm:
+     # the least and the greatest length of one at strength 1; times s, by 1.5 at the most
+     crown_trunks=1.0,
+-    crown_trunk=(0.12, 0.35),
++    crown_trunk=(0.12, 0.4),
+     # mm that a crown keeps from that of another foot, and that a branch looks to keep from
+     # other branches of its own: where no way does it takes the farthest that it finds, and it
+     # ends below 0.8 of this. And mm from its beginning, as far as which a branch keeps
 diff --git a/src/vivarium_eye_vessels/retina/capillaries.py b/src/vivarium_eye_vessels/retina/capillaries.py
-index 7a81f59d..d2f792cd 100644
+index 7a81f59d..20017ee9 100644
 --- a/src/vivarium_eye_vessels/retina/capillaries.py
 +++ b/src/vivarium_eye_vessels/retina/capillaries.py
-@@ -248,6 +248,7 @@ from vivarium_eye_vessels.retina import (
+@@ -100,10 +100,14 @@ in such a field:
+   every foot grows a crown. The crowns are venules of that bed, belong to the pathway of
+   their foot and stand in the bed before its lines, which stand on them; the venule that
+   goes up from the foot has ``crown_venule`` capillary lumens in the place of ``v3``,
+-  times ``pathway_lumen`` as every vessel of a pathway between the beds. The lines of
+-  the deep bed begin ``deep_edge_farther`` outside its inner edge, ``deep_edge_wide``
+-  farther beside the fovea than above and below it, and neither a foot nor a landing
+-  lies inside of that. The lumen that a line or a crown gives a vessel of the deep bed is
++  times ``pathway_lumen`` as every vessel of a pathway between the beds. The lines of the
++  deep bed are ways on which it drains to these feet, each by a branch of a crown: they
++  join each other as small streams do, and one begins where ``downhill_from_mm2`` of the
++  bed have come together (:mod:`~vivarium_eye_vessels.retina.downhill`). Where no crown
++  lies within ``downhill_reach``, and with ``downhill_from_mm2`` 0 everywhere, they are the
++  ridges of a noise, as the lines of the other beds are. They begin ``deep_edge_farther``
++  outside the inner edge of the bed, ``deep_edge_wide`` farther beside the fovea than above
++  and below it, and neither a foot nor a landing lies inside of that. The lumen that a line or a crown gives a vessel of the deep bed is
+   multiplied by four factors: that of the place (``deep_patch_sd``); that of the inner edge
+   of the lines, by which the vessels nearest to it are the widest (``deep_rim_wider``); that
+   of what drains through the vessel on the way to a foot, by which the vessels that gather
+@@ -205,12 +209,14 @@ in a straight line, so that no part of a tree whose foot lies outside the built
+ what is saved; a halo below three times ``crown_longest`` and ``crown_clear``, from as far
+ away as which a venule can say what crown stands at a place, below three times
+ ``line_lumen_along`` or ``deep_line_lumen_along``, from as far along a line as which its lumen
+-follows, or below three times ``side_tree_pull_mm`` and 0.067 mm, from as far as which a
+-branch can say where a vessel lies; and a number of the drawn vessels, of the trees, of their
+-corners, of the lines of a bed, of their lumens, of the crowns or of the terminal ring with
+-which nothing can be laid (``side_tree_*``, ``line_*``, ``middle_*``, ``deep_line_*``,
+-``deep_edge_*``, ``deep_rim_*``, ``deep_drain_*``, ``deep_sway_*``, ``*_patch_*``,
+-``crown_*``). Two things are refused only where the plan or the field is
++follows, below three times ``side_tree_pull_mm`` and 0.067 mm, from as far as which a branch
++can say where a vessel lies, below what drains through a vessel of the deep bed reads where
++that widens it (``deep_drain_power``), or below what lies upstream of a line of that bed
++(``downhill_from_mm2``); and a number of the drawn vessels, of the trees, of their corners, of
++the lines of a bed, of their lumens, of the ways of the deep bed, of the crowns or of the
++terminal ring with which nothing can be laid (``side_tree_*``, ``line_*``, ``middle_*``,
++``deep_line_*``, ``deep_edge_*``, ``deep_rim_*``, ``deep_drain_*``, ``deep_sway_*``,
++``downhill_*``, ``*_patch_*``, ``crown_*``). Two things are refused only where the plan or the field is
+ made, which :func:`check_field` cannot do: a meander by which the drawn vessels of this eye
+ could come to cross (``side_tree_meander_um``), and a plan that keeps the side trees of
+ another fine mesh than the growth state has. What a field refuses of its parameters alone,
+@@ -248,6 +254,7 @@ from vivarium_eye_vessels.retina import (
      bed_params,
      beds,
      crowns,
@@ -28,7 +214,7 @@ index 7a81f59d..d2f792cd 100644
      drains,
      fields,
      hemo,
-@@ -432,6 +433,7 @@ _KEPT_WITH_THE_PLAN = "the side trees of the eye"
+@@ -432,6 +439,7 @@ _KEPT_WITH_THE_PLAN = "the side trees of the eye"
  # is the parameter of the first of these names that there is.
  _OF_THE_TREES, _OF_THE_CROWNS = ("side_tree_",), ("crown_",)
  _OF_THE_DRAINAGE = ("deep_drain_",)
@@ -36,7 +222,7 @@ index 7a81f59d..d2f792cd 100644
  _OF_THE_LINES = {
      _SUPERFICIAL: ("line_",),
      _INTERMEDIATE: ("middle_line_", "deep_line_", "line_"),
-@@ -803,6 +805,11 @@ def _drainage_rule(p: dict[str, Any]) -> drains.Rule:
+@@ -803,6 +811,11 @@ def _drainage_rule(p: dict[str, Any]) -> drains.Rule:
      return _of_parameters(drains.Rule, _OF_THE_DRAINAGE, p)
  
  
@@ -48,7 +234,23 @@ index 7a81f59d..d2f792cd 100644
  def _reach_of_the_corners(p: dict[str, Any]) -> float:
      """How far (mm) from a place a piece of a branch can lie from which it follows how far the
      corners of vessels move that place: a foot moves what lies within ``side_tree_pull_mm`` of
-@@ -953,6 +960,8 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
+@@ -937,10 +950,11 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
+     drawn vessels with which their rule says nothing, drawn pieces of more than 0.017 mm
+     (``tree_piece``), a halo below ``side_tree_farthest`` or below what a crown of the deep
+     bed (:func:`_reach_of_the_crowns`), a corner of a vessel (:func:`_reach_of_the_corners`),
+-    the lumen of a line or what drains through a vessel of the deep bed
+-    (``_THE_DRAINAGE_READS``) reads, and a number of the trees, of their corners, of the
+-    lines of a bed, of the crowns or of the terminal ring with which nothing can be laid. What the
+-    meander of the drawn vessels does in one eye is for the plan of that eye to say."""
++    the lumen of a line, what drains through a vessel of the deep bed
++    (``_THE_DRAINAGE_READS``) or a line of that bed (``downhill.Rule.upstream``) reads, and a
++    number of the trees, of their corners, of the lines of a bed, of the ways of the deep bed,
++    of the crowns or of the terminal ring with which nothing can be laid. What the meander of
++    the drawn vessels does in one eye is for the plan of that eye to say."""
+     wiring.side_tree_numbers(p)
+     if not p["tree_piece"] <= _LONGEST_PIECE_UNDER_TREES:
+         raise ValueError(
+@@ -953,6 +967,8 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
      farthest = _tree_rule(p).farthest
      along = max(_line_rule(p, bed).shared_within for bed in _GROWN_BEDS)
      of_crowns = _reach_of_the_crowns(_crown_rule(p))
@@ -57,7 +259,7 @@ index 7a81f59d..d2f792cd 100644
      _drainage_rule(p)
      _numbers_of_the_beds_in_lines(p)
      if p["halo"] < farthest:
-@@ -988,6 +997,14 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
+@@ -988,6 +1004,14 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
              "from it: a field with side trees is built with a halo of at least that, so that "
              "the lumens in what is saved are those of the eye."
          )
@@ -72,7 +274,34 @@ index 7a81f59d..d2f792cd 100644
      if p["halo"] < of_crowns:
          raise ValueError(
              f"Parameter 'halo' of the capillary beds is {p['halo']} mm, and the crowns of the "
-@@ -2266,6 +2283,7 @@ def _deeper_bed_in_lines(
+@@ -1032,11 +1056,12 @@ def check_parameters(params: dict[str, Any] | None) -> None:
+     field with side trees (``side_trees`` 1) every row of the node table drawn
+     (``stems`` 0), drawn pieces of more than 0.017 mm (``tree_piece``), a halo below
+     ``side_tree_farthest``, below three times ``crown_longest`` and ``crown_clear`` or below
+-    what a corner of a vessel or the lumen of a line reads, and a number of the drawn vessels,
+-    of the trees, of their corners, of the lines of a bed, of their lumens, of the crowns or
+-    of the terminal ring with which nothing can be laid (``side_tree_*``, ``line_*``,
++    what a corner of a vessel, the lumen of a line, what drains through a vessel of the deep
++    bed or a line of that bed reads, and a number of the drawn vessels, of the trees, of their
++    corners, of the lines of a bed, of their lumens, of the ways of the deep bed, of the crowns
++    or of the terminal ring with which nothing can be laid (``side_tree_*``, ``line_*``,
+     ``middle_*``, ``deep_line_*``, ``deep_edge_*``, ``deep_rim_*``, ``deep_drain_*``,
+-    ``deep_sway_*``, ``*_patch_*``, ``crown_*``).
++    ``deep_sway_*``, ``downhill_*``, ``*_patch_*``, ``crown_*``).
+ 
+     What only a build finds is not known here, because it takes the eye or the field
+     to find it: a field that does not lie on the fine mesh of its eye, which
+@@ -2242,7 +2267,8 @@ def _deeper_bed_in_lines(
+     of the beds above within ``rise_reach``. The lumen of every piece is multiplied by the
+     number that ``wider`` gives its middle. ``beyond`` are vessels of the bed outside the box
+     that say something of the direction of its lines. Where the bed drains at some of the
+-    places, ``drains_at``, a piece is wider the more of the bed drains through it. Every vessel
++    places, ``drains_at``, its lines are ways that lead to the veins among the banks
++    (``lines.lay``), and a piece is wider the more of the bed drains through it. Every vessel
+     is wider and narrower along its way (:func:`_wider_along_the_way`). And whatever these
+     factors come to, no lumen lies outside ``deep_held_um``."""
+     of_box = _made(build.fields)
+@@ -2266,6 +2292,7 @@ def _deeper_bed_in_lines(
          rise=True,
          thins=_beyond_the_slope(build),
          beyond=beyond,
@@ -80,7 +309,23 @@ index 7a81f59d..d2f792cd 100644
      )
      if wider is not None:
          bed = _wider_from_place_to_place(bed, wider)
-@@ -2373,7 +2391,11 @@ def _with_crowns(
+@@ -2362,10 +2389,11 @@ def _with_crowns(
+     the feet of the eye that lie outside the box as well (``places.feet_of_others``), as far
+     away as one can say what stands about a foot: so each is the crown that the eye has there.
+ 
+-    A line takes its direction from the nearest crown within ``deep_line_sight``, smoothed
+-    with the directions about it. That crown can reach ``crown_longest`` from its foot, and
+-    where no other is near the foot can lie outside the box, however wide the halo. So the
+-    crowns of all feet that lie so near to what is saved are grown."""
++    A line takes its direction from the crowns within ``downhill_reach`` of the ways that
++    lead to it, or where it is no way from the nearest one within ``deep_line_sight``,
++    smoothed with the directions about it. Such a crown can reach ``crown_longest`` from its
++    foot, and where no other is near the foot can lie outside the box, however wide the halo.
++    So the crowns of all feet that lie so near to what is saved are grown."""
+     of_foot = sorted(
+         (pathway.foot, name)
+         for name, pathway in _made(build.pathways).items()
+@@ -2373,7 +2401,11 @@ def _with_crowns(
      )
      feet, pathway_of = np.array(of_foot, dtype=np.int64).reshape(-1, 2).T
      rule, of_lines = _crown_rule(build.params), _line_rule(build.params, _DEEP)
@@ -93,7 +338,7 @@ index 7a81f59d..d2f792cd 100644
      names, others = places.feet_of_others(
          _made(build.plan),
          _made(build.drawn),
-@@ -2455,6 +2477,7 @@ def _with_crowns(
+@@ -2455,6 +2487,7 @@ def _with_crowns(
          vtype=np.full(count, VEIN),
          along_x=beyond.along_x,
          along_y=beyond.along_y,
@@ -101,12 +346,69 @@ index 7a81f59d..d2f792cd 100644
      )
      return banks, at, of_others
  
+@@ -4163,8 +4196,9 @@ def network(
+     the row whose node stands at a place, not a node of the table at that place. Such a field
+     is refused with ``stems`` 0, with a ``tree_piece`` above 0.017 mm, with a halo below
+     ``side_tree_farthest``, below three times ``crown_longest`` and ``crown_clear`` or below
+-    what a corner of a vessel or the lumen of a line reads, with a number of the drawn
+-    vessels, of the trees, of their corners, of the lines, of the crowns or of the terminal
++    what a corner of a vessel, the lumen of a line, what drains through a vessel of the deep
++    bed or a line of that bed reads, with a number of the drawn vessels, of the trees, of
++    their corners, of the lines, of the ways of the deep bed, of the crowns or of the terminal
+     ring with which nothing can be laid, and with a meander by which the drawn vessels of its
+     eye could come to cross.
+     """
+diff --git a/src/vivarium_eye_vessels/retina/crowns.py b/src/vivarium_eye_vessels/retina/crowns.py
+index 21e602f5..fdc4c24e 100644
+--- a/src/vivarium_eye_vessels/retina/crowns.py
++++ b/src/vivarium_eye_vessels/retina/crowns.py
+@@ -157,16 +157,16 @@ class Rule:
+     """
+ 
+     # --- the arms
+-    arms: tuple[int, int] = (9, 13)  # how many leave a foot at strength 1, whole numbers
++    arms: tuple[int, int] = (2, 4)  # how many leave a foot at strength 1, whole numbers
+     fans: float = 0.9  # share of the crowns that have them on one side alone
+-    long: float = 0.32  # the length of an arm, in the middle of all
++    long: float = 0.16  # the length of an arm, in the middle of all
+     spread: float = 0.35  # of the logarithm of that length
+     longest: float = 0.48  # no branch is longer, and none comes farther from its foot
+     shortest: float = 0.045  # and one that would be shorter is none
+-    unequal: float = 0.45  # spread of the logarithm of the strength of a crown
++    unequal: float = 0.8  # spread of the logarithm of the strength of a crown
+     # --- the trunk
+     trunks: float = 1.0  # share of the crowns that have one
+-    trunk: tuple[float, float] = (0.12, 0.35)  # its length at strength 1
++    trunk: tuple[float, float] = (0.12, 0.4)  # its length at strength 1
+     # --- how a branch runs
+     clear: float = 0.024  # what it keeps from another crown, and 0.8 of it from a branch
+     free: float = 0.05  # from its beginning, as far as which it does not
+diff --git a/src/vivarium_eye_vessels/retina/doors.py b/src/vivarium_eye_vessels/retina/doors.py
+index f589cb99..489a840e 100644
+--- a/src/vivarium_eye_vessels/retina/doors.py
++++ b/src/vivarium_eye_vessels/retina/doors.py
+@@ -1,11 +1,12 @@
+ """The door of a rule: what every one of its numbers may be.
+ 
+-The side trees of an eye and the crowns of its deep bed are grown, that bed is given lumens by
+-what drains through it, and a capillary bed is laid in lines, by a *rule*: a frozen record of
+-numbers with their defaults
++The side trees of an eye and the crowns of its deep bed are grown, that bed drains on ways and
++is given lumens by what drains through it, and a capillary bed is laid in lines, by a *rule*:
++a frozen record of numbers with their defaults
+ (:class:`~vivarium_eye_vessels.retina.side_trees.Rule`,
+ :class:`~vivarium_eye_vessels.retina.crowns.Rule`,
+ :class:`~vivarium_eye_vessels.retina.drains.Rule`,
++:class:`~vivarium_eye_vessels.retina.downhill.Rule`,
+ :class:`~vivarium_eye_vessels.retina.lines.Rule`). A number with which nothing can be
+ grown is refused when the record is made, by its name. What the numbers of a rule may be one
+ by one stands in a :class:`Door`, a table beside the record, which is held to it here; what
 diff --git a/src/vivarium_eye_vessels/retina/downhill.py b/src/vivarium_eye_vessels/retina/downhill.py
 new file mode 100644
-index 00000000..fcdd80c4
+index 00000000..fb1b2453
 --- /dev/null
 +++ b/src/vivarium_eye_vessels/retina/downhill.py
-@@ -0,0 +1,330 @@
+@@ -0,0 +1,331 @@
 +"""The ways on which a bed in lines drains: from every place downhill to the foot of a venule,
 +joining each other as small streams do.
 +
@@ -288,9 +590,7 @@ index 00000000..fcdd80c4
 +        nearest = np.arange(1, min(_NEAREST, len(x)) + 1)
 +        for k in range(0, len(places), _AT_ONCE):
 +            some = slice(k, k + _AT_ONCE)
-+            away, node = tree.query(
-+                places[some], k=nearest, distance_upper_bound=rule.reach
-+            )
++            away, node = tree.query(places[some], k=nearest, distance_upper_bound=rule.reach)
 +            near[some] = np.isfinite(away[:, 0])
 +            cost[some] = np.minimum((away + of_node[node]).min(axis=1), most)
 +    return cost, near
@@ -338,6 +638,7 @@ index 00000000..fcdd80c4
 +    ``y`` are the nodes of the branches and ``parent`` for each the node before it on the way to
 +    its foot, -1 for a foot. ``outside(x, y)`` is how far (mm) a place lies outside the inner
 +    edge of the bed, None for a bed without one."""
++    rule = _DOOR.taken(rule, Rule)
 +    wide = _COARSER * side
 +    low = [i // _COARSER - 1 for i in first]
 +    count = [-(-(i + n) // _COARSER) + 1 - k for i, n, k in zip(first, shape, low)]
@@ -403,7 +704,8 @@ index 00000000..fcdd80c4
 +def _gathered(onto: np.ndarray, allowed: np.ndarray, enough: int) -> np.ndarray:
 +    """How many cells drain through every cell, itself among them: all where they are fewer than
 +    ``enough``, and no fewer than so many where they are not. ``onto`` is the cell to which
-+    each one leads, or -1."""
++    each one leads, or -1. Cells that lead round in a ring are counted over again, so that such
++    a ring is a line; of the 2.56 million cells of a bed two lay on one."""
 +    cells, onto = allowed.ravel().astype(np.float64), onto.ravel()
 +    # after so many rounds the cells within ``enough`` - 1 steps have been counted, and a way of
 +    # as many cells is enough by itself
@@ -430,18 +732,103 @@ index 00000000..fcdd80c4
 +    ``flow`` is what :func:`towards_the_feet` gives for the cells, ``angle`` the direction in
 +    each, which strays from that of the flow, ``height`` the height of the filtered noise in its
 +    local spread, ``allowed`` where a line may run, and ``side`` the side of a cell (mm)."""
-+    enough = _enough(rule, side)
++    enough = _enough(_DOOR.taken(rule, Rule), side)
 +    way_x, way_y = (np.where(flow.runs, of(angle), 0.0) for of in (np.cos, np.sin))
 +    onto = _onto(way_x, way_y, np.clip(height, -_MOST_HEIGHT, _MOST_HEIGHT), allowed)
-+    onto[flow.ends | ~allowed] = -1
-+    line = (_gathered(onto, allowed, enough) >= enough) & allowed
-+    # two ways one cell apart are one line
-+    return ndimage.binary_closing(line, np.ones((3, 3), dtype=bool)) & allowed
++    onto[flow.ends] = -1
++    line = _gathered(onto, allowed, enough) >= enough
++    # two ways with no more than two cells between them are one line
++    between = ndimage.binary_closing(line, np.ones((3, 3), dtype=bool))
++    return (line | between) & allowed
+diff --git a/src/vivarium_eye_vessels/retina/drains.py b/src/vivarium_eye_vessels/retina/drains.py
+index 122cad0c..d5ede82b 100644
+--- a/src/vivarium_eye_vessels/retina/drains.py
++++ b/src/vivarium_eye_vessels/retina/drains.py
+@@ -57,11 +57,11 @@ class Rule:
+     a unit that is not above 0 and a pair that falls.
+     """
+ 
+-    power: float = 0.10  # of the share of a piece in what it is wider by; 0: none is wider
++    power: float = 0.18  # of the share of a piece in what it is wider by; 0: none is wider
+     unit: float = (
+         0.1  # mm: a piece through which so much of the bed drains is as wide as it was
+     )
+-    held: tuple[float, float] = (0.65, 1.6)  # the least and the greatest factor
++    held: tuple[float, float] = (0.55, 1.9)  # the least and the greatest factor
+ 
+     def __post_init__(self) -> None:
+         _DOOR.check(self)
 diff --git a/src/vivarium_eye_vessels/retina/lines.py b/src/vivarium_eye_vessels/retina/lines.py
-index 5188404c..51f43f65 100644
+index 5188404c..10b7e6e1 100644
 --- a/src/vivarium_eye_vessels/retina/lines.py
 +++ b/src/vivarium_eye_vessels/retina/lines.py
-@@ -113,7 +113,7 @@ from scipy.sparse.csgraph import connected_components
+@@ -2,9 +2,10 @@
+ them.
+ 
+ The lines of such a bed keep the direction of the tissue, lie at an even distance from each
+-other and stand on the vessels beside them like the barbs of a feather. :func:`lay` makes
+-one bed in a plane and returns it as a ``beds.Bed``, as the growth of a bed does, so that
+-whatever reads a grown bed reads this one.
++other and stand on the vessels beside them like the barbs of a feather. In a bed that drains
++at points they can run to these points instead, one joining another on the way. :func:`lay`
++makes one bed in a plane and returns it as a ``beds.Bed``, as the growth of a bed does, so
++that whatever reads a grown bed reads this one.
+ 
+     bed = lay(key, 1, box, length, depth, stands, banks, places, lumen, rule)
+ 
+@@ -13,8 +14,8 @@ The module knows nothing of the retina. It is told the vessels on which the line
+ crowns of the collecting venules and the places at which a vessel comes to the bed); by
+ functions of the place how much vessel is asked for, how deep the bed lies, where a line may
+ stand, how far outside its inner edge a place lies and where a bed below stands; and the
+-numbers of the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds`` and
+-``doors`` alone.
++numbers of the pattern (:class:`Rule`). Of the package it imports ``tissue``, ``beds``,
++``downhill`` and ``doors`` alone.
+ 
+ A bed is made in this order:
+ 
+@@ -30,6 +31,13 @@ A bed is made in this order:
+    middle of a ridge is a line. Where the ways spread, lines split; where they run together,
+    lines end. The filter knows nothing of the vessels: the lines run into them and are cut
+    a little outside their walls.
++   A bed that is given the numbers of its ways (``ways`` of :func:`lay`) has other lines
++   wherever a branch of one of its veins lies within their reach. Its directions are those in
++   which it drains to the feet of these veins, whatever step 1 says there; the noise is
++   filtered along them by the same number (``steer``) beside a wall or the inner edge as
++   anywhere; and a line runs where enough of the bed drains through a cell
++   (:mod:`~vivarium_eye_vessels.retina.downhill`). Such lines keep to the ridges, but no
++   ridge is a line by itself, and they join on their way to a foot and do not split.
+ 3. *Feet.* A line that was cut at a wall stands on that vessel, at the node of its axis at
+    whose wall it was cut. A wide artery can keep a zone beside it free of lines
+    (``Banks.free``): a line that comes to that zone ends there, in the open.
+@@ -55,11 +63,11 @@ A bed is made in this order:
+    the inner edge, near which they lie farther apart. Beside a crowd of branches, which
+    bring much of what is asked, the lines lie far apart; so one counts as well whose radius
+    is above a length (``gap_most``) and above that share of the distance that the lines
+-   would have if they brought all that is asked. A gap in the zone that an artery keeps free stays open, and so
+-   does one where lines are left out because less is asked for than they hold at their
+-   greatest distance, and one near the inner edge (``gap_outside``), where the dark between
+-   the lines along it belongs to the look of the place, unless its radius is above a length
+-   of its own (``gap_edge``). The capillary runs through the middle of the gap, from a node
++   would have if they brought all that is asked. A gap in the zone that an artery keeps free
++   stays open, and so does one where lines are left out because less is asked for than they
++   hold at their greatest distance, and one near the inner edge (``gap_outside``), where the
++   dark between the lines along it belongs to the look of the place, unless its radius is
++   above a length of its own (``gap_edge``). The capillary runs through the middle of the gap, from a node
+    beside it to one on the other side, with a bow and a swing of its own, and crosses nothing
+    that stands. Its ends are nodes on which something of the bed stood before its gaps were
+    crossed, or that a capillary across another gap brought; where a gap has no two of them,
+@@ -83,7 +91,8 @@ places, and the lines stand in the order of the cells. What a place holds follow
+ the banks within ``sight``, from the directions about it, which the diffusion smooths
+ over ``smooth``, from the filtered noise within 0.24 mm, from the lines that are joined
+ to those about it, as far as they run, and from the gaps about it, each of which can
+-follow from what crosses the one beside it. How much room that is together is measured
++follow from what crosses the one beside it; and in a bed that drains by ways from the
++veins and from the noise that these read (``downhill.Rule.reads``, ``upstream``). How much room that is together is measured
+ on fields and is not proven. A vessel that says a direction and that the box does not
+ hold can be told beside the banks (``beyond`` of :func:`lay`).
+ 
+@@ -113,7 +122,7 @@ from scipy.sparse.csgraph import connected_components
  from scipy.spatial import cKDTree
  from skimage.morphology import skeletonize
  
@@ -450,7 +837,7 @@ index 5188404c..51f43f65 100644
  from vivarium_eye_vessels.retina.doors import Door, as_float
  from vivarium_eye_vessels.retina.tissue import Box
  
-@@ -862,13 +862,17 @@ def _angles(
+@@ -862,13 +871,17 @@ def _angles(
      fine: _Lattice,
      outside: Field | None,
      edge: _Edge | None,
@@ -471,7 +858,7 @@ index 5188404c..51f43f65 100644
      strays = np.ones(fine.shape)
      if edge is not None and rule.edge_calm > 0.0:
          beyond = np.maximum(edge.outside, 0.0) / rule.edge_calm_mm
-@@ -1586,20 +1590,32 @@ def _found_lines(
+@@ -1586,20 +1599,32 @@ def _found_lines(
      outside: Field | None,
      whole: Field | None,
      rule: Rule,
@@ -509,7 +896,7 @@ index 5188404c..51f43f65 100644
      open_, stands_on = _cut_before_the_vessels(key, line, fine, banks, walls, rule)
      far_in = np.full(fine.shape, np.inf) if edge is None else edge.outside
      usual = between if edge is None else _distances(key, fine, length, None, rule)
-@@ -2568,6 +2584,7 @@ def lay(
+@@ -2568,6 +2593,7 @@ def lay(
      thins: Field | None = None,
      beyond: Banks | None = None,
      whole: Field | None = None,
@@ -517,7 +904,7 @@ index 5188404c..51f43f65 100644
  ) -> beds.Bed:
      """Lay the bed ``bed`` of an eye in lines.
  
-@@ -2594,7 +2611,11 @@ def lay(
+@@ -2594,7 +2620,11 @@ def lay(
      lines in it take their directions. ``whole(x, y)`` is what the bed is asked for with all
      that its branches bring, of which ``length`` is what they leave to the lines: a gap wider
      than ``gap_most`` stays open where the bed as a whole is asked for so little that it is
@@ -530,7 +917,7 @@ index 5188404c..51f43f65 100644
  
      ``banks`` are the vessels on which the lines stand, and ``places`` the same nodes as the
      places of the bed: one for each bank, in their order. Of the places are read ``what`` a
-@@ -2639,6 +2660,11 @@ def lay(
+@@ -2639,6 +2669,11 @@ def lay(
              "The vessels beyond the box of a bed in lines are a lines.Banks, or None; got "
              f"{type(beyond).__name__}."
          )
@@ -542,7 +929,7 @@ index 5188404c..51f43f65 100644
      if not 0.0 < as_float(lumen) < math.inf:
          raise ValueError(
              "The capillary lumen of an eye is one finite number above 0 mm; got "
-@@ -2657,12 +2683,25 @@ def lay(
+@@ -2657,12 +2692,25 @@ def lay(
      bed_key = tissue.hash_u64(key, tissue.STREAMS["bed"], bed)
      with np.errstate(all="ignore"):
          walls = _Walls(banks, np.ones(len(banks.x), dtype=bool))
@@ -572,3 +959,1070 @@ index 5188404c..51f43f65 100644
          )
          _without_the_short(lines, rule.shortest)
          too_close = _too_close(bed_key, lines, length, thins, rule)
+diff --git a/tests/test_retina_bed_modules.py b/tests/test_retina_bed_modules.py
+index 7db4f02c..f83d8940 100644
+--- a/tests/test_retina_bed_modules.py
++++ b/tests/test_retina_bed_modules.py
+@@ -12,14 +12,15 @@ drawn vessels (``nerve_fibre``). The order in which the modules stand on each ot
+ read from their syntax trees, the module of the places (``places``) and that of a field
+ (``capillaries``) among them, and so is what stands apart from all of them: the modules
+ that make the eye of a seed, its node table and a dataset import none. The first of them
+-(``doors``) knows of nothing: it says what the numbers of a rule may be, for the four rules
++(``doors``) knows of nothing: it says what the numbers of a rule may be, for the five rules
+ of a field with side trees. The module of the side trees (``side_trees``), that of the
+-crowns (``crowns``), that of the drainage of a bed (``drains``) and that of a bed in lines
+-(``lines``) stand in that order between the growth of a bed and the plan of an eye, and of
+-the package the module of a field alone imports the four: a field is built with side trees
+-and with its three beds in lines, the deep one about the crowns and with the lumens that its
+-drainage gives it, where the parameter ``side_trees`` asks for them, and no other module
+-reads one of the four or loads one by its name.
++crowns (``crowns``), that of the drainage of a bed (``drains``), that of the ways on which it
++drains (``downhill``) and that of a bed in lines (``lines``) stand in that order between the
++growth of a bed and the plan of an eye, and of the package the module of a field alone
++imports the five, but for the ways, by which a bed in lines is laid: a field is built with
++side trees and with its three beds in lines, the deep one on the ways to its crowns and with
++the lumens that its drainage gives it, where the parameter ``side_trees`` asks for them, and
++no other module reads one of the five or loads one by its name.
+ 
+ No rule of the pattern is stated a second time here and no number of a bed is held: the
+ tests of the modules do that. The places that the superficial bed is given are made up,
+@@ -88,6 +89,7 @@ ORDER = (
+     "side_trees",
+     "crowns",
+     "drains",
++    "downhill",
+     "lines",
+     "wiring",
+     "fields",
+@@ -106,7 +108,8 @@ IMPORTS = {
+     "side_trees": {"doors", "tissue"},
+     "crowns": {"doors", "tissue"},
+     "drains": {"doors"},
+-    "lines": {"doors", "tissue", "beds"},
++    "downhill": {"doors"},
++    "lines": {"doors", "tissue", "beds", "downhill"},
+     "wiring": {"tissue", "layers", "bed_params"},
+     "fields": {"tissue", "layers", "bed_params", "wiring"},
+     "nerve_fibre": {"tissue", "layers", "bed_params", "wiring", "fields"},
+@@ -121,6 +124,7 @@ IMPORTS = {
+         "side_trees",
+         "crowns",
+         "drains",
++        "downhill",
+         "lines",
+         "wiring",
+         "fields",
+@@ -336,18 +340,43 @@ def test_the_drainage_of_a_bed_knows_of_no_tissue_and_a_field_alone_reads_it() -
+         assert not strings_with(source, "retina.drains"), source.name
+ 
+ 
++def test_the_ways_of_a_bed_know_of_no_tissue_and_a_bed_in_lines_is_laid_by_them() -> None:
++    """The module of the ways on which a bed drains is given a lattice, nodes and a filtered
++    noise and draws nothing at random: of the package it imports the door of its rule and
++    nothing beside it, neither the tissue nor the crowns to which the ways lead, and it names
++    no random generator. Of the package the module of a bed in lines imports it, which lays
++    a bed by it, and that of a field, which has its numbers among the parameters of the beds;
++    and no string of a source is the name by which it could be loaded."""
++    assert ORDER.index("doors") < ORDER.index("downhill") < ORDER.index("lines")
++    path = Path(retina.__file__).with_name("downhill.py")
++    assert from_the_package(path) == {f"{retina.__name__}.doors.Door"}
++    tree = ast.parse(path.read_text(encoding="utf-8"))
++    names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
++    names |= {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
++    assert len(names) > 100, "the module of the ways was not read"
++    assert not names & {"random", "default_rng", "RandomState", "Generator", "SeedSequence"}
++    root = Path(vivarium_eye_vessels.__file__).parent
++    read_by = {path.with_name("lines.py"), Path(capillaries.__file__)}
++    for source in sorted(root.rglob("*.py")):
++        full = f"{retina.__name__}.downhill"
++        assert (full in from_the_package(source)) == (source in read_by), source.name
++        assert not strings_with(source, "retina.downhill"), source.name
++
++
+ def test_a_bed_in_lines_knows_of_the_growth_of_a_bed_and_a_field_alone_lays_one() -> None:
+     """The module of a bed in lines stands on the growth of a bed, whose record of a bed
+-    it fills and whose strands and ways it reads, and on the tissue: of the package it
+-    imports the two and the door of its rule and nothing beside them, and it makes no
+-    random generator and names none. Of the package the module of a field alone imports
+-    it, and no string of a source is the name by which it could be loaded."""
++    it fills and whose strands and ways it reads, on the ways on which a bed drains and on
++    the tissue: of the package it imports the three and the door of its rule and nothing
++    beside them, and it makes no random generator and names none. Of the package the module
++    of a field alone imports it, and no string of a source is the name by which it could be
++    loaded."""
+     assert ORDER.index("beds") < ORDER.index("lines") < ORDER.index("wiring")
+     path = Path(retina.__file__).with_name("lines.py")
+     assert from_the_package(path) == {
+         f"{retina.__name__}.beds",
+         f"{retina.__name__}.doors.Door",
+         f"{retina.__name__}.doors.as_float",
++        f"{retina.__name__}.downhill",
+         f"{retina.__name__}.tissue",
+         f"{retina.__name__}.tissue.Box",
+     }
+diff --git a/tests/test_retina_downhill.py b/tests/test_retina_downhill.py
+new file mode 100644
+index 00000000..178a73ff
+--- /dev/null
++++ b/tests/test_retina_downhill.py
+@@ -0,0 +1,960 @@
++"""The ways on which a bed in lines drains (``retina/downhill.py``), on branches, edges and noises
++that are made here.
++
++The module is given the nodes of branches, each with the node before it on the way to its foot,
++how far places lie outside the inner edge of the bed, and the height of a noise in the cells of a
++lattice. It returns the directions in which the bed drains and the cells in which a line runs.
++
++What the rule says is stated here a second time, for one place or one cell at a time and without
++a library: what it costs to drain from a place (``cost_by_hand``), how a direction turns beside
++the edge (``turned_by_hand``), to which cell a way goes on (``onward_by_hand``) and how many cells
++drain through one (``walked``). Beside that stand the consequences that can be said by hand: the
++angle at which ways meet a branch, where the tissue between two feet is divided, that ways which
++meet stay together and end on a branch, and how far away what a cell reads can lie at the most.
++
++The numbers of the rule stand here a second time as well (``THE_NUMBERS_OF_THE_TESTS``) and are
++not the defaults of the module, and the side of a cell is another than in a field.
++
++The tests run while numpy raises wherever it would warn, as it does in a simulation and in a run
++of all tests.
++"""
++
++import ast
++import dataclasses
++import math
++from pathlib import Path
++from typing import Any, Callable, Iterator, NamedTuple
++
++import numpy as np
++import pytest
++from scipy import ndimage
++
++from vivarium_eye_vessels.retina import downhill
++
++Field = Callable[[np.ndarray, np.ndarray], np.ndarray]
++
++SIDE = 0.006  # mm
++# The numbers of the rule in this file, all of them: a number that is renamed, or goes, is one
++# here as well. 16 cells have to drain through a cell before a line runs there.
++THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
++    from_mm2=16 * SIDE**2,
++    road=0.6,
++    reach=0.5,
++    weak=0.2,
++    weak_mm=(0.15, 0.55),
++    edge_mm=0.12,
++)
++ENOUGH = 16
++
++
++@pytest.fixture(autouse=True)
++def numpy_raises() -> Iterator[None]:
++    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise where
++    it would otherwise warn."""
++    with np.errstate(all="raise"):
++        yield
++
++
++def numbers(**changed: Any) -> downhill.Rule:
++    """The rule of this file, with some of its numbers set otherwise."""
++    return downhill.Rule(**{**THE_NUMBERS_OF_THE_TESTS, **changed})
++
++
++##############################################
++# Branches and lattices made for the tests   #
++##############################################
++
++
++class Branches(NamedTuple):
++    """Nodes, each with the row of the one before it on the way to its foot, -1 for a foot."""
++
++    x: np.ndarray
++    y: np.ndarray
++    parent: np.ndarray
++
++
++def branches(*ways: list[tuple[float, float]], onto: tuple[int, ...] = ()) -> Branches:
++    """Every way as a branch from its first point, a node every point. The first node of the way
++    ``k`` hangs on the row ``onto[k]``, or is a foot where that is -1 or is not said."""
++    x, y, parent = [], [], []
++    for k, way in enumerate(ways):
++        before = onto[k] if k < len(onto) else -1
++        for one, other in way:
++            x.append(one)
++            y.append(other)
++            parent.append(before)
++            before = len(x) - 1
++    return Branches(np.array(x, float), np.array(y, float), np.array(parent, np.int64))
++
++
++def straight(
++    begin: tuple[float, float], end: tuple[float, float], step: float = 0.01
++) -> list[tuple[float, float]]:
++    """Points from one to another, about ``step`` mm from each other."""
++    parts = max(int(round(math.dist(begin, end) / step)), 1)
++    at = np.linspace(0.0, 1.0, parts + 1)
++    return [
++        (begin[0] + t * (end[0] - begin[0]), begin[1] + t * (end[1] - begin[1]))
++        for t in at.tolist()
++    ]
++
++
++def in_another_order(given: Branches, seed: int) -> Branches:
++    """The same branches with their rows in no order."""
++    order = np.random.default_rng(seed).permutation(len(given.x))
++    row = np.empty(len(order), dtype=np.int64)
++    row[order] = np.arange(len(order))
++    before = given.parent[order]
++    parent = np.where(before >= 0, row[before], -1)
++    return Branches(given.x[order], given.y[order], parent)
++
++
++def no_branches() -> Branches:
++    """A bed without a foot."""
++    return Branches(np.zeros(0), np.zeros(0), np.zeros(0, dtype=np.int64))
++
++
++def some_crowns(seed: int, count: int = 14, within: float = 0.9) -> Branches:
++    """Crowns of one to five straight branches about feet that lie at random."""
++    rng = np.random.default_rng(seed)
++    ways: list[list[tuple[float, float]]] = []
++    onto: list[int] = []
++    nodes = 0
++    for _ in range(count):
++        foot = tuple(rng.uniform(-within, within, 2).tolist())
++        ways.append([foot])
++        onto.append(-1)
++        at_foot, nodes = nodes, nodes + 1
++        for _ in range(int(rng.integers(0, 6))):
++            turn, long = rng.uniform(-math.pi, math.pi), rng.uniform(0.03, 0.25)
++            tip = (foot[0] + long * math.cos(turn), foot[1] + long * math.sin(turn))
++            arm = straight(foot, tip)[1:]
++            ways.append(arm)
++            onto.append(at_foot)
++            nodes += len(arm)
++    return in_another_order(branches(*ways, onto=tuple(onto)), seed)
++
++
++class Cells(NamedTuple):
++    """A lattice as the module takes one: its first cell and how many there are."""
++
++    first: tuple[int, int]
++    shape: tuple[int, int]
++
++    def middles(self) -> tuple[np.ndarray, np.ndarray]:
++        """The x and the y (mm) of the middles of the cells."""
++        of = [(i + np.arange(n) + 0.5) * SIDE for i, n in zip(self.first, self.shape)]
++        return tuple(np.meshgrid(*of, indexing="ij"))
++
++
++def about(half: float) -> Cells:
++    """The lattice of a square of twice ``half`` mm about the origin."""
++    n = int(math.ceil(half / SIDE))
++    return Cells((-n, -n), (2 * n, 2 * n))
++
++
++def flow_of(
++    given: Branches,
++    cells: Cells,
++    rule: downhill.Rule,
++    outside: Field | None = None,
++) -> downhill.Flow:
++    """How a bed drains to branches in the cells of a lattice."""
++    at = (SIDE, cells.first, cells.shape)
++    return downhill.towards_the_feet(*at, given.x, given.y, given.parent, outside, rule)
++
++
++def off_by(angle: np.ndarray, other: np.ndarray | float) -> np.ndarray:
++    """How far (degrees) directions are off from others."""
++    return np.abs(np.degrees((angle - other + math.pi) % (2.0 * math.pi) - math.pi))
++
++
++##############################################
++# What it costs to drain from a place        #
++##############################################
++
++
++def on_the_way_down(given: Branches, node: int) -> list[int]:
++    """The nodes from one to its foot, both among them."""
++    way = [node]
++    while given.parent[way[-1]] >= 0:
++        way.append(int(given.parent[way[-1]]))
++    return way
++
++
++def cost_by_hand(
++    given: Branches, place: tuple[float, float], rule: downhill.Rule
++) -> tuple[float, bool]:
++    """The rule a second time, for one place: of the branches within reach, or of the 96 nodes
++    of them that lie the nearest, the node that costs the least."""
++    x, y = given.x, given.y
++    along, foot = [], []
++    for node in range(len(x)):
++        way = on_the_way_down(given, node)
++        along.append(
++            math.fsum(math.dist((x[a], y[a]), (x[b], y[b])) for a, b in zip(way, way[1:]))
++        )
++        foot.append(way[-1])
++    long: dict[int, float] = {}
++    for node in range(len(x)):
++        before = given.parent[node]
++        piece = 0.0 if before < 0 else math.dist((x[node], y[node]), (x[before], y[before]))
++        long[foot[node]] = long.get(foot[node], 0.0) + piece
++    away = sorted((math.dist((x[n], y[n]), place), n) for n in range(len(x)))
++    most = 2.0 * rule.reach + rule.weak
++    costs = [most]
++    for far, node in away[:96]:
++        if far >= rule.reach:
++            break
++        low, high = rule.weak_mm
++        share = min(max((high - long[foot[node]]) / (high - low), 0.0), 1.0)
++        costs.append(far + rule.road * along[node] + rule.weak * share)
++    return min(costs), len(costs) > 1
++
++
++def test_the_ways_along_the_branches() -> None:
++    """How far a node is from its foot along the branches, and how long all branches of its crown
++    are together, whatever the order of the rows; a chain of 200 nodes is followed to its end.
++    """
++    chain = branches([(0.01 * k, 0.0) for k in range(200)], [(3.0, 3.0)])
++    for given in (some_crowns(3), in_another_order(chain, 5), chain):
++        far, crown = downhill._along_the_branches(*given)
++        for node in range(len(given.x)):
++            way = on_the_way_down(given, node)
++            steps = [
++                math.dist(*((given.x[k], given.y[k]) for k in s)) for s in zip(way, way[1:])
++            ]
++            assert far[node] == pytest.approx(math.fsum(steps), abs=1e-12)
++            of_it = [
++                math.dist(*((given.x[k], given.y[k]) for k in (n, given.parent[n])))
++                for n in range(len(given.x))
++                if given.parent[n] >= 0 and on_the_way_down(given, n)[-1] == way[-1]
++            ]
++            assert crown[node] == pytest.approx(math.fsum(of_it), abs=1e-12)
++    assert far.max() == pytest.approx(1.99) and crown.max() == pytest.approx(1.99)
++
++
++@pytest.mark.parametrize("seed", (1, 2))
++def test_what_it_costs_to_drain_from_a_place(seed: int) -> None:
++    """A place drains to the node that costs the least: the way to it, a share of the way from
++    there along the branches, and more for a small crown. Out of reach of every branch it costs
++    the most that any place can."""
++    given, rule = some_crowns(seed), numbers()
++    places = np.random.default_rng([seed, 9]).uniform(-1.6, 1.6, (400, 2))
++    cost, near = downhill._costs(*given, places, rule)
++    by_hand = [cost_by_hand(given, tuple(place), rule) for place in places.tolist()]
++    np.testing.assert_allclose(cost, [c for c, _ in by_hand], rtol=1e-12)
++    np.testing.assert_array_equal(near, [n for _, n in by_hand])
++    assert 40 < near.sum() < 360, "places within reach and out of it"
++    assert cost[~near] == pytest.approx(2.0 * rule.reach + rule.weak)
++    # crowns of every strength are among them, and each part of the cost decides something
++    for without in (dict(road=0.0), dict(weak=0.0), dict(reach=0.1)):
++        other, _ = downhill._costs(*given, places, numbers(**without))
++        assert np.count_nonzero(np.abs(other - cost) > 1e-6) > 40, without
++
++
++def test_of_many_nodes_within_reach_the_nearest_are_asked() -> None:
++    """No more than 96 nodes are asked for one place: a foot that would cost less than the
++    branches beside a place is not asked for where 96 nodes of them lie nearer."""
++    rule = numbers(weak=0.0, road=1.0)
++    place = np.array([[0.0, 0.0]])
++    # a branch that winds about the place, nearer and nearer, and whose foot is far away along it
++    arc = [
++        ((0.12 - 0.003 * t) * math.cos(t), (0.12 - 0.003 * t) * math.sin(t))
++        for t in np.linspace(0.0, 6.0, 300).tolist()
++    ]
++    away = [(0.12 + 0.01 * k, 0.0) for k in range(20, 0, -1)]
++    for some, cheaper in ((60, True), (200, False)):
++        given = branches(away + arc[:some], [(-0.15, -0.15)])
++        cost, near = downhill._costs(*given, place, rule)
++        far = math.hypot(0.15, 0.15)
++        assert near[0] and cost_by_hand(given, (0.0, 0.0), rule)[0] == pytest.approx(cost[0])
++        assert (cost[0] == pytest.approx(far)) == cheaper, some
++
++
++##############################################
++# The directions                             #
++##############################################
++
++
++def test_a_bed_drains_to_the_foot_that_lies_there() -> None:
++    """About a foot alone every place within reach drains straight to it, from every side, and
++    none beyond. The slope is that of a cost that is smoothed and is read on cells four times as
++    wide as those of the lines."""
++    foot, rule = (0.07, -0.04), numbers()
++    cells = about(0.8)
++    flow = flow_of(branches([foot]), cells, rule)
++    x, y = cells.middles()
++    away = np.hypot(x - foot[0], y - foot[1])
++    there = np.arctan2(foot[1] - y, foot[0] - x)
++    ring = (away > 0.2) & (away < rule.reach - 0.1)
++    assert flow.runs[ring].all() and ring.sum() > 10_000
++    assert off_by(flow.angle, there)[ring].max() < 1.5
++    wide = 4 * SIDE
++    assert flow.drains[away < rule.reach - wide].all()
++    assert not flow.drains[away > rule.reach + wide].any()
++    beyond = away > rule.reach + 0.3
++    assert beyond.any() and not flow.runs[beyond].any() and (flow.angle[beyond] == 0.0).all()
++
++
++@pytest.mark.parametrize("road", (0.0, 0.6, 0.85))
++def test_ways_meet_a_branch_aslant(road: float) -> None:
++    """Beside a long branch a place drains to it at the angle whose cosine is ``road``, turned to
++    the foot: a mm along the branch costs so much of one beside it. So ways run into a branch as
++    small streams do, and with a ``road`` of 0 they would stand square to it."""
++    arm = branches(straight((-0.6, 0.0), (0.9, 0.0)))
++    cells = about(0.4)
++    flow = flow_of(arm, cells, numbers(road=road))
++    x, y = cells.middles()
++    beside = (np.abs(x) < 0.15) & (np.abs(y) > 0.1) & (np.abs(y) < 0.2)
++    down = np.where(y > 0.0, -1.0, 1.0)
++    # towards the branch and towards the foot, which lies at the smaller x
++    due = np.arctan2(down * math.sqrt(1.0 - road**2), -road)
++    assert off_by(flow.angle, due)[beside].max() < 1.5
++    assert off_by(due, down * math.pi / 2.0)[beside].min() == pytest.approx(
++        math.degrees(math.asin(road))
++    )
++
++
++@pytest.mark.parametrize("small, shift", ((0.6, 0.0), (0.35, 0.05), (0.1, 0.1)))
++def test_a_strong_gathering_takes_more_of_the_bed_than_a_weak_one(
++    small: float, shift: float
++) -> None:
++    """Of the tissue between two feet each takes its half where both crowns are strong. A crown
++    whose branches are no longer than the first of ``weak_mm`` costs ``weak`` more, so that the
++    divide between the two feet lies half of that nearer to it; one half way to the second of
++    them half as much."""
++    # crowns whose branches lead away from each other: between the feet nothing else lies
++    far = straight((-0.2, 0.0), (-0.2, 0.6))
++    near = straight((0.2, 0.0), (0.2, small))
++    given = branches(far, near)
++    rule = numbers(road=1.0)
++    cells = about(0.3)
++    flow = flow_of(given, cells, rule)
++    x, y = cells.middles()
++    row = np.flatnonzero(np.abs(y[0]) < 0.51 * SIDE)[0]
++    between = np.abs(x[:, row]) < 0.17
++    right = np.cos(flow.angle[between, row]) > 0.0
++    turns = np.flatnonzero(np.diff(right))
++    assert len(turns) == 1 and not right[0] and right[-1]
++    assert x[between, row][turns[0]] == pytest.approx(shift, abs=1.5 * SIDE)
++
++
++def smoothed_by_hand(values: np.ndarray, step: float, width: float) -> np.ndarray:
++    """A profile that lies ``step`` mm from value to value, smoothed with a bell that is cut at
++    four of its widths; as much as that is missing at either end."""
++    far = np.arange(-int(round(4.0 * width / step)), int(round(4.0 * width / step)) + 1)
++    bell = np.exp(-0.5 * (far * step / width) ** 2)
++    return np.convolve(values, bell / bell.sum(), mode="valid")
++
++
++def test_on_the_divide_between_two_feet_the_direction_turns_by_degrees() -> None:
++    """Between two feet that are alike the ways of either side lead away from the divide. The
++    cost and the directions that follow from it are smoothed, each with a bell of 0.03 mm: so
++    the direction does not leap there but turns, over a tenth of a mm, from the one foot to the
++    other, and lines that begin near a divide do not lie back to back."""
++    cells = about(0.55)
++    flow = flow_of(branches([(-0.4, 0.0)], [(0.4, 0.0)]), cells, numbers(reach=0.9))
++    x, y = cells.middles()
++    row = np.flatnonzero(np.abs(y[0] - 0.2) < 0.51 * SIDE)[0]
++    at, step = float(y[0, row]), 0.0005
++    # the slope across the divide and along it, on a line between the feet
++    fine = step * np.arange(-1000, 1001)
++    to_a_foot = np.hypot(0.4 - np.abs(fine), at)
++    across = smoothed_by_hand(np.sign(fine) * (0.4 - np.abs(fine)) / to_a_foot, step, 0.03)
++    down = smoothed_by_hand(-at / to_a_foot, step, 0.03)
++    long = np.hypot(across, down)
++    across, down = (smoothed_by_hand(v / long, step, 0.03) for v in (across, down))
++    middle = step * (np.arange(len(across)) - len(across) // 2)
++    near = np.flatnonzero(np.abs(x[:, row]) < 0.15)
++    by_hand = np.interp(x[near, row], middle, np.unwrap(np.arctan2(down, across)))
++    assert off_by(flow.angle[near, row], by_hand).max() < 3.0
++    # from the one to the other it turns by more than 100 degrees, and nowhere by 20 at once
++    turns = np.abs(np.diff(np.degrees(np.unwrap(flow.angle[near, row]))))
++    assert turns.sum() > 100.0 and turns.max() < 20.0
++
++
++def test_a_bed_without_a_foot_drains_nowhere() -> None:
++    """Without a branch no cell has a direction and none lies within reach, and no line runs."""
++    cells, rule = about(0.2), numbers()
++    flow = flow_of(no_branches(), cells, rule)
++    for what in (flow.runs, flow.drains, flow.ends):
++        assert what.shape == cells.shape and not what.any()
++    assert (flow.angle == 0.0).all()
++    noise = np.random.default_rng(4).normal(size=cells.shape)
++    every = np.ones(cells.shape, dtype=bool)
++    assert not downhill.streams(flow, flow.angle, noise, every, SIDE, rule).any()
++
++
++def test_a_way_ends_within_two_cells_of_a_node() -> None:
++    """The cells in which a way ends are those of the nodes and those that two steps to a side
++    reach from them; a node beside the lattice ends none in it."""
++    cells = Cells((-7, 5), (30, 26))
++    given = branches([(0.031, 0.101)], [(-0.0401, 0.031)], [(0.5, 0.1)])
++    flow = flow_of(given, cells, numbers())
++    due = np.zeros(cells.shape, dtype=bool)
++    for x, y in zip(given.x, given.y):
++        i, j = math.floor(x / SIDE) + 7, math.floor(y / SIDE) - 5
++        for k in range(cells.shape[0]):
++            for m in range(cells.shape[1]):
++                due[k, m] |= abs(k - i) + abs(m - j) <= 2 and i < cells.shape[0]
++    np.testing.assert_array_equal(flow.ends, due)
++    assert 13 < due.sum() < 26, "the second node lies at a corner of the lattice"
++
++
++##############################################
++# Beside the inner edge                      #
++##############################################
++
++
++def turned_by_hand(
++    way: tuple[float, float], out: tuple[float, float], outside: float, edge: float
++) -> tuple[float, float]:
++    """The rule a second time, for one place: a direction of the length 1, ``outside`` mm outside
++    an edge that lies towards minus ``out``, turned along that edge."""
++    away = way[0] * out[0] + way[1] * out[1]
++    side = (-out[1], out[0])
++    beside = way[0] * side[0] + way[1] * side[1]
++    off = min(max(outside / edge, 0.0), 16.0)
++    wide = math.exp(-((off / 2.0) ** 2))
++    away *= 1.0 - (wide if away < 0.0 else math.exp(-(off**2)))
++    turned = math.copysign(math.sqrt(max(1.0 - away**2, 0.0)), beside)
++    beside = wide * turned + (1.0 - wide) * beside
++    return (
++        away * out[0] + beside * side[0],
++        away * out[1] + beside * side[1],
++    )
++
++
++@pytest.mark.parametrize("towards", (0.0, 30.0, 110.0, 200.0, 290.0))
++def test_beside_the_inner_edge_the_ways_turn_along_it(towards: float) -> None:
++    """At the inner edge a direction runs along it, to the side to which it leans; farther out it
++    turns back to what it was, sooner where it leads away from the edge than where it leads
++    towards it. The edge is a straight one here, square to a direction of 25 degrees."""
++    rule, wide = numbers(), 4 * SIDE
++    out = (math.cos(math.radians(25.0)), math.sin(math.radians(25.0)))
++    i, j = np.meshgrid(np.arange(-40, 40), np.arange(-40, 40), indexing="ij")
++    outside = wide * (i * out[0] + j * out[1])
++    way = (math.cos(math.radians(towards)), math.sin(math.radians(towards)))
++    x, y = downhill._along_the_edge(
++        np.full(i.shape, way[0]), np.full(i.shape, way[1]), outside, wide, rule
++    )
++    inside = (np.abs(i) < 30) & (np.abs(j) < 30)
++    due = [turned_by_hand(way, out, far, rule.edge_mm) for far in outside[inside].tolist()]
++    np.testing.assert_allclose(np.column_stack([x[inside], y[inside]]), due, atol=1e-9)
++    leans = -way[0] * out[1] + way[1] * out[0]
++    at_it = inside & (np.abs(outside) < 0.25 * rule.edge_mm)
++    along = -x * out[1] + y * out[0]
++    assert (along[at_it] * math.copysign(1.0, leans) > 0.98).all() and at_it.any()
++    # half way back to what it was: how far from the edge the part square to it has half of what
++    # it had, by the bell of the one kind or of the other
++    leads = way[0] * out[0] + way[1] * out[1]
++    square = (x * out[0] + y * out[1]) / leads
++    half = rule.edge_mm * math.sqrt(math.log(2.0)) * (2.0 if leads < 0.0 else 1.0)
++    assert outside[inside & (square < 0.5)].max() == pytest.approx(half, abs=wide)
++
++
++def test_the_teeth_of_an_edge_turn_no_way() -> None:
++    """The inner edge of a bed is rough. The way in which it runs is read on an outline that is
++    smoothed with a bell of 0.04 mm, so that teeth of a few hundredths of a mm turn no way: it
++    runs along the edge as it does along one without teeth."""
++    rule, wide = numbers(), 4 * SIDE
++    i, j = np.meshgrid(np.arange(-40, 40), np.arange(-40, 40), indexing="ij")
++    x, y = wide * i, wide * j
++    teeth = 0.02 * np.sin(2.0 * math.pi * y / 0.075)
++    way = (np.full(i.shape, -math.sqrt(0.5)), np.full(i.shape, math.sqrt(0.5)))
++    with_teeth = np.arctan2(*downhill._along_the_edge(*way, x + teeth, wide, rule)[::-1])
++    without = np.arctan2(*downhill._along_the_edge(*way, x, wide, rule)[::-1])
++    inside = (np.abs(i) < 30) & (np.abs(j) < 30) & (x > 0.02)
++    assert off_by(with_teeth, without)[inside].max() < 8.0
++    # the outline as it is would lean by up to a third of a right angle
++    leans = np.degrees(np.arctan(np.abs(np.gradient(teeth, wide, axis=1))))
++    assert leans[inside].max() > 30.0
++
++
++def test_no_way_leads_square_to_a_round_edge() -> None:
++    """The bed lies outside a circle and drains to a foot far out on one side: the ways that would
++    stand square to the edge run round it, on either side of it, and those far from the edge lead
++    to the foot as they do without one."""
++
++    def outside(x: np.ndarray, y: np.ndarray) -> np.ndarray:
++        return np.hypot(x, y) - 0.3
++
++    given, cells = branches([(1.1, 0.0)]), about(0.75)
++    rule = numbers(reach=2.0)
++    without = flow_of(given, cells, rule)
++    flow = flow_of(given, cells, rule, outside)
++    x, y = cells.middles()
++    far, round_ = np.hypot(x, y) - 0.3, np.arctan2(y, x)
++    at_it = (np.abs(far) < 0.02) & (np.abs(y) > 0.05)
++    square = np.abs(np.cos(flow.angle - round_))[at_it]
++    assert square.max() < 0.35 and np.abs(np.cos(without.angle - round_))[at_it].max() > 0.9
++    # round it towards the foot
++    assert (np.cos(flow.angle)[at_it & (np.abs(y) > 0.15)] > 0.0).all()
++    beyond = far > 0.35
++    assert off_by(flow.angle, without.angle)[beyond].max() < 5.0
++    np.testing.assert_array_equal(flow.drains, without.drains)
++
++
++##############################################
++# The ways from cell to cell                 #
++##############################################
++
++BESIDE = [(i, j) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
++
++
++def onward_by_hand(
++    way: tuple[np.ndarray, np.ndarray],
++    height: np.ndarray,
++    allowed: np.ndarray,
++    i: int,
++    j: int,
++) -> int:
++    """The rule a second time, for one cell: the number of the cell to which its way goes on."""
++    n, m = height.shape
++    best, onto = -math.inf, -1
++    for k, l in BESIDE:
++        a, b = i + k, j + l
++        if not (0 <= a < n and 0 <= b < m) or not allowed[a, b]:
++            continue
++        ahead = (way[0][i, j] * k + way[1][i, j] * l) / math.hypot(k, l)
++        if ahead < 0.2:
++            continue
++        worth = height[a, b] + 0.6 * ahead
++        if worth > best:
++            best, onto = worth, a * m + b
++    return onto
++
++
++def test_a_way_goes_on_to_the_highest_cell_ahead() -> None:
++    """From a cell the way goes on to that of the eight beside it that is the highest, one that
++    lies straight ahead counting for more, and to none that lies beside it or behind, that no
++    line may stand in, or that is none of the lattice. A cell without a direction leads nowhere.
++    """
++    rng = np.random.default_rng(12)
++    shape = (23, 17)
++    turn, height = rng.uniform(-math.pi, math.pi, shape), rng.normal(0.0, 0.5, shape)
++    allowed, runs = rng.random(shape) > 0.15, rng.random(shape) > 0.1
++    way = (np.where(runs, np.cos(turn), 0.0), np.where(runs, np.sin(turn), 0.0))
++    onto = downhill._onto(*way, height, allowed)
++    due = [
++        [onward_by_hand(way, height, allowed, i, j) for j in range(shape[1])]
++        for i in range(shape[0])
++    ]
++    np.testing.assert_array_equal(onto, due)
++    assert (onto[~runs] == -1).all() and (onto >= 0).mean() > 0.7
++    # of cells that count the same the first is taken
++    flat = np.zeros((3, 3))
++    way = (np.full((3, 3), math.sqrt(0.5)), np.full((3, 3), -math.sqrt(0.5)))
++    assert downhill._onto(*way, flat, np.ones((3, 3), dtype=bool))[1, 1] == 6
++    way = (np.zeros((3, 3)), np.ones((3, 3)))
++    flat[1, 2] = -1.0
++    assert downhill._onto(*way, flat, np.ones((3, 3), dtype=bool))[1, 1] == 2
++
++
++def walked(onto: np.ndarray, allowed: np.ndarray) -> np.ndarray:
++    """How many cells drain through every cell, by a walk from each of them to where its way
++    ends."""
++    count = np.zeros(onto.size, dtype=np.int64)
++    for cell in np.flatnonzero(allowed.ravel()).tolist():
++        for _ in range(onto.size):
++            count[cell] += 1
++            cell = int(onto.ravel()[cell])
++            if cell < 0:
++                break
++        else:
++            raise AssertionError("a way of the tests runs into itself")
++    return count.reshape(onto.shape)
++
++
++@pytest.mark.parametrize("enough", (1, 2, 3, 8, 9, 40, 64))
++def test_what_drains_through_a_cell_is_counted_as_far_as_it_is_asked(enough: int) -> None:
++    """The count is that of a walk from every cell where it is less than what is asked for, and no
++    less than that where it is not. The ways lead to one side, so that none runs into itself.
++    """
++    rng = np.random.default_rng(enough)
++    shape = (70, 40)
++    # no cell beside a cell lies ahead of it, so that every step leads on
++    turn, height = rng.uniform(-0.19, 0.19, shape), rng.normal(0.0, 1.0, shape)
++    allowed = rng.random(shape) > 0.03
++    onto = downhill._onto(np.cos(turn), np.sin(turn), height, allowed)
++    onto[~allowed] = -1
++    due = walked(onto, allowed)
++    count = downhill._gathered(onto, allowed, enough)
++    less = due < enough
++    np.testing.assert_array_equal(count[less], due[less])
++    assert (count[~less] >= enough).all() and due.max() > 64
++
++
++def a_flow(
++    angle: np.ndarray, ends: np.ndarray | None = None, runs: np.ndarray | None = None
++) -> downhill.Flow:
++    """A flow that is said here cell by cell."""
++    every, none = np.ones(angle.shape, dtype=bool), np.zeros(angle.shape, dtype=bool)
++    return downhill.Flow(
++        angle=angle,
++        runs=every if runs is None else runs,
++        drains=every,
++        ends=none if ends is None else ends,
++    )
++
++
++def test_a_line_begins_where_enough_of_the_bed_has_come_together() -> None:
++    """On a single ridge that no other cell drains to, a line begins at the cell through which
++    ``from_mm2`` drain, its own cell among them, and goes on from there to the end of the ridge;
++    for twice as much it begins later. A cell in which none may run cuts the way: what comes to
++    it goes elsewhere or nowhere, and behind it the count begins anew."""
++    shape = (60, 9)
++    # every other cell lies out of the way: no line may stand there
++    allowed = np.zeros(shape, dtype=bool)
++    allowed[:, 4] = True
++    flow, height = a_flow(np.zeros(shape)), np.zeros(shape)
++    for cells in (1, 2, ENOUGH, 2 * ENOUGH):
++        rule = numbers(from_mm2=cells * SIDE**2)
++        line = downhill.streams(flow, flow.angle, height, allowed, SIDE, rule)
++        due = np.zeros(shape, dtype=bool)
++        due[cells - 1 :, 4] = True
++        np.testing.assert_array_equal(line, due)
++    allowed[30, 4] = False
++    line = downhill.streams(flow, flow.angle, height, allowed, SIDE, numbers())
++    assert np.flatnonzero(line[:, 4]).tolist() == [
++        *range(ENOUGH - 1, 30),
++        *range(30 + ENOUGH, 60),
++    ]
++
++
++def test_a_way_ends_on_a_branch() -> None:
++    """What comes to a cell of a branch drains there: it is not counted in the cells behind it,
++    from which the count begins anew. A line runs up to the branch and into its cell."""
++    shape = (60, 9)
++    allowed = np.zeros(shape, dtype=bool)
++    allowed[:, 4] = True
++    ends = np.zeros(shape, dtype=bool)
++    ends[30, :] = True
++    flow = a_flow(np.zeros(shape), ends=ends)
++    line = downhill.streams(flow, flow.angle, np.zeros(shape), allowed, SIDE, numbers())
++    assert np.flatnonzero(line[:, 4]).tolist() == [
++        *range(ENOUGH - 1, 31),
++        *range(30 + ENOUGH, 60),
++    ]
++
++
++def test_where_a_bed_has_no_direction_no_way_goes_on() -> None:
++    """In cells without a direction nothing is handed on, whatever the angle there says."""
++    shape = (60, 9)
++    runs = np.ones(shape, dtype=bool)
++    runs[20:, :] = False
++    flow = a_flow(np.zeros(shape), runs=runs)
++    height = np.zeros(shape)
++    height[:, 4] = 1.0
++    every = np.ones(shape, dtype=bool)
++    line = downhill.streams(flow, flow.angle, height, every, SIDE, numbers())
++    assert line[ENOUGH - 1 : 20, 4].all() and line[20, 4] and not line[21:, :].any()
++
++
++def test_a_height_counts_no_further_than_two() -> None:
++    """A cell of any height above 2 counts as one of 2: the way goes straight on to a cell of that
++    height, past a higher one that lies aslant."""
++    shape = (3, 3)
++    flow = a_flow(np.zeros(shape))
++    height = np.zeros(shape)
++    height[2, 1], height[2, 2] = 2.0, 50.0
++    allowed = np.zeros(shape, dtype=bool)
++    allowed[1, 1] = allowed[2, 1] = allowed[2, 2] = True
++    rule = numbers(from_mm2=2 * SIDE**2)
++    line = downhill.streams(flow, flow.angle, height, allowed, SIDE, rule)
++    assert line[2, 1] and not line[2, 2]
++    height[2, 1] = 1.0
++    line = downhill.streams(flow, flow.angle, height, allowed, SIDE, rule)
++    assert line[2, 2] and not line[2, 1]
++
++
++@pytest.mark.parametrize("cells, are_one", ((1, True), (2, True), (3, False)))
++def test_two_ways_that_lie_close_beside_each_other_are_one_line(
++    cells: int, are_one: bool
++) -> None:
++    """Ways that run beside each other with one or two cells between them are one line with
++    those cells, where a line may run there; with three between them they are two."""
++    shape = (60, 14)
++    ways = [4, 4 + cells + 1]
++    of_a_way = np.zeros(shape, dtype=bool)
++    of_a_way[:, ways] = True
++    allowed = of_a_way.copy()
++    allowed[30:40, :] = True
++    height = np.where(of_a_way, 2.0, 0.0)
++    flow = a_flow(np.zeros(shape), runs=of_a_way)
++    line = downhill.streams(flow, flow.angle, height, allowed, SIDE, numbers())
++    due = np.zeros(shape, dtype=bool)
++    due[ENOUGH - 1 :, ways] = True
++    if are_one:
++        due[30:40, ways[0] : ways[1]] = True
++    np.testing.assert_array_equal(line, due)
++
++
++##############################################
++# Streams of a bed                           #
++##############################################
++
++
++class Bed(NamedTuple):
++    """A made-up bed that drains: its branches, its flow, its noise and its lines."""
++
++    given: Branches
++    cells: Cells
++    flow: downhill.Flow
++    height: np.ndarray
++    line: np.ndarray
++
++
++def waves(cells: Cells, seed: int = 8, apart: float = 0.05) -> np.ndarray:
++    """A noise whose ridges lie about ``apart`` mm from each other: waves in every direction, of
++    the same height at a place whatever lattice asks."""
++    rng = np.random.default_rng(seed)
++    turn, begin = rng.uniform(0.0, 2.0 * math.pi, (2, 40))
++    x, y = cells.middles()
++    sum_ = np.zeros(cells.shape)
++    for one, other in zip(turn.tolist(), begin.tolist()):
++        along = x * math.cos(one) + y * math.sin(one)
++        sum_ += np.cos(2.0 * math.pi / apart * along + other)
++    return sum_ / math.sqrt(20.0)
++
++
++def a_bed(cells: Cells, given: Branches, rule: downhill.Rule, **more: Any) -> Bed:
++    """The streams of a bed that drains to branches, over a made-up noise."""
++    flow, height = flow_of(given, cells, rule, **more), waves(cells)
++    every = np.ones(cells.shape, dtype=bool)
++    line = downhill.streams(flow, flow.angle, height, every, SIDE, rule)
++    return Bed(given, cells, flow, height, line)
++
++
++def test_ways_that_meet_stay_together_and_end_on_a_branch() -> None:
++    """Every line goes on until it reaches a branch: from a cell of a line the way leads to a cell
++    of a line, but where it ends on a branch or leaves the lattice. So the lines run together:
++    as many as cross a circle far from the foot are a third of that on one a third as wide, with
++    the distance between them what it was, where nothing that ends in the open has gone."""
++    crown = branches(straight((0.0, 0.0), (0.12, 0.05)), straight((-0.01, 0.0), (-0.1, 0.06)))
++    rule = numbers(reach=0.8)
++    bed = a_bed(about(0.75), crown, rule)
++    way = [np.where(bed.flow.runs, of(bed.flow.angle), 0.0) for of in (np.cos, np.sin)]
++    every = np.ones(bed.cells.shape, dtype=bool)
++    onto = downhill._onto(*way, np.clip(bed.height, -2.0, 2.0), every)
++    onto[bed.flow.ends] = -1
++    line = downhill._gathered(onto, every, ENOUGH) >= ENOUGH
++    assert (bed.line | ~line).all()
++    goes_on = line & (onto >= 0)
++    assert line.ravel()[onto[goes_on]].all()
++    at_the_border = np.ones(bed.cells.shape, dtype=bool)
++    at_the_border[1:-1, 1:-1] = False
++    assert (bed.flow.ends | at_the_border)[line & (onto < 0)].all()
++    assert (bed.flow.ends & line).any()
++    x, y = bed.cells.middles()
++    away = np.hypot(x, y)
++
++    def crossing(at: float) -> int:
++        """How many lines a circle about the foot crosses."""
++        ring = bed.line & (np.abs(away - at) < 1.1 * SIDE)
++        return int(ndimage.label(ring, np.ones((3, 3)))[1])
++
++    far, near = crossing(0.6), crossing(0.2)
++    assert far > 40 and near == pytest.approx(far / 3.0, rel=0.2)
++
++
++def test_a_line_that_begins_later_is_a_line_that_was_there() -> None:
++    """The more of the bed has to come together before a line begins, the less there is of them:
++    what is a line for more is one for less, but for the cells between two ways that lie beside
++    each other."""
++    given, cells = some_crowns(6, count=5, within=0.4), about(0.5)
++    more = [a_bed(cells, given, numbers(from_mm2=n * SIDE**2)).line for n in (4, 16, 64)]
++    for less, line in zip(more, more[1:]):
++        assert (line & ~less).sum() < 0.002 * line.sum()
++        assert 0.2 * less.sum() < line.sum() < 0.85 * less.sum()
++
++
++def test_the_noise_and_the_place_alone_decide_nothing_else_is_read() -> None:
++    """The same is laid again from the same arrays, which are left as they were."""
++    given, cells, rule = some_crowns(6, count=5, within=0.4), about(0.3), numbers()
++    one = a_bed(cells, given, rule)
++    before = [np.array(v) for v in (*given, one.flow.angle, one.height)]
++    other = a_bed(cells, given, rule)
++    np.testing.assert_array_equal(one.line, other.line)
++    for was, now in zip(before, (*given, one.flow.angle, one.height)):
++        np.testing.assert_array_equal(was, now)
++
++
++##############################################
++# The same tissue from every box             #
++##############################################
++
++
++def within(cells: Cells, of: Cells, margin: float) -> tuple[slice, slice]:
++    """The cells of ``of`` that lie in ``cells`` and ``margin`` mm or more inside its border."""
++    wide = int(math.ceil(margin / SIDE))
++    rows = [
++        slice(max(i + wide - a, 0), i + n - wide - a)
++        for i, n, a in zip(cells.first, cells.shape, of.first)
++    ]
++    return rows[0], rows[1]
++
++
++@pytest.mark.parametrize("off", ((0, 0), (1, -3), (-2, 5)))
++def test_a_box_holds_the_lines_of_a_wider_one(off: tuple[int, int]) -> None:
++    """Whether a line runs in a cell follows from what lies within ``upstream`` of it and from the
++    branches within ``reads``: a box that is as much wider than the place of the cell gives the
++    same line there, bit for bit, whatever its first cell is, and the branches farther away can
++    be left out. The directions follow from less."""
++    given, rule = some_crowns(6, count=30, within=1.6), numbers()
++    wide = Cells((-250, -250), (500, 500))
++    narrow = Cells((-107 + off[0], -95 + off[1]), (211, 200))
++    whole = a_bed(wide, given, rule)
++    x, y = (np.array(narrow.first) * SIDE, (np.array(narrow.first) + narrow.shape) * SIDE)
++    # the branches of which a box is told: whole crowns that have a node so near to it
++    beside = np.maximum(np.maximum(x[0] - given.x, given.x - y[0]), 0.0)
++    above = np.maximum(np.maximum(x[1] - given.y, given.y - y[1]), 0.0)
++    foot = np.array([on_the_way_down(given, k)[-1] for k in range(len(given.x))])
++    told = np.isin(foot, foot[np.hypot(beside, above) <= rule.reach])
++    assert told.sum() < len(told)
++    row = np.cumsum(told) - 1
++    some = Branches(
++        given.x[told],
++        given.y[told],
++        np.where(given.parent[told] >= 0, row[given.parent[told]], -1),
++    )
++    part = a_bed(narrow, some, rule)
++    turns = rule.upstream(SIDE) - math.sqrt(2.0) * SIDE * ENOUGH
++    held = within(narrow, wide, turns)
++    inner = within(narrow, narrow, turns)
++    np.testing.assert_array_equal(whole.flow.angle[held], part.flow.angle[inner])
++    np.testing.assert_array_equal(whole.flow.runs[held], part.flow.runs[inner])
++    held = within(narrow, wide, rule.upstream(SIDE))
++    inner = within(narrow, narrow, rule.upstream(SIDE))
++    np.testing.assert_array_equal(whole.line[held], part.line[inner])
++    assert part.line[inner].size > 1000 and 0.05 < part.line[inner].mean() < 0.6
++    assert rule.reads(SIDE) == pytest.approx(rule.reach + rule.upstream(SIDE))
++
++
++def test_a_way_can_come_from_as_far_as_is_said() -> None:
++    """A single way that runs aslant from cell to cell makes a line where it has as many cells as
++    are asked for: the first of them lies one cell less than that many diagonals away, and the
++    line goes when it does. No smaller number than ``upstream`` would hold that."""
++    rule = numbers()
++    n = ENOUGH + 4
++    allowed = np.eye(n, dtype=bool)
++    flow = a_flow(np.full((n, n), math.pi / 4.0))
++    line = downhill.streams(flow, flow.angle, np.zeros((n, n)), allowed, SIDE, rule)
++    assert line[ENOUGH - 1, ENOUGH - 1] and not line[ENOUGH - 2, ENOUGH - 2]
++    allowed[0, 0] = False
++    line = downhill.streams(flow, flow.angle, np.zeros((n, n)), allowed, SIDE, rule)
++    assert not line[ENOUGH - 1, ENOUGH - 1]
++    farthest = math.hypot(ENOUGH - 1, ENOUGH - 1) * SIDE
++    assert farthest < rule.upstream(SIDE) < farthest + 0.5
++
++
++##############################################
++# The door                                   #
++##############################################
++
++NO_NUMBER = ("1", None, True, [1.0], np.nan, np.inf, -np.inf, 10**400, -(10**400))
++AT_MOST = dict(from_mm2=0.02, road=1.0, reach=3.0, weak=3.0)
++
++
++def refused(name: str, words: str, **changed: Any) -> None:
++    """Hold that the record refuses numbers with one sentence that names ``name`` and holds
++    ``words``."""
++    told = rf"^Number '{name}' of the rule of the ways of the deep bed is .*{words}.*; got "
++    with pytest.raises(ValueError, match=told):
++        numbers(**changed)
++
++
++@pytest.mark.parametrize("name", list(THE_NUMBERS_OF_THE_TESTS))
++def test_every_number_of_the_rule_is_refused_by_its_name(name: str) -> None:
++    """Text, nothing, a truth value, what is no finite number and a number below 0 are refused
++    under every name; 0 where a number has to be above it; more than the greatest that a number
++    may be; and a pair that is none or falls."""
++    for value in NO_NUMBER:
++        refused(name, "", **{name: value})
++    if name == "weak_mm":
++        words = "two finite numbers above 0, the first not above the second"
++        for value in (0.3, (), (0.3,), (0.3, 0.4, 0.5), (0.4, 0.3), (0.0, 0.3), (-0.1, 0.3)):
++            refused(name, words, weak_mm=value)
++        assert numbers(weak_mm=(0.3, 0.3)).weak_mm == (0.3, 0.3)
++        return
++    refused(name, "above 0" if name in ("reach", "edge_mm") else "0 or more", **{name: -1e-9})
++    if name in ("reach", "edge_mm"):
++        refused(name, "above 0", **{name: 0.0})
++    else:
++        assert getattr(numbers(**{name: 0.0}), name) == 0.0
++    if name in AT_MOST:
++        most = AT_MOST[name]
++        refused(name, f"(at most|to) {most:g}", **{name: most + 1e-9})
++        assert getattr(numbers(**{name: most}), name) == most
++
++
++def test_a_step_of_the_strength_is_taken() -> None:
++    """With two equal numbers of ``weak_mm`` a crown costs ``weak`` more up to that length and
++    nothing more beyond it."""
++    rule = numbers(weak_mm=(0.2, 0.2), road=0.0)
++    for long, more in ((0.19, rule.weak), (0.21, 0.0)):
++        arm = branches(straight((0.0, 0.0), (0.0, long)))
++        cost, _ = downhill._costs(*arm, np.array([[0.0, -0.1]]), rule)
++        assert cost[0] == pytest.approx(0.1 + more)
++
++
++def test_the_record_of_the_rule() -> None:
++    """The record has the numbers of this file and no other, cannot be written to, and refuses a
++    name that it does not have."""
++    names = [entry.name for entry in dataclasses.fields(downhill.Rule)]
++    assert names == list(THE_NUMBERS_OF_THE_TESTS)
++    rule = numbers()
++    with pytest.raises(dataclasses.FrozenInstanceError):
++        rule.road = 0.5
++    with pytest.raises(TypeError):
++        downhill.Rule(bend=1.0)
++    for name, value in THE_NUMBERS_OF_THE_TESTS.items():
++        assert getattr(rule, name) == value != getattr(downhill.Rule(), name), name
++
++
++def test_how_far_a_line_reads_with_the_numbers_of_a_field() -> None:
++    """With the defaults and cells of 0.005 mm a line follows from what lies within 0.753 mm of it
++    and from the branches within 1.653 mm; with more that has to come together from farther.
++    """
++    rule = downhill.Rule()
++    assert rule.upstream(0.005) == pytest.approx(64 * math.sqrt(2.0) * 0.005 + 0.24 + 0.06)
++    assert rule.reads(0.005) == pytest.approx(rule.upstream(0.005) + 0.9)
++    twice = dataclasses.replace(rule, from_mm2=2.0 * rule.from_mm2)
++    assert twice.upstream(0.005) > rule.upstream(0.005) + 0.4
++
++
++##############################################
++# The module, read as its source             #
++##############################################
++
++
++def test_what_the_module_gives_to_others_and_how_it_is_written() -> None:
++    """The names that the module defines without an underscore; every function with a type hint on
++    every argument and on what it returns and with a docstring; and every number of the rule with
++    a line that says what it is."""
++    text = Path(downhill.__file__).read_text(encoding="utf-8")
++    tree = ast.parse(text)
++    defined: set[str] = set()
++    for node in tree.body:
++        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
++            defined.add(node.name)
++        elif isinstance(node, ast.Assign):
++            for target in node.targets:
++                found = target.elts if isinstance(target, ast.Tuple) else [target]
++                defined.update(name.id for name in found if isinstance(name, ast.Name))
++    assert {name for name in defined if not name.startswith("_")} == {
++        *("Field", "Rule", "Flow", "towards_the_feet", "streams"),
++    }
++    assert ast.get_docstring(tree)
++    functions = [node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)]
++    assert len(functions) > 8
++    for function in functions:
++        assert function.returns is not None, function.name
++        for argument in function.args.args + function.args.kwonlyargs:
++            assert argument.annotation is not None or argument.arg == "self", function.name
++        assert ast.get_docstring(function) or function.name.startswith("__"), function.name
++    rows = text[text.index("class Rule:") : text.index("def __post_init__")].splitlines()
++    for name in THE_NUMBERS_OF_THE_TESTS:
++        (row,) = (row for row in rows if row.startswith(f"    {name}: "))
++        assert "  # " in row, name

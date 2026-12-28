@@ -16,4 +16,15 @@ Two readings of the night, eight readers each, six eyes, two versions side by si
 published pictures of real eyes: the new rule was put before the deep layer of 0ede8960 in 46 of 48
 comparisons, and with fewer gatherings (`P_W2`) before its first version in 29 of 48.
 
+Six more readings of the day (97 to 102), eight readers each, the same six eyes: `P_W2` against six
+other settings or trials (`Y1`, `Y2`, `Q1`, `Q2`, `Q3`, `Q5`). It was put first in 32, 33, 31, 36, 43
+and 32 of 48 comparisons, so in every one. `readings/day_of_28_december.json` holds the counts,
+`readings/keys` the orders, `settings/Q*.json` the numbers of the trials,
+`trial_of_the_day/lines_of_the_trial_against_the_patch.diff` the changes of `lines.py` that `Q2` and
+`Q5` needed. The numbers of `P_W2` are the defaults of the patch now.
+
+- `checks`: what looks for rings in the ways, for the spread of brightness along lines, and the
+  changes of `downhill.py` that its tests have to notice (`mutants_downhill.py`, run by
+  `tools/mutants.py`).
+
 The scripts name folders of the machine on which they ran. No picture is here, real or simulated.

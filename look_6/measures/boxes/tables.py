@@ -16,15 +16,19 @@ def thousands(n):
     return f"{n:,}"
 
 
+def same(whole):
+    return thousands(whole[0]) if whole[0] == whole[1] else " and ".join(map(thousands, whole))
+
+
 def first():
     done = json.load(open(f.HERE + "/part1.json"))
-    print("| Field | Pieces saved, halo 1.5 / 2.0 | Pieces that the other has not | Same piece, two lumens | How deep inside the border of the saved square |")
+    print("| Field | Pieces saved, with either halo | Pieces that the other has not | Same piece, another lumen | How far inside |")
     print("|---|---|---|---|---|")
     for name, d in done.items():
         n = d["numbers"]
         lumens = "0" if not n["lumens"] else f"{n['lumens']}, by up to {100 * n['by']:.2g} % ({n['um']:.2g} um); {n['over'][2]} by more than 1 %"
         deep = "-" if n["deepest"] is None else f"{n['deepest']:.3f} mm"
-        print(f"| {title(name)} | {thousands(d['whole'][0])} / {thousands(d['whole'][1])} | {n['alone'][0]} / {n['alone'][1]} | {lumens} | {deep} |")
+        print(f"| {title(name)} | {same(d['whole'])} | {n['alone'][0]} and {n['alone'][1]} | {lumens} | {deep} |")
     checks = [c for d in done.values() for c in d["checks"]]
     print(len(checks), "networks; taken by validate:", sum(c["validate"] == "taken" for c in checks),
           "; with a blind end, an island, a vessel on no way, of arteries only, veins only, neither:",
@@ -75,14 +79,14 @@ def third():
 
 def fourth():
     done = json.load(open(f.HERE + "/part4.json"))
-    print("| Field | Lines, superficial / intermediate / deep | Their lumens before the factors | Factor for what drains | Lattice beyond the box, x0 x1 y0 y1 |")
-    print("|---|---|---|---|---|")
+    print("| Field | Lines, superficial / intermediate / deep | Their lumens before the factors | Factor for what drains |")
+    print("|---|---|---|---|")
     for name, d in done.items():
         beds = [d[k] for k in ("superficial", "intermediate", "deep")]
         lines = " / ".join(f"{b.get('innermost', [0])[0]:.2f}" for b in beds)
         lumens = " / ".join(f"{b.get('lumen >1e-9', [0, 0])[1]:.2f}" for b in beds)
         factor = d["deep, factor for what drains"].get("factor >1e-9", [0, 0])[1]
-        print(f"| {title(name)} | {lines} | {lumens} | {factor:.2f} | {' '.join(f'{v:.2f}' for v in d['lattice beyond the box'])} |")
+        print(f"| {title(name)} | {lines} | {lumens} | {factor:.2f} |")
 
 
 def small():

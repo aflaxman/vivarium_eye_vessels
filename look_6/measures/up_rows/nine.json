@@ -1,0 +1,412 @@
+{
+ "pictures": {
+  "355": {
+   "file": "/dev/shm/d/out/N9/pk_355.png",
+   "md5": "b17f801c2571e0d264a07947bc53d99a"
+  },
+  "357": {
+   "file": "/dev/shm/d/out/N9/pk_357.png",
+   "md5": "a23530ec45093f7637f59f061f7b0ac1"
+  },
+  "369": {
+   "file": "/dev/shm/d/out/N9/pk_369.png",
+   "md5": "bb58ba43aa7fae1ccfc8ad88caa9748d"
+  },
+  "377": {
+   "file": "/dev/shm/d/out/N9/pk_377.png",
+   "md5": "cf5405860fc755a4cb2951a6d79c2612"
+  },
+  "382": {
+   "file": "/dev/shm/d/out/N9/pk_382.png",
+   "md5": "c47fb2dd35f28bb86a88aa8fab72d400"
+  },
+  "384": {
+   "file": "/dev/shm/d/out/N9/pk_384.png",
+   "md5": "bab08b25ec26d88660ddf7292b868f14"
+  },
+  "387": {
+   "file": "/dev/shm/d/out/N9/pk_387.png",
+   "md5": "e759df51dc8b3fa3a3a693279771d895"
+  },
+  "393": {
+   "file": "/dev/shm/d/out/N9/pk_393.png",
+   "md5": "74b43699bb10dafe9a2080b91fa90461"
+  },
+  "399": {
+   "file": "/dev/shm/d/out/N9/pk_399.png",
+   "md5": "daff06dfec68ee1134b1984ccf5d2b50"
+  }
+ },
+ "rows": {
+  "1": {
+   "words": "how far a fine vessel can be followed, median, um",
+   "published_printed": "312 to 624",
+   "old_column": "480 to 600",
+   "reproduced": "yes; low end 0, high end 0; with today's files 8 units off",
+   "digits": 0,
+   "script": "table79.py",
+   "values": {
+    "355": 496.0,
+    "357": 528.0,
+    "369": 536.0,
+    "377": 608.0,
+    "382": 560.0,
+    "384": 508.0,
+    "387": 504.0,
+    "393": 520.0,
+    "399": 568.0
+   },
+   "lowest": 496.0,
+   "highest": 608.0,
+   "mean": 536.4444444444445,
+   "sd": 36.24607258418183
+  },
+  "2": {
+   "words": "brightness 80 um further along a fine vessel, as a share of that of the place itself, both counted from the mean of the net",
+   "published_printed": "0.15 to 0.28",
+   "old_column": "0.25 to 0.32",
+   "reproduced": "yes; the low end lies with the fifth picture (mine: 0.21 to 0.25), high end 0",
+   "digits": 2,
+   "script": "table79.py",
+   "values": {
+    "355": 0.2501532055864326,
+    "357": 0.28148126309307475,
+    "369": 0.29464368906034155,
+    "377": 0.3136660156800067,
+    "382": 0.27345631028955947,
+    "384": 0.2777271550862566,
+    "387": 0.25359725714989345,
+    "393": 0.2678356521548031,
+    "399": 0.31168318973726905
+   },
+   "lowest": 0.2501532055864326,
+   "highest": 0.3136660156800067,
+   "mean": 0.28047152642640416,
+   "sd": 0.022736943734553334
+  },
+  "3": {
+   "words": "fine vessels 30 to 34 um beside a fine vessel that run with it, for one that chance gives",
+   "published_printed": "0.47 to 0.76",
+   "old_column": "0.57 to 0.81",
+   "reproduced": "yes; the low end lies with the fifth picture (mine: 0.35 to 0.79), high end 0; with today's files 4 units off",
+   "digits": 2,
+   "script": "table79.py",
+   "values": {
+    "355": 0.59323474632732,
+    "357": 0.7983988037980777,
+    "369": 0.5104843876330929,
+    "377": 0.7137221554903709,
+    "382": 0.6633149676289312,
+    "384": 0.729906012114608,
+    "387": 0.5772937455877967,
+    "393": 0.6526492241830398,
+    "399": 0.5575505535199714
+   },
+   "lowest": 0.5104843876330929,
+   "highest": 0.7983988037980777,
+   "mean": 0.6440616218092453,
+   "sd": 0.0927729865564024
+  },
+  "4": {
+   "words": "the same 46 to 50 um beside it",
+   "published_printed": "1.37 to 1.53",
+   "old_column": "1.25 to 1.39",
+   "reproduced": "yes; low end 0, high end 0; with today's files 6 units off",
+   "digits": 2,
+   "script": "table79.py",
+   "values": {
+    "355": 1.4059974674519695,
+    "357": 1.4593843958430615,
+    "369": 1.330874980237372,
+    "377": 1.380322558363825,
+    "382": 1.3573389615369795,
+    "384": 1.3371673734188267,
+    "387": 1.2500966864808676,
+    "393": 1.375640476874291,
+    "399": 1.4686143020342566
+   },
+   "lowest": 1.2500966864808676,
+   "highest": 1.4686143020342566,
+   "mean": 1.3739374669157167,
+   "sd": 0.06722616757585476
+  },
+  "5": {
+   "words": "dark places into which a circle of 27 um radius fits, per mm^2",
+   "published_printed": "10.9 to 25.2",
+   "old_column": "8.2 to 14.5",
+   "reproduced": "yes; low end 0, the high end lies with the fifth picture (mine: 15.1 to 26.3)",
+   "digits": 1,
+   "script": "table79.py",
+   "values": {
+    "355": 11.07513590969252,
+    "357": 15.455313536793948,
+    "369": 12.00220040340729,
+    "377": 11.457685958106207,
+    "382": 9.82169304445556,
+    "384": 12.516787903165326,
+    "387": 10.181880391878224,
+    "393": 14.759283120534143,
+    "399": 10.059786209096336
+   },
+   "lowest": 9.82169304445556,
+   "highest": 15.455313536793948,
+   "mean": 11.925529608569951,
+   "sd": 2.022822433032927
+  },
+  "6": {
+   "words": "closed meshes of the bright part of the net, per mm^2",
+   "published_printed": "21 to 43",
+   "old_column": "27 to 40",
+   "reproduced": "yes; low end 0, high end 0",
+   "digits": 0,
+   "script": "table79.py",
+   "values": {
+    "355": 40.95498126865198,
+    "357": 37.80241935483871,
+    "369": 33.310596201085524,
+    "377": 34.889894571840316,
+    "382": 33.80362628400962,
+    "384": 34.820019189699465,
+    "387": 31.66532687513007,
+    "393": 39.53138833412259,
+    "399": 32.74987284613763
+   },
+   "lowest": 31.66532687513007,
+   "highest": 40.95498126865198,
+   "mean": 35.503124991723986,
+   "sd": 3.2031947370766027
+  },
+  "7": {
+   "words": "how far a place lies from the nearest branch that is 1.75 times as bright as the mean, mean over the field, um (four pictures)",
+   "published_printed": "119 to 135",
+   "old_column": "108 to 157",
+   "reproduced": "no: not measured",
+   "digits": 0,
+   "values": null
+  },
+  "8": {
+   "words": "fine vessels 70 to 260 um from such a branch, 0.5 mm and more outside the dark middle: whether they run across from it (1) or along it (-1) (four pictures)",
+   "published_printed": "0.03 to 0.06",
+   "old_column": "0.02 to 0.05",
+   "reproduced": "no: not measured",
+   "digits": 2,
+   "values": null
+  },
+  "9": {
+   "words": "the same: whether they run round the fovea (1) or towards it (-1)",
+   "published_printed": "0.05 to 0.07",
+   "old_column": "0.03 to 0.06",
+   "reproduced": "no: not measured",
+   "digits": 2,
+   "values": null
+  },
+  "10": {
+   "words": "fine vessels 1.4 times as bright as the mean and more: share of their length that hangs on a larger vessel (four pictures)",
+   "published_printed": "0.27 to 0.31",
+   "old_column": "0.23 to 0.34",
+   "reproduced": "to two units, by a near relative (note 3): +2 and 0; today +1 and 0",
+   "digits": 2,
+   "script": "rooted.py",
+   "values": {
+    "355": 0.2629708886825211,
+    "357": 0.29204749295293414,
+    "369": 0.3430735930735931,
+    "377": 0.27520722775316875,
+    "382": 0.3389103389103389,
+    "384": 0.3014268014867511,
+    "387": 0.2885126017498803,
+    "393": 0.31922788109015415,
+    "399": 0.3061036569323862
+   },
+   "lowest": 0.2629708886825211,
+   "highest": 0.3430735930735931,
+   "mean": 0.3030533869590808,
+   "sd": 0.02710046465531979
+  },
+  "11": {
+   "words": "outline of the dark middle: how far it strays from an ellipse, um (four pictures)",
+   "published_printed": "17 to 24",
+   "old_column": "14 to 28",
+   "reproduced": "to one unit, by a near relative (note 3): 0 and +1; today 0 and +1",
+   "digits": 0,
+   "script": "rim_now.py",
+   "values": {
+    "355": 22.459616072452704,
+    "357": 16.716746115106083,
+    "369": 27.741531140611656,
+    "377": 21.170607887210682,
+    "382": 25.14146529175784,
+    "384": 24.722376810367113,
+    "387": 28.786994522966832,
+    "393": 16.025177535392558,
+    "399": 14.696061071816189
+   },
+   "lowest": 14.696061071816189,
+   "highest": 28.786994522966832,
+   "mean": 21.940064049742407,
+   "sd": 5.173661910103141
+  },
+  "12": {
+   "words": "larger vessels: share of their length that runs within 30 degrees of the way to the fovea (by chance a third)",
+   "published_printed": "0.25 to 0.46",
+   "old_column": "0.26 to 0.46",
+   "reproduced": "yes; low end 0, the high end lies with the fifth picture (mine: 0.42 to 0.44)",
+   "digits": 2,
+   "script": "table79.py",
+   "values": {
+    "355": 0.2603092783505155,
+    "357": 0.43254817987152033,
+    "369": 0.47468354430379744,
+    "377": 0.32600950118764843,
+    "382": 0.434583714547118,
+    "384": 0.4016179540709812,
+    "387": 0.3741450068399453,
+    "393": 0.31375910844406346,
+    "399": 0.4292809328438782
+   },
+   "lowest": 0.2603092783505155,
+   "highest": 0.47468354430379744,
+   "mean": 0.38299302449549644,
+   "sd": 0.06998568483359004
+  },
+  "13": {
+   "words": "larger vessels 0.5 to 1.45 mm above and below the fovea: lean from the upright, mean of the two halves, degrees; of the published pictures to whichever side it is, of the model towards the disc (four pictures)",
+   "published_printed": "24 to 40",
+   "old_column": "9 to 52",
+   "reproduced": "no: not measured",
+   "digits": 0,
+   "values": null
+  },
+  "14": {
+   "words": "larger vessels: share of their length with another one 40 to 130 um beside it that runs with it",
+   "published_printed": "0.00 to 0.06",
+   "old_column": "0.07 to 0.15",
+   "reproduced": "yes; the low end lies with the fifth picture (mine: 0.02), high end 0",
+   "digits": 2,
+   "script": "table79.py",
+   "values": {
+    "355": 0.07760141093474426,
+    "357": 0.13151326053042123,
+    "369": 0.14366061385183995,
+    "377": 0.15035071668191521,
+    "382": 0.08297662166611788,
+    "384": 0.10570944036178632,
+    "387": 0.033747481531229015,
+    "393": 0.10708949028723228,
+    "399": 0.08713826366559485
+   },
+   "lowest": 0.033747481531229015,
+   "highest": 0.15035071668191521,
+   "mean": 0.10219858883454233,
+   "sd": 0.03677668516630245
+  },
+  "15": {
+   "words": "larger vessels: how far the straighter way turns at a branch, median, degrees",
+   "published_printed": "18.7 to 24.4",
+   "old_column": "16.4 to 26.2",
+   "reproduced": "yes; the low end lies with the fifth picture (mine: 17.9 to 20.5), high end 0",
+   "digits": 1,
+   "script": "table79.py",
+   "values": {
+    "355": 23.062642046023853,
+    "357": 20.684200415614526,
+    "369": 18.895762850600704,
+    "377": 20.869972167217682,
+    "382": 28.699507629620825,
+    "384": 19.19924907567342,
+    "387": 20.735918360907306,
+    "393": 25.551224488946133,
+    "399": 25.397806726795622
+   },
+   "lowest": 18.895762850600704,
+   "highest": 28.699507629620825,
+   "mean": 22.56625375126667,
+   "sd": 3.342338152078409
+  },
+  "16": {
+   "words": "axis of the vessels of 26 to 36 um in the picture: share of it that is white",
+   "published_printed": "0.39 to 0.60",
+   "old_column": "0.31 to 0.41",
+   "reproduced": "yes; low end 0, high end 0",
+   "digits": 2,
+   "script": "table79.py",
+   "values": {
+    "355": 0.3284477015323118,
+    "357": 0.3389140271493213,
+    "369": 0.3755535872453499,
+    "377": 0.32296086751532294,
+    "382": 0.3312020460358056,
+    "384": 0.41797432239657634,
+    "387": 0.3230088495575221,
+    "393": 0.34976425203600514,
+    "399": 0.3080519480519481
+   },
+   "lowest": 0.3080519480519481,
+   "highest": 0.41797432239657634,
+   "mean": 0.343986400168907,
+   "sd": 0.03374188577202741
+  },
+  "17": {
+   "words": "the same of the wider ones",
+   "published_printed": "0.34 to 1.00",
+   "old_column": "0.52 to 0.66",
+   "reproduced": "yes; low end 0, the high end lies with the fifth picture (no number of mine); with today's files 3 units off",
+   "digits": 2,
+   "script": "table79.py",
+   "values": {
+    "355": 0.5279069767441861,
+    "357": 0.6078431372549019,
+    "369": 0.6351829988193625,
+    "377": 0.6177285318559557,
+    "382": 0.5831702544031311,
+    "384": 0.5883084577114428,
+    "387": 0.583452893352463,
+    "393": 0.6082901554404145,
+    "399": 0.6430976430976431
+   },
+   "lowest": 0.5279069767441861,
+   "highest": 0.6430976430976431,
+   "mean": 0.5994423387421667,
+   "sd": 0.034329537084139605
+  },
+  "18": {
+   "words": "displacement of a row against its two neighbours that four quarters of it share, across the rows, um",
+   "published_printed": "0.6 to 2.2",
+   "old_column": "0.6 to 0.9",
+   "reproduced": "yes; low end 0, the high end lies with the fifth picture (mine: 1.7 to 2.3)",
+   "digits": 1,
+   "script": "table79.py",
+   "values": {
+    "355": 0.938312036425253,
+    "357": 0.7504553081272546,
+    "369": 0.8759719545283934,
+    "377": 0.638223840285501,
+    "382": 1.1077373109205446,
+    "384": 1.028316435030683,
+    "387": 0.959732616315987,
+    "393": 0.9319163137130877,
+    "399": 0.9458528478409657
+   },
+   "lowest": 0.638223840285501,
+   "highest": 1.1077373109205446,
+   "mean": 0.9085020736875189,
+   "sd": 0.1407986072769912
+  }
+ },
+ "row 11, waves of 3 to 7 a round alone": {
+  "values": {
+   "355": 19.584921227171055,
+   "357": 15.052403348882331,
+   "369": 25.639064128782344,
+   "377": 20.05309305470912,
+   "382": 15.994475673709754,
+   "384": 23.823367449592862,
+   "387": 26.234925021877807,
+   "393": 13.490682895914718,
+   "399": 13.444525014466445
+  },
+  "lowest": 13.444525014466445,
+  "highest": 26.234925021877807,
+  "mean": 19.257495312789604
+ }
+}

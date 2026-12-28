@@ -50,3 +50,14 @@ Added later on 28 December:
 - `tools/final_pair.py`, `tools/tiles`, `tools/workflows/whole-test-*.js`: how the last blind test of
   whole pictures is made, read and counted.
 - `measures/up_rows`: how the table of the superficial slab in 7.9 is read again. In progress.
+
+Added in the night of 28 December:
+
+- `readings/whole_tests_of_28_december`: what sixteen readers, AI models, said of whole pictures: four
+  published and four simulated ones each, of nine eyes that nobody had looked at (400 to 431), with what
+  every picture was. Of the superficial slab they called 22 of 32 simulated and 18 of 32 published
+  pictures real, of the deep slab 1 of 32 and 29 of 32. So the new deep bed is preferred side by side and
+  is still known as simulated.
+- `package_in_progress/against_0ede8960.patch`: with these results in the documents. Places marked `@@`
+  still wait for numbers, and the counts of tests are not brought up to date.
+- `checks/of_the_documents`: more of the scripts that read the numbers of the documents again.

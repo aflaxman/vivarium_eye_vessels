@@ -1,6 +1,6 @@
 """rings.py EYE : in the deep bed of an eye, how many cells of the lattice lie on a ring of ways, and what the exact count of what drains through a cell says of the lines."""
 import json, pickle, sys, warnings
-S = "/tmp/claude-0/s/362327521977/scratchpad"; sys.path[:0] = [S + "/wt/src"]
+S = "SCRATCH"; sys.path[:0] = [S + "/wt/src"]
 warnings.filterwarnings("ignore")
 import numpy as np
 from vivarium_eye_vessels.retina import capillaries as c, downhill, network

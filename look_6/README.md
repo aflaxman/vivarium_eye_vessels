@@ -40,3 +40,13 @@ Added in the evening of 28 December:
 - `tools/dark_next.py`: which eyes have a dark middle of the size of the published ones.
 
 In the files of this part `SCRATCH` stands for the scratch folder of the machine.
+
+Added later on 28 December:
+
+- `edits/mend_src.py`, `edits/mend_test.py`: near the inner edge a place from which nothing drains is
+  given no direction any more; `checks/no_way.py` counts such places in a field (none in eye 201).
+- `checks/of_the_documents`: `rows_now.py` reads the rows of `docs/validation.md`, 7.10 and 7.11, again,
+  `lumens_eleven.py` the lumens that `docs/model.md`, 12.15, gives.
+- `tools/final_pair.py`, `tools/tiles`, `tools/workflows/whole-test-*.js`: how the last blind test of
+  whole pictures is made, read and counted.
+- `measures/up_rows`: how the table of the superficial slab in 7.9 is read again. In progress.

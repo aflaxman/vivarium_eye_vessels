@@ -113,5 +113,6 @@ def numbers(one, two, found):
         lumens=len(d),
         over=[int((share > v).sum()) for v in (1e-9, 1e-3, 1e-2)],
         by=float(share.max()) if len(d) else 0.0,
+        um=float(2000.0 * np.abs(one["radius"][i] - two["radius"][found["same"][1][d]]).max()) if len(d) else 0.0,
         deepest=float(off.max()) if len(off) else None,
     )

@@ -860,11 +860,11 @@ specification: `dt`, which follows from the step size (section 7).
 
 The capillary beds of a field have parameters of their own in two more dictionaries:
 `layers.LAYER_PARAMS` (79 parameters of the layers of the retina and of where its beds lie,
-section 12.2) and `bed_params.PARAMS` (427 parameters of the beds, section 12.5, 260 of them of
+section 12.2) and `bed_params.PARAMS` (434 parameters of the beds, section 12.5, 267 of them of
 side trees, of crowns and of beds in lines). A specification sets them under
 `retinal_vasculature.layers` and `retinal_vasculature.capillaries`, and the same checks hold for
 them. The growth of the eye reads neither: they say how the network of a field is built and take
-effect only where one is built (section 7). A specification can thus set 674 parameters of the
+effect only where one is built (section 7). A specification can thus set 681 parameters of the
 model, and `geometry_interval`.
 
 The parameters of the eye that a user is most likely to change:
@@ -1133,8 +1133,8 @@ file has the surfaces of the layers of the retina on a grid of 20 um, and the fo
 description. The files hold the field and a margin of 0.4 mm on every side. Without side trees a
 field of 3 mm at the fovea of the default eye has 137,688 nodes and 144,819 pieces, 129,211 of
 them capillaries, in files of 8.9 MB together, and one of 6 mm 438,922 nodes and 461,553 pieces in
-25.1 MB. With side trees the two fields of eye 12 have 135,246 nodes and 142,221 pieces in 8.6 MB
-and 442,053 and 465,287 in 24.7 MB; its field of 3 mm has 111,427 and 116,496 without them. A
+25.1 MB. With side trees the two fields of eye 12 have 143,593 nodes and 151,393 pieces in 9.0 MB
+and 475,180 and 501,516 in 26.2 MB; its field of 3 mm has 111,427 and 116,496 without them. A
 simulation writes a network without its blood: the columns `flow`, `speed` and `pressure` are NaN
 (12.12). The network of a field is the same whichever other fields are listed with it, and the two
 files of the eye are byte for byte those of a run without fields.
@@ -1381,33 +1381,34 @@ pictures of 3 mm at the fovea under the preset `plex_3mm_matched`, beside publis
 the superficial and four of the deep slab. In the last tests under that preset eight readers of
 each slab, AI vision models, saw four scans of nine eyes on which these numbers were not chosen
 beside the four published pictures, drawn as the package draws them but without a blink, a shadow,
-a defocus or a tilt (section 7.9 there). They called 21 of 32 pictures of the model real and 16 of
-32 published ones in the superficial slab, and 20 and 16 of 32 in the deep one: they did not know
-which kind is the real one. They told the two kinds apart all the same, as often under the wrong
-names as under the right ones: by 0.70 and 0.77 on a scale on which readers who guess give about
-0.35 and a sorting without a miss gives 1. Nominal scans, which all have one look, had given the
+a defocus or a tilt (section 7.9 there). Of the superficial slab they called 19 of 32 pictures of
+the model real and 20 of 32 published ones: they did not know which kind is the real one, though
+they told the two apart by 0.59 on a scale on which readers who guess give about 0.35 and a sorting
+without a miss gives 1. Of the deep slab they called 5 of 32 pictures of the model real and 31 of 32
+published ones, and told them apart by 0.84. A test before, on nine other eyes, had given 20 and 16
+of 32 there. Nominal scans, which all have one look, had given the
 model away: of the deep slab readers had called 1 of 32 real and 30 of 32 published ones. Under
 `plex_3mm_export`, which has the softer look of the pictures that a device saves, eight new
 readers of each slab told the two kinds apart without a miss: they called 24 of 32 superficial
 scans of the model real and 8 of 32 published pictures, and of the deep ones 0 and 32 of 32
 (section 7.11 there).
 
-What they name against a superficial picture of the model: larger vessels with a kink where a
-branch leaves, which come in towards the fovea at even distances from three or four sides, where
-those of the published pictures are smooth and keep their width; a fine net of short separate
-strokes that turn in whorls; a rim of the dark middle that is broken and has straight sides, with
-dark gaps behind it; and a grain of that middle that is as strong at its rim. On most of these
-they do not agree: half of them took the branches of every width that fade into the net, its
-meshes of uneven size and the uneven outlines for the marks of a real scan. Against a deep one:
-vessels in short, kinked, often broken pieces whose directions have little to do with each other,
-where real ones are smooth and run side by side in sheaves; places where vessels gather as compact
-knots in a ring close about the dark middle, where real ones differ among themselves and many have
-a short trunk; a rim of the dark middle at which vessels stop at full brightness; a grain that is
-as strong at that rim as in the middle; and smooth grey bands without grain where a vessel above
-was taken out. By a count the vessels of the deep slab turn more over 60 um than those of the
-published pictures, by 14.4 degrees for 12.7 in the mean of nine eyes. Any place away from the
-fovea nobody has looked at. The lines of the intermediate bed are thinner than those of the
-superficial one, which was chosen for the pictures (12.15).
+What the two readers name who parted the superficial pictures without a miss: a fine net of
+strokes of one width and one white, equally dense everywhere, where the published ones have dim
+vessels between the bright ones that run like rungs from one larger vessel to the next; too many
+branches of middle width, in arcs at even distances; branches that close a ring, run like the
+rails of a ladder or meet four and five at a point; and a rim of the dark middle with straight
+sides and corners. The six others guessed or took the one kind for the other. Against a deep
+picture nearly all name the same: places where vessels gather as small stars, too many and too
+alike, some of them on the rim, where real ones differ among themselves and have a short trunk; a
+dark middle that is one smooth oval at which vessels stop at full brightness, where real ones grow
+faint; one brightness, one width and one density from the rim to the corners; vessels in short,
+kinked pieces, where real ones wave smoothly and run side by side; and a grain of separate dots
+that is as strong at the rim as in the middle. That is of whole pictures: in squares of 1 mm cut
+from them eight readers hardly told the two kinds apart. By a count the vessels of the deep slab
+turn more over 60 um than those of the published pictures, by 14.1 degrees for 12.7 in the mean of
+nine eyes. Any place away from the fovea nobody has looked at. The lines of the intermediate bed
+are thinner than those of the superficial one, which was chosen for the pictures (12.15).
 
 **With a grown bed** what stands in the list below comes from measurements on networks, each
 read by itself ([validation.md](validation.md), section 3.9, which has every row). "Eight eyes"
@@ -1592,8 +1593,8 @@ Measured on a four-core machine shared with other jobs, one process at a time.
 | `capillaries.network` without side trees, the field of 3 mm at the fovea of the default eye with the plan given, with or without its blood | 10 to 13 s, by how busy the machine is |
 | The same for 6 mm at the fovea | 24 to 30 s |
 | The plan of an eye with side trees (eleven eyes) | 4 to 9 s; 14 s at a load of 5 to 6 |
-| The first field with side trees of an eye, 3 mm at the fovea, in which the trees of the eye are grown, with the plan given (eye 12); another on the same plan | 94 s, 0.69 GB; 92 s, at a load of 4 |
-| The first such field of 6 mm at the fovea (eye 12) | 240 s, 1.07 GB, at a load of 2 |
+| The first field with side trees of an eye, 3 mm at the fovea, in which the trees of the eye are grown, with the plan given (eye 12); another on the same plan | 106 s, 0.92 GB; 84 s, at a load of 4 |
+| The first such field of 6 mm at the fovea (eye 12) | 191 s, 1.52 GB, at a load of 3 |
 | `simulate run` of the default specification with one field of 3 mm at the fovea listed and `side_trees` 0, the viewer drawing to memory | 35 s, where the run without the field took 21 s; 0.65 GB at its peak, where it held 0.41 GB |
 | The same run with one field of 6 mm at the fovea; with one of 12 mm | 50 s and 0.92 GB; 83 s and 1.61 GB |
 | The run for eye 12 on a busier machine (a load of 8 to 10): without a field; with that of 3 mm and side trees, as the specification has them, while the two deeper beds were grown; with it and `side_trees` 0 | 49 s and 0.38 GB; 166 s and 0.74 GB; 67 s and 0.54 GB |
@@ -1614,11 +1615,11 @@ in a process of its own.
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes. The
-test suite (5,959 tests) takes about an hour, run as the three processes that the README names,
+test suite (5,989 tests) takes about an hour, run as the three processes that the README names,
 one after the other on four cores that other jobs share. It has not been timed whole since it got
 the tests of the side trees, crowns and lines of 12.15 as they are now and those of the forms of a
 preset (13.5). Before, with 4,843 tests and the data of every test cached, the three took 21, 7
-and 21 minutes. Since then the 2,336 tests of the OCTA instrument and its measures took 38 minutes
+and 21 minutes. Since then the 2,355 tests of the OCTA instrument and its measures took 38 minutes
 in one run beside other jobs, six of them the test that writes the scene of a grown eye at the
 largest pattern of a data set (13.11), and the four files of the side trees, of the crowns, of the
 lines and of the fields with them 14 minutes. Where the machine is less busy it is faster. What a
@@ -1658,7 +1659,7 @@ table, and none imports one that stands on it, which a test reads from their syn
 | `retina/layers.py` | the layers of the retina of an eye in depth, the avascular zone of its capillaries, for each of four capillary beds where it is, how much of it is asked for and how deep it lies, and the depth of a drawn vessel (12.2) |
 | `retina/hemo.py` | the viscosity of blood in a small vessel, the conductance of a vessel and the pressures of a network (12.3) |
 | `retina/interchange.py` | the files of a network: the three-dimensional vessels of one field of one eye (12.4) |
-| `retina/bed_params.py` | the 427 parameters of the beds (12.5) |
+| `retina/bed_params.py` | the 434 parameters of the beds (12.5) |
 | `retina/beds.py` | the growth of one capillary bed in a plane, from what it is told of the tissue (12.8) |
 | `retina/side_trees.py` | side trees of drawn vessels, small arterioles and venules that are grown once for an eye, for fields with `side_trees` 1 (12.15) |
 | `retina/crowns.py` | the small venule trees at the feet of the collecting venules, by which the deep bed of such a field drains (12.15) |
@@ -2569,14 +2570,14 @@ field that the tests build of the package is held to `validate`.
 
 ### 12.5 The parameters of the beds (`bed_params.py`)
 
-`bed_params.PARAMS` has 427 parameters, 547 numbers in all, each with its unit and its meaning in
+`bed_params.PARAMS` has 434 parameters, 554 numbers in all, each with its unit and its meaning in
 a comment and, where it was taken from a measurement, its source by author and year: 6 of the
 field that is built, 53 rules of a growing tip, 52 of what the beds read of an eye, 29 of the
 places at which the beds meet the trees, of the vessels between beds, of lumens and of the
 removal, 8 of what a network draws of the node table, 5 of the plan of an eye, 8 of the bed of the
 nerve fibre layer and 5 of blood; and, of a field with side trees (12.15), 104 of the trees and of
-the drawn vessels under them (`side_trees` and the names that begin with `side_tree_`), 68 of the
-superficial bed in lines (`line_`) and 2 more of it (`superficial_patch_`), 54 in which the two
+the drawn vessels under them (`side_trees` and the names that begin with `side_tree_`), 71 of the
+superficial bed in lines (`line_`) and 2 more of it (`superficial_patch_`), 58 in which the two
 deeper beds in lines differ from it (`middle_`, `deep_line_`, `deep_edge_`, `deep_patch_`), 8 of
 what else makes a vessel of these beds wider or thinner (`deep_rim_`, `deep_drain_`, `deep_sway_`,
 `deep_held_um`), 24 of the crowns (`crown_`) and one of the vessels between the beds
@@ -2633,17 +2634,20 @@ The ones a user is most likely to change:
 | `side_tree_pull_um`, `side_tree_pull_mm` | 16 um; 0.11 mm | By how much a branch draws the vessel that it leaves to its side, and how far from that place its pull is felt: the corners of vessels at their branches (12.15); with 0 um there are none. |
 | `side_tree_every`, `side_tree_every_branch` | 0.17 mm; 0.19 mm | From one small branch to the next along a side of a drawn vessel of 20 um, and along a branch. |
 | `side_tree_shortest`, `side_tree_longest`, `side_tree_power` | 0.08 mm; 0.367 mm; 1.46 | How long the small branches are, and how much rarer the long ones. |
+| `side_tree_run_low`, `side_tree_run_high` | 0.40 mm; 0.75 mm | Over what length the end of a drawn vessel of 20 um goes on, drawn between the two; a wider one goes farther (12.15). |
 | `side_tree_fill_long`, `side_tree_fill_farthest` | 1.67 mm; 0.21 mm | The longest branch that fills a wide free place (0: none does), and how far from every vessel a place may stay. |
 | `side_tree_end_lumen`, `side_tree_law`, `side_tree_widest` | 1.08; 2.55; 5.54 | The lumen of a side tree: at an end and at the most, in capillary lumens, and the power of the law between them. |
 | `side_tree_farthest` | 1.4 mm | How far a side tree reaches from its foot at the most; `halo` is not below it. |
 | `side_tree_rim_taut`, `side_tree_rim_deepest`, `side_tree_rim_wavy` | 0.55; 0.08 mm; 0.006 mm | How far the rim of the dark middle runs from the outline of the zone towards the chord between two vessels that arrive, how far inside the outline it may lie, and by how much it strays (12.15). |
 | `side_tree_ring_farther`, `side_tree_ring_broken` | 0.035 mm; 0.0542 | How far outside the declared outline of the zone the vessels arrive, and the share of the terminal ring that has no capillary. |
-| `line_amount`, `line_between`, `line_uneven` | 1.01; (0.024, 0.2) mm; 0.125 | The distance of the lines of the superficial bed over one over the length that is asked for, what it is held between, and how uneven it is: the levers on how much net stands. |
+| `line_amount`, `line_between`, `line_uneven` | 1.01; (0.024, 0.2) mm; 0.125 | The distance of the lines of the superficial bed over one over the length that is asked for, what it is held between, and how uneven it is. They set where the lines lie; how much net stands follows from the gaps that are crossed as well (`line_gap`). |
 | `line_steer`, `line_lean` | 6.4; 1.31 | How closely a line keeps to the direction of its place, and how much it slants towards the tip of a vessel where it leaves the wall. |
 | `line_edge_calm`, `line_edge_calm_mm` | 0.9; 0.3 mm | The share of what the directions of the superficial lines stray from place to place that is missing at the avascular zone, and how far outside it that share has fallen to 0.37 of itself; with 0 they stray there as elsewhere. |
 | `line_beyond_artery`, `line_beyond_vein` | 0.0185 mm; 0.0116 mm | How far before the wall of a vessel a line is cut, to stand on that vessel; before an artery that keeps a wider zone free it is cut at that zone and does not stand on it. |
 | `line_dive_every`, `line_tip_mm` | 0.35 mm; 0.09 mm | How often lines on vessels of one kind alone leave the plane (0: they do not), and how far a capillary goes on from the end of a branch. |
-| `line_lumen` | 0.86 | The lumen of a line in the open, in capillary lumens. |
+| `line_lumen`, `line_edge_lumen`, `line_edge_lumen_mm` | 0.76; 0.25; 0.5 mm | The lumen of a line of the superficial bed in the open, in capillary lumens; by how much, relative, it is wider at the avascular zone, and how far outside the zone that has fallen to 0.37 of itself. |
+| `line_gap`, `line_gap_most`, `line_gap_lumen` | 0.55; 0.028 mm; 0.70 | A round gap between the vessels of the superficial bed whose radius is above this share of the distance of its lines, or above this length and the same share of the distance that lines alone would need to hold what the bed is asked, is crossed by a fine capillary, and the lumen of one, in capillary lumens (12.15). With 0 for the first none is, as in the intermediate bed. |
+| `line_gap_outside`, `line_gap_edge` | 0.35 mm; 0.055 mm | How near to the avascular zone a gap of the superficial bed stays open, unless its radius is above the second (12.15). |
 | `line_lumen_along`, `line_lumen_tie` | 0.14 mm; 0.85 | How far along a line its strands share their lumens (0: every strand has one of its own), and how many times the lumen of a line a strand has that stands on a line at both ends (12.15). |
 | `middle_line_amount`, `middle_line_lumen`, `middle_level_um`, `middle_edge_farther` | 0.95; 0.80; 12 um; 0.13 mm | Of the intermediate bed in lines: the distance of its lines, as `line_amount`, their lumen in capillary lumens, by how much the bed goes up and down in its thickness, and how far outside its inner edge its lines begin. |
 | `deep_line_amount`, `deep_line_uneven`, `deep_line_steer`, `deep_line_edge_calm` | 0.92; 0.12; 2.78; 0 | Of the deep bed in lines: what `line_amount`, `line_uneven`, `line_steer` and `line_edge_calm` are of the superficial one; the last is that of the intermediate bed as well. |
@@ -2656,7 +2660,7 @@ The ones a user is most likely to change:
 | `deep_line_edge_lumen`, `deep_line_edge_lumen_mm` | 0; 0.085 mm | Of the two deeper beds in lines: by how much, relative, the lumen of a line is wider at the inner edge of its bed, or narrower where the number is below 0, and how far outside the edge that has fallen to 0.37 of itself (12.15). |
 | `superficial_patch_sd`, `superficial_patch_lengths` | 0.12; (0.8, 2) mm | Of the superficial bed in lines: how its lumens go up and down from place to place, the standard deviation of their logarithm and the wavelengths of that (12.15); with 0 they do not. |
 | `middle_patch_sd`, `middle_patch_lengths`, `middle_patch_lumens` | 0.1; (0.4, 1.6) mm; (0.22, 1.5) | Of the intermediate bed: how its lumens go up and down from place to place, the standard deviation of their logarithm, the wavelengths of that, and the least and the most times that it makes a lumen what it was (12.15); with 0 they do not. |
-| `deep_line_gap`, `line_gap_lumen` | 0.9; 0.52 | A round gap between the lines of the deep bed whose radius is above this share of the distance of its lines is crossed by a fine capillary, and the lumen of one, in capillary lumens (12.15). With 0 none is, as in the two other beds. |
+| `deep_line_gap`, `deep_line_gap_lumen` | 0.9; 0.52 | Of the deep bed in lines: what `line_gap` and `line_gap_lumen` are of the superficial one. Its gaps are measured by that share alone and are crossed at its inner edge as elsewhere (`deep_line_gap_most`, `deep_line_gap_outside` and `deep_line_gap_edge` 0). |
 | `pathway_lumen` | 0.6 | The share of their lumens that the arterioles and venules of the pathways have between the beds in a field with side trees; the capillaries between beds keep theirs. |
 | `deep_edge_farther`, `deep_edge_wide`, `deep_edge_rough` | 0 mm; 0.13 mm; 0.055 mm | How far outside the inner edge of the bed its lines begin, how much farther beside the fovea than above and below it (12.15), and how uneven that is. |
 | `crown_arms`, `crown_long`, `crown_trunks` | (9, 13); 0.32 mm; 1 | How many arms leave the foot of a collecting venule and how long one usually is, both in a crown of strength 1 (12.15), and the share of the crowns that have a trunk. |
@@ -3569,9 +3573,9 @@ makes the plan as well and holds nothing else:
 | 9 mm | 44 | 1.12 | 46.5 |
 | 12 mm | 58 | 1.48 | 72.7 |
 
-With side trees, of eye 12 and at loads of 2 to 4, the field of 3 mm took 99 s and 0.69 GB in
-such a process, 5 s of them for the plan (14 s and 0.42 GB without side trees), a second field of
-3 mm on the same plan 92 s, and the field of 6 mm 246 s and 1.07 GB: most of it goes to the trees
+With side trees, of eye 12 and at loads of 3 to 4, the field of 3 mm took 112 s and 0.92 GB in
+such a process, 6 s of them for the plan (9 s and 0.42 GB without side trees), a second field of
+3 mm on the same plan 84 s, and the field of 6 mm 197 s and 1.52 GB: most of it goes to the trees
 of the eye, which are grown once, and to the lines.
 
 The blood costs little time and up to a quarter more memory, and its three columns make
@@ -3674,10 +3678,10 @@ same eyes and the same tissue, and another speed by the rule alone. With every r
 of the venous roots of the default eye give blood to the beds instead of taking it, 29 of 515
 (`veins_giving` of the description); with stems none of 101 does.
 
-With side trees the small field of the tests (eye 12, 1.5 mm) has 250 roots, 70 of them arterial,
-where the same field without them has 67. The solve needs 62.5 mmHg at the median arterial root
-and 328 at the highest (200 without), and the pressure of a kept vein rises to 28.1 mmHg at an end
-that was made thin. 173 pieces in 15 parts are not solved, 0 of them in the field proper. So the
+With side trees the small field of the tests (eye 12, 1.5 mm) has 254 roots, 71 of them arterial,
+where the same field without them has 67. The solve needs 70.6 mmHg at the median arterial root
+and 446 at the highest (200 without), and the pressure of a kept vein rises to 28.1 mmHg at an end
+that was made thin. 263 pieces in 19 parts are not solved, 0 of them in the field proper. So the
 flow is no more the blood of an eye than it is without side trees.
 
 **A speed or a pressure of this solve is a number of the treatment and of the rule by which
@@ -3719,7 +3723,7 @@ of a measurer that is not among the source files, and cannot be made from the re
 through the three things that a build is given anyway: a layer model with the prototype's traits
 and noises, a plan with the prototype's draws, and the generator of the bed of the nerve fibre
 layer with the prototype's draws; with the parameters of the reference
-(`tests/reference/params.json`, 427, and `layer_params.json`, 79), every row drawn, no gap of a
+(`tests/reference/params.json`, 434, and `layer_params.json`, 79), every row drawn, no gap of a
 seed candidate held and no side trees (`stems` 0, `greatest_gap` 0, `side_trees` 0) among them, on
 eyes that the engine grew with its earlier numbers (4.2; `GROWTH_PARAMETERS` of
 `tests/reference/sources.py`), because the prototype built on those.
@@ -3870,7 +3874,7 @@ The four modules know nothing of the retina. They take plain arrays and function
 and return plain arrays. `side_trees.py` and `crowns.py` import `tissue` and `doors` alone,
 `drains.py` `doors`, `lines.py` `tissue`, `beds` and `doors`, and of the package `capillaries.py`
 alone imports the four, which tests hold. The numbers of their rules, 79 in `side_trees.Rule`, 23
-in `crowns.Rule`, 3 in `drains.Rule` and 68 in `lines.Rule`, are parameters of the beds, and this
+in `crowns.Rule`, 3 in `drains.Rule` and 71 in `lines.Rule`, are parameters of the beds, and this
 section names them as such: what each is stands in 12.5 for the ones that a user is most likely to
 change, and for all of them in `bed_params.py`. Every random number is a hash of the name of
 something in the tissue, under a stream that nothing else reads (12.1). On one machine with one
@@ -3896,8 +3900,9 @@ grow in this order:
    `side_tree_rim_deepest`. So the dark middle has a corner where a vessel arrives, as that of
    published pictures of the superficial slab has ([validation.md](validation.md), section 7.9), and
    sides that are nearly straight.
-2. *Ends.* Every other end of a drawn vessel goes on as a branch, and turns towards the fovea
-   where that is within `side_tree_aim_from`.
+2. *Ends.* Every other end of a drawn vessel goes on as a branch, over a length between
+   `side_tree_run_low` and `side_tree_run_high` where the vessel has 20 um and a longer one where
+   it is wider, and turns towards the fovea where that is within `side_tree_aim_from`.
 3. *Filling.* Branches of `side_tree_fill_long` down to `side_tree_fill_short`, the class of the
    longest first, run into the wide free places and part into two at their ends. Each keeps its
    distance from the others that run with it. A share of them, `side_tree_fill_reach`, does not
@@ -4024,15 +4029,25 @@ a bed lies below.
    a box has to hold that net. So neither is asked of the deeper beds, whose lines are one net
    through the whole box and beyond it (`middle_line_dive_every` and `deep_line_rung_mm` 0).
 6. *Gaps.* Where a round place between the lines stays free whose radius is above the share
-   `line_gap` of the distance that the lines have there, not counting that they lie farther apart at
-   an inner edge, a fine capillary crosses it through its middle, from a node beside it to one on
-   the other side, with a bow and a swing of its own (`line_gap_bow`). It crosses nothing that
-   stands. What is left on its two sides is looked at again, a few times. It has `line_gap_lumen`
-   capillary lumens, times a number of its own (`line_gap_lumen_sd`), and the lines keep the lumens
-   that they would have without it. A gap is measured to the vessels on which the lines stand as
-   well, and stays open where an artery keeps the bed away (step 3), where lines were left out
-   because little is asked of the bed (step 2), and in a bed all of whose lines are left out. With 0
-   no gap is crossed: so it is in the superficial and in the intermediate bed.
+   `line_gap` of the distance that the lines have there, not counting that they lie farther apart
+   at an inner edge, a fine capillary crosses it through its middle, from a node beside it to one
+   on the other side, with a bow and a swing of its own (`line_gap_bow`). Beside a crowd of
+   branches, which bring much of what is asked, the lines lie far apart. So one crosses as well a
+   place whose radius is above `line_gap_most` and above the same share of the distance at which
+   lines alone would hold what the layer model asks of the bed there. The first of these two is
+   the greater where 19.8 mm per mm^2 and more are asked, as in the fields of 3 mm at the fovea,
+   and the second farther out, where less is asked and the net stays more open. The capillary
+   crosses nothing that stands. It begins and ends where something of the bed stands already; in a
+   gap that has no two such places, as one between branches alone, it can begin or end on a vessel
+   on which nothing stood. What is left on its two sides is looked at again, a few times. It has `line_gap_lumen` capillary
+   lumens, times a number of its own (`line_gap_lumen_sd`), and the lines keep the lumens that
+   they would have without it. A gap is measured to the vessels on which the lines stand as well,
+   and stays open where an artery keeps the bed away (step 3), where lines were left out because
+   little is asked of the bed (step 2), and in a bed all of whose lines are left out. One nearer
+   to the avascular zone than `line_gap_outside` stays open too, unless its radius is above
+   `line_gap_edge`: the dark between the lines about the zone belongs to its look. In the deep bed
+   the share alone counts, at its inner edge as elsewhere (`deep_line_gap`). With a share of 0 no
+   gap is crossed: so it is in the intermediate bed.
 7. *Lumens.* A line has `line_lumen` capillary lumens in the open and is wider where it stands on
    a vessel and at the inner edge (`line_foot`, `line_edge_lumen`), by the greater of the two.
    With 0 an inner edge does nothing to it, as in the two deeper beds; a number below 0 makes the
@@ -4184,16 +4199,17 @@ a gap of the ring did.
   and from a place of a pathway to the nearest line. Hubs feed the bed and venous places drain it,
   and the lines run from the one to the other. The bed goes up and down in its thickness by a
   smooth noise of `middle_level_um` and keeps to that thickness less `icp_keep_um` at either limit
-  (12.7). Its lines are thinner than those of the superficial bed (`middle_line_lumen`, 0.80
-  capillary lumens), go up and down along their way (above), and are a little wider or thinner
-  from place to place by a factor whose logarithm is a smooth noise of `middle_patch_sd` with
+  (12.7). Its lines have 0.80 capillary lumens in the open (`middle_line_lumen`) and, unlike
+  those of the superficial bed, hardly more at a vessel and no more at the inner edge. They go
+  up and down along their way (above), and are a little wider or thinner from place to place by a factor whose logarithm is a smooth noise of `middle_patch_sd` with
   wavelengths of `middle_patch_lengths`, held between the two `middle_patch_lumens`: so the bed
   shows more faintly in a picture of the deep slab. Both are chosen for the pictures, and neither
   is a measurement of the bed. In the fields of 3 mm at the fovea of eleven eyes half of the
   length of its capillaries is wider than 5.5 um (5.0 to 5.9); 7 % of it (4 to 11) has the 3 um
   below which no lumen goes, and 2 % (1 to 4) the 12 um above which none does. Of the superficial
-  and of the deep bed half of the length is wider than 7.3 and 5.9 um; nothing of the first is as
-  thin as 3 um, and of the lines of the deep one 8 % have 3 um and 6 % have 12. It begins at its
+  and of the deep bed half of the length is wider than 6.4 and 5.9 um. Nothing holds the lumens of
+  the first: 0.1 % of its length (0.4 at the most) is thinner than 3 um, and the thinnest piece has
+  2.4 to 3.0 um. Of the lines of the deep one 8 % have 3 um and 6 % have 12. The bed begins at its
   own depth and not on the sheet of the superficial bed (`icp_blend`, 12.2), and its lines begin
   `middle_edge_farther` outside its inner edge. Of this bed 0.9 mm (0.3 to 1.8 in the eleven eyes)
   lie nearer to the fovea than the innermost piece of the deep bed in the same sector of ten
@@ -4238,7 +4254,8 @@ a gap of the ring did.
   label.
 - *A bed without a line* is a bed: with numbers that lay none, as a share of 1 of the lines that
   are left out, a field has the drawn vessels, the trees and the vessels between what stands, and
-  no error.
+  no error. Where there is no line for another reason than that share, as with a `line_level` of
+  50, fine capillaries cross the superficial bed from vessel to vessel, unless `line_gap` is 0.
 - *Every other step is that of 12.11*: the vessels between a terminal and its places, the
   capillaries between beds at hashed nodes, the bed of the nerve fibre layer, the removal of what
   lies on no way, the ties of bare terminals, the courses and the waviness, after which come the
@@ -4331,26 +4348,32 @@ the deep bed with its crowns; and of the crowns alone.
 
 | Field with side trees | Nodes | Pieces | Superficial | Intermediate | Deep | Crowns |
 |---|---|---|---|---|---|---|
-| eye 11, 3 mm at the fovea | 140,586 | 147,464 | 22.5 | 16.5 | 28.0 | 7.9 |
-| eye 12, 3 mm at the fovea | 135,246 | 142,221 | 22.8 | 16.4 | 26.9 | 8.6 |
-| eye 2001, 3 mm at the fovea | 144,810 | 152,077 | 22.8 | 19.4 | 29.3 | 8.2 |
-| eye 2006, 3 mm at the fovea | 143,300 | 150,161 | 23.4 | 17.6 | 27.1 | 7.6 |
-| eye 2008, 3 mm at the fovea | 145,426 | 152,766 | 23.2 | 18.9 | 30.1 | 10.5 |
-| eye 6001, 3 mm at the fovea | 142,125 | 149,259 | 23.2 | 17.2 | 27.3 | 8.1 |
-| eye 12, 6 mm at the fovea | 442,053 | 465,287 | 21.9 | 18.9 | 31.5 | 9.4 |
-| eye 2003, 1.5 mm at (-2.4, 1.7) | 59,429 | 62,678 | 25.9 | 24.1 | 37.2 | 9.1 |
-| eye 2003, 2 mm at (4.6, 0.4), on the nerve head | 68,163 | 70,936 | 5.8 | 6.2 | 10.2 | 2.9 |
-| eye 12, 1.5 mm at (0.6137, -0.4051), the small field of the tests | 42,797 | 44,854 | 21.4 | 12.9 | 20.7 | 6.7 |
+| eye 11, 3 mm at the fovea | 152,299 | 160,257 | 28.7 | 16.6 | 27.9 | 7.9 |
+| eye 12, 3 mm at the fovea | 143,593 | 151,393 | 27.5 | 16.1 | 26.8 | 8.5 |
+| eye 2001, 3 mm at the fovea | 154,793 | 162,972 | 28.7 | 19.2 | 29.4 | 8.3 |
+| eye 2006, 3 mm at the fovea | 154,222 | 162,075 | 29.2 | 17.3 | 27.1 | 7.6 |
+| eye 2008, 3 mm at the fovea | 154,228 | 162,365 | 28.0 | 18.9 | 30.0 | 10.4 |
+| eye 6001, 3 mm at the fovea | 152,047 | 160,107 | 28.7 | 16.9 | 27.2 | 8.0 |
+| eye 12, 6 mm at the fovea | 475,180 | 501,516 | 27.6 | 18.7 | 31.4 | 9.4 |
+| eye 2003, 1.5 mm at (-2.4, 1.7) | 63,159 | 66,792 | 32.4 | 24.3 | 37.3 | 9.1 |
+| eye 2003, 2 mm at (4.6, 0.4), on the nerve head | 72,887 | 75,991 | 7.8 | 6.2 | 10.2 | 2.9 |
+| eye 12, 1.5 mm at (0.6137, -0.4051), the small field of the tests | 45,369 | 47,662 | 24.2 | 12.8 | 20.7 | 6.7 |
 
 In all of them no vessel of the field proper that is not drawn ends blind, none lies on no way
 from a drawn artery to a drawn vein, and the removal left nothing standing in what is saved. The
-forest of eye 12 has 264,586 nodes in 8,148 trees and 20,842 branches, and 4 of its vessels arrive
+forest of eye 12 has 273,372 nodes in 8,077 trees and 21,063 branches, and 4 of its vessels arrive
 at the zone.
 
 What a bed in lines holds follows what is asked of it from place to place, by the distance of its
 lines, and need not equal it. In the ring of 0.7 to 1.4 mm about the fovea of eye 12 the layer
 model asks 24.6, 19.4 and 18.9 mm per mm^2 of the superficial, the intermediate and the deep bed,
-and they hold 24.2, 18.1 and 29.2, the side trees and the crowns with them.
+and they hold 29.9, 17.9 and 29.2, the side trees and the crowns with them. The superficial bed
+holds more than it is asked wherever it lies, because its gaps are crossed. In fields of 1 mm of
+the same eye, 1.1, 3.6, 5.8, 7.0, 7.2 and 8.6 mm from the fovea, the layer model asks 24.5, 20.4,
+15.9, 13.9, 13.6 and 11.3 mm per mm^2 of it, and it holds 31.3, 25.9, 21.9, 20.1, 20.6 and 19.3:
+1.3 times what is asked near the fovea and 1.7 times at the last place. How many gaps are crossed
+was chosen on pictures of fields at the fovea alone ([validation.md](validation.md), 7.9), and no
+picture was looked at for what the rule does farther out.
 
 **Rows of section 3.9 of [validation.md](validation.md) on two eyes.** Some of them ask whether
 the rules of such a field do what they say, or what the beds have become. They were read on the
@@ -4359,23 +4382,23 @@ fields, and two eyes are no sample.
 
 | Row | Eye 12, with side trees | Without | Eye 2001, with side trees | Without |
 |---|---|---|---|---|
-| H6, places at which two vessels of one bed cross at one depth | 29 | 2 | 23 | 1 |
+| H6, places at which two vessels of one bed cross at one depth | 27 | 2 | 25 | 1 |
 | H7, the same of a superficial and an intermediate vessel | 0 | 7 | 0 | 6 |
-| H1, length inside the lumen of a drawn vessel, mm per mm^2 | 0.056 | 0.072 | 0.070 | 0.086 |
-| I1, capillaries within 20 um of arteries of 20 to 70 um, over those farther away | 0.06 | 0.01 | 0.10 | 0.01 |
-| I2, width of the zone beside arteries of 20 to 30 um, um | 28 | 43 | 29 | 42 |
-| I2, beside arteries of 30 to 45 um, um | 31 | 37 | 19 | 42 |
-| I3, the same, of half the density, beside arterial twigs under 15 um, um | 15 | 5 | 15 | 0 |
-| I4, beside kept veins under 45 um, um | 10 | 0 | 10 | 0 |
+| H1, length inside the lumen of a drawn vessel, mm per mm^2 | 0.094 | 0.072 | 0.107 | 0.086 |
+| I1, capillaries within 20 um of arteries of 20 to 70 um, over those farther away | 0.10 | 0.01 | 0.10 | 0.01 |
+| I2, width of the zone beside arteries of 20 to 30 um, um | 27 | 43 | 33 | 42 |
+| I2, beside arteries of 30 to 45 um, um | 28 | 37 | 29 | 42 |
+| I3, the same, of half the density, beside arterial twigs under 15 um, um | 20 | 5 | 15 | 0 |
+| I4, beside kept veins under 45 um, um | 5 | 0 | 5 | 0 |
 | D2, area of the avascular zone, mm^2 | 0.43 | 0.39 | 0.15 | 0.14 |
-| D2, its acircularity | 1.30 | 1.09 | 1.07 | 1.05 |
+| D2, its acircularity | 1.11 | 1.09 | 1.07 | 1.05 |
 | D3, the deepest point of a vessel inside its label, um | 0.0 | 0.2 | 0.0 | 0.0 |
 | D7, its area on the graph over that of its label | 0.995 | 0.995 | 0.992 | 0.992 |
 | D5, the largest circle without a vessel of the intermediate bed, um | open | 724 | open | 475 |
 | D5, without one of the deep bed, um | open | 873 | open | 598 |
 | E4, collecting venules of 10 um and more, per mm^2 | 0.0 | 3.4 | 0.0 | 1.7 |
-| E6, pathways that feed, per mm^2 | 4.3 | 8.4 | 3.2 | 6.1 |
-| E6, pathways that drain, per mm^2 | 4.1 | 7.8 | 3.2 | 6.0 |
+| E6, pathways that feed, per mm^2 | 4.5 | 8.4 | 3.2 | 6.1 |
+| E6, pathways that drain, per mm^2 | 4.1 | 7.8 | 3.0 | 6.0 |
 
 The zone beside arteries is asked as that of a grown bed, and I2 reads it narrower: lines come to
 their full density at its border, where a grown bed thins out over 90 um. What stands within 20 um
@@ -4390,7 +4413,7 @@ eleven.
 **The same tissue from every box** was looked at on twelve fields of the eyes 12 and 2003, of 1 to
 2 mm: at the fovea, beside it, on the nerve head and at the edges of the fine mesh. Built with a
 halo of 2.0 mm eleven of them save what they save with 1.5 mm. In the twelfth, at the temporal
-edge of the fine mesh of eye 2003, 16 of 14,877 pieces are others, up to 0.19 mm inside its
+edge of the fine mesh of eye 2003, 16 of 18,470 pieces are others, up to 0.19 mm inside its
 border. Six pairs of overlapping fields of the eyes 12, 2001, 2003 and 2005 hold the same pieces
 where both are. That is a measurement and no proof. How far what is laid reads has these parts:
 the drawn vessels and the trees with the bends from which they leave are made for the whole eye,
@@ -4421,7 +4444,7 @@ the factors, change up to 0.83 to 1.59 mm inside the border of the box in which 
 what a field saves begins 1.58 mm inside it.
 
 **Tests.** `tests/test_retina_side_trees.py` (232 tests), `tests/test_retina_crowns.py` (75 tests)
-and `tests/test_retina_lines.py` (244 tests) hold the three modules on vessels and feet that are
+and `tests/test_retina_lines.py` (255 tests) hold the three modules on vessels and feet that are
 placed by hand: what every step promises, the doors, that the order of rows changes nothing, and
 one forest, one tissue with crowns and one bed as they are, to be measured again when a rule is
 meant to change (`THE_FOREST_OF_THE_TESTS`, `THE_CROWNS_OF_THE_TESTS`, `THE_BED_OF_THE_TISSUE`).
@@ -4900,15 +4923,15 @@ behind the notice is behind it.
 **What its pictures are, and what is not known of them.** They are for eyes with side trees, the
 vessels with which the numbers were found, and `octa_dataset` takes the two together where it is
 not told otherwise (13.8). How they stand beside the published ones, by measures and by readers,
-is in [validation.md](validation.md), section 7.9: readers, AI vision models, called scans of
-either slab that the package drew real no less often than the published ones, and told the two
-kinds apart all the same. For eyes without side trees and for networks of another maker the
-numbers of the table were not set. The numbers below are of the four published pairs and of the
-nine eyes of the model on whose scans the camera was set (the tables of 7.9 are of nine others):
-what is said of the superficial slab was read on the eyes of before the template of the growth
-engine leaned (4.2), and what is said of the deep one on those of now, with the deep bed of 12.15.
-All of them are read by scripts outside the package, and none is a finding on what that device
-does (13.5).
+is in [validation.md](validation.md), section 7.9: readers, AI vision models, called superficial
+scans that the package drew real as often as the published ones, and told the two kinds apart all
+the same; its deep pictures they knew for simulated in most tests. For eyes without side trees and
+for networks of another maker the numbers of the table were not set. The numbers below are of the
+four published pairs and of the nine eyes of the model on whose scans the camera was set (the
+tables of 7.9 are of nine others): what is said of the superficial slab was read on the eyes of
+before the template of the growth engine leaned (4.2), and what is said of the deep one on those
+of now, with the deep bed of 12.15. All of them are read by scripts outside the package, and none
+is a finding on what that device does (13.5).
 
 - *The two slabs meet above the published rule of the device.* By that rule (below), by which
   `plex_3mm` cuts, the place lies below the deep bed of an eye out to some 0.85 mm from the fovea in
@@ -5546,7 +5569,8 @@ preset and two settings of the scan: `motion`, a factor that is 1 in the nominal
   than that and falls to 0 with the step. Over the plans of 40 seeds with a drift of 2.0 um and a
   fine pixel of 2.5 um it is 2.25 um where the plan has 2.00 um, and a smaller `motion` does not
   scale it down in its ratio: 1.42 um at 0.5, where the plan has 1.00 um, and 1.00 um at 0.25,
-  where it has 0.50 um. A quarter of the drawn scans have a `motion` below 0.29.
+  where it has 0.50 um. A quarter of the drawn scans of `plex_3mm_export` have a `motion` below
+  0.29, and a quarter of those of `plex_3mm_matched`, whose shape is 3 (13.6), one below 0.58.
 - *Blinks.* The first volume of a scan has `blinks` bands of B-scans without signal, each a
   whole number of B-scans from `blink_lines` long. The second volume has none.
 - *Strips.* A device that merges two volumes lays them over each other, and where that fails a
@@ -6178,7 +6202,7 @@ randomiser (below). With z a standard normal and u a uniform number, and the num
 | Setting | How it is made | Numbers |
 |---|---|---|
 | `signal` | sd x z, cut to a range, times `amount` | `signal_sd` 0.10, for `plex_3mm_export` 0.035 (below); `signal_range` -0.35 to 0.20 |
-| `display_gain` | exp(sd x z) to the power `amount` | `display_gain_sd` of the preset: 0.034 (`angiovue_6mm_hd`), 0.063 (PLEX Elite), 0.377 (`plex_3mm_matched`, below), 0.1 (`plex_3mm_export`, below); that of the three presets under the notice stands with their numbers (13.3) |
+| `display_gain` | exp(sd x z) to the power `amount`; of a gain below a least one the logarithm is first mirrored at that of the least | `display_gain_sd` of the preset: 0.034 (`angiovue_6mm_hd`), 0.063 (PLEX Elite), 0.377 (`plex_3mm_matched`, below), 0.1 (`plex_3mm_export`, below); that of the three presets under the notice stands with their numbers (13.3); `display_gain_least` 0, which is none, and 0.85 for `plex_3mm_matched` (below) |
 | `speckle`, `background` | exp(sd x z) to the power `amount` | `speckle_sd` 0.10, for `plex_3mm_matched` 0.233 and for `plex_3mm_export` 0.06 (below); `background_sd` 0.15, for `plex_3mm_export` 0.06 |
 | `black_shift` | sd x z times `amount` | `black_shift_sd` 0.01 V; for `plex_3mm_matched` a smaller number that follows from its black, and for `plex_3mm_export` 0.003 V (below) |
 | `defocus_um` | where u is below the rate times `amount`: a uniform number of 3 to 10 um, or in one such scan of six, by a uniform number of its own, of 10 to 20 um | rate 0.022 (healthy); 0.190 and 0.271 (clinic, fields up to 4 mm and wider) |
@@ -6186,7 +6210,7 @@ randomiser (below). With z a standard normal and u a uniform number, and the num
 | `vignette` | on a field wider than 4 mm, by its rate: uniform from 0 to 0.2 | rate 0.3 |
 | `floaters` | a Poisson number that is above 0 in the share of scans that the rate times `amount` gives, read from one uniform number | rate 0.039; 0.153 and 0.326 |
 | `blinks` | 1 by its rate | rate 0.099 |
-| `motion` | a gamma number of mean 1 at the place of one uniform number, times `amount` | `motion_shape` 1.0; a number of their own for the scans of the three presets that bring one (below) |
+| `motion` | a gamma number of mean 1 at the place of one uniform number, times `amount` | `motion_shape` 1.0; 3.0 for `plex_3mm_matched`, and a number of their own for the scans of the three presets under the notice (below) |
 | `tails` | 1 + sd x z, not below 0; its distance from 1 times `amount` | `tails_sd` 0.11 |
 | `processing` | 1 | not varied |
 
@@ -6203,18 +6227,28 @@ clinic do. The settings of a scan, its gain, black, speckle and noise, were look
 the mean pictures of four eyes of the model lie nearest to one of these pairs, by their greys and
 their spectrum, for every pair by itself: gains of 1.13, 0.85, 1.00 and 2.03 times the nominal one
 and speckles of 1.06, 1.32, 0.84 and 0.80 times it. The spreads of these, 0.377 and 0.233 as
-standard deviations of the logarithm, are those with which the scans of the preset are drawn. The
+standard deviations of the logarithm, are what the preset holds: the speckle is drawn with the
+one, and the gain with the other and then held from below (at the end of this paragraph). The
 noise and the black of the four lie hardly apart: the one is 0.99, 1.04, 0.98 and 1.03 times the
 nominal one, and the other lies 0.0032, 0.0000, -0.0012 and 0.0064 V off it. The noise of drawn
 scans strays more than that, because the preset keeps the spreads that the randomiser assumes for
 `background` and for `signal`, and the second acts on the noise as well (13.5): together 0.27 as
 the standard deviation of the logarithm. Four pictures are few, one of them is far brighter than
-the others, and how each was exported is not known. The mean grey of the four published pictures
-outside the dark centre strays by 15.4 levels in the superficial slab and by 19.0 in the deep one
-(the standard deviation), that of nominal scans of nine eyes by 3.8 and 2.0, and that of one drawn
-scan of each of these by 22.4 and 15.7. That all pictures of the model had one look was
-much of what told them from published ones ([validation.md](validation.md), section 7.9). With
-`display_gain_sd` 0.063 and `speckle_sd` 0.10 scans lie as close together as those of `plex_3mm`.
+the others, and how each was exported is not known. None of the four is darker than 0.85 of the
+nominal scan, and a third of the drawn ones were, nine in a hundred with less than 0.6: their wide
+vessels are grey, with a mean of 170 and 191 on the axes of those of 30 to 45 um in two such
+scans, for 229 to 253 in the four published superficial pictures. So no gain is lower than 0.85
+(`display_gain_least`): the logarithm of a lower one is mirrored there. The mean of the logarithm
+is then that of the four, 0.17, and its standard deviation 0.25, two thirds of that of the four.
+The mean grey of the four published pictures outside the dark centre strays by 15.4 levels in the
+superficial slab and by 19.0 in the deep one (the standard deviation; 9.0 and 5.7 without the
+brightest of the four). That of nominal scans of the nine eyes of the last tests of 7.9 strays by
+3.0 and 1.2. That of forty drawn scans of one eye (2003) strays by 20.3 and 13.0, and by 22.5 and
+14.2 with the same draws where nothing holds the gain from below. Fewer scans say little of it:
+one drawn scan of each of those nine eyes strays by 9.3 and 4.7. That all pictures of the model
+had one look was much of what told them from published ones ([validation.md](validation.md),
+section 7.9). With `display_gain_sd` 0.063 and `speckle_sd` 0.10 scans lie as close together as
+those of `plex_3mm`.
 
 *How far two scans of `plex_3mm_export` lie apart.* This preset was fitted on scans of one device
 at one site, all graded Good, and they differ far less than the pictures of several articles do.
@@ -6223,8 +6257,9 @@ vessels varied two to five times as much from scan to scan of the model as betwe
 most of all because of the signal strength. The preset brings spreads of its own, tried in three
 steps: 0.035 for the signal, 0.06 for the speckle and for the background and 0.003 V for the
 black, with 0.1 for its gain. With them the robust standard deviation between drawn scans of
-eleven eyes is 0.96 of that between the real ones in the median over 81 rows. That was aimed at,
-and row by row it goes from 0.3 to 4.4 ([validation.md](validation.md), section 7.11, has both).
+eleven eyes is 0.94 of that between the real ones in the median over 81 rows (0.96 with the
+vessels on which they were tried). That was aimed at, and row by row it goes from 0.3 to 4.2
+([validation.md](validation.md), section 7.11, has both).
 Scans of other clinics will differ by more: `randomise` in the params of a run gives other
 numbers.
 
@@ -6238,29 +6273,35 @@ number from the black that it holds for the preset. A preset that is made of thi
 black, by `preset()` or by the params of a run, keeps the number unless `black_shift_sd` is given
 as well.
 
-*The motion.* Three presets bring one number, the shape of the motion: the
-scans of `angiovue_3mm`, `triton_3mm` and `triton_6mm` are drawn with a shape of their own, which
-was fitted on pictures of one of the two data sets behind the notice of those presets (13.3) and is
-held with them in their module (`presets_noncommercial.RANDOMISER`, under its notice). The default
-of the randomiser, with which the scans of the other five presets are drawn, is 1.0 and assumed:
-with it the motion of a scan is an exponential number of mean 1. Until the three presets brought
-their number, every scan was drawn with it; so the scans of the three are the scans that they were,
-which a test holds for four seeds, and a drawn scan of `angiovue_6mm_hd`, `plex_3mm` or `plex_6mm`
-has another motion than the same seed gave before.
+*The motion.* Four presets bring the shape of the motion. The scans of `angiovue_3mm`,
+`triton_3mm` and `triton_6mm` are drawn with a shape of their own, which was fitted on pictures of
+one of the two data sets behind the notice of those presets (13.3) and is held with them in their
+module (`presets_noncommercial.RANDOMISER`, under its notice). The default of the randomiser, with
+which the scans of four other presets are drawn, is 1.0 and assumed: with it the motion of a scan
+is an exponential number of mean 1. The scans of `plex_3mm_matched` have the shape 3. How far the
+rows of a picture lie aside of each other (`line_wander`, rows one and two apart, along the rows
+and across them) was held against nominal scans of eight eyes with 0 to 4 times the motion of the
+preset, put through the size of a printed figure. The five published superficial pictures have
+0.68, 1.32, 0.70, 1.05 and 2.99 times that motion, for which the shape is 3.2 by maximum
+likelihood. With the shape 1 one scan in twenty moved more than any of the five, and readers, AI
+vision models, named the torn rows and zigzag vessels of two such scans as what gave them away.
+The pictures are those that authors chose to print, so a clinic has scans that move more. Until
+the three presets brought their number, every scan was drawn with it; so the scans of the three
+are the scans that they were, which a test holds for four seeds, and a drawn scan of
+`angiovue_6mm_hd`, `plex_3mm` or `plex_6mm` has another motion than the same seed gave before.
 
-**Where the numbers come from.** `randomise.EVIDENCE` says where each of the 21 numbers comes
+**Where the numbers come from.** `randomise.EVIDENCE` says where each of the 22 numbers comes
 from, in the form of the evidence of the presets: four are published (the three rates of healthy
 eyes and that of blinks: Abu-Yaghi et al. 2022, 181 healthy eyes), five fitted on or read from
 data sets (the three pairs of rates of the clinic, from the grades that the AROMA data set gives
 its scans; the spread of the speckle, which is a start value; the spread of the tails), one
-derived (the spread of the signal), and eleven assumed: every size and range, the share of
-strong defocus, the spreads of the background and of the black level, the rate of a vignette,
-that only a wide field has one, and the shape of the motion number.
-`presets.RANDOMISER_EVIDENCE` holds the entries that stand for the scans of a preset in the
-place of the randomiser's. But for the two spreads of `plex_3mm_matched` and those of
-`plex_3mm_export` none of these numbers was set for this chain, and the spread that they give to
-rendered pictures has not been held against the spread of real ones, but for these two presets
-(above).
+derived (the spread of the signal), and twelve assumed: every size and range, the share of strong
+defocus, the spreads of the background and of the black level, that no gain is too low, the rate
+of a vignette, that only a wide field has one, and the shape of the motion number.
+`presets.RANDOMISER_EVIDENCE` holds the entries that stand for the scans of a preset in the place
+of the randomiser's. But for what `plex_3mm_matched` and `plex_3mm_export` bring none of these
+numbers was set for this chain, and the spread that they give to rendered pictures has not been
+held against the spread of real ones, but for these two presets (above).
 
 **Seeds and streams.** Every random part of the instrument has a generator of its own,
 `randomise.generator(seed, stream, *key)`, which is
@@ -6593,20 +6634,20 @@ not been held against the labels of the public sets.
   bright lines of a scan, which lift tissue and vessel towards free flow alike and are marked by
   `bright_lines`, nor what the software of a device takes away after the composition (row offsets,
   a local background and a wide one, whether of the picture as it is or held at
-  `background_most`). Under a preset that takes much away that is no small part: 0.22 to 0.24 of
+  `background_most`). Under a preset that takes much away that is no small part: 0.25 to 0.27 of
   the pixels of `visible_superficial` are black in the picture of `plex_3mm_matched`, 0.23 to 0.24
-  of those of the deep slab, 0.23 to 0.26 of those of the two others and 0.15 to 0.17 of those of
-  `policy_all`; under `plex_3mm` it is 0.004 at the most (six nominal scans, two each of three
+  of those of the deep slab, 0.24 to 0.27 of those of the two others and 0.18 to 0.20 of those of
+  `policy_all`; under `plex_3mm` it is 0.005 at the most (six nominal scans, two each of three
   eyes with side trees). Such a pixel lies in a stretch without a red cell, or where the speckle
   leaves little of the vessel, or where the display takes away as much as is there. Of the whole
-  superficial picture 0.41 to 0.44 of the pixels are black under that preset, and of the deep one
-  0.54 to 0.56. The row of every scan of a data set has the share of each slab.
+  superficial picture 0.39 to 0.43 of the pixels are black under that preset, and of the deep one
+  0.54 to 0.55. The row of every scan of a data set has the share of each slab.
 - *What two rows both read is drawn on both.* Where the walk of a drift goes back, two rows read
   the same fine rows of the eye, up to three, and a line that lies there is on both, in the label
   as in the picture. In a picture with more pixels than A-scans the end of a vessel in such a
   strip can stand a second time as a speck of a pixel: of a superficial slab of 3 mm at 1,024
-  pixels under `plex_3mm_matched` the centre lines fall into 126 and 121 parts in two scans, and
-  into 112 at rest (one eye with side trees).
+  pixels under `plex_3mm_matched` the centre lines fall into 103 and 104 parts in two scans, and
+  into 96 at rest (one eye with side trees).
 - *How often a thin vessel is dark hangs on where it lies between the rows.* The chain counts
   the looks of blood by which a vessel has its gaps at the A-scans (13.5), so a level capillary
   half way between two rows has more of them than one on a row. With the gaps `looks` 0.578,
@@ -6616,9 +6657,9 @@ not been held against the labels of the public sets.
   period of the raster, 14 A-scans: in the mean of 60 scans 0.48 to 0.74 of its ridge is left
   along its course, where the label, which counts the looks on the fine grid, expects 0.71 all
   along. In an eye it is less: for capillaries of 6.25 to 6.75 um in fields of 3 mm of three
-  eyes with side trees the share at the middle of a piece is 0.08 to 0.09 in the median, and
-  among those within 20 degrees of the rows 0.11 to 0.13 at 4 to 5 um beside a row and 0.09 to
-  0.10 on one.
+  eyes with side trees the share at the middle of a piece is 0.07 to 0.08 in the median, and
+  among those within 20 degrees of the rows 0.10 to 0.11 at 4 to 5 um beside a row and 0.08 to
+  0.09 on one.
 - *The gaps of a scan are in no label.* A label of a preset with `gaps` knows how much they take
   of a vessel on average. Where a vessel shows a gap in one picture, the label goes on. And
   where the gaps take so much of a vessel that its mean lies below the level, `visible_<slab>`
@@ -6711,9 +6752,9 @@ drawn while the rule was designed, and says which.
   that rounding, and none gains any. `pieces_without_a_line` of the row of a scene counts the
   pieces over the field that no line meets: none in the eight scenes of the eyes 2001 to 2008
   without side trees, whose thinnest capillary lumen is 3.1 um. With side trees fields of 3 mm at
-  the fovea of eleven eyes have none or one, of 142,000 to 191,000 pieces, and 0.03 to 0.08 % of
+  the fovea of eleven eyes have none or one, of 151,000 to 200,000 pieces, and 0.03 to 0.07 % of
   the voxels on their centre lines have no lumen; of those of the intermediate bed, which has the
-  thinnest lines (12.15), 0.03 to 0.10 % have none. Without side trees a thin vessel is still
+  thinnest lines (12.15), 0.02 to 0.09 % have none. Without side trees a thin vessel is still
   missed in single voxels: in samples of four of those eight scenes, held against a lattice of
   points 0.5 um apart, 0.06 to 0.61 % of the lumen of the capillaries lies in voxels in which the
   file has no lumen, because no sample line meets it there. `vessel` marks such a vessel by its
@@ -7767,11 +7808,11 @@ the pigment epithelium lies above Bruch's membrane is a share that the layer mod
 and no number of a preset or of the model was changed for it. `plex_6mm` cuts its deep slab by the
 same rule, and no picture of it was measured. `plex_3mm_matched` begins its own 16 um above that
 place. Of eyes with side trees, by geometry alone and once, the first lumen that the deep slab
-holds lies 633 um (558 to 722) from the centre of the avascular zone under `plex_3mm` and 454 um
-(362 to 544) under `plex_3mm_matched`, whose deep slab begins higher (medians over the eyes 2001
+holds lies 630 um (572 to 719) from the centre of the avascular zone under `plex_3mm` and 457 um
+(377 to 541) under `plex_3mm_matched`, whose deep slab begins higher (medians over the eyes 2001
 to 2008, 11, 12 and 6001, with the least and the most). In pictures of the first eight of them the
-vessel nearest to the centre of the dark middle of the deep slab lies 704 um from it under
-`plex_3mm` and 509 um under `plex_3mm_matched`, for the 528 um of the real scans
+vessel nearest to the centre of the dark middle of the deep slab lies 705 um from it under
+`plex_3mm` and 506 um under `plex_3mm_matched`, for the 528 um of the real scans
 ([validation.md](validation.md), section 7.10): the higher cut, which was set on printed pictures
 (13.3), gives these scans their dark middle as well.
 
@@ -7786,9 +7827,9 @@ superficial slab whole.
 
 | Bed | In the superficial slab | In the deep slab | In both |
 |---|---|---|---|
-| intermediate | 77 to 88 | 31 to 43 | 16 to 19 |
+| intermediate | 77 to 88 | 30 to 42 | 16 to 19 |
 | deep | 5 to 9 | 95 to 98 | 3 to 5 |
-| vessels between beds | 57 to 62 | 46 to 53 | 8 to 11 |
+| vessels between beds | 57 to 63 | 45 to 53 | 8 to 10 |
 
 A lumen at the place where the slabs meet can lie in a depth cell of either, and is then in both.
 By the distance from the fovea, medians over the eyes:
@@ -7796,16 +7837,16 @@ By the distance from the fovea, medians over the eyes:
 | From the fovea, mm | Superficial slab, um | Deep slab, um | Intermediate bed, %: superficial, deep | Deep bed, %: superficial, deep |
 |---|---|---|---|---|
 | to 0.45 | 94 | 63 | 100, 0 | 100, 0 |
-| 0.45 to 0.8 | 129 | 78 | 100, 0 | 53, 76 |
+| 0.45 to 0.8 | 129 | 78 | 100, 0 | 53, 75 |
 | 0.8 to 1.2 | 136 | 81 | 98, 14 | 0, 100 |
-| beyond 1.2 | 124 | 76 | 71, 52 | 0, 100 |
+| beyond 1.2 | 124 | 76 | 72, 52 | 0, 100 |
 
 So the superficial picture has the whole of the superficial bed and eight tenths of the
 intermediate one, and about the fovea, where the cut lies below the deep bed, the innermost lines
 of that bed as well. The deep picture has the deep bed wherever it lies below the cut, and with
 it, farther than 1.2 mm from the fovea, half of the intermediate bed. The place of the cut decides
 how much of the intermediate bed the superficial slab has: cut 10, 21 and 25 um above `ZEISS_IPL`
-it would hold 97, 67 and 56 % of its length (medians over the same eyes). No picture of either
+it would hold 97, 66 and 56 % of its length (medians over the same eyes). No picture of either
 slab is of all capillaries of a place. The slabs `all` and `retina` hold every bed, and so does
 the truth in depth.
 
@@ -7814,17 +7855,17 @@ events of motion, 0.95 a scan, from `plex_3mm`, where it was set so that the lin
 measures ([validation.md](validation.md), section 7.1) finds as many breaks along the rows as real
 pictures have, 0.58 a picture. In the pictures of the preset it finds fewer. Counted once by a
 script, on the superficial pictures of fields of 3 mm at the fovea of four eyes with side trees
-(11, 12, 2001 and 6001), 12 nominal scans of each with 48 events in all: 25 breaks, 0.52 a
-picture, with the drift; 70, 1.46 a picture, for the same events without it; none for the drift
+(11, 12, 2001 and 6001), 12 nominal scans of each with 48 events in all: 27 breaks, 0.56 a
+picture, with the drift; 71, 1.48 a picture, for the same events without it; none for the drift
 without an event, and none in the 48 scans at rest. A break counts where the correlation of two
 neighbouring rows falls by more than six robust standard deviations of such falls over the
 picture. A drift, which displaces every row against the next, widens that spread: with it a fall
-counts from 0.44 to 0.52 on, and without it from 0.28 to 0.30 on (by eye, medians of four scans).
-So a picture of this preset has 0.52 of these breaks, where its rate was set for 0.58. The step of
+counts from 0.43 to 0.48 on, and without it from 0.25 to 0.30 on (by eye, medians of four scans).
+So a picture of this preset has 0.56 of these breaks, where its rate was set for 0.58. The step of
 the drift and the rate of the events were never set together against both numbers, and no number
 was changed for this: whoever fits the preset has to do that. `NOT_CLAIMED` has a line for it.
-`plex_3mm_export` has the same drift and the same rate: 0.49 breaks a picture on 88 nominal scans
-of eleven eyes, 0.66 with a drift of 1.0 um and 0.94 without one, where the 79 scans on which it
+`plex_3mm_export` has the same drift and the same rate: 0.47 breaks a picture on 88 nominal scans
+of eleven eyes, 0.64 with a drift of 1.0 um and 0.85 without one, where the 79 scans on which it
 was fitted have 0.61. The labels are not concerned: where an A-scan was read is in the record of
 its scan and is not looked for in the picture.
 
@@ -8453,18 +8494,18 @@ under such a preset.
 
 **With the looks and the slabs of `plex_3mm_matched`.** An A-scan of that preset sees more looks
 of blood than one of `plex_3mm`, 12 in the place of 8. Measured with a script, one run each at a
-load of 2.4 to 3.2, a process for every line, on the field of 3 mm at the fovea of eye 12 with
-side trees (94,289 pieces on the fine grid, lumen in 35 depth cells), two nominal scans with all
-labels. The seconds are of the first scan and of the second, by the clock; the scene took 0.9 to
-1.1 s:
+load of 3.2 to 3.6, a process for every line, on the field of 3 mm at the fovea of eye 12 with
+side trees (99,590 pieces on the fine grid, lumen in 34 depth cells), two nominal scans with all
+labels. The seconds are of the first scan and of the second, by the clock; the scene took 1.0 to
+1.3 s:
 
 | Preset | A scan | What it could show | Its labels | Peak of the process |
 |---|---|---|---|---|
-| `plex_3mm_matched` | 3.8, 3.3 s | 2.5, 2.4 s | 14.4, 12.6 s | 633 MB |
-| the same with 8 looks | 3.6, 3.2 s | 2.5, 2.4 s | 12.7, 12.3 s | 638 MB |
-| `plex_3mm` | 2.4, 0.6 s | 0.0, 0.1 s | 7.1, 3.7 s | 607 MB |
+| `plex_3mm_matched` | 3.6, 3.4 s | 2.5, 2.4 s | 15.0, 12.3 s | 651 MB |
+| the same with 8 looks | 3.6, 3.5 s | 2.5, 2.5 s | 14.1, 12.8 s | 656 MB |
+| `plex_3mm` | 2.7, 0.6 s | 0.0, 0.1 s | 7.3, 3.8 s | 616 MB |
 
-So the looks cost two seconds at the most, and the slabs nothing that such a run shows. What the
+So the looks cost a second at the most, and the slabs nothing that such a run shows. What the
 labels and the second scan take more than under `plex_3mm` comes with the drift and the gaps: under
 a drift a scene keeps nothing of a scan.
 

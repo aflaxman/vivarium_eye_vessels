@@ -107,16 +107,19 @@ NAMING = {
 }
 # The shape of the motion with which the scans of the presets under the notice are
 # drawn stands in the file beside this one (``SHAPE_OF_THE_PRESETS``); this is the
-# randomiser's, with which those of the others are.
+# randomiser's, with which those of four others are.
 SHAPE_OF_THE_RANDOMISER = 1.0
 # What two of the others bring to the randomiser: the one the spread of its black, V, which
-# follows from that black, and that of its speckle, which was read on published pictures; the
-# other the spreads with which its scans lie as far apart as those on which it was fitted.
+# follows from that black, and the spread of its speckle, its least gain and the shape of its
+# motion, which were read on published pictures; the other the spreads with which its scans
+# lie as far apart as those on which it was fitted.
 ITS_BLACK = presets.PRESETS["plex_3mm_matched"].display.black
 BROUGHT_BY_AN_OTHER = {
     "plex_3mm_matched": {
         "black_shift_sd": float(f"{ITS_BLACK / 2.3263479:.3g}"),
         "speckle_sd": 0.233,
+        "display_gain_least": 0.85,
+        "motion_shape": 3.0,
     },
     "plex_3mm_export": {
         "signal_sd": 0.035,
@@ -1462,13 +1465,15 @@ def test_the_scans_of_a_data_set_are_drawn_with_the_shape_of_their_preset(
         assert set(scans["preset"]) == set(names)
         for _, row in scans.iterrows():
             under = row["preset"] in UNDER_THE_NOTICE
-            shape = SHAPE_OF_THE_PRESETS if under else SHAPE_OF_THE_RANDOMISER
+            of_an_other = BROUGHT_BY_AN_OTHER.get(row["preset"], {})
+            shape = of_an_other.get("motion_shape", SHAPE_OF_THE_RANDOMISER)
+            shape = SHAPE_OF_THE_PRESETS if under else shape
             other = SHAPE_OF_THE_RANDOMISER if under else SHAPE_OF_THE_PRESETS
             seed = int(row["seed"])
             assert row["motion"] == pytest.approx(motion_by_the_rule(seed, shape), rel=1e-12)
             assert row["motion"] != pytest.approx(motion_by_the_rule(seed, other), rel=1e-6)
             shapes.add(shape)
-    assert shapes == {SHAPE_OF_THE_PRESETS, SHAPE_OF_THE_RANDOMISER}
+    assert {SHAPE_OF_THE_PRESETS, SHAPE_OF_THE_RANDOMISER} <= shapes
 
 
 def test_a_shape_of_the_params_stands_in_the_place_of_that_of_a_preset(
@@ -1516,8 +1521,8 @@ def test_a_scan_is_drawn_with_the_shape_of_its_preset_or_with_the_randomisers(
     name: str,
 ) -> None:
     """A scan of a preset under the notice is drawn with the shape that the preset
-    brings, and a scan of another preset with the shape of the randomiser, which is
-    another number."""
+    brings, and a scan of another preset with the shape of the randomiser or with one that
+    it brings itself, which are other numbers."""
     device = presets.PRESETS[name]
     under = name in UNDER_THE_NOTICE
     assert presets_noncommercial.RANDOMISER == {"motion_shape": SHAPE_OF_THE_PRESETS}
@@ -1525,9 +1530,12 @@ def test_a_scan_is_drawn_with_the_shape_of_its_preset_or_with_the_randomisers(
     assert presets.RANDOMISER[name] == (
         presets_noncommercial.RANDOMISER if under else BROUGHT_BY_AN_OTHER.get(name, {})
     )
-    own = SHAPE_OF_THE_PRESETS if under else SHAPE_OF_THE_RANDOMISER
+    of_an_other = BROUGHT_BY_AN_OTHER.get(name, {}).get(
+        "motion_shape", SHAPE_OF_THE_RANDOMISER
+    )
+    own = SHAPE_OF_THE_PRESETS if under else of_an_other
     other = SHAPE_OF_THE_RANDOMISER if under else SHAPE_OF_THE_PRESETS
-    assert randomise.parameters(None, device)["motion_shape"] == own
+    assert randomise.parameters(None, device)["motion_shape"] == own != other
 
     for seed in (*range(30), 779, 2**64 + 5):
         for population, amount in (("healthy", 1.0), ("clinic", 1.0), ("clinic", 0.5)):
@@ -1556,8 +1564,6 @@ def test_the_scans_of_the_presets_under_the_notice_are_the_scans_that_they_were(
         for name in UNDER_THE_NOTICE:
             scan = randomise.draw(presets.PRESETS[name], seed, 1.0, "clinic")
             assert scan.motion == pytest.approx(motion, rel=1e-12), (name, seed)
-        (of_the_others,) = {
-            randomise.draw(presets.PRESETS[name], seed, 1.0, "clinic").motion
-            for name in THE_OTHERS
-        }
-        assert of_the_others != pytest.approx(motion, rel=1e-6)
+        for name in THE_OTHERS:
+            scan = randomise.draw(presets.PRESETS[name], seed, 1.0, "clinic")
+            assert scan.motion != pytest.approx(motion, rel=1e-6), (name, seed)

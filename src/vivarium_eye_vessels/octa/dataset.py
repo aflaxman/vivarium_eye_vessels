@@ -667,19 +667,19 @@ _BESIDE_PUBLISHED_PICTURES = (
     "not chosen beside the four published pictures. The scans were drawn as this command "
     "draws them, but without a blink, a shadow, a defocus or a tilt, and were resized as the "
     "printed pictures were; the eyes were picked so that the dark middle of their deep slab "
-    "would be as large as in those pictures, as about one eye in five has it. The readers "
-    "called 21 of 32 pictures of the model real and 16 of 32 published ones in the "
-    "superficial slab, and 20 and 16 of 32 in the deep one: they did not know which kind is "
-    "the real one. They told the two kinds apart all the same, as often under the wrong names "
-    "as under the right ones. Nominal scans, which all have one contrast and one grain, had "
-    "given the model away: of the deep slab 1 of 32 was called real. What sets a superficial "
-    "picture of the model apart, as these readers name it: larger vessels with uneven "
-    "outlines and a kink where a branch leaves; more branches of middle width; and a rim of "
-    "the dark middle that is broken and has straight sides. What sets a deep one apart: "
-    "vessels in short, kinked pieces without an order among neighbours; places where vessels "
-    "gather as compact knots in a ring close about the dark middle; a rim at which vessels "
-    "stop at full brightness; a grain of the dark middle that is as strong at its rim; and "
-    "smooth grey bands where a vessel above was taken out. This says nothing of fields away "
+    "would be as large as in those pictures, as about one eye in five has it. Of the "
+    "superficial slab the readers called 19 of 32 pictures of the model real and 20 of 32 "
+    "published ones: they did not know which kind is the real one, though they saw that there "
+    "are two. Of the deep slab they called 5 of 32 pictures of the model real and 31 of 32 "
+    "published ones; a test before, on nine other eyes, had given 20 and 16 of 32 there. "
+    "What sets a superficial picture of the model apart, as two of these readers name it who "
+    "parted the kinds without a miss: a fine net of one width and one brightness; branches of "
+    "middle width in arcs at even distances, two of one trunk of which can close a ring; and a "
+    "rim of the dark middle with straight sides and corners. What sets a deep one apart: "
+    "places where vessels gather that are too many and too alike, small stars with short "
+    "straight arms; a rim that is a smooth oval at which vessels stop at full brightness; one "
+    "brightness and one density from there to the corners; vessels in short, kinked pieces; "
+    "and a grain of the dark middle that is as strong at its rim. This says nothing of fields away "
     "from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
     "blind test"
 )
@@ -693,8 +693,8 @@ _BESIDE_EXPORTS = (
     f"that of the printed pictures by which `{_READ_UNDER}` was set. In the rows that the "
     f"section named below gives, the medians of pictures of `{_FITTED_UNDER}` are near those of "
     "the scans, but for some that are named there. The main one is that the superficial picture "
-    "is walled in: at equal length of line closed cells hold 15 % of its dark ground, where the "
-    "real scans have 7 %. That the others are near is what the numbers were fitted for, and "
+    "is walled in: at equal length of line closed cells hold 13 to 15 % of its dark ground, where "
+    "the real scans have 7 %. That the others are near is what the numbers were fitted for, and "
     "nothing is said of scans that were not in the fit, of another field or of another device. "
     "Readers who did not know which was which, AI vision models and not graders, eight for either "
     "slab, saw four scans of nine eyes each beside the four published pictures. The scans were "
@@ -711,9 +711,9 @@ _BESIDE_EXPORTS = (
 # The share of vessel pixels on networks with side trees, as the documents report it.
 _DENSITY_WITH_SIDE_TREES = (
     "On networks with side trees the share was larger still under `plex_3mm` and under "
-    f"`{_READ_UNDER}`, 0.391 and 0.397 in the superficial slab and 0.135 and 0.137 in the deep "
+    f"`{_READ_UNDER}`, 0.392 and 0.389 in the superficial slab and 0.138 and 0.137 in the deep "
     "one (`docs/validation.md`, section 7.10, which did not read the slab of the whole retina), "
-    f"and under `{_FITTED_UNDER}` it was 0.310, 0.423 and 0.075 in the three slabs ({_EXPORTS_READ} "
+    f"and under `{_FITTED_UNDER}` it was 0.303, 0.419 and 0.074 in the three slabs ({_EXPORTS_READ} "
     "says which of these are near the real ones)"
 )
 _SIDE_TREES_ARE = (
@@ -3188,11 +3188,7 @@ def _run(
             "number": numbers_of[name],
             "digest": digest(device),
             "replaced": replaced[name],
-            "randomise": {
-                place: value
-                for place, value in RANDOMISER[name].items()
-                if place not in sections["randomise"]
-            },
+            "randomise": _brought_by(name, sections["randomise"]),
             "slabs": list(of_slabs[name]),
             "policies": list(of_policies[name]),
             "forms": _plain(forms_of(device)),
@@ -5175,6 +5171,12 @@ def _expected_ids(settings: Mapping[str, Any], eye: int) -> list[str]:
     ]
 
 
+def _brought_by(name: str, given: Mapping[str, Any]) -> dict[str, Any]:
+    """What a preset brings to the randomiser of a run: its own numbers but for those that
+    the params of the run give (``given``, their section ``randomise``)."""
+    return {place: value for place, value in RANDOMISER[name].items() if place not in given}
+
+
 def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
     """The settings of the run of a data set that this package can close, with their
     digest. A :class:`DatasetError` names a directory that holds no data set, and a
@@ -5184,9 +5186,10 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
     pictures. A version names the code that ran only where the package runs as it
     was installed, so a data set of other code can record the version of this one: it
     is refused where its ``run.json`` names a preset that this package does not have or
-    does not hold of a preset what this code records of one, the number of the randomiser
-    that the preset brings and every form among it, and where it does not say whether the
-    run writes the truth in depth or whether the eyes that it grew have side trees."""
+    does not hold of a preset what this code records of one, what the preset brings to the
+    randomiser and every form among it, where it does not have the numbers of the randomiser
+    that this code draws scans with, and where it does not say whether the run writes the
+    truth in depth or whether the eyes that it grew have side trees."""
     recorded = _run_of(out)
     settings, digest = recorded["settings"], recorded["digest"]
     if settings.get("format_version") != FORMAT_VERSION:
@@ -5205,6 +5208,7 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
             "them, and holds for the version that made the pictures: close and check "
             "the data set with that version."
         )
+    given = settings["params"].get("randomise", {})
     for name, of_device in settings["presets"].items():
         if name not in PRESETS:
             raise DatasetError(
@@ -5215,14 +5219,26 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
             )
         lacking = [entry for entry in _OF_A_PRESET if entry not in of_device]
         unknown = [entry for entry in of_device if entry not in _OF_A_PRESET]
+        others = []
         if "forms" in of_device:
             of_run = of_device["forms"]
             lacking += [f"forms.{form}" for form in FORMS if form not in of_run]
             unknown += [f"forms.{form}" for form in of_run if form not in FORMS]
-        if lacking or unknown:
+        if "randomise" in of_device:
+            of_run, brings = of_device["randomise"], _plain(_brought_by(name, given))
+            lacking += [f"randomise.{at}" for at in brings if at not in of_run]
+            unknown += [f"randomise.{at}" for at in of_run if at not in brings]
+            others = [
+                f"randomise.{at}"
+                for at in brings
+                if at in of_run and of_run[at] != brings[at]
+            ]
+        if lacking or unknown or others:
             other = [f"lacks {_joined(lacking)}"] if lacking else []
             if unknown:
                 other.append(f"holds {_joined(unknown)}, which this code does not record")
+            if others:
+                other.append(f"has another number for {_joined(others)}")
             raise DatasetError(
                 f"{_RUN_FILE} of the data set in {out} does not hold of the preset "
                 f"{name!r} what this code records of every preset of a run: it "
@@ -5231,6 +5247,17 @@ def _settings_of(out: Path) -> tuple[dict[str, Any], str]:
                 "the code that ran only where the package runs as it was installed. "
                 "Close and check the data set with the code that made its scans."
             )
+    drawn_with = settings.get("randomise", {})
+    apart = [at for at in randomise.PARAMS if at not in drawn_with]
+    apart += [at for at in drawn_with if at not in randomise.PARAMS]
+    if apart:
+        raise DatasetError(
+            f"{_RUN_FILE} of the data set in {out} does not have the numbers of the "
+            f"randomiser that this code draws the settings of a scan with: {_joined(apart)} "
+            f"{'stands' if len(apart) == 1 else 'stand'} in one of the two alone. The data set "
+            "was begun by other code than this, which records the same version of the "
+            "package. Close and check the data set with the code that made its scans."
+        )
     of_truth = settings.get("truth")
     if not isinstance(of_truth, dict) or not isinstance(of_truth.get("written"), bool):
         raise DatasetError(
@@ -5854,7 +5881,7 @@ def _known_of_side_trees(closed: _Closed) -> list[str]:
     known = (
         f"{_IN_THE_REPOSITORY.capitalize()}, {_SIDE_TREES_KNOWN} says how a field with side "
         "trees is built, what its numbers rest on and what is not known of it. With the "
-        "numbers of the model the lines of its intermediate bed are thinner than those of "
+        "numbers of the model most lines of its intermediate bed are thinner than those of "
         "the superficial bed: that was chosen for the pictures and measured in no retina. A "
         "lumen that is thinner than the distance of the sample lines of the truth in depth "
         "can pass between them (`pieces_without_a_line` of `scenes.parquet` counts the "
@@ -5868,7 +5895,14 @@ def _known_of_side_trees(closed: _Closed) -> list[str]:
     for name, (said, read) in looked_at.items():
         if name in scanned:
             text = f"{said} ({_IN_THE_REPOSITORY}, {read} the numbers)."
-            replaced = closed.settings["presets"][name]["replaced"]
+            replaced = [
+                *closed.settings["presets"][name]["replaced"],
+                *(
+                    place
+                    for place in closed.settings["params"].get("randomise", {})
+                    if place in RANDOMISER[name]
+                ),
+            ]
             if replaced:
                 text += (
                     f" All of that is of `{name}` as the package holds it, and the params of this "
@@ -6781,6 +6815,28 @@ def _of_the_steps_of_a_drift(presets: Mapping[str, Mapping[str, Any]]) -> str:
     )
 
 
+def _of_the_least_gain(
+    name: str, of_device: Mapping[str, Any], settings: Mapping[str, Any]
+) -> str:
+    """What a README says of the least gain of the scans of a preset, where there is one: that
+    lower ones are mirrored at it, and how far apart the gains then lie, as the standard
+    deviation of their logarithm. A normal number with the spread s that is mirrored at b,
+    below its mean 0, is b + |z s - b|, whose spread is that of a folded normal number."""
+    numbers = {**settings["randomise"], **of_device["randomise"]}
+    least, spread = numbers["display_gain_least"], of_device["fields"]["display_gain_sd"]
+    if not least > 0.0 or not spread > 0.0:
+        return ""
+    at = -math.log(least)
+    mean = spread * math.sqrt(2.0 / math.pi) * math.exp(-0.5 * (at / spread) ** 2)
+    mean += at * math.erf(at / (spread * math.sqrt(2.0)))
+    left = math.sqrt(max(at * at + spread * spread - mean * mean, 0.0))
+    return (
+        f" No scan of it has a gain below {_shown(least)} times the nominal one "
+        "(`display_gain_least`), at which a lower one is mirrored: so the logarithms of the "
+        f"gains have a standard deviation of {left:.2f} at the amount 1."
+    )
+
+
 def _of_the_spreads_of_exports(name: str, of_device: Mapping[str, Any]) -> str:
     """What a README says of the spreads between scans that were tried until the scans of a
     preset lay about as far apart as the real scans on which it was fitted: those that the run
@@ -6810,7 +6866,7 @@ def _of_the_spreads_of_exports(name: str, of_device: Mapping[str, Any]) -> str:
             "apart was not read."
         )
     return (
-        f"{text}. In the median over 81 rows of that section their spread is 0.96 of the real "
+        f"{text}. In the median over 81 rows of that section their spread is 0.94 of the real "
         "one. That was aimed at, and it does not hold row by row."
     )
 
@@ -7196,12 +7252,14 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         if lie_apart:
             shown = ", ".join(f"`{at}` = {_shown(value)}" for at, value in lie_apart.items())
             text += (
-                " At the amount 1 its scans lie as far apart in "
-                f"{' and '.join(_LIE_APART_IN[at] for at in lie_apart)} as four published "
-                "pairs of pictures, each of which was held by itself against scans of this "
-                f"preset ({shown}). The pairs are of four articles, and how each was exported "
-                "is not known: scans that one clinic exports in one way lie closer together."
+                " How far its scans are drawn apart in "
+                f"{' and '.join(_LIE_APART_IN[at] for at in lie_apart)} at the amount 1 is how "
+                "far four published pairs of pictures lie apart, each of which was held by itself "
+                f"against scans of this preset ({shown}). The pairs are of four articles, and how "
+                "each was exported is not known: scans that one clinic exports in one way lie "
+                "closer together."
             )
+        text += _of_the_least_gain(name, of_device, settings)
         text += _of_the_spreads_of_exports(name, of_device)
         lines += _wrapped(text, "- ", "  ")
     lines += _of_vessels_without_side_trees(closed)
@@ -7220,8 +7278,9 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                     if any(one["randomise"] for one in settings["presets"].values())
                     else ""
                 )
-                + ". How far the scans of a preset lie apart in brightness is a number of the "
-                "preset (`display_gain_sd` under `presets.<name>.fields`)."
+                + ". How far the scans of a preset are drawn apart in brightness is a number of "
+                "the preset (`display_gain_sd` under `presets.<name>.fields`), and which gain "
+                "none of them is below one of the randomiser (`display_gain_least`)."
             ),
         ]
     lines += ["", "A preset of this data set does not claim", ""]

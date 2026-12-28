@@ -37,8 +37,8 @@ each comes from, in the form of the evidence of the presets: the kind of the num
 published, ``D`` derived, ``F`` fitted on real pictures or read from a data set, ``E`` a
 start value from an experiment, ``A`` assumed), and for an ``F`` entry its data set and its
 statistic. One spread is a number of the device: that of the display gain,
-``display_gain_sd`` of the preset. But for the spreads that ``plex_3mm_matched`` and
-``plex_3mm_export`` have of their own, none of these numbers was set for this chain, and the
+``display_gain_sd`` of the preset. But for what ``plex_3mm_matched`` and
+``plex_3mm_export`` bring of their own, none of these numbers was set for this chain, and the
 spread that they give to rendered pictures has not been held against the spread of real
 ones, but for those two presets (``docs/model.md``, 13.6). The spread of the speckle rests
 in part on pictures of ROSE-1 (Ma et al. 2021, doi:10.5281/zenodo.12775880), measured on all
@@ -48,12 +48,14 @@ until it is measured again on the 30 scans of the training folder.
 **What a preset brings.** A preset may bring a number of ``PARAMS`` of its own
 (``presets.RANDOMISER``, by the name of the preset): its scans are then drawn with that
 number in the place of the randomiser's, and ``parameters(params, preset)`` gives the
-numbers of a scan of a preset. Three presets bring the shape of the motion,
-``motion_shape``, and ``plex_3mm_matched`` the spread of the black, ``black_shift_sd``, so
-small that its black hardly ever falls below 0, and that of the speckle, ``speckle_sd``, as
-far as four published pairs of pictures lie apart. ``plex_3mm_export`` brings four spreads,
-of the signal, of the speckle, of the static noise and of the black, with which its scans
-lie about as far apart as the real scans on which it was fitted.
+numbers of a scan of a preset. Four presets bring the shape of the motion,
+``motion_shape``. ``plex_3mm_matched`` is one of them, whose scans move about as unequally as
+five published pictures did, and it brings three numbers more: the spread of the black,
+``black_shift_sd``, so small that its black hardly ever falls below 0; that of the speckle,
+``speckle_sd``, as far as four published pairs of pictures lie apart; and the least gain of
+the display, ``display_gain_least``, that of the darkest of these pairs. ``plex_3mm_export``
+brings four spreads, of the signal, of the speckle, of the static noise and of the black,
+with which its scans lie about as far apart as the real scans on which it was fitted.
 ``presets.RANDOMISER_EVIDENCE`` says where these numbers come from.
 
 **Streams.** ``STREAMS`` numbers the streams of random numbers of the whole instrument,
@@ -264,10 +266,12 @@ POPULATIONS = ("healthy", "clinic")
 # the share of scans with an artifact: one number for healthy eyes and a pair for the
 # clinic, for a field up to ``wide_field_mm`` and for a wider one. A range is the least
 # and the greatest value of a uniform number. The spread of the display gain is not
-# here: it is ``display_gain_sd`` of a preset.
+# here: it is ``display_gain_sd`` of a preset. Its least value is: a lower gain is mirrored
+# at it, on the logarithm.
 PARAMS: dict[str, Any] = {
     "signal_sd": 0.10,
     "signal_range": (-0.35, 0.20),
+    "display_gain_least": 0.0,
     "speckle_sd": 0.10,
     "background_sd": 0.15,
     "black_shift_sd": _BLACK_SHIFT_SD,
@@ -325,6 +329,10 @@ EVIDENCE: dict[str, str] = {
         "of Gao 2016 (+0.19) and the lower one below its bottom (-0.21); both are "
         "assumed."
     ),
+    "display_gain_least": (
+        "A: assumed: 0, with which no gain is mirrored. A preset with a wide spread of the "
+        "gain brings another."
+    ),
     "speckle_sd": (
         f"F: start value. Data: {_ROSE_ALL}; and {_AROMA}. Statistic: the grain of wide "
         "vessels (its coefficient of variation) between the pictures of a device, as "
@@ -375,8 +383,10 @@ EVIDENCE: dict[str, str] = {
     ),
 }
 
-# The numbers that are the share of something: between 0 and 1.
+# The numbers that are the share of something, and the least gain, which is a factor of the
+# nominal one: between 0 and 1.
 _SHARES = (
+    "display_gain_least",
     "defocus_rate_healthy",
     "defocus_rate_clinic",
     "defocus_strong_share",
@@ -404,9 +414,9 @@ def parameters(
     is raised, with a message that names the entry, for a name that ``PARAMS`` does not
     have (it would otherwise draw the scans of the defaults without a word), for a pair
     that is given as one number or with another length, for a value that is no finite
-    number, for a number that cannot be what its name says (a spread below 0, a rate or
-    a share outside 0 to 1, a range whose greatest value is below its least), and for
-    what is neither a preset nor None.
+    number, for a number that cannot be what its name says (a spread below 0, a rate, a
+    share or a least gain outside 0 to 1, a range whose greatest value is below its least),
+    and for what is neither a preset nor None.
     """
     if params is not None and not isinstance(params, Mapping):
         raise ValueError(
@@ -443,7 +453,10 @@ def _as_parameter(name: str, value: Any) -> float | tuple[float, float]:
             f"Parameter {name!r} of the randomiser takes {count}, like {default}; got "
             f"{value!r}."
         )
-    numbers = [float(entry) if _is_number(entry) else math.nan for entry in entries]
+    try:
+        numbers = [float(entry) if _is_number(entry) else math.nan for entry in entries]
+    except OverflowError:
+        numbers = [math.inf]
     least, most, limits = -math.inf, math.inf, "finite numbers"
     if name in _SHARES:
         least, most, limits = 0.0, 1.0, "numbers between 0 and 1"
@@ -524,7 +537,9 @@ def draw(
 
     - ``signal``: ``signal_sd`` z, cut to ``signal_range``, times ``amount``;
     - ``display_gain``, ``speckle``, ``background``: exp(sd z) to the power ``amount``,
-      with the ``display_gain_sd`` of the preset, ``speckle_sd`` and ``background_sd``;
+      with the ``display_gain_sd`` of the preset, ``speckle_sd`` and ``background_sd``; of a
+      gain below ``display_gain_least`` the logarithm is first mirrored at that of this
+      number;
     - ``black_shift``: ``black_shift_sd`` z times ``amount``;
     - ``defocus_um``: where u is below the rate of the population times ``amount``, a
       uniform number of ``defocus_range_um``, or of ``defocus_strong_range_um`` in the
@@ -594,6 +609,9 @@ def _settings(
     (signal,) = drawn["signal"]
     least, most = numbers["signal_range"]
     (black_shift,) = drawn["black_shift"]
+    gain = _mirrored(
+        drawn["display_gain"][0], preset.display_gain_sd, numbers["display_gain_least"]
+    )
     defocus, strong, defocus_place = drawn["defocus_um"]
     defocused = defocus < rate["defocus"] * amount
     defocus_range = (
@@ -610,7 +628,7 @@ def _settings(
     # adding 0.0 leaves a number as it is and makes the -0.0 that amount 0 gives 0.0
     return {
         "signal": amount * min(max(numbers["signal_sd"] * signal, least), most) + 0.0,
-        "display_gain": _factor(preset.display_gain_sd, drawn["display_gain"][0], amount),
+        "display_gain": _factor(preset.display_gain_sd, gain, amount),
         "black_shift": amount * numbers["black_shift_sd"] * black_shift + 0.0,
         "speckle": _factor(numbers["speckle_sd"], drawn["speckle"][0], amount),
         "background": _factor(numbers["background_sd"], drawn["background"][0], amount),
@@ -665,6 +683,15 @@ def _factor(sd: float, normal: float, amount: float) -> float:
         return math.exp(amount * sd * normal)
     except OverflowError:
         return math.inf
+
+
+def _mirrored(normal: float, sd: float, least: float) -> float:
+    """The normal number z of a factor exp(sd z), or, of a factor below ``least``, the one
+    with which its logarithm lies as far above that of ``least`` as it lay below it; with 0
+    every factor stays."""
+    if least <= 0.0 or sd * normal >= math.log(least):
+        return normal
+    return 2.0 * math.log(least) / sd - normal
 
 
 def _within(limits: tuple[float, float], uniform: float) -> float:

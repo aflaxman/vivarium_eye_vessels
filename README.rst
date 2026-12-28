@@ -193,7 +193,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (79
   parameters of the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (427 parameters of the beds: how they grow, where they
+  ``retinal_vasculature.capillaries`` (434 parameters of the beds: how they grow, where they
   meet the arterioles and venules, what a field draws of the node table, and the side trees, the
   crowns and the lines of the other kind of field). The growth of the eye reads neither; they take
   effect where ``vessel_network_observer.capillary_fields`` lists a field.
@@ -295,7 +295,7 @@ in the tissue of an eye), ``layers`` (the layers of the retina of one eye, the a
 its capillaries, where each bed lies and how much of it is asked for, and the depth of a drawn
 vessel), ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the pressures
 of a network), ``interchange`` (the files of a network and the rules that make a network of
-them), ``bed_params`` (the 427 parameters of the beds), ``wiring`` (what a field draws of the
+them), ``bed_params`` (the 434 parameters of the beds), ``wiring`` (what a field draws of the
 node table, and which beds the end of a tree feeds or drains), ``fields`` (what the beds read of
 an eye in one box), ``beds`` (the growth of one bed), ``side_trees`` (the side trees of the
 drawn vessels of an eye), ``crowns`` (the small venule trees by which a deep bed in lines
@@ -344,11 +344,13 @@ the deep slab. Readers that were AI vision models, not graders and not ophthalmo
 pictures side by side which are real, in the last tests of one scan each of nine eyes on which
 the numbers were not chosen, without a blink, a shadow, a defocus or a tilt. The eyes were
 picked so that the dark middle is as large in the deep slab as in those pictures, as about one
-eye in five has it. They called 21 of 32 pictures of the model real and 16 of 32 published ones
-in the superficial slab, and 20 and 16 of 32 in the deep one: they did not know which kind is
-the real one. They told the two kinds apart all the same, as often under the wrong names as
-under the right ones: by 0.70 and 0.77 on a scale on which readers who guess give about 0.35 and
-a sorting without a miss gives 1. No reader has seen other fields (`docs/validation.md
+eye in five has it. Of the superficial slab they called 19 of 32 pictures of the model real and
+20 of 32 published ones: they did not know which kind is the real one, though they told the two
+apart by 0.59 on a scale on which readers who guess give about 0.35 and a sorting without a miss
+gives 1. Of the deep slab they called 5 of 32 pictures of the model real and 31 of 32 published
+ones, and told them apart by 0.84. A test before, on nine other eyes, had given 20 and 16 of 32
+there; over the six tests of this deep bed readers took two in three of its pictures for
+simulated. No reader has seen other fields (`docs/validation.md
 <docs/validation.md>`__, section 7.9). That preset and ``plex_3mm`` were measured as they stand
 against 79 scans of a public set (sections 7.8 and 7.10 there). Printed pictures have a harder
 contrast than those that a device saves, and for the latter there is ``plex_3mm_export``: the
@@ -470,8 +472,8 @@ An eye that the command grows is scanned without a solved flow, so that every ve
 full signal, and ``--flow`` is for networks that are given. The data set says which of its
 scenes have a network with side trees, in the column ``side_trees`` of its scans and in its
 README, with what is known of such networks and of pictures of them. One eye (``octa_dataset
-scans --eyes 12``) took 169 seconds, 132 of them for its network, and 0.7 GB on a four-core
-machine that other jobs shared, and wrote 18.3 MB.
+scans --eyes 12``) took 190 seconds, 152 of them for its network, and 0.9 GB on a four-core
+machine that other jobs shared, and wrote 18.9 MB.
 
 `docs/model.md <docs/model.md>`__, section 13, describes the chain as far as it is built and
 what it assumes, and `docs/validation.md <docs/validation.md>`__, section 7, how it is tested.
@@ -690,7 +692,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5959
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 5989
 tests are skipped and the others pass. The
 17 tests that need the HRF data are skipped until it is in the cache: 14 need the expert masks
 and labels, which any command that shows real masks fetches, and 3 compare the analytic field

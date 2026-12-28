@@ -95,9 +95,9 @@
      intermediate bed goes up and down a little within its thickness
      (``BedFields.intermediate_depth_in_lines``). A number of the deep bed is the parameter
      ``deep_line_*``, and where there is none the ``line_*`` of the superficial one; one of
-     the intermediate bed is ``middle_line_*``, and else that of the deep bed. So whoever sets
-     a ``line_*`` sets it for three beds, but where a deeper one has a number of its own.
-     Farther than 1.5 mm from the fovea either deeper bed ends where less than
+     the intermediate bed is ``middle_line_*``, and else that of the deep bed. So whoever
+     sets a ``line_*`` sets it for three beds, but where a deeper one has a number of its
+     own. Farther than 1.5 mm from the fovea either deeper bed ends where less than
      ``least_length`` is asked of it, as a grown one does, and before that it thins out with
      what is asked: lines are left out where they would have to lie farther apart than
      ``line_between`` lets them. The lines of the deep bed begin farther out beside the fovea
@@ -106,9 +106,24 @@
      their lumens over 0.3 mm, and its ties are thinner (``deep_line_lumen_along``,
      ``deep_line_lumen_tie``), so that a line can be followed in a picture about as far as in
      published ones. A round gap between the lines of the deep bed is crossed by a fine
-     capillary (``deep_line_gap``, ``line_gap_lumen``). The lines of the intermediate bed are
-     thinner than those of the superficial one (``middle_line_lumen``), which was chosen for
-     the pictures
+     capillary (``deep_line_gap``, ``deep_line_gap_lumen``). Most lines of the intermediate
+     bed are thinner than those of the superficial one (``middle_line_lumen``,
+     ``deep_line_foot``), which was chosen for the pictures
+   - **The net of the superficial bed is filled between the branches.** A fine capillary
+     crosses every round gap there that is wide for the distance of the lines, or whose
+     radius is above 0.028 mm where as much is asked of the bed as at the fovea, and above
+     more where less is asked (``line_gap``, ``line_gap_most``, ``line_gap_lumen``). Where a
+     gap lies between branches alone it goes from one of them to another. So the bed holds
+     1.3 times what the layer model asks of it at the fovea and 1.4 to 1.7 times that farther
+     than 5 mm from it, where it held 0.9 to 1.3 times that before. Within 0.35
+     mm of the avascular zone only the widest are crossed (``line_gap_outside``,
+     ``line_gap_edge``). The ends of the drawn vessels run on farther into the net
+     (``side_tree_run_low``, ``side_tree_run_high``), and a line is thinner in the open and
+     not beside the zone (``line_lumen``, ``line_edge_lumen``, ``line_edge_lumen_mm``).
+     Without all this the net had black holes of 0.1 to 0.2 mm, which readers named first.
+     The numbers were chosen by eight new readers at a time, AI vision models, who said of
+     two versions of an eye which looks more like four published pictures
+     (``docs/validation.md``, 7.9)
    - **Crowns** (``retina/crowns.py``, new): small venule trees of the deep bed about the feet
      of the collecting venules, by which it drains. Their pieces are venules of the bed (role
      3) and belong to the pathway of their foot; no piece of a field with side trees has the
@@ -155,12 +170,12 @@
      (``ring_lumen`` is new). That line runs taut from one vessel to the next
      (``side_tree_rim_taut``), so that the dark middle has a corner at each, as that of
      published pictures of the superficial slab, and nearly straight sides
-   - **Parameters.** The beds have 427 (547 numbers), 103 of them ``side_tree_*``, 68
+   - **Parameters.** The beds have 434 (554 numbers), 103 of them ``side_tree_*``, 71
      ``line_*``, two of the lumens of the superficial bed in lines, which go up and down
-     from place to place (``superficial_patch_*``), 62 of the two deeper beds in lines
+     from place to place (``superficial_patch_*``), 66 of the two deeper beds in lines
      (``middle_*``, ``deep_line_*``, ``deep_edge_*``, ``deep_patch_*``, ``deep_rim_*``,
      ``deep_drain_*``, ``deep_sway_*``, ``deep_held_um``), 24 ``crown_*`` and
-     ``pathway_lumen``, the layers 79, and a model specification can set 674.
+     ``pathway_lumen``, the layers 79, and a model specification can set 681.
      ``tissue.STREAMS`` has 58 uses, twenty-one of them of side trees, crowns and lines
      (52040 to 52062); 52020 to 52024, 52041 and 52057 are not given out again. What the
      numbers of a rule may be one by one stands in a table (``retina/doors.py``). A
@@ -239,49 +254,50 @@
      the run left both bounds as they are. A noise zone without thickness goes to a slab by
      the depths at the place where no rule says which of two surfaces is the inner one (13.5)
    - **The truth in depth of a field with side trees** misses no thin vessel to speak of: of
-     the 142,000 to 191,000 pieces of a field of 3 mm at the fovea none or one is met by no
-     sample line, and 0.03 to 0.08 % of the voxels on the centre lines have no lumen (eleven
+     the 151,000 to 200,000 pieces of a field of 3 mm at the fovea none or one is met by no
+     sample line, and 0.03 to 0.07 % of the voxels on the centre lines have no lumen (eleven
      eyes; 13.7)
    - **What was read on the pictures**, outside the package (``docs/validation.md``, 7.9), by
      readers that were AI vision models. In the last two tests eight of them for either slab
      saw four scans of nine eyes on which the numbers were not chosen beside four published
      pictures, drawn as the package draws them but without a blink, a shadow, a defocus or a
      tilt; the eyes were picked so that their dark middle would be as large in the deep slab
-     as in those pictures, as about one eye in five has it. The readers called 21 of 32
-     pictures of the model real and 16 of 32 published ones in the superficial slab, and 20
-     and 16 of 32 in the deep one: they did not know which kind is the real one. They told the
-     two kinds apart all the same, as often under the wrong names as under the right ones.
-     Nominal scans, which all have one contrast and one grain, had given the model away: of
-     the deep slab 1 of 32 was called real, and 4 of 32 with the deep bed and the camera that
-     the package had before. Nine other readers marked how the finest vessels of a superficial
-     picture look to them, from 1, a web, to 7, small arteries and veins: 1.1 for beds without
-     side trees, 4.8 for a version with the same lines and trees as this one, and 5.1 for
-     published pictures. What still differs is listed there, with the numbers of the pictures.
-     No human grader has seen the pictures in a blind test. After the last two tests the lumens
-     of the two deeper beds were given their bounds, and what drains through a vessel was
-     mended: the same scans made again go with those that the readers saw by a correlation of
-     0.999 (superficial) and 0.992 (deep), and no reader has seen them
-   - **Beside the scans of a public set** (``docs/validation.md``, 7.10): the rows of 7.8 read
-     again on eight eyes with side trees, under ``plex_3mm`` and under ``plex_3mm_matched``,
-     with nothing fitted. Under the second the dark middle has the size of the real one (225 and
-     509 um in the two slabs for 233 and 528) and the net of the capillaries is as open; its
-     display is harder than that of these scans, with twice as many black pixels
-   - **The preset** ``plex_3mm_export``, the eighth, is ``plex_3mm_matched`` with its display,
-     its noise and its speckle fitted on scans as the device saves them, where that one was set
-     by pictures as articles print them. Thirty numbers of its camera were fitted together, on
-     eight eyes with side trees, to the medians of the 79 scans of ``docs/validation.md``, 7.8;
-     twelve of the eighteen forms are off; and its scans lie about as far apart as those 79 do,
-     for which it brings ``signal_sd``, ``speckle_sd``, ``background_sd`` and ``black_shift_sd``
-     to the randomiser. What is near the scans then and what is not, on the eyes of the fit and
-     on twelve others, stands row by row in 7.11 there. The main miss is that closed cells hold
-     twice as much of the dark ground of the superficial picture (0.15 for 0.07); half of the
-     large ones are shut by the last 0.08 mm of a small branch. Eight readers of either slab, AI
-     vision models, told its scans from published pictures without a miss; six took the
-     superficial ones of the model for the real ones (24 of 32 called real, 8 of 32 published
-     ones), and none the deep ones (0 and 32 of 32) (``docs/model.md``, 13.3;
-     ``docs/validation.md``, 7.11). ``octa_dataset`` takes ``plex_3mm_matched`` where it is not
-     told otherwise, and ``--presets plex_3mm_export`` gives this one. ``EVIDENCE`` has 96
-     entries for it and 693 in all, ``NOT_CLAIMED`` 29 lines
+     as in those pictures, as about one eye in five has it. Of the superficial slab the
+     readers called 19 of 32 pictures of the model real and 20 of 32 published ones: they did
+     not know which kind is the real one, though they saw that there are two. Of the deep
+     slab they called 5 of 32 pictures of the model real and 31 of 32 published ones. A test
+     before, on nine other eyes and with the net of the superficial bed not yet filled, had
+     given 21 and 16 of 32, and 20 and 16 in the deep slab. Nominal scans, which all have one
+     contrast and one grain, had given the model away: of the deep slab 1 of 32 was called
+     real, and 4 of 32 with the deep bed and the camera that the package had before. Nine
+     other readers marked how the finest vessels of a superficial picture look to them, from
+     1, a web, to 7, small arteries and veins: 1.1 for beds without side trees, 4.8 for a
+     version with the lines and trees of this one but for the filled net, and 5.1 for
+     published pictures. What still differs is listed there, with the numbers of the
+     pictures. No human grader has seen the pictures in a blind test
+   - **Beside the scans of a public set** (``docs/validation.md``, 7.10): the rows of 7.8
+     read again on eight eyes with side trees, under ``plex_3mm`` and under
+     ``plex_3mm_matched``, with nothing fitted. Under the second the dark middle has the size
+     of the real one (225 and 506 um in the two slabs for 233 and 528) and the net of the
+     capillaries is as open; its display is harder than that of these scans, with twice as
+     many black pixels
+   - **The preset** ``plex_3mm_export``, the eighth, is ``plex_3mm_matched`` with its
+     display, its noise and its speckle fitted on scans as the device saves them, where that
+     one was set by pictures as articles print them. Thirty numbers of its camera were fitted
+     together, on eight eyes with side trees, to the medians of the 79 scans of
+     ``docs/validation.md``, 7.8; twelve of the eighteen forms are off; and its scans lie
+     about as far apart as those 79 do, for which it brings ``signal_sd``, ``speckle_sd``,
+     ``background_sd`` and ``black_shift_sd`` to the randomiser. What is near the scans then
+     and what is not, on the eyes of the fit and on twelve others, stands row by row in 7.11
+     there. The main miss is that closed cells hold twice as much of the dark ground of the
+     superficial picture (0.13 to 0.15 for 0.07); half of the large ones are shut by the last
+     0.08 mm of a small branch. Eight readers of either slab, AI vision models, told its
+     scans from published pictures without a miss; six took the superficial ones of the model
+     for the real ones (24 of 32 called real, 8 of 32 published ones), and none the deep ones
+     (0 and 32 of 32) (``docs/model.md``, 13.3; ``docs/validation.md``, 7.11).
+     ``octa_dataset`` takes ``plex_3mm_matched`` where it is not told otherwise, and
+     ``--presets plex_3mm_export`` gives this one. ``EVIDENCE`` has 96 entries for it and 693
+     in all, ``NOT_CLAIMED`` 29 lines
    - **Mended in such a field**: a line stands on the wall at which it was
      cut, and what goes on from an end or ties a line is laid only where it
      crosses no piece that stands. The zone beside an artery that a grown
@@ -328,12 +344,23 @@
      a fine pixel of 2.5 um (13.5)
    - **The scans of that preset lie as far apart as the published pictures do.** Four articles
      show both pictures of one scan, and the settings of a scan were looked for with which the
-     model comes nearest to each of these pairs by itself. How far these lie apart is how far
-     the scans of the preset do: ``display_gain_sd`` is 0.377 for 0.063, and the preset brings
+     model comes nearest to each of these pairs by itself. How far these lie apart is what the
+     preset holds: ``display_gain_sd`` is 0.377 for 0.063, and the preset brings
      ``speckle_sd`` 0.233 to the randomiser for 0.10 (``presets.RANDOMISER``). It brings the
      spread of the black as well, which the package computes from the black of the preset so
      that it falls below 0, where a scan has no black pixel, in one scan of a hundred
      (``docs/model.md``, 13.6). The scans of the other presets are what they were
+   - **No drawn scan of that preset is far too dark, and they move less unequally.** A new
+     number of the randomiser, ``display_gain_least``, is the least gain of a scan: the
+     logarithm of a lower one is mirrored at it. The default is 0, which is none.
+     ``plex_3mm_matched`` brings 0.85, the least of the gains of the four pairs, where a third
+     of its scans had a lower one and nine in a hundred one below 0.6; their gains now lie 0.25
+     apart, for the 0.377 before the mirror. And it brings ``motion_shape`` 3 for the 1 of the
+     randomiser, by how far the rows of five published pictures lie aside of each other. So
+     every drawn scan of this preset, the default of ``octa_dataset``, is another one at every
+     ``amount`` above 0. A data set that was begun before that is not closed by this code: the
+     closing step asks a run for every number of the randomiser and for what each preset brings
+     to it
    - **One table of the forms** (``presets.FORMS``, with
      ``OFF_BY_DEFAULT`` and ``forms_of``), and one reading of displaced
      A-scans for the acquisition and the labels
@@ -358,7 +385,7 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 5959 tests, 2336 of them of the
+   - **Tests and documents.** 5989 tests, 2355 of them of the
      instrument and its measures. ``tests/test_retina_side_trees.py`` is
      written anew, ``tests/test_retina_lines.py``,
      ``tests/test_retina_crowns.py`` and ``tests/test_octa_forms.py`` are

@@ -127,6 +127,9 @@ THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
     tip_mm=0.09,
     tip_aside=2.0,
     gap=0.0,
+    gap_most=0.0,
+    gap_outside=0.0,
+    gap_edge=0.0,
     gap_bow=0.004,
     gap_lumen=0.6,
     gap_lumen_sd=0.25,
@@ -343,10 +346,10 @@ def direction(found: Lines, some: np.ndarray) -> tuple[float, float]:
 
 
 def test_the_numbers_of_the_tests_are_all_numbers_of_the_pattern() -> None:
-    """The record has the 68 numbers that are stated here, in their order: two of them whole
+    """The record has the 71 numbers that are stated here, in their order: two of them whole
     numbers, eight of them pairs. The defaults of a rule are of the same kinds."""
     names = [entry.name for entry in dataclasses.fields(lines.Rule)]
-    assert names == list(THE_NUMBERS_OF_THE_TESTS) and len(names) == 68
+    assert names == list(THE_NUMBERS_OF_THE_TESTS) and len(names) == 71
     assert dataclasses.asdict(numbers()) == THE_NUMBERS_OF_THE_TESTS
     kinds = {name: type(value) for name, value in THE_NUMBERS_OF_THE_TESTS.items()}
     assert [name for name, kind in kinds.items() if kind is int] == [
@@ -3202,18 +3205,19 @@ def test_gaps_that_wait_are_crossed_when_those_of_a_round_have_no_two_ends(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The gaps of a bed are asked in rounds, and one that lies near a wider one waits for it.
-    Where none of the gaps of a round has two ends the next round comes all the same: what a
-    box crosses does not hang on whether another gap lies far away in it."""
+    Where none of the gaps of a round has two ends, on what stands of the bed or on the
+    vessels, the next round comes all the same: what a box crosses does not hang on whether
+    another gap lies far away in it."""
     two_ends, rounds = lines._two_ends, []
 
     def none_at_first(*args: Any) -> np.ndarray:
         ends = two_ends(*args)
         rounds.append(len(ends))
-        return np.full_like(ends, -1) if len(rounds) == 1 else ends
+        return np.full_like(ends, -1) if len(rounds) <= 2 else ends
 
     monkeypatch.setattr(lines, "_two_ends", none_at_first)
     bed = bed_of_the_tissue(rule=numbers(**ACROSS))
-    assert len(rounds) > 2 and rounds[0] > 20
+    assert len(rounds) > 3 and rounds[0] == rounds[1] > 20
     assert bed.counts["across_gaps"] > 5
 
 
@@ -3252,6 +3256,206 @@ def test_the_gaps_that_are_wide_for_their_place_are_crossed() -> None:
     assert beyond[0.7, 0.7] < 0.05 * beyond[0.0, 0.7]
     assert beyond[0.8, 0.8] < 0.05 * beyond[0.0, 0.8]
     assert beyond[0.8, 0.7] > 5 * beyond[0.7, 0.7]
+
+
+def test_beside_a_crowd_of_vessels_a_gap_is_crossed_by_its_radius_alone() -> None:
+    """Where little is asked of the lines they lie far apart, and a share of their distance
+    leaves wide gaps. With a radius from which on every gap is crossed, 0.03 mm here, hardly a
+    place is farther than that from every vessel, where hundreds are without it, and where
+    much is asked, so that the share is the less, it changes nothing."""
+    banks = banks_of(LOW_ARTERY, HIGH_VEIN)
+
+    def far_places(bed: beds.Bed) -> int:
+        at = np.arange(0.2025, 0.6, 0.005)
+        x, y = (axis.ravel() for axis in np.meshgrid(at + 0.2, at, indexing="ij"))
+        return int((way_to_the_nearest(bed, banks, x, y) > 0.03 + 0.002).sum())
+
+    alone, with_a_radius = (
+        numbers(**ACROSS, gap_most=most, uneven=0.0) for most in (0.0, 0.03)
+    )
+    few = [laid(banks, rule, asked=9.0) for rule in (alone, with_a_radius)]
+    assert far_places(few[0]) > 400 and far_places(few[1]) < 0.05 * far_places(few[0])
+    assert few[1].counts["across_gaps"] > 2 * few[0].counts["across_gaps"]
+    # 0.7 of 1.19 / 30 mm is 0.028 mm, less than the radius
+    many = [laid(banks, rule, asked=30.0) for rule in (alone, with_a_radius)]
+    assert digest(many[0]) == digest(many[1]) and many[0].counts["across_gaps"] > 20
+
+
+def test_a_wide_gap_is_none_where_little_is_asked_of_the_whole_bed() -> None:
+    """``whole`` is what is asked of a bed with all that its branches bring. A gap wider than
+    ``gap_most`` stays open where its radius is no more than the share ``gap`` of the distance
+    at which lines alone would hold that. So with a whole that asks for much it is as without
+    one, with one that is no more than what is asked of the lines the share alone counts, and
+    in between a bed has few places farther than that share of the distance from every vessel,
+    and more places farther than ``gap_most`` than without a whole. The unevenness of the
+    distances is no part of it."""
+    banks = banks_of(LOW_ARTERY, HIGH_VEIN)
+    at = np.arange(0.2025, 0.6, 0.005)
+    x, y = (axis.ravel() for axis in np.meshgrid(at + 0.2, at, indexing="ij"))
+
+    def bed_of(most: float, whole: float | None, **given: Any) -> beds.Bed:
+        rule = numbers(**ACROSS, gap_most=most, **{"uneven": 0.0, **given})
+        told = {} if whole is None else {"whole": even(whole)}
+        return laid(banks, rule, asked=9.0, **told)
+
+    def beyond(bed: beds.Bed, radius: float) -> int:
+        return int((way_to_the_nearest(bed, banks, x, y) > radius + 0.002).sum())
+
+    none_told, much, no_more = (bed_of(0.03, whole) for whole in (None, 40.0, 9.0))
+    assert digest(much) == digest(none_told) != digest(no_more)
+    assert digest(no_more) == digest(bed_of(0.0, None))
+    # 0.7 of 1.19 / 17 mm is 0.049 mm
+    between = bed_of(0.03, 17.0)
+    assert beyond(no_more, 0.049) > 100 and beyond(between, 0.049) < 5
+    assert beyond(between, 0.03) > 10 * max(beyond(none_told, 0.03), 1)
+    counts = [bed.counts["across_gaps"] for bed in (none_told, between, no_more)]
+    assert counts == sorted(counts, reverse=True) and len(set(counts)) == 3
+    # just below the distance at which the share is as much as the radius nothing changes,
+    # though the distances of the lines go up and down by a fifth
+    uneven = [bed_of(0.03, whole, uneven=0.2) for whole in (None, 0.7 * 1.19 / 0.03 + 0.01)]
+    assert digest(uneven[0]) == digest(uneven[1])
+
+
+# A square of 0.12 mm that four thin branches close, by its sides.
+LEFT, RIGHT, LOW, HIGH = 0.90, 1.02, 0.30, 0.42
+
+
+def the_square(free: float = 0.0) -> lines.Banks:
+    """The branches that close the square. The one on its left is an artery that keeps a zone
+    of ``free`` mm to itself."""
+    left = Vessel(ARTERY, 0.005, (LEFT, LOW - 0.02), (LEFT, HIGH + 0.02), free=free)
+    low = Vessel(ARTERY, 0.005, (LEFT - 0.02, LOW), (RIGHT + 0.02, LOW))
+    high = Vessel(VEIN, 0.005, (LEFT - 0.02, HIGH), (RIGHT + 0.02, HIGH))
+    right = Vessel(VEIN, 0.005, (RIGHT, LOW - 0.02), (RIGHT, HIGH + 0.02))
+    return banks_of(left, low, high, right)
+
+
+def beyond_the_square(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """How far places lie outside the square, below 0 in it."""
+    return np.maximum(np.maximum(LEFT - x, x - RIGHT), np.maximum(LOW - y, y - HIGH))
+
+
+# In the square too little is asked for a line, and none comes near to it from outside.
+IN_THE_SQUARE: dict[str, Any] = dict(
+    stands=lambda x, y: np.abs(beyond_the_square(x, y) - 0.02) > 0.02,
+    length=lambda x, y: np.where(beyond_the_square(x, y) > 0.0, 30.0, 1.0),
+)
+
+
+def ends_in_the_square(bed: beds.Bed) -> np.ndarray:
+    """The nodes of a bed on its places at which a capillary ends that lies in the square."""
+    inside = beyond_the_square(bed.x, bed.y) < -0.002
+    a, b = bed.a, bed.b
+    feet = (inside[a] & bed.of_place[b]) | (inside[b] & bed.of_place[a])
+    on = np.unique(np.r_[a[feet], b[feet]])
+    return on[bed.of_place[on]]
+
+
+def test_a_gap_between_vessels_alone_is_crossed_from_one_of_them_to_another() -> None:
+    """Four branches close a square of 0.12 mm in which too little is asked for a line, and no
+    line comes nearer to them from outside than 0.04 mm. So no piece of the bed ends beside
+    that gap, and the capillary that crosses it stands on the branches themselves, on one
+    side and on the other; once what is left on its two sides is crossed as well hardly a
+    place in the square is far from every vessel."""
+    banks = the_square()
+    rules = (numbers(gap=0.0), numbers(**ACROSS, gap_most=0.03))
+    bare, crossed = (laid(banks, rule, **IN_THE_SQUARE) for rule in rules)
+    assert not bare.of_place.any()
+    assert not (beyond_the_square(bare.x, bare.y) < -0.002).any()
+    on = ends_in_the_square(crossed)
+    # one capillary goes from a vessel to that on the other side of the square
+    across = np.ptp(crossed.x[on]) > 0.11 or np.ptp(crossed.y[on]) > 0.11
+    assert (beyond_the_square(crossed.x, crossed.y) < -0.002).sum() > 10
+    assert len(on) >= 2 and across
+    at = np.arange(0.0025, 0.12, 0.005)
+    x, y = (axis.ravel() for axis in np.meshgrid(LEFT + at, LOW + at, indexing="ij"))
+    far = [way_to_the_nearest(bed, banks, x, y) for bed in (bare, crossed)]
+    assert (far[0] > 0.032).sum() > 100 and (far[1] > 0.032).sum() < 5
+
+
+def test_no_capillary_across_a_gap_ends_on_a_vessel_that_keeps_the_bed_away() -> None:
+    """Of the vessels about a gap on which nothing stands those are asked on which a line can
+    stand. Of the capillaries across the square one ends on the branch at its left; with a
+    zone of 0.04 mm about that branch, wider than the strip in which a line is cut before a
+    vessel, none does, though the middle of the gap lies outside the zone and capillaries
+    cross the square between the other branches."""
+    ends = {}
+    for free in (0.0, 0.04):
+        bed = laid(the_square(free), numbers(**ACROSS, gap_most=0.03), **IN_THE_SQUARE)
+        ends[free] = bed.x[ends_in_the_square(bed)]
+        assert len(ends[free]) >= 2, free
+    assert np.isclose(ends[0.0], LEFT).any() and not np.isclose(ends[0.04], LEFT).any()
+
+
+def test_a_capillary_across_a_gap_goes_from_a_line_to_a_bare_vessel(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Where a gap has no two ends among the nodes at which something of the bed ends, the
+    vessels are asked together with these. Here three branches on which nothing stands and
+    the lines on the right close a place of 0.12 by 0.16 mm: the first capillary across it
+    goes from a node of a line to a branch."""
+    left, right, low, high = 0.90, 1.02, 0.28, 0.44
+    banks = banks_of(
+        Vessel(ARTERY, 0.005, (left, low - 0.02), (left, high + 0.02)),
+        Vessel(ARTERY, 0.005, (left - 0.02, low), (right, low)),
+        Vessel(VEIN, 0.005, (left - 0.02, high), (right, high)),
+    )
+
+    def in_the_place(x: np.ndarray, y: np.ndarray, more: float = 0.0) -> np.ndarray:
+        beside = (x > left - more) & (x < right) & (y > low - more) & (y < high + more)
+        return np.asarray(beside)
+
+    given = dict(
+        stands=lambda x, y: in_the_place(x, y) | ~in_the_place(x, y, 0.04),
+        length=lambda x, y: np.where(in_the_place(x, y, 0.04), 1.0, 30.0),
+    )
+    monkeypatch.setattr(lines, "_ROUNDS_OF_GAPS", 1)
+    rules = (numbers(gap=0.0), numbers(**ACROSS, gap_most=0.03))
+    bare, bed = (laid(banks, rule, **given) for rule in rules)
+    known = set(zip(bare.x.tolist(), bare.y.tolist()))
+    new = [at not in known for at in zip(bed.x.tolist(), bed.y.tolist())]
+    own = np.array(new) & ~bed.of_place
+    a, b = bed.a, bed.b
+    joined = own[a] & own[b]
+    part = parts_of(len(bed.x), a[joined], b[joined])
+    (it,) = np.unique(part[own & in_the_place(bed.x, bed.y, -0.002)])
+    of_it = own & (part == it)
+    ends = np.r_[b[of_it[a] & ~own[b]], a[of_it[b] & ~own[a]]]
+    assert len(ends) == 2 and bed.of_place[ends].sum() == 1
+
+
+def test_near_the_inner_edge_every_gap_stays_open(tissue_bed: beds.Bed) -> None:
+    """With ``gap_outside`` no gap is crossed whose middle lies nearer to the inner edge than
+    that: a fine capillary comes no nearer than that less the radius of its gap, where without
+    it many do; farther out as many stand as before, but for those beside the border."""
+    rules = [numbers(**ACROSS, gap_outside=outside) for outside in (0.0, 0.2)]
+    crossed = [bed_of_the_tissue(rule=rule) for rule in rules]
+    known = len(tissue_bed.x)
+    outside = [outside_a_circle(bed.x[known:], bed.y[known:]) for bed in crossed]
+    widest = 0.7 * 1.19 / asked_there(*np.meshgrid(*[np.arange(0.0, 1.6, 0.05)] * 2)).min()
+    assert (outside[0] < 0.1).sum() > 20 and outside[1].min() > 0.2 - 2 * widest
+    assert (outside[1] < 0.15).sum() < 0.2 * (outside[0] < 0.15).sum()
+    beyond = [(one > 0.35).sum() for one in outside]
+    assert beyond[1] == pytest.approx(beyond[0], rel=0.1) and beyond[1] > 60
+
+
+def test_near_the_inner_edge_a_gap_of_some_width_is_crossed_where_the_rule_has_it() -> None:
+    """With a ``gap_edge`` a gap nearer to the inner edge than ``gap_outside`` is crossed as
+    well, but only where its radius is above it: fewer than half as many places there lie
+    farther than that from every vessel as with 0, and more of the narrower gaps stay open
+    than where no such border is."""
+    at = np.arange(0.1025, 1.5, 0.005)
+    x, y = (axis.ravel() for axis in np.meshgrid(at, at, indexing="ij"))
+    out, banks, wide, narrow = outside_a_circle(x, y), planted()[0], [], []
+    for given in (dict(gap_outside=0.2), dict(gap_outside=0.2, gap_edge=0.04), {}):
+        bed = bed_of_the_tissue(rule=numbers(**ACROSS, **given))
+        far = way_to_the_nearest(bed, banks, x, y)
+        # a gap that reaches over the inner edge is none
+        near = (out < 0.18) & (out > far + 0.005)
+        wide.append(int((near & (far > 0.042)).sum()))
+        narrow.append(int((near & (far > 0.036)).sum()))
+    assert wide[0] > 40 and wide[1] < 0.5 * wide[0]
+    assert narrow[0] > narrow[1] > narrow[2]
 
 
 def test_a_capillary_across_a_gap_ends_on_two_vessels_and_crosses_none(
@@ -3759,6 +3963,9 @@ OTHERWISE: dict[str, Any] = dict(
     tip_mm=0.03,
     tip_aside=0.0,
     gap=1.1,
+    gap_most=0.02,
+    gap_outside=0.15,
+    gap_edge=0.03,
     gap_bow=0.008,
     gap_lumen=0.8,
     gap_lumen_sd=0.1,
@@ -3783,10 +3990,11 @@ def test_every_number_of_the_pattern_acts() -> None:
     """Whatever number of the pattern is another one, one of two tiles of the planted tissue
     has another bed: no number is read by nothing. More lines are left out here, so that the
     longest of them is seen, the directions stray less at the inner edge, so that it is seen
-    over which distance they do, the gaps of the bed are crossed, and in half of the tissue no
-    bed lies below."""
+    over which distance they do, the gaps of the bed are crossed but for those near the inner
+    edge, and in half of the tissue no bed lies below."""
     assert list(OTHERWISE) == list(THE_NUMBERS_OF_THE_TESTS)
-    of_the_test = {**THE_NUMBERS_OF_THE_TESTS, "left_out": 0.2, "edge_calm": 0.5, "gap": 0.7}
+    others_here = dict(left_out=0.2, edge_calm=0.5, gap=0.7, gap_outside=0.3)
+    of_the_test = {**THE_NUMBERS_OF_THE_TESTS, **others_here}
     tiles: tuple[Box, ...] = ((0.0, 0.8, 0.0, 0.8), (0.0, 0.8, 0.8, 1.6))
 
     def below(x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -3904,6 +4112,7 @@ def test_numbers_of_the_pattern_that_do_not_go_together_are_refused() -> None:
     """Refused by the name of one of them: a distance between lines of less than two cells or
     of more than 48; one at the inner edge outside the two of the bed; a smoothing of the
     directions of more than 10,000 steps; lines that leave the plane more than once a cell; a
+    radius from which on every gap is crossed that would fill the bed without bound; a
     filter so narrow that it lets next to nothing through; and a line that keeps so closely
     to its direction that no filter answers it. The last number that is taken stands beside
     each, and a bed that is laid with it has lines."""
@@ -3921,6 +4130,8 @@ def test_numbers_of_the_pattern_that_do_not_go_together_are_refused() -> None:
     assert numbers(smooth=0.632).smooth == 0.632
     refused("dive_every", r"0 or at least one cell \('cell', 0.005 mm\)", dive_every=0.00499)
     assert numbers(dive_every=0.005).dive_every == 0.005
+    refused("gap_most", "0 or at least 0.01 mm", gap_most=0.00999)
+    assert numbers(gap_most=0.01).gap_most == 0.01
     refused("distance_sd", "from 0.01 to 5.0 as the width of a filter", distance_sd=0.0099)
     refused(
         "direction_sd_deg",
@@ -4123,6 +4334,10 @@ LAY_REFUSED: dict[str, tuple[dict[str, Any], str]] = {
     "a bed that thins by a number": (
         dict(thins=of_the_shape(0.5)),
         f"'thins' {A_TRUTH.format('thins')}; for .* the type float64",
+    ),
+    "a whole without end": (
+        dict(whole=of_the_shape(np.inf)),
+        f"'whole' {A_NUMBER.format('whole')}; for .* not finite",
     ),
     "a box of three": (dict(box=(0.0, 1.0, 0.0)), NO_BOX),
     "a box that is none": (dict(box=None), NO_BOX),

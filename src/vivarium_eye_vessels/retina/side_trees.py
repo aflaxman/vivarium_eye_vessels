@@ -269,8 +269,8 @@ class Rule:
     clear_short: float = 0.0195  # a shortest branch
     clear_long: float = 0.0506  # a longest one
     # --- the ends of drawn vessels
-    run_low: float = 0.253  # an end of 20 um goes on over at least so much
-    run_high: float = 0.497  # and at the most
+    run_low: float = 0.4  # an end of 20 um goes on over at least so much
+    run_high: float = 0.75  # and at the most
     aim_from: float = 2.2  # one that lies nearer to the middle of the centre turns to it
     aim_deg: float = 0.0  # by so much at the most
     aim_low: float = 0.55  # and goes on over at least this share of the way there

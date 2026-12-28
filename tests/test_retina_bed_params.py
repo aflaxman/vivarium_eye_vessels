@@ -257,8 +257,8 @@ THE_TABLE = """
     side_tree_fill_fan 0.16
     side_tree_clear_short 0.0195
     side_tree_clear_long 0.0506
-    side_tree_run_low 0.253
-    side_tree_run_high 0.497
+    side_tree_run_low 0.4
+    side_tree_run_high 0.75
     side_tree_aim_from 2.2
     side_tree_aim_deg 0.0
     side_tree_aim_low 0.55
@@ -347,18 +347,21 @@ THE_TABLE = """
     line_rung_aside 2.5
     line_tip_mm 0.09
     line_tip_aside 2.0
-    line_gap 0.0
+    line_gap 0.55
+    line_gap_most 0.028
+    line_gap_outside 0.35
+    line_gap_edge 0.055
     line_gap_bow 0.004
-    line_gap_lumen 0.52
+    line_gap_lumen 0.7
     line_gap_lumen_sd 0.25
     line_ease_rounds 30
     line_ease 0.2
     line_piece 0.0125
-    line_lumen 0.86
+    line_lumen 0.76
     line_foot 0.425
     line_foot_mm 0.074
-    line_edge_lumen 0.104
-    line_edge_lumen_mm 0.2
+    line_edge_lumen 0.25
+    line_edge_lumen_mm 0.5
     line_lumen_sd 0.085
     line_lumen_held 0.6 1.7
     line_lumen_along 0.14
@@ -404,6 +407,10 @@ THE_TABLE = """
     deep_line_left_out 0.05
     deep_line_left_out_most 0.0
     deep_line_gap 0.9
+    deep_line_gap_most 0.0
+    deep_line_gap_outside 0.0
+    deep_line_gap_edge 0.0
+    deep_line_gap_lumen 0.52
     deep_line_join_mm 0.0476
     deep_line_join_share 0.3
     deep_line_rung_mm 0.0
@@ -582,7 +589,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 427
+    assert len(defaults) == 434
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -675,7 +682,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     apart |= {"crown_venule", "pathway_lumen"}
     for rule, prefix, count in (
         (side_trees.Rule(), "side_tree_", 79),
-        (lines.Rule(), "line_", 68),
+        (lines.Rule(), "line_", 71),
         (drains.Rule(), "deep_drain_", 3),
         (crowns.Rule(), "crown_", 23),
     ):
@@ -690,7 +697,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     assert [
         n for n in part if n.startswith("superficial_")
     ] == OF_THE_SUPERFICIAL_BED_IN_LINES
-    assert len(part) == 1 + 18 + 6 + 79 + 68 + 2 + len(of_the_deeper_beds) + 23 + 2
+    assert len(part) == 1 + 18 + 6 + 79 + 71 + 2 + len(of_the_deeper_beds) + 23 + 2
 
 
 def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_again() -> None:

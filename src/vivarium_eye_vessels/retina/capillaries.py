@@ -1051,7 +1051,8 @@ def check_parameters(params: dict[str, Any] | None) -> None:
     longest piece of a stem that is no length (``stem_piece``): that is refused where the
     plan or the fields are made. Of a field with side trees the numbers of the stems are
     asked here as well. Numbers with which a bed in lines has no line are not refused: such
-    a field has the vessels that stand without them.
+    a field has the vessels that stand without them and, unless every line is left out or no
+    gap is to be crossed, fine capillaries from one of these to another.
     """
     _in_force(params)
 
@@ -2055,6 +2056,7 @@ def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
         outside=_outside_the_edge(build, _SUPERFICIAL),
         can_dive=_stands(build, _INTERMEDIATE),
         warp=of_box.warp_share,
+        whole=functools.partial(build.layers.bed_length, _SUPERFICIAL),
     )
     lengths = p["superficial_patch_lengths"]
     patch = _wave(build, "patch", lengths, _LUMENS_OF_THE_SUPERFICIAL_LINES)

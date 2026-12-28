@@ -2117,11 +2117,14 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         f"in the place of the randomiser's own: `motion_shape` = {MOTION_SHAPE} "
         "(`presets.triton_3mm.randomise` in `dataset.json`)." in sentences(forms)
     )
-    of_the_black, of_the_speckle = presets.RANDOMISER["plex_3mm_matched"].values()
+    of_the_black, of_the_speckle, least_gain, shape = presets.RANDOMISER[
+        "plex_3mm_matched"
+    ].values()
     assert (
-        "With the preset go 2 numbers of the randomiser, with which its scans were drawn in "
+        "With the preset go 4 numbers of the randomiser, with which its scans were drawn in "
         f"the place of the randomiser's own: `black_shift_sd` = {of_the_black:g}, "
-        f"`speckle_sd` = {of_the_speckle:g} (`presets.plex_3mm_matched.randomise` in "
+        f"`speckle_sd` = {of_the_speckle:g}, `display_gain_least` = {least_gain:g}, "
+        f"`motion_shape` = {shape:g} (`presets.plex_3mm_matched.randomise` in "
         "`dataset.json`)." in sentences(forms)
     )
     assert sentences(forms).count("With the preset goes a number of the randomiser") == 3
@@ -4730,10 +4733,17 @@ def test_a_readme_says_how_far_the_scans_of_a_preset_lie_apart_and_by_what(
 
     def apart(of_what: str, shown: str) -> str:
         return (
-            f"At the amount 1 its scans lie as far apart in {of_what} as four published pairs "
-            "of pictures, each of which was held by itself against scans of this preset "
-            f"({shown}). The pairs are of four articles, and how each was exported is not "
-            "known: scans that one clinic exports in one way lie closer together."
+            f"How far its scans are drawn apart in {of_what} at the amount 1 is how far four "
+            "published pairs of pictures lie apart, each of which was held by itself against "
+            f"scans of this preset ({shown}). The pairs are of four articles, and how each was "
+            "exported is not known: scans that one clinic exports in one way lie closer together."
+        )
+
+    def least_gain(least: str, spread: str) -> str:
+        return (
+            f"No scan of it has a gain below {least} times the nominal one "
+            "(`display_gain_least`), at which a lower one is mirrored: so the logarithms of the "
+            f"gains have a standard deviation of {spread} at the amount 1."
         )
 
     matched = "plex_3mm_matched"
@@ -4749,7 +4759,20 @@ def test_a_readme_says_how_far_the_scans_of_a_preset_lie_apart_and_by_what(
         "what a preset brings in the place of one stands under `presets.<name>.randomise`"
     )
     plain = said_of({})
-    assert plain.count("At the amount 1 its scans lie") == 1
+    assert plain.count("How far its scans are drawn apart in") == 1
+    # the least gain and how far apart it leaves the gains, for the preset that has one, and
+    # for both where the run gives another one; none where the run takes it away
+    rng, spread = np.random.default_rng(3), PRESETS[matched].display_gain_sd
+    for least, sd in (
+        (presets.RANDOMISER[matched]["display_gain_least"], spread),
+        (0.6, spread),
+    ):
+        of_the_gains = np.log(least) + np.abs(sd * rng.normal(size=400_000) - np.log(least))
+        params = {} if least > 0.6 else {"randomise": {"display_gain_least": least}}
+        said = said_of(params)
+        assert least_gain(f"{least:g}", f"{of_the_gains.std():.2f}") in said
+        assert said.count("No scan of it has a gain below") == (1 if least > 0.6 else 2)
+    assert "No scan of it has a gain" not in said_of({"randomise": {"display_gain_least": 0}})
     assert apart("brightness and speckle", f"{gain}, {speckle}") in plain
     assert of_another_black not in plain and brought not in plain
     of_a_black = {"presets": {matched: {"display": {"black": 0.0}}}}
@@ -4761,7 +4784,8 @@ def test_a_readme_says_how_far_the_scans_of_a_preset_lie_apart_and_by_what(
     )
     assert apart("brightness", gain) in said_of({"randomise": {"speckle_sd": 0.1}})
     neither = {"presets": {matched: {"display_gain_sd": 0.1}}}
-    assert "At the amount 1" not in said_of({**neither, "randomise": {"speckle_sd": 0.1}})
+    without = {**neither, "randomise": {"speckle_sd": 0.1}}
+    assert "How far its scans are drawn apart in" not in said_of(without)
 
 
 def test_a_line_on_the_cut_of_a_preset_is_of_the_bounds_that_it_has() -> None:
@@ -4944,6 +4968,25 @@ def as_other_code_left_it(
             "`forms.background_wide`, `forms.gaps`, `forms.drift_um`, `forms.drift_even` and "
             "`forms.drift_back`",
         ),
+        # code of before the preset brought what it brings to the randomiser
+        (
+            None,
+            {"randomise": {}},
+            "it lacks "
+            + joined([f"randomise.{at}" for at in presets.RANDOMISER["angiovue_3mm"]]),
+        ),
+        # and code that has it bring other numbers, and one that this does not have
+        (
+            None,
+            {
+                "randomise": {
+                    **dict.fromkeys(presets.RANDOMISER["angiovue_3mm"], 77.0),
+                    "haste": 1.0,
+                }
+            },
+            "it holds `randomise.haste`, which this code does not record and has another number "
+            "for " + joined([f"randomise.{at}" for at in presets.RANDOMISER["angiovue_3mm"]]),
+        ),
         # code with one form more than this has
         (
             None,
@@ -4971,8 +5014,8 @@ def test_a_data_set_of_other_code_under_the_same_version_is_not_closed(
     a data set of other code can record the version of this one. The closing step reads
     of every preset what the run recorded of it, the number of the randomiser that the
     preset brings and every form among it: a run.json that lacks such an entry, or holds
-    one that this code does not record, is refused by the name of the entry and of the
-    preset. Such a data set is neither closed nor checked nor given a scan, and is left
+    one that this code does not record or another number of the randomiser than the preset
+    brings, is refused by the name of the entry and of the preset. Such a data set is neither closed nor checked nor given a scan, and is left
     as it is, with its README."""
     (of_device,) = read_json(two_eyes / "run.json")["settings"]["presets"].values()
     assert list(of_device) == OF_A_PRESET
@@ -5002,6 +5045,37 @@ def test_a_data_set_of_other_code_under_the_same_version_is_not_closed(
     assert {
         name: held for name, held in files_of(as_it_was).items() if name.endswith(".md")
     } == {name: held for name, held in files_of(two_eyes).items() if name.endswith(".md")}
+
+
+@pytest.mark.parametrize("change", ["one number less", "one number more"])
+def test_a_data_set_whose_scans_another_randomiser_drew_is_not_closed(
+    two_eyes: Path, tmp_path: Path, change: str
+) -> None:
+    """The README and ``dataset.json`` give the evidence of the numbers with which the scans
+    were drawn. Of a run that has not the same numbers of the randomiser as this code that
+    evidence says nothing: the closing step and the check refuse it by the name of the number
+    and leave it as it is."""
+    out = a_copy(two_eyes, tmp_path)
+    settings = read_json(out / "run.json")["settings"]
+    if change == "one number less":
+        name = "display_gain_least"
+        assert settings["randomise"].pop(name) == 0.0
+    else:
+        name = "haste"
+        settings["randomise"][name] = 1.0
+    digest = hashlib.sha256(json.dumps(settings, sort_keys=True).encode("utf-8")).hexdigest()
+    as_written = json.dumps({"digest": digest, "settings": settings}, indent=1)
+    (out / "run.json").write_text(as_written + "\n", encoding="utf-8")
+    before = files_of(out)
+    said = re.escape(
+        "does not have the numbers of the randomiser that this code draws the settings of a "
+        f"scan with: `{name}` stands in one of the two alone. The data set was begun by other "
+        "code than this"
+    )
+    for step in (dataset.finish_dataset, dataset.check_dictionary):
+        with pytest.raises(DatasetError, match=f"run.json of the data set in .* {said}"):
+            step(out)
+    assert files_of(out) == before and "README.md" in before
 
 
 def test_a_data_set_with_a_preset_that_the_package_does_not_have_is_not_closed(
@@ -5322,8 +5396,9 @@ def test_the_command_hands_every_option_on_to_the_run(networks: Path, tmp_path: 
         "The settings of every scan were drawn by the randomiser, and the params of the run "
         "replaced `motion_shape` and `tails_sd` of its numbers: for these values there is "
         "no evidence. `randomise` in `dataset.json` has the numbers of the randomiser with "
-        "these in their place. How far the scans of a preset lie apart in brightness is a "
-        "number of the preset (`display_gain_sd` under `presets.<name>.fields`)." in readme
+        "these in their place. How far the scans of a preset are drawn apart in brightness is "
+        "a number of the preset (`display_gain_sd` under `presets.<name>.fields`), and which "
+        "gain none of them is below one of the randomiser (`display_gain_least`)." in readme
     )
 
     # the other run: networks of before the format, with their flow, labels as
@@ -6682,7 +6757,7 @@ IN_SCANS_AND_DESCRIPTIONS = (
 KNOWN_OF_SIDE_TREES = (
     "In the repository of the package, `docs/model.md`, section 12.15, says how a field with "
     "side trees is built, what its numbers rest on and what is not known of it. With the "
-    "numbers of the model the lines of its intermediate bed are thinner than those of the "
+    "numbers of the model most lines of its intermediate bed are thinner than those of the "
     "superficial bed: that was chosen for the pictures and measured in no retina. A lumen "
     "that is thinner than the distance of the sample lines of the truth in depth can pass "
     "between them (`pieces_without_a_line` of `scenes.parquet` counts the pieces that no "
@@ -6714,19 +6789,19 @@ BESIDE_PUBLISHED_PICTURES = (
     "not chosen beside the four published pictures. The scans were drawn as this command "
     "draws them, but without a blink, a shadow, a defocus or a tilt, and were resized as the "
     "printed pictures were; the eyes were picked so that the dark middle of their deep slab "
-    "would be as large as in those pictures, as about one eye in five has it. The readers "
-    "called 21 of 32 pictures of the model real and 16 of 32 published ones in the "
-    "superficial slab, and 20 and 16 of 32 in the deep one: they did not know which kind is "
-    "the real one. They told the two kinds apart all the same, as often under the wrong names "
-    "as under the right ones. Nominal scans, which all have one contrast and one grain, had "
-    "given the model away: of the deep slab 1 of 32 was called real. What sets a superficial "
-    "picture of the model apart, as these readers name it: larger vessels with uneven "
-    "outlines and a kink where a branch leaves; more branches of middle width; and a rim of "
-    "the dark middle that is broken and has straight sides. What sets a deep one apart: "
-    "vessels in short, kinked pieces without an order among neighbours; places where vessels "
-    "gather as compact knots in a ring close about the dark middle; a rim at which vessels "
-    "stop at full brightness; a grain of the dark middle that is as strong at its rim; and "
-    "smooth grey bands where a vessel above was taken out. This says nothing of fields away "
+    "would be as large as in those pictures, as about one eye in five has it. Of the "
+    "superficial slab the readers called 19 of 32 pictures of the model real and 20 of 32 "
+    "published ones: they did not know which kind is the real one, though they saw that there "
+    "are two. Of the deep slab they called 5 of 32 pictures of the model real and 31 of 32 "
+    "published ones; a test before, on nine other eyes, had given 20 and 16 of 32 there. "
+    "What sets a superficial picture of the model apart, as two of these readers name it who "
+    "parted the kinds without a miss: a fine net of one width and one brightness; branches of "
+    "middle width in arcs at even distances, two of one trunk of which can close a ring; and a "
+    "rim of the dark middle with straight sides and corners. What sets a deep one apart: "
+    "places where vessels gather that are too many and too alike, small stars with short "
+    "straight arms; a rim that is a smooth oval at which vessels stop at full brightness; one "
+    "brightness and one density from there to the corners; vessels in short, kinked pieces; "
+    "and a grain of the dark middle that is as strong at its rim. This says nothing of fields away "
     "from the fovea or of fields of 6 mm, and no human grader has seen such pictures in a "
     "blind test (in the repository of the package, `docs/validation.md`, section 7.9, has the "
     "pictures and the numbers)."
@@ -6742,8 +6817,8 @@ BESIDE_EXPORTS = (
     "that of the printed pictures by which `plex_3mm_matched` was set. In the rows that the "
     "section named below gives, the medians of pictures of `plex_3mm_export` are near those of "
     "the scans, but for some that are named there. The main one is that the superficial picture "
-    "is walled in: at equal length of line closed cells hold 15 % of its dark ground, where the "
-    "real scans have 7 %. That the others are near is what the numbers were fitted for, and "
+    "is walled in: at equal length of line closed cells hold 13 to 15 % of its dark ground, where "
+    "the real scans have 7 %. That the others are near is what the numbers were fitted for, and "
     "nothing is said of scans that were not in the fit, of another field or of another device. "
     "Readers who did not know which was which, AI vision models and not graders, eight for either "
     "slab, saw four scans of nine eyes each beside the four published pictures. The scans were "
@@ -6761,9 +6836,9 @@ BESIDE_EXPORTS = (
 # What it gives of the share of vessel pixels on networks with side trees.
 DENSITY_WITH_SIDE_TREES = (
     "On networks with side trees the share was larger still under `plex_3mm` and under "
-    "`plex_3mm_matched`, 0.391 and 0.397 in the superficial slab and 0.135 and 0.137 in the "
+    "`plex_3mm_matched`, 0.392 and 0.389 in the superficial slab and 0.138 and 0.137 in the "
     "deep one (`docs/validation.md`, section 7.10, which did not read the slab of the whole "
-    "retina), and under `plex_3mm_export` it was 0.310, 0.423 and 0.075 in the three slabs "
+    "retina), and under `plex_3mm_export` it was 0.303, 0.419 and 0.074 in the three slabs "
     "(`docs/validation.md`, section 7.11, says which of these are near the real ones)."
 )
 A_PIECE_OF_A_SIDE_TREE = (
@@ -6845,7 +6920,18 @@ def test_the_readme_names_a_section_on_side_trees_that_the_document_has() -> Non
     assert "**A field with side trees.**" in known
     assert "**Not built, and not known.**" in known
     assert "small arterioles and venules that leave the drawn vessels" in known
-    assert "Its lines are thinner than those of the superficial bed" in known
+    assert (
+        "Its lines have 0.80 capillary lumens in the open (`middle_line_lumen`) and, unlike "
+        "those of the superficial bed, hardly more at a vessel and no more at the inner edge."
+    ) in known
+    lumens = r"half of the length of its capillaries is wider than ([\d.]+) um"
+    of_both = (
+        r"Of the superficial and of the deep bed half of the length is wider than ([\d.]+)"
+    )
+    (of_the_intermediate,), (of_the_superficial,) = (
+        re.findall(words, known) for words in (lumens, of_both)
+    )
+    assert float(of_the_intermediate) < float(of_the_superficial)
     assert (
         "Both are chosen for the pictures, and neither is a measurement of the bed." in known
     )
@@ -6916,31 +7002,29 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
             "Of the eyes 0 to 199 the same traits foretold such a size for 44"
         ),
         (
-            "21 of 32 pictures of the model real and 16 of 32 published ones in the "
-            "superficial slab"
+            "Of the superficial slab the readers called 19 of 32 pictures of the model real and "
+            "20 of 32 published ones"
         ): (
-            "| superficial | scans as the package draws them | the nine of the tables | "
-            "21 of 32 | 16 of 32 |"
+            "| superficial | scans as the package draws them, the net filled | the nine of the "
+            "tables | 19 of 32 | 20 of 32 |"
         ),
-        ("and 20 and 16 of 32 in the deep one"): (
-            "| deep | scans as the package draws them | the nine of the tables | 20 of 32 "
+        (
+            "Of the deep slab they called 5 of 32 pictures of the model real and 31 of 32 "
+            "published ones"
+        ): (
+            "| deep | scans as the package draws them | the nine of the tables | 5 of 32 "
+            "| 31 of 32 |"
+        ),
+        ("a test before, on nine other eyes, had given 20 and 16 of 32 there"): (
+            "| deep | scans as the package draws them | the same nine (302 to 339) | 20 of 32 "
             "| 16 of 32 |"
         ),
         ("they did not know which kind is the real one"): (
-            "readers do not know which kind is the real one"
+            "readers do not know which kind of superficial picture is the real one"
         ),
-        ("told the two kinds apart all the same"): (
-            "They still see that there are two kinds."
-        ),
-        ("as often under the wrong names as under the right ones"): (
-            "of these six readers three had the names the wrong way round"
-        ),
-        (
-            "Nominal scans, which all have one contrast and one grain, had given the "
-            "model away"
-        ): ("four of their eight pictures share one contrast and one grain"),
-        ("of the deep slab 1 of 32 was called real"): (
-            "| deep | nominal scans | nine others | 1 of 32 |"
+        ("though they saw that there are two"): ("They still see that there are two kinds."),
+        ("as two of these readers name it who parted the kinds without a miss"): (
+            "The two who parted them without a miss wrote of the pictures of the model"
         ),
         ("This says nothing of fields away from the fovea"): (
             "nothing about fields away from the fovea"
@@ -6955,42 +7039,45 @@ def test_what_a_readme_says_of_pictures_of_side_trees_is_what_the_document_repor
     # what sets a picture apart: the signs of the document for either slab, in the order in
     # which it numbers them
     of_the_document = reported[reported.index("**What still differs**") :]
-    documents = of_the_document.split("*In the deep slab*:")
+    documents = of_the_document.split("*In the deep slab*")
     of_either = (
         {
-            ("larger vessels with uneven outlines and a kink where a branch leaves"): (
-                "1. the larger vessels (eight): in the pictures of the model they have uneven "
-                "outlines and a kink where a branch leaves"
+            ("a fine net of one width and one brightness"): (
+                "1. the fine net: strokes of one width and one white, equally dense everywhere"
             ),
-            ("more branches of middle width"): (
-                "2. branches of middle width (six): the model has more of them"
+            ("branches of middle width in arcs at even distances"): (
+                "2. the branches of middle width: too many, of one width and in arcs at even "
+                "distances"
             ),
-            ("a rim of the dark middle that is broken and has straight sides"): (
-                "4. the rim of the dark middle (seven): broken, with straight sides"
+            ("two of one trunk of which can close a ring"): (
+                "3. where branches meet: two of one trunk that bend towards each other and close "
+                "a ring"
+            ),
+            ("a rim of the dark middle with straight sides and corners"): (
+                "4. the rim of the dark middle: straight sides with corners"
             ),
         },
         {
-            ("vessels in short, kinked pieces without an order among neighbours"): (
-                "1. the single vessel (eight): short, kinked, often broken pieces of 0.05 to "
-                "0.15 mm whose directions have little to do with each other"
-            ),
             (
-                "places where vessels gather as compact knots in a ring close about the dark "
-                "middle"
+                "places where vessels gather that are too many and too alike, small stars with "
+                "short straight arms"
             ): (
-                "2. the places where vessels gather (eight): compact knots with short arms, "
-                "or smudges, that stand in a ring close about the dark middle"
+                "1. the places where vessels gather (eight): too many and too alike, small stars"
             ),
-            ("a rim at which vessels stop at full brightness"): (
-                "3. the rim of the dark middle (seven): vessels stop there at full brightness"
+            ("a rim that is a smooth oval at which vessels stop at full brightness"): (
+                "2. the rim of the dark middle (eight): one smooth oval at which vessels stop at "
+                "full brightness"
+            ),
+            ("one brightness and one density from there to the corners"): (
+                "3. evenness (eight): one brightness, one width and one density from the rim to "
+                "the corners"
+            ),
+            ("vessels in short, kinked pieces"): (
+                "4. the single vessel (six): short pieces of 0.05 to 0.17 mm with a kink every"
             ),
             ("a grain of the dark middle that is as strong at its rim"): (
-                "4. the grain of the dark middle (seven, four of them unsure of it): separate "
-                "fine dots that are as strong at the rim"
-            ),
-            ("smooth grey bands where a vessel above was taken out"): (
-                "5. what is left of the vessels above (eight): smooth grey bands without "
-                "grain"
+                "5. the grain of the dark middle (seven; the first sign for one, among the last "
+                "for the others): separate dots, as strong at the rim as in the middle"
             ),
         },
     )
@@ -7029,9 +7116,9 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
             "By the rule of 7.1 these rows are not near on the eyes of the fit."
         ),
         "the superficial picture is walled in": "**The superficial picture is walled in.**",
-        "closed cells hold 15 % of its dark ground, where the real scans have 7 %": (
-            "closed cells hold 0.151 of the dark ground of the superficial picture, for 0.073 in "
-            "the real scans"
+        "closed cells hold 13 to 15 % of its dark ground, where the real scans have 7 %": (
+            "13 to 15 % of its dark ground lies in closed cells, twice as much as in the real "
+            "scans"
         ),
         "That the others are near is what the numbers were fitted for": (
             "That the rows that were asked for are near is what they were fitted for."
@@ -7044,7 +7131,7 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
             "with sixteen new readers, AI vision models, eight for either slab"
         ),
         "saw four scans of nine eyes each beside the four published pictures": (
-            "Each saw four scans of the nine picked eyes"
+            "Each saw four scans of nine eyes picked in the same way (302 to 339)"
         ),
         "drawn as this command draws them, but without a blink, a shadow, a defocus or a tilt": (
             "drawn as the package draws them but without a blink, a shadow, a defocus or a tilt, "
@@ -7077,11 +7164,13 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
     }.items():
         assert in_the_readme in said, in_the_readme
         assert in_the_document in reported, in_the_document
-    # the two shares of the README are those of the table of that section, in per cent
-    ((of_the_fit, real),) = re.findall(
-        r"\(`closed_share`\) \| superficial \| ([\d.]+) \| [\d.]+ \| ([\d.]+) \|", reported
+    # the shares of the README are those of the table of that section, in per cent: of the
+    # eyes of the fit, of the twelve others and of the real scans
+    ((of_the_fit, of_others, real),) = re.findall(
+        r"\(`closed_share`\) \| superficial \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \|", reported
     )
-    assert f"hold {100 * float(of_the_fit):.0f} % of its dark ground" in said
+    of_the_model = (100 * float(of_the_fit), 100 * float(of_others))
+    assert "hold {:.0f} to {:.0f} % of its dark ground".format(*of_the_model) in said
     assert f"the real scans have {100 * float(real):.0f} %" in said
     # and what it gives of the share of vessel pixels is that of the two sections
     assert DENSITY_WITH_SIDE_TREES == f"{dataset._DENSITY_WITH_SIDE_TREES}."
@@ -7172,12 +7261,15 @@ def test_a_data_set_of_the_look_of_the_exports_says_what_it_was_fitted_on(
         "the amount 1 scans of eyes of the model with side trees lay about as far apart as 79 "
         "real scans of AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0) do "
         "(`docs/validation.md`, section 7.11). In the median over 81 rows of that section their "
-        "spread is 0.96 of the real one. That was aimed at, and it does not hold row by row."
+        "spread is 0.94 of the real one. That was aimed at, and it does not hold row by row."
         in forms
     )
     reported = said_in("validation.md", THE_EXPORTS_READ)
     assert "in the median over the 81 rows of the two single slabs" in reported
-    assert "It is 0.96 of it; nominal scans of the same eyes have 0.56." in reported
+    assert (
+        "It was 0.96 of it with the vessels of before, where nominal scans of the same eyes had "
+        "0.56, and is 0.94 of it now." in reported
+    )
     assert "`plex_3mm_matched` has `clusters` of the noise" in forms
     assert (
         "`plex_3mm_export` has `removal_loss` = 0.455; `removal_grey` = 0.0376 V; "
@@ -7252,7 +7344,7 @@ def test_a_readme_says_how_the_spreads_of_the_exports_were_set_and_which_a_run_r
         f"lay about as far apart as 79 real scans of {AROMA} do (`docs/validation.md`, section "
         "7.11)"
     )
-    how_near = "their spread is 0.96 of the real one"
+    how_near = "their spread is 0.94 of the real one"
     not_read = "how far its own scans lie apart was not read"
 
     plain = said_of({})

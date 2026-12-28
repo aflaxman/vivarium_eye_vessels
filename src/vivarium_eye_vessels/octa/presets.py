@@ -181,7 +181,9 @@ empty entry in both. ``plex_3mm_matched`` brings the spread of the black between
 small one, so that its black hardly ever falls below 0: it is computed from that black. It
 also brings the spread of the speckle, and has one of its own for the gain of a scan
 (``display_gain_sd``): both were read on four published pairs of pictures, which differ in
-brightness and in grain far more than scans of one clinic do. ``plex_3mm_export`` brings the
+brightness and in grain far more than scans of one clinic do. The least gain that it brings
+is that of the darkest of these pairs, and the shape of the motion that of five published
+pictures, which move less unequally than the randomiser has it. ``plex_3mm_export`` brings the
 spreads of the signal strength, of the speckle, of the static noise and of the black, all
 smaller than those of the randomiser, and has a spread of the gain of its own, smaller than
 that of ``plex_3mm_matched``. With them scans of the model lie about as far apart as the 79
@@ -535,7 +537,7 @@ class Preset:
     the static noise of the inner and of the outer depth zone, ``motion`` and
     ``display`` the two records of those names, and ``display_gain_sd`` the spread
     between scans of a gain before the display, as the standard deviation of its
-    logarithm.
+    logarithm, before a least gain of the randomiser mirrors the lower ones.
 
     Ten forms stand last, each off unless it is given. ``gaps`` says where a thin
     vessel shows no flow because no red cell passed in any of its looks (:class:`Gaps`;
@@ -2641,12 +2643,12 @@ _OF_THE_DRIFT = {
         "last search over the settings of the camera. The pictures were read as they stand, "
         "at 300 x 300 pixels, the size of a printed figure. Pictures of plex_3mm_matched come "
         "nearer to those numbers, but for the second, when they are sent through that size, "
-        "resized to 1,024, then to 333 and then to 300 pixels: 0.073 and 0.104, and 0.104, "
-        "0.146, 0.129, 0.121 and 0.123. As they are exported they give 0.112 and 0.095, and "
-        "0.150, 0.178, 0.159, 0.152 and 0.153 (16 nominal scans without an event, of four "
-        "eyes with side trees; without the drift such scans give 0.02 to 0.05). So across "
-        "the rows they lie farther aside than the published ones, by 0.002 to 0.024 pixels "
-        "in the one way and by 0.032 to 0.070 in the other. The fifth picture, that of Kawai "
+        "resized to 1,024, then to 333 and then to 300 pixels: 0.073 and 0.105, and 0.099, "
+        "0.144, 0.123, 0.110 and 0.115. As they are exported they give 0.110 and 0.095, and "
+        "0.143, 0.172, 0.153, 0.139 and 0.144 (16 nominal scans without an event, of four "
+        "eyes with side trees; without the drift such scans give 0.03 to 0.05). So across "
+        "the rows they lie within 0.019 pixels of the published ones in the one way, and "
+        "farther aside by 0.026 to 0.063 in the other. The fifth picture, that of Kawai "
         "et al. 2021, stands in its article at 234 x 234 pixels of 12.8 um, and its rows lie "
         "about three times as far aside in um: 0.16 and 0.18 of its pixels along them, and "
         "0.24, 0.30, 0.27, 0.25 and 0.23 across them. So scans differ in their drift, and "
@@ -2657,7 +2659,7 @@ _OF_THE_DRIFT = {
         "camera returned an evening over 0.28 B-scans, which evens nothing: the "
         "weights of that Gaussian are 0.9966 for a step and 0.0017 for the one before it and "
         "for the one after it, and by the measure of drift_um pictures with either number "
-        "are alike to 0.010 pixels."
+        "are alike to 0.005 pixels."
     ),
     "motion.drift_back": (
         "A: assumed, so that a drift does not lead ever further away over the lines of a "
@@ -2682,10 +2684,15 @@ _EXPORTED_APART = (
     "is the spread of what is published. Scans that one clinic exports in one way lie closer "
     "together."
 )
+# The standard deviation of the logarithm of a gain that is drawn with the spread 0.377 and
+# mirrored at 0.85: that of a normal number folded at ln 0.85.
+_WITH_THE_LEAST_GAIN = "0.25"
 _OF_THE_LOOKS = {
     "display_gain_sd": (
         "F: start value. How far the brightness of two scans lies apart, as the standard "
-        f"deviation of the logarithm of their gain. {_BY_THE_PAIRS_ONE_BY_ONE}The gains of the "
+        "deviation of the logarithm of their gain, before the least gain that the preset brings "
+        "to the randomiser mirrors the lower ones: with it the gains of drawn scans lie "
+        f"{_WITH_THE_LEAST_GAIN} apart. {_BY_THE_PAIRS_ONE_BY_ONE}The gains of the "
         "four pairs are 1.13, 0.85, 1.00 and 2.03 times the nominal one."
         f"{_EXPORTED_APART}"
     )
@@ -2697,8 +2704,8 @@ _UNDER_THE_DRIFT = {
     "motion.event_rate": (
         " Under the drift of this preset the line detector finds a good third of these breaks: on "
         "fields of 3 mm at the fovea with side trees (the eyes 11, 12, 2001 and 6001, 12 "
-        "nominal scans of each with 48 events in all) 0.52 breaks per picture along rows, "
-        "where the same events without the drift give 1.46 and the drift without them none. "
+        "nominal scans of each with 48 events in all) 0.56 breaks per picture along rows, "
+        "where the same events without the drift give 1.48 and the drift without them none. "
         "So the pictures of this preset have fewer breaks than those for which the rate was "
         "set."
     )
@@ -2841,15 +2848,15 @@ _BY_THE_SPREAD_OF_EXPORTS = (
     "Tried in three steps, together with the other spreads between scans of this preset, on "
     f"four drawn scans of each of eleven eyes of the model with side trees. Data: {_THE_EXPORTS}. "
     "Statistic: the robust standard deviation between scans of the rows of that section over "
-    "that between the real scans, 0.96 in the median over 81 rows, where nominal scans of the "
-    "eyes give 0.56."
+    "that between the real scans, 0.96 in the median over 81 rows with the vessels on which "
+    "they were tried, where nominal scans of the eyes gave 0.56, and 0.94 with those of now."
 )
 
 
 _BREAKS_ON_EXPORTS = (
     "Under the drift of this preset the line detector finds half of these breaks: on fields of 3 "
     "mm at the fovea with side trees (the eyes 11, 12, 2001 to 2008 and 6001, 8 nominal scans of "
-    "each) 0.49 breaks per superficial picture along rows, 0.66 with a drift of 1.0 um and 0.94 "
+    "each) 0.47 breaks per superficial picture along rows, 0.64 with a drift of 1.0 um and 0.85 "
     "without one, where the 79 scans have 0.61."
 )
 _CARRIED = f"Carried from {_MATCHED_FROM}."
@@ -2974,6 +2981,32 @@ RANDOMISER_EVIDENCE[_MATCHED]["speckle_sd"] = (
     f"the logarithm of its strength. {_BY_THE_PAIRS_ONE_BY_ONE}The speckles of the four pairs "
     f"are 1.06, 1.32, 0.84 and 0.80 times the nominal one.{_EXPORTED_APART}"
 )
+RANDOMISER[_MATCHED]["display_gain_least"] = 0.85
+RANDOMISER_EVIDENCE[_MATCHED]["display_gain_least"] = (
+    "F: start value. The least gain of the display of a scan over the nominal one; the "
+    f"logarithm of a lower one is mirrored at that of this number. {_BY_THE_PAIRS_ONE_BY_ONE}"
+    "The gains of the four pairs are 1.13, 0.85, 1.00 and 2.03 times the nominal one, and this "
+    "is the least of them. Without it a third of the scans had a lower one, and nine in a "
+    "hundred one below 0.6. In two scans with gains of 0.48 and 0.60 the axes of the "
+    "superficial vessels 30 to 45 um wide had a mean grey of 170 and 191; in the four published "
+    "superficial pictures it is 229 to 253. With it the logarithm of the gain has the mean of "
+    f"those of the four pairs, 0.17, and the standard deviation {_WITH_THE_LEAST_GAIN}."
+)
+RANDOMISER[_MATCHED]["motion_shape"] = 3.0
+RANDOMISER_EVIDENCE[_MATCHED]["motion_shape"] = (
+    "F: start value. The shape of the gamma number of mean 1 that says how much of the motion "
+    f"of the preset a scan has. Data: {_PUBLISHED}: {_NUMBERS_ALONE}. Statistic: how far the "
+    "rows of the superficial picture lie aside of each other, one and two rows apart, along "
+    "the rows and across them (line_wander of the measures), held against nominal scans of "
+    "eight eyes of the model with side trees that had 0 to 4 times the motion of the preset "
+    "and were put through the size of a printed figure: the five pictures have 0.68, 1.32, "
+    "0.70, 1.05 and 2.99 times that motion, 1.35 times in the mean. By maximum likelihood the "
+    "shape is 3.2 with a mean of their own and 2.5 with the mean 1; 3 lies between the two. "
+    "With the shape 1 of the randomiser one scan in twenty moved more than any of the five, and "
+    "with 3 one in 160. "
+    "The authors chose the pictures that they printed; how unequally the scans of a clinic "
+    "move is another number."
+)
 
 # ----------------------------------------------------------------------------
 # what a preset must not be taken to claim
@@ -3096,10 +3129,11 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that its likeness to those pictures says anything of others: its numbers were "
         "chosen for it, on nominal scans of eyes with side trees. Readers, AI vision models, "
-        "called 21 of 32 superficial and 20 of 32 deep scans of other such eyes real, and 16 "
-        "of 32 published pictures of either slab, and told the two kinds apart all the same; "
+        "called 19 of 32 superficial and 5 of 32 deep scans of other such eyes real, and 20 "
+        "and 31 of 32 published pictures of the two slabs, and told the two kinds apart; "
         "and they gave the finest vessels of pictures that differ from its own in the rim of "
-        "the dark middle and in the way of the larger vessels 4.8 on a scale from 1, a web, "
+        "the dark middle, in the way of the larger vessels and in how far the net between them "
+        "is filled 4.8 on a scale from 1, a web, "
         "to 7, small arteries and veins, where published pictures had 5.1 "
         "(docs/validation.md, section 7.9).",
         (_MATCHED,),
@@ -3115,7 +3149,7 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that either of its two single slabs shows one bed. In fields of 3 mm at the fovea "
         "of eleven eyes with side trees 77 to 88 % of the length of the intermediate bed is "
-        "in the superficial slab and 31 to 43 % in the deep one, and 16 to 19 % in both, "
+        "in the superficial slab and 30 to 42 % in the deep one, and 16 to 19 % in both, "
         "where a lumen lies on the border; of the deep bed 5 to 9 % is in the superficial "
         "slab, all of it about the fovea, and 95 to 98 % in the deep one (docs/model.md, "
         "section 13.10). The slabs all and retina hold all beds.",
@@ -3166,8 +3200,8 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "that the superficial picture of an eye with side trees is as open as a real one: at "
-        "equal length of line closed cells hold 15 % of its dark ground, where the 79 scans have "
-        "7 % and five published pictures 1 to 8 % (docs/validation.md, section 7.11).",
+        "equal length of line closed cells hold 13 to 15 % of its dark ground, where the 79 scans "
+        "have 7 % and five published pictures 1 to 8 % (docs/validation.md, section 7.11).",
         (_EXPORT,),
     ),
     (

@@ -610,9 +610,9 @@ PARAMS: dict[str, Any] = dict(
     side_tree_clear_short=0.0195,
     side_tree_clear_long=0.0506,
     # mm: the end of a drawn vessel of 20 um goes on over a length between these two; a wider
-    # one goes farther
-    side_tree_run_low=0.253,
-    side_tree_run_high=0.497,
+    # one goes farther. Chosen by readers, AI vision models (docs/validation.md, section 7.9)
+    side_tree_run_low=0.4,
+    side_tree_run_high=0.75,
     # mm: an end that is this near to the middle of the avascular zone turns towards it,
     side_tree_aim_from=2.2,
     # degrees: by so much at the most,
@@ -820,11 +820,23 @@ PARAMS: dict[str, Any] = dict(
     line_tip_aside=2.0,
     # share of the distance of the lines: a round gap between them whose radius is above this
     # is crossed by a fine capillary; 0: none is
-    line_gap=0.0,
+    line_gap=0.55,
+    # mm: and one whose radius is above this and above the same share of the distance that the
+    # lines would have if the branches brought nothing of what is asked: beside a crowd of
+    # branches they lie far apart. This length is the greater of the two where the layer model
+    # asks for 19.8 mm per mm^2 and more, as at the fovea; 0: the share alone counts. Readers,
+    # AI vision models, chose on fields at the fovea how many gaps are crossed, together with
+    # the lumen of a line (docs/validation.md, section 7.9)
+    line_gap_most=0.028,
+    # mm outside the edge of the avascular zone: nearer to it a gap stays open, for the dark
+    # between the lines about the zone belongs to its look,
+    line_gap_outside=0.35,
+    # mm: unless its radius is above this; 0: every one stays open there
+    line_gap_edge=0.055,
     # mm: standard deviation of the bow and of the swing of such a capillary
     line_gap_bow=0.004,
     # capillary lumens: such a capillary, and the standard deviation of the logarithm of that
-    line_gap_lumen=0.52,
+    line_gap_lumen=0.7,
     line_gap_lumen_sd=0.25,
     # rounds that draw a line towards the middle of its neighbours, and the share of that way
     # in a round
@@ -833,7 +845,7 @@ PARAMS: dict[str, Any] = dict(
     # mm: two pieces of a line that are together no longer than this become one
     line_piece=0.0125,
     # capillary lumens: a line in the open
-    line_lumen=0.86,
+    line_lumen=0.76,
     # relative: a line is wider by this where it stands on a vessel, and mm beyond the wall
     # over which that fades. Of the length of the fine lines that are 1.4 times as bright as
     # the mean and more, 0.27 to 0.31 hangs on a larger vessel in four published pictures and
@@ -841,9 +853,11 @@ PARAMS: dict[str, Any] = dict(
     # and fewer side trees, it was 0.25 on the eyes of before
     line_foot=0.425,
     line_foot_mm=0.074,
-    # relative: and by this at the edge of the avascular zone, and mm over which that fades
-    line_edge_lumen=0.104,
-    line_edge_lumen_mm=0.20,
+    # relative: and by this at the edge of the avascular zone, and mm over which that fades.
+    # Few branches lie there, and with lines that are as thin as in the open farther out a
+    # picture had dim patches beside the dark middle, which readers saw
+    line_edge_lumen=0.25,
+    line_edge_lumen_mm=0.5,
     # standard deviation of the logarithm of the factor by which the lumens of the lines stray
     line_lumen_sd=0.085,
     # mm along a line: the strands of a line, its stretches from junction to junction, share
@@ -885,9 +899,9 @@ PARAMS: dict[str, Any] = dict(
     middle_line_dive_every=0.0,
     # no fine capillary crosses a gap of this bed
     middle_line_gap=0.0,
-    # capillary lumens: a line of this bed in the open. Thinner than those of the superficial
-    # bed, so that the bed shows more faintly in a picture of the deep slab; it is no
-    # measurement of its capillaries
+    # capillary lumens: a line of this bed in the open. It is hardly wider at a vessel and no
+    # wider at the inner edge, so that most of the bed is thinner than the superficial one and
+    # shows more faintly in a picture of the deep slab; it is no measurement of its capillaries
     middle_line_lumen=0.80,
     # um: the bed goes up and down about its depth by this (standard deviation), so that a slab
     # that begins at the deep bed holds it here and there, as a second net behind the first
@@ -953,6 +967,13 @@ PARAMS: dict[str, Any] = dict(
     # share of the distance of the lines: from this radius on a gap is crossed by a fine
     # capillary
     deep_line_gap=0.9,
+    # mm: it is measured by that share alone, and as near to the inner edge as anywhere, and
+    # capillary lumens: its capillary is finer than one of the superficial bed. They stand here
+    # so that the two deeper beds do not take those of the superficial bed
+    deep_line_gap_most=0.0,
+    deep_line_gap_outside=0.0,
+    deep_line_gap_edge=0.0,
+    deep_line_gap_lumen=0.52,
     # mm: an end in the open goes on to a line ahead that is this near, with this chance; and
     # none is tied to what lies aside
     deep_line_join_mm=0.0476,

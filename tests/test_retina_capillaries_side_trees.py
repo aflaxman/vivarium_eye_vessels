@@ -715,7 +715,8 @@ def test_with_the_numbers_that_switch_them_off_five_rules_are_asked_nothing(
     (``line_edge_calm``, and ``deep_line_edge_calm`` of the two deeper ones), the corners that
     vessels make at their branches (``side_tree_pull_um``), the lumens that whole lines have in
     common (``line_lumen_along`` 0 and ``line_lumen_tie`` 1, and those of the deeper beds) and
-    the fine capillaries across gaps (``deep_line_gap``). With all of them so the little field
+    the fine capillaries across gaps (``line_gap`` and ``deep_line_gap``; a ``line_gap_most``
+    above 0 does nothing then). With all of them so the little field
     is built without a place being weighed as a bend, without a foot of a branch being looked
     for, without a line being followed through a junction and without a gap being looked for, no
     bed is told of a calm, and it is a network, another one than with the rules. Its courses
@@ -730,8 +731,9 @@ def test_with_the_numbers_that_switch_them_off_five_rules_are_asked_nothing(
         **dict.fromkeys(("line_edge_calm", "deep_line_edge_calm"), 0.0),
         **dict.fromkeys(("line_lumen_along", "deep_line_lumen_along"), 0.0),
         **dict.fromkeys(("line_lumen_tie", "deep_line_lumen_tie"), 1.0),
-        **dict.fromkeys(("side_tree_pull_um", "deep_line_gap"), 0.0),
+        **dict.fromkeys(("side_tree_pull_um", "line_gap", "deep_line_gap"), 0.0),
     }
+    assert capillaries.PARAMS["line_gap_most"] > 0.0
 
     def not_to_be_asked(*given: Any, **named: Any) -> None:
         raise AssertionError("a rule that is off was asked")
@@ -740,6 +742,7 @@ def test_with_the_numbers_that_switch_them_off_five_rules_are_asked_nothing(
     monkeypatch.setattr(side_trees, "_worth_leaving_at", not_to_be_asked)
     monkeypatch.setattr(capillaries, "_feet_of_branches", not_to_be_asked)
     monkeypatch.setattr(lines._Strands, "of", not_to_be_asked)
+    monkeypatch.setattr(lines, "_across_the_gaps", not_to_be_asked)
     monkeypatch.setattr(lines, "lay", noted(lines.lay, laid))
     plan = wiring.eye_plan(little.state, capillary_eye[1], {**LITTLE_PARAMS, **off})
     build = capillaries._built(little.state, capillary_eye[1], *LITTLE_FIELD, plan=plan)
@@ -1991,7 +1994,7 @@ def test_the_superficial_bed_is_laid_in_lines_on_the_vessels_of_the_box(
     for every arrival.
 
     The bed is told by functions of the place how much is asked of it, that length with the
-    side trees taken off; its depth, which is that of the layer model and is not lowered under
+    side trees taken off; how much the layer model asks of it as a whole; its depth, which is that of the layer model and is not lowered under
     the drawn vessels; that no line stands within 1.03 disc radii of the centre of the disc;
     how far outside its inner edge a place lies; where the intermediate bed stands, for which
     a line may leave the plane; and the share of the waviness."""
@@ -2088,6 +2091,10 @@ def test_the_superficial_bed_is_laid_in_lines_on_the_vessels_of_the_box(
     x0, x1, y0, y1 = of_box.padded_box
     x, y = np.meshgrid(np.linspace(x0, x1, 120), np.linspace(y0, y1, 110))
     assert np.array_equal(laid["length"](x, y), of_box.length(SUPERFICIAL, x, y))
+    as_a_whole = laid["whole"](x, y)
+    assert np.array_equal(as_a_whole, build.layers.bed_length(SUPERFICIAL, x, y))
+    assert (as_a_whole > laid["length"](x, y)).mean() > 0.8
+    assert [call["whole"] for call in little.asked["lay"][1:]] == [None, None]
     deep = laid["depth"](x, y)
     assert np.array_equal(deep, build.layers.bed_depth(SUPERFICIAL, x, y))
     assert (deep != of_box.depth(SUPERFICIAL, x, y)).any()
@@ -3469,23 +3476,23 @@ def test_a_wider_halo_saves_the_same_network_with_side_trees(
 # ``test_retina_capillaries.py``. To be measured again, and said to be, when a rule or a
 # number of a field with side trees or of the beds is meant to change.
 THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
-    "whole": "9f97c1fdab7763c8078eb3ff1a14923685191d5d21cabf6af96119d238d2e0e3",
-    "nodes": 42797,
-    "pieces_by_role": [1311, 301, 2058, 6876, 503, 168, 0, 27264, 224, 0, 1101, 5048],
-    "length_by_bed_mm": [13.1203737, 140.630971, 81.0169659, 132.669121, 63.4454423],
+    "whole": "74a86f168579f4cf88bb805f4e435850c07ea4ef33f839219a61bdac481641ba",
+    "nodes": 45369,
+    "pieces_by_role": [1311, 301, 2113, 6910, 503, 168, 0, 29948, 192, 0, 1123, 5093],
+    "length_by_bed_mm": [13.4221424, 165.486857, 79.7556404, 132.099179, 64.1364737],
     "radius_by_role_um": [
-        15.5528442,
-        6.08863985,
-        5.05569172,
-        4.04753193,
+        15.5378858,
+        6.09518735,
+        4.99596136,
+        4.055977,
         3.55632967,
         3.57444615,
         0.0,
-        3.21820187,
-        3.46210607,
+        3.07954455,
+        3.48783961,
         0.0,
-        3.22422025,
-        3.24743666,
+        3.22925049,
+        3.24358903,
     ],
 }
 # ``sampled`` of that field: two pieces of every role, the places of their nodes to a
@@ -3493,24 +3500,24 @@ THE_SMALL_FIELD_WITH_SIDE_TREES: dict[str, Any] = {
 PIECES_OF_THE_SMALL_FIELD_WITH_SIDE_TREES = """
 +0.7442350816 -1.5093503091 +0.0229031204 +0.7463024484 -1.4989527517 +0.0229031204 0.0169031203654 0 1 1
 +1.2861738753 -0.7202779730 +0.0207873762 +1.2773209633 -0.7224390291 +0.0206945030 0.0136372137265 0 1 1
-+0.5767991917 +0.4014776639 +0.0155183095 +0.5688091430 +0.4054156206 +0.0152154430 0.0078394492335 1 1 1
++0.5788440839 -1.2863220186 +0.0198649577 +0.5718195002 -1.2866175028 +0.0198352398 0.0063303260368 1 1 1
 +1.0733833390 -0.7687391978 +0.0186722632 +1.0659223144 -0.7653336046 +0.0185473428 0.0108700663579 1 1 1
-+0.4214851998 -1.4068136078 +0.0617692517 +0.4281457470 -1.4036752559 +0.0651516352 0.0034811997330 2 1 1
-+0.8139046793 -1.3557871118 +0.0622955627 +0.8166783698 -1.3488309494 +0.0580835806 0.0073881036498 2 1 1
-+0.4480147599 -0.8252758186 +0.1490290769 +0.4528067554 -0.8338316406 +0.1490757956 0.0044241987155 3 3 2
-+1.1805291608 +0.1369147329 +0.0295361885 +1.1809689972 +0.1451777547 +0.0283231472 0.0052544321317 3 1 2
++0.4327300015 -1.3804377422 +0.0578583439 +0.4391264298 -1.3834890920 +0.0631221837 0.0043434836660 2 1 1
++0.8205223034 -0.1193085799 +0.0480275907 +0.8277565608 -0.1168018052 +0.0482200773 0.0034811997330 2 1 1
++0.4380503860 -0.8987275296 +0.1479898743 +0.4386693923 -0.8882432024 +0.1470330981 0.0031042685360 3 3 2
++1.1771304055 +0.0683659287 +0.1557360439 +1.1854434442 +0.0712182302 +0.1563690768 0.0037117495897 3 3 2
 +0.5511332524 -1.2921230096 +0.0871709481 +0.5523143313 -1.2914631890 +0.0759385788 0.0042547996737 4 4 1
 +1.0359787267 -0.7472391029 +0.0528424484 +1.0368827265 -0.7462903759 +0.0644609732 0.0042547996737 4 4 1
 +0.7342502746 +0.5386113314 +0.0476673271 +0.7358151910 +0.5377251738 +0.0591417859 0.0033844997404 5 4 2
 +1.2740648536 +0.5949542254 +0.1326999638 +1.2749311616 +0.5932339534 +0.1203874768 0.0033844997404 5 4 2
-+0.4629249404 +0.6977662044 +0.1401795442 +0.4704906465 +0.6967545384 +0.1400281439 0.0022305713133 7 3 3
-+1.1672923822 -0.3134117394 +0.1568237827 +1.1727906950 -0.3229685023 +0.1568737602 0.0031466292542 7 3 3
--0.1610487463 +0.3187752412 +0.0098505358 -0.1527895876 +0.3233837026 +0.0097362456 0.0044460861498 8 1 3
-+0.1974992760 -0.2746791006 +0.0068313764 +0.2031560307 -0.2675014478 +0.0059310891 0.0040460539136 8 1 3
-+1.2725426489 -0.1827089664 +0.0100000000 +1.2838937804 -0.1789768490 +0.0100000000 0.0032669425617 10 0 3
-+1.5385069836 +0.1730241868 +0.0100000000 +1.5497111276 +0.1732842879 +0.0100000000 0.0031654690446 10 0 3
-+0.6317985142 -0.4087198290 +0.1035869641 +0.6318646201 -0.4098389023 +0.0914418973 0.0026891751569 11 4 3
-+1.2225318390 -0.8223431587 +0.1039478783 +1.2232451764 -0.8222861321 +0.1153515659 0.0031389400464 11 4 3
++0.4760121655 -0.7848341560 +0.0650958227 +0.4873919499 -0.7873755452 +0.0637622132 0.0028915659186 7 1 3
++1.1754112922 -0.6503857415 +0.1544975682 +1.1856786727 -0.6479307934 +0.1546582012 0.0029758746612 7 3 3
+-0.0294494060 +0.3795617148 +0.0115954138 -0.0199278654 +0.3839143858 +0.0137905801 0.0040494493842 8 1 3
++0.2362642048 +0.2800061608 +0.0064588652 +0.2446757441 +0.2750398005 +0.0063823329 0.0032377941590 8 1 3
++1.2466443087 +0.7109493807 +0.0100000000 +1.2575962511 +0.7105871576 +0.0100000000 0.0030245310365 10 0 3
++1.5369302940 -1.4058728609 +0.0199441330 +1.5507263931 -1.4017320942 +0.0199790017 0.0030590497421 10 0 3
++0.6544019138 +0.5741904502 +0.0682026793 +0.6544019138 +0.5741904502 +0.0800709330 0.0034324090760 11 4 3
++1.2242277665 +0.4530658185 +0.0987625879 +1.2242277665 +0.4530658185 +0.1103888513 0.0032190259632 11 4 3
 """
 
 

@@ -1897,7 +1897,8 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
     number is carried from it; the entries of the slab rule of the device say
     beside it what of that rule the preset has, and that of the rate of the events what the
     drift makes of them. To the randomiser the preset brings the spread of its black, which
-    follows from that black (``tests/test_octa_randomise.py``), and that of its speckle."""
+    follows from that black, that of its speckle, the least gain of its display and the shape
+    of its motion (``tests/test_octa_randomise.py``)."""
     matched, plex = PRESETS["plex_3mm_matched"], PRESETS["plex_3mm"]
     assert presets._SET_ANEW == MATCHED
     held, before = numbers_of(matched), numbers_of(plex)
@@ -1910,7 +1911,12 @@ def test_the_matched_preset_is_plex_3mm_with_the_numbers_of_four_searches() -> N
     }
     assert presets.terms("plex_3mm_matched") is None
     assert "plex_3mm_matched" not in NONCOMMERCIAL
-    assert list(presets.RANDOMISER["plex_3mm_matched"]) == ["black_shift_sd", "speckle_sd"]
+    assert list(presets.RANDOMISER["plex_3mm_matched"]) == [
+        "black_shift_sd",
+        "speckle_sd",
+        "display_gain_least",
+        "motion_shape",
+    ]
     assert presets.RANDOMISER["plex_3mm"] == presets.RANDOMISER["plex_6mm"] == {}
 
     entries = EVIDENCE["plex_3mm_matched"]
@@ -2411,9 +2417,10 @@ def test_the_noise_of_the_superficial_slab_is_set_by_the_course_of_its_dark_cent
     assert PRESETS["plex_3mm_matched"].noise[0].scale_per_um == 0.0
 
 
-def test_two_scans_of_the_matched_preset_lie_as_far_apart_as_the_published_pairs() -> None:
-    """The gain of a scan of ``plex_3mm_matched`` and its speckle have a spread that was read on
-    the four published pairs of pictures, each pair by itself. Either entry has the four
+def test_two_spreads_of_the_matched_preset_are_those_of_the_published_pairs() -> None:
+    """The gain of a scan of ``plex_3mm_matched`` and its speckle are drawn with a spread that
+    was read on the four published pairs of pictures, each pair by itself. (That of the gains
+    is smaller after the least gain; tests/test_octa_randomise.py holds it.) Either entry has the four
     factors, whose logarithms have the number as their standard deviation, names the pairs and
     their terms, and says that the pictures were exported in four articles. Under ``plex_3mm``,
     whose gain was read on scans of one clinic, two scans lie far closer together."""
@@ -2439,6 +2446,53 @@ def test_two_scans_of_the_matched_preset_lie_as_far_apart_as_the_published_pairs
     assert held["plex_3mm"] < 0.2 * held["plex_3mm_matched"]
 
 
+def test_what_the_matched_preset_says_of_readers_and_of_dark_scans_is_in_the_documents() -> (
+    None
+):
+    """What the preset must not be taken to claim names how often readers called its scans and
+    published pictures real, in either slab: the numbers of the last test of each in the table
+    of docs/validation.md, 7.9, which is of the package as it is. And the greys of two scans
+    that were too dark, beside those of the published pictures, which the entry of its least
+    gain has, stand in docs/model.md, 13.6."""
+    documents = {
+        name: " ".join((REPOSITORY / "docs" / name).read_text(encoding="utf-8").split())
+        for name in ("model.md", "validation.md")
+    }
+    (line,) = [
+        text
+        for text, holds_for in presets.NOT_CLAIMED
+        if holds_for == ("plex_3mm_matched",) and "Readers, AI vision models, called" in text
+    ]
+    said = re.search(
+        r"called (\d+) of 32 superficial and (\d+) of 32 deep scans of other such eyes real, and "
+        r"(\d+) and (\d+) of 32 published pictures of the two slabs",
+        line,
+    )
+    of_the_table = re.findall(
+        r"\| (superficial|deep) \| scans as the package draws them[^|]*\| the nine of the tables "
+        r"\| (\d+) of 32 \| (\d+) of 32 \|",
+        documents["validation.md"],
+    )
+    assert said and [slab for slab, *_ in of_the_table] == ["superficial", "deep"]
+    of_the_model, published = zip(*(called for _, *called in of_the_table))
+    assert said.groups() == (*of_the_model, *published)
+
+    entry = presets.RANDOMISER_EVIDENCE["plex_3mm_matched"]["display_gain_least"]
+    greys = re.search(
+        r"with gains of 0\.48 and 0\.60 the axes of the superficial vessels 30 to 45 um wide had "
+        r"a mean grey of (\d+) and (\d+); in the four published superficial pictures it is "
+        r"(\d+) to (\d+)\.",
+        entry,
+    )
+    assert greys
+    one, other, least, most = greys.groups()
+    assert (
+        f"with a mean of {one} and {other} on the axes of those of 30 to 45 um in two such "
+        f"scans, for {least} to {most} in the four published superficial pictures"
+        in documents["model.md"]
+    )
+
+
 def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() -> None:
     """The step of the drift was read on the published pictures that the search read, by the
     measure of the package for the lines of a picture, and its entry has what that measure
@@ -2446,10 +2500,10 @@ def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() 
     for the columns. It says of which four pictures the numbers are and what the fifth
     gives, at which size the pictures were read, and what pictures of the preset give at
     that size and as they are exported: nearer to the published numbers at that size but for
-    the second distance along the rows, and across the rows above them in either way, by how
-    much. The two other
-    numbers are assumed. The B-scans over which the steps are evened are 0, where a search had returned a number
-    that evens nothing. Of the share that is taken back the entry says that those
+    the second distance along the rows, and across the rows about them at that size and above
+    them as they are exported, by how much. The two other numbers are assumed. The B-scans
+    over which the steps are evened are 0, where a search had returned a number that evens
+    nothing. Of the share that is taken back the entry says that those
     distances hardly tell it from none: over five rows a walk of which a few hundredths
     are taken back at every row lies as far aside of the mean of its neighbours as one
     that is left alone, to a hundredth or two."""
@@ -2474,15 +2528,18 @@ def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() 
     assert nearer == [True, False, True, True, True, True, True]
     assert "come nearer to those numbers, but for the second, when" in statistic
     farther = re.search(
-        r"across the rows they lie farther aside than the published ones, by (0\.\d{3}) to "
-        r"(0\.\d{3}) pixels in the one way and by (0\.\d{3}) to (0\.\d{3}) in the other",
+        r"across the rows they lie within (0\.\d{3}) pixels of the published ones in the one "
+        r"way, and farther aside by (0\.\d{3}) to (0\.\d{3}) in the other",
         statistic,
     )
     assert farther
-    said = [float(number) for number in farther.groups()]
-    for made, of_it in ((at_that_size, said[:2]), (as_exported, said[2:])):
-        aside = [one - real for one, real in zip(made[2:], published[2:])]
-        assert [min(aside), max(aside)] == pytest.approx(of_it, abs=1e-9)
+    within, *by = [float(number) for number in farther.groups()]
+    of_either = [
+        [one - real for one, real in zip(made[2:], published[2:])]
+        for made in (at_that_size, as_exported)
+    ]
+    assert max(abs(aside) for aside in of_either[0]) == pytest.approx(within, abs=1e-9)
+    assert [min(of_either[1]), max(of_either[1])] == pytest.approx(by, abs=1e-9)
     # and docs/validation.md has a table of them, each row under its name
     validation = (REPOSITORY / "docs" / "validation.md").read_text(encoding="utf-8")
     table = re.findall(
@@ -2497,9 +2554,9 @@ def test_the_drift_of_the_matched_preset_was_read_on_the_rows_of_the_pictures() 
     assert of_the_table[of_the_figure] == at_that_size
     assert exports == "the preset, as it is exported"
     assert of_the_table[exports] == as_exported
-    assert "at rest" in at_rest and "without the drift such scans give 0.02 to 0.05" in step
+    assert "at rest" in at_rest and "without the drift such scans give 0.03 to 0.05" in step
     least, most = min(of_the_table[at_rest]), max(of_the_table[at_rest])
-    assert (round(least, 2), round(most, 2)) == (0.02, 0.05)
+    assert (round(least, 2), round(most, 2)) == (0.03, 0.05)
     assert "0.068 and 0.085 along the rows for k = 1 and 2, and 0.080," in statistic
     assert "across them for k = 1 to 5. The columns of the same pictures have" in statistic
     assert "size, resized to 1,024, then to 333 and then to 300 pixels: 0.0" in statistic
@@ -2806,10 +2863,15 @@ def test_what_is_said_of_the_preset_of_the_exports_follows_from_its_table() -> N
     single = [row for row in rows if row[1] != "whole retina" and row[2][4] > 0]
     quotients = {(name, slab): of[3] / of[4] for name, slab, of in single}
     assert len(single) == len(quotients) == 81
-    assert round(sorted(quotients.values())[40], 2) == 0.96
+    in_the_median = round(sorted(quotients.values())[40], 2)
+    assert in_the_median == 0.94
     for number in ("display_gain_sd", "speckle_sd"):
         entry = {**EVIDENCE[THE_EXPORT], **presets.RANDOMISER_EVIDENCE[THE_EXPORT]}[number]
-        assert "0.96 in the median over 81 rows" in entry, number
+        assert (
+            "0.96 in the median over 81 rows with the vessels on which they were tried, where "
+            "nominal scans of the eyes gave 0.56, and "
+            f"{in_the_median} with those of now" in entry
+        ), number
     validation = " ".join((REPOSITORY / "docs" / "validation.md").read_text("utf-8").split())
     said = validation[validation.index("### 7.11 A preset fitted") :]
     for name, words in (
@@ -2830,13 +2892,13 @@ def test_what_is_said_of_the_preset_of_the_exports_follows_from_its_table() -> N
     ]
     (line,) = [line for line, _ in NOT_CLAIMED if "closed cells hold" in line]
     shares = re.search(
-        r"hold (\d+) % of its dark ground, where the 79 scans have (\d+) % and five published "
-        r"pictures (\d+) to (\d+) %",
+        r"hold (\d+) to (\d+) % of its dark ground, where the 79 scans have (\d+) % and five "
+        r"published pictures (\d+) to (\d+) %",
         line,
     )
     assert shares
-    model, real, least, most = (int(share) for share in shares.groups())
-    assert model == round(100 * closed[0]) == round(100 * closed[1])
+    of_the_fit, of_others, real, least, most = (int(share) for share in shares.groups())
+    assert (of_the_fit, of_others) == (round(100 * closed[0]), round(100 * closed[1]))
     assert real == round(100 * closed[2])
     assert "The five published superficial pictures have 1, 2, 3, 4 and 8 %" in said
     assert (least, most) == (1, 8)
@@ -2850,11 +2912,19 @@ def test_what_is_said_of_the_preset_of_the_exports_follows_from_its_table() -> N
         if not math.isnan(spread) and not is_near(of_the_fit, real, spread)
     ]
     assert sorted(not_near) == [
-        ("closed_share", "superficial"),
         ("density", "whole retina"),
+        ("grey_mean_rel", "whole retina"),
         ("pair_correlation", "deep"),
         ("zone_black_share", "whole retina"),
     ]
+    assert "At the border, as in 7.8, is the mean grey of the whole retina over V" in said
+    # the closed cells are near on the eyes of the fit alone, by the spread of the real scans
+    assert is_near(closed[0], closed[2], closed[4]) and not is_near(
+        closed[1], closed[2], closed[4]
+    )
+    assert (
+        "0.128 of the dark ground for 0.073, are near by the wide spread of the real" in said
+    )
 
 
 def test_what_two_slabs_show_is_the_same_in_the_module_and_in_the_document() -> None:

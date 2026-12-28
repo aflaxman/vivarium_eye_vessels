@@ -1635,7 +1635,11 @@ def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
     that the randomiser can draw lies far below that on every preset, so no scan that is
     drawn is refused its plan. That motion is the one of the shape with which the scans
     of the preset are drawn: the shape that the preset brings, or the randomiser's."""
-    greatest_with = {MOTION_SHAPE: GREATEST_AT_THE_SHAPE, 1.0: (36.0, 37.0)}
+    greatest_with = {
+        MOTION_SHAPE: GREATEST_AT_THE_SHAPE,
+        1.0: (36.0, 37.0),
+        3.0: (14.0, 15.0),
+    }
     for device in PRESETS.values():
         shape = parameters(None, device)["motion_shape"]
         greatest = float(stats.gamma.ppf(1.0 - 2.0**-53, shape, scale=1.0 / shape))
@@ -2203,7 +2207,7 @@ def test_the_acquisition_takes_every_scan_that_the_randomiser_draws(name: str) -
     end of the range in which the randomiser draws it, by the spreads of the preset where it
     has its own: the greatest motion that it can draw, with a blink, far out of focus, under a
     deep shadow. So too for one whose signal, speckle, noise, tails, black and brightness lie
-    at the other ends. The plan of the motion of a scan is the plan of its seed at its motion
+    at the other ends, the brightness at the least gain where there is one. The plan of the motion of a scan is the plan of its seed at its motion
     and its blinks, and no A-scan is displaced beyond the reach that the beam of the scan
     leaves it."""
     device = PRESETS[name]
@@ -2229,7 +2233,7 @@ def test_the_acquisition_takes_every_scan_that_the_randomiser_draws(name: str) -
     )
     other_ends = Acquisition(
         signal=drawn_by["signal_range"][1],
-        display_gain=1.0 / furthest.display_gain,
+        display_gain=max(1.0 / furthest.display_gain, drawn_by["display_gain_least"]),
         speckle=1.0 / furthest.speckle,
         background=1.0 / furthest.background,
         black_shift=-furthest.black_shift,
@@ -2241,7 +2245,7 @@ def test_the_acquisition_takes_every_scan_that_the_randomiser_draws(name: str) -
     scans = [Acquisition(), furthest, other_ends]
     scans += [draw(device, seed, 1.0, "clinic") for seed in range(3, 6)]
     scans += [draw(device, seed, 0.5, "healthy") for seed in range(6, 8)]
-    assert all(scan.motion > 0 for scan in scans) and furthest.motion > 25.0
+    assert all(scan.motion > 0 for scan in scans) and furthest.motion > 14.0
 
     displaced, records = 0, []
     for seed, scan in enumerate(scans):

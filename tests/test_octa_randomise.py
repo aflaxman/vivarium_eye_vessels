@@ -12,10 +12,11 @@ hand.
 
 The rates, spreads and ranges of the settings stand here a second time as well
 (``NUMBERS``): a change of one is a change of two places. A preset may bring a number
-of them of its own: three bring the shape of the motion (``MOTION_SHAPE``),
-``plex_3mm_matched`` the spread of the black (``BLACK_SHIFT_SD``) and that of the speckle
-(``SPECKLE_SD``), and ``plex_3mm_export`` these two and those of the signal and of the
-background (``SIGNAL_SD``, ``BACKGROUND_SD``). The scans of a preset are drawn with its numbers, and the numbers of a
+of them of its own: four bring the shape of the motion (``MOTION_SHAPE``), among them
+``plex_3mm_matched``, which brings the spread of the black (``BLACK_SHIFT_SD``), that of the
+speckle (``SPECKLE_SD``) and a least gain (``DISPLAY_GAIN_LEAST``) as well, and
+``plex_3mm_export`` those two spreads and those of the signal and of the background
+(``SIGNAL_SD``, ``BACKGROUND_SD``). The scans of a preset are drawn with its numbers, and the numbers of a
 call stand in the place of both. What the three presets that carry a notice of their own
 bring, and the spread of their display gain, are read from the file beside the tests of
 that notice.
@@ -106,6 +107,7 @@ ARTIFACTS = {
 NUMBERS = {
     "signal_sd": 0.10,
     "signal_range": (-0.35, 0.20),
+    "display_gain_least": 0.0,
     "speckle_sd": 0.10,
     "background_sd": 0.15,
     "black_shift_sd": 0.01,
@@ -143,10 +145,13 @@ MOTION_SHAPE = {
     "angiovue_6mm_hd": 1.0,
     "plex_3mm": 1.0,
     "plex_6mm": 1.0,
-    "plex_3mm_matched": 1.0,
+    "plex_3mm_matched": 3.0,
     "plex_3mm_export": 1.0,
     **dict.fromkeys(under_notice.NAMES, under_notice.MOTION_SHAPE),
 }
+# The least gain of the display of a scan: a lower one is mirrored at it, on the logarithm.
+# One preset has one.
+DISPLAY_GAIN_LEAST = {**dict.fromkeys(NAMES, 0.0), "plex_3mm_matched": 0.85}
 # The spread of the black with which the scans of a preset are drawn, V: that of the
 # randomiser, but for the two presets that bring one: that with which the black of the one
 # falls below 0 in one scan of a hundred, to three digits, and that of the scans on which the
@@ -279,6 +284,8 @@ def scan_by_the_table(
     signal = SIGNAL_SD[device.name] * drawn["signal"]
     signal = float(np.clip(signal, *NUMBERS["signal_range"]))
     gain = math.exp(DISPLAY_GAIN_SD[device.name] * drawn["display_gain"])
+    least = DISPLAY_GAIN_LEAST[device.name]
+    gain = least**2 / gain if gain < least else gain
     speckle = math.exp(SPECKLE_SD[device.name] * drawn["speckle"])
     background = math.exp(BACKGROUND_SD[device.name] * drawn["background"])
     defocused, strong, defocus_place = drawn["defocus_um"]
@@ -798,6 +805,9 @@ def test_what_is_drawn_does_not_depend_on_the_preset() -> None:
             if DISPLAY_GAIN_SD[name]:
                 normal = math.log(scan.display_gain) / DISPLAY_GAIN_SD[name]
                 of_another = math.log(scans["plex_6mm"].display_gain) / 0.063
+                lowest = math.log(DISPLAY_GAIN_LEAST[name] or 1e-9) / DISPLAY_GAIN_SD[name]
+                if of_another < lowest:
+                    of_another = 2 * lowest - of_another
                 assert normal == pytest.approx(of_another, rel=1e-9)
 
 
@@ -1246,7 +1256,7 @@ def test_the_black_shift_and_the_tails_are_normal_numbers() -> None:
     assert values_of(scans, "tails").min() > 0
 
 
-@pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
+@pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm", "plex_3mm_matched"])
 def test_the_motion_is_a_gamma_number_of_mean_1(name: str) -> None:
     """With the shape that its preset brings, and with that of the randomiser for a
     preset that brings none."""
@@ -1261,10 +1271,12 @@ def test_the_motion_is_a_gamma_number_of_mean_1(name: str) -> None:
     # the square of its variance
     spread_of_the_variance = variance * math.sqrt((2 + 6 / shape) / count)
     assert abs(motion.var() - variance) <= 3 * spread_of_the_variance
-    # and the variance is not that of the other shape
-    (other,) = set(MOTION_SHAPE.values()) - {shape}
-    spread_with_the_other = (1 / other) * math.sqrt((2 + 6 / other) / count)
-    assert abs(motion.var() - 1 / other) > 3 * spread_with_the_other
+    # and the variance is not that of another shape
+    others = set(MOTION_SHAPE.values()) - {shape}
+    assert len(others) == 2
+    for other in others:
+        spread_with_the_other = (1 / other) * math.sqrt((2 + 6 / other) / count)
+        assert abs(motion.var() - 1 / other) > 3 * spread_with_the_other
     half = values_of(scans_of(name, "healthy", 0.5), "motion")
     assert half == pytest.approx(0.5 * motion, rel=1e-12)
 
@@ -1317,9 +1329,16 @@ def test_a_scan_of_planted_numbers_of_no_account_is_the_nominal_scan(
     plant: Planting,
 ) -> None:
     plant(motion=0.5)
-    # the median of a gamma number of mean 1: of the shape that three presets bring,
-    # and of the shape 1, which is an exponential number
-    by_hand = {under_notice.MOTION_SHAPE: under_notice.MEDIAN_AT_THE_SHAPE, 1.0: math.log(2)}
+    # the median of a gamma number of mean 1: of the shape that three presets bring, of the
+    # shape 1, which is an exponential number, and of the shape 3, the x with
+    # exp(-3x) (1 + 3x + 9x^2 / 2) = 1/2
+    by_hand = {
+        under_notice.MOTION_SHAPE: under_notice.MEDIAN_AT_THE_SHAPE,
+        1.0: math.log(2),
+        3.0: 0.8913534,
+    }
+    x = 3 * by_hand[3.0]
+    assert math.exp(-x) * (1 + x + x**2 / 2) == pytest.approx(0.5, abs=1e-6)
 
     for device in PRESETS.values():
         shape = MOTION_SHAPE[device.name]
@@ -1521,15 +1540,23 @@ def test_the_numbers_of_the_randomiser_are_those_of_the_table() -> None:
         assert PARAMS[name] == value, name
         assert type(PARAMS[name]) is type(value), name
     assert {name: PRESETS[name].display_gain_sd for name in NAMES} == DISPLAY_GAIN_SD
-    # what a preset brings is a number of the table: the shape of the motion, or the
-    # spreads of the black and of the speckle, or these and those of the signal and of the
-    # background
+    # what a preset brings is a number of the table: the shape of the motion; or that, the
+    # spreads of the black and of the speckle and the least gain; or these two spreads and
+    # those of the signal and of the background
     assert list(presets.RANDOMISER) == NAMES
-    spreads = {"black_shift_sd", "speckle_sd", "signal_sd", "background_sd"}
-    of_two = {"plex_3mm_matched": 2, "plex_3mm_export": 4}
+    of_two = {
+        "plex_3mm_matched": {
+            "motion_shape",
+            "black_shift_sd",
+            "speckle_sd",
+            "display_gain_least",
+        },
+        "plex_3mm_export": {"black_shift_sd", "speckle_sd", "signal_sd", "background_sd"},
+    }
     for name, brought in presets.RANDOMISER.items():
-        assert set(brought) <= {"motion_shape", *spreads}, name
-        assert len(brought) == of_two.get(name, "motion_shape" in brought)
+        of_the_notice = {"motion_shape"} if name in under_notice.NAMES else set()
+        assert set(brought) == of_two.get(name, of_the_notice), name
+        assert {**PARAMS, **brought}["display_gain_least"] == DISPLAY_GAIN_LEAST[name], name
         assert {**PARAMS, **brought}["signal_sd"] == SIGNAL_SD[name], name
         assert {**PARAMS, **brought}["background_sd"] == BACKGROUND_SD[name], name
         assert {**PARAMS, **brought}["motion_shape"] == MOTION_SHAPE[name], name
@@ -1551,6 +1578,7 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
             "speckle_sd": SPECKLE_SD[name],
             "signal_sd": SIGNAL_SD[name],
             "background_sd": BACKGROUND_SD[name],
+            "display_gain_least": DISPLAY_GAIN_LEAST[name],
         }
         assert of_the_preset == parameters({}, device) == parameters(preset=device)
         assert type(of_the_preset["motion_shape"]) is float
@@ -1566,6 +1594,7 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
             "speckle_sd": 0.3,
             "signal_sd": SIGNAL_SD[name],
             "background_sd": BACKGROUND_SD[name],
+            "display_gain_least": DISPLAY_GAIN_LEAST[name],
         }
         # a number of a call that leaves the others alone leaves them to the preset
         assert parameters({"speckle_sd": 0.3}, device) == {**of_the_preset, "speckle_sd": 0.3}
@@ -1579,6 +1608,107 @@ def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
     # what a call gives is checked whatever the preset brings
     with pytest.raises(ValueError, match="'motion_shape' .* shape of a gamma number"):
         parameters({"motion_shape": 0}, T3)
+
+
+def test_no_scan_of_the_matched_preset_is_darker_than_the_darkest_published_pair() -> None:
+    """The gain of a scan below the least one is mirrored at it, on the logarithm, and any
+    other stays as it was drawn; at half the amount the gain is the root of that. The mean of
+    the logarithm is then that of the gains of the four published pairs, which the entry of
+    evidence names, as it names the share of the scans that were darker. With the least gain
+    of the randomiser, 0, every gain stays, and one above 1 is refused: the nominal scan has
+    the gain 1."""
+    least = presets.RANDOMISER[M3.name]["display_gain_least"]
+    entry = presets.RANDOMISER_EVIDENCE[M3.name]["display_gain_least"]
+    of_the_pairs = [float(one) for one in re.findall(r"\b\d\.\d\d(?=,| and| times)", entry)][
+        :4
+    ]
+    assert of_the_pairs == [1.13, 0.85, 1.0, 2.03] and least == min(of_the_pairs)
+
+    as_drawn = [draw(M3, seed, params={"display_gain_least": 0}) for seed in range(SEEDS)]
+    before = values_of(tuple(as_drawn), "display_gain")
+    after = values_of(scans_of(M3.name, "healthy", 1.0), "display_gain")
+    lower = before < least
+    assert 0.29 < lower.mean() < 0.38 and "a third of the scans had a lower one" in entry
+    assert 0.07 < (before < 0.6).mean() < 0.11 and "nine in a hundred one below 0.6" in entry
+    assert after.min() >= least
+    assert (after[~lower] == before[~lower]).all()
+    assert after[lower] == pytest.approx(least**2 / before[lower], rel=1e-12)
+    half = values_of(scans_of(M3.name, "healthy", 0.5), "display_gain")
+    assert half == pytest.approx(np.sqrt(after), rel=1e-12)
+    mean = float(np.log(of_the_pairs).mean())
+    assert abs(np.log(after).mean() - mean) < 0.02 and f"{mean:.2f}" in entry
+    # so the gains of drawn scans lie closer together than the spread of the preset says, by
+    # the rule of a normal number that is folded at the logarithm of the least gain
+    at, spread = -math.log(least), M3.display_gain_sd
+    of_a_folded = stats.foldnorm.std(at / spread, scale=spread)
+    assert of_a_folded == pytest.approx(0.25, abs=0.005) and of_a_folded < 0.7 * spread
+    assert np.log(after).std() == pytest.approx(of_a_folded, abs=0.02)
+    assert np.log(before).std() == pytest.approx(spread, abs=0.03)
+    assert f"the standard deviation {of_a_folded:.2f}" in entry
+    of_the_spread = presets.EVIDENCE[M3.name]["display_gain_sd"]
+    assert f"the gains of drawn scans lie {of_a_folded:.2f} apart" in of_the_spread
+    # nothing else of the scan moves with it
+    for one, other in zip(as_drawn, scans_of(M3.name, "healthy", 1.0)):
+        assert dataclasses.replace(one, display_gain=other.display_gain) == other
+    # a device without a spread of the gain has the gain 1
+    assert draw(preset(M3.name, display_gain_sd=0.0), 5).display_gain == 1.0
+    with pytest.raises(ValueError, match="'display_gain_least' .* between 0 and 1"):
+        parameters({"display_gain_least": 1.2}, M3)
+
+
+@pytest.mark.parametrize(
+    "device, least", [(P3, 0.95), (PRESETS["plex_3mm_export"], 0.9), (M3, 0.6)]
+)
+def test_a_least_gain_that_a_call_gives_holds_for_every_preset(
+    device: Preset, least: float
+) -> None:
+    """The least gain is a number of the randomiser: one that a call gives stands in the
+    place of that of the preset, and holds the gains of any preset with a spread. A gain below
+    it is mirrored at it, on the logarithm."""
+    given = {"display_gain_least": least}
+    seeds = range(400)
+    held = np.array([draw(device, seed, params=given).display_gain for seed in seeds])
+    free = np.array(
+        [
+            draw(device, seed, params={"display_gain_least": 0.0}).display_gain
+            for seed in seeds
+        ]
+    )
+    lower = free < least
+    assert 5 < lower.sum() < 200 and held.min() >= least
+    assert held[lower] == pytest.approx(least**2 / free[lower], rel=1e-12)
+    assert (held[~lower] == free[~lower]).all()
+
+
+def test_the_motion_of_the_matched_preset_is_as_uneven_as_that_of_published_pictures() -> (
+    None
+):
+    """The entry of evidence names how much of the motion of the preset five published
+    pictures have, 1.35 times of it in the mean. The shape of a gamma number by maximum
+    likelihood on these five is 3.2 where its mean is free and 2.5 where it is 1, as that of
+    the randomiser is, and the preset has a whole number between the two. With the shape of the
+    randomiser one scan in twenty moved more than any of the five, and one in 160 does now."""
+    shape = presets.RANDOMISER[M3.name]["motion_shape"]
+    entry = presets.RANDOMISER_EVIDENCE[M3.name]["motion_shape"]
+    said = re.search(r"the five pictures have ([\d., and]+) times that motion", entry)
+    assert said
+    motion = np.array([float(one) for one in re.findall(r"\d\.\d\d", said.group(1))])
+    assert len(motion) == 5
+    with np.errstate(all="ignore"):
+        fitted = stats.gamma.fit(motion, floc=0)[0]
+        shapes = np.arange(1.0, 6.0, 0.01)
+        likely = [stats.gamma.logpdf(motion, one, scale=1 / one).sum() for one in shapes]
+        of_mean_1 = shapes[int(np.argmax(likely))]
+        beyond = stats.gamma.sf(motion.max(), NUMBERS["motion_shape"])
+        now = stats.gamma.sf(motion.max(), shape, scale=1 / shape)
+    assert f"{motion.mean():.2f} times in the mean" in entry
+    assert (
+        f"By maximum likelihood the shape is {fitted:.1f} with a mean of their own and "
+        f"{of_mean_1:.1f} with the mean 1" in entry
+    )
+    assert of_mean_1 < shape == round(shape) < fitted and shape == MOTION_SHAPE[M3.name]
+    assert beyond == pytest.approx(1 / 20, abs=0.002)
+    assert now == pytest.approx(1 / 160, rel=0.03) and "with 3 one in 160" in entry
 
 
 def test_the_black_of_the_matched_preset_hardly_ever_falls_below_0() -> None:
@@ -1674,6 +1804,15 @@ REFUSED_NUMBERS = [
     ({"defocus_strong_share": 2}, "'defocus_strong_share' .* between 0 and 1"),
     ({"tilt_rate_clinic": (0.1, 1.2)}, "'tilt_rate_clinic' .* between 0 and 1"),
     ({"defocus_rate_healthy": "rare"}, "'defocus_rate_healthy' .* between 0 and 1"),
+    # a least gain above the nominal one or below 0, and what is no number
+    ({"display_gain_least": 1.2}, "'display_gain_least' .* between 0 and 1; got 1.2"),
+    ({"display_gain_least": -0.1}, "'display_gain_least' .* between 0 and 1; got -0.1"),
+    ({"display_gain_least": math.nan}, "'display_gain_least' .* between 0 and 1; got nan"),
+    ({"display_gain_least": "0.85"}, "'display_gain_least' .* between 0 and 1; got '0.85'"),
+    ({"display_gain_least": True}, "'display_gain_least' .* between 0 and 1; got True"),
+    # a whole number that no float holds
+    ({"signal_sd": 10**400}, "'signal_sd' .* takes numbers of 0 or more; got 1000"),
+    ({"tilt_range": (0, 10**400)}, "'tilt_range' .* takes numbers of 0 or more"),
     # a range that runs backwards
     ({"tilt_range": (0.3, 0.05)}, "'tilt_range' .* is a range, its least value first"),
     ({"signal_range": (0.2, -0.35)}, "'signal_range' .* is a range"),
@@ -1700,6 +1839,7 @@ def test_parameters_refuses_what_the_randomiser_cannot_use(
 
 
 SHARES = [
+    "display_gain_least",
     "defocus_rate_healthy",
     "defocus_rate_clinic",
     "defocus_strong_share",
@@ -1713,9 +1853,11 @@ SHARES = [
 
 
 @pytest.mark.parametrize("name", SHARES)
-def test_a_rate_and_a_share_lie_between_0_and_1(name: str) -> None:
+def test_a_rate_a_share_and_a_least_gain_lie_between_0_and_1(name: str) -> None:
     assert sorted(SHARES) == sorted(
-        other for other in PARAMS if "_rate" in other or other.endswith("_share")
+        other
+        for other in PARAMS
+        if "_rate" in other or other.endswith("_share") or other.endswith("_least")
     )
     for outside in (-0.01, 1.01):
         value = (0.1, outside) if isinstance(PARAMS[name], tuple) else outside
@@ -1828,7 +1970,7 @@ def test_a_fitted_number_names_its_data_and_its_statistic() -> None:
             if entry[0] == "E":
                 assert "Data: AROMA (" in entry and "Statistic: " in entry, (name, entry)
             assert entry == entry.strip() and "  " not in entry and "{" not in entry, name
-        if "motion_shape" in of_the_preset:
+        if name in under_notice.NAMES:
             entry = of_the_preset["motion_shape"]
             assert entry.startswith("F: Data: ") and "Statistic: " in entry, (name, entry)
             # the number that a preset brings is not what the two numbers of its

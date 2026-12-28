@@ -732,7 +732,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
         for name, value in bed_params.PARAMS.items()
         if name not in RULES
     }
-    assert len(others) == 421 and {"stems", "side_trees"} < set(others)
+    assert len(others) == 428 and {"stems", "side_trees"} < set(others)
     unmoved = wiring.drawn_table(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -2546,7 +2546,7 @@ def test_every_parameter_of_the_rule_under_side_trees_moves_the_table(
         for name, value in bed_params.PARAMS.items()
         if name not in OTHER_VESSELS and name != "stems"
     }
-    assert len(others) == 404 and {"keep_um", "keep_radii", "side_trees"} < set(others)
+    assert len(others) == 411 and {"keep_um", "keep_radii", "side_trees"} < set(others)
     unmoved = wiring.drawn_with_side_trees(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs

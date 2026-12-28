@@ -1,0 +1,1 @@
+{"route": {"road": 0.7, "reach": 0.9, "soft": 0.03, "rim": 0.14, "even": 0.03, "wander_deg": 22, "wander_mm": [0.15, 0.45], "wiggle_deg": 8, "wiggle_mm": [0.1, 0.25], "steer": 4.0, "clip": 2.0, "straight": 0.6, "ahead": 0.2, "begins_mm2": 0.0025}}

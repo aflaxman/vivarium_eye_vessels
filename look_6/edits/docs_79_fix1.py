@@ -1,0 +1,2 @@
+E = [("Three of these six are what readers had chosen in the hours before, one step at a time: a brightness of\nits own for every small vessel, the wide spread of it and the grey ground in patches. The changes of\n7.12 were made after these tests",
+      "The wide spread of brightness and the grey in patches are what readers of pairs had chosen in the\nhours before, one step at a time (above). The changes of 7.12 were made after these tests")]

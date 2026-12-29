@@ -1,7 +1,8 @@
-"""apart.py JOURNAL.jsonl KEY.json: how far readers tell the two kinds of whole pictures apart, whatever they call them: for
+"""apart.py JOURNAL.jsonl KEY.json [VERSION]: how far readers tell the two kinds of whole pictures apart, whatever they call them: for
 every reader the share of the pairs of a published and a simulated picture in which the simulated one is held the more real
 (alike counts half), its distance from one half times two, and the mean over the readers; and how often each kind was called
-real, how many calls were right, and what readers who guess would give (a million tests)."""
+real, how many calls were right, and what readers who guess would give (a million tests). VERSION (the name in
+the key before the last "_") takes the simulated pictures of that version alone."""
 import json, sys
 import numpy as np
 
@@ -18,6 +19,8 @@ for r in sorted(results):
     lean = {"real": [], "simulated": []}
     for p in results[r]["pictures"]:
         k = key[r, p["picture"]]
+        if len(sys.argv) > 3 and k["is"] == "simulated" and k["name"].rsplit("_", 1)[0] != sys.argv[3]:
+            continue
         lean[k["is"]].append(p["sure"] if p["call"] == "real" else 100 - p["sure"])
         calls[k["is"]][0] += p["call"] == "real"
         calls[k["is"]][1] += 1

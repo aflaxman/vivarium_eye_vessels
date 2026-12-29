@@ -7,7 +7,7 @@ import numpy as np
 from multiprocessing import Pool
 from PIL import Image
 from scipy import ndimage as nd
-import middle_grain, shape
+import even_speckle, middle_grain, shape, two_rules, wide_grain
 assert shape.__file__.startswith(S + '/tools_real')
 import pack_render as P
 KEEP = {}
@@ -31,7 +31,7 @@ def pictures(pattern, eye, preset, numbers, scan=0):
     if "bw.a" in numbers: numbers["display.background_wide"] = (numbers.pop("bw.a"), numbers.pop("bw.um"))
     if "lb.a" in numbers: numbers["display.local_background"] = (numbers.pop("lb.a"), numbers.pop("lb.um"))
     if "near.a" in numbers: numbers["noise_beside_flow"] = (numbers.pop("near.a"), numbers.pop("near.um"))
-    P.acquire.merged = smoothing(sx, sy)
+    P.acquire.merged = smoothing(sx, sy); even_speckle.on(P.acquire, numbers.pop("even.c0", 0.0), 1.5, numbers.pop("even.least", 0.0)); two_rules.on(P.acquire, numbers.pop("row.along", 0.0))
     p = P.changed(p0, numbers); s = P.scene.build_scene(nodes, sg, meta, P.surfaces.from_layer_grid(grid), p, tuple(float(v) for v in meta["field"]["centre"])); return P.acquire.acquire(s, 7000 + eye + 100000 * scan, P.Acquisition(), slabs=("superficial", "deep")).images
 
 
@@ -39,7 +39,7 @@ def one(job):
     pattern, eye, preset, numbers, tag = job; im = pictures(pattern, eye, preset, numbers); o = {}
     for slab in ("deep", "superficial"):
         f = f"/dev/shm/d/fit/{tag}_{eye}_{slab}.png"; Image.fromarray(im[slab]).save(f)
-        try: o[slab] = {**shape.measure(f), **middle_grain.one(f)}
+        try: o[slab] = {**shape.measure(f), **middle_grain.one(f), **({"wide " + k: float(v) for k, v in wide_grain.of(f).items()} if slab == "superficial" else {})}
         except Exception as e: print("failed", eye, slab, repr(e), flush=True); o[slab] = {}
         os.remove(f)
     return o
@@ -50,6 +50,8 @@ if __name__ == "__main__":
     for slab, short in (("deep", "deep"), ("superficial", "up")):  # shape.py names a scan by its path or its number, middle_grain.py by its file: matched by the number
         number = lambda k: "".join(ch for ch in k.split("/")[-1].split("_")[0] if ch.isdigit()); A = {number(k): v for k, v in json.load(open(f"/dev/shm/d/real/real_{short}.json"))["real"].items()}; B = {number(k): v for k, v in json.load(open(f"/dev/shm/d/real/ground_{short}.json"))["real"].items()}
         assert len(A) == 73 and set(A) == set(B), (len(A), len(B), sorted(A)[:3], sorted(B)[:3]); real[slab] = {k: {**A[k], **B[k]} for k in A}
+        if slab == "superficial":
+            C = {number(k): v for k, v in json.load(open("/dev/shm/d/real/wide_up.json"))["real"].items()}; assert set(C) == set(A); real[slab] = {k: {**v, **C[k]} for k, v in real[slab].items()}
     for slab, short in (("deep", "deep"), ("superficial", "up")):
         for n, w in c[short].items(): v = np.array([q[n] for q in real[slab].values()], float); v = v[np.isfinite(v)]; want.append((slab, n, np.median(v), (np.percentile(v, 75) - np.percentile(v, 25)) / 1.349, w))
     names = list(c["start"]); x = np.array([c["start"][n][0] for n in names], float); step = np.array([c["start"][n][1] for n in names], float); lo = np.array([c["start"][n][2] for n in names], float); hi = np.array([c["start"][n][3] for n in names], float); tag = os.path.basename(sys.argv[1]).split(".")[0]

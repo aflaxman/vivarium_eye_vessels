@@ -5,9 +5,12 @@ old, path, width, write = open(sys.argv[1], encoding="utf-8").read(), sys.argv[2
 SPECIAL = ("|", "#", "```", "<", "![", "$$")
 def starts(l): return re.match(r"\s*([-*]|\d+\.)\s", l)
 def blocks(text):
-    lines, i, code = text.split("\n"), 0, False
+    lines, i, code, formula = text.split("\n"), 0, False, False
     while i < len(lines):
         l = lines[i]
+        # a block that begins after an empty line with four spaces or more and no list mark is a formula: it ends at a line with fewer
+        if l.strip(): formula = l.startswith("    ") and (formula or (i > 0 and not lines[i - 1].strip() and not starts(l) and sys.argv[2].endswith(".md")))
+        if formula and l.strip(): yield i, [l], False; i += 1; continue
         if l.lstrip().startswith("```"): code = not code; yield i, [l], False; i += 1; continue
         if code or not l.strip() or l.lstrip().startswith(SPECIAL): yield i, [l], False; i += 1; continue
         j = i + 1

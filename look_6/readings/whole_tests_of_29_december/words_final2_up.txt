@@ -1,0 +1,353 @@
+R1 simulated F_457          called real       85: Larger vessels running down the picture step sideways raggedly, those running across are clean; a smeared piece near the top; fine vessels broken and uneven, with dark patches.
+R1 simulated F_458          called simulated  65: Fine vessels are thick, evenly white strokes set like herringbone; foveal grain is an even weave, repeated in a bare lens-shaped patch at right; thick vessels narrow steadily.
+R1 real      singer         called real       66: Foveal rim is frayed and open at lower right, with a small square loop at upper left; fine vessels beaded, uneven in brightness; widest vessels grainy, edges uneven.
+R1 real      sacconi        called real       60: Small branches leave wide vessels in hooks and S-bends; a thin vessel runs between two wide ones at top; rim open at lower right; faint scan lines in fovea.
+R1 real      zheng          called real       55: Fine vessels broken and lumpy; foveal rim beaded, doubled; haze strongest mid-fovea; straight narrowing vessel beside a winding wide one. Against it: wide vessels smooth, evenly spaced.
+R1 simulated F_438          called simulated  60: Foveal rim is a smooth, evenly bright closed line; several vessels meet at one point above it; many closed loops of middle-sized vessels; fine vessels unbroken, evenly wide.
+R1 real      terheyden      called real       55: Fine vessels beaded, bridging crosswise between neighbours; tiny loops on a beaded rim; widest vessel grainy, crossed by thinner ones. Against it: vessels at right evenly spaced, equally wide.
+R1 simulated F_435          called simulated  58: Fine vessels lie like combed hair, many long parallel unbroken lines at lower left; foveal rim a closed polygon of straight sides; even bright grain fills the fovea.
+
+  [what_tells_the_simulated_from_the_real]
+  How far to trust this: the difference is small. Pictures 3, 4 and 7 share one look, and 2, 6 and 8 share another. I called the second group simulated mainly because of sign 1. If I have that the wrong way round, I am wrong on a whole group at once. All sizes are rough and by eye.
+
+Strongest sign first:
+
+1. Fine vessels (about 20 to 30 micrometres wide in the picture). In the simulated pictures they are unbroken strokes of one width and one brightness, almost as white as the large vessels. They should be beaded, broken every 50 to 150 micrometres or so, and vary in brightness from piece to piece and region to region.
+
+2. Rim of the vessel-free middle. It is drawn as one closed, smooth, evenly bright line, partly with straight sides (6 and 8). Missing are the beading, the gaps, the frayed ends and the tiny loops of 50 to 100 micrometres. In 2 a thick vessel also starts abruptly, with a rounded end, at the edge of the fovea.
+
+3. Edges of the larger vessels. They are too clean. Missing is a raggedness of about one scan line (10 micrometres), strongest in vessels that run across the scan lines.
+
+4. Grain in the fovea. It is an even weave of one brightness right up to the rim, and in 2 the same weave shows in a bare patch outside the fovea. It should be dimmer and uneven, for example stronger towards the middle or in faint lines along the scan.
+
+5. Arrangement of the fine vessels. A dozen or more run side by side like combed hair for 0.2 to 0.3 mm (8), or stand off the larger vessels like herringbone (2).
+
+6. Middle-sized vessels (20 to 40 micrometres). Too many join at both ends, which makes closed loops 0.2 to 0.5 mm across, and in 6 several meet at one point above the fovea. Wide vessels narrow steadily along stretches with no visible branch, instead of in steps at branches.
+
+7. Black, hard-edged gaps lie along one side of some wide vessels (6, and less so 2 and 8). This is a weak sign, because picture 1, which I take for real, has some too.
+
+Missing altogether are traces of the scanning itself: a smeared piece of vessel, or a dim or slightly blurred region.
+
+
+  [what_real_ones_have]
+  These are the pictures I called real; only 1 is a confident call.
+
+- Fine vessels are beaded and broken, in several levels of brightness, with some regions dimmer or slightly blurred.
+- The foveal rim is beaded, doubled in places, open or frayed on one side, with tiny loops on it.
+- The edges of larger vessels are uneven. In 1 they step sideways where the vessel runs down the picture and are clean where it runs across. 1 also has a smeared piece of vessel.
+- The widest vessels show grain inside instead of flat white (3, 4, 7).
+- Vessels narrow mostly in steps, at the points where a branch leaves.
+- Small branches leave wide vessels in hooks and S-bends (4), and a thin vessel runs between two wide ones (3, 4).
+- Between two neighbouring larger vessels the fine ones run crosswise from one to the other. The simulated pictures show this too, so it does not separate the kinds.
+- Foveal grain is dim and uneven, stronger in the middle (4, 5, 7) or drawn out along the scan lines (1, 4).
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 8 came closest, then picture 6; both calls are not far from a guess.
+
+Picture 8: the larger vessels look right. Two of them cross at the top, one side branch leaves at a square corner, and the calibres are well spread. The long narrow meshes beside the fovea are also convincing. Only the combed fine vessels, the closed straight-sided rim and the even grain spoke against it.
+
+Picture 6: the irregular fovea, with a second empty patch cut off by a single thin vessel, and the vessel crossings at the left both look natural. The evenly drawn rim, the meeting point above the fovea and the many closed loops spoke against it.
+
+Among the pictures I called real, 5 and 7 are the likeliest to be simulated. If they are, they came closer than 8 and 6.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the eight pictures, each three times, and wrote no file. I did not check the clock against the 03:40 UTC limit.
+
+R2 simulated F_433          called real       57: Vessels from two sides meet in a seam below; crossings; irregular square vessel-free middle with a side compartment and small inner loop. Against: very even, crisp fine lines.
+R2 simulated F_440          called real       87: Large vessels have ragged, stepped edges and graded widths; fans of small vessels converge below; fine net uneven, grey to white; edge of the middle broken into dashes.
+R2 real      terheyden      called simulated  61: Larger vessels are clean tubes of constant width, evenly spaced garlands on the left; fine vessels are equal short strokes with one spacing everywhere, standing off the vessels.
+R2 real      sacconi        called real       67: Thin winding vessels alternate with smooth wide ones and cross them; beaded upright vessels and streaked grain suggest line scanning; hooked loops at the middle's edge.
+R2 simulated F_432          called real       78: Uneven vessel edges, crossings, dark strips beside some vessels only; curled small loops and ladder-like links at the irregular, partly open edge of the middle; patchy fine net.
+R2 simulated F_439          called real       60: Fine vessels form a joined net with varied holes, meeting larger vessels at right angles; widths well graded; lopsided middle with curled corner loop. Contrast very hard.
+R2 real      zheng          called simulated  63: Some ten equally thick, smooth vessels, hardly tapering, keep width up to the middle; few intermediate branches; fine vessels are rice-grain strokes; concentric unlinked arcs round the middle.
+R2 real      singer         called real       73: Wide top-right vessel is grey and mottled; vessels graded from bright to faint; converging fans of small vessels; small loops and gaps at the middle's uneven edge.
+
+  [what_tells_the_simulated_from_the_real]
+  No single sign was decisive. This rests on pictures 3 and 7, which I called simulated at only about 60 percent. All sizes are estimates by eye. Strongest sign first.
+
+(1) The fine vessels. They are separate short strokes, roughly 0.05 to 0.1 mm long (15 to 30 pixels in the enlarged picture), all of nearly one width, one brightness and one spacing (about 0.04 mm) over the whole field. They seldom join each other and seldom end on a larger vessel, so an even, thin black margin runs along every larger vessel. Missing: a joined net with holes of very different size, faint vessels next to bright ones, denser and thinner patches, and a wider dark strip beside some of the larger vessels but not others.
+
+(2) The larger vessels are too clean. They are smooth-edged tubes of even white. Neighbours have almost the same width (in picture 7 about ten vessels of roughly 0.045 to 0.055 mm) and nearly even spacing, like garlands (left half of picture 3). Missing: roughness of the edge of about 0.01 mm, mottled grey in the widest vessels, a clear difference in width or winding between neighbouring vessels, and a visible step down in width at each branch.
+
+(3) The middle sizes are thin on the ground, mostly in picture 7. Between the large vessels and the finest ones there are too few side branches of about 0.02 to 0.035 mm that leave every 0.1 to 0.3 mm and fade gradually into the net.
+
+(4) Round the vessel-free middle. A vessel of about 0.03 mm runs along the edge and passes from one large vessel to another with little thinning (left and lower side in picture 7, lower side in picture 3). In picture 7 there are also two or three parallel arcs with empty black between them and no cross-links.
+
+(5) A weak sign: the grain in the vessel-free middle is brightest in the centre and fades evenly towards the edge, like a cloud (3 and 7, but also 4, which I called real).
+
+Hard contrast alone is not a sign I would trust: pictures 1 and 6 have it, and I called them real with little confidence.
+
+
+  [what_real_ones_have]
+  Taken from the ones I hold real with most confidence (2, 5, 8, then 4). The larger vessels have slightly ragged or stepped edges, uneven brightness along their length, and widths that differ clearly between neighbours. The widest one can be grey and mottled (8, top right). In 4, thin winding vessels alternate with smooth wide ones and cross them. All sizes are present, from large to finest, with small side branches at steep angles and fans of small vessels that converge on one point (2 and 8, lower half). The fine vessels range from faint to white, are broken or beaded in one direction as from line scanning, link into loops, and vary in density from place to place, with dark strips beside some vessels only. The edge of the vessel-free middle is irregular: scalloped, partly open, with hairpins, curled loops, ladder-like links and small side compartments. The grain inside it is fairly even in 2, 5 and 8. Vessels from two opposite sides thin out and meet in a seam on one side of the middle.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 3 came closest. Its thin vessel at the lower right crosses the large vessel and one of that vessel's branches in a believable way, as an artery crosses a vein. The edge of its vessel-free middle has a small hairpin loop on the left and unequal thin segments, and its greys look like those of the pictures I hold real. Only the evenness of the strokes and the clean, equal, regularly spaced vessels on the left gave it away, and I could be wrong about it. Picture 7 is second: its large vessels alternate and reach the middle plausibly, and the sideways bias of its fine strokes looks like line scanning. The equal thickness of its many large vessels, the lack of middle sizes and the unlinked arcs round the middle speak against it.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened pictures 1, 3, 6 and 7 three times and pictures 2, 4, 5 and 8 twice. I opened nothing else, ran no script, measured nothing and wrote no file.
+
+R3 real      sacconi        called real       70: Uneven thick vessels with sudden hairpin bends (upper middle, upper right); many side twigs; ragged upper fovea edge with blind stubs and hooks; streaky noise inside the fovea.
+R3 real      singer         called simulated  55: Fine vessels are short straight dashes combed parallel, like iron filings, hardly closing into a net; evenly spaced textbook trees; even grain, no streaks, in the fovea.
+R3 real      zheng          called simulated  56: Thick vessels alike in width and evenly spaced, neighbours joined by mid-sized links (lower left); few twigs; fine vessels are equal curled worms without a net.
+R3 simulated F_440          called real       84: Small steps at the same place in two separate vessels (upper left) look like eye movement; serrated trunk; twigs of every size fading into a closed fine net.
+R3 simulated F_449          called real       70: Trunks of very different width with small kinks; many twigs; fuzzy capillary tuft in a notch at the fovea's right edge; dark gaps, horizontal streaks lower left.
+R3 real      terheyden      called simulated  60: Lower half: five bare, equally thin, smooth S-shaped vessels at even distance, almost no twigs; fine vessels equally dense everywhere, right up to trunks and fovea ring.
+R3 simulated F_438          called real       70: Single capillary bridging an empty patch at the fovea's upper left; dark strips beside trunks; irregular crossings and twigs; line-like noise in the fovea.
+R3 simulated F_439          called real       76: Fine vessels form ladders and closed meshes between trunks of different width; angular fovea with flat lower side; one bright spot under arched capillaries below it.
+
+  [what_tells_the_simulated_from_the_real]
+  Caution first: no picture gave itself away. My three calls of simulated (2, 3, 6) are only a little better than a guess, and the signs below rest on those three. If one of them is in truth real, its sign falls. All sizes are estimates by eye, not measured. Strongest sign first.
+
+1. Larger vessels too alike (6, then 3). They have nearly the same width, lie at even distances (about 0.3 to 0.45 mm apart) and run side by side as smooth S-curves. In the lower half of 6 they run for 0.5 to 1 mm almost without a side twig. To act on: mix the widths more, make the distances uneven, add short kinks and an occasional hairpin, and give each vessel a side twig about every 0.1 to 0.2 mm.
+
+2. Fine vessels are separate strokes, not a net. They are strokes of about 50 to 80 micrometres, all of similar width and brightness. In 3 and 6 they are curled like worms; in 2 they are straight and combed parallel like iron filings. They seldom close into meshes and are seldom seen to spring from a twig. To act on: let them join into closed meshes and ladders, and start visibly from the small twigs.
+
+3. The middle size is thin on the ground (3 and 6). The picture jumps from vessels of about 30 to 60 micrometres to hair-fine ones. Twigs of about 15 to 25 micrometres that fade gradually into the net are too few.
+
+4. Neighbouring large vessels are joined by links that are too wide. In 3 this is at the lower left and between the two uppermost vessels on the right; in 6 it is at the upper right and lower right. This makes closed loops of mid-sized vessels. To act on: let both ends thin to capillary width before they meet. This sign is weak, because some pictures I call real (5, 7, 8) also have one or two such links.
+
+5. The fine bed is too even over the whole field (mostly 6). It has the same density and brightness right up to the large vessels and to the ring around the fovea. Missing are a dark strip along some of the larger vessels, a coarser mesh in the first 0.2 to 0.3 mm around the fovea, and dimmer or empty patches.
+
+6. No accidents of a scan: no small steps from eye movement, no streaks, no stray bright spot. In 2 the noise inside the fovea is an even grain, whereas in most of the others it is drawn out in one direction.
+
+
+  [what_real_ones_have]
+  What the five pictures I call real (1, 4, 5, 7, 8) share:
+
+- Larger vessels of clearly different width, unevenly spaced. Some pass a corner or edge without heading for the fovea, with small kinks (5, 7) or hairpin bends (1).
+- Twigs of every size between the trunks and the capillaries, so that no step in size is seen.
+- Fine vessels that bridge neighbouring vessels as ladders or closed meshes (clearest in 4 and 8), with a coarser, more readable mesh next to the fovea.
+- A fovea edge that is different on every side: double or triple lines on one side, a gap, blind stub, hook, notch or single bridging capillary on another (1, 5, 7), or a flat side (8).
+- Dark strips beside some trunks and small empty patches (5, 7).
+- Traces of the scan itself: steps at the same place in two separate vessels (4), streaky areas (5), a lone bright spot (8), and noise in the fovea drawn out in one direction (1, 4, 7, 8).
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 2 came closest; I was close to calling it real. Its trees taper and branch like roots, with believable angles and two natural-looking crossings (upper left and lower left). The mesh gets coarser near the fovea, the ring around the fovea is broken and uneven, and brightness varies from vessel to vessel and region to region. Only the combed, dash-like fine vessels and the even grain in the fovea tipped it.
+
+Picture 3 is second. The fovea has convincing concentric lines on its right side and a notch at the bottom, and the trunks undulate and thin believably towards the fovea. The even spacing, the wide links and the worm-like fine vessels tipped it.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened each of the eight pictures three times, the most allowed, and opened no other file or folder. I used no script or measuring and wrote no file.
+
+R4 real      singer         called simulated  62: Fine vessels combed into feather-like fans at acute angles; middle with straight sides, stepped corners, even grain up to its edge. Against: ragged thick vessel in one corner.
+R4 simulated F_449          called real       75: Irregular scalloped middle with a side pocket holding tiny curled capillaries; trees taper and pass between each other; patchy fine mesh with a streaky weaker area upper right.
+R4 simulated F_433          called simulated  71: Middle almost square, straight-sided, evenly filled with woven grain while the gap beside it is pure black; hairpin V joins two vessel tips at right.
+R4 simulated F_432          called simulated  60: Grain fills the middle evenly, yet its black upper corner has none; a vessel runs from right edge to bottom edge, thinnest midway. Crossings, ragged upper rim look real.
+R4 real      zheng          called real       70: Wavy larger vessels with uneven walls; curly, cell-like mesh of mixed size; broken double rim; weak grain fading towards the rim. Against: all vessels undulate alike.
+R4 real      terheyden      called real       64: Tiny loops on the lower and right rim, grain fading outwards, side twigs at right angles, plausible crossings. Against: evenly spaced arcs and several closed loops between larger vessels.
+R4 simulated F_435          called simulated  79: Middle is a clean pentagon: long straight sides, one thin unbroken line, even woven grain inside, black gaps outside. Sharp V-bend below; comb-like parallel twigs upper right.
+R4 real      sacconi        called real       80: Smooth and strongly winding vessels side by side, clean crossing upper right, curled capillary and open stubs at the lower rim, streaky grain strongest centrally, irregular curly mesh.
+
+  [what_tells_the_simulated_from_the_real]
+  All of this is by eye at the size shown; sizes are estimates (30 picture pixels = 0.1 mm). Strongest sign first.
+
+1. Grain in the vessel-free middle (clear in 3, 4 and 7, fainter in 1). It fills the whole middle evenly, right up to the edge line, as a regular weave. The empty gaps just outside the edge are pure black, although some are 0.1 to 0.15 mm wide. It looks as if the grain had been laid only inside a mask of the middle. In the pictures I call real the grain is weaker and uneven, strongest near the centre, and dies out about 0.05 to 0.08 mm before the edge. To act on: lay the grain over the whole field before the sharpening or background step, so that bright vessels suppress it in the middle and in the gaps by the same rule; make it weaker and brighter towards the centre.
+
+2. Outline of the middle. It is a polygon with few corners and long straight sides of about 0.4 to 0.6 mm: nearly a square in 3, a pentagon in 7, stepped right angles in 1. In 7 it is closed by one thin line of constant width. Missing: small rounded loops of 0.05 to 0.15 mm, notches and side pockets, interrupted stretches, a capillary that curls into the middle or ends open.
+
+3. Larger vessels joined tip to tip. In 3 (right side, mid-height) and 7 (bottom, left of centre) a vessel of about 0.02 to 0.03 mm turns in a sharp V into another of the same width. In 4 a vessel runs from the right edge to the bottom edge, thinnest halfway. To act on: let tips thin down to capillary width and end in the mesh, passing the neighbouring tree at 0.1 to 0.2 mm instead of meeting it.
+
+4. Fine vessels too orderly. Dashes of similar length, width and spacing lie parallel in patches 0.3 to 0.5 mm across (3, 7), or in feather-like fans leaving at acute angles (1). Missing: curly, closed cells of mixed size, and local patches that are sparser, dimmer or streaky.
+
+5. Larger vessels too smooth, with clean walls and steady taper. Missing: slightly ragged walls, small changes of width, and straight and strongly winding vessels in the same eye. This is the weakest sign.
+
+What did NOT separate the two kinds: the overall layout of the trees, the number of crossings, the sharpness, and the brightness and contrast. Without signs 1 and 2 my calls on 1, 4 and 6 would be near guesses.
+
+
+  [what_real_ones_have]
+  In the pictures I call real (2, 5, 6, 8):
+- An edge of the middle that is uneven at small scale: tiny loops on the lower and right edge in 6, a curled capillary and open stubs at the lower right edge in 8, a side pocket with curled capillaries at the left of 2, a broken double line in 5.
+- Weak grain in the middle that is brightest near the centre and fades before the edge; in 8 it has a streak direction.
+- Trees that taper and slide past each other, with thin vessels crossing thick ones (upper left of 6, upper right of 8).
+- Variety within one eye: smooth arcs next to a vessel with a tight double bend (lower right of 8), and thick vessels with slightly ragged walls.
+- A fine mesh that is curly and cell-like, with uneven density and brightness, including a weaker, streaky area (upper right of 2).
+
+Two features of these pictures still made me hesitate: the evenly spaced arcs and closed loops in 6, and the similar undulation of all larger vessels in 5.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 4 came closest. The upper edge of its middle is ragged and not closed by a neat line, there are dark empty areas beside the vessels at the upper left, and it has two convincing crossings (lower left and right of the middle). Only the even grain, with none in the black upper corner, and the vessel running from edge to edge tipped me.
+
+Picture 1 is second. Its greys are believable, with dim fine vessels under brighter large ones, its trees taper well, and the thick vessel in the upper left corner has ragged walls like a real vein. The feather-like combing of the fine vessels and the stepped, straight-sided middle spoke against it.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened each of the eight pictures three times, the most allowed, opened nothing else, ran no program and wrote no file.
+
+R5 real      sacconi        called real       58: Small vessels wind and hook irregularly, crossings look natural, fovea's edge is open lower left with a tiny capillary hook. Doubt: C-shaped thick vessel at right.
+R5 simulated F_457          called real       80: Vertical vessels are jagged row by row, as eye movement makes them; horizontal ones smooth. Uneven dark patches, broken noisy fine vessels, oval fovea edge of uneven thickness.
+R5 simulated F_458          called simulated  70: Thick vessels from top and bottom join beside the fovea; four-way junctions; small closed ring lower right; fine vessels equally white, thick, hatched; blunt stub at fovea edge.
+R5 real      zheng          called real       60: Vessels sweep from one side, taper, with rough edges and irregular spurs; curly fine vessels; fovea edge incomplete above. Doubt: very even fine texture, parallel S-bends.
+R5 real      terheyden      called simulated  55: Evenly spaced, equally wide, smooth vessels; medium vessels close into polygons lower left and lower right; fine net equally dense up to a complete fovea ring. Crossings look real.
+R5 simulated F_435          called simulated  72: Straight-sided, complete polygon around the fovea; five vessels meet at one point upper left; fine vessels run parallel like a fingerprint, all equally white; black wedges beside thick vessels.
+R5 simulated F_433          called simulated  78: Nearly rectangular fovea; ruler-straight side branches at right angles, one doubled, upper left and below centre; star junctions of five vessels; hatched fine vessels of one width and brightness.
+R5 real      singer         called real       66: Thick vessel lower right is mottled; branches fade gradually into the fine net; brightness uneven; fovea edge faint, incomplete, with hairpin loops. Doubt: fine vessels look combed upper left.
+
+  [what_tells_the_simulated_from_the_real]
+  All sizes are estimates by eye. Strongest sign first.
+
+1. FINE VESSELS TOO ORDERLY (3, 6, 7). They run side by side in parallel, evenly spaced at about 40 micrometres, over stretches of 100 to 200 micrometres, like hatching or a fingerprint. Nearly all have the same width (15 to 20 micrometres) and the same full white. To change: break the parallel stretches up, let the spacing vary, and let brightness and width vary from one fine vessel to the next and along each one.
+
+2. SIDE BRANCHES TOO LONG, STRAIGHT AND HARD-ENDED (3, 6, 7). Many leave at nearly a right angle, run 150 to 400 micrometres almost ruler-straight at constant width, and end hard on another vessel. Picture 7 has a pair running double about 30 micrometres apart at upper left, and one exactly horizontal line below the centre. To change: let side branches thin, bend and fade into the fine net.
+
+3. JUNCTIONS AND LOOPS OF LARGER VESSELS. Four or five vessels meet at one point (6 upper left; 7 lower right and bottom; 3 lower left). Larger vessels also close into rings and polygons (3 lower right, 5 lower left and lower right). In 3 (left of the fovea) and 6 (across the top) a vessel goes from thick to thin to thick again, joining two trunks. To change: use two-way forks spaced apart, let arteries and veins cross without joining, and close no loop with vessels wider than about 25 micrometres.
+
+4. EDGE OF THE VESSEL-FREE MIDDLE TOO COMPLETE AND ANGULAR. It is an unbroken line with straight sides of 250 to 500 micrometres and clear corners (7 nearly a rectangle, 6 a pentagon). The grey noise inside is equally strong right up to that line. In 5 the fine net stays equally dense up to the ring, without the wider meshes expected there.
+
+5. SHARP BLACK WEDGES, about 50 to 100 micrometres wide, beside thick vessels and in the crotches of forks (3, 6, 7).
+
+6. MISSING: traces of the scanning. There are no small row-to-row shifts, no mottling inside the thick vessels, and no slow change of brightness across the field.
+
+How far to trust this: 3, 6 and 7 look like one family in greys and texture, so those three calls probably stand or fall together. Pictures 1 and 5 also resemble each other in greys and thick vessels. I split them on weak evidence, and they may well be of one kind.
+
+
+  [what_real_ones_have]
+  This is what I saw in the pictures I called real (1, 2, 4, 8); I am firm only about 2.
+
+- Fine vessels are short, curly or broken pieces, uneven in brightness and spacing, with irregular darker patches.
+- Medium branches thin out and fade into the fine net instead of ending on another vessel.
+- Larger vessels have slightly rough edges with small irregular spurs, taper towards the fovea, fork mostly in two, and cross other vessels without joining them.
+- The edge of the vessel-free middle is uneven: partly faint or missing, with small hooks or hairpin loops (1 lower left, 8 right side), and the meshes just outside it are wider than elsewhere.
+- Traces of the scan are visible: vertical vessels jagged row by row while horizontal ones stay smooth (2), a mottled thick vessel (8 lower right), and brightness that drifts across the field (2, 8).
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 5 came closest; I call it simulated at only 55. Its forks bend as real ones do, thin vessels cross thick ones convincingly, the fine vessels are curly rather than hatched, and there are small capillary loops at the edge of the fovea. What gave it away, weakly, is its evenness: vessels of equal spacing and width, a fine net equally dense up to the ring, and medium vessels closing into polygons.
+
+Picture 3 is second. The closed meshes of roughly 80 to 130 micrometres around its fovea look like real capillaries, and the ring there is not a plain polygon. The hatched, uniformly white fine vessels and the joined trunks on the left spoil it.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened each of the eight pictures exactly three times, opened nothing else, used no script or measurement, and wrote no file.
+
+R6 real      singer         called real       56: Irregular, many-cornered vessel-free zone with gaps in its rim; wide mottled grey vein in corner; trunks taper and fade. Against: straight, feather-like fine vessels, one untapered link.
+R6 real      terheyden      called simulated  62: Evenly spaced, equally wide, smoothly waving trunks; mid-size branches rejoin into closed loops lower right; neat rim; fine strokes uniform everywhere, no dark patches.
+R6 simulated F_449          called real       56: Very unequal trunks fanning from one corner, curled capillary tuft at upper rim, uneven dark patches. Against: two thick vessels meet end to end, lens-shaped loop.
+R6 simulated F_458          called simulated  58: Small ring in a thick branch, left and right trunks joined end to end below fovea, neat thick rim, bright speckle inside vessel-free zone but black gaps beside it.
+R6 real      sacconi        called real       82: Thin tortuous arterioles with step-like bends cross smooth, wide, mottled venules and continue beyond; both kinds alternate; rim broken, hairpin loop; capillaries curl and vary.
+R6 real      zheng          called simulated  52: Nearly a guess. Round vessel-free zone with concentric lines; evenly spaced trunks all waving alike. For real: grainy capillaries, short right-angled side branches, a clean crossing.
+R6 simulated F_432          called real       80: Vessel-free zone notched upper left, rimless on the left, box-like dark meshes right; clean crossings; dark patch along one vessel; capillaries uneven in brightness.
+R6 simulated F_438          called real       78: A capillary bridges the vessel-free zone, cutting off a second dark field; wide meshes one-sided; trunks taper; clean crossings; dark patches beside large vessels.
+
+  [what_tells_the_simulated_from_the_real]
+  The separation is weak. Fine texture, sharpness and noise look much alike in all eight, so I judged mostly by the larger vessels and the rim of the vessel-free zone. Only 5, 7 and 8 are firm calls; 1, 3, 4 and 6 are close to guesses. All sizes are by eye.
+
+(1) There and should not be: closed loops and end-to-end joins of mid-size vessels, about 15-30 um wide. In picture 2 the two daughters of the lower-right trunk are tied together again by a vessel of nearly the same width. In picture 4 the left and right trunks run into each other below the fovea, and a ring about 0.17 mm across sits in a branch at upper right. Remedy: let each branch thin to capillary width and fade into the bed before it meets another, or cross it and go on beyond.
+
+(2) Missing: a difference between the two kinds of larger vessel. The trunks are too evenly spaced, too equal in width, and all wave alike (one wave about 0.5-0.7 mm long, not quite 0.1 mm to the side). Remedy: a few clearly wider, smooth venules; thinner arterioles, some with abrupt step-like bends of 0.15-0.2 mm; uneven spacing.
+
+(3) The rim of the vessel-free zone is too round, too complete and partly too thick, drawn by mid-size vessels that run along it. Remedy: a rim one capillary thick, with gaps, notches and hairpins of 0.07-0.13 mm, and large dark meshes of 0.1-0.17 mm, more on one side than on the other.
+
+(4) The fine vessels are parallel strokes of equal brightness, about 40-50 um apart, like a fingerprint, equally dense everywhere (clearest in picture 2). Missing: curls, closed polygons, a slow change of density and brightness over 0.3-0.5 mm, and dark patches of 0.1-0.3 mm beside some larger vessels.
+
+(5) Picture 4 only: the speckle inside the vessel-free zone is brighter than in the equally empty gaps right beside it, which are pure black. The noise should be the same in both.
+
+Caution: pictures 1 and 3, which I called real, also show sign 1 (an untapered link between two lower trunks in 1; two thick vessels meeting end to end at upper left and a lens-shaped loop at right in 3). If sign 1 does mark the simulation, those two are the next suspects.
+
+
+  [what_real_ones_have]
+  Judged from 5, 7 and 8, the ones I am surest of. Larger vessels: unequal widths and uneven spacing; arterioles and venules alternate; where two cross, both continue on the other side; they taper steadily and fade before they meet. In picture 5 the thin vessels are tortuous with step-like bends while the wide ones are smooth, greyish and mottled inside. Vessel-free zone: irregular, with a notch or a stretch without rim (7), a hairpin at the edge (5), or a single capillary bridging it and cutting off a second dark field (8); large box-like or long dark meshes on one side only. Fine vessels: long and well separated close to the fovea, then short, curly, unevenly bright bits in all directions further out. Dark patches of about 0.1-0.3 mm beside some large vessels (7, 8). Faint noise in the vessel-free zone that lies in rows.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 6 came closest (52, almost a coin toss): its trunks from the left alternate plausibly, short side branches leave at near right angles, one branch crosses a trunk cleanly at upper right, the inner rim is broken and beaded, and the capillaries are grainy and uneven. Only the round zone with concentric lines and the even, identical waving of the trunks spoke against it. Picture 4 is second (58): it has wide dark meshes and polygons around the vessel-free zone, a wavy double line at its lower edge, and a dim patch at the bottom that looks like a local loss of signal; the ring, the end-to-end join of two trunks and the neat thick rim gave it away.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened each of the eight pictures three times, the allowed maximum, and nothing else; I ran no program and wrote no file. A session reminder showed a task list; it does not say which picture is of which kind, and I did not use it.
+
+R7 real      zheng          called simulated  87: Large vessels undulate evenly and reach the foveal edge still thick; fine vessels are short curly separate strokes, equally dense everywhere, touching the large vessels without a dark gap.
+R7 simulated F_440          called real       88: Thin sharp capillaries join into a mesh; branches taper and fade into it; dark pockets; broken concentric lines at the fovea; small motion steps line up at upper left.
+R7 real      terheyden      called simulated  82: Smooth lines of constant width and brightness, many side branches near right angles; short worm-like strokes between them, no dark gaps; foveal edge thin, angular, as if cut out.
+R7 simulated F_439          called real       93: Vessels taper steadily through all sizes; dark capillary-free strips beside them, lower left; long connected capillaries stream in parallel above and right of fovea; small loop at its edge.
+R7 real      sacconi        called simulated  84: Near right-angle S-bends in several vessels (upper right, lower middle); lines keep width, then stop bluntly; short curly strokes, no mesh; thick vessels have soft grey rims.
+R7 simulated F_458          called real       93: Continuous capillary mesh with long lines; dark strips beside large vessels at right; dark patch below; all sizes between thick and thin; ring and wide meshes around the fovea.
+R7 real      singer         called simulated  74: Natural forks and tapering, but fine vessels are faint feathery short strokes fanning out, ending blind, not meshed; same density everywhere, no dark gaps; angular, straight-sided foveal edge.
+R7 simulated F_457          called real       93: Saw-tooth motion steps line up across several vessels (right side); dark pockets and gaps beside vessels; streaky connected capillaries; many graded side branches; closed ring round the fovea.
+
+  [what_tells_the_simulated_from_the_real]
+  This holds only if my calls are right (simulated: 1, 3, 5, 7). Sizes are estimates by eye, not measured. Strongest sign first.
+
+1. The fine vessels between the larger ones. In the simulated pictures they are a carpet of short, curly, separate strokes, roughly 0.05 to 0.12 mm long. Many end blind, and their brightness changes from stroke to stroke, so it reads as textured noise. Missing: thin lines that can be followed for 0.2 to 0.5 mm and that join into closed small meshes (openings of roughly 0.03 to 0.08 mm). To act on: make the strokes longer, connect their ends, keep brightness steady along a line, remove blind ends.
+
+2. The density of the fine vessels is too even. In the simulated pictures the carpet runs right up to the wall of every large vessel and is equally dense everywhere. Missing: dark capillary-free strips (roughly 0.03 to 0.08 mm wide) along some of the larger vessels, often on one side more than the other, and scattered dark pockets of roughly 0.1 to 0.2 mm.
+
+3. The step from large to fine is too abrupt. There are bright lines of nearly constant width and brightness, then at once the carpet, with too few sizes in between. Some lines stop bluntly (picture 5, left side) or arrive at the foveal edge still thick (picture 1, left and right of the fovea). Missing: medium and small branches that narrow and dim gradually until they are lost in the mesh.
+
+4. The course of the larger vessels. In 1 and 5 they swing from side to side at a regular distance of roughly 0.2 to 0.4 mm. Picture 5 has S-bends with nearly right-angled corners that should not be there. In 3 the lines are the opposite, too smooth and too alike, with many side branches leaving near a right angle.
+
+5. The edge of the vessel-free middle. In 3 and 7 it is angular with straight sides, as if cut out, with thin broken lines along it, and the dense carpet starts almost at once behind it. Missing: a rounded closed ring, and behind it a zone of wider meshes that gets denser gradually over roughly 0.1 to 0.3 mm.
+
+6. The image itself, a weaker sign. The thickest vessels have soft grey rims, as if blurred (3 top, 5 bottom, 7 top left), and I saw no convincing eye-movement steps. In 2 and 8 small steps line up across the picture in one direction.
+
+
+  [what_real_ones_have]
+  In the pictures I call real (2, 4, 6, 8):
+- Fine vessels are connected. Lines can be followed over a good distance, join into small closed meshes, and run side by side in a common direction in places, for example above and to the right of the fovea in 4.
+- Density is uneven. There are dark strips beside some larger vessels (4 lower left, 6 right, 8 lower right) and dark pockets away from them (6 below the fovea, 8 upper right and left of the fovea).
+- Every size is present between the thickest vessel and the capillary, with steady narrowing and a gradual fade. Several tributaries often gather into one fork, as at the bottom of 2.
+- Larger vessels run in long calm arcs, with small bends mostly at the branch points.
+- The foveal edge has a ring or partial ring, with several roughly concentric lines and wide open meshes behind it.
+- In the two pictures of moderate contrast (2 and 8) there are small saw-tooth steps along the vessels, lined up in one direction across the picture, and a slightly streaky grain in that same direction. Pictures 4 and 6 are so strongly contrasted that I could not see such steps there, so their absence alone means little.
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 7 came closest, and it is my least certain call (74). Its larger vessels run calmly, taper and fork at believable angles. It has small and medium branches of graded size, and its thick vessel at top left is slightly lumpy, as in a real scan. What gives it away is the fine level (faint, feathery short strokes that fan out and end blind instead of closing into a mesh), the even density without dark strips, and the straight-sided foveal edge.
+
+Picture 3 is second. Its vessels converge on the fovea in a believable arrangement with crossings, and its fine vessels run ladder-like between neighbouring vessels, which the real ones also show in places. What gives it away is lines of constant width and brightness, the worm-like short strokes, and the cut-out foveal edge.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. I opened only the eight pictures: each twice, and pictures 1 and 7 a third time because I was least settled on them. I judged by eye only, ran no script or program, and wrote no file. The four-to-four split came out of judging each picture by itself and was not evened out.
+
+R8 simulated F_432          called real       57: Vessel-free middle irregular, with a dark notch, nested loops and no closed ring at left; fine vessels broken, uneven; one vessel-free patch lower left. Against: several medium-vessel crossings.
+R8 real      zheng          called simulated  55: Two or three parallel arcs circle the round middle with even gaps and hardly a cross-link; fine mesh equally thick everywhere; no blotches. Large vessels look real.
+R8 real      terheyden      called simulated  64: Smooth ribbons with few side twigs, then at once a very even, comb-like mesh like fingerprint ridges; medium vessels link neighbours into closed loops; near-polygonal ring round the middle.
+R8 simulated F_439          called real       70: Uneven mesh, thick and thin, with a bright blotch left; dark lanes wide beside some vessels, absent beside others; ragged vessel edges; small loops at the middle's D-shaped edge.
+R8 real      sacconi        called real       64: Vessels of many calibres, some winding, with twigs of every size fading into a curly, uneven mesh; scan-line streak in the middle; its edge open at lower right.
+R8 simulated F_433          called simulated  57: Mesh is even hatching of one stroke width; middle a straight-sided box, its grain ending sharply, while the gap above is pure black. Against: larger vessels look natural.
+R8 simulated F_435          called simulated  54: Combed, parallel, equally bright fine strokes over wide patches; closed, almost straight-sided ring evenly filled with grain. Against: natural large vessels, uneven dark lanes, braided capillaries right of middle.
+R8 real      singer         called real       63: Vessels bend at each fork as real ones do; brightness falls with calibre; fine vessels broken, noisy; many short twigs; ragged grey trunk upper right; uneven, partly open middle.
+
+  [what_tells_the_simulated_from_the_real]
+  Caution first: the two kinds overlap a great deal for my eye. Calls 1, 2, 6 and 7 are close to guesses, and the signs below are only as good as the calls. In particular, 6 and 7 share one look, so they probably stand or fall together. All sizes are estimates by eye, not measurements.
+
+Strongest sign first:
+1. The fine mesh is too even (3, 6 and 7; curlier in 2). All strokes have about the same width (15-20 micrometres) and brightness, at one spacing (about 40-50 micrometres). They run side by side like combed hair or fingerprint ridges over patches of 0.3-0.5 mm, with few junctions. What to change: break strokes up, vary their brightness and width from one to the next, widen the spread of the spacing, add T and Y junctions so that the cells close, and leave some gaps of 80-150 micrometres and some clumps.
+2. The sizes in between are missing (clearest in 3). There are smooth ribbons and then at once the mesh. Missing are twigs of about 15-25 micrometres that leave the larger vessels every 0.1-0.3 mm, then thin and dim over 0.2-0.4 mm until they are lost in the mesh.
+3. The edge of the vessel-free middle is too tidy. It is either a nearly closed ring with almost straight sides of 0.3-0.4 mm meeting at corners (3, 6, 7), or two to three parallel arcs with an even gap of about 60 micrometres and hardly a cross-link over about 0.4 mm (2).
+4. The grain in the vessel-free middle fills it evenly up to the bounding line and stops there (6, 7), while a neighbouring gap without vessels of about 0.15 by 0.3 mm shows no grain at all (6). It should fade towards vessels and show in any gap of that size.
+5. Too many medium vessels (20-30 micrometres) join a neighbour at both ends and make closed loops of 0.3-0.5 mm (3 most, 2 and 6 less). Their tips should fade out into capillaries instead.
+6. The dark lane beside the large vessels has nearly the same narrow width everywhere (2, 3).
+
+
+  [what_real_ones_have]
+  Judged from 4, 5, 8 and, less surely, 1:
+- A fine mesh that is uneven: strokes broken, thick and thin, bright and dim next to each other, with small gaps, clumps and now and then a bright blotch (4, left of the middle).
+- An unbroken range of calibres from trunk to capillary, with many short twigs that fade out gradually (5, 8).
+- Large vessels with slightly ragged edges. They change direction at each fork, and some wind while others run straight.
+- Dark lanes that are wide (up to about 0.1 mm) beside some vessels and absent beside others (4).
+- An irregular edge of the vessel-free middle: a notch, small loops, a short stub, places where the ring is open or faint (1, 4, 5, 8).
+- Faint grain in the middle that is drawn out along one direction, as scan lines would do, once with a single streak across it (5).
+
+
+  [the_simulated_ones_that_came_closest]
+  Picture 7 came closest, then picture 2.
+
+Picture 7: its larger vessels are fully believable. They have uneven edges, forks where both branches bend away, a row of side branches and a credible crossing at the upper right, dark lanes of different widths, and braided, cross-linked capillaries just right of the middle. Only the combed evenness of the fine mesh and the tidy, evenly filled ring spoke against it.
+
+Picture 2: its tree of large vessels is natural, with knobbly edges, good forks and no odd crossings, and its mesh has a believable coarseness. Only the parallel arcs round the middle and the sameness of the mesh spoke against it.
+
+I would not be surprised if either of them were real.
+
+
+  [refused_by_a_safeguard]
+  Nothing was refused. Each picture was opened three times, which is the limit. Nothing else was opened, no script or measuring was used, and no file was written.
+

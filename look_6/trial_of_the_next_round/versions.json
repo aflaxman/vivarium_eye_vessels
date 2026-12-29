@@ -1,4 +1,5 @@
 {
+ "A0": {},
  "C1": {
   "deep_held_um": [
    6.0,
@@ -112,6 +113,9 @@
    ]
   }
  },
+ "E1": {
+  "downhill_from_edge": 1.6
+ },
  "F1": {},
  "F2": {
   "deep_drain_held": [
@@ -164,6 +168,66 @@
    "rough_mm": [
     0.2,
     0.6
+   ]
+  }
+ },
+ "G1": {
+  "route": {
+   "far_deg": 45.0,
+   "reach": [
+    0.1,
+    0.1,
+    1.0,
+    0.15
+   ]
+  }
+ },
+ "G2": {
+  "route": {
+   "far_deg": 45.0,
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
+  }
+ },
+ "G3": {
+  "route": {
+   "far_deg": 70.0,
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
+  }
+ },
+ "G4": {
+  "route": {
+   "far_deg": 45.0,
+   "far_lengths": [
+    0.2,
+    0.6
+   ],
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
+  }
+ },
+ "G5": {
+  "route": {
+   "far_deg": 45.0,
+   "far_steer": 2.0,
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
    ]
   }
  },
@@ -253,23 +317,43 @@
   }
  },
  "G_0": {},
+ "H1": {
+  "route": {
+   "far_deg": 28.0,
+   "far_lengths": [
+    0.2,
+    0.6
+   ],
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
+  }
+ },
+ "H2": {
+  "deep_line_rung_mm": 0.1,
+  "route": {
+   "far_deg": 28.0,
+   "far_lengths": [
+    0.2,
+    0.6
+   ],
+   "reach": [
+    0.04,
+    0.3,
+    2.0,
+    0.12
+   ]
+  }
+ },
  "J1": {
   "deep_line_join_mm": 0.08,
   "deep_line_join_share": 1.0
  },
  "J2": {
-  "route": {
-   "far_from": [
-    0.15,
-    0.4
-   ],
-   "far_lengths": [
-    0.08,
-    0.3
-   ],
-   "far_steer": 2.5,
-   "far_wander_deg": 40.0
-  }
+  "deep_line_rung_mm": 0.1
  },
  "J3": {
   "downhill_edge_mm": 0.26,
@@ -295,6 +379,202 @@
    "far_wander_deg": 40.0,
    "rim_wider": -0.4,
    "rim_wider_mm": 0.12
+  }
+ },
+ "K1": {
+  "route": {
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 25.0,
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
+  }
+ },
+ "K2": {
+  "route": {
+   "far_deg": 0.0,
+   "free": [
+    90.0,
+    0.35,
+    0.9
+   ],
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
+  }
+ },
+ "K3": {
+  "route": {
+   "far_deg": 0.0,
+   "free": [
+    90.0,
+    0.6,
+    1.6
+   ],
+   "free_deg": 20.0,
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
+  }
+ },
+ "K4": {
+  "route": {
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 35.0,
+   "free_lengths": [
+    0.14,
+    0.45
+   ],
+   "reach": [
+    0.03,
+    0.24,
+    2.0,
+    0.12
+   ]
+  }
+ },
+ "K5": {
+  "route": {
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 35.0,
+   "free_lengths": [
+    0.14,
+    0.45
+   ],
+   "free_power": 0.15,
+   "reach": [
+    0.03,
+    0.3,
+    3.0,
+    0.1
+   ]
+  }
+ },
+ "K6": {
+  "deep_line_gap": 0.95,
+  "deep_line_left_out": 0.02,
+  "route": {
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 35.0,
+   "free_lengths": [
+    0.14,
+    0.45
+   ],
+   "free_power": 0.15,
+   "reach": [
+    0.03,
+    0.3,
+    3.0,
+    0.1
+   ]
+  }
+ },
+ "K7": {
+  "deep_held_um": [
+   6,
+   10
+  ],
+  "deep_line_gap": 0.95,
+  "deep_line_left_out": 0.02,
+  "route": {
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 35.0,
+   "free_lengths": [
+    0.14,
+    0.45
+   ],
+   "free_power": 0.15,
+   "reach": [
+    0.03,
+    0.3,
+    3.0,
+    0.1
+   ]
+  }
+ },
+ "K8": {
+  "deep_line_gap": 0.95,
+  "deep_line_left_out": 0.02,
+  "downhill_from_mm2": 0.0023,
+  "route": {
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 35.0,
+   "free_lengths": [
+    0.14,
+    0.45
+   ],
+   "free_power": 0.15,
+   "reach": [
+    0.03,
+    0.3,
+    3.0,
+    0.1
+   ]
+  }
+ },
+ "K9": {
+  "deep_line_amount": 1.05,
+  "deep_line_gap": 0.95,
+  "deep_line_left_out": 0.02,
+  "downhill_from_mm2": 0.0032,
+  "route": {
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 35.0,
+   "free_lengths": [
+    0.14,
+    0.45
+   ],
+   "free_power": 0.15,
+   "reach": [
+    0.03,
+    0.3,
+    3.0,
+    0.1
+   ]
+  }
+ },
+ "L1": {
+  "route": {
+   "close": 2,
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 25.0,
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
+  }
+ },
+ "L2": {
+  "route": {
+   "close": 3,
+   "far_deg": 0.0,
+   "free": "field",
+   "free_deg": 25.0,
+   "reach": [
+    0.04,
+    0.34,
+    2.0,
+    0.15
+   ]
   }
  },
  "L5": {
@@ -425,40 +705,27 @@
   }
  },
  "N1": {
-  "deep_line_gap_edge": 0.06,
-  "deep_line_gap_outside": 0.35,
-  "route": {
-   "rim_from": [
-    2.5,
-    0.3
-   ]
-  }
+  "line_edge_lumen": 0.6,
+  "side_tree_ring_broken": 0.03,
+  "side_tree_ring_lumen": 1.25
  },
  "N2": {
-  "route": {
-   "around": 0.75
-  }
+  "line_edge_lumen": 0.6,
+  "line_gap": 0.65,
+  "line_gap_most": 0.034,
+  "side_tree_ring_broken": 0.03,
+  "side_tree_ring_lumen": 1.25
  },
  "N3": {
-  "deep_line_gap_edge": 0.06,
-  "deep_line_gap_outside": 0.35,
-  "route": {
-   "around": 0.75,
-   "rim_from": [
-    2.5,
-    0.3
-   ]
-  }
+  "line_edge_lumen": 0.65,
+  "side_tree_ring_broken": 0.03,
+  "side_tree_ring_lumen": 1.25
  },
  "N4": {
-  "deep_line_gap_edge": 0.08,
-  "deep_line_gap_outside": 0.4,
-  "route": {
-   "rim_from": [
-    8,
-    0.35
-   ]
-  }
+  "line_edge_lumen": 0.65,
+  "line_gap_edge": 0.038,
+  "side_tree_ring_broken": 0.03,
+  "side_tree_ring_lumen": 1.25
  },
  "N5": {
   "line_ease_rounds": 120
@@ -751,20 +1018,7 @@
   }
  },
  "R1": {
-  "deep_line_gap_edge": 0.06,
-  "deep_line_gap_outside": 0.35,
-  "route": {
-   "around": 0.75,
-   "rim_from": [
-    2.5,
-    0.3
-   ],
-   "weave": {
-    "cut": 0.5,
-    "links": 0.8,
-    "pitch": 0.1
-   }
-  }
+  "downhill_road": 0.35
  },
  "R2": {
   "deep_line_gap_edge": 0.06,
@@ -958,118 +1212,96 @@
   "line_wiggle_deg": 12.0
  },
  "V1": {
-  "deep_line_gap_edge": 0.06,
-  "deep_line_gap_outside": 0.35,
-  "route": {
-   "around": 0.75,
-   "around_rim": [
-    0.45,
-    0.25
-   ],
-   "crowns_from_edge": 0.06,
-   "feet_from_edge": 0.15,
-   "rim_from": [
-    2.5,
-    0.3
-   ],
-   "weave": {
-    "cut": 0.5,
-    "links": 0.8,
-    "pitch": 0.1
-   }
-  }
+  "line_edge_between": 0.055
+ },
+ "V10": {
+  "line_around": 1.9,
+  "line_edge_between": 0.055,
+  "line_edge_lumen": 0.6,
+  "line_gap": 0.65,
+  "line_gap_edge": 0.033,
+  "line_gap_most": 0.034,
+  "side_tree_ring_broken": 0.03,
+  "side_tree_ring_lumen": 1.25
+ },
+ "V11": {
+  "line_edge_lumen": 0.65,
+  "line_gap": 0.65,
+  "line_gap_most": 0.034
+ },
+ "V12": {
+  "line_around": 1.9,
+  "line_edge_lumen": 0.65,
+  "line_gap": 0.65,
+  "line_gap_most": 0.034
+ },
+ "V13": {
+  "line_around": 1.9,
+  "line_edge_lumen": 0.65,
+  "line_gap": 0.65,
+  "line_gap_lumen": 0.8,
+  "line_gap_lumen_sd": 0.15,
+  "line_gap_most": 0.034,
+  "line_lumen_tie": 0.95
+ },
+ "V14": {
+  "line_around": 1.9,
+  "line_edge_lumen": 0.6,
+  "line_gap": 0.65,
+  "line_gap_lumen": 0.8,
+  "line_gap_lumen_sd": 0.15,
+  "line_gap_most": 0.034,
+  "line_lumen_tie": 0.95,
+  "line_wander_deg": 8.0,
+  "line_wiggle_deg": 11.0,
+  "side_tree_ring_broken": 0.03,
+  "side_tree_ring_lumen": 1.25
  },
  "V2": {
-  "deep_held_um": [
-   2.2,
-   12.0
-  ],
-  "deep_line_gap_edge": 0.06,
-  "deep_line_gap_outside": 0.35,
-  "deep_line_lumen_along": 0.12,
-  "deep_line_lumen_sd": 0.42,
-  "deep_sway_lengths": [
-   0.06,
-   0.2
-  ],
-  "deep_sway_sd": 0.45,
-  "route": {
-   "around": 0.75,
-   "around_rim": [
-    0.45,
-    0.25
-   ],
-   "crowns_from_edge": 0.06,
-   "feet_from_edge": 0.15,
-   "rim_from": [
-    2.5,
-    0.3
-   ]
-  }
+  "line_edge_between": 0.045,
+  "line_edge_level": 0.4
  },
  "V3": {
-  "deep_line_gap_edge": 0.06,
-  "deep_line_gap_outside": 0.35,
-  "route": {
-   "around": 0.75,
-   "around_rim": [
-    0.45,
-    0.25
-   ],
-   "crowns_from_edge": 0.06,
-   "feet_from_edge": 0.15,
-   "rim_from": [
-    2.5,
-    0.3
-   ],
-   "strength": [
-    0.0,
-    1.6,
-    1.0
-   ]
-  }
+  "line_around": 1.9,
+  "line_edge_between": 0.045,
+  "line_edge_level": 0.4
  },
  "V4": {
-  "deep_line_gap_edge": 0.06,
-  "deep_line_gap_outside": 0.35,
-  "route": {
-   "around": 0.75,
-   "around_rim": [
-    0.45,
-    0.25
-   ],
-   "crowns_from_edge": 0.06,
-   "feet_from_edge": 0.15,
-   "rim_from": [
-    2.5,
-    0.3
-   ],
-   "rim_uneven": [
-    0.7,
-    [
-     0.4,
-     1.0
-    ]
-   ]
-  }
+  "line_gap_edge": 0.033
  },
  "V5": {
-  "deep_line_gap_edge": 0.06,
-  "deep_line_gap_outside": 0.35,
-  "downhill_road": 0.3,
-  "route": {
-   "around": 0.75,
-   "around_rim": [
-    0.45,
-    0.25
-   ],
-   "crowns_from_edge": 0.06,
-   "feet_from_edge": 0.15,
-   "rim_from": [
-    2.5,
-    0.3
-   ]
-  }
+  "line_edge_between": 0.055,
+  "line_gap_edge": 0.033
+ },
+ "V6": {
+  "line_edge_between": 0.055,
+  "line_edge_lumen": 0.45,
+  "line_gap": 0.65,
+  "line_gap_edge": 0.033,
+  "line_gap_most": 0.034
+ },
+ "V7": {
+  "line_amount": 1.12,
+  "line_edge_between": 0.055,
+  "line_gap": 0.65,
+  "line_gap_edge": 0.033,
+  "line_gap_most": 0.034
+ },
+ "V8": {
+  "line_edge_between": 0.055,
+  "line_edge_lumen": 0.65,
+  "line_gap": 0.65,
+  "line_gap_edge": 0.033,
+  "line_gap_most": 0.034
+ },
+ "V9": {
+  "line_edge_between": 0.055,
+  "line_edge_lumen": 0.45,
+  "line_gap": 0.65,
+  "line_gap_edge": 0.033,
+  "line_gap_most": 0.034,
+  "side_tree_ring_broken": 0.02,
+  "side_tree_ring_lumen": 1.3
  },
  "W1": {
   "deep_line_gap_edge": 0.06,

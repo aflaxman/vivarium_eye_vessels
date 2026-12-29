@@ -1,0 +1,1 @@
+E = [('    edge_lumen: float = 0.25  # so much more at the inner edge, relative; below 0 less\n', '    edge_lumen: float = 0.65  # so much more at the inner edge, relative; below 0 less\n'), ('    gap_edge: float = 0.055  # unless its radius (mm) is above this; 0: every one does\n', '    gap_edge: float = 0.038  # unless its radius (mm) is above this; 0: every one does\n')]

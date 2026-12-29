@@ -1,0 +1,1 @@
+E = [('\n    side_tree_ring_lumen 1.05\n', '\n    side_tree_ring_lumen 1.25\n'), ('\n    side_tree_ring_broken 0.0542\n', '\n    side_tree_ring_broken 0.03\n'), ('\n    line_edge_lumen 0.25\n', '\n    line_edge_lumen 0.65\n'), ('\n    line_gap_edge 0.055\n', '\n    line_gap_edge 0.038\n')]

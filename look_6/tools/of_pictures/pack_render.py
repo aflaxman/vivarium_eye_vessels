@@ -43,10 +43,25 @@ def by_bed(rule):
 OF_THE_PACKAGE = scene.uneven.shares
 
 
+def by_foot(rule, before):
+    """One more factor for what lies about a gathering point of the deep bed: least + (1 - least) u^power, u drawn for the foot by its place; whole at the foot, and none far from it: 1 - (1 - f) exp(-(d / mm)^2). ``bright`` [n]: so many feet of a field keep 1, those with the greatest u."""
+    from scipy.spatial import cKDTree
+    from vivarium_eye_vessels.retina import tissue
+
+    def shares(nodes, segments, seed, uneven):
+        given = before(nodes, segments, seed, uneven); role, bed, kind, a, b = (segments[n].to_numpy() for n in ("role", "bed", "kind", "a", "b")); x, y = (nodes[n].to_numpy(dtype=np.float64) for n in ("x", "y"))
+        up, deep = np.zeros(len(nodes), bool), np.zeros(len(nodes), bool); m = np.isin(role, (5, 6)); up[a[m]] = up[b[m]] = True; m = bed == 3; deep[a[m]] = deep[b[m]] = True; feet = np.flatnonzero(up & deep)
+        least, power, mm = rule; u = tissue.hash01(np.uint64(seed + 977), 9099, np.floor(1000 * x[feet]).astype(np.int64), np.floor(1000 * y[feet]).astype(np.int64), any_stream=True); f = least + (1 - least) * u**power
+        middle = np.c_[(x[a] + x[b]) / 2, (y[a] + y[b]) / 2]; d, i = cKDTree(np.c_[x[feet], y[feet]]).query(middle); ours = (bed == 3) | np.isin(role, (5,)) & (d < 0.03)
+        with np.errstate(under="ignore"): return np.where(ours, given * (1 - (1 - f[i]) * np.exp(-((d / mm) ** 2))), given)
+    return shares
+
+
 def one(job):
     e, versions, IN, OUT = job; nd, sg, meta, grid = pickle.load(open(f"{IN}/pk_{e}.pkl", "rb"))
     for name, numbers in versions:
         numbers = dict(numbers); rule = numbers.pop("shares", None); scene.uneven.shares = by_bed(rule) if rule else OF_THE_PACKAGE
+        feet = numbers.pop("feet", None); scene.uneven.shares = by_foot(feet, scene.uneven.shares) if feet else scene.uneven.shares
         t = time.time(); p = changed(presets.PRESETS["plex_3mm_matched"], numbers)
         s = scene.build_scene(nd, sg, meta, surfaces.from_layer_grid(grid), p, tuple(float(v) for v in meta["field"]["centre"])); t1 = time.time()
         if os.environ.get("ASK"):

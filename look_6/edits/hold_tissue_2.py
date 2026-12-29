@@ -1,0 +1,1 @@
+E = [('    "way_hold": 52063,  # how far about a foot the lines keep to them,\n    "way_free": 52064,  # and how the lines that do not stray\n', '    "way_hold": 52063,  # how far about a foot the lines keep to them,\n    "way_free": 52064,  # and how they stray farther out\n')]

@@ -525,11 +525,27 @@
  
  # The kind and the role of a line in the files of a network: a capillary of a bed.
  _CAPILLARY, _CAPILLARY_OF_A_BED = 3, 7
-@@ -1274,6 +1275,188 @@
+@@ -1253,7 +1254,7 @@
+     return int(goes.sum())
+ 
+ 
+-def _eased(lines: _Lines, rounds: int, share: float) -> None:
++def _eased(lines: _Lines, rounds: int, share: float, there: np.ndarray | None = None) -> None:
+     """Draw every node with two pieces or more towards the middle of its neighbours, a few
+     times and by a share of the way. Ends stay where they are."""
+     count = len(lines.x)
+@@ -1269,9 +1270,209 @@
+     ).tocsr()
+     middle = diags(1.0 / np.maximum(degree, 1)) @ beside
+     pull = np.where(degree > 1, share, 0.0)
++    if there is not None:  # TRIAL
++        pull = np.where(there, pull, 0.0)
+     for _ in range(rounds):
+         lines.x = lines.x + pull * (middle @ lines.x - lines.x)
          lines.y = lines.y + pull * (middle @ lines.y - lines.y)
- 
- 
-+def _woven(lines: _Lines, key: np.uint64, banks: Banks, links: pd.DataFrame, n: dict) -> dict:
++
++
++def _woven(lines: _Lines, key: np.uint64, banks: Banks, links: pd.DataFrame, n: dict, outside: Field | None = None) -> dict:
 +    """TRIAL: links between lines that run side by side, one asked for in a cell of ``pitch`` mm with the chance
 +    ``links``, over ``apart`` mm; and of the strands between two such links the share ``cut`` is taken out, so that the
 +    way goes on over a link to the line beside it."""
@@ -539,6 +555,7 @@
 +    count = len(lines.x)
 +    if not count or share <= 0.0:
 +        return {}
++    corners = []
 +    stream = tissue.STREAMS["line_left_out"]
 +    at = np.column_stack([lines.x, lines.y])
 +    name = tissue.hash_u64(key, stream, *tissue.cell_names(lines.x, lines.y))
@@ -558,7 +575,17 @@
 +    order = np.lexsort((rank[free], cj, ci))
 +    first = np.r_[True, (np.diff(ci[order]) != 0) | (np.diff(cj[order]) != 0)]
 +    asks = free[order[first]]
-+    asks = asks[tissue.hash01(name[asks], stream, np.int64(12)) < share]
++    here = np.ones(len(asks))
++    if n.get("where"):  # near the inner edge, and in patches of the tissue
++        spec = n["where"]; here[:] = 0.0
++        if spec.get("rim") and outside is not None:
++            here = np.maximum(here, (outside(lines.x[asks], lines.y[asks]) < float(spec["rim"])).astype(float))
++        if spec.get("patch"):
++            mm, part = spec["patch"]
++            field = tissue.waves(key, stream, (0.8 * mm, 2.0 * mm), 48, component=31)
++            from scipy.stats import norm
++            here = np.maximum(here, (tissue.noise(at[asks], field) > norm.ppf(1.0 - part)).astype(float))
++    asks = asks[tissue.hash01(name[asks], stream, np.int64(12)) < share * here]
 +    asks = asks[np.lexsort((lines.y[asks], lines.x[asks]))]
 +    tree = cKDTree(at)
 +    near = tree.query_ball_point(at[asks], high)
@@ -582,6 +609,7 @@
 +        if way < 0 or taken[end] or taken[some[way]]:
 +            continue
 +        other = int(some[way]); taken[end] = taken[other] = True
++        corners += [at[end], at[other]]
 +        parts = max(int(round(np.hypot(*(at[other] - at[end])) / 0.006)), 2)
 +        t = np.arange(1, parts) / parts
 +        new_x.append((1 - t) * at[end, 0] + t * at[other, 0]); new_y.append((1 - t) * at[end, 1] + t * at[other, 1])
@@ -621,6 +649,10 @@
 +        lines.a, lines.b = lines.a[stay], lines.b[stay]
 +        lines.keep(lines.pieces_at() > 0)
 +        gone = int(goes.sum())
++    if n.get("soften"):  # the corners about both ends of a link are rounded
++        rounds, reach = n["soften"]
++        off, _ = cKDTree(np.array(corners)).query(np.column_stack([lines.x, lines.y]))
++        _eased(lines, int(rounds), 0.4, off < float(reach))
 +    return {"links": len(new_x), "cut": gone}
 +
 +
@@ -709,12 +741,10 @@
 +        lines.foot = np.r_[lines.foot, np.full(number - count, _NONE, dtype=np.int64)]
 +        lines.add(np.concatenate(new_a), np.concatenate(new_b))
 +    return {"ends_near_the_edge": asked, "arcs": laid, "of_them_between_two_ends": to_ends}
-+
-+
+ 
+ 
  def _thinned(lines: _Lines, key: np.uint64, piece: float) -> None:
-     """Take nodes between two pieces out of the lines until no two pieces that follow each
-     other are together as short as ``piece``.
-@@ -1611,20 +1794,58 @@
+@@ -1611,20 +1812,58 @@
      edge, flow = _edge_of(outside, fine, rule), None
      if veins is not None and ways is not None:
          at = (fine.side, (fine.i0, fine.j0), fine.shape, veins.x, veins.y, veins.parent)
@@ -775,13 +805,13 @@
          line = np.where(flow.drains, way, line)
      line = skeletonize(line)
      open_, stands_on = _cut_before_the_vessels(key, line, fine, banks, walls, rule)
-@@ -2724,6 +2945,12 @@
+@@ -2724,6 +2963,12 @@
          left_out = _without_the_left_out(
              lines, bed_key, rule.left_out, rule.left_out_most, too_close
          )
 +        if ROUTE is not None and ROUTE.get("weave") and drains:  # TRIAL
 +            _eased(lines, 10, rule.ease)
-+            print("woven", _woven(lines, bed_key, banks, places.links, ROUTE["weave"]), flush=True)
++            print("woven", _woven(lines, bed_key, banks, places.links, ROUTE["weave"], outside), flush=True)
 +        if ROUTE is not None and ROUTE.get("arcade") and drains and outside is not None:  # TRIAL
 +            _eased(lines, 10, rule.ease)
 +            print("arcades", _arcades(lines, bed_key, banks, places.links, outside, ROUTE["arcade"]), flush=True)

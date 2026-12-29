@@ -1,0 +1,2018 @@
+[
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "203",
+  "version": "C1"
+ },
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "203",
+  "version": "CRG"
+ },
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "203",
+  "version": "V1R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "203",
+  "version": "CR"
+ },
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "E",
+  "eye": "203",
+  "version": "F3R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 1,
+  "letter": "F",
+  "eye": "203",
+  "version": "L5R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "201",
+  "version": "C1"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "201",
+  "version": "V1R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "201",
+  "version": "CR"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "201",
+  "version": "CRG"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "E",
+  "eye": "201",
+  "version": "F3R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 2,
+  "letter": "F",
+  "eye": "201",
+  "version": "L5R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "205",
+  "version": "V1R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "205",
+  "version": "CR"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "205",
+  "version": "C1"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "205",
+  "version": "CRG"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "E",
+  "eye": "205",
+  "version": "F3R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 3,
+  "letter": "F",
+  "eye": "205",
+  "version": "L5R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "207",
+  "version": "CRG"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "207",
+  "version": "L5R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "207",
+  "version": "C1"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "207",
+  "version": "CR"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "E",
+  "eye": "207",
+  "version": "F3R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 4,
+  "letter": "F",
+  "eye": "207",
+  "version": "V1R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "197",
+  "version": "CRG"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "197",
+  "version": "V1R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "197",
+  "version": "L5R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "197",
+  "version": "F3R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "E",
+  "eye": "197",
+  "version": "C1"
+ },
+ {
+  "reader": 1,
+  "eye_number": 5,
+  "letter": "F",
+  "eye": "197",
+  "version": "CR"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "215",
+  "version": "V1R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "215",
+  "version": "C1"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "215",
+  "version": "F3R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "215",
+  "version": "L5R"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "E",
+  "eye": "215",
+  "version": "CR"
+ },
+ {
+  "reader": 1,
+  "eye_number": 6,
+  "letter": "F",
+  "eye": "215",
+  "version": "CRG"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "197",
+  "version": "L5R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "197",
+  "version": "CR"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "197",
+  "version": "V1R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "197",
+  "version": "C1"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "E",
+  "eye": "197",
+  "version": "CRG"
+ },
+ {
+  "reader": 2,
+  "eye_number": 1,
+  "letter": "F",
+  "eye": "197",
+  "version": "F3R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "215",
+  "version": "CRG"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "215",
+  "version": "F3R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "215",
+  "version": "C1"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "215",
+  "version": "CR"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "E",
+  "eye": "215",
+  "version": "V1R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 2,
+  "letter": "F",
+  "eye": "215",
+  "version": "L5R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "203",
+  "version": "CR"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "203",
+  "version": "F3R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "203",
+  "version": "L5R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "203",
+  "version": "V1R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "E",
+  "eye": "203",
+  "version": "CRG"
+ },
+ {
+  "reader": 2,
+  "eye_number": 3,
+  "letter": "F",
+  "eye": "203",
+  "version": "C1"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "201",
+  "version": "C1"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "201",
+  "version": "CRG"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "201",
+  "version": "L5R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "201",
+  "version": "CR"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "E",
+  "eye": "201",
+  "version": "F3R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 4,
+  "letter": "F",
+  "eye": "201",
+  "version": "V1R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "207",
+  "version": "F3R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "207",
+  "version": "L5R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "207",
+  "version": "C1"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "207",
+  "version": "CRG"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "E",
+  "eye": "207",
+  "version": "CR"
+ },
+ {
+  "reader": 2,
+  "eye_number": 5,
+  "letter": "F",
+  "eye": "207",
+  "version": "V1R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "205",
+  "version": "C1"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "205",
+  "version": "F3R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "205",
+  "version": "CRG"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "205",
+  "version": "CR"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "E",
+  "eye": "205",
+  "version": "L5R"
+ },
+ {
+  "reader": 2,
+  "eye_number": 6,
+  "letter": "F",
+  "eye": "205",
+  "version": "V1R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "215",
+  "version": "V1R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "215",
+  "version": "CR"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "215",
+  "version": "CRG"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "215",
+  "version": "C1"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "E",
+  "eye": "215",
+  "version": "L5R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 1,
+  "letter": "F",
+  "eye": "215",
+  "version": "F3R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "203",
+  "version": "CR"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "203",
+  "version": "V1R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "203",
+  "version": "C1"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "203",
+  "version": "CRG"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "E",
+  "eye": "203",
+  "version": "F3R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 2,
+  "letter": "F",
+  "eye": "203",
+  "version": "L5R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "205",
+  "version": "CR"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "205",
+  "version": "CRG"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "205",
+  "version": "C1"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "205",
+  "version": "V1R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "E",
+  "eye": "205",
+  "version": "L5R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 3,
+  "letter": "F",
+  "eye": "205",
+  "version": "F3R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "201",
+  "version": "F3R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "201",
+  "version": "V1R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "201",
+  "version": "CR"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "201",
+  "version": "C1"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "E",
+  "eye": "201",
+  "version": "L5R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 4,
+  "letter": "F",
+  "eye": "201",
+  "version": "CRG"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "197",
+  "version": "L5R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "197",
+  "version": "V1R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "197",
+  "version": "CR"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "197",
+  "version": "CRG"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "E",
+  "eye": "197",
+  "version": "F3R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 5,
+  "letter": "F",
+  "eye": "197",
+  "version": "C1"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "207",
+  "version": "CRG"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "207",
+  "version": "F3R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "207",
+  "version": "CR"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "207",
+  "version": "L5R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "E",
+  "eye": "207",
+  "version": "V1R"
+ },
+ {
+  "reader": 3,
+  "eye_number": 6,
+  "letter": "F",
+  "eye": "207",
+  "version": "C1"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "215",
+  "version": "C1"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "215",
+  "version": "L5R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "215",
+  "version": "CRG"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "215",
+  "version": "F3R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "E",
+  "eye": "215",
+  "version": "CR"
+ },
+ {
+  "reader": 4,
+  "eye_number": 1,
+  "letter": "F",
+  "eye": "215",
+  "version": "V1R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "197",
+  "version": "V1R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "197",
+  "version": "CR"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "197",
+  "version": "F3R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "197",
+  "version": "CRG"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "E",
+  "eye": "197",
+  "version": "C1"
+ },
+ {
+  "reader": 4,
+  "eye_number": 2,
+  "letter": "F",
+  "eye": "197",
+  "version": "L5R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "201",
+  "version": "CR"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "201",
+  "version": "CRG"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "201",
+  "version": "V1R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "201",
+  "version": "L5R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "E",
+  "eye": "201",
+  "version": "C1"
+ },
+ {
+  "reader": 4,
+  "eye_number": 3,
+  "letter": "F",
+  "eye": "201",
+  "version": "F3R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "205",
+  "version": "V1R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "205",
+  "version": "CRG"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "205",
+  "version": "F3R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "205",
+  "version": "C1"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "E",
+  "eye": "205",
+  "version": "CR"
+ },
+ {
+  "reader": 4,
+  "eye_number": 4,
+  "letter": "F",
+  "eye": "205",
+  "version": "L5R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "207",
+  "version": "V1R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "207",
+  "version": "CR"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "207",
+  "version": "CRG"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "207",
+  "version": "F3R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "E",
+  "eye": "207",
+  "version": "C1"
+ },
+ {
+  "reader": 4,
+  "eye_number": 5,
+  "letter": "F",
+  "eye": "207",
+  "version": "L5R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "203",
+  "version": "CR"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "203",
+  "version": "CRG"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "203",
+  "version": "L5R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "203",
+  "version": "V1R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "E",
+  "eye": "203",
+  "version": "F3R"
+ },
+ {
+  "reader": 4,
+  "eye_number": 6,
+  "letter": "F",
+  "eye": "203",
+  "version": "C1"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "215",
+  "version": "CR"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "215",
+  "version": "L5R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "215",
+  "version": "F3R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "215",
+  "version": "C1"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "E",
+  "eye": "215",
+  "version": "CRG"
+ },
+ {
+  "reader": 5,
+  "eye_number": 1,
+  "letter": "F",
+  "eye": "215",
+  "version": "V1R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "207",
+  "version": "F3R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "207",
+  "version": "CR"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "207",
+  "version": "V1R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "207",
+  "version": "C1"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "E",
+  "eye": "207",
+  "version": "L5R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 2,
+  "letter": "F",
+  "eye": "207",
+  "version": "CRG"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "201",
+  "version": "V1R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "201",
+  "version": "CR"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "201",
+  "version": "CRG"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "201",
+  "version": "L5R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "E",
+  "eye": "201",
+  "version": "F3R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 3,
+  "letter": "F",
+  "eye": "201",
+  "version": "C1"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "205",
+  "version": "F3R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "205",
+  "version": "L5R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "205",
+  "version": "CR"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "205",
+  "version": "CRG"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "E",
+  "eye": "205",
+  "version": "C1"
+ },
+ {
+  "reader": 5,
+  "eye_number": 4,
+  "letter": "F",
+  "eye": "205",
+  "version": "V1R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "197",
+  "version": "CR"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "197",
+  "version": "L5R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "197",
+  "version": "C1"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "197",
+  "version": "V1R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "E",
+  "eye": "197",
+  "version": "F3R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 5,
+  "letter": "F",
+  "eye": "197",
+  "version": "CRG"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "203",
+  "version": "C1"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "203",
+  "version": "L5R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "203",
+  "version": "CRG"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "203",
+  "version": "V1R"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "E",
+  "eye": "203",
+  "version": "CR"
+ },
+ {
+  "reader": 5,
+  "eye_number": 6,
+  "letter": "F",
+  "eye": "203",
+  "version": "F3R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "201",
+  "version": "L5R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "201",
+  "version": "CR"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "201",
+  "version": "F3R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "201",
+  "version": "CRG"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "E",
+  "eye": "201",
+  "version": "V1R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 1,
+  "letter": "F",
+  "eye": "201",
+  "version": "C1"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "205",
+  "version": "V1R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "205",
+  "version": "L5R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "205",
+  "version": "CR"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "205",
+  "version": "CRG"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "E",
+  "eye": "205",
+  "version": "C1"
+ },
+ {
+  "reader": 6,
+  "eye_number": 2,
+  "letter": "F",
+  "eye": "205",
+  "version": "F3R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "203",
+  "version": "L5R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "203",
+  "version": "V1R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "203",
+  "version": "F3R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "203",
+  "version": "CR"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "E",
+  "eye": "203",
+  "version": "CRG"
+ },
+ {
+  "reader": 6,
+  "eye_number": 3,
+  "letter": "F",
+  "eye": "203",
+  "version": "C1"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "215",
+  "version": "CR"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "215",
+  "version": "CRG"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "215",
+  "version": "V1R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "215",
+  "version": "F3R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "E",
+  "eye": "215",
+  "version": "L5R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 4,
+  "letter": "F",
+  "eye": "215",
+  "version": "C1"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "207",
+  "version": "V1R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "207",
+  "version": "F3R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "207",
+  "version": "CR"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "207",
+  "version": "C1"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "E",
+  "eye": "207",
+  "version": "CRG"
+ },
+ {
+  "reader": 6,
+  "eye_number": 5,
+  "letter": "F",
+  "eye": "207",
+  "version": "L5R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "197",
+  "version": "C1"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "197",
+  "version": "CRG"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "197",
+  "version": "CR"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "197",
+  "version": "F3R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "E",
+  "eye": "197",
+  "version": "V1R"
+ },
+ {
+  "reader": 6,
+  "eye_number": 6,
+  "letter": "F",
+  "eye": "197",
+  "version": "L5R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "205",
+  "version": "V1R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "205",
+  "version": "CRG"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "205",
+  "version": "F3R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "205",
+  "version": "C1"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "E",
+  "eye": "205",
+  "version": "L5R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 1,
+  "letter": "F",
+  "eye": "205",
+  "version": "CR"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "201",
+  "version": "F3R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "201",
+  "version": "L5R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "201",
+  "version": "V1R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "201",
+  "version": "CRG"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "E",
+  "eye": "201",
+  "version": "CR"
+ },
+ {
+  "reader": 7,
+  "eye_number": 2,
+  "letter": "F",
+  "eye": "201",
+  "version": "C1"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "215",
+  "version": "L5R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "215",
+  "version": "C1"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "215",
+  "version": "CR"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "215",
+  "version": "CRG"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "E",
+  "eye": "215",
+  "version": "V1R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 3,
+  "letter": "F",
+  "eye": "215",
+  "version": "F3R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "197",
+  "version": "CR"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "197",
+  "version": "L5R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "197",
+  "version": "F3R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "197",
+  "version": "C1"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "E",
+  "eye": "197",
+  "version": "V1R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 4,
+  "letter": "F",
+  "eye": "197",
+  "version": "CRG"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "207",
+  "version": "CR"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "207",
+  "version": "V1R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "207",
+  "version": "CRG"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "207",
+  "version": "C1"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "E",
+  "eye": "207",
+  "version": "L5R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 5,
+  "letter": "F",
+  "eye": "207",
+  "version": "F3R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "203",
+  "version": "CR"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "203",
+  "version": "F3R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "203",
+  "version": "C1"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "203",
+  "version": "V1R"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "E",
+  "eye": "203",
+  "version": "CRG"
+ },
+ {
+  "reader": 7,
+  "eye_number": 6,
+  "letter": "F",
+  "eye": "203",
+  "version": "L5R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "A",
+  "eye": "201",
+  "version": "CR"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "B",
+  "eye": "201",
+  "version": "CRG"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "C",
+  "eye": "201",
+  "version": "F3R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "D",
+  "eye": "201",
+  "version": "L5R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "E",
+  "eye": "201",
+  "version": "V1R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 1,
+  "letter": "F",
+  "eye": "201",
+  "version": "C1"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "A",
+  "eye": "215",
+  "version": "C1"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "B",
+  "eye": "215",
+  "version": "F3R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "C",
+  "eye": "215",
+  "version": "CRG"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "D",
+  "eye": "215",
+  "version": "CR"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "E",
+  "eye": "215",
+  "version": "V1R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 2,
+  "letter": "F",
+  "eye": "215",
+  "version": "L5R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "A",
+  "eye": "197",
+  "version": "CR"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "B",
+  "eye": "197",
+  "version": "F3R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "C",
+  "eye": "197",
+  "version": "CRG"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "D",
+  "eye": "197",
+  "version": "V1R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "E",
+  "eye": "197",
+  "version": "C1"
+ },
+ {
+  "reader": 8,
+  "eye_number": 3,
+  "letter": "F",
+  "eye": "197",
+  "version": "L5R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "A",
+  "eye": "203",
+  "version": "CR"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "B",
+  "eye": "203",
+  "version": "L5R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "C",
+  "eye": "203",
+  "version": "CRG"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "D",
+  "eye": "203",
+  "version": "C1"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "E",
+  "eye": "203",
+  "version": "F3R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 4,
+  "letter": "F",
+  "eye": "203",
+  "version": "V1R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "A",
+  "eye": "207",
+  "version": "V1R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "B",
+  "eye": "207",
+  "version": "F3R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "C",
+  "eye": "207",
+  "version": "CRG"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "D",
+  "eye": "207",
+  "version": "C1"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "E",
+  "eye": "207",
+  "version": "CR"
+ },
+ {
+  "reader": 8,
+  "eye_number": 5,
+  "letter": "F",
+  "eye": "207",
+  "version": "L5R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "A",
+  "eye": "205",
+  "version": "CR"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "B",
+  "eye": "205",
+  "version": "V1R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "C",
+  "eye": "205",
+  "version": "C1"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "D",
+  "eye": "205",
+  "version": "L5R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "E",
+  "eye": "205",
+  "version": "F3R"
+ },
+ {
+  "reader": 8,
+  "eye_number": 6,
+  "letter": "F",
+  "eye": "205",
+  "version": "CRG"
+ }
+]

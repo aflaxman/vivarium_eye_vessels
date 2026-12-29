@@ -74,3 +74,18 @@ development branch):
   before `N3` in 31 of 47. Nothing of it is in the package yet.
 - `tools/of_pictures`: what measures the pictures and draws them again with other numbers of the
   instrument. The measures are a guide for what to give to readers; they judge no version.
+
+Added in the early hours of 29 December:
+
+- `readings/counts/of_110.txt` to `of_123.txt`: fourteen more comparisons in the same form, with their
+  keys. The readers are AI models. In the pictures of three eyes of the comparisons 115 and 116 a haze
+  of the last version stood in every version, by a fault of the drawing script; counted again on the
+  other eyes alone the results are the same.
+- 121 and 123 are of the superficial slab, the others of the deep one. The new vessels and the new
+  camera were put before the version of 14d49103 in the superficial slab as well (42 of 48 orders).
+- `package_in_progress/against_0ede8960.patch`: the package with what was taken from these comparisons:
+  new vessels along the edge of the dark middle, wider capillaries, straighter ways, and in the
+  instrument a brightness of its own for every small vessel from the top of the deep slab down
+  (`octa/uneven.py`), a grey ground in patches, a speckle of the size of the beam and a gain of the deep
+  slab. Its documents, pins and counts of tests are not finished, and it was not tested as a whole.
+- `edits`: the replacements with which this was written into the package.

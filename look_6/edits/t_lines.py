@@ -1,31 +1,56 @@
 E = [
-    ("            return lines._angles(BED_KEY, guides, coarse, fine, outside, edge, rule)\n",
-     "            return lines._angles(BED_KEY, guides, coarse, fine, outside, edge, None, rule)\n"),
-    ("from vivarium_eye_vessels.retina import beds, interchange, lines, tissue\n",
-     "from vivarium_eye_vessels.retina import beds, downhill, interchange, lines, tissue\n"),
-    ("*The planted tissue* (``PLANTED``) has all that a bed can meet:",
-     "*Lines that are ways* (``WAYS``) run to the feet of the veins of a bed, which are planted here as\n"
-     "small crowns of straight branches. They are counted against the ways themselves, and against\n"
-     "the lines of the same bed that is told of no way.\n\n"
-     "*The planted tissue* (``PLANTED``) has all that a bed can meet:"),
-    ("""    "a box of three": (dict(box=(0.0, 1.0, 0.0)), NO_BOX),
-""", """    "a dictionary for the ways": (
-        dict(ways={}),
-        "^The ways on which a bed in lines drains are a downhill.Rule, or None; got dict",
-    ),
-    "a box of three": (dict(box=(0.0, 1.0, 0.0)), NO_BOX),
-"""),
-    ("""    \"\"\"``lay`` refuses, with the name of the argument: numbers that are no ``Rule``, banks
-    and vessels beyond the box that are no ``Banks``, places that are none or not the banks in
-    their order, a function
-    that is none or that does not give one finite number, or one truth value, for every
-    place, a box that is not four finite numbers with x0 <= x1 and y0 <= y1 or whose lattice
-    has more than 2^24 cells, and a capillary lumen that is none.\"\"\"
-""", """    \"\"\"``lay`` refuses, with the name of the argument: numbers that are no ``Rule``, numbers of
-    the ways that are no ``downhill.Rule``, banks and vessels beyond the box that are no
-    ``Banks``, places that are none or not the banks in their order, a function that is none or
-    that does not give one finite number, or one truth value, for every place, a box that is
-    not four finite numbers with x0 <= x1 and y0 <= y1 or whose lattice has more than 2^24
-    cells, and a capillary lumen that is none.\"\"\"
-"""),
+('''    is nearer the finer the branch is. So hardly one line ends in the open within 0.03 mm of a
+    branch, on crowns of branches 9 um wide and on the same of 6 um, and about as many lines
+    stand on the one as on the other."""
+    feet, stand = ((0.30, 0.30), (0.75, 0.50), (1.25, 0.30)), []
+    turns = [(k, k + turn) for k in range(3) for turn in (0.5, 2.4, 4.6)]
+    for radius in (0.0045, 0.0030):
+        crowns = []
+        for k, turn in turns:
+            tip = feet[k][0] + 0.13 * math.cos(turn), feet[k][1] + 0.13 * math.sin(turn)
+            crowns.append(Vessel(VEIN, radius, feet[k], tip))
+        banks = banks_of(*crowns)
+        rule = numbers(**AS_FOUND, wander_deg=0.0, wiggle_deg=0.0)
+        bed = laid(banks, rule, box=(0.0, 1.6, 0.0, 0.8), ways=WAYS)
+        at, a, b, stands = graph_of(bed)
+        in_the_open = (np.bincount(np.r_[a, b], minlength=len(at)) == 1) & ~stands
+        off = np.hypot(*(at[in_the_open][:, None] - np.column_stack([banks.x, banks.y])).T)
+        assert (off.min(axis=0) < 0.03).sum() <= 2
+        stand.append(int(stands.sum()))
+    assert min(stand) > 30 and stand[1] > 0.9 * stand[0]
+''', '''    is nearer the finer the branch is. So hardly one line ends in the open within 0.03 mm of a
+    branch, on crowns of branches 9 um wide and on the same of 6 um, and about as many lines
+    stand on the one as on the other, at two places of the tissue together."""
+    feet, stand = ((0.30, 0.30), (0.75, 0.50), (1.25, 0.30)), []
+    turns = [(k, k + turn) for k in range(3) for turn in (0.5, 2.4, 4.6)]
+    rule = numbers(**AS_FOUND, wander_deg=0.0, wiggle_deg=0.0)
+    for radius, of_x in itertools.product((0.0045, 0.0030), (0.0, 1.6)):
+        crowns = []
+        for k, turn in turns:
+            foot = feet[k][0] + of_x, feet[k][1]
+            tip = foot[0] + 0.13 * math.cos(turn), foot[1] + 0.13 * math.sin(turn)
+            crowns.append(Vessel(VEIN, radius, foot, tip))
+        banks = banks_of(*crowns)
+        bed = laid(banks, rule, box=(of_x, of_x + 1.6, 0.0, 0.8), ways=WAYS)
+        at, a, b, stands = graph_of(bed)
+        in_the_open = (np.bincount(np.r_[a, b], minlength=len(at)) == 1) & ~stands
+        off = np.hypot(*(at[in_the_open][:, None] - np.column_stack([banks.x, banks.y])).T)
+        assert (off.min(axis=0) < 0.03).sum() <= 2
+        stand.append(int(stands.sum()))
+    assert min(stand) > 25 and sum(stand[2:]) > 0.8 * sum(stand[:2])
+'''),
+('''    Elsewhere both are those of a bed without ways. A way is asked for with that direction and
+    that noise and may run where a line may stand outside the inner edge; and where a branch
+    lies within reach the lines are cells of a way, and elsewhere of a ridge."""
+''', '''    Elsewhere both are those of a bed without ways. A way is asked for with that direction and
+    that noise, with how far every cell lies outside the inner edge, and may run where a line
+    may stand outside it; and where a branch lies within reach the lines are cells of a way,
+    and elsewhere of a ridge."""
+'''),
+('''    of_flow, of_angle, of_height, allowed, of_side, of_ways, way = asked["streams"]
+    assert of_flow is flow and of_ways is WAYS and of_side == CELL
+''', '''    of_flow, of_angle, of_height, allowed, of_side, of_ways, off, way = asked["streams"]
+    assert of_flow is flow and of_ways is WAYS and of_side == CELL
+    np.testing.assert_allclose(off, outside(grid_x, grid_y), rtol=0, atol=1e-12)
+'''),
 ]

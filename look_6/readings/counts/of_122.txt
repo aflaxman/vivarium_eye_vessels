@@ -1,0 +1,13 @@
+8 readers; first: {'KHX': 48}
+by eye: {'197': {'KHX': 8}, '201': {'KHX': 8}, '203': {'KHX': 8}, '205': {'KHX': 8}, '207': {'KHX': 8}, '215': {'KHX': 8}}
+by reader: {6: {'KHX': 6}, 8: {'KHX': 6}, 5: {'KHX': 6}, 2: {'KHX': 6}, 4: {'KHX': 6}, 7: {'KHX': 6}, 3: {'KHX': 6}, 1: {'KHX': 6}}
+clear: {'clear': 18, 'fairly clear': 30, 'nearly a guess': 0}
+outer_field    B3 2.65  B3W 3.56  KHX 4.98
+gathering      B3 3.48  B3W 3.90  KHX 4.92
+ground         B3 3.15  B3W 3.79  KHX 4.62
+rim            B3 4.42  B3W 4.42  KHX 4.42
+lines          B3 3.02  B3W 3.71  KHX 4.62
+48 orders; mean place (1 is the most alike): B3 2.98  B3W 2.02  KHX 1.00
+B3 before B3W: 1 of 48 | eyes 197:0/8 201:0/8 203:1/8 205:0/8 207:0/8 215:0/8 | readers 1:0/6 2:0/6 3:0/6 4:0/6 5:0/6 6:1/6 7:0/6 8:0/6
+B3 before KHX: 0 of 48 | eyes 197:0/8 201:0/8 203:0/8 205:0/8 207:0/8 215:0/8 | readers 1:0/6 2:0/6 3:0/6 4:0/6 5:0/6 6:0/6 7:0/6 8:0/6
+B3W before KHX: 0 of 48 | eyes 197:0/8 201:0/8 203:0/8 205:0/8 207:0/8 215:0/8 | readers 1:0/6 2:0/6 3:0/6 4:0/6 5:0/6 6:0/6 7:0/6 8:0/6

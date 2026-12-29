@@ -459,3 +459,18 @@ has the step do with its numbers.
 Of the ranges that the register kept free, the step takes the training eyes 558001 to 558020 (four of them set
 aside) and the development eyes 385001 to 385010 (four of them set aside). It touches no number of the range
 of the test eyes, no tube field, and not the two numbers that the development range leaves out.
+
+## Entered after the register was made: the second 3D experiment, the whole of it (2026-12-29T10:21:14Z)
+
+The text and the code were fixed with the SHA-256 `c094386ee50721ef09248447f6a6026f09b8f3e829d2ea64cd801b895facf08f` (`three_d/exp3d2/protocol/fixed.json`).
+Its grower is a frozen copy of the package between two commits (`three_d/exp3d2/pkg`, digest `8c515779648831bd6482aa4b226c8b418a6226946d0303481748176cb0e61044`),
+which is another generator than any commit has: its eyes are not those of the same seeds elsewhere.
+
+| entry | kind | numbers | what the experiment does with them | for a new test |
+|---|---|---|---|---|
+| E128 | eye | 558021 to 558044 | training eyes: 24 scans of each in each of two families | seen, cannot be a test eye |
+| E129 | eye | 385011 to 385014 | development eyes: thresholds of the networks, numbers of the method without training; a pilot network was scored on them before the text was fixed | seen, cannot be a test eye |
+| E130 | eye | 24 of 444001 to 444999, in the order of the SHA-256 of `digest/number` | test eyes: 2 scans each, read once. Which they are stands in `three_d/exp3d2/data/test_eyes.json` once they are derived; until then no number of the range was grown or looked at | the 24 are seen after the reading; the rest of the range stays free |
+| T011 | training | 201 to 206, and 900 (a pilot of 2,000 steps) | the networks of both arms | may be used again, say so in the new text |
+
+The scans of an eye are drawn from the numbers (eye, scan, family, stream) and have no seeds of their own.

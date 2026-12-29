@@ -1,0 +1,13 @@
+{
+ "family": "random",
+ "seed": 900,
+ "steps": 2000,
+ "width": 16,
+ "window": 64,
+ "batch": 2,
+ "threads": 1,
+ "numbers": 353921,
+ "seconds": 1309,
+ "torch": "2.16.0+cpu",
+ "taken_up_at": 0
+}

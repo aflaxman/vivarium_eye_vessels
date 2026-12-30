@@ -1,0 +1,26 @@
+{
+ "numbers": {
+  "sxy": 0.5,
+  "sz": 1.4,
+  "above": "subtract",
+  "q": 0.2,
+  "fade": 400.0,
+  "skip": 1,
+  "hat": 0,
+  "peak": 0.95,
+  "line": "8",
+  "scales": [
+   1.0
+  ],
+  "mix": 1.0,
+  "local": 1.1,
+  "top": 80.0,
+  "least": 0,
+  "depth": 1.0
+ },
+ "threshold": 144,
+ "score_on_development": 0.8628486182513917,
+ "scans": 4,
+ "asked": 1754,
+ "seconds": 22332
+}

@@ -1,0 +1,13 @@
+{
+ "family": "held",
+ "seed": 204,
+ "steps": 16000,
+ "width": 16,
+ "window": 64,
+ "batch": 2,
+ "threads": 1,
+ "numbers": 353921,
+ "seconds": 19105,
+ "torch": "2.16.0+cpu",
+ "taken_up_at": 0
+}

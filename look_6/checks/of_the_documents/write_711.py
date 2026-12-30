@@ -12,7 +12,7 @@ rows = {e: json.loads((out / f"rows_{e}.json").read_text()) for e in {*fit, *twe
 def of(eyes, drawn): return [r for e in eyes for r in rows[e] if r["preset"] == "plex_3mm_export" and bool(r["drawn"]) == drawn]
 A, B, D = of(fit, False), of(twelve, False), of(eleven, True)
 print(len(A), len(B), len(D), "scans")
-text = doc.read_text(encoding="utf-8"); a = text.index("### 7.11"); b = text.index("\n## 8.", a); head, part, tail = text[:a], text[a:b], text[b:]
+text = doc.read_text(encoding="utf-8"); a = text.index("### 7.11"); b = text.index("\n### 7.12", a); head, part, tail = text[:a], text[a:b], text[b:]
 def cell(old, new):
     places = len(old.split(".")[1]) if "." in old else 0
     said = f"{new:.{places}f}"; return said[1:] if said.startswith("-") and float(said) == 0 else said

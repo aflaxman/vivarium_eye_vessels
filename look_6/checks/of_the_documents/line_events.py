@@ -1,6 +1,6 @@
 import json, sys, numpy as np
 from pathlib import Path
-out = Path("/dev/shm/d/rows_new"); fit = range(2001, 2009); old3 = (11, 12, 6001); nine = (355, 357, 369, 377, 382, 384, 387, 393, 399)
+out = Path("/dev/shm/d/rows_l"); fit = range(2001, 2009); old3 = (11, 12, 6001); nine = (355, 357, 369, 377, 382, 384, 387, 393, 399)
 def rows(eyes, preset="plex_3mm_export", drawn=False): return [r for e in eyes for r in json.loads((out / f"rows_{e}.json").read_text()) if r["preset"] == preset and bool(r["drawn"]) == drawn]
 r0 = rows(fit)[0]; print([k for k in r0 if "lines" in str(k)] or list(r0)[:8]);
 def find(r, slab, key):

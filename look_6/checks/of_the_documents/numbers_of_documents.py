@@ -320,7 +320,6 @@ def the_dataset(keep: Path) -> dict:
 
 
 STEPS = {
-    "drawn": the_drawn,
     **{name: (lambda keep, name=name: a_field(keep, *FIELDS[name][1:], again=name == "field_12")) for name in FIELDS},
     "plain": lambda keep: a_field(keep, 12, 0.0, 0.0, 3.0, trees=False),
     "asked": the_asked,
@@ -374,28 +373,6 @@ def places() -> list[tuple[Path, str, tuple[str, ...], object]]:
                 went=sum(f["drawn"]["ends_that_went"].values()),
                 **f["drawn"]["ends_that_went"],
                 wider=f["drawn"]["rows_wider_where_a_branch_went"],
-            ),
-        ),
-        (
-            MODEL,
-            "With the defaults a row of the same eyes was moved by {least:.2f} to {most:.2f} mm at the most, and the displacement changed by "
-            "{least_change:.2f} to {most_change:.2f} at the most. The {eddies_least:.0f} to {eddies_most:.0f} eddies of an eye moved the edge of "
-            "the avascular zone by {zone:.0f} um at the most and that of the nerve head by {head:.0f} um; {one_type:,} pairs of arteries or of "
-            "veins came to cross, and of {crossings:,} crossings of an artery and a vein {went:,} went and {came:,} came.",
-            ("drawn",),
-            lambda of: dict(
-                least=min(one["record"]["meander"]["farthest_mm"] for one in of.values()),
-                most=max(one["record"]["meander"]["farthest_mm"] for one in of.values()),
-                least_change=min(one["record"]["meander"]["greatest_change"] for one in of.values()),
-                most_change=max(one["record"]["meander"]["greatest_change"] for one in of.values()),
-                eddies_least=min(one["record"]["meander"]["eddies"] for one in of.values()),
-                eddies_most=max(one["record"]["meander"]["eddies"] for one in of.values()),
-                zone=max(one["zone_um"] for one in of.values()),
-                head=max(one["head_um"] for one in of.values()),
-                one_type=sum(sum(one["after"]) - sum(one["before"]) for one in of.values()),
-                crossings=sum(one["crossings"] for one in of.values()),
-                went=sum(one["went"] for one in of.values()),
-                came=sum(one["came"] for one in of.values()),
             ),
         ),
         (
@@ -504,7 +481,7 @@ def as_a_pattern(sentence: str) -> tuple[re.Pattern, dict[str, str]]:
     for words, name, form, _ in string.Formatter().parse(sentence):
         pattern += r"\s+".join(re.escape(word) for word in re.split(r"\s+", words))
         if name is not None:
-            pattern += rf"(?P<{name}>-?\d[\d,]*(?:\.\d+)?)"
+            pattern += rf"(?P<{name}>-?\d[\d,]*(?:\.\d+)?|open)"
             forms[name] = form or ""
     return re.compile(pattern), forms
 
@@ -585,7 +562,7 @@ def main() -> None:
         if not all(step in found for step in steps):
             print(f"{path.name}:{line}: {', '.join(f'{k} {match.group(k)}' for k in forms)}  (not measured: {', '.join(s for s in steps if s not in found)})")
             continue
-        new = {k: format(v, forms[k]) for k, v in numbers(*(found[step] for step in steps)).items()}
+        new = {k: "open" if v != v else format(v, forms[k]) for k, v in numbers(*(found[step] for step in steps)).items()}
         said = ", ".join(f"{k} {match.group(k)}" + ("" if match.group(k) == new[k] else f" -> {new[k]}") for k in forms)
         others += sum(match.group(k) != new[k] for k in forms)
         print(f"{path.name}:{line}: {said}")

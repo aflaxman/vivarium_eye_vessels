@@ -1,5 +1,6 @@
 """What my checks share: the snapshot of the package, eyes, builds that are kept, and calls that are noted."""
 import copy, dataclasses, inspect, os, pickle, sys, time, warnings
+import dill
 HOME = "SCRATCH/ways_final"
 TREE = os.environ.get("TREE", HOME + "/snap")
 sys.path.insert(0, TREE + "/src")
@@ -29,7 +30,7 @@ def begun(seed, centre, side, params=None, steps=6, keep=None):
     for step in cap._STEPS[:steps]:
         t = time.time(); b = step(b); print("  ", step.__name__, round(time.time() - t, 1), "s", flush=True)
     if path:
-        pickle.dump(b, open(path, "wb"), protocol=5)
+        dill.dump(b, open(path, "wb"), protocol=5)
     return b
 
 

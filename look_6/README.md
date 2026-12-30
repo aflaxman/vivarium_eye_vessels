@@ -89,3 +89,10 @@ Added in the early hours of 29 December:
   (`octa/uneven.py`), a grey ground in patches, a speckle of the size of the beam and a gain of the deep
   slab. Its documents, pins and counts of tests are not finished, and it was not tested as a whole.
 - `edits`: the replacements with which this was written into the package.
+
+30 December 2026, the last test of the package as it is (eyes 507 to 518, their scans as
+`octa_dataset OUT --eyes 507-518` writes them, beside saved scans; eight readers a layer, AI models):
+of the deep layer 25 of 48 simulated and 29 of 48 saved scans were called real, of the upper one 47
+and 13 of 48. Then other readers marked the finest vessels from 1, a spider's web, to 7, tiny
+arteries and veins: upper layer 5.2 now and 5.2 in saved scans, deep layer 4.7 and 4.1, beds without
+side trees 2.1 and 2.8. The words and the counts are in `readings/last_test_and_marks_of_30_december`.

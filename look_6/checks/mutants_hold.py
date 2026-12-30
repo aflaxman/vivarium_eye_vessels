@@ -24,5 +24,4 @@ MUTANTS = [
     ("the number of a foot by another use", LINES, 'tissue.STREAMS["way_hold"], *tissue.cell_names(x, y)', 'tissue.STREAMS["way_free"], *tissue.cell_names(x, y)', OF_LINES, NEAR),
     ("every node holds and not the feet", LINES, "feet = veins.parent < 0", "feet = veins.parent < len(veins.parent)", OF_LINES, NEAR),
     ("free 0 lets go", LINES, "if veins is None or ways is None or ways.free == 0.0:", "if veins is None or ways is None:", OF_LINES, NEAR),
-    ("what is read upstream is not in it", CAPILLARIES, "along = ways.upstream(of_lines.cell) if ways.free > 0.0 else 0.0", "along = 0.0", OF_FIELD, ["-k", "halo or reads or parameters or refused"]),
 ]

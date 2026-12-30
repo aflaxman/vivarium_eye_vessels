@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 warnings.filterwarnings("ignore")
-PRESETS = ("plex_3mm", "plex_3mm_matched", "plex_3mm_export")
+PRESETS = tuple(os.environ.get("PRESETS", "plex_3mm,plex_3mm_matched,plex_3mm_export").split(","))
 SLABS = ("superficial", "retina", "deep")
 STATES = Path(os.environ.get("STATES", "/dev/shm/d/states"))
 

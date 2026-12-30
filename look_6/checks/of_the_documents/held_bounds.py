@@ -17,10 +17,10 @@ for name in sys.argv[1:]:
     said = []
     for which in (3, 2):
         k = inside & (bed == which)
-        lo, hi = np.isclose(um, 3.0, atol=2e-3), np.isclose(um, 12.0, atol=2e-3)
+        lo, hi = np.isclose(um, float(__import__("os").environ.get("LEAST", "5.5")), atol=2e-3), np.isclose(um, 12.0, atol=2e-3)
         said += [100 * long[k & lo].sum() / long[k].sum(), 100 * long[k & hi].sum() / long[k].sum(), um[k].min(), um[k].max()]
     rows.append(said)
     print(Path(name).stem, " ".join(f"{v:.2f}" for v in said), flush=True)
 rows = np.array(rows)
-for n, what in enumerate(("deep at 3", "deep at 12", "deep least", "deep most", "middle at 3", "middle at 12", "middle least", "middle most")):
+for n, what in enumerate(("deep at the least", "deep at 12", "deep least", "deep most", "middle at the least", "middle at 12", "middle least", "middle most")):
     print(f"{what}: mean {rows[:, n].mean():.2f}, {rows[:, n].min():.2f} to {rows[:, n].max():.2f}")

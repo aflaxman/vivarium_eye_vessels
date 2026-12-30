@@ -1,0 +1,77 @@
+{
+ "speckle_rule": "beam",
+ "look_law": "weibull",
+ "speckle_pairs": 3,
+ "display.row_offset_over_um": 540.0,
+ "slabs.deep.top": [
+  "ZEISS_IPL",
+  -23.0
+ ],
+ "slabs.superficial.bottom": [
+  "ZEISS_IPL",
+  -23.0
+ ],
+ "noise.0.bottom": [
+  "ZEISS_IPL",
+  -23.0
+ ],
+ "noise.1.top": [
+  "ZEISS_IPL",
+  -23.0
+ ],
+ "overlap_b": 0.5584,
+ "speckle_below": 1.155,
+ "display.row_offset_removal": 0.8915,
+ "speckle_corr": 0.7586302045798012,
+ "speckle_cv": 0.35751851061640016,
+ "beam_fwhm_um": 19.140092917765294,
+ "gaps.looks": 0.49945443681928964,
+ "noise.1.corr_fast_px": 0.7380900672058505,
+ "noise.1.corr_slow_px": 0.5838394308452615,
+ "noise.1.scale": 0.017200650709720426,
+ "noise.1.offset": 0.09582143717212727,
+ "noise.0.corr_fast_px": 0.7394696795398039,
+ "noise.0.corr_slow_px": 0.5872928075031237,
+ "noise.0.scale": 0.018170377977766758,
+ "slabs.deep.gain": 1.101202932111974,
+ "display.gamma": 0.8724436822386605,
+ "display.white": 0.6967091576157574,
+ "display.black": 0.07827118348536606,
+ "smooth_px": 0.5651346568744329,
+ "noise.0.offset": 0.1141388791357706,
+ "noise.0.thin_power": 0.0,
+ "noise.1.thin_power": 0.1869416167678553,
+ "display.background_most": 0.8565299041729688,
+ "removal_grey": 0.05563331403212149,
+ "removal_loss": 0.5171017339082542,
+ "noise.1.skew": 0.2522505360909779,
+ "noise.0.skew": 0.5276313324538303,
+ "uneven": {
+  "capillaries": [
+   1.0,
+   1.5
+  ],
+  "venules": [
+   1.0,
+   1.5
+  ],
+  "along_um": 130.0,
+  "patches": [
+   0.7754193614056711,
+   600.0
+  ]
+ },
+ "removal_noise": [
+  0.10897383001100461,
+  0.8945319127639494
+ ],
+ "speckle_even": [
+  0.93,
+  0.0
+ ],
+ "display.local_background": [
+  0.6819874200981818,
+  21.222327490905332
+ ],
+ "display.background_from": 0.11742647118913586
+}

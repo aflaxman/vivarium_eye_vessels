@@ -794,10 +794,8 @@ class VesselNetworkObserver(Component):
     where up to ten fields are. What is found only where a field is built is refused
     there, when the eye has been grown and its network written, with the entry
     ``capillary_fields`` in the message: a field beside the fovea for which
-    ``retinal_vasculature.capillaries.halo`` is too small, parameters of the beds with
-    which a rule of the beds says nothing, and, for fields with side trees, an eye whose
-    drawn vessels could come to cross by
-    ``retinal_vasculature.capillaries.side_tree_meander_um``.
+    ``retinal_vasculature.capillaries.halo`` is too small, and parameters of the beds with
+    which a rule of the beds says nothing.
     """
 
     CONFIGURATION_DEFAULTS = {
@@ -966,8 +964,8 @@ class VesselNetworkObserver(Component):
                 capillaries.eye_layers(state, vasculature.layer_params),
             )
         except ValueError as error:
-            # what is found only where an eye is there, such as drawn vessels that could
-            # come to cross where they wind
+            # what the plan of an eye alone refuses, such as shares of the pathways that do
+            # not add up
             raise ValueError(f"{self.name}.capillary_fields: {error}") from error
         for number, (x, y, side) in enumerate(self.capillary_fields):
             prefix = self.output_directory / self._field_stem(number)

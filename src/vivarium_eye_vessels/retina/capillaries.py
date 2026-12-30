@@ -103,14 +103,23 @@ in such a field:
   times ``pathway_lumen`` as every vessel of a pathway between the beds. The lines of the
   deep bed are ways on which it drains to these feet, each by a branch of a crown: they
   join each other as small streams do, and one begins where ``downhill_from_mm2`` of the
-  bed have come together (:mod:`~vivarium_eye_vessels.retina.downhill`). Where no crown
+  bed have come together (:mod:`~vivarium_eye_vessels.retina.downhill`). A foot holds the
+  lines about it, so that they point at it, over a length of its own (``downhill_hold_mm``),
+  and beyond that they take the directions of a bed without ways, turned downhill
+  (``downhill_free``). Where no crown
   lies within ``downhill_reach``, and with ``downhill_from_mm2`` 0 everywhere, they are the
   ridges of a noise, as the lines of the other beds are. They begin ``deep_edge_farther``
   outside the inner edge of the bed, ``deep_edge_wide`` farther beside the fovea than above
-  and below it, and neither a foot nor a landing lies inside of that. The lumen that a line
+  and below it; no foot and no landing lies nearer to that edge than
+  ``deep_points_from_edge_mm``, and no branch of a crown nearer than
+  ``deep_crowns_from_edge_mm``. The ways are drawn out round the fovea, the more so the nearer
+  to the edge (``downhill_around``, ``downhill_around_edge``), and at the edge a line begins
+  only where more of the bed has come together than elsewhere (``downhill_from_edge``): so what
+  runs along the avascular zone are a few long vessels. The lumen that a line
   or a crown gives a vessel of the deep bed is multiplied by four factors: that of the place
   (``deep_patch_sd``); that of the inner edge of the lines, by which the vessels nearest to
-  it are the widest (``deep_rim_wider``); that of what drains through the vessel on the way
+  it can be made wider (``deep_rim_wider``, 0 by default: a line itself is thinner there,
+  ``deep_line_edge_lumen``); that of what drains through the vessel on the way
   to a foot, by which the vessels that gather there are a small tree
   (:mod:`~vivarium_eye_vessels.retina.drains`); and that of its way, along which it is wider
   and narrower (``deep_sway_sd``). The vessels of the intermediate bed have the last of
@@ -122,6 +131,10 @@ in such a field:
   rules of the foveal slope reach either bed ends where less than ``least_length`` is
   asked of it, and thins out with what is asked before that (``thins`` of
   ``lines.lay``).
+- *Step 8.* A branch of a side tree that feeds nothing goes, and the lines of the superficial
+  bed had kept their distance from it. The gap that it leaves is crossed by fine capillaries
+  as soon as the dead branches have gone, by the rule by which the other gaps of that bed were
+  crossed when it was laid (``lines.Gaps``).
 - *Step 9.* Last, the vessels get *corners*: where a branch leaves a drawn vessel or a side
   tree, the vessel does not run straight on but bends away from the branch, as if the place
   were drawn a little to the side of the branch (``side_tree_pull_um``). Whatever lies within
@@ -217,10 +230,9 @@ that widens it (``deep_drain_power``), or below what lies upstream of a line of 
 the lines of a bed, of their lumens, of the ways of the deep bed, of the crowns or of the
 terminal ring with which nothing can be laid (``side_tree_*``, ``line_*``, ``middle_*``,
 ``deep_line_*``, ``deep_edge_*``, ``deep_rim_*``, ``deep_drain_*``, ``deep_sway_*``,
-``downhill_*``, ``*_patch_*``, ``crown_*``). Two things are refused only where the plan or the
-field is made, which :func:`check_field` cannot do: a meander by which the drawn vessels of
-this eye could come to cross (``side_tree_meander_um``), and a plan that keeps the side trees
-of another fine mesh than the growth state has. What a field refuses of its parameters alone,
+``downhill_*``, ``*_patch_*``, ``crown_*``). One thing is refused only where the field is
+made, which :func:`check_field` cannot do: a plan that keeps the side trees of another fine
+mesh than the growth state has. What a field refuses of its parameters alone,
 :func:`check_parameters` refuses without an eye and without a field.
 
 Nothing here makes a random generator or advances one: every choice is a hash of whole
@@ -372,10 +384,8 @@ _NO_FLOW_NOTE = "The flow of this network was not solved: flow, speed and pressu
 _TREES_FROM_THE_DISC = 1.05
 _LINES_FROM_THE_DISC = 1.03
 # mm: the radius of a point at which a vessel comes to a deeper bed, for the lines that stand
-# on it, where it is neither an artery nor a vein to them; and what the branches of a crown
-# keep from the inner edge of the lines of the deep bed.
+# on it, where it is neither an artery nor a vein to them.
 _POINT_OF_A_BED = 0.004
-_CROWNS_FROM_THE_EDGE = 0.01
 # The directions of the lines of a bed are smoothed over a width (``line_smooth``): what lies
 # farther from a line than so many of them has less than a billionth of a say in its
 # direction.
@@ -710,6 +720,9 @@ class _SideTreesOfTheBox:
     # the counts of the lines of the three beds and of the crowns, by the keys under which
     # the description of the network has them
     of_beds: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # what the rule of the gaps reads of the superficial bed, until the gaps that the removal
+    # opens are crossed; None where that rule crosses no gap
+    gaps: lines.Gaps | None = None
 
 
 @dataclass
@@ -921,6 +934,16 @@ def _numbers_of_the_beds_in_lines(p: dict[str, Any]) -> None:
         ),
         two_lengths("deep_edge_lengths"),
         (
+            "deep_points_from_edge_mm",
+            0.0 <= p["deep_points_from_edge_mm"] <= farthest,
+            f"a distance from 0 to {farthest} mm",
+        ),
+        (
+            "deep_crowns_from_edge_mm",
+            0.0 <= p["deep_crowns_from_edge_mm"] <= farthest,
+            f"a distance from 0 to {farthest} mm",
+        ),
+        (
             "deep_patch_sd",
             0.0 <= p["deep_patch_sd"] <= most,
             f"a spread from 0 to {most:g}",
@@ -961,10 +984,10 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
     bed (:func:`_reach_of_the_crowns`), a corner of a vessel (:func:`_reach_of_the_corners`),
     the lumen of a line, what drains through a vessel of the deep bed
     (``_THE_DRAINAGE_READS``) or a line of that bed (``downhill.Rule.upstream``, without the
-    0.24 mm over which its noise is filtered) reads, and a number of the trees, of their
+    0.24 mm over which its noise is filtered and without what the directions of its lines
+    read, ``deep_line_sight`` and their smoothing) reads, and a number of the trees, of their
     corners, of the lines of a bed, of the ways of the deep bed, of the crowns or of the
-    terminal ring with which nothing can be laid. What the meander of the drawn vessels does in
-    one eye is for the plan of that eye to say."""
+    terminal ring with which nothing can be laid."""
     wiring.side_tree_numbers(p)
     if not p["tree_piece"] <= _LONGEST_PIECE_UNDER_TREES:
         raise ValueError(
@@ -1018,9 +1041,10 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(
             f"Parameter 'halo' of the capillary beds is {p['halo']} mm, and whether a line of "
             f"the deep bed runs at a place follows from the ways up to {of_ways:.4g} mm from "
-            f"it ('downhill_from_mm2', {p['downhill_from_mm2']} mm^2): a field with side trees "
-            "is built with a halo of at least that, so that the lines in what is saved are "
-            "those of the eye."
+            f"it ('downhill_from_mm2', {p['downhill_from_mm2']} mm^2, at the inner edge "
+            f"'downhill_from_edge' times as much, {p['downhill_from_edge']}): a field with side "
+            "trees is built with a halo of at least that, so that the lines in what is saved "
+            "are those of the eye."
         )
     if p["halo"] < of_crowns:
         raise ValueError(
@@ -1076,8 +1100,7 @@ def check_parameters(params: dict[str, Any] | None) -> None:
     What only a build finds is not known here, because it takes the eye or the field
     to find it: a field that does not lie on the fine mesh of its eye, which
     :func:`check_field` asks of a growth state; a halo that is too small for a field
-    beside the fovea; a meander by which the drawn vessels of this eye could come to cross
-    though not those of every eye (``side_tree_meander_um``); a plan that keeps the side
+    beside the fovea; a plan that keeps the side
     trees of another fine mesh; a box too large for the cells of the lines (``line_cell``)
     or for the side trees; and a wrong value of a rule of a tip, which the growth of a bed
     refuses under the name of the rule; a field with side trees grows no tip, and of these
@@ -1136,9 +1159,8 @@ def check_field(
     corner of a vessel, the lumen of a line, the way of a line of the deep bed or what drains
     through a vessel of it reads;
     :func:`check_parameters` refuses the same where there is no eye yet. What a field
-    with side trees refuses only where it is built is not asked here: a meander by which the
-    drawn vessels of this eye could come to cross, and a plan that keeps the side trees of
-    another fine mesh.
+    with side trees refuses only where it is built is not asked here: a plan that keeps the
+    side trees of another fine mesh.
     """
     cx, cy, side = _centre_and_side(centre, side)
     p = _in_force(params)
@@ -2067,6 +2089,15 @@ def _wider_along_the_way(build: _Build, label: int, bed: beds.Bed) -> beds.Bed:
     return dataclasses.replace(bed, radius=bed.radius * factor[stands_for])
 
 
+def _patches_of_the_superficial_bed(build: _Build) -> beds.Field:
+    """By what the lumens of the superficial bed in lines are multiplied at a place: a factor
+    whose logarithm is a noise of the tissue of ``superficial_patch_sd``."""
+    p = build.params
+    lengths = p["superficial_patch_lengths"]
+    patch = _wave(build, "patch", lengths, _LUMENS_OF_THE_SUPERFICIAL_LINES)
+    return lambda x, y: np.exp(p["superficial_patch_sd"] * patch(x, y))
+
+
 def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
     """The superficial bed laid in lines between the side trees of the eye
     (:mod:`~vivarium_eye_vessels.retina.lines`). ``standing`` are the places of a grown
@@ -2075,10 +2106,14 @@ def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
     The bed is asked its length as the fields give it and has the depth of the layer model:
     it is not lowered under the drawn vessels, whose walls its lines meet. No line stands
     within 1.03 disc radii of the centre of the disc. Its vessels are wider and narrower from
-    place to place, by a factor whose logarithm is a noise of the tissue of
-    ``superficial_patch_sd``."""
-    of_box, p = _made(build.fields), build.params
+    place to place (:func:`_patches_of_the_superficial_bed`). What the rule of its gaps reads is
+    kept for those that open later (:func:`_gaps_that_opened`)."""
+    of_box, trees = _made(build.fields), _made(build.side_trees)
     banks, at = _banks_of_the_lines(build, standing)
+
+    def keeps(gaps: lines.Gaps) -> None:
+        trees.gaps = gaps
+
     bed = lines.lay(
         build.key,
         _SUPERFICIAL,
@@ -2094,14 +2129,11 @@ def _bed_in_lines(build: _Build, standing: beds.Places) -> _Build:
         can_dive=_stands(build, _INTERMEDIATE),
         warp=of_box.warp_share,
         whole=functools.partial(build.layers.bed_length, _SUPERFICIAL),
+        keeps=keeps,
     )
-    lengths = p["superficial_patch_lengths"]
-    patch = _wave(build, "patch", lengths, _LUMENS_OF_THE_SUPERFICIAL_LINES)
-    bed = _wider_from_place_to_place(
-        bed, lambda x, y: np.exp(p["superficial_patch_sd"] * patch(x, y))
-    )
+    bed = _wider_from_place_to_place(bed, _patches_of_the_superficial_bed(build))
     _write_bed(build, _SUPERFICIAL, at, bed)
-    _made(build.side_trees).of_beds[_LINES_OF[_SUPERFICIAL]] = dict(bed.counts)
+    trees.of_beds[_LINES_OF[_SUPERFICIAL]] = dict(bed.counts)
     return build
 
 
@@ -2193,8 +2225,9 @@ def _outside_the_edge(build: _Build, label: int) -> beds.Field:
     """How far places lie outside the inner edge of the lines of a bed, mm, below 0 inside
     it, whatever the box. The lines of every bed are told it in every box: they lean round
     the fovea far outside the edge (``line_around_mm``, and ``deep_line_around_mm`` of the
-    intermediate bed, and of the deep one where it has no ways), and those of a deeper bed can
-    begin farther outside the edge of their bed than the rules of the fovea reach (``fields``).
+    intermediate bed, and of the deep one where no foot holds its lines), and those of a deeper
+    bed can begin farther outside the edge of their bed than the rules of the fovea reach
+    (``fields``).
 
     Of the superficial bed it is the inner edge of the bed as the fields have it. The lines of
     the intermediate bed begin ``middle_edge_farther`` outside the edge of theirs. Those of the
@@ -2386,6 +2419,26 @@ def _where_lines_of_the_deep_bed_stand(build: _Build, beyond: float = 0.0) -> be
     return there
 
 
+def _where_vessels_come_to_the_deep_bed(build: _Build) -> beds.Mask:
+    """Where the foot of a collecting venule and the landing of an arteriole may lie in the deep
+    bed of a field with side trees: where its lines stand, ``deep_points_from_edge_mm`` and
+    more outside their inner edge."""
+    return _where_lines_of_the_deep_bed_stand(build, build.params["deep_points_from_edge_mm"])
+
+
+def _branches_read_from(rule: lines.Rule, ways: downhill.Rule) -> float:
+    """How far (mm) from a place of the deep bed the branch of a crown can lie at the most that
+    says something of a line there. A line that is no way takes its direction from the nearest
+    branch within ``sight``, smoothed with the directions about it. Whether a way is a line
+    follows from the branches to which the bed drains upstream of it, and where no foot holds it
+    from the directions that lines without ways have there."""
+    of_directions = rule.sight + _SMOOTHED_FROM * rule.smooth
+    if ways.from_mm2 == 0.0:
+        return of_directions
+    upstream = ways.upstream(rule.cell) if ways.free > 0.0 else 0.0
+    return max(of_directions + upstream, ways.reads(rule.cell))
+
+
 def _with_crowns(
     build: _Build, points: lines.Banks, standing: beds.Places
 ) -> tuple[lines.Banks, beds.Places, lines.Banks]:
@@ -2395,17 +2448,17 @@ def _with_crowns(
     (:mod:`~vivarium_eye_vessels.retina.crowns`). And the crowns about feet outside the box
     that say something of the direction of a line that is saved, on which none stands.
 
-    A crown is named by its pathway, and its branches keep 0.01 mm from the inner edge of the
-    lines. Its pieces are venules of the bed and belong to that pathway. They drain the bed,
-    and the end of every branch is a tip, from which a capillary goes on. The crowns are told
-    the feet of the eye that lie outside the box as well (``places.feet_of_others``), as far
-    away as one can say what stands about a foot: so each is the crown that the eye has there.
+    A crown is named by its pathway, and its branches keep ``deep_crowns_from_edge_mm`` from the
+    inner edge of the lines. Its pieces are venules of the bed and belong to that pathway. They
+    drain the bed, and the end of every branch is a tip, from which a capillary goes on. The
+    crowns are told the feet of the eye that lie outside the box as well
+    (``places.feet_of_others``), as far away as one can say what stands about a foot: so each is
+    the crown that the eye has there.
 
-    A line takes its direction from the crowns within ``downhill_reach`` of the ways that
-    lead to it, or where it is no way from the nearest one within ``deep_line_sight``,
-    smoothed with the directions about it. Such a crown can reach ``crown_longest`` from its
-    foot, and where no other is near the foot can lie outside the box, however wide the halo.
-    So the crowns of all feet that lie so near to what is saved are grown."""
+    A crown of which a line says something (:func:`_branches_read_from`) can reach
+    ``crown_longest`` from its foot, and where no other is near the foot can lie outside the
+    box, however wide the halo. So the crowns of all feet that lie so near to what is saved are
+    grown."""
     of_foot = sorted(
         (pathway.foot, name)
         for name, pathway in _made(build.pathways).items()
@@ -2413,21 +2466,19 @@ def _with_crowns(
     )
     feet, pathway_of = np.array(of_foot, dtype=np.int64).reshape(-1, 2).T
     rule, of_lines = _crown_rule(build.params), _line_rule(build.params, _DEEP)
-    ways = _way_rule(build.params)
-    reads = of_lines.sight + _SMOOTHED_FROM * of_lines.smooth
-    if ways.from_mm2 > 0.0:
-        reads = max(reads, ways.reads(of_lines.cell))
-    reads = reads + rule.longest
+    reads = _branches_read_from(of_lines, _way_rule(build.params)) + rule.longest
     names, others = places.feet_of_others(
         _made(build.plan),
         _made(build.drawn),
         _made(build.fields),
         _made(build.pathways),
         build.params,
-        _where_lines_of_the_deep_bed_stand(build),
+        _where_vessels_come_to_the_deep_bed(build),
         max(reads - build.params["halo"], 0.0) + rule.apart + 2.0 * places.BESIDE,
     )
-    may_stand = _where_lines_of_the_deep_bed_stand(build, _CROWNS_FROM_THE_EDGE)
+    may_stand = _where_lines_of_the_deep_bed_stand(
+        build, build.params["deep_crowns_from_edge_mm"]
+    )
 
     def about(names: np.ndarray, at: np.ndarray, others: np.ndarray) -> crowns.Crowns:
         """The crowns of the pathways ``names`` about their feet ``at``."""
@@ -2556,7 +2607,7 @@ def _deep_bed(build: _Build) -> _Build:
         dives,
         _made(build.pathways),
         build.params,
-        _where_lines_of_the_deep_bed_stand(build) if with_side_trees else None,
+        _where_vessels_come_to_the_deep_bed(build) if with_side_trees else None,
     )
     if with_side_trees:
         _deep_bed_in_lines(build, standing)
@@ -3027,6 +3078,53 @@ def _removal(build: _Build) -> _Build:
             pieces_the_removal_left_standing=int((left & of_trees).sum()),
         )
     graph.keep(~goes)
+    return build
+
+
+def _gaps_that_opened(build: _Build) -> _Build:
+    """In a field with side trees the gaps that the removal opened in the superficial bed are
+    crossed by fine capillaries, as the others of the bed were when it was laid
+    (``lines.Gaps.crossed``).
+
+    What goes with the removal there is for the most part the branches of side trees that feed
+    nothing, and the lines had kept their distance from them. Every fine capillary begins and
+    ends at a node at which a line or the terminal ring ends that stands, which can be the place
+    at which a line stands on a vessel. It lies at the depth of the bed, to which it comes from
+    that of a vessel that is left as a line does, and has the factor of its place on its lumen,
+    as those have that were laid with the bed."""
+    trees = build.side_trees
+    if trees is None:
+        return build
+    trees.record["gaps_crossed_after_the_removal"] = 0
+    if trees.gaps is None:
+        # no gap of the bed is crossed at all
+        return build
+    graph, gaps, trees.gaps = build.graph, trees.gaps, None
+    of_bed = graph.bed == _SUPERFICIAL
+    branch = of_bed & np.isin(graph.role, (_ARTERIOLE_OF_A_BED, _VENULE_OF_A_BED))
+    vessel = np.isin(graph.role, interchange.TREE_ROLES) | branch
+    own, at = of_bed & ~vessel, np.column_stack([graph.x, graph.y])
+    begin, end = at[graph.a[vessel]], at[graph.b[vessel]]
+    # the banks of the bed are the drawn nodes, those of the side trees and the ring
+    left = np.zeros(len(graph.x), dtype=bool)
+    left[graph.a[vessel]] = left[graph.b[vessel]] = True
+    of_vessels = np.r_[np.arange(len(_made(build.drawn).x)), trees.node]
+    stands = np.ones(len(gaps.banks.x), dtype=bool)
+    stands[: len(of_vessels)] = left[of_vessels]
+    fine = gaps.crossed(at, graph.a[own], graph.b[own], begin, end, stands)
+    graph.add_nodes(fine.x, fine.y, fine.depth, fine.warp)
+    middle = (0.5 * (of[fine.a] + of[fine.b]) for of in (graph.x, graph.y))
+    lumen = build.lumen * fine.lumens * _patches_of_the_superficial_bed(build)(*middle)
+    graph.add_vessels(
+        fine.a,
+        fine.b,
+        0.5 * lumen,
+        _CAPILLARY,
+        _SUPERFICIAL,
+        _CAPILLARY_OF_A_BED,
+        name=fine.name,
+    )
+    trees.record["gaps_crossed_after_the_removal"] = fine.count
     return build
 
 
@@ -4113,6 +4211,7 @@ _STEPS: tuple[Callable[[_Build], _Build], ...] = (
     _nerve_fibre_bed,
     _first_of_two,
     _removal,
+    _gaps_that_opened,
     _ties_of_bare_terminals,
     _courses,
     _network,
@@ -4211,8 +4310,7 @@ def network(
     what a corner of a vessel, the lumen of a line, what drains through a vessel of the deep
     bed or a line of that bed reads, with a number of the drawn vessels, of the trees, of
     their corners, of the lines, of the ways of the deep bed, of the crowns or of the terminal
-    ring with which nothing can be laid, and with a meander by which the drawn vessels of its
-    eye could come to cross.
+    ring with which nothing can be laid.
     """
     build = _built(state, nodes, centre, side, params, layers, plan, flow, nerve_fibre_bed)
     return _made(build.result)

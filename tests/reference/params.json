@@ -642,6 +642,8 @@
   0.5,
   1.7
  ],
+ "deep_points_from_edge_mm": 0.0,
+ "deep_crowns_from_edge_mm": 0.0,
  "deep_patch_sd": 0.16,
  "deep_patch_lengths": [
   0.36,
@@ -673,6 +675,22 @@
   1.2
  ],
  "downhill_edge_mm": 0.16,
+ "downhill_around": 1.0,
+ "downhill_around_edge": 1.0,
+ "downhill_around_edge_mm": 0.25,
+ "downhill_from_edge": 1.0,
+ "downhill_from_edge_mm": 0.3,
+ "downhill_hold_mm": [
+  0.03,
+  0.3
+ ],
+ "downhill_hold_over_mm": 0.1,
+ "downhill_free": 0.0,
+ "downhill_free_deg": 35.0,
+ "downhill_free_lengths": [
+  0.14,
+  0.45
+ ],
  "crown_arms": [
   6,
   10

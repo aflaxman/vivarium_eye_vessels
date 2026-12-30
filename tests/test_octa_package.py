@@ -211,6 +211,7 @@ OF_A_PICTURE = (
     "raster",
     "scene",
     "randomise",
+    "uneven",
     "compose",
     "motion",
     "acquire",
@@ -228,11 +229,15 @@ PUBLIC = {
     "presets": (
         "LOOK_LAWS",
         "LOOKS_RULES",
+        "SPECKLE_RULES",
+        "GAIN_RULES",
         "SlabRule",
         "Noise",
         "Motion",
         "Display",
         "Gaps",
+        "Uneven",
+        "Veil",
         "Preset",
         "Form",
         "FORMS",
@@ -285,6 +290,7 @@ PUBLIC = {
         "MOST_CELLS",
         "CELL_FREE_LAYER_UM",
         "LEAST_LUMEN_FRACTION",
+        "SLAB_OF_THE_SHARES",
         "BEAMS_KEPT",
         "FLAT_DEPTHS_UM",
         "Grid",
@@ -312,6 +318,14 @@ PUBLIC = {
         "parameters",
         "draw",
     ),
+    "uneven": (
+        "LEAST_ANGLE_DEG",
+        "PIECES_OF_A_DIRECTION",
+        "shares",
+        "partners",
+        "along_lines",
+        "smooth_number",
+    ),
     "compose": (
         "reflectance",
         "flow_factor",
@@ -327,6 +341,8 @@ PUBLIC = {
         "rise_beside_flow",
         "noise_after_removal",
         "grey_at_feet",
+        "grey_in_patches",
+        "grain_of_scan",
         "composed",
     ),
     "motion": (
@@ -361,8 +377,10 @@ PUBLIC = {
         "speckle_normals",
         "largest_look",
         "project",
+        "evened",
         "merged",
         "processed",
+        "gain_of_picture",
         "white_of_shot",
         "grey_levels",
         "exported",
@@ -2207,9 +2225,9 @@ def test_the_acquisition_takes_every_scan_that_the_randomiser_draws(name: str) -
     end of the range in which the randomiser draws it, by the spreads of the preset where it
     has its own: the greatest motion that it can draw, with a blink, far out of focus, under a
     deep shadow. So too for one whose signal, speckle, noise, tails, black and brightness lie
-    at the other ends, the brightness at the least gain where there is one. The plan of the motion of a scan is the plan of its seed at its motion
-    and its blinks, and no A-scan is displaced beyond the reach that the beam of the scan
-    leaves it."""
+    at the other ends, the brightness at the least gain where there is one. The plan of
+    the motion of a scan is the plan of its seed at its motion and its blinks, and no
+    A-scan is displaced beyond the reach that the beam of the scan leaves it."""
     device = PRESETS[name]
     drawn_by = parameters(None, device)
     shape = drawn_by["motion_shape"]
@@ -2423,7 +2441,7 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
     shown = shot.images[om.SUPERFICIAL].astype(float)
     white = shot.record["white"]
     if device.display.white_percentile is None:
-        assert white == device.display.white
+        assert white == pytest.approx(device.display.white, rel=1e-12)
         if of_a_device:
             assert np.corrcoef(shown.ravel(), picture.ravel())[0, 1] > 0.99
     else:

@@ -717,7 +717,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
     drawn_tables: list[tuple[pd.DataFrame, pd.DataFrame, Layers]],
 ) -> None:
     """Each of the six parameters of the rule changes the drawn table of a grown eye by
-    itself; the other 434 parameters of the beds, all changed together, change nothing,
+    itself; the other 446 parameters of the beds, all changed together, change nothing,
     the switch ``stems`` among them, which says whether a plan takes this rule and is
     not read by it."""
     nodes, drawn, of_eye = drawn_tables[0]
@@ -732,7 +732,7 @@ def test_every_parameter_of_the_rule_moves_the_table_and_no_other_does(
         for name, value in bed_params.PARAMS.items()
         if name not in RULES
     }
-    assert len(others) == 434 and {"stems", "side_trees"} < set(others)
+    assert len(others) == 446 and {"stems", "side_trees"} < set(others)
     unmoved = wiring.drawn_table(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -1207,6 +1207,19 @@ def meander_of_the_defaults(
     return meander_of(of_eye, anat, **{**of_the_rule, **changed})
 
 
+def meander_of_the_eye(state: dict[str, Any], nodes: pd.DataFrame, of_eye: Layers) -> float:
+    """``side_tree_meander_um`` as the plan of an eye takes it, as the text of the rule has it:
+    the default, or less where the displacement would change by more than 0.95 mm a mm at a row
+    of the node table on the finely meshed part of the retina, by so much that it changes by
+    0.95 there."""
+    x, y = columns(nodes, "x", "y")
+    axis_x, axis_y = state["params"]["fine_axes"]
+    fine = (x / axis_x) ** 2 + (y / axis_y) ** 2 <= 1.0
+    asked = UNDER_SIDE_TREES["side_tree_meander_um"]
+    change = meander_of_the_defaults(of_eye, nodes.attrs["anat"]).change(x[fine], y[fine])
+    return asked * min(1.0, 0.95 / change.max())
+
+
 def test_the_drawn_vessels_wind_by_two_smooth_noises_of_the_tissue(young_eye: Eye) -> None:
     """The map by which the drawn vessels of an eye wind is the one of its text: a place is
     displaced along x and along y by two smooth noises, each of 12 um in the root mean square.
@@ -1268,7 +1281,10 @@ def test_the_map_of_the_tissue_folds_nowhere_where_it_changes_by_less_than_one(
     With 12 um it is below 1 everywhere, and the map is one-to-one: of a lattice
     of places 0.02 mm apart over 8 x 8 mm, which holds the avascular zone, no triangle of
     neighbours turns over, so that no two lines that do not cross come to cross. With 30 um
-    it passes 1, and triangles do turn over."""
+    it passes 1, and triangles do turn over. That meander eased at the places of the lattice
+    (``Meander.eased``) is the one of so many um less with which the displacement changes by
+    0.95 at the most there, and no triangle turns over by it; one that changes by no more is
+    left as it is."""
     state, nodes = young_eye
     of_eye, anat = Layers.of_state(state), nodes.attrs["anat"]
     draws, half = np.random.default_rng(6), 1e-5
@@ -1295,11 +1311,12 @@ def test_the_map_of_the_tissue_folds_nowhere_where_it_changes_by_less_than_one(
 
     lattice = np.meshgrid(np.arange(-7.0, 1.0, 0.02), np.arange(-4.0, 4.0, 0.02))
 
-    def turned_over(um: float) -> int:
+    places = [at.ravel() for at in lattice]
+
+    def turned_over(winds: wiring.Meander) -> int:
         """How many triangles of neighbours of the lattice turn over by the map: a place
         with the one to its right and the one above it, and the two with the fourth corner."""
-        winds = meander_of(of_eye, anat, meander_um=um)
-        moved = winds.moved(*(at.ravel() for at in lattice))
+        moved = winds.moved(*places)
         at = np.stack(moved).reshape(2, *lattice[0].shape)
         here, right, above, across = (
             at[:, :-1, :-1],
@@ -1315,7 +1332,15 @@ def test_the_map_of_the_tissue_folds_nowhere_where_it_changes_by_less_than_one(
         areas = np.stack([area(here, right, above), area(across, above, right)])
         return int((areas <= 0.0).sum())
 
-    assert turned_over(12.0) == 0 < turned_over(30.0)
+    folds = meander_of(of_eye, anat, meander_um=30.0)
+    assert turned_over(winds) == 0 < turned_over(folds)
+    eased, most = folds.eased(*places), folds.change(*places).max()
+    assert folds.um == 30.0 and eased.um == pytest.approx(30.0 * 0.95 / most, rel=1e-12)
+    assert eased.change(*places).max() == pytest.approx(0.95, rel=1e-9)
+    assert turned_over(eased) == 0
+    whole = meander_of(of_eye, anat, meander_um=eased.um)
+    assert np.array_equal(eased.moved(x, y), whole.moved(x, y))
+    assert winds.change(*places).max() < 0.95 and winds.eased(*places) is winds
 
 
 # A vessel that is drawn by its corners: its type, its lumen (um) and the corners (mm).
@@ -1770,7 +1795,7 @@ def test_the_main_stem_at_the_end_of_a_kept_vessel_begins_with_its_lumen(
     record = dict(same.attrs["drawn"])
     assert list(record) == RECORD_UNDER_SIDE_TREES
     assert record.pop("rule") == "stems with side trees"
-    still = {"farthest_mm": 0.0, "greatest_change": 0.0}
+    still = {"um": 0.0, "farthest_mm": 0.0, "greatest_change": 0.0}
     assert record.pop("meander") == still
     assert record.pop("ends_that_went") == dict.fromkeys(REASONS, 0)
     for name in RECORD_UNDER_SIDE_TREES[-5:]:
@@ -2474,11 +2499,12 @@ def drawn_under_side_trees(
     grown_eyes: list[Eye],
 ) -> list[tuple[pd.DataFrame, pd.DataFrame, Layers]]:
     """For each of the two grown eyes its node table, its drawn table under side trees with
-    the defaults, and its layer model."""
+    the defaults, as a plan of the eye asks for it, and its layer model."""
     made = []
     for state, nodes in grown_eyes:
         of_eye = Layers.of_state(state)
-        made.append((nodes, wiring.drawn_with_side_trees(nodes, of_eye, {}), of_eye))
+        winds = {"side_tree_meander_um": meander_of_the_eye(state, nodes, of_eye)}
+        made.append((nodes, wiring.drawn_with_side_trees(nodes, of_eye, winds), of_eye))
     return made
 
 
@@ -2489,22 +2515,28 @@ def test_the_rule_under_side_trees_does_what_its_text_says(
     """The drawn table of a field with side trees is the table of the rule as the text of its
     ten steps states it, one row, one end and one stem at a time: of two grown eyes with
     the defaults, and of a young one with another value for every parameter that it reads.
-    The counts of the record are those of the text. The record also says how far a row was
-    moved at the most, by the displacement and the ironing together, and how much the
-    displacement changes at the row at which it changes most."""
+    The counts of the record are those of the text. The record also says by how many um the
+    vessels are displaced, how far a row was moved at the most, by the displacement and the
+    ironing together, and how much the displacement changes at the row at which it changes
+    most."""
     others = {name: RULES[name] for name in OF_THE_STEMS}
     for nodes, drawn, of_eye in drawn_under_side_trees:
-        stated = under_side_trees_by_the_text(nodes, of_eye, {**UNDER_SIDE_TREES, **others})
-        assert_as_stated(drawn, stated, near=SOLVED)
         record = drawn.attrs["drawn"]
+        winds = {"side_tree_meander_um": record["meander"]["um"]}
+        numbers = {**UNDER_SIDE_TREES, **others, **winds}
+        stated = under_side_trees_by_the_text(nodes, of_eye, numbers)
+        assert_as_stated(drawn, stated, near=SOLVED)
         assert list(record) == RECORD_UNDER_SIDE_TREES
         assert {name: record[name] for name in stated["record"]} == stated["record"]
         assert record["rule"] == "stems with side trees"
-        winds = record["meander"]
-        assert winds["farthest_mm"] == pytest.approx(stated["farthest_mm"], abs=SOLVED)
-        by_the_map = meander_of_the_defaults(of_eye, nodes.attrs["anat"])
-        assert winds["greatest_change"] == by_the_map.change(*columns(nodes, "x", "y")).max()
-        assert winds["farthest_mm"] > 0.02 and 0.0 < winds["greatest_change"] < 1.0
+        said = record["meander"]
+        assert list(said) == ["um", "farthest_mm", "greatest_change"]
+        assert said["farthest_mm"] == pytest.approx(stated["farthest_mm"], abs=SOLVED)
+        by_the_map = meander_of_the_defaults(
+            of_eye, nodes.attrs["anat"], meander_um=said["um"]
+        )
+        assert said["greatest_change"] == by_the_map.change(*columns(nodes, "x", "y")).max()
+        assert said["farthest_mm"] > 0.02 and 0.0 < said["greatest_change"] < 1.1
         assert record["rows_of_the_node_table"] == len(nodes)
         assert min(record["ends_that_went"][why] for why in ("met", "turned")) > 10
         assert record["rows_of_those_ends"] > 300
@@ -2528,7 +2560,7 @@ def test_every_parameter_of_the_rule_under_side_trees_moves_the_table(
     drawn table of an eye by itself: where all have other values than their defaults, the
     table is another one with any of them at its default. (With the defaults the bound at the
     avascular zone holds no row of this eye, whose vessels are still far from the fovea.) The
-    other 417 parameters of the beds, all changed together, change nothing, the two of the
+    other 429 parameters of the beds, all changed together, change nothing, the two of the
     rule of stems among them that say what is kept there (``keep_um``, ``keep_radii``). The
     switch ``stems`` is read: with it at 0 there is no such table."""
     nodes, drawn, of_eye = drawn_of_the_young_eye
@@ -2546,7 +2578,7 @@ def test_every_parameter_of_the_rule_under_side_trees_moves_the_table(
         for name, value in bed_params.PARAMS.items()
         if name not in OTHER_VESSELS and name != "stems"
     }
-    assert len(others) == 417 and {"keep_um", "keep_radii", "side_trees"} < set(others)
+    assert len(others) == 429 and {"keep_um", "keep_radii", "side_trees"} < set(others)
     unmoved = wiring.drawn_with_side_trees(nodes, of_eye, others)
     pd.testing.assert_frame_equal(unmoved, drawn, check_exact=True)
     assert unmoved.attrs == drawn.attrs
@@ -2673,8 +2705,9 @@ def test_no_drawn_vessel_becomes_thinner_in_one_step_where_nothing_leaves_it(
 
     found = []
     for nodes, drawn, of_eye in drawn_under_side_trees:
+        winds = {"side_tree_meander_um": drawn.attrs["drawn"]["meander"]["um"]}
         at_once = wiring.drawn_with_side_trees(
-            nodes, of_eye, {"side_tree_lost_taper_um": 0.0}
+            nodes, of_eye, {**winds, "side_tree_lost_taper_um": 0.0}
         )
         found.append((steps(drawn), steps(at_once)))
     print(f"\nsteps with the lumen carried on and without: {found}")
@@ -2702,7 +2735,10 @@ def test_vessels_that_wind_cross_where_they_crossed(
         return hangs, up[hangs], pd.DataFrame({"a": hangs, "b": up[hangs]})
 
     for nodes, ironed, of_eye in drawn_under_side_trees:
-        by_the_map = wiring.drawn_with_side_trees(nodes, of_eye, {"side_tree_course_mm": 0.0})
+        winds = {"side_tree_meander_um": ironed.attrs["drawn"]["meander"]["um"]}
+        by_the_map = wiring.drawn_with_side_trees(
+            nodes, of_eye, {**winds, "side_tree_course_mm": 0.0}
+        )
         for drawn in (ironed, by_the_map):
             hangs, _, pieces = pieces_of(drawn)
             for vessel in (ARTERY, VEIN):
@@ -2734,19 +2770,21 @@ def test_vessels_that_wind_cross_where_they_crossed(
         assert abs(after - len(as_drawn)) <= len(as_drawn) / 3.0
 
 
-def test_an_eye_whose_vessels_could_come_to_cross_by_their_meander_is_refused(
+def test_an_eye_whose_vessels_could_come_to_cross_by_their_meander_winds_by_less(
     drawn_of_the_young_eye: tuple[pd.DataFrame, pd.DataFrame, Layers], young_eye: Eye
 ) -> None:
     """How much the displacement changes from place to place goes with its size and with the
-    waves that an eye has. Where it changes by 1 mm a mm or more at a row of the node table on
-    the finely meshed part of the retina, where alone a field can lie, the map need not be
-    one-to-one, and the plan of the eye refuses it with these numbers: by the name of the
-    parameter, with the place and the change there. A little less is taken, and so is an eye
-    in which it changes by more than that only farther out, here the same one with a smaller
-    fine mesh. The door of the numbers, which knows no eye, and the rule, which knows no fine
-    mesh, take them; the record of the rule says how much it changes anywhere. A node table
-    that does not say where the nerve head of its eye lies is refused as well, unless nothing
-    is displaced."""
+    waves that an eye has. Where it would change by more than 0.95 mm a mm at a row of the node
+    table on the finely meshed part of the retina, where alone a field can lie, the map need not
+    be one-to-one, and the plan of the eye takes the whole displacement smaller, until it changes
+    by 0.95 there: its table and its places are, to the bit, those of an eye of which that much
+    is asked. Its record says how many um that are, and its parameters what was asked. A little
+    less is taken as it is, and so are the numbers of an eye in which it changes by more than
+    that only farther out, here the same one with a smaller fine mesh. The rule by itself, which
+    knows no fine mesh, takes what it is asked; its record says how much the displacement changes
+    anywhere. No kept vessel of an eye that winds by less crosses another of its type. A node
+    table that does not say where the nerve head of its eye lies is refused, unless nothing is
+    displaced."""
     nodes, _, of_eye = drawn_of_the_young_eye
     state, _ = young_eye
     x, y = columns(nodes, "x", "y")
@@ -2761,28 +2799,41 @@ def test_an_eye_whose_vessels_could_come_to_cross_by_their_meander_is_refused(
         return {**state, "params": params}, int(np.argmax(np.where(inside, change, 0.0)))
 
     whole, row = on_a_mesh(*state["params"]["fine_axes"])
-    smaller, inner = on_a_mesh(3.0, 2.5)
+    smaller, inner = on_a_mesh(4.0, 3.5)
     assert change[inner] < 0.98 * change[row]
-    just_one = 12.0 / change[row]
-    little_less, too_much = (
-        {"side_tree_meander_um": share * just_one, "side_trees": 1}
-        for share in (0.999, 1.001)
+    the_most = 0.95 * 12.0 / change[row]
+    little_less, more, inner_most = (
+        {"side_tree_meander_um": much, "side_trees": 1}
+        for much in (0.999 * the_most, 1.2 * the_most, 0.999 * 0.95 * 12.0 / change[inner])
     )
-    record = wiring.eye_plan(whole, nodes, little_less).drawn_record["meander"]
-    assert record["greatest_change"] == pytest.approx(0.999 * change.max() / change[row])
-    words = (
-        f"Parameter 'side_tree_meander_um' of the capillary beds is {1.001 * just_one}, and "
-        f"with it the drawn vessels of this eye could come to cross: at ({x[row]:.3f}, "
-        f"{y[row]:.3f}) mm the displacement changes by 1.001 mm a mm"
-    )
-    with pytest.raises(ValueError) as refused:
-        wiring.eye_plan(whole, nodes, too_much)
-    assert str(refused.value).startswith(words)
-    taken = wiring.eye_plan(smaller, nodes, too_much)
-    drawn = wiring.drawn_with_side_trees(nodes, of_eye, too_much)
-    assert taken.drawn_record == drawn.attrs["drawn"]
-    assert drawn.attrs["drawn"]["meander"]["greatest_change"] > 1.0
-    assert wiring.side_tree_numbers(too_much)["side_tree_meander_um"] == 1.001 * just_one
+    for mesh, asked in ((whole, little_less), (smaller, inner_most)):
+        as_asked = wiring.eye_plan(mesh, nodes, asked)
+        drawn = wiring.drawn_with_side_trees(nodes, of_eye, asked)
+        assert as_asked.drawn_record == drawn.attrs["drawn"]
+        winds = as_asked.drawn_record["meander"]
+        assert winds["um"] == asked["side_tree_meander_um"]
+        assert winds["greatest_change"] == pytest.approx(change.max() * winds["um"] / 12.0)
+    assert inner_most["side_tree_meander_um"] > the_most
+
+    by_less = wiring.eye_plan(whole, nodes, more)
+    winds = by_less.drawn_record["meander"]
+    assert winds["um"] == pytest.approx(the_most, rel=1e-12)
+    assert by_less.params == bed_params.parameters(more)
+    just_so = wiring.eye_plan(whole, nodes, {**more, "side_tree_meander_um": winds["um"]})
+    pd.testing.assert_frame_equal(by_less.table, just_so.table, check_exact=True)
+    assert by_less.drawn_record == just_so.drawn_record
+    for name in ("x", "y", "radius"):
+        assert np.array_equal(getattr(by_less, name), getattr(just_so, name), equal_nan=True)
+    as_asked = wiring.drawn_with_side_trees(nodes, of_eye, more).attrs["drawn"]["meander"]
+    assert as_asked["um"] == more["side_tree_meander_um"]
+    assert as_asked["greatest_change"] > 1.1 > winds["greatest_change"]
+    up = by_less.table["parent"].to_numpy()
+    hangs = np.flatnonzero((up >= 0) & (by_less.table["role"].to_numpy() == KEPT))
+    pieces = pd.DataFrame({"a": hangs, "b": up[hangs]})
+    for vessel in (ARTERY, VEIN):
+        of_kind = np.flatnonzero(by_less.table["vtype"].to_numpy()[hangs] == vessel)
+        assert len(of_kind) > 1_000
+        assert pieces_that_cross(by_less.table, pieces, of_kind) == 0
 
     without_a_head = nodes.copy()
     without_a_head.attrs["anat"] = {"eye": nodes.attrs["anat"]["eye"]}
@@ -3009,13 +3060,16 @@ def test_a_plan_with_side_trees_takes_the_rule_with_its_places_and_lumens(
     untouched = nodes.copy(deep=True)
     before = nodes["radius"].to_numpy().copy()
     plan = wiring.eye_plan(state, nodes, {"side_trees": 1})
-    drawn = wiring.drawn_with_side_trees(nodes, plan.layers, plan.params)
+    winds = {"side_tree_meander_um": plan.drawn_record["meander"]["um"]}
+    of_the_text = meander_of_the_eye(state, nodes, plan.layers)
+    assert winds["side_tree_meander_um"] == pytest.approx(of_the_text, rel=1e-12)
+    drawn = wiring.drawn_with_side_trees(nodes, plan.layers, {**plan.params, **winds})
     assert plan.drawn_record == drawn.attrs["drawn"]
     for name in DRAWN_COLUMNS[:-1]:
         assert plan.table[name].to_numpy().tobytes() == drawn[name].to_numpy().tobytes(), name
     law_of = ("side_tree_knee_um", "side_tree_knee_powers", "side_tree_held_um")
     law = wiring.steepened(before, *(UNDER_SIDE_TREES[name] for name in law_of))
-    laid = places_by_the_text(nodes, law, plan.layers, UNDER_SIDE_TREES)
+    laid = places_by_the_text(nodes, law, plan.layers, {**UNDER_SIDE_TREES, **winds})
     assert plan.x == pytest.approx(laid[0], rel=0, abs=SOLVED)
     assert plan.y == pytest.approx(laid[1], rel=0, abs=SOLVED)
     kept = drawn["role"].to_numpy() == KEPT

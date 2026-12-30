@@ -99,7 +99,9 @@ from vivarium_eye_vessels.octa.presets import (
 # scan, the number of its stream and, for a field of the acquisition, a volume and an
 # index. A number is given once: a stream that is dropped leaves its number unused. The
 # numbers lie above everything that a volume or an index can be, so that the words of a
-# long seed and the number that follows them never spell the key of another stream.
+# long seed and the number that follows them never spell the key of another stream. The
+# streams "lines", "patches" and "veil" are of the tissue and of no scan: their numbers
+# are hashed with the seed of the eye (:mod:`~vivarium_eye_vessels.octa.uneven`).
 STREAMS: dict[str, int] = {
     "plan": 7001,
     "strips": 7002,
@@ -111,6 +113,10 @@ STREAMS: dict[str, int] = {
     "randomise": 7008,
     "plateau": 7009,
     "gaps": 7010,
+    "lines": 7011,
+    "patches": 7012,
+    "veil": 7013,
+    "grain": 7014,
 }
 
 
@@ -185,7 +191,8 @@ class Acquisition:
 
     ``signal`` is the logarithm (base 10) of the reflectance of the scan relative to
     the median scan. ``display_gain`` is a factor on the picture before the display
-    curve and ``black_shift`` is added to the black level of the display, in units of
+    curve, or, under a preset with the ``gain_rule`` "white", on what of it lies above the
+    black, and ``black_shift`` is added to the black level of the display, in units of
     V. ``speckle`` is a factor on the speckle of the preset and ``background`` one on
     its static noise. ``defocus_um`` is a width that is added in quadrature to the
     full width at half maximum of the beam. ``tilt`` is the loss of reflectance from

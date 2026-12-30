@@ -1,15 +1,20 @@
-"""The eighteen forms of the OCTA instrument that are off unless a preset has them: a slab
+"""The twenty-five forms of the OCTA instrument that are off unless a preset has them: a slab
 loses a share of its flow to the removal of projections where a vessel lies above it
 (``removal_loss``), the removal leaves a faint copy of that vessel there
 (``removal_grey``), and less of one where the slab shows little flow of its own
 (``removal_near``), it takes a level from the noise of the slab and leaves it the rougher
 (``removal_noise``), such a slab loses a background of its own
-(``removal_background``) and has a haze about the vessels above it (``removal_haze``) and a
+(``removal_background``) and has a haze about the vessels above it (``removal_haze``), a
 soft grey about the feet of the venules that rise from it
-(``foot_grey``), a slab below the first has a speckle of its own (``speckle_below``), the
+(``foot_grey``) and a faint grey ground in patches of the tissue (``veil``), a slab below the
+first has a speckle of its own (``speckle_below``), the speckle evens out over a wide vessel
+(``speckle_even``), the speckle of neighbouring A-scans is
+alike as the spots of a beam overlap (``speckle_rule``), the
 picture is held at a level where its local background is
 taken (``background_most``), it loses a second background over a wider reach
-(``background_wide``), a thin vessel has gaps where no red cell passed (``gaps``), and the
+(``background_wide``), the offset of a row is read about every place of it
+(``row_offset_over_um``), a thin vessel has gaps where no red cell passed (``gaps``), every small
+vessel of the two deeper beds gives a share of its signal that is its own (``uneven``), and the
 eye drifts, so that every B-scan of a volume lies a little aside of the one before it
 (``drift_um``, ``drift_even``, ``drift_back``); and three of the static noise of a zone, which
 comes in clusters (``clusters``), has a part that every row has in common (``rows``) and is
@@ -29,9 +34,10 @@ The networks are level vessels and the little eye of the helpers, in fields of 0
 1 mm. The plan of a drift by itself is held with the plans of the other motions
 (``tests/test_octa_motion.py``), the composition of a slab that loses a share of its flow
 number by number and the rules of the three forms of the noise with the composition
-(``tests/test_octa_compose.py``), and the preset
-that has the eighteen forms on with the others (``tests/test_octa_presets.py``). Nothing is
-downloaded, and no test reads a file from outside the package.
+(``tests/test_octa_compose.py``), which share of its signal a small vessel gives and how the
+smooth numbers of the tissue are made with their module (``tests/test_octa_uneven.py``), and the
+preset that has all of the forms but five on with the others (``tests/test_octa_presets.py``).
+Nothing is downloaded, and no test reads a file from outside the package.
 """
 
 import dataclasses
@@ -51,10 +57,13 @@ import pandas as pd
 import pytest
 from octa_helpers import (
     ARTERY,
+    CAPILLARY,
     CORE,
     FLAT,
     FLAT_DEPTHS_UM,
+    GREY_PATCHES,
     MANY_GAPS,
+    MANY_SHARES,
     PATTERN,
     VEIN,
     Tables,
@@ -64,6 +73,7 @@ from octa_helpers import (
     event,
     forms_that_are_off,
     little_eye,
+    mesh,
     network,
     planted,
     scan_with,
@@ -98,7 +108,9 @@ from vivarium_eye_vessels.octa.acquire import (
 )
 from vivarium_eye_vessels.octa.compose import (
     flow_factor,
+    grain_of_scan,
     grey_at_feet,
+    grey_in_patches,
     noise_gain,
     static_noise,
     zone_fields,
@@ -110,6 +122,8 @@ from vivarium_eye_vessels.octa.presets import (
     Noise,
     Preset,
     SlabRule,
+    Uneven,
+    Veil,
     preset,
 )
 from vivarium_eye_vessels.octa.randomise import Acquisition
@@ -276,6 +290,257 @@ def test_the_wide_background_is_a_second_share_over_a_wider_reach(
     assert np.array_equal(processed(picture, none, 1.0, 10.0), before)
     assert np.array_equal(processed(picture, display, 0.0, 10.0), picture)
     assert np.abs(processed(picture, display, 1.0, 10.0) - before).max() > 0.05
+
+
+def test_noise_below_a_level_takes_nothing_of_itself_away() -> None:
+    """With ``background_from`` the local background and the wide one are the means of what of
+    the picture, held at ``background_most``, lies above that level, worked out here as
+    products of matrices. So a picture that lies below the level everywhere stays as it is to
+    the last bit, where the rule without a level darkens it; beside a bright vessel the ground
+    still gets darker; and a constant picture above the level loses the share of what is above
+    it alone."""
+    picture = np.random.default_rng(14).random((40, 60))
+    display = dataclasses.replace(
+        PRESETS["plex_3mm"].display,
+        local_background=(0.6, 30.0),
+        background_wide=(0.2, 70.0),
+        background_most=0.7,
+        row_offset_removal=0.0,
+    )
+    above = dataclasses.replace(display, background_from=0.25)
+
+    def under(a_map: np.ndarray, sigma_px: float) -> np.ndarray:
+        rows, columns = (weights_of(sigma_px, n, around=False) for n in a_map.shape)
+        return rows @ a_map @ columns.T
+
+    counted = np.clip(np.minimum(picture, 0.7) - 0.25, 0.0, None)
+    for processing in (1.0, 0.5):
+        by_hand = picture - processing * (
+            0.6 * under(counted, 3.0) + 0.2 * under(counted, 7.0)
+        )
+        found = processed(picture, above, processing, 10.0)
+        np.testing.assert_allclose(found, np.maximum(by_hand, 0.0), atol=1e-12)
+        assert np.abs(found - processed(picture, display, processing, 10.0)).max() > 0.05
+
+    noise = 0.25 * picture
+    assert np.array_equal(processed(noise, above, 1.0, 10.0), noise)
+    assert processed(noise, display, 1.0, 10.0).mean() < 0.5 * noise.mean()
+    with_a_vessel = noise.copy()
+    with_a_vessel[:, 29:31] = 1.0
+    beside, before = (
+        processed(p, above, 1.0, 10.0)[:, 31:33] for p in (with_a_vessel, noise)
+    )
+    assert beside.mean() < 0.6 * before.mean()
+    level = np.full((40, 60), 0.5)
+    np.testing.assert_allclose(
+        processed(level, above, 1.0, 10.0), 0.5 - 0.8 * 0.25, atol=1e-12
+    )
+    # a level of 0 is the rule without one, to the last bit
+    none = dataclasses.replace(display, background_from=0.0)
+    assert np.array_equal(
+        processed(picture, none, 1.0, 10.0), processed(picture, display, 1.0, 10.0)
+    )
+
+
+def test_the_gain_of_a_scan_moves_the_white_alone_where_a_preset_says_so() -> None:
+    """Under the ``gain_rule`` "white" a scan with a gain has the levels of the same scan
+    without one, its noise and its background among them, and a white that lies nearer to its
+    black by the gain. So what is black stays black, and before the gamma everything above the
+    black is so many times as bright, which is worked out here from the levels. Under the rule
+    "picture" the gain is on the levels, and the ground of a picture whose noise lies above its
+    black goes with it many times as far."""
+    device = small("plex_3mm", smooth_px=0.0)
+    display = dataclasses.replace(
+        device.display,
+        black=0.05,
+        white=0.8,
+        gamma=1.0,
+        levels=256,
+        jpeg_quality=None,
+        local_background=(0.0, 0.0),
+        row_offset_removal=0.0,
+    )
+    noise = tuple(dataclasses.replace(z, scale=0.004, offset=0.03) for z in device.noise)
+    by_rule = {
+        rule: dataclasses.replace(
+            device, display=dataclasses.replace(display, gain_rule=rule), noise=noise
+        )
+        for rule in presets.GAIN_RULES
+    }
+    eye = little_eye()
+    shots = {
+        (rule, gain): acquire(
+            build_scene(*eye, FLAT, made),
+            5,
+            Acquisition(display_gain=gain, black_shift=0.002, motion=0.0),
+        )
+        for rule, made in by_rule.items()
+        for gain in (1.0, 1.25, 0.7)
+    }
+    for slab in shots["white", 1.0].images:
+        plain = shots["white", 1.0]
+        assert np.array_equal(plain.images[slab], shots["picture", 1.0].images[slab])
+        for gain in (1.25, 0.7):
+            of_white, of_picture = shots["white", gain], shots["picture", gain]
+            assert np.array_equal(of_white.linear[slab], plain.linear[slab])
+            assert np.array_equal(of_white.clean[slab], plain.clean[slab])
+            assert of_white.record["white"] == pytest.approx(0.052 + (0.8 - 0.052) / gain)
+            above = np.clip((plain.linear[slab] - 0.052) / (0.8 - 0.052) * gain, 0.0, 1.0)
+            assert np.abs(of_white.images[slab] - 255.0 * above).max() <= 0.51
+            assert of_picture.record["white"] == 0.8
+            np.testing.assert_allclose(
+                of_picture.linear[slab], gain * plain.linear[slab], rtol=1e-5
+            )
+    # no gain at all is a dark picture under either rule, and no fault
+    for made in by_rule.values():
+        dark = acquire(build_scene(*eye, FLAT, made), 5, Acquisition(display_gain=0.0))
+        assert all(picture.max() == 0 for picture in dark.images.values())
+
+
+def with_a_nearer_white(device: Preset, black: float, gain: float) -> Preset:
+    """A preset whose white lies nearer to a black by a gain."""
+    white = black + (device.display.white - black) / gain
+    return dataclasses.replace(
+        device, display=dataclasses.replace(device.display, white=white)
+    )
+
+
+def test_a_gain_that_moves_the_white_leaves_every_grey_of_a_slab_as_it_is() -> None:
+    """Under the ``gain_rule`` "white" a scan with a gain is the scan without one of a device
+    whose white lies nearer to its black by the gain, whatever forms the device has. The
+    levels of a slab with the greys that the removal leaves in it, its haze and the greys about
+    the feet and in patches, and what they are without noise are alike to the last bit; and the
+    pictures, those before the removal of projections among them, are but for rounding."""
+    device = with_every_form(small())
+    device = dataclasses.replace(device, removal_grey=1.0, removal_haze=(0.5, 35.0))
+    eye, shift = with_risers(little_eye(), RISERS), 0.002
+
+    def taken(made: Preset, gain: float = 1.0) -> Shot:
+        scan = Acquisition(display_gain=gain, black_shift=shift)
+        return acquire(build_scene(*eye, FLAT, made), 5, scan)
+
+    plain = taken(device)
+    for gain in (0.6, 1.5):
+        found = taken(device, gain)
+        due = taken(with_a_nearer_white(device, device.display.black + shift, gain))
+        for name in ("linear", "clean", "images", "raw"):
+            ours, theirs, of_plain = (getattr(shot, name) for shot in (found, due, plain))
+            assert ours and ours.keys() == theirs.keys()
+            for slab in ours:
+                if name in ("linear", "clean"):
+                    assert np.array_equal(ours[slab], theirs[slab]), (name, slab)
+                    continue
+                picture = ours[slab].astype(int)
+                apart = np.abs(picture - theirs[slab].astype(int))
+                assert apart.max() <= 1 and (apart > 0).mean() < 0.01, (name, slab)
+                assert np.abs(picture - of_plain[slab].astype(int)).max() > 20, (name, slab)
+    # every one of these greys is there
+    without = {"removal_grey": 0.0, "removal_haze": (0.0, 0.0), "foot_grey": (0.0, 0.0)}
+    for name, none in {**without, "veil": None}.items():
+        less = taken(dataclasses.replace(device, **{name: none}))
+        apart = plain.images["deep"].astype(int) - less.images["deep"].astype(int)
+        assert apart.max() > 5, name
+
+
+@pytest.mark.parametrize(
+    "level",
+    [
+        {"whole": False, "grey": 120.0, "draw": "expected"},
+        {"whole": False, "level": 1.6, "level_unit": "sd"},
+    ],
+    ids=["grey", "sd"],
+)
+def test_a_policy_by_grey_levels_counts_a_gain_that_moves_the_white_once(
+    level: dict[str, Any],
+) -> None:
+    """A policy that goes by the grey levels of the display reads them as the display of the
+    scan gives them: under the ``gain_rule`` "white" its label of a scan with a gain is that of
+    a scan without one of a device whose white lies nearer to its black by the gain. The gain
+    marks more of the picture for a policy that names a grey."""
+    device = small("plex_3mm")
+    display = dataclasses.replace(device.display, black=0.1, white=1.0, gain_rule="white")
+    device = dataclasses.replace(device, display=display)
+    policy = Policy(slab="superficial", kinds=(ARTERY, VEIN, CAPILLARY), **level)
+    marked = {}
+    for gain in (0.7, 1.0, 1.4):
+        asked = ((device, gain), (with_a_nearer_white(device, 0.1, gain), 1.0))
+        found, due = (
+            labels(
+                made := build_scene(*little_eye(), FLAT, of),
+                acquire(made, 7, Acquisition(display_gain=on_the_scan)),
+                policies={"mine": policy},
+            )["mine"]
+            for of, on_the_scan in asked
+        )
+        assert np.array_equal(found, due), gain
+        marked[gain] = int((np.asarray(found) > 0).sum())
+    assert min(marked.values()) > 100
+    if "grey" in level:
+        assert marked[0.7] < 0.9 * marked[1.0] and marked[1.0] < 0.9 * marked[1.4]
+
+
+def test_a_vessel_that_a_scan_can_show_does_not_go_with_a_gain_that_moves_the_white() -> None:
+    """The labels of what a scan can show read the level that is one grey above the black. A
+    low gain on the picture takes the vessels below that level; one that moves the white
+    changes no more than the width of that one grey, and hardly a pixel of a label."""
+    device = small("plex_3mm")
+    lost: dict[str, dict[str, float]] = {}
+    for rule in presets.GAIN_RULES:
+        display = dataclasses.replace(device.display, black=0.2, white=1.2, gain_rule=rule)
+        made = build_scene(*little_eye(), FLAT, dataclasses.replace(device, display=display))
+        whole, dim = (
+            labels(made, acquire(made, 7, Acquisition(display_gain=gain)))
+            for gain in (1.0, 0.5)
+        )
+        lost[rule] = {
+            name: float((np.asarray(whole[name]) > np.asarray(dim[name])).sum())
+            / float((np.asarray(whole[name]) > 0).sum())
+            for name in whole
+            if name.startswith("visible_")
+        }
+    assert lost["white"] and lost["white"].keys() == lost["picture"].keys()
+    for name, share in lost["white"].items():
+        assert share < 0.03 and lost["picture"][name] > 0.1, name
+
+
+def test_the_offset_of_a_row_is_read_about_every_place_of_it() -> None:
+    """With ``row_offset_over_um`` the offset that a row loses is, at every place, the mean of
+    the row about that place less the trend of these means over the rows. The mean is a
+    Gaussian along the row, which goes on mirrored at its ends, and the trend one of 15 rows:
+    both are worked out here row by row. So a row that is brighter in one half loses its
+    offset there, where the rule of the whole row darkens the other half; and rows that are
+    of one level each lose the same by either rule."""
+    numbers = np.random.default_rng(12)
+    picture = 0.5 + 0.3 * numbers.random((40, 60))
+    plain = dataclasses.replace(
+        PRESETS["plex_3mm"].display, local_background=(0.0, 0.0), row_offset_removal=0.8
+    )
+    about = dataclasses.replace(plain, row_offset_over_um=70.0)
+
+    def along(row: np.ndarray, sigma_px: float) -> np.ndarray:
+        reach = int(4.0 * sigma_px + 0.5)
+        weights = np.exp(-0.5 * (np.arange(-reach, reach + 1) / sigma_px) ** 2)
+        longer = np.pad(row, reach, mode="symmetric")
+        return np.convolve(longer, weights / weights.sum(), mode="valid")
+
+    offsets = np.array([along(row, 7.0) for row in picture])
+    trend = weights_of(15.0, 40, around=False) @ offsets
+    for processing in (1.0, 0.5):
+        by_hand = np.maximum(picture - 0.8 * processing * (offsets - trend), 0.0)
+        found = processed(picture, about, processing, 10.0)
+        np.testing.assert_allclose(found, by_hand, atol=1e-12)
+    assert np.abs(found - processed(picture, plain, 0.5, 10.0)).max() > 0.02
+    assert np.array_equal(processed(picture, about, 0.0, 10.0), picture)
+
+    level = np.repeat(picture[:, :1], 60, axis=1)
+    np.testing.assert_allclose(
+        processed(level, about, 1.0, 10.0), processed(level, plain, 1.0, 10.0), atol=1e-12
+    )
+    half = np.full((40, 200), 0.5)
+    half[20, :100] = 0.8
+    here, there = (processed(half, display, 1.0, 10.0)[20] for display in (about, plain))
+    assert here[150:].min() > 0.499 and there[150:].max() < 0.4
+    assert here[:50].max() < 0.6 and there[:50].min() > 0.65
 
 
 # ----------------------------------------------------------------------------
@@ -1126,6 +1391,77 @@ def test_a_slab_below_the_first_has_a_speckle_of_its_own(name: str) -> None:
     assert np.abs(of_none.linear["superficial"] - of_none.clean["superficial"]).max() > 0.1
 
 
+@pytest.mark.parametrize("above", [False, True])
+def test_the_speckle_evens_out_over_a_wide_vessel(above: bool) -> None:
+    """With ``speckle_even`` a place of a slab at which the largest signal without speckle,
+    c, is above the level keeps the share (1 - c) / (1 - level) of its own speckle, or the
+    least share where that is less, and has for the rest c times what the speckle makes of
+    the flow about it: the mean of the flow over that of c, both under a Gaussian of 1.5
+    A-scans, whose weights are written out here. Every other place, the signal without
+    speckle and the looks are what they are without the form. It is done on the flow of a slab
+    and on the projection of what lies above it. So the axis of a wide vessel is smoother and
+    as bright, and a capillary keeps its grain."""
+    level, least = 0.7, 0.25
+    depth_um = 60.0 if above else 170.0
+    tables = network(
+        [
+            vessel((0.0, 0.005), 0.0, 70.0, depth_um, bed=1 if above else 3),
+            vessel((0.0, 0.305), 0.0, 5.0, depth_um, bed=1 if above else 3),
+        ]
+    )
+    plain = small("plex_3mm", smooth_px=0.0)
+    evens = dataclasses.replace(plain, speckle_even=(level, least))
+    cv = plain.speckle_cv
+    of_none, of_it = [], []
+    for seed in range(4):
+        one, other = (
+            project(
+                made,
+                cells_at_a_scans(made, made.preset.beam_fwhm_um, 0),
+                seed,
+                0,
+                cv,
+                ["deep"],
+                above=above,
+            )
+            for made in (build_scene(*tables, FLAT, device) for device in (plain, evens))
+        )
+        flow, clean = one.flow["deep"], one.clean["deep"]
+        assert np.array_equal(other.clean["deep"], clean)
+        assert np.array_equal(other.looks["deep"], one.looks["deep"])
+        weights = weights_of(1.5, len(flow), around=False)
+        with np.errstate(under="ignore"):
+            of_flow, of_clean = (weights @ of @ weights.T for of in (flow, clean))
+        by_hand = flow.copy()
+        for row, column in zip(*np.nonzero(clean > level)):
+            c = clean[row, column]
+            own = max((1.0 - c) / (1.0 - level), least)
+            rest = c * of_flow[row, column] / of_clean[row, column]
+            by_hand[row, column] = own * flow[row, column] + (1.0 - own) * rest
+        np.testing.assert_allclose(other.flow["deep"], by_hand, rtol=1e-9, atol=1e-12)
+        low = clean <= level
+        assert np.array_equal(other.flow["deep"][low], flow[low]) and not low.all()
+        of_none.append(flow)
+        of_it.append(other.flow["deep"])
+    axis = np.argmax(clean.max(axis=1))
+    assert clean[axis].min() > 0.9
+    before, after = (np.array([flow[axis] for flow in of]) for of in (of_none, of_it))
+    assert after.std() < 0.6 * before.std()
+    assert after.mean() == pytest.approx(before.mean(), rel=0.02)
+    thin = clean.max(axis=1) * (np.abs(np.arange(len(clean)) - axis) > 10)
+    assert 0.1 < thin.max() < level
+
+    # without a speckle there is nothing to even out, and a share alone turns nothing on
+    made = build_scene(*tables, FLAT, evens)
+    cells = cells_at_a_scans(made, evens.beam_fwhm_um, 0)
+    calm = project(made, cells, 1, 0, 0.0, ["deep"], above=above)
+    assert np.array_equal(calm.flow["deep"], calm.clean["deep"])
+    shares = dataclasses.replace(plain, speckle_even=(0.0, 0.5))
+    made = build_scene(*tables, FLAT, shares)
+    off = project(made, cells, 3, 0, cv, ["deep"], above=above)
+    assert np.array_equal(off.flow["deep"], of_none[-1])
+
+
 def test_a_speckle_that_no_look_can_have_is_refused_by_the_name_of_the_form() -> None:
     """Under the Weibull law a look varies by 0.0002 of its mean at the least, or not at all.
     A ``speckle_below`` that asks for less is refused before a scan is taken, by its name and
@@ -1486,6 +1822,175 @@ def test_a_shot_knows_the_feet_beside_its_field() -> None:
         if not same:
             with pytest.raises(ValueError, match="other vessels in the field"):
                 check_shot(scenes[1], shots[0])
+
+
+# ----------------------------------------------------------------------------
+# a grey ground in patches, and vessels of which each gives a share of its own
+# ----------------------------------------------------------------------------
+# A grey ground that is whole where 0.05 of the tissue lies over lumen, as over most of a mesh.
+A_GROUND = Veil(level=0.3, patches_um=150.0, begins=0.2, reach_um=50.0, lumen=0.05, grain=0.6)
+
+
+def with_ground(device: Preset, veil: Veil = A_GROUND) -> Preset:
+    """A preset whose deep slab has its projections removed and a grey ground in patches."""
+    return dataclasses.replace(with_slab(device, "deep", removal=True), veil=veil)
+
+
+def test_a_picture_has_the_grey_ground_once_its_backgrounds_are_taken() -> None:
+    """The deep picture of a scan with static noise is what is left of it when the display has
+    taken its local background, with the grey ground of the tissue times the grain of the scan
+    laid on, and what is below 0 after that is black: so between the vessels it is grey in
+    patches where it is black without. A shadow and a tilt dim that grey as they dim a flow,
+    and the display gain makes it brighter as it does the picture. Nothing else of the scan
+    changes, and a slab from which nothing is removed has no such ground."""
+    share, wide, gain = 0.8, 4.0, 1.2
+    display = dataclasses.replace(
+        small().display, local_background=(share, 10.0 * wide), row_offset_removal=0.0
+    )
+    plain = with_slab(small(smooth_px=0.0, display=display), "deep", removal=True)
+    scan = Acquisition(motion=0.0, signal=-0.6, tilt=0.2, floaters=1, display_gain=gain)
+    made = build_scene(*little_eye(), FLAT, with_ground(plain))
+    before = acquire(build_scene(*little_eye(), FLAT, plain), 4, scan)
+    shot = acquire(made, 4, scan)
+    apart = {name for name, one in digests(shot).items() if one != digests(before)[name]}
+    assert apart == {"images.deep"}
+
+    of_flow = flow_factor(
+        shot.record["reflectance_log10"].astype(np.float64), -0.6, made.preset.flow_coupling
+    )
+    assert of_flow.min() < 0.8 * of_flow.max()
+    picture = shot.linear["deep"].astype(np.float64)
+    weights = weights_of(wide, 100, around=False)
+    grey = gain * grain_of_scan(made, 4) * grey_in_patches(made, "deep") * of_flow
+    ready = picture - share * (weights @ picture @ weights.T) + grey
+    black, white = display.black, float(shot.record["white"])
+    shown = np.clip((np.maximum(ready, 0.0) - black) / (white - black), 0.0, 1.0)
+    np.testing.assert_allclose(shot.images["deep"], 255.0 * shown**display.gamma, atol=1.0)
+    lifted = (before.images["deep"] == 0) & (shot.images["deep"] > 0)
+    assert 0.05 < lifted.mean() < 0.7
+
+    kept = with_slab(with_ground(plain), "deep", removal=False)
+    of_kept, of_plain = (
+        acquire(build_scene(*little_eye(), FLAT, one), 4, scan)
+        for one in (kept, dataclasses.replace(kept, veil=None))
+    )
+    assert digests(of_kept) == digests(of_plain)
+
+
+def still_vessels() -> Tables:
+    """A deep mesh whose blood stands still, so that its slab holds vessels and shows none,
+    and one superficial capillary."""
+    above = vessel((0.0, 0.0), 0.0, 8.0, 50.0)
+    return network([*mesh(0.11, 8.0, 160.0, speed=0.0, bed=3), above])
+
+
+def test_a_displaced_scan_has_the_grey_ground_where_its_a_scans_read() -> None:
+    """Two volumes with an event each, a dark line and a blink: the ground of a volume is that
+    of the places which the shifts in the record of the shot name, is as dim as the dark
+    line makes a flow and is not in the B-scans that the blink took. The picture has the mean
+    of the two, with one grain for both."""
+    device = with_ground(small("angiovue_6mm_hd", smooth_px=0.0))
+    display = dataclasses.replace(
+        device.display, black=0.0, gamma=1.0, levels=256, jpeg_quality=None
+    )
+    made = build_scene(*still_vessels(), FLAT, dataclasses.replace(device, display=display))
+    scan = Acquisition(speckle=0.0, background=0.0, tails=0.0)
+    plans = [
+        planted(
+            events=[event(line=20, step_um=(15.0, -10.0), hold=30, strength=0.0, gain=0.4)],
+            blinks=[{"line": 56, "lines": 6}],
+        ),
+        planted(events=[event(line=40, step_um=(-10.0, 20.0), hold=40, strength=0.0)]),
+    ]
+    shot = scan_with(made, 5, scan, plans)
+    assert not shot.linear["deep"].any()
+    grey, unmoved = np.zeros((100, 100)), np.zeros((100, 100))
+    for number, (one, plan) in enumerate(zip(shot.record["volumes"], plans)):
+        assert np.ptp(one["shift_px"]) >= 4
+        left = np.where(plan.blink, 0.0, plan.gain)
+        left = left[:, None] if number == 0 else left[None, :]
+        grey += grey_in_patches(made, "deep", one["shift_px"]) * left / 2.0
+        unmoved += grey_in_patches(made, "deep") * left / 2.0
+    of_white = 255.0 * grain_of_scan(made, 5) / float(shot.record["white"])
+    by_hand, in_place = (np.clip(one * of_white, 0.0, 255.0) for one in (grey, unmoved))
+    np.testing.assert_allclose(shot.images["deep"], by_hand, atol=1.0)
+    assert by_hand.max() > 40.0 and np.abs(by_hand - in_place).max() > 10.0
+
+
+@pytest.mark.parametrize("smooth_px", [0.0, 1.0])
+def test_a_label_expects_the_grey_ground_without_the_grain_of_the_scan(
+    smooth_px: float,
+) -> None:
+    """To a label the ground is a grey where the A-scans of the scan read it, as dim as a dark
+    line makes a flow, and smoothed as the picture is; and the grain, which is another in
+    every scan, is not in it. It is added to the grey about the feet of venules."""
+    plain = dataclasses.replace(on_a_plain_display(), smooth_px=smooth_px)
+    device = with_ground(plain)
+    made = build_scene(*with_risers(little_eye(), RISERS[:1]), FLAT, device)
+    scan = Acquisition(speckle=0.0, background=0.0)
+    moved = event(line=20, step_um=(30.0, 0.0), hold=60)
+    dark = event(line=29, kind="dark", gain=0.6, width=1)
+    shot = scan_with(made, 1, scan, [planted(events=[moved, dark])])
+    shift = shot.record["volumes"][0]["shift_px"]
+    assert set(shift[29, :, 0]) == {12}
+    ground = grey_in_patches(made, "deep", shift)
+    ground[29] *= 0.6
+    weights = weights_of(smooth_px, 100, around=False) if smooth_px else np.eye(100)
+    by_hand = np.kron(weights @ ground @ weights.T, np.ones((4, 4)))
+    found = as_the_labels_read(made, shot, "deep").grey
+    np.testing.assert_allclose(found, by_hand, atol=1e-6)
+    assert found.max() > 0.2
+
+    both = dataclasses.replace(device, foot_grey=(0.2, 40.0))
+    with_both = build_scene(*with_risers(little_eye(), RISERS[:1]), FLAT, both)
+    shot = scan_with(with_both, 1, scan, [planted(events=[moved, dark])])
+    about = grey_at_feet(with_both, "deep", shift)
+    about[29] *= 0.6
+    at_the_foot = np.kron(weights @ about @ weights.T, np.ones((4, 4)))
+    of_both = as_the_labels_read(with_both, shot, "deep").grey
+    np.testing.assert_allclose(of_both, by_hand + at_the_foot, atol=1e-6)
+
+
+def test_a_faint_vessel_is_faint_in_a_scan_and_to_a_label_and_whole_in_the_truth() -> None:
+    """A deep and a superficial capillary along the rows, under a preset with an ``uneven``
+    whose shares change slowly along a line: the noise-free picture of the deep one is, at
+    every A-scan of its axis, that of a preset without the form times the share of the vessel
+    there, and so is what a label expects of it. The superficial one gives all of its signal,
+    and the labels that say where a vessel lies are the same."""
+    rule = Uneven((0.2, 1.0), (0.2, 1.0), along_um=500.0, patches=(1.0, 150.0))
+    tables = network(
+        [vessel((0.0, 0.205), 0.0, 8.0, 160.0, bed=3), vessel((0.0, -0.205), 0.0, 8.0, 50.0)]
+    )
+    device = small("plex_3mm", smooth_px=0.0)
+    scan = Acquisition(motion=0.0, background=0.0, tails=0.0)
+    made, plain = (
+        build_scene(*tables, FLAT, one)
+        for one in (dataclasses.replace(device, uneven=rule), device)
+    )
+    shot, of_plain = (acquire(one, 3, scan) for one in (made, plain))
+    # the share of the piece under every A-scan of the axis, from the pieces of the scene
+    deep = made.pieces.bed == 3
+    middle = made.pieces.start[deep][:, 0] / 2 + made.pieces.end[deep][:, 0] / 2
+    order = np.argsort(middle)
+    centres = made.grid.margin_px + 4 * (np.arange(100) + 0.5)
+    share = np.interp(centres, middle[order], made.pieces.weight[deep][order])
+    assert share.min() < 0.75 * share.max() and share.max() <= 1.0
+    row, above = 29, 70
+    ratio = shot.clean["deep"][row] / of_plain.clean["deep"][row]
+    np.testing.assert_allclose(ratio, share, rtol=0.02)
+    assert np.array_equal(shot.clean["superficial"], of_plain.clean["superficial"])
+    assert shot.clean["superficial"][above].min() > 0.05
+
+    to_a_label, without = (
+        as_the_labels_read(one, of_it, "deep").expected[4 * row + 2, 2::4]
+        for one, of_it in ((made, shot), (plain, of_plain))
+    )
+    np.testing.assert_allclose(to_a_label / without, share, rtol=0.02)
+    found, whole = (labels(one, of_it) for one, of_it in ((made, shot), (plain, of_plain)))
+    of_the_truth = [name for name in found if name.startswith(("lumen_", "line_", "kind_"))]
+    assert len(of_the_truth) >= 4
+    for name in of_the_truth:
+        assert np.array_equal(found[name], whole[name]), name
 
 
 @pytest.mark.parametrize("name", ["plex_3mm", "angiovue_6mm_hd"])
@@ -2332,7 +2837,8 @@ def test_a_form_that_is_off_leaves_every_array_as_it_is() -> None:
     backgrounds of which none is taken away leave every picture, map and label to the
     bit; and so do the reach of a background of which a slab loses nothing, that by which no
     grey goes and that of a soft
-    grey of 0, on a device that removes the projections of its deep slab.
+    grey of 0, a grey ground whose level is 0, and shares of which each is all, on a device
+    that removes the projections of its deep slab.
     Where nothing is removed, a loss takes nothing, no grey is left, the noise is what it is,
     and a slab loses the backgrounds of the display."""
     device = small("angiovue_6mm_hd")
@@ -2354,6 +2860,8 @@ def test_a_form_that_is_off_leaves_every_array_as_it_is() -> None:
             foot_grey=(amount, 30.0),
             noise_beside_flow=(amount, 30.0),
             removal_haze=(amount, 30.0),
+            veil=dataclasses.replace(GREY_PATCHES, level=amount),
+            uneven=Uneven((1.0, 3.0), (1.0, 0.5), 60.0, (1.0, 150.0)),
         )
         found = []
         for of_it in (plain, off):
@@ -2364,7 +2872,7 @@ def test_a_form_that_is_off_leaves_every_array_as_it_is() -> None:
 
 @pytest.mark.parametrize("name", ["plex_3mm", "angiovue_6mm_hd"])
 def test_a_scan_with_every_form_is_the_same_in_another_process(name: str) -> None:
-    """A scan and its labels with all eighteen forms on are a function of the arguments: the
+    """A scan and its labels with all twenty-five forms on are a function of the arguments: the
     same arrays in this process, a second time, and in a fresh one. One slab asked for
     alone is the slab that it is together with the others."""
     script = "\n".join(
@@ -2408,7 +2916,7 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         for device in (plain, changed)
     )
     off = forms_that_are_off()
-    assert len(off) == 20 and {name: of_plain["forms"][name] for name in off} == off
+    assert len(off) == 27 and {name: of_plain["forms"][name] for name in off} == off
     assert {name: of_changed["forms"][name] for name in off} == {
         "clusters": ((0.2, 60.0), (0.1, 90.0)),
         "rows": (0.1, 0.25),
@@ -2421,12 +2929,31 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         "removal_noise": (0.04, 0.8),
         "noise_beside_flow": (1.5, 40.0),
         "speckle_below": 1.4,
+        "speckle_even": (0.4, 0.3),
         "removal_background": (0.6, 25.0),
         "removal_haze": (0.1, 35.0),
         "foot_grey": (0.15, 45.0),
         "background_most": 0.3,
+        "background_from": 0.05,
         "background_wide": (0.2, 90.0),
+        "row_offset_over_um": 70.0,
+        "gain_rule": "white",
         "gaps": {"looks": 1.6, "power": 1.5, "left": 0.2, "soft": 0.4, "width_px": 0.8},
+        "uneven": {
+            "capillaries": (0.2, 1.5),
+            "venules": (0.5, 1.0),
+            "along_um": 60.0,
+            "patches": (0.6, 150.0),
+        },
+        "veil": {
+            "level": 0.1,
+            "patches_um": 120.0,
+            "begins": 0.2,
+            "reach_um": 60.0,
+            "lumen": 0.1,
+            "grain": 0.5,
+        },
+        "speckle_rule": "beam",
         "drift_um": 2.5,
         "drift_even": 0.8,
         "drift_back": 0.05,
@@ -2450,7 +2977,11 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         "foot_grey",
         "noise_beside_flow",
         "speckle_below",
+        "speckle_even",
         "removal_haze",
+        "uneven",
+        "veil",
+        "speckle_rule",
     }
 
 
@@ -2460,10 +2991,18 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         ("display", "background_most", -0.1, "takes a number of 0 or more"),
         ("display", "background_most", math.inf, "finite"),
         ("display", "background_most", "0.5", "takes"),
+        ("display", "background_from", -0.1, "takes a number of 0 or more"),
+        ("display", "background_from", math.nan, "finite"),
+        ("display", "background_from", (0.1, 60.0), "takes"),
         ("display", "background_wide", (-0.1, 60.0), "takes a number of 0 or more"),
         ("display", "background_wide", (0.1, -60.0), "takes a number of 0 or more"),
         ("display", "background_wide", (math.nan, 60.0), "finite"),
         ("display", "background_wide", 0.1, "takes 2 values, two numbers"),
+        ("display", "row_offset_over_um", -0.1, "takes a number of 0 or more"),
+        ("display", "row_offset_over_um", math.inf, "finite"),
+        ("display", "row_offset_over_um", (60.0, 1.0), "takes"),
+        ("display", "gain_rule", "black", "'picture', 'white'"),
+        ("display", "gain_rule", 1.0, "takes"),
         ("noise", "clusters", (-0.1, 60.0), "takes a number of 0 or more"),
         ("noise", "clusters", (0.1, -60.0), "takes a number of 0 or more"),
         ("noise", "clusters", (0.1, 0.0), "takes a sigma above 0"),
@@ -2528,6 +3067,10 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         ("preset", "speckle_below", 10.1, "takes a number from 0 to 10"),
         ("preset", "speckle_below", math.nan, "finite"),
         ("preset", "speckle_below", None, "takes"),
+        ("preset", "speckle_even", (-0.1, 0.5), "takes a number from 0 to 1"),
+        ("preset", "speckle_even", (0.5, 1.1), "takes a number from 0 to 1"),
+        ("preset", "speckle_even", (math.nan, 0.5), "finite"),
+        ("preset", "speckle_even", 0.5, "takes 2 values, two numbers"),
         ("preset", "removal_haze", (-0.1, 60.0), "takes a number of 0 or more"),
         ("preset", "removal_haze", (0.1, -60.0), "takes a number of 0 or more"),
         ("preset", "removal_haze", (0.1, 0.0), "takes a sigma above 0"),
@@ -2542,6 +3085,41 @@ def test_the_record_of_a_shot_names_the_forms_and_what_the_preset_changed() -> N
         ("preset", "foot_grey", (0.1, 0.0), "takes a sigma above 0"),
         ("preset", "foot_grey", (0.1, math.inf), "finite"),
         ("preset", "foot_grey", 0.1, "takes 2 values, two numbers"),
+        ("preset", "speckle_rule", "gauss", "'chain', 'beam'"),
+        ("preset", "speckle_rule", None, "takes"),
+        ("preset", "uneven", 0.5, "takes"),
+        ("preset", "uneven", {"along_um": 60.0}, "takes"),
+        ("uneven", "capillaries", (-0.1, 1.0), "takes a share from 0 to 1 and a power from"),
+        ("uneven", "capillaries", (1.1, 1.0), "takes a share from 0 to 1 and a power from"),
+        ("uneven", "capillaries", (0.1, 0.0), "a power from 0.01 to 100"),
+        ("uneven", "capillaries", (0.1, 100.5), "a power from 0.01 to 100"),
+        ("uneven", "capillaries", (0.1, math.nan), "finite"),
+        ("uneven", "capillaries", 0.1, "takes 2 values, two numbers"),
+        ("uneven", "venules", (1.1, 1.0), "takes a share from 0 to 1 and a power from"),
+        ("uneven", "venules", (0.1, 0.0), "a power from 0.01 to 100"),
+        ("uneven", "venules", (math.inf, 1.0), "finite"),
+        ("uneven", "patches", (-0.1, 150.0), "takes a share from 0 to 1 and a length from"),
+        ("uneven", "patches", (0.6, 9.5), "a length from 10 to 100,000 um"),
+        ("uneven", "patches", (0.6, 100_001.0), "a length from 10 to 100,000 um"),
+        ("uneven", "patches", (0.6, 150.0, 1.0), "takes 2 values, two numbers"),
+        ("uneven", "along_um", -1.0, "takes a number from 0 to 2000"),
+        ("uneven", "along_um", 2000.5, "takes a number from 0 to 2000"),
+        ("uneven", "along_um", math.inf, "finite"),
+        ("preset", "veil", 0.1, "takes"),
+        ("veil", "level", -0.01, "takes a number from 0 to 1"),
+        ("veil", "level", 1.01, "takes a number from 0 to 1"),
+        ("veil", "level", math.nan, "finite"),
+        ("veil", "level", "0.1", "takes"),
+        ("veil", "patches_um", 9.5, "takes a number from 10 to 100000"),
+        ("veil", "patches_um", 100_001.0, "takes a number from 10 to 100000"),
+        ("veil", "begins", -0.01, "takes a number from 0 to 0.99"),
+        ("veil", "begins", 1.0, "takes a number from 0 to 0.99"),
+        ("veil", "reach_um", -1.0, "takes a number from 0 to 2000"),
+        ("veil", "reach_um", 2000.5, "takes a number from 0 to 2000"),
+        ("veil", "lumen", 0.0, "takes a number from 0.001 to 1"),
+        ("veil", "lumen", 1.01, "takes a number from 0.001 to 1"),
+        ("veil", "grain", -0.1, "takes a number from 0 to 10"),
+        ("veil", "grain", 10.1, "takes a number from 0 to 10"),
     ],
 )
 def test_a_number_that_a_form_cannot_have_is_refused_by_its_name(
@@ -2555,6 +3133,8 @@ def test_a_number_that_a_form_cannot_have_is_refused_by_its_name(
         "preset": device,
         "display": device.display,
         "gaps": MANY_GAPS,
+        "uneven": MANY_SHARES,
+        "veil": GREY_PATCHES,
         "motion": device.motion,
         "noise": device.noise[0],
     }
@@ -2671,14 +3251,19 @@ def variations() -> list[Preset]:
         dataclasses.replace(device, noise_beside_flow=(0.1, 60.0)),
         dataclasses.replace(device, noise_beside_flow=(0.0, 60.0)),
         *(dataclasses.replace(device, speckle_below=times) for times in (0.5, 1.5)),
+        dataclasses.replace(device, speckle_even=(0.5, 0.2)),
+        dataclasses.replace(device, speckle_even=(0.0, 0.2)),
         dataclasses.replace(device, removal_haze=(0.1, 60.0)),
         dataclasses.replace(device, removal_haze=(0.0, 60.0)),
         *(
             dataclasses.replace(device, display=dataclasses.replace(device.display, **one))
             for one in (
                 {"background_most": 0.5},
+                {"background_from": 0.1},
                 {"background_wide": (0.1, 60.0)},
                 {"background_wide": (0.0, 60.0)},
+                {"row_offset_over_um": 60.0},
+                {"gain_rule": "white"},
             )
         ),
         dataclasses.replace(device, gaps=gaps),
@@ -2686,6 +3271,29 @@ def variations() -> list[Preset]:
             dataclasses.replace(device, gaps=dataclasses.replace(gaps, **{field.name: 0.7}))
             for field in dataclasses.fields(Gaps)
         ),
+        dataclasses.replace(device, uneven=MANY_SHARES),
+        *(
+            dataclasses.replace(device, uneven=dataclasses.replace(MANY_SHARES, **one))
+            for one in (
+                {"capillaries": (0.3, 1.5)},
+                {"capillaries": (0.2, 1.6)},
+                {"venules": (0.6, 1.0)},
+                {"venules": (0.5, 1.1)},
+                {"along_um": 0.0},
+                {"patches": (0.7, 150.0)},
+                {"patches": (0.6, 160.0)},
+            )
+        ),
+        dataclasses.replace(device, veil=GREY_PATCHES),
+        *(
+            dataclasses.replace(
+                device, veil=dataclasses.replace(GREY_PATCHES, **{field.name: 0.7})
+            )
+            for field in dataclasses.fields(Veil)
+            if field.name != "patches_um"
+        ),
+        dataclasses.replace(device, veil=dataclasses.replace(GREY_PATCHES, patches_um=70.0)),
+        dataclasses.replace(device, speckle_rule="beam"),
         with_drift(device, 1.0),
         with_drift(device, 0.0, 1.0),
         with_drift(device, 0.0, 0.0, 1.0),
@@ -2726,9 +3334,18 @@ def test_a_digest_leaves_out_what_is_off_and_tells_every_other_preset() -> None:
         foot_grey=(0, 0),
         noise_beside_flow=(0, 0),
         speckle_below=1,
+        speckle_even=(0, 0),
         removal_haze=(0, 0),
+        uneven=None,
+        veil=None,
+        speckle_rule="chain",
         display=dataclasses.replace(
-            plain.display, background_most=0.0, background_wide=(0, 0)
+            plain.display,
+            background_most=0.0,
+            background_from=0,
+            background_wide=(0, 0),
+            row_offset_over_um=0,
+            gain_rule="picture",
         ),
         noise=tuple(
             dataclasses.replace(
@@ -2741,9 +3358,11 @@ def test_a_digest_leaves_out_what_is_off_and_tells_every_other_preset() -> None:
     # nothing of a form is in the text of a preset that has none on
     fields = presets._digested(plain)
     assert not {"gaps", "foot_grey", "noise_beside_flow", "speckle_below"} & set(fields)
+    assert not {"uneven", "veil", "speckle_rule", "speckle_even"} & set(fields)
     of_the_removal = {name for name in fields if name.startswith("removal_")}
     assert of_the_removal == {"removal_residue"}
-    assert not {"background_most", "background_wide"} & set(fields["display"])
+    of_the_display = {"background_most", "background_from", "background_wide"}
+    assert not {*of_the_display, "row_offset_over_um", "gain_rule"} & set(fields["display"])
     assert not {"drift_um", "drift_even", "drift_back"} & set(fields["motion"])
     of_zones = {name for zone in fields["noise"] for name in zone}
     assert not {"clusters", "rows", "thin_power", "strokes_px", "skew"} & of_zones
@@ -2779,7 +3398,7 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
         for field in dataclasses.fields(record)
     }
     table = {form.place: form.default for form in presets.FORMS.values()}
-    assert len(table) == len(presets.FORMS) == 27 and set(table) <= set(fields)
+    assert len(table) == len(presets.FORMS) == 34 and set(table) <= set(fields)
     assert [place.split(".")[-1] for place in table] == list(presets.FORMS)
     of_before = {place for place in table if table[place] is dataclasses.MISSING}
     assert {place: table[place] for place in table if place not in of_before} == {
@@ -2791,7 +3410,11 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
         name for name, form in presets.FORMS.items() if form.place not in of_before
     )
     assert set(presets.OFF_BY_DEFAULT) == set(forms_that_are_off())
-    assert all(field.default is dataclasses.MISSING for field in dataclasses.fields(Gaps))
+    assert all(
+        field.default is dataclasses.MISSING
+        for record in (Gaps, Uneven, Veil)
+        for field in dataclasses.fields(record)
+    )
 
     device = with_every_form(small("plex_3mm"))
     zones = tuple(
@@ -2809,8 +3432,10 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
     assert read["strokes_px"] == ((0.9, 0.3), (0.7, 0.0)) and read["skew"] == (0.4, 0.6)
     for name in ("drift_um", "drift_even", "drift_back"):
         assert read[name] == getattr(device.motion, name)
-    for name in ("background_most", "background_wide"):
+    for name in ("background_most", "background_from", "background_wide"):
         assert read[name] == getattr(device.display, name)
+    assert read["row_offset_over_um"] == device.display.row_offset_over_um
+    assert read["gain_rule"] == device.display.gain_rule == "white"
     for name in ("look_law", "speckle_pairs", "looks_rule", "speckle_depth_um", "looks_max"):
         assert read[name] == getattr(device, name)
     assert read["tail_by_calibre_um"] == device.tail_by_calibre_um
@@ -2821,9 +3446,14 @@ def test_one_table_says_of_every_form_where_it_is_and_with_which_value_it_is_off
     assert read["removal_background"] == device.removal_background != (0.0, 0.0)
     assert read["noise_beside_flow"] == device.noise_beside_flow != (0.0, 0.0)
     assert read["speckle_below"] == device.speckle_below != 1.0
+    assert read["speckle_even"] == device.speckle_even != (0.0, 0.0)
     assert read["removal_haze"] == device.removal_haze != (0.0, 0.0)
     assert read["foot_grey"] == device.foot_grey != (0.0, 0.0)
-    assert presets.forms_of(PRESETS["plex_3mm"])["gaps"] is None
+    assert read["uneven"] == dataclasses.asdict(device.uneven)
+    assert read["veil"] == dataclasses.asdict(device.veil)
+    assert read["speckle_rule"] == device.speckle_rule == "beam"
+    of_none = presets.forms_of(PRESETS["plex_3mm"])
+    assert of_none["gaps"] is of_none["uneven"] is of_none["veil"] is None
     # the words of a form go on after its name, in every document that lists the forms
     for name, form in presets.FORMS.items():
         assert re.match(r"(is|says|gives|lets) ", form.words), name

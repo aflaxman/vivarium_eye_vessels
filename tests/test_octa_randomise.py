@@ -16,10 +16,10 @@ of them of its own: four bring the shape of the motion (``MOTION_SHAPE``), among
 ``plex_3mm_matched``, which brings the spread of the black (``BLACK_SHIFT_SD``), that of the
 speckle (``SPECKLE_SD``) and a least gain (``DISPLAY_GAIN_LEAST``) as well, and
 ``plex_3mm_export`` those two spreads and those of the signal and of the background
-(``SIGNAL_SD``, ``BACKGROUND_SD``). The scans of a preset are drawn with its numbers, and the numbers of a
-call stand in the place of both. What the three presets that carry a notice of their own
-bring, and the spread of their display gain, are read from the file beside the tests of
-that notice.
+(``SIGNAL_SD``, ``BACKGROUND_SD``). The scans of a preset are drawn with its numbers, and
+the numbers of a call stand in the place of both. What the three presets that carry a
+notice of their own bring, and the spread of their display gain, are read from the file
+beside the tests of that notice.
 The scans of two seeds are held as they are
 (``THE_SCAN_OF_THE_SEED``): a change that is not meant to alter the scans of the seeds
 must leave them.
@@ -135,7 +135,7 @@ DISPLAY_GAIN_SD = {
     "plex_3mm": 0.063,
     "plex_6mm": 0.063,
     "plex_3mm_matched": 0.377,
-    "plex_3mm_export": 0.1,
+    "plex_3mm_export": 0.12,
     **{name: held["display_gain_sd"] for name, held in under_notice.NUMBERS.items()},
 }
 # The shape of the motion with which the scans of a preset are drawn: the number that
@@ -159,16 +159,16 @@ DISPLAY_GAIN_LEAST = {**dict.fromkeys(NAMES, 0.0), "plex_3mm_matched": 0.85}
 BLACK_SHIFT_SD = {
     **dict.fromkeys(NAMES, 0.01),
     "plex_3mm_matched": float(f"{PRESETS['plex_3mm_matched'].display.black / 2.3263479:.3g}"),
-    "plex_3mm_export": 0.003,
+    "plex_3mm_export": 0.002,
 }
 # And those of the spreads of the speckle, of the signal and of the background.
 SPECKLE_SD = {
     **dict.fromkeys(NAMES, 0.10),
     "plex_3mm_matched": 0.233,
-    "plex_3mm_export": 0.06,
+    "plex_3mm_export": 0.08,
 }
-SIGNAL_SD = {**dict.fromkeys(NAMES, 0.10), "plex_3mm_export": 0.035}
-BACKGROUND_SD = {**dict.fromkeys(NAMES, 0.15), "plex_3mm_export": 0.06}
+SIGNAL_SD = {**dict.fromkeys(NAMES, 0.10), "plex_3mm_export": 0.01}
+BACKGROUND_SD = {**dict.fromkeys(NAMES, 0.15), "plex_3mm_export": 0.03}
 # What is drawn for a scan, in this order: the setting, the law, how many numbers.
 DRAWN = (
     ("signal", "normal", 1),
@@ -576,6 +576,10 @@ def test_every_stream_of_the_instrument_has_a_number_of_its_own() -> None:
         "randomise": 7008,
         "plateau": 7009,
         "gaps": 7010,
+        "lines": 7011,
+        "patches": 7012,
+        "veil": 7013,
+        "grain": 7014,
     }
     assert len(set(STREAMS.values())) == len(STREAMS)
     assert all(type(number) is int for number in STREAMS.values())

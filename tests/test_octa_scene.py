@@ -40,6 +40,8 @@ from octa_helpers import (
     CACHED,
     CAPILLARY,
     FLAT,
+    GREY_PATCHES,
+    MANY_SHARES,
     ROLE_TABLES,
     VEIN,
     WITHOUT_SUMS,
@@ -59,7 +61,7 @@ from octa_helpers import (
 )
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
 
-from vivarium_eye_vessels.octa import raster, scene
+from vivarium_eye_vessels.octa import raster, scene, uneven
 from vivarium_eye_vessels.octa.presets import PRESETS, Preset, SlabRule, preset
 from vivarium_eye_vessels.octa.scene import (
     FLAT_DEPTHS_UM,
@@ -1821,6 +1823,145 @@ def test_without_a_response_to_flow_nothing_is_weighted() -> None:
     assert cell.moving is cell.cover and cell.cover.any()
     # the speeds are counted all the same
     assert made.counts["segments_with_speed_0"] == len(made.pieces) // 6
+
+
+def test_a_small_vessel_has_the_weight_of_its_speed_times_a_share_that_is_its_own() -> None:
+    """Under a preset with an ``uneven`` every capillary of the deep mesh of the little eye has
+    a weight below that of its speed, by the share that its place in the tissue of the eye
+    gives it, and every other vessel the weight of its speed. In the cells what moves changes
+    by it and the cover does not, and nothing else of a scene is another. Another eye, which
+    is another seed of the description, has other shares."""
+    nodes, segments, meta = little_eye()
+    plain = small("plex_3mm")
+    device = dataclasses.replace(plain, uneven=MANY_SHARES)
+    before, made = (build_scene(nodes, segments, meta, FLAT, one) for one in (plain, device))
+
+    given = uneven.shares(nodes, segments, meta["seed"], MANY_SHARES)[made.pieces.row]
+    assert np.array_equal(made.pieces.weight, before.pieces.weight * given)
+    deep = made.pieces.bed == interchange.DEEP
+    assert deep.sum() > 1000 and (given[deep] < 1.0).all() and (given[~deep] == 1.0).all()
+    assert given[deep].min() < 0.25 and given[deep].max() > 0.8
+
+    first, second = arrays_of(before), arrays_of(made)
+    apart = {name for name in first if not np.array_equal(first[name], second[name])}
+    of_the_cells = {name for name in apart if name.endswith(".moving")}
+    assert apart == {"pieces.weight"} | of_the_cells and of_the_cells
+
+    other = build_scene(nodes, segments, {**meta, "seed": 2**64 + 8}, FLAT, device)
+    assert np.abs(other.pieces.weight[deep] - made.pieces.weight[deep]).mean() > 0.1
+    assert np.array_equal(other.pieces.weight[~deep], made.pieces.weight[~deep])
+
+
+def test_a_share_is_of_what_reaches_into_the_deep_slab_and_of_nothing_above_it() -> None:
+    """Of the two deeper beds a vessel above the slab ``deep`` gives all of its signal. On the
+    flat surfaces of the tests that slab of PLEX Elite begins at 140 um: a level capillary has
+    a share of its own if its lumen comes down to that depth, and of one that sinks through it
+    the pieces from there on. Its bed does not matter, nor how much of it lies in the slab."""
+    device = dataclasses.replace(small("plex_3mm"), uneven=MANY_SHARES)
+    level = [
+        (lumen, bottom - lumen / 2.0, bed)
+        for lumen in (6.0, 11.0)
+        for bottom in (120.0, 139.9, 140.1, 146.0, 170.0)
+        for bed in (interchange.INTERMEDIATE, interchange.DEEP)
+    ]
+    vessels = [
+        vessel((0.0, 0.45 - 0.04 * n), 0.0, lumen, depth, bed=bed, speed=0.9)
+        for n, (lumen, depth, bed) in enumerate(level)
+    ]
+    vessels.append(
+        vessel((0.0, -0.4), 0.0, 6.0, 140.0, bed=2, speed=0.9, sinks_um_per_mm=60.0)
+    )
+    nodes, segments, meta = network(vessels)
+    before = build_scene(nodes, segments, meta, FLAT, small("plex_3mm"))
+    made = build_scene(nodes, segments, meta, FLAT, device).pieces
+
+    lowest_um = made.depth_um.mean(axis=1) + made.radius_um
+    expected = lowest_um >= 140.0
+    given = uneven.shares(nodes, segments, meta["seed"], MANY_SHARES)[made.row]
+    assert (given < 1.0).all()
+    assert np.array_equal(made.weight < before.pieces.weight, expected)
+    assert np.array_equal(made.weight[expected], (before.pieces.weight * given)[expected])
+    # what the vessels of the test are: twelve of twenty reach the slab, and the pieces of the
+    # one that sinks from where its middle lies 3 um above it, 50 um before the origin
+    reached = {int(strand) for strand in np.unique(made.strand[expected])}
+    assert reached == {n for n, (lumen, depth, _) in enumerate(level) if n % 10 >= 4} | {20}
+    middle = made.start[:, 0] + made.end[:, 0]
+    sinking = made.strand == 20
+    fine = before.grid
+    assert np.array_equal(
+        expected[sinking], middle[sinking] / 2.0 > fine.side_px / 2.0 - 50.0 / fine.fine_um
+    )
+
+
+def test_the_slab_of_the_shares_is_cut_at_the_place_of_the_vessel() -> None:
+    """On surfaces that sink towards positive x and thin out about the origin the top of the
+    slab is asked at the middle of every piece, and beyond the A-scans of field and margin at
+    the nearest of these, where the surfaces need have no depth."""
+    device = dataclasses.replace(small("plex_3mm"), uneven=MANY_SHARES)
+    depths = (100.0, 140.0, 180.0, 200.0, 220.0)
+    rows = [
+        vessel((0.0, 0.42 - 0.04 * n), 0.0, 6.0, depths[n % 5], bed=2 + n % 2, speed=0.9)
+        for n in range(22)
+    ]
+    nodes, segments, meta = network(rows)
+    grid = layer_grid(meta, tilt_um_per_mm=60.0)
+    surfaces = from_layer_grid(grid)
+    made = build_scene(nodes, segments, meta, surfaces, device)
+    plain = build_scene(nodes, segments, meta, surfaces, small("plex_3mm"))
+
+    pieces, row = made.pieces, made.pieces.row
+    a, b = segments["a"].to_numpy()[row], segments["b"].to_numpy()[row]
+    x, y = (((at[a] + at[b]) / 2.0) for at in (nodes["x"].to_numpy(), nodes["y"].to_numpy()))
+    # the last A-scan of the margin stands at half the field, eight A-scans of 10 um and half
+    # an A-scan back
+    last = 0.5 + 0.08 - 0.005
+    beyond = np.abs(x) > last
+    assert beyond.any()
+    top, _ = slab_bounds(
+        surfaces, device.slabs["deep"], np.clip(x, -last, last), np.clip(y, -last, last)
+    )
+    expected = pieces.depth_um.mean(axis=1) + pieces.radius_um >= top
+    assert 0.3 < expected.mean() < 0.7
+    assert expected[beyond].any() and not expected[beyond].all()
+    assert np.array_equal(pieces.weight < plain.pieces.weight, expected)
+
+    # surfaces that end just beyond those A-scans give the same scene
+    kept = np.abs(grid["x"]) < last + 2 * GRID_STEP
+    cut = {
+        name: array[kept] if name in "xy" else array[np.ix_(kept, kept)]
+        for name, array in grid.items()
+    }
+    assert not kept.all()
+    assert_same_scene(made, build_scene(nodes, segments, meta, from_layer_grid(cut), device))
+
+
+def test_shares_ask_for_the_slab_that_they_are_of(eye: Tables) -> None:
+    """A preset with an ``uneven`` and no slab of the name ``deep`` is refused, and one with
+    neither is a preset like any other."""
+    device = small("plex_3mm")
+    without = {name: rule for name, rule in device.slabs.items() if name != "deep"}
+    assert "superficial" in without
+    lacking = unchecked(device, slabs=without)
+
+    with pytest.raises(ValueError, match="has an 'uneven', .* the slab 'deep', and no such"):
+        build_scene(*eye, FLAT, unchecked(lacking, uneven=MANY_SHARES))
+    assert len(build_scene(*eye, FLAT, lacking).pieces) > 0
+
+
+@pytest.mark.parametrize("seed", [-1, 3.0, "7", None, True])
+def test_a_network_without_the_seed_of_an_eye_has_no_numbers_of_its_tissue(seed: Any) -> None:
+    """A preset with a number that belongs to the tissue takes the seed of the network for it:
+    what is no whole number from 0 up is refused as the ``seed`` of the description, before a
+    piece is drawn. A preset without such a number asks for none."""
+    nodes, segments, meta = network([vessel((0.0, 0.0), 0.0, 6.5, 60.0)])
+    unnamed = {**meta, "seed": seed}
+    device = small("plex_3mm")
+    for one in ({"uneven": MANY_SHARES}, {"veil": GREY_PATCHES}):
+        with pytest.raises(
+            ValueError, match="'seed' of the description .* whole number from 0"
+        ):
+            build_scene(nodes, segments, unnamed, FLAT, dataclasses.replace(device, **one))
+    assert len(build_scene(nodes, segments, unnamed, FLAT, device).pieces) > 0
 
 
 # ----------------------------------------------------------------------------

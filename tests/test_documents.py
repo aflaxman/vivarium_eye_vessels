@@ -566,6 +566,7 @@ COUNTED_IN_THE_VALIDATION = {
         "octa_presets",
         "octa_presets_noncommercial",
         "octa_surfaces",
+        "octa_uneven",
         "octa_raster",
         "octa_scene",
         "octa_randomise",

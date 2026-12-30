@@ -195,10 +195,10 @@ THE_TABLE = """
     side_tree_knee_um 1.0
     side_tree_knee_powers 1.0 1.05
     side_tree_held_um 9.0 90.0
-    side_tree_meander_um 12.0
-    side_tree_meander_lengths 0.28 0.7
+    side_tree_meander_um 30.0
+    side_tree_meander_lengths 0.45 1.0
     side_tree_meander_fade 0.3
-    side_tree_course_mm 0.12
+    side_tree_course_mm 0.05
     side_tree_course_um 32.0
     side_tree_keep_um 18.0
     side_tree_end_apart 0.12
@@ -220,8 +220,8 @@ THE_TABLE = """
     side_tree_power 1.46
     side_tree_per_lumen 35.1
     side_tree_of_host 0.597
-    side_tree_leave_long 42.3
-    side_tree_leave_short 59.3
+    side_tree_leave_long 60.0
+    side_tree_leave_short 70.0
     side_tree_leave_sd 9.0
     side_tree_bend_within 0.08
     side_tree_wind 10.0
@@ -265,9 +265,9 @@ THE_TABLE = """
     side_tree_aim_low 0.55
     side_tree_aim_high 0.95
     side_tree_aim_most 1.2
-    side_tree_end_lumen 1.08
+    side_tree_end_lumen 1.2
     side_tree_beyond 0.0364
-    side_tree_law 2.55
+    side_tree_law 4.0
     side_tree_widest 5.54
     side_tree_of_wall 0.8
     side_tree_ease 0.42
@@ -292,21 +292,21 @@ THE_TABLE = """
     side_tree_rim_keep 0.1
     side_tree_rim_aside 0.6
     side_tree_rim_deepest 0.08
-    side_tree_rim_taut 0.55
-    side_tree_rim_wavy 0.006
-    side_tree_ring_lumen 1.05
+    side_tree_rim_taut 0.15
+    side_tree_rim_wavy 0.016
+    side_tree_ring_lumen 1.25
     side_tree_ring_farther 0.035
-    side_tree_ring_broken 0.0542
+    side_tree_ring_broken 0.1
 
     line_cell 0.005
-    line_amount 1.01
+    line_amount 0.75
     line_between 0.024 0.2
-    line_uneven 0.125
+    line_uneven 0.0
     line_uneven_lengths 0.368 0.84
     line_edge_between 0.09
     line_edge_between_mm 0.174
     line_edge_sides 1.0
-    line_distance_sd 0.379
+    line_distance_sd 0.1
     line_level 0.22
     line_direction_sd_deg 31.1
     line_directions 16
@@ -317,21 +317,21 @@ THE_TABLE = """
     line_steer_wall_mm 0.06
     line_steer_edge 8.0
     line_sight 0.622
-    line_way_lumen 3.3
-    line_lean 1.31
-    line_lean_mm 0.0788
+    line_way_lumen 1.5
+    line_lean 1.8
+    line_lean_mm 0.12
     line_smooth 0.053
     line_wander_deg 4.1
     line_wander_lengths 0.25 0.6
     line_wiggle_deg 7.3
     line_wiggle_lengths 0.106 0.234
     line_edge_mm 0.133
-    line_edge_level 0.75
+    line_edge_level 0.6
     line_edge_contrast 0.5
     line_edge_lengths 0.35 0.8
-    line_around 1.24
+    line_around 0.9
     line_around_mm 0.98
-    line_edge_calm 0.9
+    line_edge_calm 0.6
     line_edge_calm_mm 0.3
     line_beyond_artery 0.0185
     line_beyond_vein 0.0116
@@ -348,31 +348,31 @@ THE_TABLE = """
     line_rung_aside 2.5
     line_tip_mm 0.09
     line_tip_aside 2.0
-    line_gap 0.55
+    line_gap 1.3
     line_gap_most 0.028
     line_gap_outside 0.35
     line_gap_edge 0.055
     line_gap_bow 0.004
-    line_gap_lumen 0.7
+    line_gap_lumen 1.0
     line_gap_lumen_sd 0.25
     line_ease_rounds 30
     line_ease 0.2
     line_piece 0.0125
-    line_lumen 0.76
+    line_lumen 0.9
     line_foot 0.425
     line_foot_mm 0.074
-    line_edge_lumen 0.25
+    line_edge_lumen 0.5
     line_edge_lumen_mm 0.5
-    line_lumen_sd 0.085
+    line_lumen_sd 0.22
     line_lumen_held 0.6 1.7
     line_lumen_along 0.14
     line_lumen_tie 0.85
     line_sink 0.05
-    line_waviness 0.21
-    superficial_patch_sd 0.12
+    line_waviness 0.4
+    superficial_patch_sd 0.06
     superficial_patch_lengths 0.8 2.0
 
-    middle_line_amount 0.95
+    middle_line_amount 1.8
     middle_line_edge_level 0.2
     middle_line_lean 1.0
     middle_line_dive_every 0.0
@@ -385,7 +385,7 @@ THE_TABLE = """
     middle_patch_lumens 0.22 1.5
     middle_edge_farther 0.13
 
-    deep_line_amount 0.92
+    deep_line_amount 0.9
     deep_line_uneven 0.12
     deep_line_edge_between 0.12
     deep_line_edge_between_mm 0.6
@@ -398,28 +398,28 @@ THE_TABLE = """
     deep_line_sight 0.9
     deep_line_lean 1.16
     deep_line_smooth 0.113
-    deep_line_wander_deg 26.0
+    deep_line_wander_deg 14.0
     deep_line_wander_lengths 0.15 0.45
-    deep_line_wiggle_deg 3.0
+    deep_line_wiggle_deg 9.0
     deep_line_edge_level 0.4
     deep_line_edge_calm 0.0
     deep_line_around 0.6
     deep_line_around_mm 2.0
-    deep_line_left_out 0.05
+    deep_line_left_out 0.0
     deep_line_left_out_most 0.0
     deep_line_gap 0.75
     deep_line_gap_most 0.0
-    deep_line_gap_outside 0.0
-    deep_line_gap_edge 0.0
+    deep_line_gap_outside 0.35
+    deep_line_gap_edge 0.06
     deep_line_gap_lumen 0.52
     deep_line_join_mm 0.0476
-    deep_line_join_share 0.3
-    deep_line_rung_mm 0.0
+    deep_line_join_share 0.1
+    deep_line_rung_mm 0.06
     deep_line_tip_mm 0.0877
-    deep_line_edge_lumen 0.0
-    deep_line_edge_lumen_mm 0.085
-    deep_line_lumen 0.80
-    deep_line_lumen_sd 0.25
+    deep_line_edge_lumen -0.4
+    deep_line_edge_lumen_mm 0.2
+    deep_line_lumen 0.9
+    deep_line_lumen_sd 0.2
     deep_line_lumen_held 0.45 1.8
     deep_line_lumen_along 0.3
     deep_line_lumen_tie 0.7
@@ -427,15 +427,17 @@ THE_TABLE = """
     deep_line_foot_mm 0.055
     deep_edge_farther 0.0
     deep_edge_wide 0.13
-    deep_edge_rough 0.055
-    deep_edge_lengths 0.35 1.19
+    deep_edge_rough 0.1
+    deep_edge_lengths 0.25 0.9
+    deep_points_from_edge_mm 0.15
+    deep_crowns_from_edge_mm 0.06
     deep_patch_sd 0.18
     deep_patch_lengths 0.3 0.9
-    deep_rim_wider 0.35
+    deep_rim_wider 0.0
     deep_rim_wider_mm 0.8
-    deep_sway_sd 0.30
+    deep_sway_sd 0.2
     deep_sway_lengths 0.12 0.40
-    deep_held_um 3.0 12.0
+    deep_held_um 5.5 12.0
 
     deep_drain_power 0.18
     deep_drain_unit 0.1
@@ -447,6 +449,16 @@ THE_TABLE = """
     downhill_weak 0.3
     downhill_weak_mm 0.3 1.2
     downhill_edge_mm 0.16
+    downhill_around 0.75
+    downhill_around_edge 0.45
+    downhill_around_edge_mm 0.25
+    downhill_from_edge 2.5
+    downhill_from_edge_mm 0.30
+    downhill_hold_mm 0.03 0.30
+    downhill_hold_over_mm 0.10
+    downhill_free 1.0
+    downhill_free_deg 35.0
+    downhill_free_lengths 0.14 0.45
 
     crown_arms 2 4
     crown_fans 0.9
@@ -500,8 +512,9 @@ SWITCHES = ("dive", "stems", "side_trees")
 # The numbers of a field with side trees that are of none of the five rules: those of its
 # drawn vessels, the share of the waviness that a node of a tree takes, how far a branch draws
 # its vessel and three of its terminal ring; what the depth of the intermediate bed, the inner
-# edge and the lumens of the deep bed do; and the lumen of a venule that goes up from a crown
-# and the share of their lumens that the vessels between the beds have.
+# edge and the lumens of the deep bed do, and what keeps from that edge; and the lumen of a
+# venule that goes up from a crown and the share of their lumens that the vessels between the
+# beds have.
 OF_THE_VESSELS_BETWEEN_SIDE_TREES = """
     side_tree_knee_um side_tree_knee_powers side_tree_held_um side_tree_meander_um
     side_tree_meander_lengths side_tree_meander_fade
@@ -517,7 +530,8 @@ OF_THE_SUPERFICIAL_BED_IN_LINES = ["superficial_patch_sd", "superficial_patch_le
 OF_THE_DEEPER_BEDS_IN_LINES = """
     middle_level_um middle_level_lengths middle_patch_sd middle_patch_lengths
     middle_patch_lumens middle_edge_farther deep_edge_farther deep_edge_wide deep_edge_rough
-    deep_edge_lengths deep_patch_sd deep_patch_lengths
+    deep_edge_lengths deep_points_from_edge_mm deep_crowns_from_edge_mm
+    deep_patch_sd deep_patch_lengths
     deep_rim_wider deep_rim_wider_mm deep_sway_sd deep_sway_lengths deep_held_um
 """.split()
 # The entries that are given in micrometres, where every other length is in mm.
@@ -597,7 +611,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 440
+    assert len(defaults) == 452
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -684,6 +698,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     assert names[first - 1] == "collecting_from_terminal"
     prefixes = ("side_tree", "line_", "middle_", "deep_line_", "deep_edge_", "deep_patch_")
     prefixes += ("deep_rim_", "deep_sway_", "deep_held_", "deep_drain_", "downhill_")
+    prefixes += ("deep_points_", "deep_crowns_")
     prefixes += ("superficial_patch_", "crown_", "pathway_lumen")
     assert [name for name in names if name.startswith(prefixes)] == part
     assert part[1:19] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
@@ -693,7 +708,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
         (side_trees.Rule(), "side_tree_", 79),
         (lines.Rule(), "line_", 71),
         (drains.Rule(), "deep_drain_", 3),
-        (downhill.Rule(), "downhill_", 6),
+        (downhill.Rule(), "downhill_", 16),
         (crowns.Rule(), "crown_", 23),
     ):
         of_the_rule = {prefix + n: v for n, v in dataclasses.asdict(rule).items()}
@@ -707,7 +722,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     assert [
         n for n in part if n.startswith("superficial_")
     ] == OF_THE_SUPERFICIAL_BED_IN_LINES
-    assert len(part) == 1 + 18 + 6 + 79 + 71 + 2 + len(of_the_deeper_beds) + 6 + 23 + 2
+    assert len(part) == 1 + 18 + 6 + 79 + 71 + 2 + len(of_the_deeper_beds) + 16 + 23 + 2
 
 
 def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_again() -> None:

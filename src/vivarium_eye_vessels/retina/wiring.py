@@ -162,9 +162,10 @@ _GREATEST_POWER = 10.0
 _MEANDER = 7
 # How much the displacement of a meander may change from place to place (mm a mm): with
 # more than the first, root mean square, the map of the tissue folds whatever the eye (it did
-# for each of 400 keys), and where it is below the second everywhere the map is one-to-one.
+# for each of 400 keys). Where it is below 1 everywhere the map is one-to-one, and an eye in
+# which it would be above the second takes all of the displacement smaller.
 _FOLDS_IN_EVERY_EYE = 0.45
-_ONE_TO_ONE = 1.0
+_MOST_CHANGE = 0.95
 # mm: farther from the fovea than this no place lies inside an avascular zone, which the
 # layer model looks for within 1.2 mm.
 BEYOND_EVERY_ZONE = 2.0
@@ -1063,8 +1064,8 @@ class Meander:
     16 mm was 2.5 to 4.6 times the root mean square of that of one noise for 400 keys, and with
     a root mean square above 0.43 the map folded for each of these keys. Numbers with which it
     is above 0.45 are refused (:func:`side_tree_numbers`), and with others it depends on the
-    eye: its plan (:class:`EyePlan`) refuses an eye in which the displacement changes by 1 or
-    more at a node of its vessels where a field can lie.
+    eye: where the displacement would change by more than 0.95 at a node of its vessels where
+    a field can lie, its plan (:class:`EyePlan`) takes all of it smaller (:meth:`eased`).
 
     What the map does to lines it does to the drawn vessels but for one thing: their pieces
     are straight between two displaced nodes, and where two nodes lie far apart a straight
@@ -1146,6 +1147,17 @@ class Meander:
         xx, xy, yx, yy = by
         return 0.5 * (np.hypot(xx + yy, yx - xy) + np.hypot(xx - yy, xy + yx))
 
+    def eased(self, x: np.ndarray, y: np.ndarray) -> Meander:
+        """This meander where its displacement changes by at most 0.95 mm a mm at the places
+        ``x``, ``y`` (mm, one-dimensional arrays), and otherwise the one whose displacement is
+        smaller everywhere by one factor, with which it changes by so much at the most."""
+        most = float(self.change(x, y).max(initial=0.0))
+        if most <= _MOST_CHANGE:
+            return self
+        smaller = copy.copy(self)
+        smaller.um = self.um * _MOST_CHANGE / most
+        return smaller
+
 
 def _meander(nodes: pd.DataFrame, layers: Layers, p: dict[str, Any]) -> Meander:
     """The meander of the drawn vessels of the eye of a node table, with the numbers of the
@@ -1179,22 +1191,13 @@ def _meander(nodes: pd.DataFrame, layers: Layers, p: dict[str, Any]) -> Meander:
 
 def _one_to_one(
     meander: Meander, x: np.ndarray, y: np.ndarray, state: dict[str, Any]
-) -> None:
-    """Refuse a meander with which the drawn vessels of the eye of a growth state could come
-    to cross where a field can lie: one whose displacement changes by 1 mm a mm or more at a
-    row of the node table (``x``, ``y``) on the finely meshed part of the retina."""
+) -> Meander:
+    """The ``meander`` with which the drawn vessels of the eye of a growth state do not come to
+    cross where a field can lie: eased (:meth:`Meander.eased`) at the rows of the node table
+    (``x``, ``y``) on the finely meshed part of the retina."""
     axis_x, axis_y = (float(value) for value in state["params"]["fine_axes"])
     some = np.flatnonzero((x / axis_x) ** 2 + (y / axis_y) ** 2 <= 1.0)
-    change = meander.change(x[some], y[some])
-    steepest = int(np.argmax(change)) if len(change) else 0
-    if len(change) and not change[steepest] < _ONE_TO_ONE:
-        raise ValueError(
-            f"Parameter 'side_tree_meander_um' of the capillary beds is {meander.um}, "
-            "and with it the drawn vessels of this eye could come to cross: at "
-            f"({x[some][steepest]:.3f}, {y[some][steepest]:.3f}) mm the displacement "
-            f"changes by {change[steepest]:.3f} mm a mm, and the map of the tissue is "
-            f"one-to-one only where it changes by less than {_ONE_TO_ONE:g}."
-        )
+    return meander.eased(x[some], y[some])
 
 
 def _crossing_rows(place: np.ndarray, parent: np.ndarray, vtype: np.ndarray) -> np.ndarray:
@@ -1660,7 +1663,8 @@ def drawn_with_side_trees(
     artery and a vein whose courses are ironed apart or across each other.
 
     The record in ``attrs["drawn"]`` has the ``rule`` "stems with side trees", the four
-    counts of every record, and ``meander`` (``farthest_mm``, how far a row of the node table
+    counts of every record, and ``meander`` (``um``, the displacement that the eye has, which
+    its plan may have taken smaller; ``farthest_mm``, how far a row of the node table
     is moved at the most, by the displacement and the ironing together; and
     ``greatest_change``, :meth:`Meander.change` at the node at which it is greatest, wherever in
     the eye that lies), ``ends_that_went`` (how many ends
@@ -1671,9 +1675,9 @@ def drawn_with_side_trees(
 
     Raises ``ValueError`` for what :func:`drawn_table` refuses, for ``stems`` 0, for a number
     of this rule with which it says nothing (:func:`side_tree_numbers`), and for a node table
-    that does not say where the nerve head lies (not with ``side_tree_meander_um`` 0). An eye
-    whose vessels could come to cross by the displacement is refused by its plan
-    (:class:`EyePlan`), which knows where a field can lie.
+    that does not say where the nerve head lies (not with ``side_tree_meander_um`` 0). In an
+    eye whose vessels could come to cross by the displacement its plan (:class:`EyePlan`),
+    which knows where a field can lie, gives this rule a smaller one.
     """
     p = side_tree_numbers(params)
     tree, factors = _vessels(nodes, layers)
@@ -1727,6 +1731,7 @@ def drawn_with_side_trees(
         "rule": "stems with side trees",
         **_counted(kept, laid, stems),
         "meander": {
+            "um": meander.um,
             "farthest_mm": farthest,
             "greatest_change": float(change.max(initial=0.0)),
         },
@@ -2146,9 +2151,11 @@ class EyePlan:
     places to which its :class:`Meander` and the ironing of their courses (:func:`ironed`)
     move them; and the lumen of a row is held
     against that of the row on which it hangs, where that has a parent. An eye whose vessels
-    could come to cross by that displacement is refused: one in which it changes by 1 mm a mm
-    or more at a row on the finely meshed part of the retina (``fine_axes`` of the growth
-    engine), which is where a field can lie. What it does farther out no network holds.
+    could come to cross by that displacement has a smaller one than the parameters say
+    (:meth:`Meander.eased`): one in which it would change by more than 0.95 mm a mm at a row
+    on the finely meshed part of the retina (``fine_axes`` of the growth engine), which is
+    where a field can lie. What it does farther out no network holds. The rule is called with
+    the displacement of the eye under ``side_tree_meander_um``; ``params`` keeps the other.
 
     The attributes:
 
@@ -2209,12 +2216,14 @@ class EyePlan:
         self.anat = _landmarks(state, nodes)
         self.seed, self.layers = _eye(state, layers, self.params)
         self._key = tissue.seed_key(self.seed)
+        of_the_rule = dict(self.params)
         if between_side_trees:
             tree["radius"] = _steep(tree["radius"], self.params)
             with np.errstate(all="ignore"):
                 meander = _meander(nodes, self.layers, self.params)
-                _one_to_one(meander, tree["x"], tree["y"], state)
+                meander = _one_to_one(meander, tree["x"], tree["y"], state)
                 tree["x"], tree["y"] = _laid(meander, tree, self.layers, self.params)
+            of_the_rule["side_tree_meander_um"] = meander.um
         self._disc = (float(self.anat["disc"][0]), float(self.anat["disc"][1]))
         self._disc_radius = float(self.anat["disc_radius"])
         self._warp = tuple(
@@ -2230,7 +2239,7 @@ class EyePlan:
                 f"wiring.drawn_table and wiring.every_row are; got {rule!r}."
             )
         drawn, self.drawn_record = _contract(
-            rule(nodes, self.layers, dict(self.params)), tree, eased=between_side_trees
+            rule(nodes, self.layers, of_the_rule), tree, eased=between_side_trees
         )
         kept = drawn["role"] == _KEPT_SEGMENT
         self.x, self.y, self.radius = (tree[name].copy() for name in ("x", "y", "radius"))

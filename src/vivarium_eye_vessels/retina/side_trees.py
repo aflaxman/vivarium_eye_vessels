@@ -227,8 +227,8 @@ class Rule:
     per_lumen: float = 35.1  # the longest branch of a drawn vessel, in lumens of the vessel
     of_host: float = 0.597  # the longest of a branch, as a share of what that has left
     # --- how they run
-    leave_long: float = 42.3  # the angle to its vessel at which a longest branch leaves
-    leave_short: float = 59.3  # and at which a shortest does
+    leave_long: float = 60.0  # the angle to its vessel at which a longest branch leaves
+    leave_short: float = 70.0  # and at which a shortest does
     leave_sd: float = 9.0  # spread of that angle
     bend_within: float = 0.08  # how far from its place a branch looks for a bend; 0: not
     wind: float = 10.0  # spread of the bend that a step adds, of a shortest branch
@@ -277,9 +277,9 @@ class Rule:
     aim_high: float = 0.95  # and at the most
     aim_most: float = 1.2  # but no farther than this
     # --- lumens
-    end_lumen: float = 1.08  # capillary lumens: a branch at its end, and the thinnest tree
+    end_lumen: float = 1.2  # capillary lumens: a branch at its end, and the thinnest tree
     beyond: float = 0.0364  # length of tree beyond a piece from which its lumen grows
-    law: float = 2.55  # the power of a lumen that goes as the tree beyond it
+    law: float = 4.0  # the power of a lumen that goes as the tree beyond it
     widest: float = 5.54  # capillary lumens: the widest tree piece
     of_wall: float = 0.80  # a branch at the side of a drawn vessel, in lumens of the vessel
     ease: float = 0.42  # over which an end goes from the lumen of its vessel to the law
@@ -301,8 +301,8 @@ class Rule:
     rim_keep: float = 0.10  # what every other branch keeps from the outline
     rim_aside: float = 0.60  # share of a stretch over which the goal of its branch is drawn
     rim_deepest: float = 0.08  # how far inside the outline the rim may lie
-    rim_taut: float = 0.55  # share of the way from the outline to the chord, in the mean
-    rim_wavy: float = 0.006  # by which the rim strays
+    rim_taut: float = 0.15  # share of the way from the outline to the chord, in the mean
+    rim_wavy: float = 0.016  # by which the rim strays
 
     def __post_init__(self) -> None:
         _check_rule(self)

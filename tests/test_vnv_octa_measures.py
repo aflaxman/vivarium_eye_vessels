@@ -1801,6 +1801,10 @@ FILES_OF_THE_REPOSITORY = {
     "LICENSE": "the licence of the package, as text",
     "MANIFEST.in": "which files a source distribution takes; patterns, no data",
     "artifact_requirements.txt": "names of packages for an environment; no data",
+    "docs/octa/scans.png": (
+        "figure of the README: scans of four simulated eyes (seeds 508 to 511) as octa_dataset "
+        "writes them with its defaults, both slabs; no real picture"
+    ),
     "docs/vnv/contact_sheet.json": (
         "what vnv_contact_sheet drew: seeds, frames and the parameters of the observation "
         "model; written by the package, no measurement of a real picture"
@@ -1833,7 +1837,7 @@ FILES_OF_THE_REPOSITORY = {
         "presets.NOTICE; text, no data"
     ),
     "src/vivarium_eye_vessels/vnv/data/hrf_anatomy_reference.json": (
-        "49 anatomical measurements of each of the 15 healthy eyes of the HRF database "
+        "48 anatomical measurements of each of the 15 healthy eyes of the HRF database "
         "(Budai et al. 2013; public), made by vnv/anatomy.py on its expert labels; numbers "
         "of fundus photographs, none of an OCTA picture"
     ),
@@ -1854,7 +1858,7 @@ FILES_OF_THE_REPOSITORY = {
         "capillary beds were made: numbers of the model, none of a picture"
     ),
     "tests/reference/params.json": (
-        "the 440 parameters of the capillary beds with which their reference networks "
+        "the 452 parameters of the capillary beds with which their reference networks "
         "were made: numbers of the model, none of a picture"
     ),
 }

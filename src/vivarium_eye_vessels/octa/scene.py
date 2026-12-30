@@ -20,7 +20,8 @@ A scene is the first three steps of the chain of the instrument, and each is a f
 of its own that another can take the place of: the grids and the depth axis
 (:class:`Grid`), the occupancy and the looks of the cells
 (:func:`~vivarium_eye_vessels.octa.raster.occupancy`, by the rule of the looks that the
-preset holds), and the flow weight of a piece (:func:`flow_weight`).
+preset holds), and the flow weight of a piece (:func:`flow_weight` and, under a preset with an
+``uneven``, :func:`~vivarium_eye_vessels.octa.uneven.shares`).
 
 **The grids** (:class:`Grid`). The pattern of a preset is square: ``a_scans`` A-scans in
 each of as many B-scans over a field of ``field_mm``, the pitch p = 1000 ``field_mm`` /
@@ -73,8 +74,13 @@ scene has top and bottom (:class:`Zone`).
 **The pieces and their flow** (:class:`Pieces`). A scene has the pieces of the network
 that can reach its fine grid, with their ends in fine pixels, their depths, radii, kinds
 and the rest that labels are made of, as arrays that cannot be written to. Each has a
-flow weight between 0 and 1 (:func:`flow_weight`): the share of its full signal that
-blood of its speed gives between two repeats of a B-scan. The speed of a network is the
+flow weight between 0 and 1. It is the share of its full signal that
+blood of its speed gives between two repeats of a B-scan (:func:`flow_weight`), and under a
+preset with an ``uneven`` that of a small vessel whose lumen reaches into the slab ``deep`` or
+lies below it is taken times a share that belongs to the vessel
+(:func:`~vivarium_eye_vessels.octa.uneven.shares`), of which no speed is asked and which is the
+same in every field and every scan of an eye. A vessel that lies above that slab gives all of its
+signal, also one of the intermediate bed, most of which lies there. The speed of a network is the
 mean over the lumen; the red cells, which give the signal, run faster in a column
 inside a layer without cells, whose thickness the description of the network gives as
 ``meta["flow"]["cell_free_layer_um"]``. Where it does not, the layer is taken to be
@@ -84,9 +90,9 @@ speed. A piece without a speed (NaN) gives its full signal, one whose blood is a
 solve. A network whose description says that its flow was not solved
 (``meta["flow"]["solved"]`` is False) is rendered piece by piece as any other: one that
 was made without a solve has no speed on any piece, and every vessel of it gives its
-full signal; one whose pieces were given their speeds, as those of a phantom of the
-bench are, gives of every piece what its speed leaves. A note says how many pieces of
-the scene have no speed.
+full signal, or under an ``uneven`` the share of its own; one whose pieces were given
+their speeds, as those of a phantom of the bench are, gives of every piece what its speed
+leaves. A note says how many pieces of the scene have no speed.
 
 **Counts and notes.** ``scene.counts`` holds ``segments_in_field`` (the pieces of the
 scene: those that can reach its fine grid, which lies over the field and eight A-scans
@@ -156,8 +162,9 @@ from typing import Any, NamedTuple, TypeVar
 import numpy as np
 import pandas as pd
 
-from vivarium_eye_vessels.octa import raster
+from vivarium_eye_vessels.octa import raster, uneven
 from vivarium_eye_vessels.octa.presets import Preset, _is_number
+from vivarium_eye_vessels.octa.randomise import checked_seed
 from vivarium_eye_vessels.octa.surfaces import (
     Surfaces,
     flat,
@@ -178,6 +185,8 @@ MOST_CELLS = 200
 CELL_FREE_LAYER_UM = 0.9
 # A slab with a smaller share of lumen in its field gets a note.
 LEAST_LUMEN_FRACTION = 0.02
+# The slab from whose top on a small vessel gives no more than the share of an ``uneven``.
+SLAB_OF_THE_SHARES = "deep"
 # Widths of the beam for which a scene keeps what was computed with them.
 BEAMS_KEPT = 2
 # The flat retina on which a network without a layer file is rendered, um below the ILM.
@@ -534,8 +543,10 @@ class Pieces:
     ``depth_um`` the depth of its axis at the two. ``radius_um`` is the radius of its
     lumen and ``drawn_um`` the radius that is drawn: the lumen less the
     ``scatter_inset_um`` of the preset. ``speed_mm_s`` is the mean speed over the lumen
-    (NaN: not solved) and ``weight`` the flow weight that follows from it. ``kind``,
-    ``bed``, ``role``, ``strand`` and ``tree_segment`` are the columns of the network.
+    (NaN: not solved) and ``weight`` the flow weight that follows from it, times the
+    share of an ``uneven`` where the preset has one and the piece reaches into its deep slab
+    or lies below. ``kind``, ``bed``, ``role``, ``strand`` and ``tree_segment`` are the
+    columns of the network.
     ``nodes`` holds the numbers of the two nodes of a piece in the node table, a and
     b: two pieces meet at a node where they have its number, also where another node
     lies at the same place. A record that was made without the numbers has None. No
@@ -1365,12 +1376,16 @@ def build_scene(
     without a field, a beam or an inset of the lumen below 0), by the name of the field
     that is wrong, for a field that does not lie in the field and margin of the network
     with its border (:func:`border_um`), for surfaces that lack a surface that a slab of
-    the preset or the depth axis is cut at, or have no depth somewhere in the field, and
-    for a depth axis of more than ``MOST_CELLS`` cells. The tables, the description and
-    the surfaces are the same afterwards, and the same arguments give the same scene.
+    the preset or the depth axis is cut at, or have no depth somewhere in the field, for a
+    network whose ``seed`` is no whole number from 0 up if the preset has an ``uneven`` or a
+    ``veil``, whose numbers follow from it, and for a depth axis of more than ``MOST_CELLS``
+    cells. The tables, the description and the surfaces are the same afterwards, and the
+    same arguments give the same scene.
     """
     check_network(nodes, segments, meta)
     check_preset(preset)
+    if preset.uneven is not None or preset.veil is not None:
+        _check_seed_of_network(meta["seed"], preset)
     if not callable(getattr(surfaces, "boundary", None)):
         raise ValueError(
             "The surfaces of a scene are those of surfaces.from_layer_grid or "
@@ -1395,8 +1410,10 @@ def build_scene(
 
     with np.errstate(all="ignore"):
         plane = Grid(centre_mm, float(preset.field_mm), int(preset.a_scans), 0, 0)
-        pieces = _pieces_on(nodes, segments, preset, plane, float(cell_free_um))
         bounds, zones, inner_um, outer_um = _cuts(surfaces, preset, plane)
+        pieces = _pieces_on(
+            nodes, segments, meta["seed"], preset, surfaces, plane, float(cell_free_um)
+        )
         k_top, cells = _depth_axis(
             pieces, inner_um, outer_um, {name: bottom for name, (_, bottom) in bounds.items()}
         )
@@ -1476,11 +1493,25 @@ def build_scene(
     )
 
 
+def _check_seed_of_network(seed: Any, preset: Preset) -> None:
+    """Refuse a network without the seed of an eye, for a preset that gives the tissue of an
+    eye numbers of its own."""
+    try:
+        checked_seed(seed)
+    except ValueError as refused:
+        raise ValueError(
+            f"The preset {preset.name!r} has numbers that belong to the tissue of an eye "
+            "(uneven, veil). They follow from the 'seed' of the description of the network. "
+            f"{refused}"
+        ) from None
+
+
 def check_preset(preset: Any) -> None:
     """Refuse what is no preset, and a preset whose pattern cannot be laid out or whose
     lumens cannot be drawn, by the name of the field that is wrong: a pattern that is
-    not square, without A-scans or without a field, and a beam or an inset of the lumen
-    below 0. :func:`build_scene` asks this of its preset, with a ``ValueError``."""
+    not square, without A-scans or without a field, a beam or an inset of the lumen
+    below 0, and an ``uneven`` without the slab that it is of. :func:`build_scene` asks this
+    of its preset, with a ``ValueError``."""
     if not isinstance(preset, Preset):
         raise ValueError(
             "A scene is built for a Preset (presets.PRESETS, presets.preset); got "
@@ -1503,6 +1534,12 @@ def check_preset(preset: Any) -> None:
                 f"Field {name!r} of the preset {preset.name!r} is "
                 f"{getattr(preset, name)!r}; a scene takes {takes}."
             )
+    if preset.uneven is not None and SLAB_OF_THE_SHARES not in preset.slabs:
+        raise ValueError(
+            f"The preset {preset.name!r} has an 'uneven', which is of the small vessels in "
+            f"and below the slab {SLAB_OF_THE_SHARES!r}, and no such slab; it has: "
+            f"{list(preset.slabs)}."
+        )
 
 
 def _check_field_in_network(
@@ -1529,7 +1566,9 @@ def _check_field_in_network(
 def _pieces_on(
     nodes: pd.DataFrame,
     segments: pd.DataFrame,
+    seed: int,
     preset: Preset,
+    surfaces: Surfaces,
     plane: Grid,
     cell_free_um: float,
 ) -> Pieces:
@@ -1550,6 +1589,16 @@ def _pieces_on(
     rows = np.flatnonzero(on_grid)
     a, b = a[rows], b[rows]
     speed = segments["speed"].to_numpy(dtype=np.float64)[rows]
+    weight = flow_weight(speed, radius_mm[rows], preset, cell_free_um)
+    if preset.uneven is not None:
+        x_mm, y_mm, middle_um = (
+            (at[a] + at[b]) / 2.0
+            for at in (nodes["x"].to_numpy(), nodes["y"].to_numpy(), depth_um)
+        )
+        begins_um = _where_shares_begin(x_mm, y_mm, surfaces, preset, plane)
+        given = uneven.shares(nodes, segments, seed, preset.uneven)[rows]
+        reaches = middle_um + radius_um[rows] >= begins_um
+        weight = np.where(reaches, weight * given, weight)
     arrays = {
         "row": rows,
         "start": np.column_stack([column[a], row[a]]),
@@ -1558,7 +1607,7 @@ def _pieces_on(
         "radius_um": radius_um[rows],
         "drawn_um": drawn_um[rows],
         "speed_mm_s": speed,
-        "weight": flow_weight(speed, radius_mm[rows], preset, cell_free_um),
+        "weight": weight,
     }
     for name in ("kind", "bed", "role"):
         arrays[name] = segments[name].to_numpy()[rows].astype(np.int8)
@@ -1566,6 +1615,20 @@ def _pieces_on(
         arrays[name] = segments[name].to_numpy()[rows].astype(np.int64)
     arrays["nodes"] = np.column_stack([a, b]).astype(np.int64)
     return Pieces(**{name: _locked(array) for name, array in arrays.items()})
+
+
+def _where_shares_begin(
+    x_mm: np.ndarray, y_mm: np.ndarray, surfaces: Surfaces, preset: Preset, plane: Grid
+) -> np.ndarray:
+    """The depth (um) of the top of the slab ``SLAB_OF_THE_SHARES`` of a preset at places. One
+    beyond the A-scans of field and margin, where the surfaces need have no depth, is asked at
+    the nearest of these."""
+    x, y = plane.x_mm(A_SCANS_BEYOND), plane.y_mm(A_SCANS_BEYOND)
+    rule = preset.slabs[SLAB_OF_THE_SHARES]
+    top, _ = slab_bounds(
+        surfaces, rule, np.clip(x_mm, x[0], x[-1]), np.clip(y_mm, y[-1], y[0])
+    )
+    return top
 
 
 def _feet(nodes: pd.DataFrame, segments: pd.DataFrame) -> np.ndarray:

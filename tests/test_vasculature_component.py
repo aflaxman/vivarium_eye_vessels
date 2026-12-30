@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 440
+    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 452
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -1671,6 +1671,7 @@ def test_the_side_trees_of_an_eye_serve_all_of_its_fields(tmp_path: Path) -> Non
     of_beds = {"side_trees": 1, "margin": 0.1, "halo": 0.6, "side_tree_farthest": 0.6}
     of_beds.update(crown_longest=0.18, side_tree_pull_mm=0.1, line_lumen_along=0.1)
     of_beds.update(deep_line_lumen_along=0.1, deep_drain_power=0.0, downhill_from_mm2=0.0007)
+    of_beds.update(downhill_from_edge=1.0)
     sim, vasculature = build(
         plexus_parameters={**COARSE_PLEXUS, "fine_axes": [1.8, 1.6]},
         observer={"output_directory": str(tmp_path), "capillary_fields": fields_listed},
@@ -1824,9 +1825,8 @@ def test_what_is_found_only_where_a_field_is_built_is_refused_there(
 ) -> None:
     """Whether the halo is wide enough for a field beside the fovea is found where the
     field is built, against the lines at which the beds of this eye end about the
-    fovea, and whether the shares of the pathways add up, or whether vessels of this eye
-    could come to cross where they wind under side trees, is for the plan of the eye to
-    say: none is looked at when the model is set up. All are refused where the
+    fovea, and whether the shares of the pathways add up is for the plan of the eye to
+    say: neither is looked at when the model is set up. Both are refused where the
     fields are built, with the name of the entry that asks for them, the first also with
     the number of the field, and by then the network of the eye is written."""
     # the eye passes for a finished one after its first steps, with the observer and
@@ -1843,12 +1843,6 @@ def test_what_is_found_only_where_a_field_is_built_is_refused_there(
             {"venous_kinds": [0.5, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]},
             "^vessel_network_observer.capillary_fields: Parameter 'venous_kinds' of the "
             "capillary beds takes the shares",
-        ),
-        (
-            {"side_trees": 1, "side_tree_meander_um": 24.0},
-            "^vessel_network_observer.capillary_fields: Parameter 'side_tree_meander_um' of "
-            "the capillary beds is 24.0, and with it the drawn vessels of this eye could come "
-            "to cross",
         ),
     )
     for case, (beds, message) in enumerate(refused):

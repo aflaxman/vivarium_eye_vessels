@@ -1233,7 +1233,8 @@ def deep_places(
        of the bed of ``a1`` lumens.
 
     ``in_lines`` is given where the deep bed is laid in lines, and says for arrays of places
-    whether a line may stand there. The bed is then at a place only where that is so as well.
+    whether a foot or a landing may lie there: where a line may stand, and far enough from the
+    inner edge of the lines. The bed is then at a place only where that is so as well.
     And a collecting venule is then one draining place without an arm and without a vessel in
     the plane of the bed: point 2 of its pathway, where the bed is there; where it is not, and
     wherever the plan lets the venule begin, the pathway has none.
@@ -1338,7 +1339,7 @@ def feet_of_others(
 
     Such a pathway has its foot by the rules of a field that holds it: the kind that the end
     of the intermediate bed leaves it (:func:`intermediate_places`), and point 2 of the
-    pathway where the deep bed and its lines are (:func:`deep_places`). The arguments are
+    pathway where the deep bed is and a foot may lie (:func:`deep_places`). The arguments are
     those of these functions; ``in_lines`` has to answer for places outside the box as well.
     They are in the order of the rows of the terminals.
     """

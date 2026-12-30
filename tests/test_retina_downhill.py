@@ -6,14 +6,17 @@ how far places lie outside the inner edge of the bed, and the height of a noise 
 lattice. It returns the directions in which the bed drains and the cells in which a line runs.
 
 What the rule says is stated here a second time, for one place or one cell at a time and without
-a library: what it costs to drain from a place (``cost_by_hand``), how a direction turns beside
-the edge (``turned_by_hand``), to which cell a way goes on (``onward_by_hand``) and how many cells
-drain through one (``walked``). Beside that stand the consequences that can be said by hand: the
-angle at which ways meet a branch, where the tissue between two feet is divided, that ways which
-meet stay together and end on a branch, and how far away what a cell reads can lie at the most.
+a library: what it costs to drain from a place (``cost_by_hand``), how a direction leads round the origin
+(``to_a_foot``) and turns beside the edge (``turned_by_hand``), to which cell a way goes on
+(``onward_by_hand``) and how many cells drain through one (``walked``). Beside that stand the
+consequences that can be said by hand: the angle at which ways meet a branch, where the tissue
+between two feet is divided, that ways which meet stay together and end on a branch, and how far
+away what a cell reads can lie at the most.
 
 The numbers of the rule stand here a second time as well (``THE_NUMBERS_OF_THE_TESTS``) and are
-not the defaults of the module, and the side of a cell is another than in a field.
+not the defaults of the module, and the side of a cell is another than in a field. With them a way
+round the origin counts as any other does, and a line needs no more at the inner edge than
+elsewhere: the tests that hold these two rules turn them on.
 
 The tests run while numpy raises wherever it would warn, as it does in a simulation and in a run
 of all tests.
@@ -43,6 +46,16 @@ THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
     weak=0.2,
     weak_mm=(0.15, 0.55),
     edge_mm=0.12,
+    around=1.0,
+    around_edge=1.0,
+    around_edge_mm=0.2,
+    from_edge=1.0,
+    from_edge_mm=0.2,
+    hold_mm=(0.05, 0.2),
+    hold_over_mm=0.06,
+    free=0.5,
+    free_deg=20.0,
+    free_lengths=(0.1, 0.3),
 )
 ENOUGH = 16
 
@@ -114,8 +127,11 @@ def no_branches() -> Branches:
     return Branches(np.zeros(0), np.zeros(0), np.zeros(0, dtype=np.int64))
 
 
-def some_crowns(seed: int, count: int = 14, within: float = 0.9) -> Branches:
-    """Crowns of one to five straight branches about feet that lie at random."""
+def some_crowns(
+    seed: int, count: int = 14, within: float = 0.9, step: float = 0.01
+) -> Branches:
+    """Crowns of one to five straight branches about feet that lie at random, with a node about
+    every ``step`` mm."""
     rng = np.random.default_rng(seed)
     ways: list[list[tuple[float, float]]] = []
     onto: list[int] = []
@@ -128,7 +144,7 @@ def some_crowns(seed: int, count: int = 14, within: float = 0.9) -> Branches:
         for _ in range(int(rng.integers(0, 6))):
             turn, long = rng.uniform(-math.pi, math.pi), rng.uniform(0.03, 0.25)
             tip = (foot[0] + long * math.cos(turn), foot[1] + long * math.sin(turn))
-            arm = straight(foot, tip)[1:]
+            arm = straight(foot, tip, step)[1:]
             ways.append(arm)
             onto.append(at_foot)
             nodes += len(arm)
@@ -182,8 +198,18 @@ def on_the_way_down(given: Branches, node: int) -> list[int]:
     return way
 
 
+def as_far_as(one: tuple[float, float], other: tuple[float, float], around: float) -> float:
+    """How far it is from one place to another where a mm round the origin counts ``around`` times
+    one towards it: the side of a triangle that has the origin for its third corner and there
+    ``around`` times the angle between the two, on the shorter way round."""
+    r, s = math.hypot(*one), math.hypot(*other)
+    turn = abs(math.atan2(one[1], one[0]) - math.atan2(other[1], other[0]))
+    turn = around * min(turn, 2.0 * math.pi - turn)
+    return math.sqrt(max(r**2 + s**2 - 2.0 * r * s * math.cos(turn), 0.0))
+
+
 def cost_by_hand(
-    given: Branches, place: tuple[float, float], rule: downhill.Rule
+    given: Branches, place: tuple[float, float], rule: downhill.Rule, around: float = 1.0
 ) -> tuple[float, bool]:
     """The rule a second time, for one place: of the branches within reach, or of the 96 nodes
     of them that lie the nearest, the node that costs the least."""
@@ -200,7 +226,7 @@ def cost_by_hand(
         before = given.parent[node]
         piece = 0.0 if before < 0 else math.dist((x[node], y[node]), (x[before], y[before]))
         long[foot[node]] = long.get(foot[node], 0.0) + piece
-    away = sorted((math.dist((x[n], y[n]), place), n) for n in range(len(x)))
+    away = sorted((as_far_as((x[n], y[n]), place, around), n) for n in range(len(x)))
     most = 2.0 * rule.reach + rule.weak
     costs = [most]
     for far, node in away[:96]:
@@ -241,16 +267,44 @@ def test_what_it_costs_to_drain_from_a_place(seed: int) -> None:
     the most that any place can."""
     given, rule = some_crowns(seed), numbers()
     places = np.random.default_rng([seed, 9]).uniform(-1.6, 1.6, (400, 2))
-    cost, near = downhill._costs(*given, places, rule)
+    cost, near = downhill._costs(*given, places, rule, 1.0)
     by_hand = [cost_by_hand(given, tuple(place), rule) for place in places.tolist()]
-    np.testing.assert_allclose(cost, [c for c, _ in by_hand], rtol=1e-12)
+    np.testing.assert_allclose(cost, [c for c, _ in by_hand], rtol=1e-9)
     np.testing.assert_array_equal(near, [n for _, n in by_hand])
     assert 40 < near.sum() < 360, "places within reach and out of it"
     assert cost[~near] == pytest.approx(2.0 * rule.reach + rule.weak)
     # crowns of every strength are among them, and each part of the cost decides something
     for without in (dict(road=0.0), dict(weak=0.0), dict(reach=0.1)):
-        other, _ = downhill._costs(*given, places, numbers(**without))
+        other, _ = downhill._costs(*given, places, numbers(**without), 1.0)
         assert np.count_nonzero(np.abs(other - cost) > 1e-6) > 40, without
+
+
+@pytest.mark.parametrize("around", (0.2, 0.45, 0.75, 0.99))
+def test_a_way_round_the_origin_costs_less_than_one_towards_it(around: float) -> None:
+    """A mm round the origin counts ``around`` times one towards it, for how far a node lies and
+    for whether it lies within reach, and every node is found on the shorter way round, wherever
+    about the origin the place and the node lie. The way along the branches and the strength of a
+    crown count as they do without."""
+    given = some_crowns(4, step=0.12)
+    rule = numbers(reach=0.32)
+    turn = np.linspace(-math.pi, math.pi, 49)
+    far = np.resize([0.0, 0.002, 0.15, 0.4, 0.7, 1.1], len(turn))
+    ring = np.column_stack([far * np.cos(turn), far * np.sin(turn)])
+    on_the_axes = [(-0.4, 0.0), (-0.4, -0.0), (0.4, -0.0), (0.0, 0.4), (-0.0, -0.4)]
+    some = np.random.default_rng(6).uniform(-1.3, 1.3, (400, 2))
+    places = np.vstack([ring, on_the_axes, some])
+    # so few lie within reach of a place that every one of them is asked
+    for place in places.tolist():
+        within = [as_far_as(at, tuple(place), around) for at in zip(given.x, given.y)]
+        assert np.count_nonzero(np.array(within) < rule.reach) < 48
+    cost, near = downhill._costs(*given, places, rule, around)
+    by_hand = [cost_by_hand(given, tuple(place), rule, around) for place in places.tolist()]
+    np.testing.assert_allclose(cost, [c for c, _ in by_hand], rtol=1e-9)
+    np.testing.assert_array_equal(near, [n for _, n in by_hand])
+    assert 40 < near.sum() < len(near) - 40, "places within reach and out of it"
+    as_elsewhere, less = downhill._costs(*given, places, rule, 1.0)
+    assert (cost <= as_elsewhere + 1e-12).all() and (near >= less).all()
+    assert around > 0.9 or np.count_nonzero(cost < as_elsewhere - 0.01) > 40
 
 
 def test_every_place_is_asked_however_many_there_are() -> None:
@@ -258,11 +312,14 @@ def test_every_place_is_asked_however_many_there_are() -> None:
     among them, to the last of 70,000."""
     given, rule = some_crowns(1), numbers()
     places = np.random.default_rng(3).uniform(-1.6, 1.6, (700, 2))
-    cost, near = downhill._costs(*given, places, rule)
-    of_all, within_reach = downhill._costs(*given, np.tile(places, (100, 1)), rule)
-    np.testing.assert_array_equal(of_all, np.tile(cost, 100))
-    np.testing.assert_array_equal(within_reach, np.tile(near, 100))
-    assert len(of_all) > 2 * downhill._AT_ONCE and 0 < near.sum() < len(near)
+    for around in (1.0, 0.6):
+        cost, near = downhill._costs(*given, places, rule, around)
+        of_all, within_reach = downhill._costs(
+            *given, np.tile(places, (100, 1)), rule, around
+        )
+        np.testing.assert_array_equal(of_all, np.tile(cost, 100))
+        np.testing.assert_array_equal(within_reach, np.tile(near, 100))
+        assert len(of_all) > 2 * downhill._AT_ONCE and 0 < near.sum() < len(near)
 
 
 def test_of_many_nodes_within_reach_the_nearest_are_asked() -> None:
@@ -278,7 +335,7 @@ def test_of_many_nodes_within_reach_the_nearest_are_asked() -> None:
     away = [(0.12 + 0.01 * k, 0.0) for k in range(20, 0, -1)]
     for some, cheaper in ((60, True), (200, False)):
         given = branches(away + arc[:some], [(-0.15, -0.15)])
-        cost, near = downhill._costs(*given, place, rule)
+        cost, near = downhill._costs(*given, place, rule, 1.0)
         far = math.hypot(0.15, 0.15)
         assert near[0] and cost_by_hand(given, (0.0, 0.0), rule)[0] == pytest.approx(cost[0])
         assert (cost[0] == pytest.approx(far)) == cheaper, some
@@ -386,13 +443,91 @@ def test_on_the_divide_between_two_feet_the_direction_turns_by_degrees() -> None
     assert turns.sum() > 100.0 and turns.max() < 20.0
 
 
+def to_a_foot(
+    x: np.ndarray, y: np.ndarray, foot: tuple[float, float], around: float
+) -> np.ndarray:
+    """The rule a second time: the direction (radians) in which a place drains to a foot alone
+    where a mm round the origin counts ``around`` times one towards it. In the triangle with
+    ``around`` times the angle at the origin the way is straight; what of it leads round the
+    origin is longer by 1 / ``around`` in the plane."""
+    r, at = np.hypot(x, y), np.arctan2(y, x)
+    turn = (math.atan2(foot[1], foot[0]) - at + math.pi) % (2.0 * math.pi) - math.pi
+    far = math.hypot(*foot)
+    out, round_it = far * np.cos(around * turn) - r, far * np.sin(around * turn) / around
+    return at + np.arctan2(round_it, out)
+
+
+def where_nothing_is_smoothed(
+    x: np.ndarray, y: np.ndarray, foot: tuple[float, float]
+) -> np.ndarray:
+    """The places of a lattice at which the bells that smooth the cost and the ways turn no way
+    to a foot alone: well inside its border, not near the foot or the origin, and not beside the
+    line behind the origin on which both ways round it are alike."""
+    inside = (np.abs(x) < 0.6) & (np.abs(y) < 0.6)
+    across = np.abs(x * foot[1] - y * foot[0]) / math.hypot(*foot)
+    behind = (x * foot[0] + y * foot[1] < 0.0) & (across < 0.15)
+    away = np.hypot(x - foot[0], y - foot[1])
+    return inside & (np.hypot(x, y) > 0.15) & (away > 0.15) & ~behind
+
+
+@pytest.mark.parametrize("around", (0.4, 0.75, 1.0))
+@pytest.mark.parametrize("degrees", (10.0, 100.0, 180.0, 265.0))
+def test_ways_lead_round_the_origin(around: float, degrees: float) -> None:
+    """To a foot alone every place drains on the way that is the shortest where a mm round the
+    origin counts less than one towards it: such ways bow out round the origin, the more the less
+    it counts, on whichever side of the origin the foot lies; and where it counts the same they
+    are straight."""
+    foot = tuple(0.5 * of(math.radians(degrees)) for of in (math.cos, math.sin))
+    cells = about(0.9)
+    flow = flow_of(branches([foot]), cells, numbers(reach=2.0, around=around))
+    x, y = cells.middles()
+    among = where_nothing_is_smoothed(x, y, foot)
+    assert among.sum() > 25_000 and flow.runs[among].all()
+    due = to_a_foot(x, y, foot, around)
+    assert off_by(flow.angle, due)[among].max() < 3.0
+    # how far the ways lead off the straight one, at the most
+    straight_there = np.arctan2(foot[1] - y, foot[0] - x)
+    bow = off_by(due, straight_there)[among].max()
+    assert bow < 1e-6 if around == 1.0 else bow > 15.0
+
+
+@pytest.mark.parametrize(
+    "held, share", ((-0.1, 1.0), (0.0, 1.0), (0.2, math.exp(-1.0)), (9.0, 0.0))
+)
+def test_at_the_edge_ways_lead_round_the_origin_by_another_number(
+    held: float, share: float
+) -> None:
+    """At the inner edge and inside it a mm round the origin counts ``around_edge`` times one
+    towards it. Farther outside the direction goes over to that of ``around``: it is that of the
+    two, each by its share, and the share of the edge fades as a bell of ``around_edge_mm``. How
+    far a place lies outside is one number everywhere here, so that no way turns along the edge.
+    """
+    foot, cells = (0.4, 0.3), about(0.9)
+    rule = numbers(reach=2.0, around=0.8, around_edge=0.35, around_edge_mm=0.2)
+    flow = flow_of(branches([foot]), cells, rule, lambda x, y: np.full(x.shape, held))
+    x, y = cells.middles()
+    ways = [to_a_foot(x, y, foot, number) for number in (rule.around_edge, rule.around)]
+    due = np.arctan2(
+        *(share * of(ways[0]) + (1.0 - share) * of(ways[1]) for of in (np.sin, np.cos))
+    )
+    among = where_nothing_is_smoothed(x, y, foot)
+    assert off_by(flow.angle, due)[among].max() < 4.0 and among.sum() > 25_000
+    # the two numbers lead to ways that differ by more than that
+    assert off_by(*ways)[among].max() > 20.0
+    # without an edge every place drains as one far outside it
+    without = flow_of(branches([foot]), cells, rule)
+    assert off_by(without.angle, ways[1])[among].max() < 3.0
+
+
 def test_a_bed_without_a_foot_drains_nowhere() -> None:
-    """Without a branch no cell has a direction and none lies within reach, and no line runs."""
+    """Without a branch no cell has a direction and none lies within reach, and no line runs,
+    whether a way round the origin counts as any other does or not."""
     cells, rule = about(0.2), numbers()
-    flow = flow_of(no_branches(), cells, rule)
-    for what in (flow.runs, flow.drains, flow.ends):
-        assert what.shape == cells.shape and not what.any()
-    assert (flow.angle == 0.0).all()
+    for asked in (numbers(around=0.6, around_edge=0.4), rule):
+        flow = flow_of(no_branches(), cells, asked, lambda x, y: x + 0.1)
+        for what in (flow.runs, flow.drains, flow.ends):
+            assert what.shape == cells.shape and not what.any()
+        assert (flow.angle == 0.0).all()
     noise = np.random.default_rng(4).normal(size=cells.shape)
     every = np.ones(cells.shape, dtype=bool)
     assert not downhill.streams(flow, flow.angle, noise, every, SIDE, rule).any()
@@ -696,6 +831,68 @@ def test_a_line_begins_where_enough_of_the_bed_has_come_together() -> None:
     ]
 
 
+def needed(outside: float, rule: downhill.Rule) -> int:
+    """The rule a second time: how many whole cells have to drain through one that lies so far
+    (mm) outside the inner edge, for a line to begin there."""
+    bell = math.exp(-((max(outside, 0.0) / rule.from_edge_mm) ** 2))
+    return round(ENOUGH * (1.0 + (rule.from_edge - 1.0) * bell))
+
+
+@pytest.mark.parametrize("from_edge", (1.0, 1.5, 2.6))
+def test_at_the_edge_a_line_begins_where_more_has_come_together(from_edge: float) -> None:
+    """At the inner edge and inside it a line begins only where ``from_edge`` times as much of
+    the bed has come together, and the less the farther outside, as a bell of ``from_edge_mm``;
+    far outside, and without an edge, where ``from_mm2`` has."""
+    shape = (80, 9)
+    allowed = np.zeros(shape, dtype=bool)
+    allowed[:, 4] = True
+    flow, height, rule = (
+        a_flow(np.zeros(shape)),
+        np.zeros(shape),
+        numbers(from_edge=from_edge),
+    )
+    begins = []
+    for outside in (-0.3, 0.0, 0.1, 0.2, 0.3, 5.0, 1e6, None):
+        off = None if outside is None else np.full(shape, outside)
+        line = downhill.streams(flow, flow.angle, height, allowed, SIDE, rule, off)
+        begins.append(1 + int(np.flatnonzero(line[:, 4])[0]))
+        assert line[begins[-1] - 1 :, 4].all()
+        assert begins[-1] == (ENOUGH if outside is None else needed(outside, rule))
+    assert begins[0] == begins[1] == round(from_edge * ENOUGH)
+    assert begins[-3:] == [ENOUGH] * 3 and begins == sorted(begins, reverse=True)
+    assert from_edge == 1.0 or begins[1] > begins[2] > begins[3] > begins[4]
+
+
+def test_a_line_that_has_begun_goes_on_to_the_end_of_its_way() -> None:
+    """A line that begins outside the edge, where less is needed, goes on to the edge and beyond
+    it, though there no line would begin with as much; and one that meets a way on which no line
+    has begun yet goes on along it."""
+    shape, rule = (76, 9), numbers(from_edge=5.0, from_edge_mm=0.05)
+    allowed = np.zeros(shape, dtype=bool)
+    allowed[:, 4] = True
+    flow = a_flow(np.zeros(shape))
+    # from 0.24 mm outside the edge to 0.21 inside it, where 80 cells are needed
+    outside = np.repeat(SIDE * (40.0 - np.arange(76.0))[:, None], 9, axis=1)
+    line = downhill.streams(flow, flow.angle, np.zeros(shape), allowed, SIDE, rule, outside)
+    begins = [k + 1 >= needed(float(outside[k, 4]), rule) for k in range(76)]
+    assert np.flatnonzero(line[:, 4]).tolist() == list(range(ENOUGH - 1, 76))
+    assert begins[ENOUGH - 1] and not any(begins[35:])
+    # the same by a walk from every cell where one begins, on ways that run together
+    rng = np.random.default_rng(17)
+    shape = (70, 40)
+    turn, height = rng.uniform(-0.19, 0.19, shape), rng.normal(0.0, 1.0, shape)
+    onto = downhill._onto(np.cos(turn), np.sin(turn), height, np.ones(shape, dtype=bool))
+    begun = rng.random(shape) > 0.98
+    due = begun.copy()
+    for cell in np.flatnonzero(begun).tolist():
+        while cell >= 0:
+            due.ravel()[cell] = True
+            cell = int(onto.ravel()[cell])
+    found = downhill._on_to_the_end(begun, onto)
+    np.testing.assert_array_equal(found.reshape(shape), due)
+    assert begun.sum() < 80 and due.sum() > 5 * begun.sum() and not due.all()
+
+
 def test_so_much_of_a_bed_is_a_whole_number_of_cells() -> None:
     """``from_mm2`` is rounded to whole cells, and less than one is one. The default is 64 of
     0.005 mm, also where the machine divides to a last digit less."""
@@ -823,11 +1020,14 @@ def waves(cells: Cells, seed: int = 8, apart: float = 0.05) -> np.ndarray:
     return sum_ / math.sqrt(20.0)
 
 
-def a_bed(cells: Cells, given: Branches, rule: downhill.Rule, **more: Any) -> Bed:
+def a_bed(
+    cells: Cells, given: Branches, rule: downhill.Rule, outside: Field | None = None
+) -> Bed:
     """The streams of a bed that drains to branches, over a made-up noise."""
-    flow, height = flow_of(given, cells, rule, **more), waves(cells)
+    flow, height = flow_of(given, cells, rule, outside), waves(cells)
     every = np.ones(cells.shape, dtype=bool)
-    line = downhill.streams(flow, flow.angle, height, every, SIDE, rule)
+    off = None if outside is None else outside(*cells.middles())
+    line = downhill.streams(flow, flow.angle, height, every, SIDE, rule, off)
     return Bed(given, cells, flow, height, line)
 
 
@@ -886,6 +1086,106 @@ def test_the_noise_and_the_place_alone_decide_nothing_else_is_read() -> None:
 
 
 ##############################################
+# How far a foot holds the lines             #
+##############################################
+
+
+def held_by_hand(
+    place: tuple[float, float], feet: list[tuple[float, float, float]], rule: downhill.Rule
+) -> float:
+    """The rule a second time, for one place: how far it lies out of the hold of the nearest of
+    the feet, each its x, its y and its number from 0 to 1."""
+    if not feet:
+        return 1.0
+    x, y, number = min(feet, key=lambda foot: math.dist(foot[:2], place))
+    least, most = rule.hold_mm
+    held = least + (most - least) * number * number * number
+    part = (math.dist((x, y), place) - held) / rule.hold_over_mm
+    part = min(max(part, 0.0), 1.0)
+    return part * part * (3.0 - 2.0 * part)
+
+
+def test_a_foot_holds_the_lines_over_a_length_of_its_own() -> None:
+    """A place is held by the nearest foot, whatever a farther one holds: within the length that
+    the number of that foot gives it, no less than the first of the two and no more than the
+    second, it is not out of hold at all, ``hold_over_mm`` beyond it is wholly, and between the
+    two it is more so the farther away. Most feet hold the lines over little more than the
+    least. Without a foot every place is out of hold."""
+    rng, rule = np.random.default_rng(8), numbers()
+    at, number = rng.uniform(-0.6, 0.6, (2, 30)), rng.uniform(size=30)
+    x, y = rng.uniform(-0.8, 0.8, (2, 40, 30))
+    out = downhill.out_of_hold(x, y, *at, number, rule)
+    feet = list(zip(*at.tolist(), number.tolist()))
+    by_hand = [
+        held_by_hand(p, feet, rule) for p in zip(x.ravel().tolist(), y.ravel().tolist())
+    ]
+    assert out.shape == x.shape
+    np.testing.assert_allclose(out.ravel(), by_hand, atol=1e-12)
+    assert (out == 0.0).sum() > 40 and (out == 1.0).sum() > 40
+    assert ((out > 0.0) & (out < 1.0)).sum() > 100
+    order = rng.permutation(30)
+    other = downhill.out_of_hold(x, y, *at[:, order], number[order], rule)
+    np.testing.assert_array_equal(other, out)
+    # one foot, along a line from it: the least, the most, and what half the feet have at the most
+    far = np.linspace(0.0, 0.4, 401)
+    for of_foot, held in ((0.0, 0.05), (1.0, 0.2), (0.5, 0.05 + 0.15 / 8.0)):
+        out = downhill.out_of_hold(far, 0.0 * far, *np.array([[0.0], [0.0], [of_foot]]), rule)
+        assert (out[far < held - 1e-9] == 0.0).all() and (np.diff(out) >= 0.0).all()
+        assert (out[far > held + 0.06 + 1e-9] == 1.0).all()
+        assert out[np.argmin(np.abs(far - held - 0.03))] == pytest.approx(0.5, abs=0.02)
+    nothing = np.zeros(0)
+    assert (downhill.out_of_hold(x, y, nothing, nothing, nothing, rule) == 1.0).all()
+
+
+def test_a_line_that_is_let_go_takes_the_direction_without_ways_downhill() -> None:
+    """The direction of a line is that of its way with the share by which it is out of hold,
+    times ``free``, of the direction that it would have without ways: in the sense of the two that
+    leads downhill, and with a share that falls to 0 where it is square to the way downhill.
+    """
+    rng, shape = np.random.default_rng(4), (30, 40)
+    flow = a_flow(rng.uniform(-math.pi, math.pi, shape))
+    angle = flow.angle + rng.normal(scale=0.3, size=shape)
+    free, out = rng.uniform(-4.0, 4.0, shape), np.clip(
+        rng.uniform(-0.3, 1.3, shape), 0.0, 1.0
+    )
+    rule = numbers(free=0.8)
+    found = downhill.let_go(flow, angle, free, out, rule)
+    for i, j in np.ndindex(shape):
+        down = math.cos(free[i, j] - flow.angle[i, j])
+        share = 0.8 * out[i, j] * abs(down) ** 0.15
+        sense = 1.0 if down >= 0.0 else -1.0
+        way = [
+            share * sense * of(free[i, j]) + (1.0 - share) * of(angle[i, j])
+            for of in (math.cos, math.sin)
+        ]
+        assert off_by(found[i, j], math.atan2(way[1], way[0])) < 1e-9
+    # none is let go where a foot holds it, and none by a rule whose share is 0
+    assert np.count_nonzero(out == 0.0) > 100 and np.count_nonzero(out == 1.0) > 100
+    assert off_by(found, angle)[out == 0.0].max() < 1e-9
+    assert (
+        off_by(downhill.let_go(flow, angle, free, out, numbers(free=0.0)), angle).max() < 1e-9
+    )
+    # and one that is wholly out of hold runs in that direction, never up the way downhill
+    wholly = downhill.let_go(flow, flow.angle, free, np.ones(shape), numbers(free=1.0))
+    assert np.cos(wholly - flow.angle).min() > 0.0
+    along = np.abs(np.cos(free - flow.angle)) > 0.5
+    assert np.abs(np.sin(wholly - free))[along].max() < 0.13
+    square = downhill.let_go(flow, angle, flow.angle + 0.5 * math.pi, out, numbers(free=1.0))
+    assert off_by(square, angle).max() < 1.0
+
+
+def test_a_cell_that_has_no_way_keeps_its_direction() -> None:
+    """Where nothing drains a line has the direction that it is given, however far it is from a
+    foot: there it is no way."""
+    rng, shape = np.random.default_rng(5), (20, 20)
+    flow = dataclasses.replace(a_flow(np.zeros(shape)), runs=rng.uniform(size=shape) < 0.5)
+    angle, free = rng.uniform(-3.0, 3.0, (2, *shape))
+    found = downhill.let_go(flow, angle, free, np.ones(shape), numbers(free=1.0))
+    np.testing.assert_array_equal(found[~flow.runs], angle[~flow.runs])
+    assert off_by(found, angle)[flow.runs].max() > 20.0
+
+
+##############################################
 # The same tissue from every box             #
 ##############################################
 
@@ -900,22 +1200,37 @@ def within(cells: Cells, of: Cells, margin: float) -> tuple[slice, slice]:
     return rows[0], rows[1]
 
 
+ROUND_THE_ORIGIN = dict(
+    reach=0.28, around=0.8, around_edge=0.5, from_edge=1.25, from_edge_mm=0.15
+)
+
+
 @pytest.mark.parametrize("off", ((0, 0), (1, -3), (-2, 5)))
-def test_a_box_holds_the_lines_of_a_wider_one(off: tuple[int, int]) -> None:
+@pytest.mark.parametrize("changed", ({}, ROUND_THE_ORIGIN), ids=("as elsewhere", "round"))
+def test_a_box_holds_the_lines_of_a_wider_one(
+    off: tuple[int, int], changed: dict[str, float]
+) -> None:
     """Whether a line runs in a cell follows from what lies within ``upstream`` of it and from the
     branches within ``reads``: a box that is as much wider than the place of the cell gives the
     same line there, bit for bit, whatever its first cell is, and the branches farther away can
-    be left out. The directions follow from less."""
-    given, rule = some_crowns(6, count=30, within=1.6), numbers()
+    be left out. The directions follow from less. So it is as well for ways that lead round the
+    origin and for lines that begin later at an edge."""
+
+    def outside(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.hypot(x, y) - 0.2
+
+    edge = outside if changed else None
+    given, rule = some_crowns(6, count=30, within=1.6), numbers(**changed)
     wide = Cells((-250, -250), (500, 500))
     narrow = Cells((-107 + off[0], -95 + off[1]), (211, 200))
-    whole = a_bed(wide, given, rule)
+    whole = a_bed(wide, given, rule, edge)
     x, y = (np.array(narrow.first) * SIDE, (np.array(narrow.first) + narrow.shape) * SIDE)
     # the branches of which a box is told: whole crowns that have a node so near to it
     beside = np.maximum(np.maximum(x[0] - given.x, given.x - y[0]), 0.0)
     above = np.maximum(np.maximum(x[1] - given.y, given.y - y[1]), 0.0)
     foot = np.array([on_the_way_down(given, k)[-1] for k in range(len(given.x))])
-    told = np.isin(foot, foot[np.hypot(beside, above) <= rule.reach])
+    farthest = rule.reads(SIDE) - rule.upstream(SIDE)
+    told = np.isin(foot, foot[np.hypot(beside, above) <= farthest])
     assert told.sum() < len(told)
     row = np.cumsum(told) - 1
     some = Branches(
@@ -923,8 +1238,8 @@ def test_a_box_holds_the_lines_of_a_wider_one(off: tuple[int, int]) -> None:
         given.y[told],
         np.where(given.parent[told] >= 0, row[given.parent[told]], -1),
     )
-    part = a_bed(narrow, some, rule)
-    turns = rule.upstream(SIDE) - math.sqrt(2.0) * SIDE * ENOUGH
+    part = a_bed(narrow, some, rule, edge)
+    turns = rule.upstream(SIDE) - math.sqrt(2.0) * SIDE * math.ceil(rule.from_edge * ENOUGH)
     held = within(narrow, wide, turns)
     inner = within(narrow, narrow, turns)
     np.testing.assert_array_equal(whole.flow.angle[held], part.flow.angle[inner])
@@ -933,7 +1248,7 @@ def test_a_box_holds_the_lines_of_a_wider_one(off: tuple[int, int]) -> None:
     inner = within(narrow, narrow, rule.upstream(SIDE))
     np.testing.assert_array_equal(whole.line[held], part.line[inner])
     assert part.line[inner].size > 1000 and 0.05 < part.line[inner].mean() < 0.6
-    assert rule.reads(SIDE) == pytest.approx(rule.reach + rule.upstream(SIDE))
+    assert farthest == pytest.approx(rule.reach / (0.5 if changed else 1.0))
 
 
 def test_a_way_can_come_from_as_far_as_is_said() -> None:
@@ -951,6 +1266,38 @@ def test_a_way_can_come_from_as_far_as_is_said() -> None:
     assert not line[ENOUGH - 1, ENOUGH - 1]
     farthest = math.hypot(ENOUGH - 1, ENOUGH - 1) * SIDE
     assert farthest < rule.upstream(SIDE) < farthest + 0.5
+    # at the inner edge from as much farther as more has to come together there
+    n = 2 * ENOUGH + 4
+    rule, allowed = numbers(from_edge=2.0), np.eye(n, dtype=bool)
+    flow, off = a_flow(np.full((n, n), math.pi / 4.0)), np.zeros((n, n))
+    for there in (True, False):
+        allowed[0, 0] = there
+        line = downhill.streams(flow, flow.angle, np.zeros((n, n)), allowed, SIDE, rule, off)
+        assert line[2 * ENOUGH - 1, 2 * ENOUGH - 1] == there
+    farthest = math.hypot(2 * ENOUGH - 1, 2 * ENOUGH - 1) * SIDE
+    assert farthest < rule.upstream(SIDE) < farthest + 0.5
+
+
+def test_a_branch_can_be_read_from_as_far_as_is_said() -> None:
+    """Round the origin a node lies within reach that is farther away in the plane, by as much as
+    a way round it counts less, at the edge or elsewhere: no smaller number than ``reads`` would
+    hold that."""
+    # a place and a foot at one distance from the origin, far out, where the round is flat
+    far, turn = 40.0, 0.3 / 0.4 / 40.0
+    for some in (dict(around=0.9, around_edge=0.4), dict(around=0.4, around_edge=0.9)):
+        rule = numbers(reach=0.3, **some)
+        for more, within in ((0.999, True), (1.001, False)):
+            foot = (far * math.cos(more * turn), far * math.sin(more * turn))
+            _, near = downhill._costs(*branches([foot]), np.array([[far, 0.0]]), rule, 0.4)
+            assert near[0] == within
+            away = math.dist(foot, (far, 0.0))
+            assert away == pytest.approx(rule.reads(SIDE) - rule.upstream(SIDE), rel=2e-3)
+    # a foot that holds the lines from farther than any branch is reached is read from there
+    rule = numbers(reach=0.1, hold_mm=(0.05, 0.4))
+    assert rule.reads(SIDE) - rule.upstream(SIDE) == pytest.approx(0.4 + 0.06)
+    for away, held in ((0.459, True), (0.461, False)):
+        out = downhill.out_of_hold(np.array([away]), *np.array([[0.0]] * 3), np.ones(1), rule)
+        assert (out[0] < 1.0) == held
 
 
 ##############################################
@@ -959,6 +1306,12 @@ def test_a_way_can_come_from_as_far_as_is_said() -> None:
 
 NO_NUMBER = ("1", None, True, [1.0], np.nan, np.inf, -np.inf, 10**400, -(10**400))
 AT_MOST = dict(from_mm2=0.02, road=1.0, reach=3.0, weak=3.0, edge_mm=3.0)
+AT_MOST |= dict(around=1.0, around_edge=1.0, around_edge_mm=3.0)
+AT_MOST |= dict(from_edge=20.0, from_edge_mm=3.0)
+AT_MOST |= dict(hold_over_mm=3.0, free=1.0, free_deg=180.0)
+AT_LEAST = dict(edge_mm=0.001, around=0.2, around_edge=0.2, around_edge_mm=0.001)
+AT_LEAST |= dict(from_edge=1.0, from_edge_mm=0.001, hold_over_mm=0.001)
+THE_PAIRS = dict(weak_mm=100, hold_mm=3, free_lengths=100)
 
 
 def refused(name: str, words: str, **changed: Any) -> None:
@@ -973,31 +1326,37 @@ def refused(name: str, words: str, **changed: Any) -> None:
 def test_every_number_of_the_rule_is_refused_by_its_name(name: str) -> None:
     """Text, nothing, a truth value, what is no finite number and a number below 0 are refused
     under every name; 0 where a number has to be above it; more than the greatest that a number
-    may be, and a bell of less than 0.001 mm; and a pair that is none, falls or has a number above
-    100."""
+    may be, and less than the least of those that have one: the width of a bell, the share that a
+    way round the origin counts, and how much more a line needs at the edge; and a pair that is
+    none, falls or has a number above the greatest."""
     for value in NO_NUMBER:
         refused(name, "", **{name: value})
-    if name == "weak_mm":
-        words = "two finite numbers above 0, the first not above the second"
+    if name in THE_PAIRS:
+        words, most = (
+            "two finite numbers above 0, the first not above the second",
+            THE_PAIRS[name],
+        )
         for value in (0.3, (), (0.3,), (0.3, 0.4, 0.5), (0.4, 0.3), (0.0, 0.3), (-0.1, 0.3)):
-            refused(name, words, weak_mm=value)
-        for value in ((0.3, 100.1), (1e300, 1e300)):
-            refused(name, "two lengths of at most 100 mm", weak_mm=value)
-        for value in ((0.3, 0.3), (0.3, 100.0)):
-            assert numbers(weak_mm=value).weak_mm == value
+            refused(name, words, **{name: value})
+        for value in ((0.3, most + 0.1), (1e300, 1e300)):
+            refused(name, f"two lengths of at most {most} mm", **{name: value})
+        for value in ((0.3, 0.3), (0.3, float(most))):
+            assert getattr(numbers(**{name: value}), name) == value
         return
-    refused(name, "above 0" if name in ("reach", "edge_mm") else "0 or more", **{name: -1e-9})
-    if name in ("reach", "edge_mm"):
+    a_length = name in ("reach", "edge_mm", "around_edge_mm", "from_edge_mm", "hold_over_mm")
+    refused(name, "above 0" if a_length else "0 or more", **{name: -1e-9})
+    if a_length:
         refused(name, "above 0", **{name: 0.0})
-    else:
+    elif name not in AT_LEAST:
         assert getattr(numbers(**{name: 0.0}), name) == 0.0
     if name in AT_MOST:
         most = AT_MOST[name]
         refused(name, f"(at most|to) {most:g}", **{name: most + 1e-9})
         assert getattr(numbers(**{name: most}), name) == most
-    if name == "edge_mm":
-        refused(name, "from 0.001 to 3 mm", edge_mm=0.00099)
-        assert numbers(edge_mm=0.001).edge_mm == 0.001
+    if name in AT_LEAST:
+        least = AT_LEAST[name]
+        refused(name, f"from {least:g} to {AT_MOST[name]:g}", **{name: 0.99 * least})
+        assert getattr(numbers(**{name: least}), name) == least
 
 
 @pytest.mark.parametrize("side", (0.005, SIDE, 0.01))
@@ -1028,7 +1387,7 @@ def test_a_step_of_the_strength_is_taken() -> None:
     rule = numbers(weak_mm=(0.2, 0.2), road=0.0)
     for long, more in ((0.19, rule.weak), (0.21, 0.0)):
         arm = branches(straight((0.0, 0.0), (0.0, long)))
-        cost, _ = downhill._costs(*arm, np.array([[0.0, -0.1]]), rule)
+        cost, _ = downhill._costs(*arm, np.array([[0.0, -0.1]]), rule, 1.0)
         assert cost[0] == pytest.approx(0.1 + more)
 
 
@@ -1053,25 +1412,35 @@ def test_the_numbers_of_a_rule_are_computed_with_as_numbers_of_python() -> None:
     given, cells = some_crowns(3), about(0.3)
     held = dict(road=np.float32(0.7), reach=np.float32(0.6), weak_mm=[0.2, 0.9])
     held |= dict(from_mm2=np.float64(ENOUGH * SIDE**2), edge_mm=np.float64(0.125))
+    held |= dict(around=np.float32(0.75), around_edge=np.float32(0.5), from_edge=np.int64(2))
+    held |= dict(hold_mm=[np.float32(0.0625), 0.25], free=np.float32(0.75))
     as_they_are = dict(held, road=float(np.float32(0.7)), reach=float(np.float32(0.6)))
     as_they_are |= dict(weak_mm=(0.2, 0.9), from_mm2=ENOUGH * SIDE**2, edge_mm=0.125)
+    as_they_are |= dict(around=0.75, around_edge=0.5, from_edge=2.0)
+    as_they_are |= dict(hold_mm=(0.0625, 0.25), free=0.75)
     height = np.random.default_rng(5).normal(size=cells.shape)
     allowed = np.ones(cells.shape, dtype=bool)
 
     def laid(rule: downhill.Rule | None) -> tuple[np.ndarray, ...]:
         flow = flow_of(given, cells, rule, lambda x, y: x + 0.2)
-        ways = downhill.streams(flow, flow.angle, height, allowed, SIDE, rule)
-        return flow.angle, flow.runs, flow.drains, flow.ends, ways
+        off = cells.middles()[0] + 0.2
+        ways = downhill.streams(flow, flow.angle, height, allowed, SIDE, rule, off)
+        out = downhill.out_of_hold(*cells.middles(), *np.full((3, 1), np.float32(0.1)), rule)
+        angle = downhill.let_go(flow, flow.angle, height, out, rule)
+        return flow.angle, flow.runs, flow.drains, flow.ends, ways, out, angle
 
     for one, other in ((numbers(**held), numbers(**as_they_are)), (None, downhill.Rule())):
         found, due = laid(one), laid(other)
         assert all(np.array_equal(value, then) for value, then in zip(found, due))
     flow = flow_of(given, cells, numbers())
     words = "^The numbers of the ways of the deep bed are a downhill.Rule, or None for the "
+    out = np.ones(cells.shape)
     for none in ({}, 0.0016, THE_NUMBERS_OF_THE_TESTS):
         for asked in (
             lambda rule: flow_of(given, cells, rule),
             lambda rule: downhill.streams(flow, flow.angle, height, allowed, SIDE, rule),
+            lambda rule: downhill.out_of_hold(*cells.middles(), *np.zeros((3, 1)), rule),
+            lambda rule: downhill.let_go(flow, flow.angle, flow.angle, out, rule),
         ):
             with pytest.raises(
                 ValueError, match=f"{words}defaults; got {type(none).__name__}"
@@ -1080,14 +1449,19 @@ def test_the_numbers_of_a_rule_are_computed_with_as_numbers_of_python() -> None:
 
 
 def test_how_far_a_line_reads_with_the_numbers_of_a_field() -> None:
-    """With the defaults and cells of 0.005 mm a line follows from what lies within 0.753 mm of it
-    and from the branches within 1.653 mm; with more that has to come together from farther.
-    """
+    """With the defaults and cells of 0.005 mm a line follows from what lies within 1.431 mm of it
+    and from the branches within 3.431 mm; with more that has to come together from farther, with
+    no more at the edge than elsewhere from within 0.753 mm, and from branches within 0.9 mm of
+    that where a way round the origin counts as any other does."""
     rule = downhill.Rule()
-    assert rule.upstream(0.005) == pytest.approx(64 * math.sqrt(2.0) * 0.005 + 0.24 + 0.06)
-    assert rule.reads(0.005) == pytest.approx(rule.upstream(0.005) + 0.9)
+    assert rule.upstream(0.005) == pytest.approx(160 * math.sqrt(2.0) * 0.005 + 0.24 + 0.06)
+    assert rule.reads(0.005) == pytest.approx(rule.upstream(0.005) + 0.9 / 0.45)
+    assert round(rule.upstream(0.005), 3) == 1.431 and round(rule.reads(0.005), 3) == 3.431
     twice = dataclasses.replace(rule, from_mm2=2.0 * rule.from_mm2)
     assert twice.upstream(0.005) > rule.upstream(0.005) + 0.4
+    plain = dataclasses.replace(rule, from_edge=1.0, around=1.0, around_edge=1.0)
+    assert plain.upstream(0.005) == pytest.approx(64 * math.sqrt(2.0) * 0.005 + 0.24 + 0.06)
+    assert plain.reads(0.005) == pytest.approx(plain.upstream(0.005) + 0.9)
 
 
 ##############################################
@@ -1110,7 +1484,7 @@ def test_what_the_module_gives_to_others_and_how_it_is_written() -> None:
                 found = target.elts if isinstance(target, ast.Tuple) else [target]
                 defined.update(name.id for name in found if isinstance(name, ast.Name))
     assert {name for name in defined if not name.startswith("_")} == {
-        *("Field", "Rule", "Flow", "towards_the_feet", "streams"),
+        *("Field", "Rule", "Flow", "towards_the_feet", "out_of_hold", "let_go", "streams"),
     }
     assert ast.get_docstring(tree)
     functions = [node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)]

@@ -151,7 +151,10 @@ scan leaves of the flow is the factor that the composition applies for its refle
 record holds), the gain of the dark line of the B-scan, and nothing in a B-scan that a
 blink took.
 
-Ten forms of a preset act on a label. The first two act on every slab. Where a preset has
+Twelve forms of a preset act on a label. The first three act on every slab. Under a preset
+with an ``uneven`` the signal of a small vessel that reaches down into the slab ``deep`` is
+the share of it that the vessel gives
+(:func:`~vivarium_eye_vessels.octa.uneven.shares`), as in a scan. Where a preset has
 ``gaps``, the signal of a cell in c is what they leave of it in the mean of all scans, 1 - (1
 - ``left``) x the share of all places that lie in a gap there
 (:func:`~vivarium_eye_vessels.octa.acquire.share_in_gaps`, with the looks of blood that
@@ -205,7 +208,9 @@ the picture, and the label has the vessel.
 vessels above it (:func:`~vivarium_eye_vessels.octa.compose.haze_of_removal`), taken of the
 same a, with the share of a ``removal_near`` as the other; and ``foot_grey`` is that about
 the feet of the venules that rise from it
-(:func:`~vivarium_eye_vessels.octa.compose.grey_at_feet`). To a label they are greys like that
+(:func:`~vivarium_eye_vessels.octa.compose.grey_at_feet`). A ``veil`` is the faint grey ground
+of such a slab in patches (:func:`~vivarium_eye_vessels.octa.compose.grey_in_patches`), which
+a label takes without the grain that a scan has. To a label they are greys like that
 of the removal, and they are added. What goes by the flow or the vessels about a place, the
 haze, the share of a ``removal_near`` and the rise of a ``noise_beside_flow``, is taken at the
 A-scans, as in a scan.
@@ -237,9 +242,9 @@ composition (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`): one numbe
 the calibre of the vessel above, which a volume reads through its shifts; for a scan
 with displaced A-scans it is the mean over the volumes. The label does not follow what
 the software of a device takes away after the composition (row offsets, a local
-background, whether of the picture as it is or held at ``background_most``, the wide
-background of ``background_wide``, and that of a slab without its projections,
-``removal_background``), nor the bright lines of a scan, which lift
+background, whether of the picture as it is, held at ``background_most`` or above
+``background_from``, the wide background of ``background_wide``, and that of a slab without
+its projections, ``removal_background``), nor the bright lines of a scan, which lift
 tissue and vessel towards free flow alike and are marked by ``bright_lines``. So a pixel
 of the label can be black in the exported picture; how many are, the row of every scan
 of a data set says (``visible_black_<slab>``).
@@ -356,6 +361,7 @@ from vivarium_eye_vessels.octa.acquire import (
     cell_under_beam,
     check_shot,
     ends_of_filter,
+    gain_of_picture,
     grey_levels,
     looks_seen,
     mostly_displaced,
@@ -567,10 +573,10 @@ LABELS: dict[str, dict[str, str]] = {
         "a scan has the share of its pixels that are black there (visible_black_<slab> "
         "of scans.parquet). Where the removal of projections takes a share of the flow of "
         "the slab itself (removal_loss of a preset), a vessel is expected with what is "
-        "left of it; the greys that it leaves there (removal_grey, removal_haze), and one "
-        "about the feet of the venules that rise from the slab (foot_grey), lie under a "
-        "vessel and beside it alike and are not counted. It is not what a grader draws of a "
-        "picture, "
+        "left of it; the greys that it leaves there (removal_grey, removal_haze), one "
+        "about the feet of the venules that rise from the slab (foot_grey) and one in "
+        "patches of the tissue (veil) lie under a vessel and beside it alike and are not "
+        "counted. It is not what a grader draws of a picture, "
         "who marks less: the labels that imitate a grader are those of the policies. "
         "Computed from the network and the record of the scan, not from the picture.",
     ),
@@ -1941,7 +1947,8 @@ class _Scan:
         that stand before its display gain, as numbers from 0 to 255. The display is
         that of the picture without what the software of a device takes away."""
         display = self.scene.preset.display
-        shown = np.asarray(values_v, dtype=np.float64) * self.acquisition.display_gain
+        gain = gain_of_picture(display, self.acquisition.display_gain)
+        shown = np.asarray(values_v, dtype=np.float64) * gain
         white = float(self.shot.record["white"])
         return grey_levels(shown, self.black, white, display.gamma, display.levels).astype(
             np.float64
@@ -1993,7 +2000,8 @@ def _level(
     above the slab on the same pixels, where the removal of projections acts on its noise,
     and else None. ``rise`` is by what the flow that the slab is expected to show about an
     A-scan multiplies the noise there, and None where it does not."""
-    grid, gain = scan.scene.grid, scan.acquisition.display_gain
+    grid = scan.scene.grid
+    gain = gain_of_picture(scan.scene.preset.display, scan.acquisition.display_gain)
     shape = (grid.a_scans, grid.a_scans)
     if gain == 0:
         return np.full(shape, math.inf)
@@ -2055,16 +2063,19 @@ def _expected(scan: _Scan, part: Any, speckle_of: str | None = None) -> np.ndarr
     return ndimage.gaussian_filter(total, sigma, mode="nearest").astype(np.float32)
 
 
-def _expected_at_feet(scan: _Scan, slab: str) -> np.ndarray:
-    """The soft grey that a slab is expected to have about the feet of the venules that rise
-    from it, on the fine pixels of the field, in units of V: that of the composition where
-    the A-scans of every volume read, times what the reflectance of the scan, the dark lines
-    and the blinks leave of a flow, merged and smoothed as the picture is."""
+def _expected_ground(scan: _Scan, slab: str) -> np.ndarray:
+    """The greys that a slab is expected to have whatever lies above it, about the feet of the
+    venules that rise from it and in patches, on the fine pixels of the field, in units of V:
+    those of the composition where the A-scans of every volume read, without the grain of the
+    scan, times what the reflectance of the scan, the dark lines and the blinks leave of a
+    flow, merged and smoothed as the picture is."""
     preset, side = scan.scene.preset, scan.scene.grid.a_scans
     total = np.zeros((side, side))
     for volume, left in zip(range(preset.volumes), scan.left):
         shifts = None if scan.still else scan.shifts[volume]
         grey = compose.grey_at_feet(scan.scene, slab, shifts)
+        if preset.veil is not None:
+            grey += compose.grey_in_patches(scan.scene, slab, shifts)
         total += grey if left is None else grey * left
     total /= preset.volumes
     smooth = ndimage.gaussian_filter(total, preset.smooth_px, mode="nearest")
@@ -2131,9 +2142,9 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
                 grid.at_a_scans(expected), preset.removal_near, 1.0, grid.pitch_um
             )
             grey = grey * _per_fine_pixel(share).astype(np.float32)
-        if rule.removal and preset.foot_grey[0] > 0:
-            at_feet = _expected_at_feet(scan, name)
-            grey = at_feet if grey is None else grey + at_feet
+        if rule.removal and (preset.foot_grey[0] > 0 or preset.veil is not None):
+            ground = _expected_ground(scan, name)
+            grey = ground if grey is None else grey + ground
         if has_tail and preset.noise_beside_flow[0] > 0:
             rise = compose.rise_beside_flow(
                 grid.at_a_scans(expected), preset.noise_beside_flow, 1.0, grid.pitch_um

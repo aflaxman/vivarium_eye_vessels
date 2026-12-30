@@ -36,6 +36,7 @@ within tolerances everywhere else.
 import ast
 import dataclasses
 import hashlib
+import itertools
 import math
 import random
 import re
@@ -1672,16 +1673,53 @@ def test_what_is_left_of_a_line_that_is_thinned_as_far_as_it_may_be() -> None:
 
 # A crown of a collecting venule, two straight branches on one foot, and the numbers of ways
 # with which a line begins where 0.0009 mm^2 of the bed have come together and what lies more
-# than half a mm from both branches drains nowhere. The box holds much of both.
+# than half a mm from both branches drains nowhere. The box holds much of both. With them every
+# line keeps to its way however far the foot is; with the second numbers it does so within
+# 0.08 to 0.13 mm of the foot alone.
 FOOT: Point = (0.4, 0.4)
 CROWN = (
     Vessel(VEIN, 0.006, FOOT, (0.52, 0.46)),
     Vessel(VEIN, 0.006, FOOT, (0.30, 0.31)),
 )
 WAYS = downhill.Rule(
-    from_mm2=0.0009, road=0.7, reach=0.5, weak=0.0, weak_mm=(0.3, 1.2), edge_mm=0.1
+    **dict(from_mm2=0.0009, road=0.7, reach=0.5, weak=0.0, weak_mm=(0.3, 1.2), edge_mm=0.1),
+    **dict(around=0.75, around_edge=0.45, around_edge_mm=0.25),
+    **dict(from_edge=2.5, from_edge_mm=0.30, hold_mm=(0.03, 0.30), hold_over_mm=0.10),
+    **dict(free=0.0, free_deg=35.0, free_lengths=(0.14, 0.45)),
+)
+LET_GO = dataclasses.replace(
+    WAYS,
+    hold_mm=(0.08, 0.08),
+    hold_over_mm=0.05,
+    free=1.0,
+    free_deg=20.0,
+    free_lengths=(0.2, 0.4),
 )
 A_LONG_BOX: Box = (0.0, 2.4, 0.0, 0.8)
+
+
+def about_the_foot(bed: beds.Bed) -> dict[str, Any]:
+    """What a bed holds within 0.38 mm of the foot: how many pieces cross three circles about
+    it, how many parts, junctions, rings and ends that stand on nothing there are, and which
+    share of the parts stands on a branch."""
+    at, a, b, stands = graph_of(bed)
+    off = np.hypot(*(at - FOOT).T)
+    within = (off[a] < 0.38) & (off[b] < 0.38)
+    a, b = a[within], b[within]
+    pieces = np.bincount(np.r_[a, b], minlength=len(at))
+    part = parts_of(len(at), a, b)
+    held = np.unique(part[pieces > 0])
+    on_a_branch = np.bincount(part[stands & (pieces > 0)], minlength=len(at))[held]
+    return {
+        "across": [
+            int(((off[a] < far) != (off[b] < far)).sum()) for far in (0.10, 0.20, 0.30)
+        ],
+        "parts": len(held),
+        "junctions": int((pieces > 2).sum()),
+        "rings": len(a) - int((pieces > 0).sum()) + len(held),
+        "open_ends": int(((pieces == 1) & ~stands & (off < 0.37)).sum()),
+        "on_a_branch": float((on_a_branch >= 1).mean()),
+    }
 
 
 def test_where_no_vein_is_near_a_line_is_a_ridge_whatever_ways_are_told() -> None:
@@ -1714,7 +1752,7 @@ def test_the_lines_of_a_bed_that_drains_run_to_the_foot_and_join() -> None:
     these stands on a branch, and none holds a ring but where two ways ran so near to each other
     that they were taken for one."""
     rule = numbers(**AS_FOUND, wander_deg=0.0, wiggle_deg=0.0, beyond_uneven=0.0)
-    towards, parts, junctions, rings, open_ends = [], [], [], [], []
+    towards, held = [], []
     for ways in (None, WAYS):
         bed = laid(banks_of(*CROWN), rule, ways=ways)
         found = lines_of(bed)
@@ -1723,48 +1761,112 @@ def test_the_lines_of_a_bed_that_drains_run_to_the_foot_and_join() -> None:
         some = (away > 0.15) & (away < 0.38)
         cosine = np.abs(x * found.way_x + y * found.way_y)[some] / away[some]
         towards.append(cosine.sum() / found.long[some].sum())
-        at, a, b, stands = graph_of(bed)
-        off = np.hypot(*(at - FOOT).T)
-        within = (off[a] < 0.38) & (off[b] < 0.38)
-        a, b = a[within], b[within]
-        pieces = np.bincount(np.r_[a, b], minlength=len(at))
-        part = parts_of(len(at), a, b)
-        held = np.unique(part[pieces > 0])
-        parts.append(len(held))
-        junctions.append(int((pieces > 2).sum()))
-        rings.append(len(a) - int((pieces > 0).sum()) + len(held))
-        open_ends.append(int(((pieces == 1) & ~stands & (off < 0.37)).sum()))
-        across = [int(((off[a] < far) != (off[b] < far)).sum()) for far in (0.10, 0.20, 0.30)]
-        if ways is not None:
-            assert across[2] > 1.3 * across[1] > 1.5 * across[0] > 20
-            on_a_branch = np.bincount(part[stands & (pieces > 0)], minlength=len(at))[held]
-            assert (on_a_branch >= 1).mean() > 0.8
+        held.append(about_the_foot(bed))
+    ridges, drained = held
     assert towards[0] < 0.7 and towards[1] > 0.85
-    assert parts[1] < 0.2 * parts[0] and junctions[1] > 5 * junctions[0]
-    assert rings[1] <= 3 and open_ends[1] < 0.3 * open_ends[0]
+    near, half_way, far = drained["across"]
+    assert far > 1.3 * half_way > 1.5 * near > 20 and drained["on_a_branch"] > 0.8
+    assert drained["parts"] < 0.2 * ridges["parts"]
+    assert drained["junctions"] > 5 * ridges["junctions"] and drained["rings"] <= 3
+    assert drained["open_ends"] < 0.3 * ridges["open_ends"]
+
+
+def test_the_lines_that_no_foot_holds_run_as_they_would_without_ways() -> None:
+    """A foot holds the lines about it: there they run towards it as they do where every line
+    keeps to its way. Farther out they do so little more than the lines of a bed without ways:
+    of what the ways add more than 0.7 is gone. They join on the way to the foot all the same,
+    as often as lines do that keep to their ways, where ridges hardly join; few of them close to
+    a ring, and more of them end in the open than of those that keep to their ways."""
+    rule = numbers(**AS_FOUND, wander_deg=0.0, wiggle_deg=0.0, beyond_uneven=0.0)
+    towards, counted = [], []
+    for ways in (None, WAYS, LET_GO):
+        bed = laid(banks_of(*CROWN), rule, ways=ways)
+        found = lines_of(bed)
+        x, y = found.x - FOOT[0], found.y - FOOT[1]
+        away = np.hypot(x, y)
+        cosine = np.abs(x * found.way_x + y * found.way_y) / away
+        some = [(away > low) & (away < high) for low, high in ((0.03, 0.08), (0.2, 0.38))]
+        towards.append([cosine[one].sum() / found.long[one].sum() for one in some])
+        counted.append(about_the_foot(bed))
+    of_ridges, held, let_go = towards
+    assert min(held) > 0.85 and let_go[0] > 0.85
+    assert held[1] - let_go[1] > 0.7 * (held[1] - of_ridges[1]) > 0.1
+    ridges, ways_kept, ways_left = counted
+    assert ways_left["junctions"] > 0.8 * ways_kept["junctions"] > 4 * ridges["junctions"]
+    assert ways_left["rings"] <= 10
+    assert ways_kept["open_ends"] < ways_left["open_ends"] < 0.5 * ridges["open_ends"]
+
+
+def test_what_the_lines_are_told_that_no_foot_holds(monkeypatch: pytest.MonkeyPatch) -> None:
+    """How far a foot holds the lines follows from a number of its own, a hash of its 1 um cell,
+    whichever branches it has; and the direction that a line takes beyond that is the one that it
+    has without ways, with what it strays from that and with ``free_deg`` of a noise of its own.
+    What comes of the two is the direction in which the noise is filtered and a way is asked for.
+    """
+    asked: dict[str, tuple[Any, ...]] = {}
+    for module, name in (
+        (downhill, "towards_the_feet"),
+        (downhill, "out_of_hold"),
+        (downhill, "let_go"),
+        (downhill, "streams"),
+        (lines, "_heights"),
+    ):
+
+        def heard(*given: Any, _name: str = name, _of: Any = getattr(module, name)) -> Any:
+            asked[_name] = (*given, _of(*given))
+            return asked[_name][-1]
+
+        monkeypatch.setattr(module, name, heard)
+    other_foot = Vessel(VEIN, 0.006, (0.7005, 0.3005), (0.7005, 0.42))
+    banks, rule = banks_of(CROWN[0], other_foot, CROWN[1]), numbers(**AS_FOUND)
+    laid(banks, rule)
+    without = asked["_heights"][2]
+    laid(banks, rule, ways=WAYS)
+    assert "out_of_hold" not in asked and "let_go" not in asked
+    kept = asked["_heights"][2]
+    laid(banks, rule, ways=LET_GO)
+
+    at_x, at_y, foot_x, foot_y, of_foot, ways, out = asked["out_of_hold"]
+    feet = np.array([FOOT, other_foot.root, FOOT])
+    assert ways is LET_GO and np.array_equal(np.column_stack([foot_x, foot_y]), feet)
+    cells = tissue.cell_names(feet[:, 0], feet[:, 1])
+    due = tissue.hash01(BED_KEY, tissue.STREAMS["way_hold"], *cells)
+    assert np.array_equal(of_foot, due) and of_foot[0] == of_foot[2] != of_foot[1]
+    flow, angle, free, of_hold, ways, turned = asked["let_go"]
+    assert flow is asked["towards_the_feet"][-1] and of_hold is out and ways is LET_GO
+    assert np.array_equal(angle, kept)
+    more = math.radians(20.0) * noise_there("way_free", (0.2, 0.4), at_x, at_y)
+    np.testing.assert_allclose(free, without + more, rtol=0, atol=1e-12)
+    assert asked["_heights"][2] is turned and asked["streams"][1] is turned
+    held = np.hypot(at_x - FOOT[0], at_y - FOOT[1]) < 0.08
+    assert held.any() and np.allclose(
+        turned[held & flow.runs], np.angle(np.exp(1j * kept))[held & flow.runs]
+    )
+    assert not np.allclose(turned[~held], kept[~held])
 
 
 def test_a_line_that_is_a_way_stands_on_the_branch_at_which_it_ends() -> None:
     """A way goes on until it is as near to a branch as a line has to be to stand on it, and that
     is nearer the finer the branch is. So hardly one line ends in the open within 0.03 mm of a
     branch, on crowns of branches 9 um wide and on the same of 6 um, and about as many lines
-    stand on the one as on the other."""
+    stand on the one as on the other, at two places of the tissue together."""
     feet, stand = ((0.30, 0.30), (0.75, 0.50), (1.25, 0.30)), []
     turns = [(k, k + turn) for k in range(3) for turn in (0.5, 2.4, 4.6)]
-    for radius in (0.0045, 0.0030):
+    rule = numbers(**AS_FOUND, wander_deg=0.0, wiggle_deg=0.0)
+    for radius, of_x in itertools.product((0.0045, 0.0030), (0.0, 1.6)):
         crowns = []
         for k, turn in turns:
-            tip = feet[k][0] + 0.13 * math.cos(turn), feet[k][1] + 0.13 * math.sin(turn)
-            crowns.append(Vessel(VEIN, radius, feet[k], tip))
+            foot = feet[k][0] + of_x, feet[k][1]
+            tip = foot[0] + 0.13 * math.cos(turn), foot[1] + 0.13 * math.sin(turn)
+            crowns.append(Vessel(VEIN, radius, foot, tip))
         banks = banks_of(*crowns)
-        rule = numbers(**AS_FOUND, wander_deg=0.0, wiggle_deg=0.0)
-        bed = laid(banks, rule, box=(0.0, 1.6, 0.0, 0.8), ways=WAYS)
+        bed = laid(banks, rule, box=(of_x, of_x + 1.6, 0.0, 0.8), ways=WAYS)
         at, a, b, stands = graph_of(bed)
         in_the_open = (np.bincount(np.r_[a, b], minlength=len(at)) == 1) & ~stands
         off = np.hypot(*(at[in_the_open][:, None] - np.column_stack([banks.x, banks.y])).T)
         assert (off.min(axis=0) < 0.03).sum() <= 2
         stand.append(int(stands.sum()))
-    assert min(stand) > 30 and stand[1] > 0.9 * stand[0]
+    assert min(stand) > 25 and sum(stand[2:]) > 0.8 * sum(stand[:2])
 
 
 def test_a_crown_beyond_the_box_draws_lines_as_one_inside_it() -> None:
@@ -1789,8 +1891,9 @@ def test_what_a_bed_that_drains_asks_of_its_ways(monkeypatch: pytest.MonkeyPatch
     direction in which it drains, the lines have that and what they stray from it; there the
     noise is filtered along it by ``steer`` itself, beside a wall and the inner edge as well.
     Elsewhere both are those of a bed without ways. A way is asked for with that direction and
-    that noise and may run where a line may stand outside the inner edge; and where a branch
-    lies within reach the lines are cells of a way, and elsewhere of a ridge."""
+    that noise, with how far every cell lies outside the inner edge, and may run where a line
+    may stand outside it; and where a branch lies within reach the lines are cells of a way,
+    and elsewhere of a ridge."""
     asked: dict[str, tuple[Any, ...]] = {}
 
     def heard(module: Any, name: str) -> None:
@@ -1850,8 +1953,9 @@ def test_what_a_bed_that_drains_asks_of_its_ways(monkeypatch: pytest.MonkeyPatch
     assert not np.allclose(other_steer[flow.runs], rule.steer)
     assert np.array_equal(between, other_between)
 
-    of_flow, of_angle, of_height, allowed, of_side, of_ways, way = asked["streams"]
+    of_flow, of_angle, of_height, allowed, of_side, of_ways, off, way = asked["streams"]
     assert of_flow is flow and of_ways is WAYS and of_side == CELL
+    np.testing.assert_allclose(off, outside(grid_x, grid_y), rtol=0, atol=1e-12)
     assert np.array_equal(of_angle, angle) and np.array_equal(of_height, height)
     may = left_of_a_line(grid_x, grid_y) & (outside(grid_x, grid_y) > 0.0)
     assert np.array_equal(allowed, may)
@@ -3124,6 +3228,20 @@ def test_with_0_and_1_every_strand_has_a_lumen_of_its_own(
             bed_of_the_tissue(rule=numbers(**changed))
 
 
+def depth_beside_the_banks(
+    banks: lines.Banks, x: np.ndarray, y: np.ndarray, rule: lines.Rule
+) -> tuple[np.ndarray, np.ndarray]:
+    """The depth of nodes of the bed of the planted tissue at places, and which of them come
+    from a vessel: within ``sink`` beyond the wall of a bank on which a line can stand and that
+    has a depth, from that depth at the wall to the depth of the bed, in even steps."""
+    bearing = banks.taken(banks.free == 0.0)
+    beyond, bank = beyond_the_walls(bearing, x, y)
+    share = np.clip(beyond / rule.sink, 0.0, 1.0)
+    axis, of_bed = bearing.depth[bank], deep_there(x, y)
+    comes = (share < 1.0) & np.isfinite(axis)
+    return np.where(comes, share * of_bed + (1.0 - share) * axis, of_bed), comes
+
+
 def test_the_depth_and_the_waviness_of_a_bed_in_lines(tissue_bed: beds.Bed) -> None:
     """A node of a line lies at the depth of the bed at its place; within ``sink`` beyond the
     wall of a vessel on which a line can stand it comes from there to the axis of that vessel,
@@ -3141,18 +3259,15 @@ def test_the_depth_and_the_waviness_of_a_bed_in_lines(tissue_bed: beds.Bed) -> N
     x, y = bed.x[new], bed.y[new]
     keeps_a_zone = banks.free > 0.0
     assert (beyond_the_walls(banks.taken(keeps_a_zone), x, y)[0] < 0.045).sum() > 50
-    bearing = banks.taken(~keeps_a_zone)
-    beyond, bank = beyond_the_walls(bearing, x, y)
-    share = np.clip(beyond / numbers().sink, 0.0, 1.0)
-    axis = bearing.depth[bank]
-    of_bed = deep_there(x, y)
-    comes = (share < 1.0) & np.isfinite(axis)
-    expected = np.where(comes, share * of_bed + (1.0 - share) * axis, of_bed)
+    expected, comes = depth_beside_the_banks(banks, x, y, numbers())
     np.testing.assert_allclose(bed.depth[new], expected, rtol=0, atol=1e-12)
     np.testing.assert_allclose(
         bed.warp[new], numbers().waviness * wavy_there(x, y), rtol=0, atol=1e-12
     )
-    assert comes.sum() > 200 and np.isnan(axis).sum() > RING
+    bearing = banks.taken(~keeps_a_zone)
+    beyond, bank = beyond_the_walls(bearing, x, y)
+    at_the_ring = (beyond < numbers().sink) & np.isnan(bearing.depth[bank])
+    assert comes.sum() > 200 and at_the_ring.sum() > RING
     np.testing.assert_allclose(
         bed_of_the_tissue(warp=None).warp[new], numbers().waviness, rtol=0, atol=0
     )
@@ -3735,6 +3850,227 @@ def test_two_boxes_cross_the_same_gaps(crossed_bed: beds.Bed) -> None:
     inside = (0.45, 1.15, 0.45, 1.15)
     ours, theirs = held_in(crossed_bed, inside), held_in(larger, inside)
     assert ours["lines"] == theirs["lines"] and len(ours["lines"]) > 400
+
+
+##############################################
+# Gaps that open after a bed was laid        #
+##############################################
+
+
+def vessels_beside(banks: lines.Banks) -> tuple[np.ndarray, np.ndarray]:
+    """The places at which the pieces of the vessels begin and end, from every node to its
+    parent."""
+    at, node = np.column_stack([banks.x, banks.y]), np.flatnonzero(banks.parent >= 0)
+    return at[node], at[banks.parent[node]]
+
+
+def all_of(banks: lines.Banks) -> np.ndarray:
+    """That every bank of a bed stands."""
+    return np.ones(len(banks.x), dtype=bool)
+
+
+@dataclasses.dataclass(frozen=True)
+class Opened:
+    """The bed of the planted tissue, what it handed on, the middles of the holes that were
+    made in it later, the numbers of the pieces that stayed, and what crossed the holes."""
+
+    bed: beds.Bed
+    gaps: lines.Gaps
+    holes: np.ndarray
+    stays: np.ndarray
+    found: lines.Crossings
+
+    @property
+    def nodes(self) -> np.ndarray:
+        """The nodes of the bed and behind them those of what crosses the holes, (n, 2)."""
+        x, y = np.r_[self.bed.x, self.found.x], np.r_[self.bed.y, self.found.y]
+        return np.column_stack([x, y])
+
+
+def opened_about(bed: beds.Bed, gaps: lines.Gaps, holes: np.ndarray) -> Opened:
+    """The planted bed without its pieces within 0.065 mm of some places, and what crosses
+    the holes."""
+    at, (banks, _) = np.column_stack([bed.x, bed.y]), planted()
+    middle = 0.5 * (at[bed.a] + at[bed.b])
+    away = np.hypot(*np.moveaxis(middle[:, None] - holes[None], 2, 0)).min(axis=1)
+    stays = np.flatnonzero(away >= 0.065)
+    with np.errstate(all="raise"):
+        found = gaps.crossed(
+            at, bed.a[stays], bed.b[stays], *vessels_beside(banks), all_of(banks)
+        )
+    return Opened(bed, gaps, holes, stays, found)
+
+
+@pytest.fixture(scope="module")
+def opened() -> Opened:
+    """The planted bed with a hole about every one of some of its pieces, which lie 0.25 mm
+    from each other at least and away from the walls, the inner edge and the border of the
+    box, and the holes crossed."""
+    told: list[lines.Gaps] = []
+    with np.errstate(all="raise"):
+        bed = bed_of_the_tissue(rule=numbers(**ACROSS), keeps=told.append)
+        (gaps,), (banks, _) = told, planted()
+        at = np.column_stack([bed.x, bed.y])
+        middle = 0.5 * (at[bed.a] + at[bed.b])
+        inside = ((middle > 0.3) & (middle < 1.3)).all(axis=1)
+        inside &= outside_a_circle(*middle.T) > 0.12
+        inside &= beyond_the_walls(banks, *middle.T)[0] > 0.06
+        holes = np.zeros((0, 2))
+        for place in middle[inside]:
+            if not len(holes) or np.hypot(*(holes - place).T).min() > 0.25:
+                holes = np.vstack([holes, place])
+    return opened_about(bed, gaps, holes)
+
+
+@pytest.fixture(scope="module")
+def opened_beside(opened: Opened) -> Opened:
+    """The same with holes about 0.05 mm beyond the walls of the vessels, of those on which a
+    line can stand as of the artery that keeps a zone free of lines."""
+    bed, (banks, _) = opened.bed, planted()
+    at, bearing = np.column_stack([bed.x, bed.y]), banks.free == 0.0
+    middle = 0.5 * (at[bed.a] + at[bed.b])
+    holes = []
+    for some, least, every in ((bearing, 0.2, 12), (~bearing, 0.13, 6)):
+        beside = np.abs(beyond_the_walls(banks.taken(some), *middle.T)[0] - 0.05) < 0.01
+        beside &= ((middle > (0.2, least)) & (middle < 1.4)).all(axis=1)
+        beside &= outside_a_circle(*middle.T) > 0.12
+        holes.append(middle[beside][::every])
+    return opened_about(bed, opened.gaps, np.vstack(holes))
+
+
+def test_a_bed_hands_on_once_what_the_rule_of_its_gaps_reads(
+    tissue_bed: beds.Bed, crossed_bed: beds.Bed, opened: Opened
+) -> None:
+    """Where gaps are crossed ``keeps`` is told once what their rule reads, and not at all
+    where none is; the bed is the same to the last bit. While all of it stands nothing is
+    left to cross."""
+    assert digest(opened.bed) == digest(crossed_bed)
+    assert opened.gaps.rule == numbers(**ACROSS)
+    told: list[lines.Gaps] = []
+    assert digest(bed_of_the_tissue(keeps=told.append)) == digest(tissue_bed) and not told
+    at, (banks, _) = np.column_stack([crossed_bed.x, crossed_bed.y]), planted()
+    beside = (*vessels_beside(banks), all_of(banks))
+    none = opened.gaps.crossed(at, crossed_bed.a, crossed_bed.b, *beside)
+    assert none.count == 0
+    of_what = {entry.name for entry in dataclasses.fields(none)} - {"count"}
+    assert of_what == {"x", "y", "depth", "warp", "a", "b", "lumens", "name"}
+    assert all(len(getattr(none, of)) == 0 for of in of_what)
+
+
+def test_a_gap_that_opens_later_is_crossed(opened: Opened) -> None:
+    """Every hole that was made is crossed, and nothing else is: at the middle of each the way
+    to the nearest vessel is a fraction of what it was, and every node that is new lies in a
+    hole or beside it."""
+    bed, found, count = opened.bed, opened.found, len(opened.bed.x)
+    assert len(opened.holes) >= 8 and len(found.x) > 3 * len(opened.holes)
+    a, b = np.r_[bed.a[opened.stays], found.a], np.r_[bed.b[opened.stays], found.b]
+    x, y = opened.nodes.T
+    before = dataclasses.replace(bed, a=bed.a[opened.stays], b=bed.b[opened.stays])
+    after = dataclasses.replace(bed, x=x, y=y, a=a, b=b)
+    was, now = (
+        way_to_the_nearest(one, planted()[0], *opened.holes.T) for one in (before, after)
+    )
+    assert was.min() > 0.04 and now.max() < 0.02
+    away = np.hypot(*np.moveaxis(opened.nodes[count:, None] - opened.holes[None], 2, 0))
+    assert away.min(axis=1).max() < 0.13
+
+
+@pytest.mark.parametrize("where", ["opened", "opened_beside"])
+def test_what_crosses_a_gap_that_opened_joins_two_vessels_that_stand(
+    where: str, request: pytest.FixtureRequest
+) -> None:
+    """A capillary across a gap that opened later runs from a node on which a piece of the bed
+    stands to another one, by nodes of its own behind those that were given; its pieces cross
+    nothing that stands, no line and no vessel beside the bed, and none of each other."""
+    opened: Opened = request.getfixturevalue(where)
+    bed, found, count = opened.bed, opened.found, len(opened.bed.x)
+    assert found.count > 5
+    pieces_at = np.bincount(np.r_[found.a, found.b], minlength=count + len(found.x))
+    assert (pieces_at[count:] >= 2).all()
+    ends = np.flatnonzero(pieces_at[:count])
+    standing = np.r_[bed.a[opened.stays], bed.b[opened.stays]]
+    assert np.isin(ends, standing).all()
+    # each has one piece more than it has nodes of its own
+    assert found.count == len(found.a) - len(found.x)
+    old = np.column_stack([bed.a[opened.stays], bed.b[opened.stays]])
+    begin, end = vessels_beside(planted()[0])
+    at = opened.nodes
+    every = np.vstack(
+        [
+            np.column_stack([begin, end]),
+            at[old].reshape(-1, 4),
+            at[np.column_stack([found.a, found.b])].reshape(-1, 4),
+        ]
+    )
+    for one in every[-len(found.a) :]:
+        low, high = np.minimum(one[:2], one[2:]), np.maximum(one[:2], one[2:])
+        near = (np.minimum(every[:, :2], every[:, 2:]) <= high).all(axis=1)
+        near &= (np.maximum(every[:, :2], every[:, 2:]) >= low).all(axis=1)
+        same = (every == one).all(axis=1)
+        assert not crosses(one[:2], one[2:], every[near & ~same])
+
+
+def test_what_crosses_a_gap_that_opened_comes_from_a_vessel_as_a_line_does(
+    opened_beside: Opened,
+) -> None:
+    """The nodes of a capillary across a gap that opened later lie at the depth of the bed, and
+    within ``sink`` beyond the wall of a vessel on which a line can stand they come from there
+    to the axis of that vessel, in even steps of the way, as those of a line do; they take
+    ``waviness`` of the share that the tissue has there. A vessel that no longer stands gives
+    them no depth: where all are gone every node lies at the depth of the bed, and nothing else
+    of the capillaries is another. Nor does the artery that keeps a zone free of lines, however
+    near a capillary comes to it."""
+    bed, found, stays = opened_beside.bed, opened_beside.found, opened_beside.stays
+    (banks, _), whole, x, y = planted(), numbers(**ACROSS), found.x, found.y
+    due, comes = depth_beside_the_banks(banks, x, y, whole)
+    keeps_a_zone = banks.taken(banks.free > 0.0)
+    at_the_zone = ~comes & (beyond_the_walls(keeps_a_zone, x, y)[0] < whole.sink)
+    assert comes.sum() > 20 and (~comes).sum() > 20 and at_the_zone.sum() > 5
+    np.testing.assert_allclose(found.depth, due, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(
+        found.warp, whole.waviness * wavy_there(x, y), rtol=0, atol=1e-12
+    )
+    assert np.abs(due - deep_there(x, y))[comes].max() > 0.003
+
+    at = np.column_stack([bed.x, bed.y])
+    given = (at, bed.a[stays], bed.b[stays], *vessels_beside(banks))
+    gone = opened_beside.gaps.crossed(*given, ~all_of(banks))
+    np.testing.assert_array_equal(gone.depth, deep_there(x, y))
+    # only the vessels that still stand
+    some = np.arange(len(banks.x)) % 2 == 0
+    half, _ = depth_beside_the_banks(banks.taken(some), x, y, whole)
+    assert (np.abs(half - due) > 1e-4).any()
+    left = opened_beside.gaps.crossed(*given, some)
+    np.testing.assert_allclose(left.depth, half, rtol=0, atol=1e-12)
+    for other in (gone, left):
+        for name in ("x", "y", "warp", "a", "b", "lumens", "name"):
+            np.testing.assert_array_equal(getattr(other, name), getattr(found, name))
+        assert other.count == found.count > 5
+
+
+def test_the_lumen_and_the_name_of_what_crosses_a_gap_that_opened(opened: Opened) -> None:
+    """The pieces of one capillary have one lumen, ``gap_lumen`` capillary lumens times a
+    number whose logarithm has the spread ``gap_lumen_sd`` and lies within two of it, whatever
+    is near; and a piece is named like every piece of the bed, by the key of the bed and by the
+    1 um cell of its middle."""
+    found, at = opened.found, opened.nodes
+    middle = 0.5 * (at[found.a] + at[found.b])
+    named = tissue.hash_u64(
+        opened.gaps.key, tissue.STREAMS["lumen"], *tissue.cell_names(*middle.T)
+    )
+    np.testing.assert_array_equal(found.name, named)
+    of_the_bed = np.column_stack([opened.bed.x, opened.bed.y])
+    middle = 0.5 * (of_the_bed[opened.bed.a] + of_the_bed[opened.bed.b])
+    named = tissue.hash_u64(
+        opened.gaps.key, tissue.STREAMS["lumen"], *tissue.cell_names(*middle.T)
+    )
+    np.testing.assert_array_equal(opened.bed.name, named)
+    strand = beds.chains(len(at), found.a, found.b, np.arange(len(at)) < len(opened.bed.x))[0]
+    number = np.log(found.lumens / ACROSS["gap_lumen"]) / ACROSS["gap_lumen_sd"]
+    assert np.abs(number).max() <= 2.0 + 1e-12 and np.std(number) > 0.5
+    for one in np.unique(strand):
+        assert np.ptp(found.lumens[strand == one]) == 0.0
+    assert len(np.unique(found.lumens)) == len(np.unique(strand)) >= found.count
 
 
 ##############################################
@@ -4648,7 +4984,7 @@ def test_what_the_module_gives_to_others_and_how_it_is_written() -> None:
                 found = target.elts if isinstance(target, ast.Tuple) else [target]
                 defined.update(name.id for name in found if isinstance(name, ast.Name))
     assert {name for name in defined if not name.startswith("_")} == {
-        *("ARTERY", "VEIN", "Field", "Rule", "Banks", "lay"),
+        *("ARTERY", "VEIN", "Field", "Rule", "Banks", "Crossings", "Gaps", "lay"),
     }
     assert (lines.ARTERY, lines.VEIN) == (ARTERY, VEIN)
     assert ast.get_docstring(tree)

@@ -112,14 +112,16 @@ the module states, with a flow that is conserved and uneven.
   gather at the feet, and ``streams`` the cells through which enough of the bed drains for a
   line; ``Rule`` holds the numbers. The module knows nothing of the retina. ``lines`` lays a
   bed so where it is told to, which is the deep bed of a field with side trees.
-- :mod:`~vivarium_eye_vessels.retina.lines` is a capillary bed in lines: fine vessels
-  that run from the arteries to the veins beside them, at an even distance from each
-  other. ``lay`` makes one bed of the vessels on which its lines stand (``Banks``), some of
-  which can keep a zone beside them free of lines, and of functions of the place, and
-  returns it as a ``beds.Bed``, as the growth of a bed does; ``Rule`` holds the numbers of
-  the pattern. With the numbers of its ways (``downhill.Rule``) the lines of a bed run to the
-  feet of its veins instead. It knows nothing of the retina. In a field with side trees the
-  superficial, the intermediate and the deep bed are laid so, and nowhere else is a bed.
+- :mod:`~vivarium_eye_vessels.retina.lines` is a capillary bed in lines: fine vessels that
+  run from the arteries to the veins beside them, at an even distance from each other.
+  ``lay`` makes one bed of the vessels on which its lines stand (``Banks``), some of which
+  can keep a zone beside them free of lines, and of functions of the place, and returns it
+  as a ``beds.Bed``, as the growth of a bed does; ``Rule`` holds the numbers of the
+  pattern. ``Gaps`` is what a build keeps of the rule by which fine capillaries cross the
+  gaps of a bed, for those that open when its dead branches go (``Crossings``). With the
+  numbers of its ways (``downhill.Rule``) the lines of a bed run to the feet of its veins
+  instead. It knows nothing of the retina. In a field with side trees the superficial, the
+  intermediate and the deep bed are laid so, and nowhere else is a bed.
 - :mod:`~vivarium_eye_vessels.retina.wiring` is the plan of an eye, made once of a growth
   state and its node table and before any field: ``eye_plan(state, nodes)`` has the drawn
   table (what a network draws of the node table, by a rule), the terminals with their twigs,

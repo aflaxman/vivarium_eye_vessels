@@ -13,4 +13,5 @@ recursive-include tests *.py *.json
 # Regenerated figures are megabytes of the repository, and no build or test reads
 # them or the notebook.
 prune docs/vnv
+prune docs/octa
 global-exclude *.ipynb

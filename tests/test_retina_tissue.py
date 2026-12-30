@@ -91,6 +91,8 @@ THE_STREAMS = dict(
     line_gap_way=52060,
     strand_name=52061,
     strand_sway=52062,
+    way_hold=52063,
+    way_free=52064,
 )
 # The uses of a field with side trees, which were added to the table after the others: no
 # number that the table had before them is another number for them. Four are of the trees,
@@ -117,6 +119,8 @@ OF_THE_SIDE_TREES = (
     "line_gap_way",
     "strand_name",
     "strand_sway",
+    "way_hold",
+    "way_free",
 )
 # The numbers of an earlier generator of side trees, that of a use which the lines had and that
 # of one which the drawn vessels had: they are not given out again.
@@ -655,7 +659,7 @@ def test_a_stream_that_is_not_listed_is_refused_unless_it_is_asked_for(
         again = tissue.hash_u64(key, stream, cells, any_stream=True)
         np.testing.assert_array_equal(again, listed)
     refusal = "number of tissue.STREAMS, one for every use; got {}. A new use takes"
-    not_listed = (2, 9, 47, 99, 776, 51000, 51015, 51033, 52009, 52019, *GIVEN_UP, 52063)
+    not_listed = (2, 9, 47, 99, 776, 51000, 51015, 51033, 52009, 52019, *GIVEN_UP, 52065)
     not_listed += (2**32, 2**64, 10**30)
     for stream in not_listed:
         assert stream not in tissue.STREAMS.values()
@@ -1663,18 +1667,18 @@ def test_nothing_advances_a_generator() -> None:
 
 def test_the_streams_are_the_listed_uses_with_their_numbers() -> None:
     """Name for name and number for number, in the order of the numbers, and no number
-    twice: two uses under one number would share every random number. The 21 uses of a
+    twice: two uses under one number would share every random number. The 23 uses of a
     field with side trees stand last, under numbers above every other: the 37 uses that
     the table had before them are the uses that they were. The seven numbers that were given
     up are those of no use."""
     assert THE_TABLE_OF_THE_MODULE == THE_STREAMS
     assert list(THE_TABLE_OF_THE_MODULE) == list(THE_STREAMS)
     numbers = list(THE_TABLE_OF_THE_MODULE.values())
-    assert len(numbers) == len(set(numbers)) == 58
+    assert len(numbers) == len(set(numbers)) == 60
     assert numbers == sorted(numbers)
     assert all(type(number) is int for number in numbers)
     assert tuple(THE_TABLE_OF_THE_MODULE)[37:] == OF_THE_SIDE_TREES
-    of_side_trees = [n for n in range(52040, 52063) if n not in GIVEN_UP]
+    of_side_trees = [n for n in range(52040, 52065) if n not in GIVEN_UP]
     assert numbers[37:] == of_side_trees and numbers[36] == 52012
     assert not set(GIVEN_UP) & set(numbers)
     # what a test lists for itself is gone with the test: the table is the module's

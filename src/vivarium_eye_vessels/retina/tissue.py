@@ -57,10 +57,11 @@ Box = tuple[float, float, float, float]
 # The first five are read by the layer model, and the layers of every eye follow from
 # their numbers. The next 32 are the uses of the pattern of the capillary beds, under
 # the numbers with which that pattern was built and measured, so that the tissue of an
-# eye is the tissue that was measured. The last 21 are the uses of a field with side
+# eye is the tissue that was measured. The last 23 are the uses of a field with side
 # trees: 13 of the beds that are laid in lines (``lines``), four of the side trees
-# themselves (``side_trees``), two of the crowns of the deep bed (``crowns``) and two of the
-# strands of the two deeper beds. Another number for a use is another tissue in every eye.
+# themselves (``side_trees``), two of the crowns of the deep bed (``crowns``), two of the
+# strands of the two deeper beds and two of the ways on which the deep one drains. Another
+# number for a use is another tissue in every eye.
 #
 # The numbers 52020 to 52024 were those of an earlier generator of side trees, 52041 that
 # of an unevenness which the lines no longer have, and 52057 that of turns which the drawn
@@ -133,6 +134,9 @@ STREAMS: dict[str, int] = {
     # the strands of the two deeper beds in lines
     "strand_name": 52061,  # their names,
     "strand_sway": 52062,  # and how their lumens go up and down along their way
+    # and the ways on which the deep bed drains:
+    "way_hold": 52063,  # how far about a foot the lines keep to them,
+    "way_free": 52064,  # and how they stray farther out
 }
 
 _GOLDEN = np.uint64(0x9E3779B97F4A7C15)

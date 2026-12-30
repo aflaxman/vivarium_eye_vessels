@@ -1,0 +1,69 @@
+444359 truth: 132276 voxels, 33409 under another
+444558 truth: 117940 voxels, 30107 under another
+444763 truth: 135704 voxels, 37185 under another
+444158 truth: 122532 voxels, 30436 under another
+444770 truth: 131515 voxels, 35088 under another
+444214 truth: 147318 voxels, 42063 under another
+444771 truth: 124014 voxels, 30713 under another
+444045 truth: 129410 voxels, 34472 under another
+444109 truth: 138952 voxels, 42935 under another
+444211 truth: 129344 voxels, 32790 under another
+444714 truth: 128580 voxels, 34237 under another
+444041 truth: 142171 voxels, 39214 under another
+444015 truth: 121045 voxels, 30473 under another
+444140 truth: 127958 voxels, 32797 under another
+444503 truth: 143410 voxels, 39371 under another
+444628 truth: 125017 voxels, 31865 under another
+444329 truth: 142647 voxels, 42476 under another
+444678 truth: 128932 voxels, 32789 under another
+444749 truth: 131903 voxels, 33577 under another
+444544 truth: 127420 voxels, 35018 under another
+444813 truth: 129970 voxels, 34166 under another
+444887 truth: 124547 voxels, 29287 under another
+444448 truth: 141672 voxels, 38297 under another
+444829 truth: 135350 voxels, 34592 under another
+444558 held: 2 scans
+444763 held: 2 scans
+444359 held: 2 scans
+444158 held: 2 scans
+444770 held: 2 scans
+444214 held: 2 scans
+444771 held: 2 scans
+444109 held: 2 scans
+444045 held: 2 scans
+444714 held: 2 scans
+444211 held: 2 scans
+444041 held: 2 scans
+444140 held: 2 scans
+444015 held: 2 scans
+444503 held: 2 scans
+444628 held: 2 scans
+444329 held: 2 scans
+444678 held: 2 scans
+444749 held: 2 scans
+444544 held: 2 scans
+444813 held: 2 scans
+444887 held: 2 scans
+444448 held: 2 scans
+444829 held: 2 scans
+test_held random_s201
+test_held held_s201
+test_held random_s202
+test_held held_s202
+test_held random_s203
+test_held held_s203
+test_held random_s204
+test_held held_s204
+test_held random_s205
+test_held held_s205
+test_held random_s206
+test_held held_s206
+test_held random_s201_8000
+test_held held_s201_8000
+test_held random_s202_8000
+test_held held_s202_8000
+test_held random_s203_8000
+test_held held_s203_8000
+test_held best method without learning
+2026-12-30T08:04:20Z
+all answers counted

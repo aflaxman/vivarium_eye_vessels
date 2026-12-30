@@ -470,7 +470,7 @@ which is another generator than any commit has: its eyes are not those of the sa
 |---|---|---|---|---|
 | E128 | eye | 558021 to 558044 | training eyes: 24 scans of each in each of two families | seen, cannot be a test eye |
 | E129 | eye | 385011 to 385014 | development eyes: thresholds of the networks, numbers of the method without training; a pilot network was scored on them before the text was fixed | seen, cannot be a test eye |
-| E130 | eye | 24 of 444001 to 444999, in the order of the SHA-256 of `digest/number` | test eyes: 2 scans each, read once. Which they are stands in `three_d/exp3d2/data/test_eyes.json` once they are derived; until then no number of the range was grown or looked at | the 24 are seen after the reading; the rest of the range stays free |
+| E130 | eye | 24 of 444001 to 444999, in the order of the SHA-256 of `digest/number` | test eyes: 2 scans each, read once. Which they are stands in `three_d/exp3d2/data/test_eyes.json`; read on 30 December 2026 | the 24 are seen, cannot be test eyes again; the rest of the range was not grown and stays free |
 | T011 | training | 201 to 206, and 900 (a pilot of 2,000 steps) | the networks of both arms | may be used again, say so in the new text |
 
 The scans of an eye are drawn from the numbers (eye, scan, family, stream) and have no seeds of their own.

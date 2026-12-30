@@ -1,0 +1,107 @@
+{
+ "under, random": {
+  "at its threshold": 0.8120194275174789,
+  "at the best one of the test scans": 0.8132186449697554,
+  "thresholds": [
+   10,
+   41,
+   21,
+   18,
+   27,
+   27
+  ],
+  "precision there": 0.7166227004326657,
+  "recall there": 0.9417651422649556
+ },
+ "under, held": {
+  "at its threshold": 0.9758239569797486,
+  "at the best one of the test scans": 0.9758439408034344,
+  "thresholds": [
+   19,
+   22,
+   24,
+   17,
+   18,
+   22
+  ],
+  "precision there": 0.9711324226557067,
+  "recall there": 0.9806268872101581
+ },
+ "under, without learning": {
+  "at its threshold": 0.8448755825939053,
+  "at the best one of the test scans": 0.8451217206311066,
+  "thresholds": [
+   141
+  ]
+ },
+ "under wide, random": {
+  "at its threshold": 0.7495919014315264,
+  "at the best one of the test scans": 0.7510842742263381,
+  "thresholds": [
+   3,
+   32,
+   10,
+   11,
+   15,
+   23
+  ],
+  "precision there": 0.635160561351117,
+  "recall there": 0.9215601817256306
+ },
+ "under wide, held": {
+  "at its threshold": 0.958673236185258,
+  "at the best one of the test scans": 0.958692961436496,
+  "thresholds": [
+   18,
+   20,
+   24,
+   16,
+   18,
+   19
+  ],
+  "precision there": 0.9461458302008735,
+  "recall there": 0.9716685359981035
+ },
+ "under wide, without learning": {
+  "at its threshold": 0.7550600589727909,
+  "at the best one of the test scans": 0.7704834460572906,
+  "thresholds": [
+   118
+  ]
+ },
+ "all, random": {
+  "at its threshold": 0.9173276696219731,
+  "at the best one of the test scans": 0.9205658089605349,
+  "thresholds": [
+   37,
+   105,
+   70,
+   42,
+   85,
+   75
+  ],
+  "precision there": 0.8782804968694905,
+  "recall there": 0.9674759046045631
+ },
+ "all, held": {
+  "at its threshold": 0.9918064773182634,
+  "at the best one of the test scans": 0.9919438491383156,
+  "thresholds": [
+   26,
+   27,
+   31,
+   24,
+   26,
+   28
+  ],
+  "precision there": 0.991132998701584,
+  "recall there": 0.9927584703937359
+ },
+ "all, without learning": {
+  "at its threshold": 0.8166990645593756,
+  "at the best one of the test scans": 0.8191083746946508,
+  "thresholds": [
+   130
+  ]
+ }
+}

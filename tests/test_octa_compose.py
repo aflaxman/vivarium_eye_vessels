@@ -1,7 +1,7 @@
 """What a scan of the OCTA instrument lays beside the flow of a slab, and how the picture
 of a slab is composed of it: the reflectance of a scan, the static noise of the tissue,
-the tails that vessels leave in the slabs below them, their removal, and what a slab
-loses of itself to that removal.
+the tails that vessels leave in the slabs below them, their removal, what a slab loses of
+itself to that removal and what comes back of that.
 
 Each rule is worked out a second time, with code of the tests' own: the reflectance and
 the shadows of floaters place by place, the static noise of an A-scan from the numbers of
@@ -58,6 +58,8 @@ from vivarium_eye_vessels.octa import compose
 from vivarium_eye_vessels.octa.acquire import acquire, cells_at_a_scans, merged, project
 from vivarium_eye_vessels.octa.compose import (
     Composition,
+    above_about,
+    back_from_removal,
     composed,
     flow_factor,
     grain_of_scan,
@@ -65,9 +67,11 @@ from vivarium_eye_vessels.octa.compose import (
     grey_of_removal,
     haze_of_removal,
     lost_to_removal,
+    noise_after_removal,
     noise_gain,
     reflectance,
     rise_beside_flow,
+    share_of_own_flow,
     static_noise,
     tail_weights,
     zone_fields,
@@ -1892,6 +1896,154 @@ def test_by_what_the_noise_beside_flow_is_the_stronger_number_by_number() -> Non
             static_noise(one, fields, slab, 1.0, 1.0, 1.0) for one in (made, plain)
         )
         assert found == pytest.approx(expected, rel=1e-6)
+
+
+def test_a_removal_goes_by_the_mean_of_what_lies_above_over_its_reach() -> None:
+    """What lies above a slab, as a removal with a reach goes by it, is at every place the
+    mean under the Gaussian of the reach, worked out by the matrix of its weights: of a grain
+    from A-scan to A-scan little is left, and an even vessel is what it was up to the edge.
+    The reach is in um: over places a quarter as far apart a quarter of it does the same.
+    Without a reach it is the map as it is, bit for bit. A reach over more than 256 places is
+    refused by the name of its field, one over 256 is taken, and the map is not changed."""
+    shown = np.random.default_rng(6).gamma(4.0, 0.25, size=(70, 70)).astype(np.float32)
+    before = shown.copy()
+    found = above_about(shown, 23.0, 10.0)
+    by_hand = mean_about(shown.astype(np.float64), 2.3, around=False)
+    np.testing.assert_allclose(found, by_hand, rtol=1e-10)
+    assert found.std() < 0.2 * shown.std()
+    assert np.array_equal(above_about(shown, 5.75, 2.5), found)
+    even = above_about(np.full((30, 40), 1.5), 40.0, 10.0)
+    np.testing.assert_allclose(even, np.full((30, 40), 1.5), rtol=1e-12)
+    assert not above_about(np.zeros((30, 40)), 40.0, 10.0).any()
+
+    as_it_is = above_about(shown, 0.0, 10.0)
+    assert np.array_equal(as_it_is, before) and as_it_is.dtype == np.float32
+    assert above_about(shown, 2560.0, 10.0).shape == (70, 70)
+    with pytest.raises(ValueError, match=r"\(removal_reach_um\) is 256\.1 pixels"):
+        above_about(shown, 2561.0, 10.0)
+    assert np.array_equal(shown, before)
+
+
+def test_by_its_power_a_small_vessel_takes_less_than_in_proportion_number_by_number() -> None:
+    """A at six places, with a unit V of 2 and a loss of one half. With a power p a slab loses
+    0.5 x min(A / 2, 1)^p: with 2 a vessel of half the brightness of a wide one takes a
+    quarter of what that takes, with 0.5 it takes 0.71 of it, and with 1 one half, bit for bit
+    what is lost without a power. Whatever the power, nothing is lost where A is 0, and the
+    whole loss from the unit on. On numbers of every size it is the power by logarithms, and a
+    power that is too small a number for the machine is nothing, and no error where numpy
+    raises on it."""
+    above = np.array([0.0, 0.5, 1.0, 1.5, 2.0, 3.0])
+    by_two = [0.0, 0.03125, 0.125, 0.28125, 0.5, 0.5]
+    by_a_half = [0.0, 0.25, 0.3535533906, 0.4330127019, 0.5, 0.5]
+    assert lost_to_removal(above, 0.5, 2.0, 2.0).tolist() == by_two
+    assert lost_to_removal(above, 0.5, 2.0, 0.5) == pytest.approx(by_a_half, rel=1e-9)
+    assert lost_to_removal(above, 0.5, 2.0, 1.0).tolist() == [0, 0.125, 0.25, 0.375, 0.5, 0.5]
+    assert lost_to_removal(2.0 * above, 0.5, 4.0, 2.0).tolist() == by_two
+    assert lost_to_removal(above, 1.0, 2.0, 2.0).tolist() == [2.0 * one for one in by_two]
+    assert not lost_to_removal(above, 0.0, 2.0, 2.0).any()
+    assert above.tolist() == [0.0, 0.5, 1.0, 1.5, 2.0, 3.0]
+
+    of_every_size = np.random.default_rng(5).gamma(0.4, 1.3, size=(200, 200))
+    under = np.minimum(of_every_size / 1.7, 1.0)
+    assert np.array_equal(lost_to_removal(of_every_size, 0.37, 1.7, 1.0), 0.37 * under)
+    for power in (0.6, 2.5):
+        by_logarithms = 0.37 * np.exp(power * np.log(under))
+        found = lost_to_removal(of_every_size, 0.37, 1.7, power)
+        np.testing.assert_allclose(found, by_logarithms, rtol=1e-12)
+    assert lost_to_removal(np.array([1e-200]), 1.0, 1.0, 2.0).tolist() == [0.0]
+
+
+def test_what_comes_back_of_a_loss_is_a_share_of_the_mean_flow_number_by_number() -> None:
+    """Of a slab with an even flow of 0.8 that loses one half of it a quarter of the loss
+    comes back, times the gain of 1.25: 0.125 everywhere. About a single A-scan with a flow it
+    is the share, the gain, what is lost at the place itself and the mean of the flow about
+    it, worked out by the matrix of its weights; so it has nothing of the pattern of the slab,
+    and is nothing where nothing is lost. A share of 0 gives none, whatever its reach. A reach
+    over more than 256 A-scans is refused by the name of its field, and no argument is
+    changed."""
+    flow, lost = np.full((30, 40), 0.8), np.full((30, 40), 0.5)
+    even = back_from_removal(flow, lost, (0.25, 40.0), 1.25, 10.0)
+    np.testing.assert_allclose(even, np.full((30, 40), 0.125), rtol=1e-12)
+
+    one, lost = np.zeros((41, 41)), np.random.default_rng(8).random((41, 41))
+    one[20, 20], lost[:, :15] = 3.0, 0.0
+    found = back_from_removal(one, lost, (0.3, 30.0), 0.9, 10.0)
+    by_hand = 0.3 * 0.9 * lost * mean_about(one, 3.0, around=False)
+    np.testing.assert_allclose(found, by_hand, rtol=1e-12, atol=1e-300)
+    assert not found[:, :15].any() and found[20, 23] > 0.0 and found[20, 20] < 0.02
+    for reach_um in (0.0, 30.0):
+        nothing = back_from_removal(one, lost, (0.0, reach_um), 0.9, 10.0)
+        assert nothing.shape == (41, 41) and not nothing.any()
+    assert back_from_removal(one, lost, (0.3, 2560.0), 0.9, 10.0).shape == (41, 41)
+    with pytest.raises(ValueError, match=r"own flow \(removal_even\) is 256\.1 A-scans"):
+        back_from_removal(one, lost, (0.3, 2561.0), 0.9, 10.0)
+    assert one.sum() == 3.0 and not lost[:, :15].any() and lost[:, 15:].any()
+
+
+def test_the_share_of_a_slab_by_its_own_flow_is_refused_by_the_field_that_asked() -> None:
+    """The share of a slab by what it shows of its own flow is the mean of that about the
+    place over a level in units of V, and 1 at the most: over an even flow of 0.5 one half
+    with a level of 0.5 and a unit of 2, over a flow of 3 the whole; about a single A-scan the
+    Gaussian of the reach, held at 1; 0 where nothing flows, and 1 everywhere with a level of
+    0. Two forms ask for it, the grey and the noise of a removal: the numbers are the same for
+    both, and a reach over more than 256 A-scans is refused by the name of the one that
+    asked."""
+    of_the_noise = "removal_noise_near"
+    for flow, share in ((0.5, 0.5), (3.0, 1.0), (0.0, 0.0)):
+        found = share_of_own_flow(np.full((30, 40), flow), (0.5, 40.0), 2.0, 10.0)
+        np.testing.assert_allclose(found, np.full((30, 40), share), rtol=1e-12)
+    one = np.zeros((41, 41))
+    one[20, 20] = 9.0
+    by_hand = np.minimum(mean_about(one, 3.0, around=False) / (0.05 * 1.5), 1.0)
+    found = share_of_own_flow(one, (0.05, 30.0), 1.5, 10.0)
+    np.testing.assert_allclose(found, by_hand, rtol=1e-12, atol=1e-300)
+    assert found[20, 20] == 1.0 and 0.0 < found[20, 27] < 1.0 and found[0, 0] == 0.0
+    assert np.array_equal(
+        share_of_own_flow(one, (0.05, 30.0), 1.5, 10.0, of_the_noise), found
+    )
+    assert share_of_own_flow(one, (0.0, 0.0), 1.5, 10.0, of_the_noise).tolist() == (
+        np.ones((41, 41)).tolist()
+    )
+    with pytest.raises(ValueError, match=r"own flow \(removal_near\) is 256\.1 A-scans"):
+        share_of_own_flow(one, (0.05, 2561.0), 1.5, 10.0)
+    with pytest.raises(
+        ValueError, match=r"own flow \(removal_noise_near\) is 256\.1 A-scans"
+    ):
+        share_of_own_flow(one, (0.05, 2561.0), 1.5, 10.0, of_the_noise)
+    assert share_of_own_flow(one, (0.05, 2560.0), 1.5, 10.0, of_the_noise).max() < 0.1
+
+
+def test_the_removal_leaves_the_noise_alone_where_a_slab_shows_nothing_of_its_own() -> None:
+    """The noise N of a slab at eight places under a brightness A, with a unit V of 2, one
+    half of a V taken from it and its spread made half as large again. With the share s of a
+    place it is N x (1 + 0.5 a) - a and not below 0, where a is min(A / 2, 1) x s. With a
+    share of 1 it is what it is without one, and with 0 the noise itself, to the last bit. In
+    a field whose left third alone shows vessels of its own, all of it under a wide vessel,
+    the noise is less and rougher among them and what it was in the dark beside them."""
+    above = np.array([0.0, 1.0, 2.0, 3.0, 2.0, 2.0, 2.0, 1.0])
+    noise = np.array([1.0, 1.0, 1.0, 1.0, 0.2, 0.0, 0.5, 1.0])
+    near = np.array([1.0, 1.0, 1.0, 0.5, 1.0, 1.0, 0.0, 0.5])
+    by_the_share = noise_after_removal(noise, above, (0.5, 0.5), 2.0, near)
+    assert by_the_share.tolist() == [1.0, 0.75, 0.5, 0.75, 0.0, 0.0, 0.5, 0.875]
+    whole = noise_after_removal(noise, above, (0.5, 0.5), 2.0)
+    assert whole.tolist() == [1.0, 0.75, 0.5, 0.5, 0.0, 0.0, 0.0, 0.75]
+    assert np.array_equal(
+        noise_after_removal(noise, above, (0.5, 0.5), 2.0, np.ones(8)), whole
+    )
+    for taken, share in (((0.5, 0.5), np.zeros(8)), ((0.0, 0.0), near)):
+        assert np.array_equal(noise_after_removal(noise, above, taken, 2.0, share), noise)
+
+    grain = np.random.default_rng(9).exponential(0.2, size=(60, 60))
+    own = np.zeros((60, 60))
+    own[:, :20] = 1.0
+    share = share_of_own_flow(own, (0.2, 30.0), 1.0, 10.0, "removal_noise_near")
+    found = noise_after_removal(grain, np.full((60, 60), 2.0), (0.1, 0.5), 1.0, share)
+    # the mean of the flow is above its level up to the edge of the vessels, and nothing
+    # farther from them than four times 30 um
+    among = np.maximum(1.5 * grain[:, :20] - 0.1, 0.0)
+    np.testing.assert_allclose(found[:, :20], among, rtol=1e-12, atol=1e-12)
+    assert np.array_equal(found[:, 32:], grain[:, 32:])
+    assert (found[:, :20] == 0.0).mean() > 0.2 and (grain > 0.0).all()
 
 
 def test_the_gain_of_a_slab_is_a_factor_on_its_own_flow_and_on_nothing_else() -> None:

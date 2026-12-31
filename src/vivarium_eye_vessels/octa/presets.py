@@ -75,12 +75,14 @@ one scale at every thickness of a zone, but for ``plex_3mm_matched`` and
 ``plex_3mm_export``: the weight of their tails rises with the calibre, and the last has the
 Weibull law, with which its speckle was fitted.
 
-Twenty-five more forms are fields with a default at which their rule is off. The first six
-presets hold none of them, ``plex_3mm_matched`` has all but five on (``removal_grey``,
-``speckle_even``, ``background_from``, ``row_offset_over_um`` and ``gain_rule`` are off), and
-``plex_3mm_export`` sixteen, those five among them (``clusters``, ``rows``, ``strokes_px``,
-``noise_beside_flow``, ``removal_background``, ``removal_haze``, ``foot_grey``,
-``background_wide`` and ``veil`` are off):
+Thirty-six more forms are fields with a default at which their rule is off. The first six
+presets hold none of them. ``plex_3mm_matched`` has twenty on. ``plex_3mm_export`` has
+twenty-eight: of those twenty all but ``clusters``, ``rows``, ``strokes_px``,
+``noise_beside_flow``, ``removal_haze``, ``foot_grey``, ``background_wide`` and ``veil``, and
+the sixteen that the other has off (``removal_grey``, ``speckle_even``, ``background_from``,
+``row_offset_over_um``, ``gain_rule``, ``row_offset_rule``, ``shoulder``, ``removal_power``,
+``removal_reach_um``, ``removal_even``, ``removal_wide``, ``removal_noise_near``,
+``smooth_across``, ``speckle_across``, ``sharpness`` and the seams):
 
 - ``clusters`` of a zone of the noise, a share and a length in um: that share of the variance
   of its random field changes smoothly over that length, so that the noise is stronger and
@@ -102,6 +104,14 @@ presets hold none of them, ``plex_3mm_matched`` has all but five on (``removal_g
   shows little flow of its own about the place, so that none lies in a dark middle;
 - ``removal_noise``, a level in V and a share: at the same places the removal takes from
   the static noise of the slab, and leaves what stands of it the rougher;
+- ``removal_power``, a number, and ``removal_reach_um``, a length in um: the flow that the
+  removal takes from a slab goes by that power of what the scan shows above it, and what the
+  scan shows there is evened over that reach before the removal takes flow and noise by it;
+- ``removal_noise_near``, a level in V and a length in um: the removal does less to the static
+  noise where the slab shows little flow of its own about the place, as in a dark middle;
+- ``removal_even``, a share and a length in um: that share of the flow that the removal takes
+  from a slab comes back as a soft grey, which goes with the mean of the slab's own flow over
+  that reach;
 - ``noise_beside_flow``, a number per V and a length in um: what the removal leaves of the
   static noise of a slab is the stronger the more flow the slab shows about the place;
 - ``speckle_below``, a number: the speckle of a look in a slab that does not begin at the
@@ -112,6 +122,7 @@ presets hold none of them, ``plex_3mm_matched`` has all but five on (``removal_g
 - ``removal_background``, a share and a length in um: the local background that a slab
   from which the device removes projections loses in the place of the one that the display
   takes from every slab;
+- ``removal_wide``, a share and a length in um: the same of the wide background of the display;
 - ``removal_haze``, a level in V and a length in um: such a slab has a soft grey about the
   places at which the scan shows vessels above it, faint where it shows little flow;
 - ``foot_grey``, a level in V and a length in um: where the venules that drain a bed rise
@@ -124,8 +135,14 @@ presets hold none of them, ``plex_3mm_matched`` has all but five on (``removal_g
   background the picture loses that share of its mean over this wider reach;
 - ``row_offset_over_um`` of the display, a length in um: the offset that is taken from a row is
   the mean of the row about the place, over this reach, and not that of the whole row;
+- ``row_offset_rule`` of the display, a word: the offset of a row is taken from it as a factor
+  on the row, so that what is black in it stays black, and not as a level;
+- ``shoulder`` of the display, a number: its curve is straight near the black and bends near
+  the white;
 - ``gain_rule`` of the display, a word: the gain of a scan moves the white of its display
   alone, and not its noise over the black;
+- ``smooth_across``, a number: the blur of a picture beyond the beam is so many times as wide
+  across its rows as along them;
 - ``gaps``, a record of its own (:class:`Gaps`): where a thin vessel shows no flow
   because no red cell passed in any of its looks;
 - ``uneven``, a record of its own (:class:`Uneven`): where they reach down into the slab
@@ -134,10 +151,16 @@ presets hold none of them, ``plex_3mm_matched`` has all but five on (``removal_g
   that some of them are bright and others beside them faint;
 - ``veil``, a record of its own (:class:`Veil`): a slab from which the device removes
   projections has a faint grey ground in patches where it holds vessels of its own;
+- ``speckle_across``, a number: the speckle of neighbouring B-scans of a volume is alike by
+  it, and that of B-scans farther apart by far less, as the spots of a beam overlap;
+- ``sharpness``, a record of its own (:class:`Sharpness`): a share of the flow of every slab is
+  spread over the places about it, and that share changes from row to row and over the field;
 - ``speckle_rule``, a word: by which rule the speckle of A-scans farther apart along a row is
   alike, where ``speckle_corr`` says it of neighbours;
 - ``drift_um`` of the motion, with ``drift_even`` and ``drift_back``: the eye never lies
-  still, and every B-scan of a volume lies a little aside of the one before it.
+  still, and every B-scan of a volume lies a little aside of the one before it;
+- ``seam_rate`` of the motion, with ``seam_um`` and ``seam_again``: before some B-scans of a
+  volume the eye makes a step of its own, at which a line across the B-scans jumps aside.
 
 The forms are not switches that can be thrown one by one: the speckle of a preset, the
 looks that it sees and its overlap constant belong to the law and to the rule that they
@@ -171,22 +194,25 @@ preset measure beside the published ones, and what readers made of them, is in
 (``_SET_ANEW``), and every other number of it is that of ``plex_3mm`` and says so.
 
 **A preset that was fitted on the exports of the device.** ``plex_3mm_export`` is
-``plex_3mm_matched`` with the numbers of its look set anew, with nine of its forms off, with
-five on that it has off (``removal_grey``, ``speckle_even``, ``background_from``,
-``row_offset_over_um`` and ``gain_rule``), with the Weibull law of a look and with another
-place at which its two slabs meet. Published pictures are printed figures, and their contrast
-is harder than that of the pictures that the software of the device exports. The numbers are
-of two fits, both made outside this package on scans of one PLEX Elite 9000 at one site
-(AROMA). The first set thirty numbers of the camera by the medians of 79 scans over 82 of the
-rows of ``docs/validation.md``, section 7.8, and four of them stand as it left them. The
-second (section 7.12 there) read 73 of those scans, as the device saves them, and set 31
-numbers together by 231 measures of the two slabs, on nominal scans of eight eyes of the model
-with side trees. Five rules came with it, because single looks at the scans, and what readers
-named, showed what the first fit had left: the offsets of the rows are read about every place
-of a row, the speckle evens out over wide vessels, a look has the Weibull law, the local
-background is that of what lies above plain noise, and the gain of a scan moves the white of
-its display alone. How far two scans of the preset lie apart was tried until scans of the
-model lay about as far apart as those do. Every other number is that of ``plex_3mm_matched``.
+``plex_3mm_matched`` with the numbers of its look set anew, with eight of its forms off,
+with sixteen on that it has off (above), with the Weibull law of a look and with another
+place at which its two slabs meet. Published pictures are printed figures, and their
+contrast is harder than that of the pictures that the software of the device exports. The
+numbers are of two fits and of a last setting, all made outside this package on scans of one
+PLEX Elite 9000 at one site (AROMA). The first set thirty numbers of the camera by the
+medians of 79 scans over 82 of the rows of ``docs/validation.md``, section 7.8, and four of
+them stand as it left them. The second (section 7.12 there) read 73 of those scans, as the
+device saves them, and set 31 numbers together by 231 measures of the two slabs, on nominal
+scans of eight eyes of the model with side trees. Five rules came with it, because single
+looks at the scans, and what readers named, showed what the first fit had left: the offsets
+of the rows are read about every place of a row, the speckle evens out over wide vessels, a
+look has the Weibull law, the local background is that of what lies above plain noise, and
+the gain of a scan moves the white of its display alone. How far two scans of the preset lie
+apart was tried until scans of the model lay about as far apart as those do. The last
+setting gave 39 of these numbers anew, eleven rules among them that mend plain faults of the
+pictures of before: a dark ring about the dark middle, bands under large vessels, black
+streaks along rows, and the same sharpness everywhere. It went by single readings of the
+same scans and not by one fit of all. Every other number is that of ``plex_3mm_matched``.
 ``docs/validation.md``, sections 7.11 and 7.12, have what was read beside the scans, on the
 eyes of the fits and on others, what is not met, and what readers made of the pictures. The
 numbers stand in one table (``_SET_ON_EXPORTS``).
@@ -256,6 +282,9 @@ SPECKLE_RULES: tuple[str, ...] = ("chain", "beam")
 # picture, its noise with it, or through the white of the display alone, so that what a scan
 # shows as black does not go with its gain.
 GAIN_RULES: tuple[str, ...] = ("picture", "white")
+# The rules by which the offset of a row is taken from it: as an amount that is subtracted
+# at every place of the row, or as a factor on the row.
+ROW_RULES: tuple[str, ...] = ("amount", "factor")
 
 # The families of the static noise: how the upper tail of one resolution cell falls.
 _FAMILIES = ("laplace", "normal")
@@ -266,6 +295,7 @@ _WORDS = {
     "looks_rule": LOOKS_RULES,
     "speckle_rule": SPECKLE_RULES,
     "gain_rule": GAIN_RULES,
+    "row_offset_rule": ROW_RULES,
 }
 # The numbers of a preset that may be infinite: without a limit an A-scan sees every look.
 _MAY_BE_INFINITE = ("looks_max",)
@@ -289,12 +319,23 @@ _NOT_BELOW_0 = (
     "removal_haze",
     "foot_grey",
     "drift_um",
+    "seam_rate",
+    "seam_um",
+    "removal_reach_um",
+    "removal_noise_near",
+    "removal_even",
+    "removal_wide",
+    "blur_um",
 )
 # No Gaussian filter of the instrument has a sigma of more pixels of its grid than this:
 # the kernel of a filter is as long as its sigma, and a sigma without bound would take
 # memory without bound. A record of a preset refuses the two lengths of the forms beyond
 # it; the steps that filter refuse every other sigma beyond it.
 _MOST_SIGMA_PX = 256.0
+# The speckle of neighbours is alike by no more than this where it goes by the overlap of the
+# spots of a beam: the weights that make it so would reach over more A-scans than any picture
+# has.
+_MOST_ALIKE = 0.9999
 # The least and the greatest value of the numbers of the forms that have both.
 _RANGES: dict[str, tuple[float, float]] = {
     "removal_loss": (0.0, 1.0),
@@ -303,6 +344,12 @@ _RANGES: dict[str, tuple[float, float]] = {
     "width_px": (0.0, _MOST_SIGMA_PX),
     "drift_even": (0.0, _MOST_SIGMA_PX),
     "drift_back": (0.0, 1.0),
+    "seam_again": (0.0, 1.0),
+    "shoulder": (0.0, 100.0),
+    "removal_power": (0.1, 10.0),
+    "smooth_across": (0.0, 10.0),
+    "speckle_across": (0.0, _MOST_ALIKE),
+    "share": (0.0, 1.0),
     "thin_power": (0.0, 10.0),
     "skew": (0.0, 1.0),
     "speckle_below": (0.0, 10.0),
@@ -334,6 +381,25 @@ _OF_SHARES: dict[str, tuple[tuple[float, float], tuple[float, float], str]] = {
         "a share from 0 to 1 and a length from 10 to 100,000 um",
     ),
 }
+# The same of the pairs of a Sharpness: a standard deviation and a length in um.
+_OF_SPREADS: dict[str, tuple[tuple[float, float], tuple[float, float], str]] = {
+    name: (
+        (0.0, 1.0),
+        (1.0, 100_000.0),
+        "a standard deviation from 0 to 1 and a length from 1 to 100,000 um",
+    )
+    for name in ("slow_rows", "quick_rows", "places")
+}
+# The pairs of a preset, a level or a share and a sigma in um, that take a sigma above 0
+# beside a first number above 0.
+_TAKE_A_SIGMA = (
+    "removal_near",
+    "foot_grey",
+    "noise_beside_flow",
+    "removal_haze",
+    "removal_noise_near",
+    "removal_even",
+)
 # The numbers of the gaps of thin vessels by which something is divided or raised.
 _ABOVE_0 = ("looks", "power", "soft")
 # The most pairs of repeats whose mean one look of the Weibull law can be.
@@ -469,19 +535,29 @@ class Motion:
     exponential number of mean ``raise_mean``. A blink covers ``blink_lines`` B-scans
     (least and most).
 
-    ``drift_um`` is a form of the motion: the eye never lies still, and with this number
-    above 0 every B-scan of a volume lies a little aside of the one before it, in every
-    scan and not in events alone. It is the step from one B-scan to the next, root mean
-    square, along each of the two axes, in the plan of the nominal scan. The step that the
-    A-scans read is longer: an A-scan is displaced by whole fine pixels, a quarter of the
-    distance between two A-scans each, and from steps of 0.4 of such a pixel on the step as
-    read is sqrt(step^2 + pixel^2 / 6). ``drift_even`` is the number
-    of B-scans over which these steps are evened (the sigma of a Gaussian; 0: each step
-    is a number of its own) and ``drift_back`` the share of its displacement by which a
-    B-scan is nearer to its place than the one before it, as a device brings its beam
-    back that follows the eye. With ``drift_um`` 0, the default, there is no drift, and
-    the two others are not read. A step below 0, an evening outside 0 to 256 B-scans and
-    a share outside 0 to 1 are refused.
+    ``drift_um`` is a form of the motion: the eye never lies still, and with this number above
+    0 every B-scan of a volume lies a little aside of the one before it, in every scan and not
+    in events alone. It is the step from one B-scan to the next, root mean square, along each
+    of the two axes, in the plan of the nominal scan. The step that the A-scans read is
+    longer: an A-scan is displaced by whole fine pixels, a quarter of the distance between two
+    A-scans each, and from steps of 0.4 of such a pixel on the step as read is sqrt(step^2 +
+    pixel^2 / 6). ``drift_even`` is the number of B-scans over which these steps are evened
+    (the sigma of a Gaussian; 0: each step is a number of its own) and ``drift_back`` the
+    share of its displacement by which a B-scan is nearer to its place than the one before it,
+    as a device brings its beam back that follows the eye. With ``drift_um`` 0, the default,
+    there is no drift, and ``drift_even`` moves nothing; ``drift_back`` acts on the seams as
+    well. A step below 0, an evening outside 0 to 256 B-scans and a share outside 0 to 1 are
+    refused.
+
+    ``seam_rate`` is another form of the motion: with this number above 0 a volume has seams,
+    B-scans before which the eye makes a step of its own, along x and along y each a normal
+    number whose standard deviations are the two of ``seam_um``, so that a line that runs
+    across the B-scans has a jump there. The rest of the volume lies aside with it, and comes
+    back by the share ``drift_back`` as from every other step. ``seam_rate`` is the mean
+    number of the B-scans of a volume at which a seam begins, and ``seam_again`` the share of
+    them after which the next B-scan has one as well. With a ``seam_rate`` of 0, the default,
+    there is none, and the two others move nothing. Refused are a rate and a step below 0, a
+    share outside 0 to 1 and a rate above 0 whose steps are both 0.
     """
 
     event_rate: float
@@ -498,9 +574,17 @@ class Motion:
     drift_um: float = 0.0
     drift_even: float = 0.0
     drift_back: float = 0.0
+    seam_rate: float = 0.0
+    seam_um: tuple[float, float] = (0.0, 0.0)
+    seam_again: float = 0.0
 
     def __post_init__(self) -> None:
         _settle(self)
+        if self.seam_rate > 0 and max(self.seam_um) == 0:
+            raise ValueError(
+                "Field 'seam_um' of a Motion takes a step above 0 along x or along y beside "
+                f"a seam_rate above 0; got {self.seam_um!r}."
+            )
 
 
 @dataclass(frozen=True)
@@ -517,23 +601,30 @@ class Display:
     ``row_offset_removal`` is the share of the offset of each row of the picture that
     the software takes away.
 
-    Five forms of the display stand last, each off unless it is given. With
-    ``background_most`` above 0 the mean of the local background is taken of the picture
-    held at so many V, so that a wide bright vessel takes less of its own brightness
-    away; 0, the default, takes it of the picture as it is. With ``background_from`` above 0
-    it is the mean of what lies above so many V, and 0 where the picture lies below, so that
-    where a picture holds noise alone it loses nothing and its grain stays as it is; 0, the
-    default, takes the picture from 0 on. ``background_wide`` is a
-    second amount and a second sigma in um: beside the local background that share of
-    the mean over this wider reach is subtracted, of the same part of the picture; with an
-    amount of 0, the default, nothing is. ``row_offset_over_um`` is a sigma in um: with one
-    above 0 the offset of a row is taken at every place of it from the mean of the row about
-    that place, under a Gaussian of this sigma along the row, and with 0, the default, from
-    the mean of the whole row. Values below 0 are refused. ``gain_rule`` is a word of
-    ``GAIN_RULES`` and says what the gain of a scan does: with "picture", the default, it
-    multiplies the picture before the display, its noise with it; with "white" the picture
-    stays as it is and the white of the scan lies nearer to its black, by the gain, so that
-    what is above the black is so many times as bright and what is black stays black.
+    Seven forms of the display stand last, each off unless it is given. With
+    ``background_most`` above 0 the mean of the local background is taken of the picture held
+    at so many V, so that a wide bright vessel takes less of its own brightness away; 0, the
+    default, takes it of the picture as it is. With ``background_from`` above 0 it is the mean
+    of what lies above so many V, and 0 where the picture lies below, so that where a picture
+    holds noise alone it loses nothing and its grain stays as it is; 0, the default, takes the
+    picture from 0 on. ``background_wide`` is a second amount and a second sigma in um: beside
+    the local background that share of the mean over this wider reach is subtracted, of the
+    same part of the picture; with an amount of 0, the default, nothing is.
+    ``row_offset_over_um`` is a sigma in um: with one above 0 the offset of a row is taken at
+    every place of it from the mean of the row about that place, under a Gaussian of this
+    sigma along the row, and with 0, the default, from the mean of the whole row. Values below
+    0 are refused. ``gain_rule`` is a word of ``GAIN_RULES`` and says what the gain of a scan
+    does: with "picture", the default, it multiplies the picture before the display, its noise
+    with it; with "white" the picture stays as it is and the white of the scan lies nearer to
+    its black, by the gain, so that what is above the black is so many times as bright and
+    what is black stays black. ``row_offset_rule`` is a word of ``ROW_RULES`` and says how the
+    offset of a row is taken from it: with "amount", the default, it is subtracted, from the
+    vessels of the row as from the ground between them; with "factor" the row is multiplied by
+    1 less the share that the offset is of the mean of the row there, so that what is black in
+    the row stays black. ``shoulder`` bends the curve near the white and leaves it straight
+    near the black: with a number c above 0 a share x of the way from the black to the white,
+    once ``gamma`` has bent it, is shown as x (1 + c) / (1 + c x); 0, the default, shows it as
+    it is. A shoulder outside 0 to 100 is refused.
     """
 
     black: float
@@ -550,6 +641,8 @@ class Display:
     background_wide: tuple[float, float] = (0.0, 0.0)
     row_offset_over_um: float = 0.0
     gain_rule: str = "picture"
+    row_offset_rule: str = "amount"
+    shoulder: float = 0.0
 
     def __post_init__(self) -> None:
         _settle(self)
@@ -619,13 +712,41 @@ class Uneven:
 
     def __post_init__(self) -> None:
         _settle(self)
-        for name, (of_share, of_other, takes) in _OF_SHARES.items():
-            share, other = getattr(self, name)
-            fits = of_share[0] <= share <= of_share[1] and of_other[0] <= other <= of_other[1]
-            if not fits:
-                raise ValueError(
-                    f"Field {name!r} of an Uneven takes {takes}; got {(share, other)!r}."
-                )
+        _check_pairs(self, "an Uneven", _OF_SHARES)
+
+
+@dataclass(frozen=True)
+class Sharpness:
+    """How sharply a scan shows its vessels, which changes with its rows and with the place.
+
+    At every A-scan a share w of the flow of a slab, once its volumes are merged and smoothed,
+    is spread over the places about it: the slab shows (1 - w) x flow + w x the mean of that
+    flow under a Gaussian. Its sigma is the first number of ``blur_um``, um, in a slab from
+    which nothing is removed, and the second in one from which the device removes projections.
+    Where w is large the fine vessels of all slabs are faint and wide, and the ground between
+    them is grey; the noise is what it is. The share is one map for all slabs of a scan,
+
+        w = ``share`` + m x (a + b + c), held between 0 and 0.8,
+
+    with m the ``motion`` of the scan, and a, b and c random numbers of mean 0: a and b are
+    one number for every row of the picture, and c has one for every A-scan. ``slow_rows``,
+    ``quick_rows`` and ``places`` are the standard deviation of each and the length in um over
+    which it changes, the sigma of the Gaussian under which independent normal numbers are
+    laid for it.
+
+    Refused are a ``share`` and a standard deviation outside 0 to 1, a length outside 1 to
+    100,000 um and a sigma below 0.
+    """
+
+    share: float
+    slow_rows: tuple[float, float]
+    quick_rows: tuple[float, float]
+    places: tuple[float, float]
+    blur_um: tuple[float, float]
+
+    def __post_init__(self) -> None:
+        _settle(self)
+        _check_pairs(self, "a Sharpness", _OF_SPREADS)
 
 
 @dataclass(frozen=True)
@@ -702,54 +823,76 @@ class Preset:
     between scans of a gain before the display, as the standard deviation of its
     logarithm, before a least gain of the randomiser mirrors the lower ones.
 
-    Fourteen forms stand last, each off unless it is given. ``gaps`` says where a thin
-    vessel shows no flow because no red cell passed in any of its looks (:class:`Gaps`;
-    None, the default: nowhere). ``removal_loss`` is the share of its own flow that a slab
-    from which the device removes projections loses to that removal where the scan shows
-    the plateau of a wide vessel above it, and of a dimmer one in proportion (0, the
-    default: none). ``removal_grey`` is the level, in V, of the grey that the removal
-    leaves in such a slab under the plateau of a wide vessel, and elsewhere in proportion
-    to what the scan shows of the vessels above, each times the weight of its tail over
-    that of a vessel of 35 um where ``tail_by_calibre_um`` is above 0 (0, the default:
-    none). A loss and a grey
+    Twenty-two forms stand last, each off unless it is given. ``gaps`` says where a thin
+    vessel shows no flow because no red cell passed in any of its looks (:class:`Gaps`; None,
+    the default: nowhere). ``removal_loss`` is the share of its own flow that a slab from
+    which the device removes projections loses to that removal where the scan shows the
+    plateau of a wide vessel above it, and of a dimmer one in proportion (0, the default:
+    none). ``removal_grey`` is the level, in V, of the grey that the removal leaves in such a
+    slab under the plateau of a wide vessel, and elsewhere in proportion to what the scan
+    shows of the vessels above, each times the weight of its tail over that of a vessel of 35
+    um where ``tail_by_calibre_um`` is above 0 (0, the default: none). A loss and a grey
     outside 0 to 1 are refused. ``removal_near`` is a level in V and a sigma in um: with a
-    level above 0, which takes a sigma above 0, that grey is less in the ratio of the mean
-    of the slab's own flow over that reach to that level where the mean is below it (0 and 0,
-    the default: it does not hang on the slab). ``removal_noise`` is a level in V and a
-    share: under the plateau of a wide vessel the static noise of such a slab is first
-    multiplied by 1 and the share, and then loses the level and stays above 0, and under a
-    dimmer one in proportion (0 and 0, the default: nothing acts on the noise).
-    ``noise_beside_flow`` is a number per V and a sigma in um: with a number above 0, which
-    takes a sigma above 0, what stands of that noise is multiplied by 1 and the number
-    times the mean of the slab's own flow over that reach, in V (0 and 0, the default: it
-    does not hang on the flow). ``speckle_below`` multiplies ``speckle_cv`` in every slab that
-    does not begin at the inner surface (1, the default: one speckle for all slabs).
-    ``removal_background`` is a share and a sigma
-    in um: with a share above 0 a slab from which the device removes projections loses,
-    once they are removed, that share of its mean over that reach in the place of the
+    level above 0, which takes a sigma above 0, that grey is less in the ratio of the mean of
+    the slab's own flow over that reach to that level where the mean is below it (0 and 0, the
+    default: it does not hang on the slab). ``removal_noise`` is a level in V and a share:
+    under the plateau of a wide vessel the static noise of such a slab is first multiplied by
+    1 and the share, and then loses the level and stays above 0, and under a dimmer one in
+    proportion (0 and 0, the default: nothing acts on the noise). ``noise_beside_flow`` is a
+    number per V and a sigma in um: with a number above 0, which takes a sigma above 0, what
+    stands of that noise is multiplied by 1 and the number times the mean of the slab's own
+    flow over that reach, in V (0 and 0, the default: it does not hang on the flow).
+    ``speckle_below`` multiplies ``speckle_cv`` in every slab that does not begin at the inner
+    surface (1, the default: one speckle for all slabs). ``removal_background`` is a share and
+    a sigma in um: with a share above 0 a slab from which the device removes projections
+    loses, once they are removed, that share of its mean over that reach in the place of the
     ``local_background`` of the display (0 and 0, the default: it loses that one, as every
     slab does). ``removal_haze`` is a level in V and a sigma in um: with a level above 0,
     which takes a sigma above 0, such a slab has a grey of that level times the mean, under a
     Gaussian of that sigma, of what the scan shows of the vessels above it, held at V, and of
     that the share which ``removal_near`` leaves of the other grey (0 and 0, the default:
-    none). ``foot_grey`` is a level in V and a sigma in um:
-    with a level above 0, which takes a sigma above 0, such a slab has a grey of that level
-    about the foot of every venule that rises from it, under a Gaussian of that sigma (0 and
-    0, the default: none). ``uneven`` says how much of its signal every small vessel
-    gives that reaches down into the slab ``deep`` (:class:`Uneven`; None, the default: all of
-    it), and ``veil`` is a faint grey ground in patches that such a slab has where it holds
-    vessels of its own (:class:`Veil`; None, the default: none). ``speckle_rule`` is a word of
-    ``SPECKLE_RULES``: with "chain", the default, the speckle of A-scans m apart is alike by
-    ``speckle_corr`` to the power m, and with "beam" by it to the power m squared, as the
-    spots of a Gaussian beam overlap. ``speckle_even`` is a level, as a share of free flow, and
-    a share: with a level above 0 a place at which the largest signal of a slab without its
-    speckle is above the level keeps of its own speckle the share (1 - signal) / (1 - level),
-    but no less than that share, and has for the rest what the speckle makes of the places
-    about it (0 and 0, the default: every place has its own). Eleven more forms are fields of
-    the records inside a preset: ``clusters``, ``rows``, ``thin_power``, ``strokes_px`` and
-    ``skew`` of a :class:`Noise`, the drift of the eye of the :class:`Motion` (``drift_um``,
-    ``drift_even``, ``drift_back``), and ``background_most``, ``background_from``,
-    ``background_wide``, ``row_offset_over_um`` and ``gain_rule`` of the :class:`Display`.
+    none). ``foot_grey`` is a level in V and a sigma in um: with a level above 0, which takes
+    a sigma above 0, such a slab has a grey of that level about the foot of every venule that
+    rises from it, under a Gaussian of that sigma (0 and 0, the default: none). ``uneven``
+    says how much of its signal every small vessel gives that reaches down into the slab
+    ``deep`` (:class:`Uneven`; None, the default: all of it), and ``veil`` is a faint grey
+    ground in patches that such a slab has where it holds vessels of its own (:class:`Veil`;
+    None, the default: none). ``speckle_rule`` is a word of ``SPECKLE_RULES``: with "chain",
+    the default, the speckle of A-scans m apart is alike by ``speckle_corr`` to the power m,
+    and with "beam" by it to the power m squared, as the spots of a Gaussian beam overlap.
+    ``speckle_even`` is a level, as a share of free flow, and a share: with a level above 0 a
+    place at which the largest signal of a slab without its speckle is above the level keeps
+    of its own speckle the share (1 - signal) / (1 - level), but no less than that share, and
+    has for the rest what the speckle makes of the places about it (0 and 0, the default:
+    every place has its own).
+
+    The other eight: ``removal_power`` is the power of what the scan shows above, as a share
+    of the plateau of a wide vessel, by which ``removal_loss`` is lost (1, the default: in
+    proportion), from 0.1 to 10. ``removal_reach_um`` is a sigma in um: with one above 0 that
+    loss, and what the removal does to the noise, go by the mean of what the scan shows above
+    under a Gaussian of that sigma (0, the default: by its every place).
+    ``removal_noise_near`` is a level in V and a sigma in um, as those of ``removal_near``:
+    with a level above 0 the removal does to the noise the less the less flow of its own the
+    slab shows about the place (0 and 0, the default: that does not count). ``removal_even``
+    is a share and a sigma in um: that share of the flow that ``removal_loss`` takes comes
+    back without the pattern of its vessels, as a grey that goes with the mean of the slab's
+    own flow over that reach (0 and 0, the default: none of it does); a share above 1 is
+    refused. ``removal_wide`` is a share and a sigma in um: such a slab loses that share of
+    its mean over that reach in the place of the ``background_wide`` of the display (0 and 0,
+    the default: it loses that one, as every slab does). ``smooth_across`` is the sigma of the
+    blur beyond the beam across the rows of a picture, as a share of ``smooth_px``, which it
+    is along them, from 0 to 10 (1, the default: the same). ``speckle_across`` is how alike
+    the speckle of neighbouring B-scans of a volume is, along its slow axis: that of B-scans m
+    apart is alike by it to the power m squared, from 0 to 0.9999 (0, the default: every
+    B-scan has a speckle of its own). ``sharpness`` says how sharply a scan shows its vessels
+    in each of its rows (:class:`Sharpness`; None, the default: in all alike).
+
+    Fourteen more forms are fields of the records inside a preset: ``clusters``, ``rows``,
+    ``thin_power``, ``strokes_px`` and ``skew`` of a :class:`Noise`, the drift of the eye and
+    the seams of the :class:`Motion` (``drift_um``, ``drift_even``, ``drift_back``,
+    ``seam_rate``, ``seam_um``, ``seam_again``), and ``background_most``, ``background_from``,
+    ``background_wide``, ``row_offset_over_um``, ``gain_rule``, ``row_offset_rule`` and
+    ``shoulder`` of the :class:`Display`.
 
     The slabs cannot be changed in place; :func:`preset` gives a preset with others.
     """
@@ -800,16 +943,29 @@ class Preset:
     veil: Veil | None = None
     speckle_rule: str = "chain"
     speckle_even: tuple[float, float] = (0.0, 0.0)
+    removal_power: float = 1.0
+    removal_reach_um: float = 0.0
+    removal_noise_near: tuple[float, float] = (0.0, 0.0)
+    removal_even: tuple[float, float] = (0.0, 0.0)
+    removal_wide: tuple[float, float] = (0.0, 0.0)
+    smooth_across: float = 1.0
+    speckle_across: float = 0.0
+    sharpness: Sharpness | None = None
 
     def __post_init__(self) -> None:
         _settle(self)
-        for name in ("removal_near", "foot_grey", "noise_beside_flow", "removal_haze"):
+        for name in _TAKE_A_SIGMA:
             level, sigma_um = getattr(self, name)
             if level > 0 and sigma_um == 0:
                 raise ValueError(
                     f"Field {name!r} of a Preset takes a sigma above 0 beside a level above "
                     f"0; got {(level, sigma_um)!r}."
                 )
+        if self.removal_even[0] > 1:
+            raise ValueError(
+                "Field 'removal_even' of a Preset takes a share of the lost flow, from 0 to "
+                f"1, and a sigma in um; got {self.removal_even!r}."
+            )
 
 
 class _Slabs(dict[str, SlabRule]):
@@ -1050,6 +1206,85 @@ FORMS: dict[str, Form] = {
         "is the share of the way back to its place that the eye takes at every B-scan",
         0.0,
     ),
+    "seam_rate": Form(
+        "motion.seam_rate",
+        "is the mean number of the B-scans of a volume before which the eye makes a step of "
+        "its own, a seam at which a line across the B-scans jumps",
+        0.0,
+    ),
+    "seam_um": Form(
+        "motion.seam_um",
+        "is the standard deviation in um of that step, along x and along y",
+        (0.0, 0.0),
+    ),
+    "seam_again": Form(
+        "motion.seam_again",
+        "is the share of those B-scans after which the next one has such a step as well",
+        0.0,
+    ),
+    "row_offset_rule": Form(
+        "display.row_offset_rule",
+        "is the rule by which the offset of a row is taken from it: `amount`, as a level that "
+        "is subtracted, or `factor`, as a factor on the row, so that its black stays black",
+        "amount",
+    ),
+    "shoulder": Form(
+        "display.shoulder",
+        "is the number by which the curve of the display bends near the white and stays "
+        "straight near the black (0: it does not bend there)",
+        0.0,
+    ),
+    "removal_power": Form(
+        "removal_power",
+        "is the power of what the scan shows above a slab, as a share of the plateau of a "
+        "wide vessel, by which the removal of projections takes flow from it",
+        1.0,
+    ),
+    "removal_reach_um": Form(
+        "removal_reach_um",
+        "is the sigma in um over which what the scan shows above a slab is evened before the "
+        "removal of projections takes flow and noise by it (0: it is not)",
+        0.0,
+    ),
+    "removal_noise_near": Form(
+        "removal_noise_near",
+        "is the level in V, and the sigma in um, by which what the removal of projections does "
+        "to the static noise goes with what the slab shows of its own flow about the place: "
+        "where its mean over that reach is below the level it does less in that ratio",
+        (0.0, 0.0),
+    ),
+    "removal_even": Form(
+        "removal_even",
+        "is the share of the flow which the removal of projections takes from a slab that "
+        "comes back as a soft grey, and the sigma in um of the mean of the slab's own flow by "
+        "which that grey goes",
+        (0.0, 0.0),
+    ),
+    "removal_wide": Form(
+        "removal_wide",
+        "is a share of its mean over a wider reach that a slab from which the device removes "
+        "projections loses in the place of the one that the display takes from every slab",
+        (0.0, 0.0),
+    ),
+    "smooth_across": Form(
+        "smooth_across",
+        "is the blur beyond the beam across the rows of a picture as a share of that along "
+        "them",
+        1.0,
+    ),
+    "speckle_across": Form(
+        "speckle_across",
+        "is how alike the speckle of neighbouring B-scans of a volume is; that of B-scans m "
+        "apart is alike by it to the power m squared (0: every B-scan has its own)",
+        0.0,
+    ),
+    "sharpness": Form(
+        "sharpness",
+        "says how sharply a scan shows its vessels: the share of the flow that is spread over "
+        "the places about it, how far that share changes from row to row and over the field, "
+        "and how far the flow is spread",
+        None,
+    ),
 }
 # The forms that are off unless a preset has them.
 OFF_BY_DEFAULT: tuple[str, ...] = tuple(
@@ -1080,26 +1315,42 @@ def _settle(record: Any) -> None:
     """Give every field of a new record its value in plain form, or raise a
     ``ValueError`` that names the field.
 
-    A number becomes a ``float`` or an ``int`` as the field is one, whatever kind of
-    number it was given as, a list or an array of two values a tuple, and a mapping of
-    slab rules the dict of a preset that cannot be changed. Refused are a value of another
-    kind than the field holds (text or a truth value for a number, a fraction for a count,
-    a number for a pair, a dict for a record), a pair of another length, a number that is
-    not finite, a name that is not known (of a surface, of a noise family, of a law of a
-    look, of a rule of the looks, of a rule of the speckle), a number of pairs of a look
-    other than 1, 2 or 3, a number below 0 for the inset of a lumen, for the length by
-    which the weight of a tail rises, for the growth of a noise scale, for the clusters,
-    the rows and the strokes of a noise, for the level at which a local background holds
-    its picture, for the wide background, for the reach over which the offset of a row is
-    read, for the background of a slab without its projections, for
-    what its grey and its noise go by, for the noise beside its flow, for the grey about a
-    foot and for the step of a drift (``_NOT_BELOW_0``), and a number of the other forms
-    that lies outside its range (``_RANGES``, ``_ABOVE_0``).
+    A number becomes a ``float`` or an ``int`` as the field is one, whatever kind of number it
+    was given as, a list or an array of two values a tuple, and a mapping of slab rules the
+    dict of a preset that cannot be changed. Refused are a value of another kind than the
+    field holds (text or a truth value for a number, a fraction for a count, a number for a
+    pair, a dict for a record), a pair of another length, a number that is not finite, a name
+    that is not known (of a surface, of a noise family, of a law of a look, of a rule of the
+    looks, of the speckle, of the gain of a scan or of the offset of a row), a number of pairs
+    of a look other than 1, 2 or 3, a number below 0 for the inset of a lumen, for the length
+    by which the weight of a tail rises, for the growth of a noise scale, for the clusters,
+    the rows and the strokes of a noise, for the level at which a local background holds its
+    picture, for the wide background, for the reach over which the offset of a row is read,
+    for the background of a slab without its projections, for what its grey and its noise go
+    by, for the noise beside its flow, for the grey about a foot, for the step of a drift and
+    for the number and the step of the seams, for the reach of a removal, for what it does to
+    the noise by the slab's own flow, for what comes back of the flow that it takes, for the
+    wide background of such a slab and for the blur of a sharpness (``_NOT_BELOW_0``), and a
+    number of the other forms that lies outside its range (``_RANGES``, ``_ABOVE_0``).
     """
     owner = type(record).__name__
     for name, kind in _kinds(type(record)).items():
         value = _as_kind(getattr(record, name), kind, name, owner)
         object.__setattr__(record, name, value)
+
+
+def _check_pairs(
+    record: Any, a_record: str, pairs: Mapping[str, tuple[Any, Any, str]]
+) -> None:
+    """Refuse a record with a pair of numbers of which one lies outside its range.
+    ``pairs`` has the two ranges of every field that holds one, and what the two are."""
+    for name, (of_first, of_second, takes) in pairs.items():
+        first, second = getattr(record, name)
+        fits = of_first[0] <= first <= of_first[1] and of_second[0] <= second <= of_second[1]
+        if not fits:
+            raise ValueError(
+                f"Field {name!r} of {a_record} takes {takes}; got {(first, second)!r}."
+            )
 
 
 @functools.cache
@@ -1215,8 +1466,9 @@ def _as_slabs(value: Any, name: str, owner: str) -> _Slabs:
 
 def _known(value: Any, kind: Any, name: str, owner: str) -> Any:
     """The value, unless it holds a name that is not known: the bound of a slab or of a
-    zone names a surface, and the family of a noise, the law of a look, the rule of the
-    looks and that of the speckle are each one word of a list."""
+    zone names a surface, and the family of a noise, the law of a look and the rules of the
+    looks, of the speckle, of the gain of a scan and of the offset of a row are each one word
+    of a list."""
     if kind == tuple[str, float] and value[0] not in SURFACES:
         raise ValueError(
             f"Field {name!r} of a {owner} begins with the name of a surface; got "
@@ -1703,7 +1955,12 @@ def _built(values: dict[str, Any]) -> Preset:
     )
     of_forms = {
         name: record(kind, f"{name}.")
-        for name, kind in (("gaps", Gaps), ("uneven", Uneven), ("veil", Veil))
+        for name, kind in (
+            ("gaps", Gaps),
+            ("uneven", Uneven),
+            ("veil", Veil),
+            ("sharpness", Sharpness),
+        )
         if any(place.startswith(f"{name}.") for place in values)
     }
     return Preset(
@@ -3179,43 +3436,61 @@ _SET_ON_EXPORTS: dict[str, Any] = {
     "beam_fwhm_um": 19.5,
     "overlap_b": 0.558,
     "look_law": "weibull",
-    "speckle_cv": 0.356,
+    "speckle_cv": 0.285,
     "speckle_corr": 0.732,
     "speckle_rule": "beam",
-    "speckle_below": 1.16,
+    "speckle_below": 1.5,
     "speckle_even": (0.93, 0.0),
-    "removal_loss": 0.527,
-    "removal_grey": 0.0577,
-    "removal_noise": (0.0915, 0.759),
-    "uneven.capillaries": (1.0, 1.0),
-    "uneven.venules": (1.0, 1.0),
-    "uneven.along_um": 0.0,
+    "speckle_across": 0.35,
+    "removal_loss": 0.62,
+    "removal_power": 1.25,
+    "removal_reach_um": 8.0,
+    "removal_even": (0.54, 100.0),
+    "removal_wide": (0.116, 65.6),
+    "removal_grey": 0.0227,
+    "removal_noise": (0.229, 2.42),
+    "removal_noise_near": (0.0436, 87.4),
+    "removal_background": (0.72, 20.2),
+    "uneven.capillaries": (0.3, 1.0),
+    "uneven.venules": (0.3, 1.0),
+    "uneven.along_um": 100.0,
     "uneven.patches": (0.754, 600.0),
-    "smooth_px": 0.562,
+    "sharpness.share": 0.16,
+    "sharpness.slow_rows": (0.062, 550.0),
+    "sharpness.quick_rows": (0.04, 30.0),
+    "sharpness.places": (0.045, 640.0),
+    "sharpness.blur_um": (18.0, 28.0),
+    "smooth_px": 0.59,
+    "smooth_across": 0.8,
     "slabs.superficial.bottom": ("ZEISS_IPL", -23.0),
     "slabs.deep.top": ("ZEISS_IPL", -23.0),
-    "slabs.deep.gain": 1.1,
+    "slabs.deep.gain": 1.34,
     "noise.0.bottom": ("ZEISS_IPL", -23.0),
-    "noise.0.scale": 0.018,
-    "noise.0.offset": 0.11,
+    "noise.0.scale": 0.023,
+    "noise.0.offset": 0.117,
     "noise.0.corr_fast_px": 0.745,
     "noise.0.corr_slow_px": 0.597,
     "noise.0.skew": 0.223,
     "noise.1.top": ("ZEISS_IPL", -23.0),
-    "noise.1.scale": 0.0169,
-    "noise.1.offset": 0.09,
-    "noise.1.corr_fast_px": 0.741,
-    "noise.1.corr_slow_px": 0.584,
-    "noise.1.thin_power": 0.215,
-    "noise.1.skew": 0.266,
-    "display.black": 0.0731,
-    "display.white": 0.676,
-    "display.gamma": 0.87,
+    "noise.1.scale": 0.0171,
+    "noise.1.offset": 0.0805,
+    "noise.1.corr_fast_px": 0.74,
+    "noise.1.corr_slow_px": 0.578,
+    "noise.1.thin_power": 0.336,
+    "noise.1.skew": 0.259,
+    "motion.seam_rate": 12.0,
+    "motion.seam_um": (3.0, 9.0),
+    "motion.seam_again": 0.5,
+    "display.black": 0.0676,
+    "display.white": 0.668,
+    "display.gamma": 1.0,
+    "display.shoulder": 0.246,
     "display.local_background": (0.697, 21.3),
     "display.background_most": 0.829,
     "display.background_from": 0.111,
     "display.row_offset_removal": 0.825,
     "display.row_offset_over_um": 540.0,
+    "display.row_offset_rule": "factor",
     "display.gain_rule": "white",
     "gaps.looks": 0.488,
     "gaps.power": 1.84,
@@ -3225,7 +3500,6 @@ _SET_ON_EXPORTS: dict[str, Any] = {
     "display_gain_sd": 0.12,
 }
 _OFF_ON_EXPORTS = (
-    "removal_background",
     "foot_grey",
     "noise_beside_flow",
     "removal_haze",
@@ -3349,23 +3623,118 @@ _CHOSEN_ON_EXPORTS = {
         "picture are, beside nominal scans of the eight eyes of that fit. Why the vessels "
         "of one patch of a real picture are fainter was not measured."
     ),
-    "uneven.capillaries": (
-        "F: 1, no share of its own for a capillary. The second fit of this preset looked "
-        "for the least share that one gives, with the power 1.5, on the vessels of before; "
-        "it came to its bound, 1, where the power does nothing, and was held there since. "
-        f"Data: {_THE_SAVED_SCANS}. Statistic: that of the numbers of that fit, how the "
-        "brightness of a line of the deep picture spreads and changes along it among them."
+}
+# What was set last, over both fits: by its place, what was read for it on the saved scans.
+_BY_THE_GREYS = (
+    "Set with the black, the white, the shoulder, the gain of the deep slab and the strength of both noise "
+    "zones together, by the shares of the pixels in every step of grey of both slabs, in the "
+    "field and in the dark middle"
+)
+_BY_THE_DEEP_LINES = (
+    "Set in three steps of least squares with the other numbers of the deep picture alone, on "
+    "one scan of each of the eyes 459 to 464, by its greys, its grain, the evenness and the "
+    "sharpness of its lines and what is left under large vessels"
+)
+_BY_THE_BANDS = (
+    "Set by trials, on the greys and the share of black across the places that lie under large "
+    "superficial vessels and round the rim of the dark middle"
+)
+_BY_THE_ROWS = (
+    "Set by trials, on how the sharpness of a picture changes from row to row and from place "
+    "to place"
+)
+_BY_THE_GRAIN = (
+    "Set by trials, on how the grey along the crest of a vessel changes, and how alike it is "
+    "in neighbouring rows"
+)
+_WITH_A_FALSE_READING = (
+    "Set by trials, on the grain along the crests of vessels, by a measure in which the two "
+    "directions, along a vessel and across it, were later found to be exchanged; readers saw "
+    "the pictures with this number, so that it was kept"
+)
+_BY_THE_SEAMS = (
+    "Set by trials, on how far a row of a picture lies aside of the row before it: the real "
+    "ones have some sudden steps, and not a drift alone"
+)
+_SET_LAST = {
+    **dict.fromkeys(
+        (
+            "display.black",
+            "display.white",
+            "display.shoulder",
+            "slabs.deep.gain",
+            "noise.0.scale",
+            "noise.0.offset",
+            "noise.1.scale",
+            "noise.1.offset",
+        ),
+        _BY_THE_GREYS,
     ),
-    "uneven.venules": (
-        "F: 1, no share of its own for a small venule, as for the capillaries: the second "
-        f"fit of this preset held the two alike. Data: {_THE_SAVED_SCANS}. Statistic: that "
-        "of the numbers of that fit, with that of the capillaries."
+    "display.gamma": (
+        "1, a display that is linear up to its shoulder: with it the greys of both slabs came "
+        "nearer to the real ones than with 0.87 and no shoulder"
     ),
-    "uneven.along_um": (
-        "A: 0: no line of vessels has a share of its own in this preset, so that no length "
-        "along it is asked for."
+    "display.row_offset_rule": (
+        "factor: with a level taken off every row alike the darkest rows had black streaks, "
+        "which the real scans do not have"
+    ),
+    **dict.fromkeys(
+        (
+            "noise.1.corr_fast_px",
+            "noise.1.corr_slow_px",
+            "noise.1.thin_power",
+            "noise.1.skew",
+            "removal_grey",
+            "removal_wide",
+            "removal_background",
+            "uneven.along_um",
+        ),
+        _BY_THE_DEEP_LINES,
+    ),
+    **dict.fromkeys(
+        ("uneven.capillaries", "uneven.venules"),
+        f"{_BY_THE_DEEP_LINES}, which gave a least share of 0.42; 0.3 was set after it with "
+        "the greys, and the power 1 was held",
+    ),
+    **dict.fromkeys(
+        (
+            "removal_loss",
+            "removal_power",
+            "removal_reach_um",
+            "removal_even",
+            "removal_noise",
+            "removal_noise_near",
+        ),
+        _BY_THE_BANDS,
+    ),
+    **dict.fromkeys(
+        (
+            "smooth_px",
+            "smooth_across",
+            "sharpness.share",
+            "sharpness.slow_rows",
+            "sharpness.quick_rows",
+            "sharpness.places",
+            "sharpness.blur_um",
+        ),
+        _BY_THE_ROWS,
+    ),
+    "speckle_across": _BY_THE_GRAIN,
+    **dict.fromkeys(("speckle_cv", "speckle_below"), _WITH_A_FALSE_READING),
+    **dict.fromkeys(
+        ("motion.seam_rate", "motion.seam_um", "motion.seam_again"), _BY_THE_SEAMS
     ),
 }
+_BY_THE_LAST_SETTING = (
+    f"Data: {_THE_SAVED_SCANS}. Statistic: that reading. No fit returned all numbers of this "
+    "preset together after it was set; as a whole they were shown to readers, beside the "
+    "numbers of before and on eyes that nothing was chosen on (docs/validation.md, section "
+    "7.12)."
+)
+_HELD_BY_THE_LAST_SETTING = (
+    " The last setting of this preset held it; what is told here of rendered pictures was "
+    "measured before that."
+)
 # The place at which the two single slabs of this preset meet, and the noise zones with them.
 _WHERE_THEY_MEET_ON_EXPORTS = (
     "The superficial slab ends, and the deep one begins, 23 um above the place that the "
@@ -3420,8 +3789,10 @@ def _export_evidence(place: str) -> str:
             "E: start value. How far the brightness of two scans lies apart, as the standard "
             f"deviation of the logarithm of their gain. {_BY_THE_SPREAD_OF_EXPORTS}"
         )
+    if place in _SET_LAST:
+        return f"E: start value. {_SET_LAST[place]}. {_BY_THE_LAST_SETTING}"
     if place in _CHOSEN_ON_EXPORTS:
-        return _CHOSEN_ON_EXPORTS[place]
+        return f"{_CHOSEN_ON_EXPORTS[place]}{_HELD_BY_THE_LAST_SETTING}"
     if place in _OF_THE_CUT_ON_EXPORTS:
         return _OF_THE_CUT_ON_EXPORTS[place]
     if place in _OF_THE_FIRST_FIT:
@@ -3440,8 +3811,8 @@ def _export_evidence(place: str) -> str:
         return f"{_SOURCES[_MATCHED_FROM][place]} {_CARRIED} {_BREAKS_ON_EXPORTS}"
     if place in ("slabs.all.gain", "slabs.retina.gain"):
         return (
-            "A: start value: 1, the gain of its superficial slab. The gain of its deep slab is of "
-            "the fit, and this slab was not in it."
+            "A: start value: 1. The gain of its deep slab was set on the "
+            "scans, and this slab was not in that."
         )
     if place == "name":
         return "A: the name of the preset in this package: plex_3mm, as the device exports."

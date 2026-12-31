@@ -130,7 +130,9 @@ in such a field:
   stands on these and they are no part of the field. Farther from the fovea than the
   rules of the foveal slope reach either bed ends where less than ``least_length`` is
   asked of it, and thins out with what is asked before that (``thins`` of
-  ``lines.lay``).
+  ``lines.lay``). With ``deep_eyes_differ`` 1 the numbers of this bed are not the same for
+  all eyes: each of the entries of ``bed_params.DEEP_OF_AN_EYE`` has one of its two values, by
+  a hash of the eye, from the laying of the deep bed on.
 - *Step 8.* A branch of a side tree that feeds nothing goes, and the lines of the superficial
   bed had kept their distance from it. The gap that it leaves is crossed by fine capillaries
   as soon as the dead branches have gone, by the rule by which the other gaps of that bed were
@@ -247,10 +249,11 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import itertools
 import math
 import operator
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from numbers import Integral, Real
 from typing import Any, TypeVar
@@ -431,6 +434,8 @@ _STRETCH_OF_THE_RING = 0.10
 _NEAR_AN_ARRIVAL = 0.04
 _DRAW_GAP = 9
 _FARTHEST_OUTSIDE = 0.5
+# and so many mm inside it begin those of the deep bed at the most.
+_NEARER_THE_FOVEA = 0.1
 # The greatest that a parameter of the deeper beds in lines may be: um by which the
 # intermediate bed goes up and down, and the spread of the logarithm of a lumen.
 _MOST_LEVEL_UM, _MOST_SPREAD = 50.0, 5.0
@@ -746,6 +751,9 @@ class _Build:
     lumen: float
     # whether the blood of the network is solved when the network stands
     with_flow: bool = False
+    # the parameters that were given, and those of the deep bed that are the eye's own
+    given: dict[str, Any] = field(default_factory=dict)
+    own: dict[str, Any] = field(default_factory=dict)
     graph: _Graph = field(default_factory=_Graph)
     plan: EyePlan | None = None
     drawn: Drawn | None = None
@@ -919,8 +927,8 @@ def _numbers_of_the_beds_in_lines(p: dict[str, Any]) -> None:
         ),
         (
             "deep_edge_farther",
-            0.0 <= p["deep_edge_farther"] <= farthest,
-            f"a distance from 0 to {farthest} mm",
+            -_NEARER_THE_FOVEA <= p["deep_edge_farther"] <= farthest,
+            f"a distance from -{_NEARER_THE_FOVEA} to {farthest} mm",
         ),
         (
             "deep_edge_wide",
@@ -1054,7 +1062,25 @@ def _with_side_trees(p: dict[str, Any]) -> dict[str, Any]:
             f"{p['crown_clear']} mm): a field with side trees is built with a halo of at least "
             "that, so that the crowns in what is saved are those of the eye."
         )
+    if p["deep_eyes_differ"]:
+        # how far a rule reads follows from the numbers of one entry, but for the ways, which
+        # read by two: with every choice of these two, and with either value of all others, a
+        # field has to be one, and so it is for every eye
+        of_two = [
+            "downhill_from_mm2" in entry or "downhill_shortest_mm" in entry
+            for entry in bed_params.DEEP_OF_AN_EYE
+        ]
+        for others, *chosen in itertools.product((False, True), repeat=1 + sum(of_two)):
+            of_the_two = iter(chosen)
+            second = [next(of_the_two) if one else others for one in of_two]
+            _with_side_trees(_deep_numbers(p, second))
     return p
+
+
+def _deep_numbers(p: dict[str, Any], second: Sequence[bool]) -> dict[str, Any]:
+    """The parameters of the deep bed of one eye (``bed_params.of_the_deep_bed``), which are its
+    own and are drawn no second time."""
+    return {**bed_params.of_the_deep_bed(p, second), "deep_eyes_differ": 0}
 
 
 def _in_force(params: dict[str, Any] | None) -> dict[str, Any]:
@@ -1338,6 +1364,7 @@ def _begin(
         key=tissue.seed_key(seed),
         lumen=_UM * layers.traits["lumen"],
         with_flow=bool(flow),
+        given=in_force,
     )
 
 
@@ -2592,6 +2619,24 @@ def _deep_bed_in_lines(build: _Build, standing: beds.Places) -> None:
     )
 
 
+def _numbers_of_the_deep_bed(build: _Build) -> _Build:
+    """Give an eye the numbers that are its own (``deep_eyes_differ``): of every entry of
+    ``bed_params.DEEP_OF_AN_EYE`` it has the first value or the second, by a hash of the eye and
+    of the place of the entry, so that every field of an eye has the same. From here on they stand
+    among the parameters of the build, and ``build.own`` holds them. A field without side trees,
+    and one whose eyes do not differ, is returned as it was given."""
+    p = build.params
+    if build.side_trees is None or not p["deep_eyes_differ"]:
+        return build
+    entries = np.arange(len(bed_params.DEEP_OF_AN_EYE))
+    drawn = tissue.hash01(build.key, tissue.STREAMS["deep_of_the_eye"], entries)
+    build.params = _with_side_trees(_deep_numbers(p, list(drawn >= 0.5)))
+    build.own = {
+        name: build.params[name] for entry in bed_params.DEEP_OF_AN_EYE for name in entry
+    }
+    return build
+
+
 def _deep_bed(build: _Build) -> _Build:
     """The deep bed: its places are the ends of the tips, or of the lines, that left the
     intermediate bed, the collecting venules and the landings of the arterial pathways. In a
@@ -3609,7 +3654,7 @@ def _description(build: _Build, outline: np.ndarray | None) -> dict[str, Any]:
         "flow": {"solved": False, "note": _NO_FLOW_NOTE},
         "parameters": {
             "layers": _plain(layers.describe()),
-            "fields": _plain(p),
+            "fields": _plain(build.given),
         },
         "provenance": _plain(dict(build.table.attrs.get("metadata") or {})),
         "drawn": _plain(plan.drawn_record),
@@ -3628,7 +3673,8 @@ def _side_trees_described(build: _Build) -> dict[str, Any]:
     move a point at the most, and the counts of the field, which say what became of the trees:
     how many of their nodes the box keeps, how many parts stand without their foot, how many
     arrivals are joined to the terminal ring, and the pieces that the removal took, that it
-    left standing, that the last step of the field took and that are saved."""
+    left standing, that the last step of the field took and that are saved. With
+    ``deep_eyes_differ`` 1 it says the parameters of the deep bed that are the eye's own."""
     of_eye, trees = _side_trees_of_the_eye(build), _made(build.side_trees)
     return _plain(
         {
@@ -3644,6 +3690,7 @@ def _side_trees_described(build: _Build) -> dict[str, Any]:
                 "farthest_mm": _made(build.courses).cornered,
             },
             "field": trees.record,
+            **({"deep_of_the_eye": build.own} if build.own else {}),
         }
     )
 
@@ -4206,6 +4253,7 @@ _STEPS: tuple[Callable[[_Build], _Build], ...] = (
     _side_trees_of_the_box,
     _superficial_bed,
     _intermediate_bed,
+    _numbers_of_the_deep_bed,
     _deep_bed,
     _between_the_beds,
     _nerve_fibre_bed,

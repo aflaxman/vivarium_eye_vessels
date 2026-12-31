@@ -203,7 +203,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (79 parameters of
   the layers of the retina and of where its capillary beds lie) and
-  ``retinal_vasculature.capillaries`` (452 parameters of the beds: how they grow, where they meet
+  ``retinal_vasculature.capillaries`` (455 parameters of the beds: how they grow, where they meet
   the arterioles and venules, what a field draws of the node table, and the side trees, the crowns
   and the lines of the other kind of field). The growth of the eye reads neither; they take effect
   where ``vessel_network_observer.capillary_fields`` lists a field.
@@ -306,7 +306,7 @@ the tissue of an eye), ``layers`` (the layers of the retina of one eye, the avas
 capillaries, where each bed lies and how much of it is asked for, and the depth of a drawn vessel),
 ``hemo`` (the viscosity of blood in a small vessel, Poiseuille's law and the pressures of a
 network), ``interchange`` (the files of a network and the rules that make a network of them),
-``bed_params`` (the 452 parameters of the beds), ``wiring`` (what a field draws of the node table,
+``bed_params`` (the 455 parameters of the beds), ``wiring`` (what a field draws of the node table,
 and which beds the end of a tree feeds or drains), ``fields`` (what the beds read of an eye in one
 box), ``beds`` (the growth of one bed), ``side_trees`` (the side trees of the drawn vessels of an
 eye), ``crowns`` (the small venule trees by which a deep bed in lines drains), ``drains`` (how much
@@ -357,13 +357,16 @@ the deep slab. ``octa_dataset OUT --eyes 0-9 --presets plex_3mm_matched,plex_3mm
 every eye in both looks.
 
 **These pictures do not pass for real ones yet.** Readers that were AI vision models, not graders
-and not ophthalmologists, saw the scans that this command writes of twelve eyes that nobody had
+and not ophthalmologists, saw the scans that this command wrote of twelve eyes that nobody had
 looked at among 48 saved ones: eight readers for either slab, each of them six scans of either
 kind. Of the deep slab they called 25 of 48 scans of the model real and 29 of 48 saved ones. But
 two of the twelve scans hold the trace of a blink, which readers took for the mark of a real one:
 all 25 calls came from the five who were shown such a scan, and the three others had every picture
 right. Sixteen more readers saw deep scans of twelve other eyes without a blink: they called none
-of 64 of the model real and all of 64 saved ones. Of the superficial slab the first readers
+of 64 of the model real and all of 64 saved ones. Since 31 December 2026 the deep beds of two eyes
+differ in 30 numbers, and the camera is set anew: of such scans of the same eyes sixteen new
+readers called 12 of 64 deep ones real, and 59 of 64 saved ones, and eight others 11 of 32
+superficial ones, and 25 of 32 saved ones. Of the superficial slab of before the first readers
 called 47 of 48 scans of the model real and 13 of 48 saved
 ones: they took the one for the other. Eight other readers a slab marked whether the finest vessels
 look like a spider's web (1) or like tiny arteries and veins (7): in the superficial slab 5.2 for
@@ -384,7 +387,7 @@ in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
   six, among them a drift of the eye from one line of a scan to the next, a deep slab whose vessels
   are dimmer where the scan shows a vessel above them, and a brightness of its own for every small
   vessel of that slab; and ``plex_3mm_export``, that one with the numbers of its look fitted on
-  scans as the device exports them and with sixteen rules on (`docs/model.md <docs/model.md>`__,
+  scans as the device exports them and with twenty-eight rules on (`docs/model.md <docs/model.md>`__,
   sections 13.3 and 13.5). **No other preset is fitted**: the numbers are published values,
   assumptions and start values. Three of the eight carry a notice of their own (`Licences`_).
 - ``octa.surfaces`` and ``octa.scene``: the surfaces between the layers of a retina, and the scene
@@ -705,7 +708,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 6257 tests
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 6486 tests
 are skipped and the others pass. The 17 tests that need the HRF data are skipped until it is in the
 cache: 14 need the expert masks and labels, which any command that shows real masks fetches, and 3
 compare the analytic field of view with the dataset's own masks of the field, which no command

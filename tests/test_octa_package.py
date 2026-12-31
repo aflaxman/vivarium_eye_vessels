@@ -107,6 +107,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from octa_helpers import (
+    A_SHARPNESS,
     REPOSITORY,
     ROLE_TABLES,
     SOURCE,
@@ -119,6 +120,7 @@ from octa_helpers import (
     tables_of_roles,
     vessel,
     with_drift,
+    with_seams,
 )
 from octa_presets_noncommercial import GREATEST_AT_THE_SHAPE, MOTION_SHAPE
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
@@ -231,12 +233,14 @@ PUBLIC = {
         "LOOKS_RULES",
         "SPECKLE_RULES",
         "GAIN_RULES",
+        "ROW_RULES",
         "SlabRule",
         "Noise",
         "Motion",
         "Display",
         "Gaps",
         "Uneven",
+        "Sharpness",
         "Veil",
         "Preset",
         "Form",
@@ -334,7 +338,9 @@ PUBLIC = {
         "static_noise",
         "tail_weights",
         "Composition",
+        "above_about",
         "lost_to_removal",
+        "back_from_removal",
         "grey_of_removal",
         "haze_of_removal",
         "share_of_own_flow",
@@ -371,6 +377,7 @@ PUBLIC = {
         "parts_to_lay_again",
         "cell_in_parts",
         "cells_at_a_scans",
+        "looks_about",
         "share_in_gaps",
         "with_gaps",
         "looks_seen",
@@ -379,6 +386,8 @@ PUBLIC = {
         "project",
         "evened",
         "merged",
+        "share_spread",
+        "spread_out",
         "processed",
         "gain_of_picture",
         "white_of_shot",
@@ -471,13 +480,16 @@ PUBLIC = {
 # labels ask of the step that lays the beam, is no name of this list: it is a public
 # name of the acquisition (ends_of_filter). One is a number: the spread of the black
 # between two scans, which the randomiser takes from the presets, because one of them has
-# another that is computed from it. What is left are small functions that stand
+# another that is computed from it. Another is the most that two draws of speckle may be
+# alike, by which the presets refuse a form and the acquisition a correlation of its
+# beam. What is left are small functions that stand
 # once and are read where they are needed: whether a value is a number, the place of a
 # uniform number between two limits, and a number for every B-scan of a volume laid over
 # a picture.
 TAKEN_FROM_ANOTHER_MODULE = {
     ("acquire", "compose"): ("_correlated", "_inner_surface", "_tissue_between"),
     ("acquire", "presets"): (
+        "_MOST_ALIKE",
         "_MOST_SIGMA_PX",
         "_MOST_SPECKLE_DEPTH_UM",
         "_weibull_quantile",
@@ -1589,12 +1601,13 @@ def test_the_beam_of_a_scan_ends_inside_the_fine_grid_of_a_scene() -> None:
 # the motion of a scan: what a preset, the randomiser and the beam hand its plan
 # ----------------------------------------------------------------------------
 def test_every_number_of_the_motion_of_a_preset_acts_on_what_is_drawn() -> None:
-    """A preset holds fourteen numbers of the motion of its device. Each of them, changed
+    """A preset holds seventeen numbers of the motion of its device. Each of them, changed
     alone, changes what is drawn for a scan, and only what it is a number of: the plan
     of a volume, the strips of the merged picture, or both where it is the size of a
     step and the time for which one is held. A number that changed nothing would be one
     that no step reads, and a number more is given its place here. Two of the three
-    numbers of a drift are read where the eye drifts, as the device of this test has it."""
+    numbers of a drift are read where the eye drifts, and two of the three of its seams
+    where it has some: the device of this test has both."""
     acts_on = {
         "event_rate": (0.9, {"plan"}),
         "strip_rate": ((0.3, 0.5), {"strips"}),
@@ -1610,15 +1623,19 @@ def test_every_number_of_the_motion_of_a_preset_acts_on_what_is_drawn() -> None:
         "drift_um": (0.0, {"plan"}),
         "drift_even": (0.0, {"plan"}),
         "drift_back": (0.0, {"plan"}),
+        "seam_rate": (5.0, {"plan"}),
+        "seam_um": ((4.0, 9.0), {"plan"}),
+        "seam_again": (0.9, {"plan"}),
     }
     assert list(acts_on) == [field.name for field in dataclasses.fields(Motion)]
-    # a device with two volumes and every kind of line, given raises and a drift as well
+    # a device with two volumes and every kind of line, given raises, a drift and seams
     of_device = dataclasses.replace(
         PRESETS["angiovue_6mm_hd"].motion, raise_share=0.2, raise_mean=0.015
     )
     device = with_drift(
         dataclasses.replace(PRESETS["angiovue_6mm_hd"], motion=of_device), 1.5, 0.7, 0.05
     )
+    device = with_seams(device, 2.0, (4.0, 7.0), 0.5)
     of_device = device.motion
 
     def drawn(preset: Preset, seed: int) -> dict[str, list[Any]]:
@@ -1649,10 +1666,11 @@ def test_every_number_of_the_motion_of_a_preset_acts_on_what_is_drawn() -> None:
 def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
     """The randomiser gives a scan its motion and its blinks, and the plan of the scan is
     drawn with them. A plan refuses a motion with which a volume would have more events
-    than B-scans, because what is drawn for one would have no bound. The greatest motion
-    that the randomiser can draw lies far below that on every preset, so no scan that is
-    drawn is refused its plan. That motion is the one of the shape with which the scans
-    of the preset are drawn: the shape that the preset brings, or the randomiser's."""
+    than B-scans, because what is drawn for one would have no bound, and one with more seams
+    than B-scans. The greatest motion that the randomiser can draw lies far below the first
+    on every preset and below the second, so no scan that is drawn is refused its plan. That
+    motion is the one of the shape with which the scans of the preset are drawn: the shape
+    that the preset brings, or the randomiser's."""
     greatest_with = {
         MOTION_SHAPE: GREATEST_AT_THE_SHAPE,
         1.0: (36.0, 37.0),
@@ -1675,8 +1693,8 @@ def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
                 one = motion.plan(device, 7, volume, scan.motion, scan.blinks)
                 assert len(one.bright) == device.b_scans
                 assert bool(one.blink.any()) == (scan.blinks > 0 and volume == 0)
-                drifts = device.motion.drift_um * scan.motion > 0
-                assert bool(one.events) or drifts == one.offset_um.any()
+                walks = max(device.motion.drift_um, device.motion.seam_rate) * scan.motion > 0
+                assert bool(one.events) or walks or not one.offset_um.any()
             rows, columns = motion.strips(device, 7, scan.motion)
             assert rows.shape == columns.shape == (device.a_scans, 2)
         # the scan without motion has a plan in which nothing happens
@@ -3325,8 +3343,13 @@ def test_a_data_set_renders_every_scan_as_the_randomiser_draws_it() -> None:
         assert np.array_equal(found["displacement_um"], as_drawn.record["displacement_um"])
 
 
+@pytest.mark.parametrize(
+    "of_a_scan",
+    [{}, {"speckle_across": 0.4, "sharpness": A_SHARPNESS}],
+    ids=["as it is", "with a speckle across the B-scans and a sharpness"],
+)
 def test_each_step_of_a_scan_asks_a_scene_to_keep_its_own_and_nothing_else(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, of_a_scan: dict[str, Any]
 ) -> None:
     """A run of a data set takes a scan in three steps that ask a scene to keep
     something for the beam of the scan: the acquisition, what the scan could show in
@@ -3339,8 +3362,10 @@ def test_each_step_of_a_scan_asks_a_scene_to_keep_its_own_and_nothing_else(
     is done, which is the size by which a run decides; what the scan could show reads
     those cells and has nothing kept; and the labels have their own maps kept and
     never ask for the cells, so they are made of a scene that has let go as of one
-    that has not."""
-    device = small_pattern("angiovue_6mm_hd")
+    that has not. The speckle, alike between B-scans or not, and the sharpness of a scan
+    are the scan's own: with a device that has both a scene is asked for the same and
+    keeps nothing of either."""
+    device = dataclasses.replace(small_pattern("angiovue_6mm_hd"), **of_a_scan)
     tables = network(
         [
             vessel((0.0, a_row_of_a_scans(device, 30)), 0.0, 6.5, 55.0),
@@ -3374,11 +3399,10 @@ def test_each_step_of_a_scan_asks_a_scene_to_keep_its_own_and_nothing_else(
         of_the_acquisition = [(width, ("cells at the A-scans", volume)) for volume in volumes]
         shot = acquire(made, seed, scan)
         assert asked == of_the_acquisition and device.volumes == 2
-        # all that the scene keeps for beams now: three maps of the A-scans for every
+        # all that the scene keeps for beams then: three maps of the A-scans for every
         # depth cell with lumen and every volume, and the numbers of those cells
-        kept = [
-            array for volume in volumes for array in cells_at_a_scans(made, width, volume)
-        ]
+        of_volumes = [cells_at_a_scans(made, width, volume) for volume in volumes]
+        kept = [array for sampled in of_volumes for array in sampled]
         cells = int(np.count_nonzero(made.occupied))
         by_shape = device.volumes * (3 * 4 * cells * device.a_scans**2 + 8 * cells)
         assert made.cached_nbytes == sum(array.nbytes for array in kept) == by_shape > 0

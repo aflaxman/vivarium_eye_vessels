@@ -61,10 +61,14 @@ def test_default_specification_asks_for_no_field_of_the_capillary_beds() -> None
     option that adds the vessels of a field in depth, with their capillary beds, and
     lists no field, which is the default of the option: what its run writes is what it
     wrote before the package had capillary beds. Whoever lists a field there gets it with
-    side trees."""
+    side trees, and with a deep bed of its own for every eye."""
     configuration = yaml.safe_load(DEFAULT_SPECIFICATION.read_text())["configuration"]
     assert configuration["vessel_network_observer"]["capillary_fields"] == []
-    assert configuration["retinal_vasculature"]["capillaries"] == {"side_trees": 1}
+    assert configuration["retinal_vasculature"]["capillaries"] == {
+        "side_trees": 1,
+        "deep_eyes_differ": 1,
+        "halo": 1.85,
+    }
     defaults = VesselNetworkObserver.CONFIGURATION_DEFAULTS["vessel_network_observer"]
     assert defaults["capillary_fields"] == []
 

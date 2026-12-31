@@ -1587,24 +1587,24 @@ def shown(scene: Scene, shot: Shot, first_cell: int, cells: int) -> dict[str, np
     """What one scan of a scene could show, on a depth axis of ``cells`` cells from
     ``first_cell``: the arrays of a file of a scan, in the frame of the eye.
 
-    ``shown`` is 1 where, in at least one volume of the scan, both of these hold for
-    the A-scan at (row, column). It read flow in that depth cell: the signal of the
-    cell without noise is above 0 and the looks that the A-scan sees there are above 0
+    ``shown`` is 1 where, in at least one volume of the scan, both of these hold for the
+    A-scan at (row, column). It read flow in that depth cell: the signal of the cell without
+    noise is above 0 and the looks that the A-scan sees there are above 0
     (``acquire.cells_at_a_scans`` with the beam and the shifts of the scan,
-    ``acquire.looks_seen`` from the top cell down). And the volume left some of it:
-    the factor by which the acquisition multiplies the flow of that A-scan in that
-    volume is above 0, which it is not where a blink took the B-scan and not where the
-    reflectance of the scan lies a decade or more below the median scan
-    (``compose.flow_factor``, on the reflectance of the record). It is 0 in a cell that
-    the scene does not hold; a cell that the scene holds and the axis does not is not
-    in the array, and :func:`shown_beyond` counts what the scan showed there. A dark
-    line and a shadow that only dim a vessel change nothing, and neither do the noise,
-    the speckle, the tails, the removal, what a slab loses to it and the grey that it
-    leaves there, the display or the slabs. Nor do the gaps of a preset that has them: a
-    gap is what the looks of one scan found, as the speckle is, and a scan with another
-    seed has its gaps elsewhere. ``shift_px`` holds the shift of every A-scan in every
-    volume, whole fine pixels along x and along y, as the record of the shot has it: of
-    its events, its strips and the drift of the eye together.
+    ``acquire.looks_seen`` from the top cell down). And the volume left some of it: the factor
+    by which the acquisition multiplies the flow of that A-scan in that volume is above 0,
+    which it is not where a blink took the B-scan and not where the reflectance of the scan
+    lies a decade or more below the median scan (``compose.flow_factor``, on the reflectance
+    of the record). It is 0 in a cell that the scene does not hold; a cell that the scene
+    holds and the axis does not is not in the array, and :func:`shown_beyond` counts what the
+    scan showed there. A dark line and a shadow that only dim a vessel change nothing, and
+    neither do the noise, the speckle, the tails, the removal, what a slab loses to it and the
+    grey that it leaves there, the display or the slabs. Nor do the gaps of a preset that has
+    them: they are what the looks of one scan found, as the speckle is, and a scan with
+    another seed has them elsewhere. Nor does its ``sharpness``, which spreads the flow of a
+    slab over the places beside it and shows no other cell. ``shift_px`` holds the shift of
+    every A-scan in every volume, whole fine pixels along x and along y, as the record of the
+    shot has it: of its events, its strips, its seams and the drift of the eye together.
 
     It is the instrument's and follows a preset: computed from the cells of the scene
     (level tubes), not from the true tubes, and 1 beside a vessel as far as the beam

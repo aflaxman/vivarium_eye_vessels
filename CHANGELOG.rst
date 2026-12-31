@@ -38,7 +38,7 @@
      times. A single OCT angiogram of the new eyes among four published ones was
      held the least real by 4 of 16 readers, where chance gives 3.2. No human
      grader has judged either
- - Side trees by one rule for every size, three beds in lines between them, twenty-five forms
+ - Side trees by one rule for every size, three beds in lines between them, thirty-six forms
    of the OCTA instrument, and two presets of a PLEX Elite 9000: ``plex_3mm_export`` is set to
    look like the scans that the device saves, ``plex_3mm_matched`` like the pictures in
    articles. ``octa_dataset OUT --eyes 0-9`` makes all of it, with the first of the two
@@ -50,7 +50,10 @@
      readers who were shown a scan with the trace of a blink, which they took for the mark of a
      real one; the three others had every picture right. On twelve other eyes without a blink
      sixteen readers called none of 64 deep pictures of the model real and all of 64 saved
-     scans. Of the superficial slab the first readers called 47
+     scans. That was before every eye had a deep bed with numbers of its own and before the
+     last setting of the camera (both below): with these, on the same eyes, it was 12 of 64
+     and 59 of 64 by sixteen new readers, and in the superficial slab 11 of 32 and 25 of 32 by
+     eight. Of the superficial slab of before the first readers called 47
      of 48 pictures of the model real and 13 of 48 saved scans: they took the one for the
      other. Asked whether the finest vessels look like a spider's web (1) or like tiny arteries
      and veins (7), other readers gave the superficial pictures of the model 5.2 and saved
@@ -169,6 +172,15 @@
      had named in pictures of the version before: stars of equal spokes, and lines of one width
      and one brightness from the dark middle to the corners. The numbers were chosen by
      pictures, and no lumens of a retina were measured for them (``docs/model.md``, 12.15)
+   - **Every eye has a deep bed of its own** (``deep_eyes_differ``, off by default, on in
+     ``octa_dataset`` and in the shipped specification). Thirty numbers of the deep bed (how
+     far apart its feet, its crowns, its ways and its lines lie, how straight they run and how
+     wide they are) take one of two values each, drawn from the key of the eye
+     (``bed_params.DEEP_OF_AN_EYE``); one that is given by hand keeps its value.
+     The description of a network has what was drawn (``side_trees.deep_of_the_eye``). Such
+     fields need a ``halo`` of 1.85 mm, which costs time. ``deep_eyes_differ: 0`` gives the
+     one deep bed of before. ``downhill_across`` and ``downhill_shortest_mm`` are two
+     numbers of the ways that were fixed until now
    - **The lines of the deep bed are ways on which it drains** (``retina/downhill.py``, new).
      From every place of the bed a way runs downhill to the foot of a collecting venule, by the
      crown of that foot. Two ways that meet are one from there on, and a line runs where enough
@@ -258,14 +270,14 @@
      The terminal ring lies on the line at which the vessels arrive and has gaps
      (``ring_lumen`` is new). That line runs a little taut from one vessel to the next
      (``side_tree_rim_taut``) and strays between them, so that the dark middle is no ellipse
-   - **Parameters.** The beds have 452 (575 numbers), 103 of them ``side_tree_*``, 71
+   - **Parameters.** The beds have 455 (578 numbers), 103 of them ``side_tree_*``, 71
      ``line_*``, two of the lumens of the superficial bed in lines, which go up and down from
      place to place (``superficial_patch_*``), 68 of the two deeper beds in lines
      (``middle_*``, ``deep_line_*``, ``deep_edge_*``, ``deep_patch_*``, ``deep_rim_*``,
      ``deep_drain_*``, ``deep_sway_*``, ``deep_held_um``, ``deep_points_*``,
-     ``deep_crowns_*``), 16 ``downhill_*``, 24 ``crown_*`` and ``pathway_lumen``, the layers
-     79, and a model specification can set 699. ``tissue.STREAMS`` has 60 uses, twenty-three of
-     them of side trees, crowns and lines (52040 to 52064); 52020 to 52024, 52041 and 52057 are
+     ``deep_crowns_*``), 18 ``downhill_*``, ``deep_eyes_differ``, 24 ``crown_*`` and ``pathway_lumen``, the layers
+     79, and a model specification can set 702. ``tissue.STREAMS`` has 61 uses, twenty-four of
+     them of side trees, crowns and lines (52040 to 52065); 52020 to 52024, 52041 and 52057 are
      not given out again. What the numbers of a rule may be one by one stands in a table
      (``retina/doors.py``). A field with side trees refuses ``stems`` 0, a ``tree_piece`` above
      0.017 mm, a ``halo`` below ``side_tree_farthest``, below what a crown reads (three times
@@ -380,23 +392,29 @@
      of the real one (242 and 545 um in the two slabs for 233 and 528) and the net of the
      capillaries is as open; its display is harder than that of these scans, with twice as
      many black pixels
-   - **The preset** ``plex_3mm_export``, the eighth, is ``plex_3mm_matched`` with the numbers
-     of its look fitted on scans as the device saves them, where that one was set by pictures
-     as articles print them. A first fit went by the medians of 79 scans
+   - **The preset** ``plex_3mm_export``, the eighth, is ``plex_3mm_matched`` with the
+     numbers of its look fitted on scans as the device saves them, where that one was set by
+     pictures as articles print them. A first fit went by the medians of 79 scans
      (``docs/validation.md``, 7.11). A second read 73 of these scans themselves and set 31
-     numbers of the camera together by 231 measures of the two slabs, on eight eyes with side
-     trees (7.12 there). Five rules came with it that the other has off: a faint copy of the
-     vessels above in the deep slab, a speckle that evens out over wide vessels, a local
-     background of what lies above plain noise, the offset of a row read about every place of
-     it, and a gain that moves the white of the display alone (``display.gain_rule``). Nine
-     rules of the other are off, a look follows a Weibull law, and the two single slabs meet 23
-     um above the place of the published rule. The preset brings ``signal_sd``, ``speckle_sd``,
-     ``background_sd`` and ``black_shift_sd`` to the randomiser. With them its scans lie 0.75
-     times as far apart as those 73 in the deep slab and 0.84 times in the superficial one, in
-     the median of the measures. ``octa_dataset`` takes it where it is not told otherwise, and
-     ``--presets plex_3mm_matched`` gives the look of print. ``EVIDENCE`` has 110 entries for
-     it and 717 in all, ``NOT_CLAIMED`` 30 lines. What is near the scans and what is not, on
-     the eyes of the fits and on others, stands in 7.11 and 7.12
+     numbers of the camera together by 231 measures of the two slabs, on eight eyes with
+     side trees (7.12 there). Five rules came with it that the other has off: a faint copy
+     of the vessels above in the deep slab, a speckle that evens out over wide vessels, a
+     local background of what lies above plain noise, the offset of a row read about every
+     place of it, and a gain that moves the white of the display alone
+     (``display.gain_rule``). Eight rules of the other are off, a look follows a Weibull
+     law, and the two single slabs meet 23 um above the place of the published rule. A last
+     setting, of 39 numbers by single readings of the same scans, put on eleven rules that
+     no other preset has: seams between B-scans, an offset of a row as a factor, a shoulder
+     of the display, a sharpness that changes over a scan, a blur and a speckle that differ
+     along and across the rows, and what the removal of projections takes and leaves
+     (``docs/model.md``, 13.3). The preset brings ``signal_sd``, ``speckle_sd``,
+     ``background_sd`` and ``black_shift_sd`` to the randomiser. With them its scans lay,
+     before that setting, 0.75 times as far apart as those 73 in the deep slab and 0.84
+     times in the superficial one, in the median of the measures. ``octa_dataset`` takes it
+     where it is not told otherwise, and ``--presets plex_3mm_matched`` gives the look of
+     print. ``EVIDENCE`` has 128 entries for it and 735 in all, ``NOT_CLAIMED`` 30 lines.
+     What is near the scans and what is not, on the eyes of the fits and on others, stands
+     in 7.11 and 7.12
    - **Mended in such a field**: a line stands on the wall at which it was
      cut, and what goes on from an end or ties a line is laid only where it
      crosses no piece that stands. The zone beside an artery that a grown
@@ -483,7 +501,7 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 6257 tests, 2476 of them of the instrument and its measures.
+   - **Tests and documents.** 6486 tests, 2693 of them of the instrument and its measures.
      ``tests/test_retina_side_trees.py`` is written anew, ``tests/test_retina_lines.py``,
      ``tests/test_retina_crowns.py``, ``tests/test_retina_downhill.py``,
      ``tests/test_octa_forms.py`` and ``tests/test_octa_uneven.py`` are new, and the pin of the

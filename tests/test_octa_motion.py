@@ -1,23 +1,27 @@
 """Motion in a scan of the OCTA instrument: the plan of a volume, the strips of the merged
 picture, the shift of every A-scan, the reach of a displacement and the bright lines.
 
-All of it is arrays, and none of these tests makes a picture. They hold the plan in
-four ways. The rule by which a plan is drawn is written out here a second time
-(``plan_by_the_rule``, ``strips_by_the_rule``), from generators that the test seeds
-itself, and the module has to give that plan. Every generator that the module makes is
-watched: which stream and key it has, and how many numbers each call takes. With
-planted numbers in place of a generator every part of an event, of a raise, of a blink
-and of a strip is held against the value that the rule gives by hand, at the ends of
-its range as well. And the plan of one seed is held as it is (``THE_PLAN_OF_THE_SEED``):
-a change that is not meant to alter the scans of the seeds must leave it.
+All of it is arrays, and one test alone makes pictures: of a line that breaks at a seam.
+The tests hold the plan in four ways. The rule by which a plan is drawn is written out
+here a second time (``plan_by_the_rule``, ``strips_by_the_rule``), from generators that
+the test seeds itself, and the module has to give that plan. Every generator that the
+module makes is watched: which stream and key it has, and how many numbers each call
+takes. With planted numbers in place of a generator every part of an event, of a raise,
+of a blink, of a strip and of a seam is held against the value that the rule gives by
+hand, at the ends of its range as well. And the plan of one seed is held as it is
+(``THE_PLAN_OF_THE_SEED``): a change that is not meant to alter the scans of the seeds
+must leave it.
 
 What a seed means is held over many seeds: the events of a scan with less motion are
 the first events of the same scan with more, on the same B-scans, with steps that are
 smaller by the ratio; the B-scans that are raised with less motion are raised with
 more, by as much; a blink moves no event and the strips of one axis move none of the
-other. The drift of the eye is held on presets that the tests give one: its walk is
-written out B-scan by B-scan, with a Gaussian of the tests' own, and the events, the
-raises and the blinks of a seed are the same with it and without.
+other. The drift of the eye and its seams are held on presets that the tests give them:
+the walk of either is written out B-scan by B-scan, that of a drift with a Gaussian of the
+tests' own; the events, the raises and the blinks of a seed are the same with them and
+without, and its drift is the same with seams and without. What a seam does to a scan is
+held as well: the picture and the label of a line that runs across the B-scans break
+where the walk of the seams breaks it.
 
 A displacement has one convention, and the tests read a map of the fine grid by it
 themselves (``read_through``): an A-scan that is displaced by (dx, dy), in um in the
@@ -52,11 +56,22 @@ from typing import Any
 
 import numpy as np
 import pytest
-from octa_helpers import walk_of_a_drift, with_drift
+from octa_helpers import (
+    FLAT,
+    PATTERN,
+    network,
+    vessel,
+    walk_of_a_drift,
+    walk_of_the_seams,
+    with_drift,
+    with_seams,
+)
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
+from scipy import ndimage
 from scipy.special import gammaincinv
 
 from vivarium_eye_vessels.octa import acquire, motion
+from vivarium_eye_vessels.octa.labels import labels
 from vivarium_eye_vessels.octa.motion import (
     Plan,
     plan,
@@ -67,9 +82,9 @@ from vivarium_eye_vessels.octa.motion import (
     strips_drawn,
     texture,
 )
-from vivarium_eye_vessels.octa.presets import PRESETS, Preset
+from vivarium_eye_vessels.octa.presets import PRESETS, Preset, preset
 from vivarium_eye_vessels.octa.randomise import QUIET, STREAMS, checked_seed, parameters
-from vivarium_eye_vessels.octa.scene import Cell, Grid
+from vivarium_eye_vessels.octa.scene import Cell, Grid, build_scene
 
 NAMES = list(PRESETS)
 A3 = PRESETS["angiovue_3mm"]
@@ -78,6 +93,10 @@ T3 = PRESETS["triton_3mm"]
 T6 = PRESETS["triton_6mm"]
 P3 = PRESETS["plex_3mm"]
 P6 = PRESETS["plex_6mm"]
+
+# A preset without lines and raises, here without events as well: nothing displaces a B-scan
+# but what a test gives it.
+CALM = dataclasses.replace(P3, motion=dataclasses.replace(P3.motion, event_rate=0.0))
 
 # The streams of random numbers that a plan, the strips and the texture are drawn from.
 STREAM_NUMBERS = {"plan": 7001, "strips": 7002, "texture": 7006}
@@ -188,6 +207,18 @@ THE_DRIFT_OF_THE_SEED = (
     (5.202046683190101, -5.6076692973208875),
     (14.712645081160296, 11.448512444576387),
 )
+# The B-scans of the same volume before which the eye makes a step of its own, with a mean of
+# 3 seams of 3 um along x and 9 um along y, half of them with another behind them, and a
+# fiftieth taken back; and how far these seams displace the first B-scan, the last and some of
+# those between them, um along x and along y.
+THE_SEAMS_OF_THE_SEED = (50, 51, 138, 139, 224, 225, 281, 282, 294, 326, 327)
+THE_WALK_OF_THE_SEAMS = {
+    0: (-1.4875821048840756, -6.717025766395503),
+    50: (0.6445588642584903, 14.957673940291015),
+    51: (3.9148472071714684, 22.163243090140128),
+    281: (-1.7953344018518351, -15.337879614321878),
+    399: (-1.2266227672972678, -1.6069515027078536),
+}
 THE_TEXTURE_OF_THE_SEED = (
     1.4166838911201087,
     0.7929338283744806,
@@ -264,11 +295,23 @@ def drift_by_the_rule(device: Preset, seed: int, volume: int, amount: float) -> 
     return walk_of_a_drift(seed, volume, lines, step_um, of.drift_even, of.drift_back)
 
 
+def seams_by_the_rule(device: Preset, seed: int, volume: int, amount: float) -> np.ndarray:
+    """How far the seams displace every B-scan of a volume: the walk that the helpers write
+    out, with the numbers of the preset. The motion of the scan is a factor on the share of
+    the B-scans at which a seam begins and on the steps."""
+    of, lines = device.motion, b_scans_of(device, volume)
+    if of.seam_rate == 0:
+        return np.zeros((lines, 2))
+    share, um = of.seam_rate * amount / lines, tuple(sd * amount for sd in of.seam_um)
+    return walk_of_the_seams(seed, volume, lines, share, of.seam_again, um, of.drift_back)
+
+
 def plan_by_the_rule(
     device: Preset, seed: int, volume: int, amount: float, blinks: int
 ) -> dict[str, Any]:
     """The plan of a volume by the rule, written out: the events from one generator, the
-    raises from a second, the blinks from a third and the drift from a fourth."""
+    raises from a second, the blinks from a third, the drift from a fourth and the seams from
+    a fifth."""
     of = device.motion
     lines = b_scans_of(device, volume)
     rng = generator_of(seed, "plan", volume, 0)
@@ -305,8 +348,9 @@ def plan_by_the_rule(
             count = least + math.floor(length * (most - least + 1))
             blink[first : first + count] = True
             bands.append((first, count))
+    drift = drift_by_the_rule(device, seed, volume, amount)
     return {
-        "offset_um": offset + drift_by_the_rule(device, seed, volume, amount),
+        "offset_um": offset + drift + seams_by_the_rule(device, seed, volume, amount),
         "bright": bright,
         "gain": gain,
         "rise": raised,
@@ -370,6 +414,17 @@ def events_of(device: Preset, seeds: Sequence[int], amount: float) -> list[dict[
     return [event for seed in seeds for event in plan(device, seed, 0, amount, 0).events]
 
 
+def steps_of_the_seams(walk: np.ndarray, back: float = 0.0) -> np.ndarray:
+    """The step of the eye at every B-scan of a volume that a few seams alone displace by
+    ``walk``, um along x and along y, and 0 where it makes none: what a B-scan has more than
+    the one before it leaves it. The mean that was taken off the walk adds one and the same
+    number to each of these, which is that of the B-scans without a seam."""
+    steps = np.zeros(walk.shape)
+    steps[1:] = walk[1:] - (1.0 - back) * walk[:-1]
+    steps[1:] -= np.median(steps[1:], axis=0)
+    return np.where(np.abs(steps) < 1e-9, 0.0, steps)
+
+
 def standard_error(share: float, count: int) -> float:
     """Of the share of ``count`` things that have what a thing has with a probability."""
     return math.sqrt(share * (1 - share) / count)
@@ -424,10 +479,11 @@ def watched(monkeypatch: pytest.MonkeyPatch) -> Made:
 
 
 class Planted:
-    """Stands in for a generator and hands out, call by call, the uniform numbers that a
-    test planted: one number for a call without a size, and for a call with a size one
-    number or one row for all of it, or the whole array. When the planted numbers are
-    used up it gives the greatest uniform number, which is below no probability."""
+    """Stands in for a generator and hands out, call by call, the numbers that a test
+    planted, uniform or normal as the call asks: one number for a call without a size, and
+    for a call with a size one number or one row for all of it, or the whole array. When the
+    planted numbers are used up it gives the greatest uniform number, which is below no
+    probability."""
 
     def __init__(self, numbers: Sequence[Any]) -> None:
         self.left = list(numbers)
@@ -441,15 +497,19 @@ class Planted:
             return float(numbers)
         return np.broadcast_to(np.asarray(numbers, dtype=float), np.empty(size).shape).copy()
 
+    def standard_normal(self, size: Any = None) -> Any:
+        assert self.left, "no numbers are planted for a call of normal ones"
+        return self.random(size)
+
 
 Planting = Callable[[dict[tuple[str, tuple[int, ...]], Sequence[Any]]], dict[Any, Planted]]
 
 
 @pytest.fixture
 def plant(monkeypatch: pytest.MonkeyPatch) -> Planting:
-    """Plants the uniform numbers of the generators that the module makes next, by stream
-    and key: ``plant({("plan", (0, 0)): [count, event, event]})``. What it returns holds
-    the generators that were made since."""
+    """Plants the numbers of the generators that the module makes next, by stream and key:
+    ``plant({("plan", (0, 0)): [count, event, event]})``. What it returns holds the
+    generators that were made since."""
 
     def planting(
         numbers: dict[tuple[str, tuple[int, ...]], Sequence[Any]],
@@ -529,7 +589,7 @@ def test_the_arrays_of_a_plan_are_what_its_events_and_its_blinks_say() -> None:
     """With much motion events meet on a B-scan. Where they do, their steps add, the
     stronger bright line stands and the gains of the dark lines multiply; and that is
     all that the arrays of a plan hold, but for the raises, of a preset without a
-    drift."""
+    drift and without seams."""
     met = 0
     for device in (A6, T3, T6):
         for seed in range(30):
@@ -588,6 +648,13 @@ def test_the_plan_of_a_seed_is_the_plan_it_was() -> None:
     drifting = plan(with_drift(A6, 2.0, 0.8, 0.02), 70, 1, 1.0, 0)
     drift = drifting.offset_um - plan(A6, 70, 1, 1.0, 0).offset_um
     np.testing.assert_allclose(drift[[0, 1, 2, -1]], THE_DRIFT_OF_THE_SEED, atol=1e-10)
+
+    device = with_seams(with_drift(A6, 0.0, 0.0, 0.02), 3.0, (3.0, 9.0), 0.5)
+    seams = plan(device, 70, 1, 1.0, 0).offset_um - plan(A6, 70, 1, 1.0, 0).offset_um
+    places, expected = zip(*THE_WALK_OF_THE_SEAMS.items())
+    np.testing.assert_allclose(seams[list(places)], expected, atol=1e-10)
+    at = np.flatnonzero(steps_of_the_seams(seams, 0.02).any(axis=1))
+    assert tuple(at.tolist()) == THE_SEAMS_OF_THE_SEED
 
 
 def test_what_was_drawn_is_listed_in_plain_values() -> None:
@@ -914,6 +981,270 @@ def test_a_drift_that_no_scan_can_have_is_refused_by_its_name() -> None:
 
 
 # ----------------------------------------------------------------------------
+# the seams of a volume
+# ----------------------------------------------------------------------------
+# The mean number of B-scans of a volume at which a seam begins, the standard deviations of
+# its step along x and along y, um, and the share of them after which the next B-scan has one
+# as well; the share that a B-scan is brought back by; and the step of a drift beside the
+# seams, um, with the B-scans over which it is evened. The step of 112.5 um is the longest
+# that an A-scan of the preset may be displaced by.
+SEAMS = [
+    (12.0, (3.0, 9.0), 0.5, 0.0, (0.0, 0.0)),
+    (3.0, (20.0, 0.0), 0.0, 0.02, (0.0, 0.0)),
+    (100.0, (0.5, 14.0), 1.0, 0.3, (2.0, 0.5)),
+    (1.0, (60.0, 112.5), 0.9, 1.0, (0.7, 6.0)),
+]
+
+
+@pytest.mark.parametrize("rate, um, again, back, drift", SEAMS)
+def test_the_seams_are_the_walk_that_the_rule_gives_and_move_nothing_else(
+    rate: float,
+    um: tuple[float, float],
+    again: float,
+    back: float,
+    drift: tuple[float, float],
+) -> None:
+    """At a seam the eye makes a step of its own, and the B-scans from there on lie aside by
+    it, less what is taken back. The walk is that of the rule, in both volumes and at every
+    motion of the scan, and its mean over a volume is nothing. The events, the raises and the
+    blinks of a seed stay what they are without seams: no B-scan has a line for a seam, and no
+    list of the plan names one. The drift of the seed stays what it is as well: a B-scan lies
+    aside by the sum of what the events displace, of the drift and of the seams."""
+    drifting = with_drift(T6, *drift, back)
+    device = with_seams(drifting, rate, um, again)
+    seams_alone = with_seams(with_drift(T6, 0.0, 0.0, back), rate, um, again)
+    moved = 0
+    for seed in (0, 3, 2**64 + 5):
+        for volume in (0, 1):
+            for amount, blinks in ((1.0, 0), (0.25, 2), (3.0, 1)):
+                one = plan(device, seed, volume, amount, blinks)
+                expected = plan_by_the_rule(device, seed, volume, amount, blinks)
+                assert_the_plan_of_the_rule(one, expected, (seed, volume, amount))
+                without = plan(drifting, seed, volume, amount, blinks)
+                assert one.events == without.events and one.blinks == without.blinks
+                for name in ("bright", "gain", "rise", "blink"):
+                    assert np.array_equal(getattr(one, name), getattr(without, name))
+                seams = one.offset_um - without.offset_um
+                assert np.abs(seams.mean(axis=0)).max() < 1e-9
+                moved += bool(seams.any())
+                by_the_seams = plan(seams_alone, seed, volume, amount, blinks).offset_um
+                by_the_events = plan(T6, seed, volume, amount, blinks).offset_um
+                np.testing.assert_allclose(seams, by_the_seams - by_the_events, atol=1e-9)
+    # of these 18 volumes those that have a seam
+    assert moved >= 6
+
+
+def test_how_many_seams_a_volume_has_and_how_far_the_eye_steps_there() -> None:
+    """With p the share of the B-scans at which a seam begins, the rate of the preset times
+    the motion of the scan over the B-scans, and a the share of these after which the next one
+    has a seam as well, 1 - (1 - p) (1 - p a) of the B-scans behind the first have one. Held
+    over 200 scans within three standard errors: that number, places that lie all over the
+    volume, and steps along x and along y that are normal numbers with the standard deviations
+    of the preset times the motion, and that know nothing of each other. Where every seam has
+    another behind it none stands alone, and where none has nearly all do."""
+    lines, rate, um = P3.b_scans, 12.0, (3.0, 9.0)
+    for again in (0.0, 0.5, 1.0):
+        for amount in (1.0, 0.5):
+            device = with_seams(CALM, rate, um, again)
+            steps = np.stack(
+                [
+                    steps_of_the_seams(plan(device, seed, 0, amount, 0).offset_um)
+                    for seed in range(SEEDS)
+                ]
+            )
+            seam = steps.any(axis=2)
+            per_volume, note = seam.sum(axis=1), (again, amount)
+            share = rate * amount / lines
+            expected = (lines - 1) * (1 - (1 - share) * (1 - share * again))
+            error = per_volume.std() / math.sqrt(SEEDS)
+            assert abs(per_volume.mean() - expected) < 3 * error < 0.12 * expected, note
+
+            taken, count = steps[seam], int(seam.sum())
+            sd = amount * np.array(um)
+            assert (np.abs(taken.std(axis=0) / sd - 1) < 3 / math.sqrt(2 * count)).all(), note
+            assert (np.abs(taken.mean(axis=0) / sd) < 3 / math.sqrt(count)).all(), note
+            for sds in (1.0, 2.0):
+                within = math.erf(sds / math.sqrt(2))
+                found = (np.abs(taken) < sds * sd).mean(axis=0)
+                assert (
+                    np.abs(found - within) < 3 * standard_error(within, count)
+                ).all(), note
+            assert abs(np.corrcoef(taken.T)[0, 1]) < 3 / math.sqrt(count), note
+            places = np.nonzero(seam)[1]
+            assert places.min() < 0.05 * lines and places.max() > 0.95 * lines
+            assert abs(places.mean() - lines / 2) < 3 * lines / math.sqrt(12 * count), note
+
+            alone = seam[:, 1:-1] & ~seam[:, :-2] & ~seam[:, 2:]
+            # one at the second B-scan can follow the first, at which no step is seen
+            if again == 1.0:
+                assert not alone[:, 1:].any()
+            if again == 0.0:
+                assert alone.sum() > 0.85 * count
+
+
+def test_the_seams_of_a_smaller_motion_are_among_those_of_a_larger_one() -> None:
+    """The motion of a scan is a factor on two things: on the share of the B-scans at which a
+    seam begins, and on the steps. So a B-scan that has a seam at half the motion has one at
+    the whole as well, with twice the step, and the whole has seams that the half has not. The
+    walk with half the motion is therefore not half the walk with the whole, as that of a
+    drift is: it is one of fewer steps that are half as long. Without motion there is none."""
+    device = with_seams(CALM, 20.0, (3.0, 9.0), 0.5)
+    for seed in range(40):
+        for volume in (0, 1):
+            half, whole, more = (
+                steps_of_the_seams(plan(device, seed, volume, amount, 0).offset_um)
+                for amount in (0.5, 1.0, 3.0)
+            )
+            for smaller, larger, ratio in ((half, whole, 0.5), (whole, more, 1 / 3)):
+                kept, of_larger = smaller.any(axis=1), larger.any(axis=1)
+                assert not (kept & ~of_larger).any(), (seed, volume)
+                np.testing.assert_allclose(smaller[kept], ratio * larger[kept], atol=1e-9)
+                assert 0 < kept.sum() < of_larger.sum(), (seed, volume)
+        assert not plan(device, seed, 0, 0.0, 0).offset_um.any()
+
+
+def test_seams_that_no_scan_can_have_are_refused_by_their_names() -> None:
+    """The record of a preset takes no rate and no step below 0, no share outside 0 to 1 and
+    no rate without a step, and no plan is drawn for a record into which such a number was
+    written past that check, whether or not the scan has motion. Three things hang on the
+    pattern and are refused where a plan is drawn: a preset whose steps are longer along either
+    axis than its A-scans may be displaced, one with more seams in a volume than B-scans, and a
+    scan with so much motion that a step is longer along either axis than the field is wide.
+    What lies at a bound is taken, and what lies beyond it is not. A scan with more motion than
+    gives a seam at every B-scan has one at every B-scan."""
+    below_0, above_1 = math.nextafter(0.0, -1.0), math.nextafter(1.0, 2.0)
+    for name, value, takes in (
+        ("seam_rate", below_0, "a number of 0 or more"),
+        ("seam_rate", math.inf, "a finite number"),
+        ("seam_um", (below_0, 3.0), "a number of 0 or more"),
+        ("seam_um", (3.0, below_0), "a number of 0 or more"),
+        ("seam_again", below_0, "a number from 0 to 1"),
+        ("seam_again", above_1, "a number from 0 to 1"),
+    ):
+        with pytest.raises(ValueError, match=f"Field '{name}' of a Motion takes {takes}"):
+            dataclasses.replace(CALM.motion, **{name: value})
+        if value == math.inf:
+            continue
+        device = with_seams(CALM, 1.0, (3.0, 9.0), 0.5)
+        object.__setattr__(device.motion, name, value)
+        for amount in (1.0, 0.0):
+            with pytest.raises(
+                ValueError, match=f"Field 'motion.{name}' of the preset .* is "
+            ):
+                plan(device, 1, 0, amount, 0)
+    assert not plan(with_seams(CALM, 0.0, (3.0, 9.0), 1.0), 1, 0, 1.0, 0).offset_um.any()
+    with pytest.raises(
+        ValueError, match="'seam_um' of a Motion takes a step above 0 .*seam_ra"
+    ):
+        with_seams(CALM, 12.0, (0.0, 0.0), 1.0)
+    for um in ((3.0, 0.0), (0.0, 9.0)):
+        aside = plan(with_seams(CALM, 12.0, um, 1.0), 1, 0, 1.0, 0).offset_um.any(axis=0)
+        assert tuple(aside) == (um[0] > 0, um[1] > 0)
+    for again in (0.0, 1.0):
+        assert plan(with_seams(CALM, 12.0, (3.0, 9.0), again), 1, 0, 1.0, 0).offset_um.any()
+
+    # 24 fine pixels are the most that an A-scan is displaced: 60 um on this pattern
+    assert 24 * 1000 * P3.field_mm / P3.a_scans / FINE_PER_A_SCAN == 60.0
+    beyond = math.nextafter(60.0, 61.0)
+    for amount in (0.0, 1.0):
+        for um in ((beyond, 0.0), (0.0, beyond)):
+            with pytest.raises(
+                ValueError, match="'motion.seam_um' .* two steps of 0 to 60 um"
+            ):
+                plan(with_seams(CALM, 12.0, um), 1, 0, amount, 0)
+    # and the field is 3 mm wide, fifty times that
+    for um in ((60.0, 0.0), (0.0, 60.0)):
+        device = with_seams(CALM, 1.0, um)
+        assert plan(device, 1, 0, 50.0, 0).offset_um.any()
+        for more in (math.nextafter(50.0, 51.0), 299.0):
+            with pytest.raises(
+                ValueError, match=r"step by .* um .*'plex_3mm'.*\(motion.seam_um x motion\)"
+            ):
+                plan(device, 1, 0, more, 0)
+
+    # a seam at every B-scan is the most, by the B-scans of the volume, whatever the motion
+    device = dataclasses.replace(with_seams(CALM, 150.0, (3.0, 9.0)), a_scans=400)
+    for volume, lines, least in ((0, 300, 2.0), (1, 400, 2.7)):
+        for amount in (least, 40.0):
+            every = np.diff(plan(device, 1, volume, amount, 0).offset_um, axis=0)
+            assert every.shape == (lines - 1, 2) and (np.abs(every) > 1e-9).all()
+    fewer = np.diff(plan(device, 1, 1, 2.0, 0).offset_um, axis=0)
+    assert 0 < (np.abs(fewer) < 1e-9).all(axis=1).sum() < 399
+    # and no preset has more than one a B-scan
+    assert plan(with_seams(CALM, 300.0, (3.0, 9.0)), 1, 0, 1.0, 0).offset_um.any()
+    beyond = with_seams(CALM, math.nextafter(300.0, 301.0), (3.0, 9.0))
+    for amount in (1.0, 0.0):
+        with pytest.raises(ValueError, match="'motion.seam_rate' .* 0 to 300 seams"):
+            plan(beyond, 1, 0, amount, 0)
+
+
+# The angle of a vessel, the pixels of a picture a side, and in how many parts the line is in
+# the scans of some seeds, which have one seam or two.
+@pytest.mark.parametrize(
+    "degrees, pixels, parts",
+    [
+        (90.0, 100, {0: 2, 7: 1, 17: 2, 21: 3}),
+        (60.0, 100, {0: 2, 7: 2, 17: 1, 21: 3}),
+        (90.0, 300, {0: 2, 21: 3}),
+    ],
+)
+def test_a_line_across_the_b_scans_breaks_at_a_seam_and_its_label_breaks_with_it(
+    degrees: float, pixels: int, parts: dict[int, int]
+) -> None:
+    """Scans without noise of one capillary that runs across the B-scans, upright in the
+    picture or leaning, of a preset without a blur beyond that of its beam. Every row of a
+    picture shows the vessel where the walk of the seams has laid the row, to a fiftieth of an
+    A-scan: beside its place by the displacement along x, and by that along y as far as the
+    vessel leans. So its line goes on from row to row, and at a seam it jumps by the step of
+    the eye. The label of the centre lines lies on the line of the picture in every row and
+    breaks where that does, with one pixel to an A-scan as with three: it has one part more
+    for every seam at which the line jumps by two A-scans or more. No line of the scan is
+    bright or dark for it, and no list of the record names it: a seam is in the displacement
+    of the B-scans."""
+    device = preset("plex_3mm", **{**PATTERN, "export_pixels": pixels}, smooth_px=0.0)
+    calm = dataclasses.replace(device.motion, event_rate=0.0)
+    device = with_seams(dataclasses.replace(device, motion=calm), 2.0, (30.0, 40.0))
+    made = build_scene(*network([vessel((0.003, 0.0), degrees, 6.5, 50.0)]), FLAT, device)
+    leans, eight = 1.0 / math.tan(math.radians(degrees)), np.ones((3, 3), dtype=int)
+    # the rows of a picture of 1000 um, in B-scans 10 um apart, and those amid their B-scans
+    row, per, um = np.arange(pixels), pixels // 100, 1000.0 / pixels
+    amid = row[per // 2 :: per]
+    for seed, amount in (*((seed, 1.0) for seed in parts), (21, 0.0)):
+        walk = walk_of_the_seams(seed, 0, 100, 0.02 * amount, 0.0, (30.0, 40.0))
+        assert walk.any() == (amount > 0)
+        # an A-scan is displaced by fine pixels of 2.5 um, by 24 of them at the most
+        moved = 2.5 * np.rint(walk / 2.5)
+        assert np.abs(moved).max() <= 60.0
+        along_x, along_y = moved[row // per].T
+        read_from = 500.0 - um * (row + 0.5) + along_y
+        column = (500.0 + 3.0 + leans * read_from - along_x) / um - 0.5
+        jumps = np.abs(np.diff(column))
+        breaks = jumps > 2.1 * per
+        assert (jumps[~breaks] < 0.9).all()
+
+        scan = dataclasses.replace(QUIET, motion=amount)
+        shot = acquire.acquire(made, seed, scan, ["superficial"])
+        picture = shot.linear["superficial"].astype(float)[amid]
+        middle = (picture * row).sum(axis=1) / picture.sum(axis=1)
+        np.testing.assert_allclose(middle, column[amid], atol=0.02 * per)
+
+        found = labels(made, shot, ["superficial"], policies=False)
+        line = found["centreline_superficial"] > 0
+        rows, columns = np.nonzero(line)
+        # the thinning of a line can take its last pixel, where it ends and where it breaks
+        ends = {0, pixels - 1, *np.flatnonzero(breaks), *(1 + np.flatnonzero(breaks))}
+        assert set(np.flatnonzero(~line.any(axis=1))) <= ends
+        assert np.abs(columns - column[rows]).max() < 0.8
+        expected = parts[seed] if amount else 1
+        assert ndimage.label(line, eight)[1] == 1 + breaks.sum() == expected, seed
+
+        of_volume = shot.record["volumes"][0]
+        np.testing.assert_allclose(of_volume["offset_um"], walk, atol=1e-10)
+        assert not (of_volume["events"] or of_volume["blinks"] or shot.record["strips"])
+        assert not found["bright_lines"].any() and (found["dark_lines"] == 1.0).all()
+
+
+# ----------------------------------------------------------------------------
 # the order and the count of the draws
 # ----------------------------------------------------------------------------
 def test_every_part_of_a_plan_has_a_generator_of_its_own(watched: Made) -> None:
@@ -968,6 +1299,31 @@ def test_a_drift_has_a_generator_of_its_own(watched: Made) -> None:
     plan(A3, 5, 0, 1.0, 0)
     plan(with_drift(A3, 2.0), 5, 0, 0.0, 0)
     assert [key for _, key, _ in watched] == [(0, 0), (0, 1), (0, 0), (0, 1)]
+
+
+def test_the_seams_have_a_generator_of_their_own(watched: Made) -> None:
+    """The seams of a volume take two uniform numbers for every B-scan by one call of a
+    generator that no other part has, and two normal numbers for every B-scan by a second,
+    whatever the numbers of the seams and the motion of the scan are. A preset without seams
+    makes none, and neither does a scan without motion."""
+    device = with_drift(dataclasses.replace(A3, a_scans=96, b_scans=64), 1.0)
+    for volume, lines, amount, numbers in (
+        (0, 64, 1.0, (0.1, (3.0, 9.0))),
+        (1, 96, 0.1, (60.0, (0.0, 1.0), 1.0)),
+    ):
+        del watched[:]
+        plan(with_seams(device, *numbers), 5, volume, amount, 0)
+        assert [(stream, key) for stream, key, _ in watched] == [
+            ("plan", (volume, 0)),
+            ("plan", (volume, 1)),
+            ("plan", (volume, 3)),
+            ("plan", (volume, 4)),
+        ]
+        assert watched[3][2].calls == [("uniform", (lines, 2)), ("normal", (lines, 2))]
+    del watched[:]
+    plan(with_seams(device, 0.0, (3.0, 9.0), 0.5), 5, 0, 1.0, 0)
+    plan(with_seams(device, 9.0, (3.0, 9.0), 0.5), 5, 0, 0.0, 0)
+    assert [key for _, key, _ in watched] == [(0, 0), (0, 1), (0, 3), (0, 0), (0, 1)]
 
 
 def test_the_strips_of_each_axis_and_the_texture_have_generators_of_their_own(
@@ -1339,6 +1695,44 @@ def test_planted_strips(plant: Planting) -> None:
         {"axis": 0, "line": 2, "step_um": (offset_um, 0.0), "hold": longer},
         {"axis": 1, "line": 301, "step_um": (0.0, -0.5 * offset_um), "hold": most},
     )
+
+
+def test_planted_seams(plant: Planting) -> None:
+    """A seam begins at a B-scan whose first number is below the share of the B-scans at which
+    one does, and the B-scan after such a one has a seam as well where its own second number
+    is below the share ``seam_again``, but not the one after that. The step there is the two
+    normal numbers of the B-scan times the steps of the preset and the motion of the scan. It
+    is whole at its own B-scan, and from each to the next the share ``drift_back`` of it is
+    taken away; the steps of all seams add. The first B-scan has none before it to step from.
+    And the mean of the volume is taken off."""
+    lines, last = P3.b_scans, P3.b_scans - 1
+    normals = np.random.default_rng(1).standard_normal((lines, 2))
+    since = np.arange(lines)[:, None] - np.arange(lines)
+    for amount, back in ((1.0, 0.0), (1.0, 0.1), (0.5, 0.1), (0.5, 1.0)):
+        share, again = 12.0 * amount / lines, 0.5
+        uniform = np.full((lines, 2), GREATEST)
+        # one at the first B-scan, which moves nothing, and one after it
+        uniform[0, 0] = uniform[1, 1] = 0.0
+        # at either side of both shares, and after a B-scan at which none begins
+        uniform[50, 0], uniform[51, 1] = math.nextafter(share, 0), math.nextafter(again, 0)
+        uniform[52, 1] = 0.0
+        uniform[100, 0], uniform[101, 1] = share, 0.0
+        uniform[200, 0], uniform[201, 1] = 0.0, again
+        # two that begin one after the other, with one more behind the second, and the last
+        uniform[[250, 251, last], 0] = uniform[[251, 252], 1] = 0.0
+        seams = [1, 50, 51, 200, 250, 251, 252, last]
+
+        steps = np.zeros((lines, 2))
+        steps[seams] = amount * np.array([3.0, 9.0]) * normals[seams]
+        left = np.where(since >= 0, (1.0 - back) ** np.maximum(since, 0), 0.0)
+        by_hand = left @ steps
+
+        device = with_seams(with_drift(CALM, 0.0, 0.0, back), 12.0, (3.0, 9.0), again)
+        made = plant({("plan", (0, 4)): [uniform, normals]})
+        one = plan(device, 1, 0, amount, 0)
+        assert made["plan", (0, 4)].sizes == [(lines, 2), (lines, 2)]
+        np.testing.assert_allclose(one.offset_um, by_hand - by_hand.mean(axis=0), atol=1e-9)
+        assert one.events == () and not one.bright.any() and (one.gain == 1.0).all()
 
 
 # ----------------------------------------------------------------------------
@@ -2382,6 +2776,8 @@ def test_blinks_that_are_no_whole_number_of_0_or_more_are_refused(blinks: Any) -
         ("raise_share", -0.4, "a share from 0 to 1"),
         ("raise_mean", -0.01, "0 or more"),
         ("blink_lines", (12, 3), "the least first"),
+        ("seam_um", (90.01, 9.0), "two steps of 0 to 90 um"),
+        ("seam_um", (3.0, 90.01), "two steps of 0 to 90 um"),
     ],
 )
 def test_a_number_of_a_preset_with_which_no_plan_can_be_drawn_is_refused(

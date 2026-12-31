@@ -691,6 +691,9 @@
   0.14,
   0.45
  ],
+ "downhill_across": 0.15,
+ "downhill_shortest_mm": 0.0,
+ "deep_eyes_differ": 0,
  "crown_arms": [
   6,
   10

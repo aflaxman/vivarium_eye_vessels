@@ -53,6 +53,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from octa_helpers import (
+    A_SHARPNESS,
     ARTERY,
     CAPILLARY,
     CORE,
@@ -75,6 +76,7 @@ from octa_helpers import (
     strip,
     vessel,
     with_drift,
+    with_every_form,
     with_roles,
     with_tissue_between,
 )
@@ -503,6 +505,9 @@ def test_a_scan_without_settings_is_the_nominal_scan_of_the_device(
         assert shot.images["deep"].any()
 
 
+# The small pattern with twice as many A-scans a side, one every 5 um: there 256 of them are
+# 1,280 um, which the records of a preset still take.
+FINER = {"a_scans": 200, "b_scans": 200, "export_pixels": 200}
 REFUSED_PRESETS: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
     "volumes": ({"volumes": 3}, {}),
     "overlap_b": ({"overlap_b": -0.1}, {}),
@@ -516,13 +521,22 @@ REFUSED_PRESETS: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
     "tail_weight": ({"tail_weight": -0.7}, {}),
     "removal_residue": ({"removal_residue": -0.5}, {}),
     "smooth_px": ({"smooth_px": -0.5}, {}),
+    "smooth_across": ({"smooth_px": 52.0, "smooth_across": 5.0}, {}),
+    "removal_reach_um": ({"removal_reach_um": 2570.0}, {}),
+    "removal_noise_near": ({"removal_noise_near": (0.3, 2570.0)}, {}),
+    "removal_even": ({"removal_even": (0.3, 2570.0)}, {}),
+    "removal_wide": ({"removal_wide": (0.3, 2570.0)}, {}),
     "veil.reach_um": (
-        {
-            "veil": dataclasses.replace(GREY_PATCHES, reach_um=1290.0),
-            **{side: 200 for side in ("a_scans", "b_scans", "export_pixels")},
-        },
+        {"veil": dataclasses.replace(GREY_PATCHES, reach_um=1290.0), **FINER},
         {},
     ),
+    **{
+        f"sharpness.{field}": (
+            {"sharpness": dataclasses.replace(A_SHARPNESS, **{field: (0.3, 2570.0)})},
+            {},
+        )
+        for field in ("slow_rows", "quick_rows", "places", "blur_um")
+    },
     "display.gamma": ({}, {"gamma": 0.0}),
     "display.levels": ({}, {"levels": 1}),
     "display.white_percentile": ({}, {"white_percentile": 0.0}),
@@ -571,6 +585,77 @@ def test_a_noise_zone_that_the_chain_cannot_compute_with_is_refused(
             match=rf"Field 'noise\.{zone}\.{number}' of the preset 'angiovue_3mm' is -0\.5",
         ):
             acquire(made, 1, scan)
+
+
+# Every number of a form that is the sigma of a Gaussian over a picture: the place of its
+# field in a preset, which of the two numbers of the field it is where it holds a pair, and
+# what 256 A-scans come to where one stands every 5 um: 1,280 um for a length in um. With the
+# share of the smoothing across the rows a sigma is so many times that along them, which is
+# 128 A-scans here.
+LONGEST = [
+    ("smooth_across", None, 2.0),
+    ("removal_reach_um", None, 1280.0),
+    ("removal_background", 1, 1280.0),
+    ("removal_wide", 1, 1280.0),
+    ("removal_near", 1, 1280.0),
+    ("removal_noise_near", 1, 1280.0),
+    ("removal_even", 1, 1280.0),
+    ("removal_haze", 1, 1280.0),
+    ("noise_beside_flow", 1, 1280.0),
+    ("display.background_wide", 1, 1280.0),
+    ("display.row_offset_over_um", None, 1280.0),
+    ("veil.reach_um", None, 1280.0),
+    ("sharpness.slow_rows", 1, 1280.0),
+    ("sharpness.quick_rows", 1, 1280.0),
+    ("sharpness.places", 1, 1280.0),
+    ("sharpness.blur_um", 0, 1280.0),
+    ("sharpness.blur_um", 1, 1280.0),
+    *((f"noise.{zone}.clusters", 1, 1280.0) for zone in (0, 1)),
+    *((f"noise.{zone}.strokes_px", which, 256.0) for zone in (0, 1) for which in (0, 1)),
+]
+
+
+def with_number(device: Preset, place: str, which: int | None, value: float) -> Preset:
+    """A preset with another number at one place: in a field of its own, in one of a record
+    that it holds ("veil.reach_um") or in one of a noise zone ("noise.0.clusters"), and of a
+    pair the one of the two that ``which`` says."""
+    *way, field = place.split(".")
+    holder: Any = device
+    for step in way:
+        holder = holder[int(step)] if step.isdigit() else getattr(holder, step)
+    given: Any = value
+    if which is not None:
+        given = [*getattr(holder, field)]
+        given[which] = value
+    if len(way) == 2:
+        return noisy(device, int(way[1]), **{field: given})
+    changed = dataclasses.replace(holder, **{field: given})
+    return dataclasses.replace(device, **{way[0]: changed}) if way else changed
+
+
+@pytest.mark.parametrize("place, which, most", LONGEST)
+def test_a_length_of_a_form_is_taken_up_to_256_a_scans_and_refused_beyond_by_its_name(
+    place: str, which: int | None, most: float
+) -> None:
+    """A Gaussian of a form has a sigma of 256 A-scans at the most, whatever the grid of the
+    export. With a length of just so many a preset that has every form has scans. With the
+    next number above it no scan is made, not even a quiet one, in which most of the forms do
+    nothing: the refusal names the field, and all that was made until then is smaller than
+    the kernel of that one filter, which ends four sigmas from its centre."""
+    device = with_every_form(small(**{**FINER, "export_pixels": 100}, smooth_px=128.0))
+    check_scan(with_number(device, place, which, most), 1)
+
+    beyond = with_number(device, place, which, math.nextafter(most, math.inf))
+    tracemalloc.start()
+    try:
+        with pytest.raises(ValueError) as refused:
+            check_scan(beyond, 1, QUIET)
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    said = str(refused.value)
+    assert said.startswith(f"Field '{place}' of the preset '{device.name}' is "), said
+    assert peak < 8 * (4 * 256 + 1 + 4 * 256)
 
 
 def test_a_filter_whose_kernel_would_take_memory_without_bound_is_refused() -> None:
@@ -649,8 +734,10 @@ def test_a_filter_whose_kernel_would_take_memory_without_bound_is_refused() -> N
                 acquire(made, 1, scan)
         with pytest.raises(ValueError, match="beam of a scan .* no more than 256 pixels"):
             cell_under_beam(made.cell(12), (1.0, 257.0), 0.32)
-        with pytest.raises(ValueError, match=r"smoothing of a picture \(smooth_px\) .* got"):
-            merged([np.zeros((8, 8))], 1e9)
+        of_the_two = r"smoothing of a picture \(smooth_px, smooth_across\) .* got"
+        for smooth_px, across in ((1e9, 1.0), (1e9, 0.0), (1.0, 1e9)):
+            with pytest.raises(ValueError, match=of_the_two):
+                merged([np.zeros((8, 8))], smooth_px, across)
         wide = Display(0.0, 1.0, None, 255, 1.0, 256, None, (0.3, 1e9), 0.0)
         with pytest.raises(ValueError, match="local background of a display .* got"):
             processed(np.zeros((8, 8)), wide, 1.0, 10.0)
@@ -4843,10 +4930,13 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
             mask.dtype == np.bool_ and mask.shape == (100, 100) and not mask.any()
             for mask in record[name].values()
         )
-    # no slab of a preset without these forms loses a share of its flow to the removal, or
-    # is left with a grey
+    # no slab of a preset without these forms loses a share of its flow to the removal, is
+    # left with a grey or gets a part of the loss back, and no scan of it spreads a share of
+    # the flow
     assert record["forms"]["removal_loss"] == 0.0 and record["lost_to_removal"] == {}
     assert record["forms"]["removal_grey"] == 0.0 and record["grey_of_removal"] == {}
+    assert record["forms"]["removal_even"][0] == 0.0 and record["back_from_removal"] == {}
+    assert record["forms"]["sharpness"] is None and record["share_spread"] is None
     counts = record["counts"]
     assert list(counts) == [
         "lumen_fraction",
@@ -4868,7 +4958,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         if not isinstance(value, (np.ndarray, list))
     }
     masks = ("replica", "replica_left", "removed_flow")
-    maps = (*masks, "lost_to_removal", "grey_of_removal")
+    maps = (*masks, "lost_to_removal", "grey_of_removal", "back_from_removal")
     plain = {
         key: value for key, value in plain.items() if key not in ("reflectance_parts", *maps)
     }
@@ -4885,6 +4975,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         "field",
         "scene_sha256",
         "limited",
+        "share_spread",
         "counts",
     ]
     written = json.loads(json.dumps(plain))
@@ -4894,8 +4985,9 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     pairs = ("scale_per_um", "background_wide", "removal_near", "removal_noise")
     more = ("removal_background", "foot_grey", "rows", "thin_power")
     others = ("noise_beside_flow", "skew", "removal_haze", "speckle_even")
+    last = ("seam_um", "removal_noise_near", "removal_even", "removal_wide")
     as_lists = {
-        **dict.fromkeys((*pairs, *more, *others), nothing),
+        **dict.fromkeys((*pairs, *more, *others, *last), nothing),
         **dict.fromkeys(("clusters", "strokes_px"), [nothing, nothing]),
     }
     assert written["forms"] == {**record["forms"], **as_lists}
@@ -4936,8 +5028,8 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     )
     renamed = dataclasses.replace(small(), name="bench")
     of_renamed = acquire(build_scene(*eye, FLAT, renamed), 1, QUIET, ["deep"]).record
-    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 46
-    assert len(dataclasses.fields(Preset)) == 46
+    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 54
+    assert len(dataclasses.fields(Preset)) == 54
     # one volume, one entry
     assert (
         len(acquire(build_scene(*eye, FLAT, small("triton_3mm")), 1, QUIET).record["volumes"])

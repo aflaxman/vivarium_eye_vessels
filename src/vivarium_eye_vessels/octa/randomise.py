@@ -96,11 +96,11 @@ from vivarium_eye_vessels.octa.presets import (
 # the streams of random numbers of the instrument
 # ----------------------------------------------------------------------------
 # Every random field of a scan has a generator of its own, made from the seed of the
-# scan, the number of its stream and, for a field of the acquisition, a volume and an
-# index. A number is given once: a stream that is dropped leaves its number unused. The
-# numbers lie above everything that a volume or an index can be, so that the words of a
-# long seed and the number that follows them never spell the key of another stream. The
-# streams "lines", "patches" and "veil" are of the tissue and of no scan: their numbers
+# scan, the number of its stream and, where a stream has more than one, a key of whole
+# numbers (:func:`generator` says which). A number is given once: a stream that is dropped
+# leaves its number unused. The numbers lie above everything that a key can hold, so that the
+# words of a long seed and the number that follows them never spell the key of another stream.
+# The streams "lines", "patches" and "veil" are of the tissue and of no scan: their numbers
 # are hashed with the seed of the eye (:mod:`~vivarium_eye_vessels.octa.uneven`).
 STREAMS: dict[str, int] = {
     "plan": 7001,
@@ -117,6 +117,7 @@ STREAMS: dict[str, int] = {
     "patches": 7012,
     "veil": 7013,
     "grain": 7014,
+    "sharpness": 7016,
 }
 
 
@@ -146,13 +147,15 @@ def generator(seed: Any, stream: str, *key: int) -> np.random.Generator:
 
     It is ``numpy.random.default_rng(numpy.random.SeedSequence([seed, STREAMS[stream],
     *key]))``. ``key`` tells the generators of one stream apart: a random field of the
-    acquisition gives the number of its volume and an index (the number of its depth
-    cell plus 1000, or 0), one of the static noise 0, 1 (its clusters) or 2 (its rows) and
-    the number of its zone, the randomiser gives nothing.
-    A scene (:mod:`~vivarium_eye_vessels.octa.scene`) numbers its depth cells from the
-    inner limiting membrane, and a cell above it has a number below 0: with the 1000,
-    every cell that can hold a lumen has a key, and none a key that reaches the number
-    of a stream.
+    acquisition gives the number of its volume and an index (the number of its depth cell plus
+    1000, or 0), one of the static noise 0, 1 (its clusters) or 2 (its rows) and the number of
+    its zone, the plan of a volume its number and that of its part (0 the events, 1 the
+    raises, 2 the blinks, 3 the drift, 4 the seams), the strips 0 and their axis, the
+    sharpness of a scan 0 (its slow rows), 1 (its quick rows) or 2 (its places); the grain of
+    a grey ground and the randomiser give nothing. A scene
+    (:mod:`~vivarium_eye_vessels.octa.scene`) numbers its depth cells from the inner limiting
+    membrane, and a cell above it has a number below 0: with the 1000, every cell that can
+    hold a lumen has a key, and none a key that reaches the number of a stream.
 
     The whole seed is taken, so 2^64 + 5 is a seed of its own and not the seed 5.
     ``ValueError`` is raised for what is no seed (:func:`checked_seed`), for a stream
@@ -189,21 +192,23 @@ class Acquisition:
     ``Acquisition()`` is the nominal scan: the median signal strength, the motion of the
     preset, no blink, no defocus, no shadow.
 
-    ``signal`` is the logarithm (base 10) of the reflectance of the scan relative to
-    the median scan. ``display_gain`` is a factor on the picture before the display
-    curve, or, under a preset with the ``gain_rule`` "white", on what of it lies above the
-    black, and ``black_shift`` is added to the black level of the display, in units of
-    V. ``speckle`` is a factor on the speckle of the preset and ``background`` one on
-    its static noise. ``defocus_um`` is a width that is added in quadrature to the
-    full width at half maximum of the beam. ``tilt`` is the loss of reflectance from
-    one edge of the field to the other and ``vignette`` the loss in its corners, both
-    as logarithms (base 10); ``tilt_angle`` is the direction across the field in which
-    the tilt falls, in radians. ``floaters`` is the number of shadows that opacities
-    cast and ``blinks`` the number of bands of B-scans without signal. ``motion`` is a
-    factor on the rates of the events and strips of the preset, on their offsets and on
-    the steps of its drift, ``tails`` one on the weight of the copies that vessels leave
-    in deeper slabs, and ``processing`` one on what the software of the device takes
-    away: row offsets, a local background and a wide one.
+    ``signal`` is the logarithm (base 10) of the reflectance of the scan relative to the
+    median scan. ``display_gain`` is a factor on the picture before the display curve, or,
+    under a preset with the ``gain_rule`` "white", on what of it lies above the black, and
+    ``black_shift`` is added to the black level of the display, in units of V. ``speckle`` is
+    a factor on the speckle of the preset, and on how much the flow of its small vessels
+    changes from scan to scan, and ``background`` one on its static noise. ``defocus_um`` is a
+    width that is added in quadrature to the full width at half maximum of the beam. ``tilt``
+    is the loss of reflectance from one edge of the field to the other and ``vignette`` the
+    loss in its corners, both as logarithms (base 10); ``tilt_angle`` is the direction across
+    the field in which the tilt falls, in radians. ``floaters`` is the number of shadows that
+    opacities cast and ``blinks`` the number of bands of B-scans without signal. ``motion`` is
+    a factor on the rates of the events, the strips and the seams of the preset, on their
+    offsets and steps, on the share of the B-scans that are raised a little, on the steps of
+    its drift and on how much its sharpness changes with the rows and the place, ``tails`` one
+    on the weight of the copies that vessels leave in deeper slabs, and ``processing`` one on
+    what the software of the device takes away: row offsets, a local background and a wide
+    one.
 
     The record cannot be changed; ``dataclasses.replace`` gives another. A setting
     that does not exist is a ``TypeError``. A value of another kind than the setting
@@ -257,8 +262,9 @@ def _as_setting(name: str, value: Any) -> float | int:
 
 # The scan that shows the noise-free signal: no speckle, no static noise, no motion, no
 # copies of vessels in deeper slabs and no trace of processing. What a preset has and no
-# setting switches off is in it: the gaps of thin vessels, and the soft grey about the feet
-# of venules.
+# setting switches off is in it: the gaps of thin vessels, the share of the flow that a
+# sharpness spreads at every place alike, and the soft greys about the feet of venules and in
+# patches of the tissue.
 QUIET = Acquisition(speckle=0.0, background=0.0, motion=0.0, tails=0.0, processing=0.0)
 
 

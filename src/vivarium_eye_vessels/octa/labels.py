@@ -72,20 +72,21 @@ in the B-scan as it was taken.
   volume read another place than the first: there a picture shows a vessel twice, a
   line follows the first, and the kind of a pixel is that of the vessel which the
   first volume has there or nearest.
-- A scan in which no A-scan is displaced has one part, which is drawn as the eye lies.
-  In a scan with a drift of the eye the parts are many, and most are one B-scan wide or
-  a few. They are the same labels: every pixel of a line has the piece that the first
-  volume has there, and a vessel across the B-scans is drawn as jagged as the picture
-  shows it. How many parts a picture has costs little time: all of them are drawn
-  at once, each piece in the window of each part that can show it.
-- Between two rows that the drift alone set apart a picture does not break, and no line
-  does. Where the walk leaves out fine rows of the eye, fewer than an A-scan has, no
-  A-scan reads them, though the beam of both rows covers them: they belong to the nearer
-  of the two rows, for a line, a stroke and a calibre and for a piece that is asked where
-  the scan shows it. And in a picture with more pixels than A-scans, which is resized
-  from them, a line goes on from where the one row shows it to where the next one does.
-  Where an event or a strip begins or ends, by the lists of the record, nothing is
-  joined: what is left out there is on no row.
+- A scan in which no A-scan is displaced has one part, which is drawn as the eye lies. In a
+  scan with a drift of the eye the parts are many, and most are one B-scan wide or a few; in
+  one that has seams alone they go from seam to seam. They are the same labels: every pixel of
+  a line has the piece that the first volume has there, and a vessel across the B-scans is
+  drawn as jagged as the picture shows it. How many parts a picture has costs little time: all
+  of them are drawn at once, each piece in the window of each part that can show it.
+- Between two rows that the drift alone set apart a picture does not break, and no line does.
+  A seam counts as a step of the drift here: no list of the record names either, and a step of
+  an A-scan or more breaks a line, whichever of the two it is of. Where the walk leaves out
+  fine rows of the eye, fewer than an A-scan has, no A-scan reads them, though the beam of
+  both rows covers them: they belong to the nearer of the two rows, for a line, a stroke and a
+  calibre and for a piece that is asked where the scan shows it. And in a picture with more
+  pixels than A-scans, which is resized from them, a line goes on from where the one row shows
+  it to where the next one does. Where an event or a strip begins or ends, by the lists of the
+  record, nothing is joined: what is left out there is on no row.
 
 For the displaced A-scans the depth cells are laid under the beam again, in the parts
 of the fine grid that they read, as the acquisition does it; the other A-scans have
@@ -151,18 +152,28 @@ scan leaves of the flow is the factor that the composition applies for its refle
 record holds), the gain of the dark line of the B-scan, and nothing in a B-scan that a
 blink took.
 
-Twelve forms of a preset act on a label. The first three act on every slab. Under a preset
-with an ``uneven`` the signal of a small vessel that reaches down into the slab ``deep`` is
-the share of it that the vessel gives
-(:func:`~vivarium_eye_vessels.octa.uneven.shares`), as in a scan. Where a preset has
-``gaps``, the signal of a cell in c is what they leave of it in the mean of all scans, 1 - (1
-- ``left``) x the share of all places that lie in a gap there
-(:func:`~vivarium_eye_vessels.octa.acquire.share_in_gaps`, with the looks of blood that
-the 3 x 3 A-scans about a place have in the eye), and never where the gaps of this scan
-lie. So a label goes on where the picture has a gap; and a vessel of which the gaps take
-so much that its mean lies below the level is not in the label, though it can stand
-above the level between its gaps. The drift of the eye (``drift_um``) acts on where the
-A-scans read, as every displacement does.
+Twenty-three forms of a preset act on a label. Three of them lie in what every slab goes by:
+the static noise of a zone (``thin_power``, ``skew``) is in the level that hides a vessel, and
+the curve and the gain of the display (``shoulder``, ``gain_rule``) in the greys that a policy
+asks for. Six more act on every slab. Under a preset with an ``uneven`` the signal of a small
+vessel that reaches down into the slab ``deep`` is the share of it that the vessel gives
+(:func:`~vivarium_eye_vessels.octa.uneven.shares`), as in a scan. Where a preset has ``gaps``,
+the signal of a cell in c is what they leave of it in the mean of all scans, 1 - (1 -
+``left``) x the share of all places that lie in a gap there
+(:func:`~vivarium_eye_vessels.octa.acquire.share_in_gaps`, with the looks of blood that the 3
+x 3 A-scans about a place have in the eye), and never where the gaps of this scan lie. So a
+label goes on where the picture has a gap; and a vessel of which the gaps take so much that
+its mean lies below the level is not in the label, though it can stand above the level between
+its gaps. The drift of the eye (``drift_um``) and its seams (``seam_rate``) act on where the
+A-scans read, as every displacement does. With a ``smooth_across`` e is smoothed across the
+rows as the picture is, and under a preset with a ``sharpness`` the share of it that the scan
+spread, by the map in the record of the shot, lies over the places about each
+(:func:`~vivarium_eye_vessels.octa.acquire.spread_out`): where a scan is not sharp a fine
+vessel can lie below the level and is then not in the label. How alike the speckle of
+neighbouring B-scans is (``speckle_across``) is of the speckle, a fluctuation, and moves no
+label but the maps that are taken from the record of the scan as they are
+(``replica_<slab>``, ``replica_left_<slab>``, ``removed_flow_<slab>``), which have the
+speckle.
 
 Under a preset with a ``speckle_below`` a slab that does not begin at the inner surface has
 a speckle of its own, and with it a unit V of its own
@@ -178,15 +189,18 @@ is multiplied by
 
     1 - ``removal_loss`` x min(a, 1)
 
-with a the expected value of the cells above the slab at the same place, over V, as the
-slab above shows them. So a vessel is expected to be dimmer where it crosses under another:
-a thin vessel that stands a little above the noise beside the crossing can be below it
-there, and is then not in the label. The label takes the share of the expected value for the
-expected share. Scans lose less than that in the mean where the vessel above stands above
-V at some A-scans and below it at others, as the plateau of a wide vessel does. Under a
-preset with a ``removal_noise`` the level of the noise there is what the removal leaves of
-it (:func:`~vivarium_eye_vessels.octa.compose.noise_after_removal`), by the same a, and
-under one with a ``noise_beside_flow`` that level is multiplied as the noise is
+with a the expected value of the cells above the slab at the same place, over V, as the slab
+above shows them. So a vessel is expected to be dimmer where it crosses under another: a thin
+vessel that stands a little above the noise beside the crossing can be below it there, and is
+then not in the label. The label takes the share of the expected value for the expected share.
+Scans lose less than that in the mean where the vessel above stands above V at some A-scans
+and below it at others, as the plateau of a wide vessel does. With a ``removal_power`` min(a,
+1) stands under that power, and with a ``removal_reach_um`` a is the mean of the expected
+value about the place (:func:`~vivarium_eye_vessels.octa.compose.above_about`). Under a preset
+with a ``removal_noise`` the level of the noise there is what the removal leaves of it
+(:func:`~vivarium_eye_vessels.octa.compose.noise_after_removal`), by the same a and, with a
+``removal_noise_near``, by the expected flow of the slab about the place, and under one with a
+``noise_beside_flow`` that level is multiplied as the noise is
 (:func:`~vivarium_eye_vessels.octa.compose.rise_beside_flow`), by the expected flow of the
 slab about the place before it loses any.
 
@@ -202,7 +216,9 @@ change. The black of the shot hides less of a vessel that stands on a grey. And 
 policy goes by the grey levels of the display (the unit "sd", and ``grey``), a vessel has
 that of its value and of the grey under it together. The white is asked of no vessel, on a
 grey as elsewhere: where a ground is shown at the white, no vessel can be told from it in
-the picture, and the label has the vessel.
+the picture, and the label has the vessel. What comes back of the lost flow under a preset
+with a ``removal_even`` (:func:`~vivarium_eye_vessels.octa.compose.back_from_removal`), by the
+expected flow about the place, is a grey like it and is added to it.
 
 ``removal_haze`` is the soft grey of such a slab about the places at which the scan shows
 vessels above it (:func:`~vivarium_eye_vessels.octa.compose.haze_of_removal`), taken of the
@@ -212,7 +228,8 @@ the feet of the venules that rise from it
 of such a slab in patches (:func:`~vivarium_eye_vessels.octa.compose.grey_in_patches`), which
 a label takes without the grain that a scan has. To a label they are greys like that
 of the removal, and they are added. What goes by the flow or the vessels about a place, the
-haze, the share of a ``removal_near`` and the rise of a ``noise_beside_flow``, is taken at the
+haze, what comes back of a loss, the shares of a ``removal_near`` and of a
+``removal_noise_near`` and the rise of a ``noise_beside_flow``, is taken at the
 A-scans, as in a scan.
 
 The level theta is what hides a vessel at a place: the level that the static noise of
@@ -234,25 +251,25 @@ With g the flow gain of the slab,
              speckle of this slab
     visible  seen and g x e >= max(theta, 0.5 x g x ridge)
 
-so a vessel is in the label if its ridge is expected to stand above the level, and as
-wide as its expected cross-section is at half height. Under a shadow that takes the
-expected value of a vessel below the level, the vessel is not visible, and no policy
-that asks whether a vessel is seen draws it. The weight of the tail is that of the
-composition (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`): one number, or by
-the calibre of the vessel above, which a volume reads through its shifts; for a scan
-with displaced A-scans it is the mean over the volumes. The label does not follow what
-the software of a device takes away after the composition (row offsets, a local
-background, whether of the picture as it is, held at ``background_most`` or above
-``background_from``, the wide background of ``background_wide``, and that of a slab without
-its projections, ``removal_background``), nor the bright lines of a scan, which lift
-tissue and vessel towards free flow alike and are marked by ``bright_lines``. So a pixel
-of the label can be black in the exported picture; how many are, the row of every scan
-of a data set says (``visible_black_<slab>``).
-The level is not taken below a thousandth of V. That floor is for the shots in which one
-grey level above the black is no level above 0: where the black of a shot lies a grey
-level or more below 0, which the black shift of a scan can bring about, and where the
-white of a display lies next to its black. Without it a vessel whose blood is at rest
-would stand at its level there, and the ratio of a ridge to its level could not be read.
+so a vessel is in the label if its ridge is expected to stand above the level, and as wide as
+its expected cross-section is at half height. Under a shadow that takes the expected value of
+a vessel below the level, the vessel is not visible, and no policy that asks whether a vessel
+is seen draws it. The weight of the tail is that of the composition
+(:func:`~vivarium_eye_vessels.octa.compose.tail_weights`): one number, or by the calibre of
+the vessel above, which a volume reads through its shifts; for a scan with displaced A-scans
+it is the mean over the volumes. The label does not follow what the software of a device takes
+away after the composition (row offsets, by either ``row_offset_rule``, a local background,
+whether of the picture as it is, held at ``background_most`` or above ``background_from``, the
+wide background of ``background_wide``, and those of a slab without its projections,
+``removal_background`` and ``removal_wide``), nor the bright lines of a scan, which lift
+tissue and vessel towards free flow alike and are marked by ``bright_lines``. So a pixel of
+the label can be black in the exported picture; how many are, the row of every scan of a data
+set says (``visible_black_<slab>``). The level is not taken below a thousandth of V. That
+floor is for the shots in which one grey level above the black is no level above 0: where the
+black of a shot lies a grey level or more below 0, which the black shift of a scan can bring
+about, and where the white of a display lies next to its black. Without it a vessel whose
+blood is at rest would stand at its level there, and the ratio of a ridge to its level could
+not be read.
 
 The labels read the record of a shot and none of its noise. Two scans of a scene with
 the same settings have the same labels, but for what the seed of a scan puts into its
@@ -367,6 +384,7 @@ from vivarium_eye_vessels.octa.acquire import (
     mostly_displaced,
     parts_to_lay_again,
     share_in_gaps,
+    spread_out,
 )
 from vivarium_eye_vessels.octa.presets import (
     _MOST_SIGMA_PX,
@@ -573,10 +591,12 @@ LABELS: dict[str, dict[str, str]] = {
         "a scan has the share of its pixels that are black there (visible_black_<slab> "
         "of scans.parquet). Where the removal of projections takes a share of the flow of "
         "the slab itself (removal_loss of a preset), a vessel is expected with what is "
-        "left of it; the greys that it leaves there (removal_grey, removal_haze), one "
-        "about the feet of the venules that rise from the slab (foot_grey) and one in "
-        "patches of the tissue (veil) lie under a vessel and beside it alike and are not "
-        "counted. It is not what a grader draws of a picture, "
+        "left of it; the greys that it leaves there (removal_grey, removal_even, "
+        "removal_haze), one about the feet of the venules that rise from the slab "
+        "(foot_grey) and one in patches of the tissue (veil) lie under a vessel and beside "
+        "it alike and are not counted. Where a scan is not sharp (sharpness) a vessel is "
+        "expected as faint and as wide as the scan shows it. It is not what a grader draws "
+        "of a picture, "
         "who marks less: the labels that imitate a grader are those of the policies. "
         "Computed from the network and the record of the scan, not from the picture.",
     ),
@@ -1334,14 +1354,13 @@ class _Tiles(NamedTuple):
     band and, behind them, the number of the tiles. A volume without a displaced A-scan
     has one tile.
 
-    ``step`` holds for every tile, at its upper and at its lower border, how many fine
-    columns further right and fine rows further down the rows beyond the border show the
-    eye than the tile does, where the drift of the eye alone sets the two apart and by
-    less than an A-scan (or than a row of the picture, if that is higher) along either
-    axis; and 0 elsewhere. There a picture does not break. ``between`` follows from it:
-    how many fine rows of the eye lie between the two that neither shows. What lies there
-    is shown by the nearer of the two, by the upper on its last row and by the lower on
-    its first.
+    ``step`` holds for every tile, at its upper and at its lower border, how many fine columns
+    further right and fine rows further down the rows beyond the border show the eye than the
+    tile does, where the drift of the eye or a seam alone sets the two apart and by less than
+    an A-scan (or than a row of the picture, if that is higher) along either axis; and 0
+    elsewhere. There a picture does not break. ``between`` follows from it: how many fine rows
+    of the eye lie between the two that neither shows. What lies there is shown by the nearer
+    of the two, by the upper on its last row and by the lower on its first.
     """
 
     rows: np.ndarray
@@ -1375,7 +1394,7 @@ class _Tiles(NamedTuple):
     @property
     def between(self) -> np.ndarray:
         """The fine rows of the eye above every tile and below it that no row shows,
-        where the drift of the eye left them out."""
+        where the drift of the eye or a seam left them out."""
         return np.maximum(self.step[:, :, 1] * np.array([1, -1]), 0)
 
 
@@ -1386,11 +1405,11 @@ def _tiles(shift: np.ndarray) -> _Tiles:
 
 
 def _tiles_of_picture(shift: np.ndarray, by_the_drift: np.ndarray, pixels: int) -> _Tiles:
-    """The tiles of a picture with ``pixels`` pixels a side, in its pixels: a pixel is
-    of the A-scan that holds its centre. ``shift`` holds the shifts of the A-scans, and
-    ``by_the_drift`` says of every row of them but the last whether the drift of the eye
-    alone can set it apart from the next: two rows of the picture are set apart so where
-    that holds for every A-scan between them."""
+    """The tiles of a picture with ``pixels`` pixels a side, in its pixels: a pixel is of the
+    A-scan that holds its centre. ``shift`` holds the shifts of the A-scans, and
+    ``by_the_drift`` says of every row of them but the last whether the drift of the eye and
+    its seams alone can set it apart from the next: two rows of the picture are set apart so
+    where that holds for every A-scan between them."""
     scans = len(shift)
     of_pixel = ((np.arange(pixels) + 0.5) * scans / pixels).astype(np.intp)
     of_pixel = np.minimum(of_pixel, scans - 1)
@@ -1743,11 +1762,13 @@ class _Scan:
     ``vessels`` are the pieces of the scene as a scan without a displacement shows them.
     ``shifts`` holds for every volume of the scan the shift of each of its A-scans, and
     ``by_the_drift`` for every B-scan of the first volume but the last whether the drift
-    of the eye alone can set it apart from the next: whether no event and no strip of
-    rows begins or ends between the two. ``left`` holds what the reflectance of the
+    of the eye and its seams alone can set it apart from the next: whether no event and no
+    strip of rows begins or ends between the two. ``left`` holds what the reflectance of the
     scan, the dark lines of the volume and its blinks leave of the flow at every A-scan
-    (None where they leave all of it everywhere), and ``blink`` the A-scans that a blink
-    took (None for a scan without one). ``made`` keeps what was worked out, by a name.
+    (None where they leave all of it everywhere), ``blink`` the A-scans that a blink took
+    (None for a scan without one) and ``spread`` the share of the flow that the scan spread
+    at every A-scan (None under a preset without a ``sharpness``). ``made`` keeps what was
+    worked out, by a name.
     """
 
     scene: Scene
@@ -1758,6 +1779,7 @@ class _Scan:
     by_the_drift: np.ndarray
     left: tuple[np.ndarray | None, ...]
     blink: np.ndarray | None
+    spread: np.ndarray | None
     made: dict[Hashable, Any]
 
     @property
@@ -1895,8 +1917,8 @@ class _Scan:
         the middle of each, whether it has it at all, and the slabs that its lumen
         reaches there. A piece that the scan shows at its own place and a second time
         in a displaced B-scan is taken where it lies. One whose middle lies between two
-        B-scans that the drift of the eye set apart, where no A-scan shows it, is taken
-        on the nearer of the two, and on the upper where both are as near."""
+        B-scans that the drift of the eye or a seam set apart, where no A-scan shows it, is
+        taken on the nearer of the two, and on the upper where both are as near."""
 
         def find() -> _Vessels:
             vessels, tiles = self.vessels, self.drawn_in(self.side)
@@ -1950,9 +1972,8 @@ class _Scan:
         gain = gain_of_picture(display, self.acquisition.display_gain)
         shown = np.asarray(values_v, dtype=np.float64) * gain
         white = float(self.shot.record["white"])
-        return grey_levels(shown, self.black, white, display.gamma, display.levels).astype(
-            np.float64
-        )
+        curve = (display.gamma, display.levels, display.shoulder)
+        return grey_levels(shown, self.black, white, *curve).astype(np.float64)
 
 
 def _static_noise_level(scan: _Scan, slab: str) -> np.ndarray:
@@ -1987,6 +2008,7 @@ def _level(
     slab: str,
     grey: np.ndarray | None,
     above: np.ndarray | None,
+    near: np.ndarray | None,
     rise: np.ndarray | None,
 ) -> np.ndarray:
     """The level that hides a vessel of a slab at every A-scan, in units of V before
@@ -1997,9 +2019,10 @@ def _level(
     ``grey`` is the grey on which the slab is expected to stand, in units of V on the fine
     pixels of the field, None where it stands on none: it lifts a vessel over the black, and
     what it covers of the black hides nothing. ``above`` is the expected value of the cells
-    above the slab on the same pixels, where the removal of projections acts on its noise,
-    and else None. ``rise`` is by what the flow that the slab is expected to show about an
-    A-scan multiplies the noise there, and None where it does not."""
+    above the slab at every A-scan, where the removal of projections acts on its noise,
+    and else None, and ``near`` the share of that which the slab has by the flow that it is
+    expected to show about an A-scan, None for all of it. ``rise`` is by what that flow
+    multiplies the noise there, and None where it does not."""
     grid = scan.scene.grid
     gain = gain_of_picture(scan.scene.preset.display, scan.acquisition.display_gain)
     shape = (grid.a_scans, grid.a_scans)
@@ -2014,7 +2037,7 @@ def _level(
         noise = _static_noise_level(scan, slab)
         if above is not None:
             taken = scan.scene.preset.removal_noise
-            noise = compose.noise_after_removal(noise, grid.at_a_scans(above), taken, 1.0)
+            noise = compose.noise_after_removal(noise, above, taken, 1.0, near)
         if rise is not None:
             noise = noise * rise
         np.maximum(level, noise, out=level)
@@ -2038,7 +2061,8 @@ def _expected(scan: _Scan, part: Any, speckle_of: str | None = None) -> np.ndarr
     sees, read where the A-scan read, times the expected largest of the looks that it
     sees there and times what the reflectance of the scan, the dark line of its B-scan
     and a blink leave of the flow. The volumes are merged by their mean and smoothed as
-    the picture is."""
+    the picture is, and the flow of a slab, not that of the cells above one, is spread as the
+    scan spread it."""
     preset, speckle = scan.scene.preset, scan.acquisition.speckle
     cv, for_speckle = preset.speckle_cv * speckle, 1.0
     if speckle_of is not None:
@@ -2059,8 +2083,28 @@ def _expected(scan: _Scan, part: Any, speckle_of: str | None = None) -> np.ndarr
         flow = signal if table is None else signal * np.interp(looks, *table)
         total += flow if left is None else flow * _per_fine_pixel(left)
     total /= preset.volumes * unit
-    sigma = FINE_PER_A_SCAN * preset.smooth_px
-    return ndimage.gaussian_filter(total, sigma, mode="nearest").astype(np.float32)
+    total = ndimage.gaussian_filter(
+        total, _smoothing(preset, FINE_PER_A_SCAN), mode="nearest"
+    )
+    if scan.spread is not None and isinstance(part, str):
+        share = _per_fine_pixel(scan.spread)
+        sigma_um = preset.sharpness.blur_um[1 if preset.slabs[part].removal else 0]
+        grid = scan.scene.grid
+        if sigma_um <= _MOST_SIGMA_PX * grid.fine_um:
+            total = spread_out(total, share, sigma_um, grid.fine_um)
+        else:
+            # no filter goes over so many fine pixels: the mean is taken over the A-scans,
+            # as the scan takes it
+            about = spread_out(grid.at_a_scans(total), 1.0, sigma_um, grid.pitch_um)
+            total += share * (_per_fine_pixel(about) - total)
+    return total.astype(np.float32)
+
+
+def _smoothing(preset: Preset, per_a_scan: int = 1) -> tuple[float, float]:
+    """The sigmas of the smoothing of a picture, across its rows and along them, in pixels of
+    a map with so many of them to an A-scan."""
+    along = per_a_scan * preset.smooth_px
+    return along * preset.smooth_across, along
 
 
 def _expected_ground(scan: _Scan, slab: str) -> np.ndarray:
@@ -2078,7 +2122,7 @@ def _expected_ground(scan: _Scan, slab: str) -> np.ndarray:
             grey += compose.grey_in_patches(scan.scene, slab, shifts)
         total += grey if left is None else grey * left
     total /= preset.volumes
-    smooth = ndimage.gaussian_filter(total, preset.smooth_px, mode="nearest")
+    smooth = ndimage.gaussian_filter(total, _smoothing(preset), mode="nearest")
     return _per_fine_pixel(smooth).astype(np.float32)
 
 
@@ -2104,7 +2148,7 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
         preset, acquisition, grid = scan.scene.preset, scan.acquisition, scan.scene.grid
         rule = preset.slabs[name]
         removal = rule.removal and rule.top[0] != _INNER_SURFACE and acquisition.tails > 0
-        removed = left = grey = above_noise = rise = None
+        removed = left = grey = above_noise = near = rise = None
         has_tail = False
         if removal:
             # what lies above the slab, as the slab above shows it
@@ -2112,10 +2156,19 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
             # a slab without a tail has nothing to be removed: it loses nothing, and no
             # grey is left in it
             has_tail = np.any(weight > 0)
+            about, reach_um = above, preset.removal_reach_um
+            if reach_um > 0:
+                # over the A-scans, as the scan takes it
+                about = compose.above_about(grid.at_a_scans(above), reach_um, grid.pitch_um)
+                about = _per_fine_pixel(about)
             if preset.removal_loss > 0 and has_tail:
-                left = 1.0 - compose.lost_to_removal(above, preset.removal_loss, 1.0)
+                lost = compose.lost_to_removal(
+                    about, preset.removal_loss, 1.0, preset.removal_power
+                )
+                left = 1.0 - lost
             if max(preset.removal_noise) > 0 and has_tail:
-                above_noise = above
+                above_noise = grid.at_a_scans(about)
+            del about
             grey_is_left = preset.removal_grey > 0 and has_tail
             if isinstance(weight, np.ndarray):
                 weight = _per_fine_pixel(weight)
@@ -2142,9 +2195,27 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
                 grid.at_a_scans(expected), preset.removal_near, 1.0, grid.pitch_um
             )
             grey = grey * _per_fine_pixel(share).astype(np.float32)
+        if left is not None and preset.removal_even[0] > 0:
+            back = compose.back_from_removal(
+                grid.at_a_scans(expected),
+                1.0 - grid.at_a_scans(left),
+                preset.removal_even,
+                rule.gain,
+                grid.pitch_um,
+            )
+            back = _per_fine_pixel(back).astype(np.float32)
+            grey = back if grey is None else grey + back
         if rule.removal and (preset.foot_grey[0] > 0 or preset.veil is not None):
             ground = _expected_ground(scan, name)
             grey = ground if grey is None else grey + ground
+        if above_noise is not None and preset.removal_noise_near[0] > 0:
+            near = compose.share_of_own_flow(
+                grid.at_a_scans(expected),
+                preset.removal_noise_near,
+                1.0,
+                grid.pitch_um,
+                "removal_noise_near",
+            )
         if has_tail and preset.noise_beside_flow[0] > 0:
             rise = compose.rise_beside_flow(
                 grid.at_a_scans(expected), preset.noise_beside_flow, 1.0, grid.pitch_um
@@ -2154,7 +2225,7 @@ def _of_slab(scan: _Scan, name: str) -> _OfSlab:
         return _OfSlab(
             gain=float(rule.gain),
             expected=expected,
-            level=_level(scan, name, grey, above_noise, rise).astype(np.float32),
+            level=_level(scan, name, grey, above_noise, near, rise).astype(np.float32),
             removed=removed,
             grey=grey,
             nearest=nearest,
@@ -2381,24 +2452,23 @@ def _in_parts(
     side, as the first volume of the scan acquired them: for every pixel the number of
     the piece that has it, and -1 where none has.
 
-    A picture shows the eye displaced in every part in which its A-scans read beside
-    their place. So the pieces are drawn in each part displaced as the part shows them,
-    and the part holds what falls on its own pixels: a line breaks where the picture
-    breaks. Between two rows that the drift of the eye set apart it does not break: what
-    neither reads is drawn on the nearer of the two (:class:`_Tiles`), and in a picture
-    with more pixels than A-scans, which is resized from them, the two are joined.
-    ``numbers`` are the pieces that are drawn, in rising order, and with a ``slab``
-    those of them whose lumen reaches it where the part shows them. ``draw(start, end,
-    pieces, windows)`` draws pieces with those ends, each in its window of the grid, and
-    returns for every pixel the place of its piece in the list given, as the raster
-    does. A piece is given to it for every tile of the picture that its box meets as the
-    tile shows it, the box grown by ``beside_px`` pixels (one number, or one for every
-    piece of the scene). Of two pieces on a pixel the one with the larger ``rank`` has
-    it, a number for every piece of the scene by which ``draw`` decides too, and among
-    equals the one with the smaller number. All tiles are drawn at one go, a batch of
-    pieces at a time: a scan whose B-scans each read a place of their own takes little
-    longer than one in which none is displaced. A scan without a displaced A-scan has
-    one part, which is drawn as it lies in the eye.
+    A picture shows the eye displaced in every part in which its A-scans read beside their
+    place. So the pieces are drawn in each part displaced as the part shows them, and the part
+    holds what falls on its own pixels: a line breaks where the picture breaks. Between two
+    rows that the drift of the eye or a seam set apart by less than an A-scan it does not
+    break: what neither reads is drawn on the nearer of the two (:class:`_Tiles`), and in a
+    picture with more pixels than A-scans, which is resized from them, the two are joined.
+    ``numbers`` are the pieces that are drawn, in rising order, and with a ``slab`` those of
+    them whose lumen reaches it where the part shows them. ``draw(start, end, pieces,
+    windows)`` draws pieces with those ends, each in its window of the grid, and returns for
+    every pixel the place of its piece in the list given, as the raster does. A piece is given
+    to it for every tile of the picture that its box meets as the tile shows it, the box grown
+    by ``beside_px`` pixels (one number, or one for every piece of the scene). Of two pieces
+    on a pixel the one with the larger ``rank`` has it, a number for every piece of the scene
+    by which ``draw`` decides too, and among equals the one with the smaller number. All tiles
+    are drawn at one go, a batch of pieces at a time: a scan whose B-scans each read a place
+    of their own takes little longer than one in which none is displaced. A scan without a
+    displaced A-scan has one part, which is drawn as it lies in the eye.
     """
     per_fine_pixel = pixels / scan.side
     start, end = scan.ends(per_fine_pixel)
@@ -2843,16 +2913,17 @@ def _not_said(what: str) -> str:
         "The record of the shot does not say what happened in its scan as an "
         f"acquisition writes it: {what}. The labels read, for every volume, its "
         "'shift_px', its 'events' and its 'blinks', the 'strips' of the merged picture, "
-        f"and the maps {', '.join(repr(name) for name in _OF_THE_MOTION[1:])} and "
-        "'reflectance_log10'."
+        f"and the maps {', '.join(repr(name) for name in _OF_THE_MOTION[1:])}, "
+        "'reflectance_log10' and, under a preset with a sharpness, 'share_spread'."
     )
 
 
 def _by_the_drift(record: Mapping[str, Any], lines: int) -> np.ndarray:
-    """For every B-scan of the first volume of a scan but the last of its ``lines``
-    whether the drift of the eye alone can set it apart from the next: whether no event
-    of the volume, and no strip of rows of the merged picture, begins or ends between
-    the two, by the lists of the record. ``ValueError`` for a record without them."""
+    """For every B-scan of the first volume of a scan but the last of its ``lines`` whether
+    the drift of the eye and its seams alone can set it apart from the next, which no list of
+    the record names: whether no event of the volume, and no strip of rows of the merged
+    picture, begins or ends between the two, by the lists of the record. ``ValueError`` for a
+    record without them."""
     alone = np.ones(lines + 1, dtype=bool)
     try:
         runs = [*record["volumes"][0]["events"]]
@@ -2952,9 +3023,9 @@ def _motion(
 
 
 def _scan_of(scene: Scene, shot: Shot, acquisition: Acquisition, vessels: _Vessels) -> _Scan:
-    """A shot of a scene as the labels read it: with the shifts of its A-scans, and
-    with what its reflectance, its dark lines and its blinks leave of the flow of
-    every volume."""
+    """A shot of a scene as the labels read it: with the shifts of its A-scans, with
+    what its reflectance, its dark lines and its blinks leave of the flow of every
+    volume, and with the share of the flow that it spread."""
     record, grid = shot.record, scene.grid
     shape = (grid.a_scans, grid.a_scans)
     shifts, of_lines, blink = _motion(scene, record)
@@ -2970,6 +3041,9 @@ def _scan_of(scene: Scene, shot: Shot, acquisition: Acquisition, vessels: _Vesse
     for of_volume in of_lines:
         of_flow = of_reflectance * of_volume
         left.append(None if (of_flow == 1.0).all() else of_flow)
+    spread = None
+    if scene.preset.sharpness is not None:
+        spread = _a_scan_map(record, "share_spread", shape).astype(np.float64)
     return _Scan(
         scene=scene,
         shot=shot,
@@ -2979,6 +3053,7 @@ def _scan_of(scene: Scene, shot: Shot, acquisition: Acquisition, vessels: _Vesse
         by_the_drift=_by_the_drift(record, grid.a_scans),
         left=tuple(left),
         blink=blink if blink.any() else None,
+        spread=spread,
         made={},
     )
 
@@ -2996,6 +3071,14 @@ def _check_filters(scene: Scene, beam_fwhm_um: float) -> None:
         raise ValueError(
             f"Field 'smooth_px' of the preset {preset.name!r} is {smooth!r}; the labels "
             f"take what an acquisition takes: 0 to {_MOST_SIGMA_PX:g} pixels."
+        )
+    across = smooth * preset.smooth_across
+    if not across <= _MOST_SIGMA_PX:
+        raise ValueError(
+            f"Field 'smooth_across' of the preset {preset.name!r} is "
+            f"{preset.smooth_across!r}, with which its smoothing across the rows is "
+            f"{across:g} pixels; the labels take what an acquisition takes: 0 to "
+            f"{_MOST_SIGMA_PX:g} pixels."
         )
     widest = max(beam_sigmas_px(preset, beam_fwhm_um))
     if widest > _MOST_SIGMA_PX:

@@ -74,7 +74,7 @@ DIGESTS = {
     "plex_3mm": "4a4b47effd8f9f0b6101778901b75846707735133e09100ba422d296f787e254",
     "plex_6mm": "56754f220d410f66f1e7219b9644398e7638b586b910afa39421251ce5fbc5dd",
     "plex_3mm_matched": "b13714af3c19f4d0f2c7f09bfe594fb57f614095ea80f8d4200ccc78f64f4195",
-    "plex_3mm_export": "a48132bd7f15199973970cfff86d372b6c3ee780fd82310489d64ef38eb1e0c8",
+    "plex_3mm_export": "ad27914576acd86662f68253d86429a3f619f868a10317a3d7c8e72d08766da8",
 }
 # The presets that carry the notice, and the others.
 UNDER_THE_NOTICE = ("angiovue_3mm", "triton_3mm", "triton_6mm")

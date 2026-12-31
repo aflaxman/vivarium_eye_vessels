@@ -51,6 +51,8 @@ configuration:
             couple_spread: 1.0            # distance of an artery and a vein that run side by side, relative to their distance on the plexus
         capillaries:
             side_trees: 1                 # a field that is listed below is built with side trees, small arterioles and venules between the drawn vessels, and capillaries in lines between them; 0, the default of the parameter: the older beds. Read for a listed field alone
+            deep_eyes_differ: 1           # with side trees every eye has numbers of its own for its deepest bed; 0, the default of the parameter: all eyes have the same
+            halo: 1.85                    # mm that are built beyond what is saved of a listed field; an eye with numbers of its own needs 1.82, others 1.5
 
     vessel_network_observer:
         output_directory: null            # default: the results directory of `simulate run`

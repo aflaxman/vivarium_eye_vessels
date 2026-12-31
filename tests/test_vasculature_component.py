@@ -702,7 +702,7 @@ def test_the_layers_and_the_capillary_beds_have_their_parameters_as_defaults() -
         for name, default in parameters.items():
             listed = isinstance(default, tuple)
             assert defaults[section][name] == (list(default) if listed else default)
-    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 452
+    assert len(defaults["layers"]) == 79 and len(defaults["capillaries"]) == 455
     # the four dictionaries are apart: a name that two of them have is two parameters
     assert not set(layers.LAYER_PARAMS) & set(bed_params.PARAMS)
     assert set(plexus.PARAMS) & set(bed_params.PARAMS) == {"halo"}
@@ -1982,17 +1982,23 @@ def test_helpers_step_the_default_specification() -> None:
     assert len(sim.get_population(ELEMENT_COLUMNS)) == vasculature.n_elements
 
 
+# What the shipped specification asks of the beds of a field that is listed in it.
+OF_A_LISTED_FIELD = {"side_trees": 1, "deep_eyes_differ": 1, "halo": 1.85}
+
+
 def test_default_specification_states_the_defaults_of_the_engine() -> None:
-    """The spec repeats a few engine parameters for its readers; they must not drift. One
-    value of it is no default: a field that is listed there is built with side trees, which
-    the parameters of the capillary beds leave out."""
+    """The spec repeats a few engine parameters for its readers; they must not drift. Three
+    values of it are no defaults: a field that is listed there is built with side trees and
+    with a deep bed of the eye's own, which the parameters of the capillary beds leave out, and
+    with the halo that such a bed needs."""
     with open(simulation.DEFAULT_SPEC) as f:
         section = yaml.safe_load(f)["configuration"]["retinal_vasculature"]
     assert section["plexus"], "the spec shows the parameters a user is likely to change"
     defaults = RetinalVasculature.CONFIGURATION_DEFAULTS["retinal_vasculature"]
     assert set(section) <= set(defaults)
-    assert section.pop("capillaries") == {"side_trees": 1}
-    assert defaults["capillaries"]["side_trees"] == bed_params.PARAMS["side_trees"] == 0
+    assert section.pop("capillaries") == OF_A_LISTED_FIELD
+    for switch in ("side_trees", "deep_eyes_differ"):
+        assert defaults["capillaries"][switch] == bed_params.PARAMS[switch] == 0
     for name, value in section.items():
         stated = value if isinstance(value, dict) else {name: value}
         engine = defaults[name] if isinstance(value, dict) else defaults
@@ -2202,7 +2208,7 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
     ]
     for section, defaults in (
         ("layers", layers.LAYER_PARAMS),
-        ("capillaries", {**bed_params.PARAMS, "side_trees": 1}),
+        ("capillaries", {**bed_params.PARAMS, **OF_A_LISTED_FIELD}),
     ):
         assert sorted(component[section]) == sorted(defaults), section
         assert component[section] == json.loads(json.dumps(defaults)), section
@@ -2282,7 +2288,7 @@ def test_simulate_run_writes_the_network_of_a_field_that_a_specification_asks_fo
     pd.testing.assert_frame_equal(
         network.load_network(results / f"vessel_network_seed{seed}.parquet"), table
     )
-    expected = capillaries.network(state, table, centre, side, {"side_trees": 1})
+    expected = capillaries.network(state, table, centre, side, OF_A_LISTED_FIELD)
     pd.testing.assert_frame_equal(nodes, expected[0], check_exact=True)
     pd.testing.assert_frame_equal(segments, expected[1], check_exact=True)
     assert meta == expected[2]

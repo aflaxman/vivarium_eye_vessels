@@ -56,6 +56,8 @@ THE_NUMBERS_OF_THE_TESTS: dict[str, Any] = dict(
     free=0.5,
     free_deg=20.0,
     free_lengths=(0.1, 0.3),
+    across=0.2,
+    shortest_mm=0.0,
 )
 ENOUGH = 16
 
@@ -1152,7 +1154,7 @@ def test_a_line_that_is_let_go_takes_the_direction_without_ways_downhill() -> No
     found = downhill.let_go(flow, angle, free, out, rule)
     for i, j in np.ndindex(shape):
         down = math.cos(free[i, j] - flow.angle[i, j])
-        share = 0.8 * out[i, j] * abs(down) ** 0.15
+        share = 0.8 * out[i, j] * abs(down) ** THE_NUMBERS_OF_THE_TESTS["across"]
         sense = 1.0 if down >= 0.0 else -1.0
         way = [
             share * sense * of(free[i, j]) + (1.0 - share) * of(angle[i, j])
@@ -1308,7 +1310,7 @@ NO_NUMBER = ("1", None, True, [1.0], np.nan, np.inf, -np.inf, 10**400, -(10**400
 AT_MOST = dict(from_mm2=0.02, road=1.0, reach=3.0, weak=3.0, edge_mm=3.0)
 AT_MOST |= dict(around=1.0, around_edge=1.0, around_edge_mm=3.0)
 AT_MOST |= dict(from_edge=20.0, from_edge_mm=3.0)
-AT_MOST |= dict(hold_over_mm=3.0, free=1.0, free_deg=180.0)
+AT_MOST |= dict(hold_over_mm=3.0, free=1.0, free_deg=180.0, across=1.0, shortest_mm=0.3)
 AT_LEAST = dict(edge_mm=0.001, around=0.2, around_edge=0.2, around_edge_mm=0.001)
 AT_LEAST |= dict(from_edge=1.0, from_edge_mm=0.001, hold_over_mm=0.001)
 THE_PAIRS = dict(weak_mm=100, hold_mm=3, free_lengths=100)
@@ -1402,7 +1404,9 @@ def test_the_record_of_the_rule() -> None:
     with pytest.raises(TypeError):
         downhill.Rule(bend=1.0)
     for name, value in THE_NUMBERS_OF_THE_TESTS.items():
-        assert getattr(rule, name) == value != getattr(downhill.Rule(), name), name
+        # no way is left out here for being short, as by default (test_retina_deep_of_the_eye.py)
+        alike = value == getattr(downhill.Rule(), name)
+        assert getattr(rule, name) == value and alike == (name == "shortest_mm"), name
 
 
 def test_the_numbers_of_a_rule_are_computed_with_as_numbers_of_python() -> None:

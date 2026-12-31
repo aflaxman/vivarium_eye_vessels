@@ -137,6 +137,8 @@ STREAMS: dict[str, int] = {
     # and the ways on which the deep bed drains:
     "way_hold": 52063,  # how far about a foot the lines keep to them,
     "way_free": 52064,  # and how they stray farther out
+    # which of two values the numbers of the deep bed of an eye have
+    "deep_of_the_eye": 52065,
 }
 
 _GOLDEN = np.uint64(0x9E3779B97F4A7C15)

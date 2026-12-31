@@ -7,62 +7,75 @@ takes the vessels of a field as a network with depths
 (:mod:`~vivarium_eye_vessels.retina.interchange`) and the surfaces between the layers of
 that retina. The package has no Vivarium dependency.
 
-- :mod:`~vivarium_eye_vessels.octa.presets` holds a device, its scan pattern and its
-  export software as numbers: the frozen record ``Preset``, the eight presets of
-  ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm; ``plex_3mm_matched``, the
-  PLEX Elite at 3 mm with some numbers of two searches outside the package, which matched
-  them to published pictures of the superficial and of the deep slab together with the
-  vessels that the package builds with side trees; and last ``plex_3mm_export``, the same
-  with numbers of its look that were fitted, with those vessels, on the medians of the
-  real scans of one public set as the device saves them), and for every number of every
-  preset where it comes from (``EVIDENCE``). ``preset(name, **changes)`` gives a preset
-  with fields replaced. But for these no number of a preset is fitted: they are published
-  values, assumptions and start values. A preset also has forms, rules of the chain
-  between which the evidence has not decided: the law of one look (``LOOK_LAWS``) with the
-  pairs of repeats that a look is the mean of, the rule by which a lumen has its looks
-  (``LOOKS_RULES``), a speckle that is correlated along depth, a tail whose weight rises
-  with the calibre and a static noise that grows with the tissue. Every preset keeps the
-  forms with which its numbers were set, and no form is changed alone. Twenty-five more
-  forms are off unless a preset has them. The first six presets have none on,
-  ``plex_3mm_matched`` has all but ``removal_grey``, ``speckle_even``,
-  ``background_from``, ``row_offset_over_um`` and ``gain_rule``, and ``plex_3mm_export``
-  sixteen, those five among them. They are: a static noise that comes in clusters
-  (``clusters`` of a zone of the noise), one that a row has in part in common (``rows``),
-  one that is fainter where the zone holds more tissue (``thin_power``), one whose grain
-  is drawn out into short strokes (``strokes_px``) and one that leans to bright values
+- :mod:`~vivarium_eye_vessels.octa.presets` holds a device, its scan pattern and its export
+  software as numbers: the frozen record ``Preset``, the eight presets of ``PRESETS``
+  (AngioVue, Triton and PLEX Elite at 3 and 6 mm; ``plex_3mm_matched``, the PLEX Elite at 3 mm
+  with some numbers of two searches outside the package, which matched them to published
+  pictures of the superficial and of the deep slab together with the vessels that the package
+  builds with side trees; and last ``plex_3mm_export``, the same with numbers of its look that
+  were fitted, with those vessels, on the medians of the real scans of one public set as the
+  device saves them), and for every number of every preset where it comes from (``EVIDENCE``).
+  ``preset(name, **changes)`` gives a preset with fields replaced. But for these no number of
+  a preset is fitted: they are published values, assumptions and start values. A preset also
+  has forms, rules of the chain between which the evidence has not decided: the law of one
+  look (``LOOK_LAWS``) with the pairs of repeats that a look is the mean of, the rule by which
+  a lumen has its looks (``LOOKS_RULES``), a speckle that is correlated along depth, a tail
+  whose weight rises with the calibre and a static noise that grows with the tissue. Every
+  preset keeps the forms with which its numbers were set, and no form is changed alone.
+  Thirty-six more forms are off unless a preset has them. The first six presets have none on,
+  ``plex_3mm_matched`` has twenty, of the first twenty-five below all but ``removal_grey``,
+  ``speckle_even``, ``background_from``, ``row_offset_over_um`` and ``gain_rule``, and
+  ``plex_3mm_export`` twenty-eight: all but eight of the twenty, those five, and the last
+  eleven below. They are: a static noise that comes in
+  clusters (``clusters`` of a zone of the noise), one that a row has in part in common
+  (``rows``), one that is fainter where the zone holds more tissue (``thin_power``), one whose
+  grain is drawn out into short strokes (``strokes_px``) and one that leans to bright values
   (``skew``), a share of its flow that a slab loses to the removal of projections where a
-  vessel lies above it (``removal_loss``), a faint copy of that vessel that the removal
-  leaves there (``removal_grey``), and a fainter one where the slab shows little flow of
-  its own (``removal_near``), a level that the removal takes from the noise of the slab,
-  which it leaves the rougher (``removal_noise``), a noise that is the stronger where the
-  slab shows more flow about the place (``noise_beside_flow``), a speckle of its own of a
-  slab below the first (``speckle_below``), one that evens out over wide vessels, so that
-  they are smooth (``speckle_even``), a background of its own that such a slab loses in
-  the place of the local one of the display (``removal_background``), a soft grey of such
-  a slab about the vessels that lie above it (``removal_haze``), one about the feet of the
-  venules that rise from it (``foot_grey``) and a faint one in patches of the tissue (a
-  record ``Veil``), a signal of the capillaries of the two deeper beds that differs from
-  vessel to vessel (a record ``Uneven``), a speckle whose A-scans are alike as far as the
-  beam reaches (``speckle_rule``, with the words of ``SPECKLE_RULES``), a local background
-  of the picture held at a level (``background_most`` of a ``Display``), one of what lies
-  above a level, which leaves plain noise as it is (``background_from``), a second
-  background over a wider reach (``background_wide``), an offset of a row that is read
-  about every place of it (``row_offset_over_um``), a gain of a scan that moves the white
-  of the display alone (``gain_rule``, with the words of ``GAIN_RULES``), the gaps of thin
-  vessels in which no red cell passed (a record ``Gaps``) and a drift of the eye, which
-  lays every B-scan a little aside of the one before it (``drift_um``, ``drift_even`` and
-  ``drift_back`` of a ``Motion``). A form of these twenty-five that is off leaves every
-  array as it is, and has no evidence. ``FORMS`` is the one list of the forms, with what
-  each is and the value with which it is off, and ``forms_of(preset)`` gives those of a
-  preset. ``looks_gain`` is the expected largest of some looks and
-  ``plateau_gain(preset, speckle)`` the unit V of a picture. ``digest(preset)`` is one
-  text for all fields of a preset, ``rests_on_all_scans(name)`` the numbers of a preset
-  that still rest on test pictures of a label set, and ``NOT_CLAIMED`` what a preset must
-  not be taken to claim, with ``NOT_CLAIMED_OF_ITS_CUT``, the lines of it that are of the
-  bounds of its slabs. A preset may bring a number of the randomiser of its own
-  (``RANDOMISER``, with ``RANDOMISER_EVIDENCE``). Three presets carry a notice:
-  ``NONCOMMERCIAL`` names them, ``NOTICE`` is the notice, and ``terms(name)`` gives it for
-  a preset that carries it and None for the others.
+  vessel lies above it (``removal_loss``), a faint copy of that vessel that the removal leaves
+  there (``removal_grey``), and a fainter one where the slab shows little flow of its own
+  (``removal_near``), a level that the removal takes from the noise of the slab, which it
+  leaves the rougher (``removal_noise``), a noise that is the stronger where the slab shows
+  more flow about the place (``noise_beside_flow``), a speckle of its own of a slab below the
+  first (``speckle_below``), one that evens out over wide vessels, so that they are smooth
+  (``speckle_even``), a background of its own that such a slab loses in the place of the local
+  one of the display (``removal_background``), a soft grey of such a slab about the vessels
+  that lie above it (``removal_haze``), one about the feet of the venules that rise from it
+  (``foot_grey``) and a faint one in patches of the tissue (a record ``Veil``), a signal of
+  the capillaries of the two deeper beds that differs from vessel to vessel (a record
+  ``Uneven``), a speckle whose A-scans are alike as far as the beam reaches (``speckle_rule``,
+  with the words of ``SPECKLE_RULES``), a local background of the picture held at a level
+  (``background_most`` of a ``Display``), one of what lies above a level, which leaves plain
+  noise as it is (``background_from``), a second background over a wider reach
+  (``background_wide``), an offset of a row that is read about every place of it
+  (``row_offset_over_um``), a gain of a scan that moves the white of the display alone
+  (``gain_rule``, with the words of ``GAIN_RULES``), the gaps of thin vessels in which no red
+  cell passed (a record ``Gaps``) and a drift of the eye, which lays every B-scan a little
+  aside of the one before it (``drift_um``, ``drift_even`` and ``drift_back`` of a
+  ``Motion``); and beside these twenty-five the seams of a scan, B-scans at which the eye
+  makes a step that the B-scans after them keep, less what ``drift_back`` takes away
+  (``seam_rate``, ``seam_um`` and ``seam_again`` of a ``Motion``), an offset of a row that is
+  a factor on the row and leaves its black black (``row_offset_rule`` of a ``Display``, with
+  the words of ``ROW_RULES``), a curve of the display that bends near the white
+  (``shoulder``), a loss to the removal that goes with a power of what lies above the slab
+  (``removal_power``), a removal that goes by the mean of what lies above over a reach
+  (``removal_reach_um``) and one that does less to the noise of a slab where that shows little
+  flow of its own (``removal_noise_near``), a share of the lost flow that comes back as a soft
+  grey (``removal_even``), a wide background of its own of such a slab (``removal_wide``), a
+  blur that is another across the rows of a picture than along them (``smooth_across``), a
+  speckle that is alike between neighbouring B-scans (``speckle_across``) and a share of
+  the flow that is spread over the places about it, more at some rows and places of a scan
+  than at others (a record ``Sharpness``). A form of these thirty-six that is off leaves every
+  array as it is, and has no evidence. ``FORMS`` is the one list of the forms, with what each
+  is and the value with which it is off, and ``forms_of(preset)`` gives those of a preset.
+  ``looks_gain`` is the expected largest of some looks and ``plateau_gain(preset, speckle)``
+  the unit V of a picture. ``digest(preset)`` is one text for all fields of a preset,
+  ``rests_on_all_scans(name)`` the numbers of a preset that still rest on test pictures of a
+  label set, and ``NOT_CLAIMED`` what a preset must not be taken to claim, with
+  ``NOT_CLAIMED_OF_ITS_CUT``, the lines of it that are of the bounds of its slabs. A preset
+  may bring a number of the randomiser of its own (``RANDOMISER``, with
+  ``RANDOMISER_EVIDENCE``). Three presets carry a notice: ``NONCOMMERCIAL`` names them,
+  ``NOTICE`` is the notice, and ``terms(name)`` gives it for a preset that carries it and None
+  for the others.
 - :mod:`~vivarium_eye_vessels.octa.presets_noncommercial` holds those three presets,
   ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm``, number by number with their
   evidence, under the notice, which stands at its head (``NOTICE``) and in the text
@@ -137,63 +150,68 @@ that retina. The package has no Vivarium dependency.
   to strand, ``LEAST_ANGLE_DEG`` and ``PIECES_OF_A_DIRECTION`` by which angle, and
   ``along_lines`` makes the number) and with a ``smooth_number`` of the place. The patches of
   a ``Veil`` go by a ``smooth_number`` as well.
-- :mod:`~vivarium_eye_vessels.octa.motion` draws what the movement of the eye leaves in
-  the scan of a seed, as arrays and without a picture. ``plan(preset, seed, volume,
-  motion, blinks)`` gives the ``Plan`` of one volume: for every B-scan its displacement
-  in um, by its events and, for a preset that has one, by the drift of the eye, the
-  strength of its bright line, the gain of its dark line, its small raise and whether a
-  blink took it, with the events and the blinks as they were drawn. ``strips(preset,
-  seed, motion)`` gives the displacement of every row and of every column of the merged
-  picture of a device with two volumes, and ``strips_drawn`` lists the strips.
-  ``shifts(grid, volume, offset_um, strips, reach)`` gives the shift of every A-scan of
-  a volume in whole fine pixels, with the A-scans whose shift the reach cut; so the
-  steps of a drift that the A-scans read are longer than those of its plan;
-  ``reach_px(preset, beam_fwhm_um)`` is how far the beam of a scan lets an A-scan be
-  displaced; and ``texture`` and ``rise`` say how far the bright lines raise every
-  A-scan towards free flow. A displacement is (dx, dy) in um in the frame of the eye,
-  and an A-scan with the shift (sx, sy) reads a map of the fine grid sx fine columns to
-  the right of its own place and sy fine rows above it. A seed is the same scan at every
-  ``motion``: the events of less motion are the first events of more, and its drift is
-  the same walk with smaller steps. The acquisition draws the plan of every scan that it
-  makes.
-- :mod:`~vivarium_eye_vessels.octa.acquire` is one scan of a scene. ``acquire(scene,
-  seed, acquisition, slabs)`` draws the motion of the scan, lays the beam of the scan
-  over every depth cell (``cell_under_beam``), reads the cells at the A-scans, each at
-  the place to which it is displaced (``cells_at_a_scans``, which a scene keeps for the
-  width of a beam and the scan without a displacement; ``mostly_displaced`` says of
-  which volume it keeps nothing; ``parts_to_lay_again`` and ``cell_in_parts`` lay the
-  beam again where displaced A-scans read, for the labels as well), lays the gaps of
-  thin vessels on them for a preset that has gaps (``share_in_gaps``, ``with_gaps``),
-  counts from the top the looks of blood that each A-scan sees (``looks_seen``), gives
-  every cell the speckle of the largest of its looks (``speckle_normals``,
-  ``largest_look``), projects every slab (``project``) and, a second time, the cells
-  above a slab for the tail that the vessels above leave in it (and once more, under a
-  preset with ``removal_loss``, ``removal_grey``, ``removal_haze`` or ``removal_noise``, for
-  what the slab loses with that tail, for the greys that are left there and for what is left
-  of its noise), dims the B-scans of dark lines and takes those of a blink away, merges the
-  volumes and smooths them (``merged``), composes every slab of its flow, its tail and its
-  static noise, raises the bright lines, and displays and exports the pictures
-  (``processed``, which lays the haze of the removal and the greys of a ``foot_grey`` and of
-  a ``veil`` on, ``white_of_shot``, ``grey_levels``, ``exported``). It returns a
-  ``Shot``: the exported picture of every slab that was asked for, the same before the
-  display curve in units of V, the noise-free signal, for a slab from which the device
-  removes projections the picture before the removal, and a record of what acted where,
-  with the scene that it is a scan of (the preset, the field with its centre, the
-  network and one text for its vessels and slabs), the forms of the preset that the
-  pictures were made with (``forms``), the reflectance of the scan, the masks of where a
-  tail acted and what moved: the events and the blinks of every volume, the strips, the
-  displacement of every B-scan, the shift with which every A-scan read its cells
-  (``shift_px``), and maps of the lines that were raised, dimmed or lost. ``acquire``
-  takes every scan: ``Acquisition()`` is the nominal scan of the device,
-  ``Acquisition(motion=0)`` the nominal scan without motion and
-  ``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing
-  else, but for the gaps and the greys about the feet of venules and in patches of a preset
-  that has them. ``check_scan(preset, seed, acquisition, slabs)`` refuses what ``acquire``
-  would refuse of a preset and of the settings of a scan, without a scene and without a
-  picture: whoever makes many scans asks it of each before the first is taken.
-  ``check_shot(scene, shot)`` refuses, by what differs, a shot that is no scan of a
-  scene: the labels and what a scan could show in depth ask it first. ``ends_of_filter``
-  says how many pixels from its centre the filter of a beam ends.
+- :mod:`~vivarium_eye_vessels.octa.motion` draws what the movement of the eye leaves in the
+  scan of a seed, as arrays and without a picture. ``plan(preset, seed, volume, motion,
+  blinks)`` gives the ``Plan`` of one volume: for every B-scan its displacement in um, by its
+  events and, for a preset that has them, by the drift of the eye and by the seams of the
+  scan, after each of which the B-scans stay aside but for what ``drift_back`` takes away, the
+  strength of its bright line, the gain of its dark line, its small raise and whether a blink
+  took it, with the events and the blinks as they were drawn. ``strips(preset, seed, motion)``
+  gives the displacement of every row and of every column of the merged picture of a device
+  with two volumes, and ``strips_drawn`` lists the strips. ``shifts(grid, volume, offset_um,
+  strips, reach)`` gives the shift of every A-scan of a volume in whole fine pixels, with the
+  A-scans whose shift the reach cut; so the steps of a drift that the A-scans read are longer
+  than those of its plan; ``reach_px(preset, beam_fwhm_um)`` is how far the beam of a scan
+  lets an A-scan be displaced; and ``texture`` and ``rise`` say how far the bright lines raise
+  every A-scan towards free flow. A displacement is (dx, dy) in um in the frame of the eye,
+  and an A-scan with the shift (sx, sy) reads a map of the fine grid sx fine columns to the
+  right of its own place and sy fine rows above it. A seed is the same scan at every
+  ``motion``: the events of less motion are the first events of more, its drift is the same
+  walk with smaller steps, and its seams are among those of more, with smaller steps as well.
+  The acquisition draws the plan of every scan that it makes.
+- :mod:`~vivarium_eye_vessels.octa.acquire` is one scan of a scene. ``acquire(scene, seed,
+  acquisition, slabs)`` draws the motion of the scan, lays the beam of the scan over every
+  depth cell (``cell_under_beam``), reads the cells at the A-scans, each at the place to which
+  it is displaced (``cells_at_a_scans``, which a scene keeps for the width of a beam and the
+  scan without a displacement; ``mostly_displaced`` says of which volume it keeps nothing;
+  ``parts_to_lay_again`` and ``cell_in_parts`` lay the beam again where displaced A-scans
+  read, for the labels as well), lays the gaps of thin vessels on them for a preset that has
+  gaps (``share_in_gaps``, ``with_gaps``) by the looks of blood about a place
+  (``looks_about``), counts from the top the looks of blood that each A-scan sees
+  (``looks_seen``), gives every cell the speckle of the largest of its looks
+  (``speckle_normals``, ``largest_look``), projects every slab (``project``) and, a second
+  time, the cells above a slab for the tail that the vessels above leave in it (and once more,
+  under a preset with ``removal_loss``, ``removal_grey``, ``removal_haze`` or
+  ``removal_noise``, for what the slab loses with that tail, for the greys that are left there
+  and for what is left of its noise), dims the B-scans of dark lines and takes those of a
+  blink away, merges the volumes and smooths them (``merged``, across the rows by
+  ``smooth_across`` times the width along them), spreads a share of the flow of every slab
+  over the places about it for a preset that has a ``sharpness`` (``share_spread``,
+  ``spread_out``), composes every slab of its flow, its tail and its static noise, with what
+  comes back of the flow that the removal took under one with ``removal_even``, raises the
+  bright lines, and displays and exports the pictures (``processed``, which lays the haze of
+  the removal and the greys of a ``foot_grey`` and of a ``veil`` on, ``white_of_shot``,
+  ``grey_levels``, ``exported``). It returns a ``Shot``: the exported picture of every slab
+  that was asked for, the same before the display curve in units of V, the noise-free signal,
+  for a slab from which the device removes projections the picture before the removal, and a
+  record of what acted where, with the scene that it is a scan of (the preset, the field with
+  its centre, the network and one text for its vessels and slabs), the forms of the preset
+  that the pictures were made with (``forms``), the reflectance of the scan, the masks of
+  where a tail acted, how much of its flow a slab lost to the removal and what came back of it
+  (``lost_to_removal``, ``back_from_removal``), the share of the flow that the scan spread
+  (``share_spread``) and what moved: the events and the blinks of every volume, the strips,
+  the displacement of every B-scan, the shift with which every A-scan read its cells
+  (``shift_px``), and maps of the lines that were raised, dimmed or lost. ``acquire`` takes
+  every scan: ``Acquisition()`` is the nominal scan of the device, ``Acquisition(motion=0)``
+  the nominal scan without motion and ``Acquisition(background=0, tails=0, motion=0)`` the
+  scan with speckle and nothing else, but for what a preset has of these: the gaps, the share
+  of a ``sharpness`` that is the same everywhere, and the greys about the feet of venules and
+  in patches. ``check_scan(preset, seed, acquisition, slabs)`` refuses what ``acquire`` would
+  refuse of a preset and of the settings of a scan, without a scene and without a picture:
+  whoever makes many scans asks it of each before the first is taken. ``check_shot(scene,
+  shot)`` refuses, by what differs, a shot that is no scan of a scene: the labels and what a
+  scan could show in depth ask it first. ``ends_of_filter`` says how many pixels from its
+  centre the filter of a beam ends.
 - :mod:`~vivarium_eye_vessels.octa.compose` is what a scan lays beside the flow of a
   slab, and the rule by which a slab is composed. ``reflectance`` gives the reflectance
   of a scan at every A-scan from its signal strength, its tilt, its vignette and the
@@ -211,48 +229,51 @@ that retina. The package has no Vivarium dependency.
   device removes projections the flow that stands out from what is left of the tail
   (``Composition``, with the slab before the removal and three masks).
   ``lost_to_removal`` is the share of its own flow that such a slab loses
-  under a preset with ``removal_loss``, by what the scan shows of the vessels above it,
-  ``grey_of_removal`` the grey that is added to the slab under a preset with
-  ``removal_grey``, by the same, times ``share_of_own_flow`` under one with
+  under a preset with ``removal_loss``, by what the scan shows of the vessels above it or,
+  with a ``removal_power``, by that power of it; ``above_about`` gives the mean of what
+  the scan shows there over a ``removal_reach_um``. ``back_from_removal`` is the soft grey
+  that comes back of the lost flow under a preset with ``removal_even``,
+  ``grey_of_removal`` the grey that is added to the slab under one with ``removal_grey``,
+  by what the scan shows above it as well, times ``share_of_own_flow`` under one with
   ``removal_near``, ``noise_after_removal`` what one with ``removal_noise`` leaves of the
-  static noise, and ``rise_beside_flow`` by what one with ``noise_beside_flow`` multiplies
-  that. ``grey_at_feet`` is the soft grey of a preset with
-  ``foot_grey`` about the places at which venules rise from the slab (``Slab.feet``), and
-  ``grey_in_patches`` the faint one of a preset with a ``veil`` where the slab holds vessels
-  of its own, which a scan shows with its grain (``grain_of_scan``).
+  static noise, more of it where the slab shows little flow of its own under one with
+  ``removal_noise_near``, and ``rise_beside_flow`` by what one with ``noise_beside_flow``
+  multiplies that. ``grey_at_feet`` is the soft grey of a preset with ``foot_grey`` about the
+  places at which venules rise from the slab (``Slab.feet``), and ``grey_in_patches`` the
+  faint one of a preset with a ``veil`` where the slab holds vessels of its own, which a scan
+  shows with its grain (``grain_of_scan``).
 - :mod:`~vivarium_eye_vessels.octa.labels` gives a shot its truth. ``labels(scene, shot,
-  slabs, fine, policies)`` returns arrays on the grid of the exported picture, each
-  drawn from the network and the record of the shot and never detected in the picture:
-  the lumen of every slab, kind and bed, the calibre, centre lines thinned to one pixel,
-  the avascular zone, the most that the scan can show of a slab (``visible_<slab>``: the
-  vessels whose expected picture value stands above the level that hides a vessel in
-  this scan, before the display of the device, which can leave some of its pixels black;
-  it is more than a grader draws), the label of every policy, and where the scan left
-  its marks (the masks of where a tail acted, bright and dark lines, blinks, how far an
-  A-scan read from its place and how far apart two volumes read, and the reflectance). A
-  ``Policy`` is the rule of a public label set as a record of words and numbers, which
-  says which vessels its graders mark and how they draw them; the code that draws reads
-  the record and knows no policy by its name. ``POLICIES`` holds the start values of
-  five, none of them fitted, ``POLICY_EVIDENCE`` where each of their numbers comes from,
-  ``CALIBRATIONS`` the calibrations of the large-vessel label that were run for pictures
-  of this chain (none), and ``LABELS`` the type, the unit and the definition of every
-  label. A whole drawn vessel, which a policy keeps or drops as one, is the chain of
-  drawn pieces between two forks, found by the numbers of the nodes of the pieces: a
-  network has no name for it. The labels take every shot that the acquisition makes and
-  follow its scan: a label lies where the picture has what it marks, also in a B-scan or
-  a strip that the movement of the eye displaced, by the shift of every A-scan in the
-  record. A share of a device with two volumes is the mean of what each volume read; a
-  line and a stroke are drawn as the first volume read, and what a drift of the eye
-  leaves between two rows, which no A-scan read, lies on the nearer of the two. What
-  hides a vessel in a scan is the level of its static noise and, in a slab from which
-  the device removes projections, what is left of the tail of the vessels above; what a
-  vessel is expected to show is its flow less what the reflectance of the scan, a dark
-  line and a blink take of it. The labels ask the composition for all three, and for
-  what such a slab loses of its flow to the removal; a grey that the removal leaves lies
-  under a vessel and beside it alike and moves no vessel in or out of a label but by the
-  black and the grey levels of the display. Where a preset has gaps, what a vessel is
-  expected to show is less what they take of it in the mean of all scans: where the gaps
-  of one scan lie is in no label.
+  slabs, fine, policies)`` returns arrays on the grid of the exported picture, each drawn from
+  the network and the record of the shot and never detected in the picture: the lumen of every
+  slab, kind and bed, the calibre, centre lines thinned to one pixel, the avascular zone, the
+  most that the scan can show of a slab (``visible_<slab>``: the vessels whose expected
+  picture value stands above the level that hides a vessel in this scan, before the display of
+  the device, which can leave some of its pixels black; it is more than a grader draws), the
+  label of every policy, and where the scan left its marks (the masks of where a tail acted,
+  bright and dark lines, blinks, how far an A-scan read from its place and how far apart two
+  volumes read, and the reflectance). A ``Policy`` is the rule of a public label set as a
+  record of words and numbers, which says which vessels its graders mark and how they draw
+  them; the code that draws reads the record and knows no policy by its name. ``POLICIES``
+  holds the start values of five, none of them fitted, ``POLICY_EVIDENCE`` where each of their
+  numbers comes from, ``CALIBRATIONS`` the calibrations of the large-vessel label that were
+  run for pictures of this chain (none), and ``LABELS`` the type, the unit and the definition
+  of every label. A whole drawn vessel, which a policy keeps or drops as one, is the chain of
+  drawn pieces between two forks, found by the numbers of the nodes of the pieces: a network
+  has no name for it. The labels take every shot that the acquisition makes and follow its
+  scan: a label lies where the picture has what it marks, also in a B-scan or a strip that the
+  movement of the eye displaced, by the shift of every A-scan in the record. A share of a
+  device with two volumes is the mean of what each volume read; a line and a stroke are drawn
+  as the first volume read, and what a drift of the eye leaves between two rows, which no
+  A-scan read, lies on the nearer of the two. What hides a vessel in a scan is the level of
+  its static noise and, in a slab from which the device removes projections, what is left of
+  the tail of the vessels above; what a vessel is expected to show is its flow less what the
+  reflectance of the scan, a dark line and a blink take of it. The labels ask the composition
+  for all three, and for what such a slab loses of its flow to the removal; a grey that the
+  removal leaves lies under a vessel and beside it alike and moves no vessel in or out of a
+  label but by the black and the grey levels of the display. Where a preset has gaps, what a
+  vessel is expected to show is less what they take of it in the mean of all scans: where the
+  gaps of one scan lie is in no label. A ``sharpness`` is in the labels: what a vessel is
+  expected to show is spread as the scan spread its flow.
 - :mod:`~vivarium_eye_vessels.octa.tubes` holds the rule of the truth in depth and
   nothing else. A piece of vessel is every point within its lumen radius of the
   straight line between its two nodes, and the lumen of a network is the union of its

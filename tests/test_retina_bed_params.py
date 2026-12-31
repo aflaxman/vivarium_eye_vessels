@@ -459,6 +459,10 @@ THE_TABLE = """
     downhill_free 1.0
     downhill_free_deg 35.0
     downhill_free_lengths 0.14 0.45
+    downhill_across 0.15
+    downhill_shortest_mm 0.0
+
+    deep_eyes_differ 0
 
     crown_arms 2 4
     crown_fans 0.9
@@ -508,7 +512,7 @@ BY_BED = """
     wobble_deg wobble_steps lumen_sd
 """.split()
 A_PAIR_BY_BED = ("third_angle_deg", "branch_angle_deg")
-SWITCHES = ("dive", "stems", "side_trees")
+SWITCHES = ("dive", "stems", "side_trees", "deep_eyes_differ")
 # The numbers of a field with side trees that are of none of the five rules: those of its
 # drawn vessels, the share of the waviness that a node of a tree takes, how far a branch draws
 # its vessel and three of its terminal ring; what the depth of the intermediate bed, the inner
@@ -611,7 +615,7 @@ def the_comments() -> dict[str, list[str]]:
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
     """Name for name, number for number and kind for kind."""
     defaults = the_defaults()
-    assert len(defaults) == 452
+    assert len(defaults) == 455
     assert set(bed_params.PARAMS) == set(defaults)
     for name, default in defaults.items():
         value = bed_params.PARAMS[name]
@@ -658,6 +662,7 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
         "line_directions",
         "line_ease_rounds",
         "crown_arms",
+        "deep_eyes_differ",
     }
     counted_and_measured = {
         name
@@ -677,6 +682,8 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
     assert bed_params.PARAMS["stems"] == 1
     # and a field is built without side trees unless it is told to build with them
     assert bed_params.PARAMS["side_trees"] == 0
+    # and all eyes have one set of numbers unless they are told to differ
+    assert bed_params.PARAMS["deep_eyes_differ"] == 0
 
 
 def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
@@ -685,7 +692,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     rule of the trees, those of the superficial bed in lines with the two by which its lumens
     go up and down from place to place, those in which the intermediate and the deep bed in
     lines differ from it, those of the drainage of the deep bed, those of the ways by which
-    its lines run to the feet, those of the crowns, and the share of their lumens that the
+    its lines run to the feet, the switch by which eyes differ in them, those of the crowns, and the share of their lumens that the
     vessels between the beds have. The five rules know no parameters, and their numbers stand
     here a second time: every number of ``side_trees.Rule`` under ``side_tree_`` and its name,
     every number of ``lines.Rule`` under ``line_`` and its name, every number of
@@ -698,7 +705,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     assert names[first - 1] == "collecting_from_terminal"
     prefixes = ("side_tree", "line_", "middle_", "deep_line_", "deep_edge_", "deep_patch_")
     prefixes += ("deep_rim_", "deep_sway_", "deep_held_", "deep_drain_", "downhill_")
-    prefixes += ("deep_points_", "deep_crowns_")
+    prefixes += ("deep_points_", "deep_crowns_", "deep_eyes_")
     prefixes += ("superficial_patch_", "crown_", "pathway_lumen")
     assert [name for name in names if name.startswith(prefixes)] == part
     assert part[1:19] == OF_THE_VESSELS_BETWEEN_SIDE_TREES
@@ -708,7 +715,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
         (side_trees.Rule(), "side_tree_", 79),
         (lines.Rule(), "line_", 71),
         (drains.Rule(), "deep_drain_", 3),
-        (downhill.Rule(), "downhill_", 16),
+        (downhill.Rule(), "downhill_", 18),
         (crowns.Rule(), "crown_", 23),
     ):
         of_the_rule = {prefix + n: v for n, v in dataclasses.asdict(rule).items()}
@@ -722,7 +729,7 @@ def test_the_parameters_of_the_side_trees_are_a_part_of_their_own() -> None:
     assert [
         n for n in part if n.startswith("superficial_")
     ] == OF_THE_SUPERFICIAL_BED_IN_LINES
-    assert len(part) == 1 + 18 + 6 + 79 + 71 + 2 + len(of_the_deeper_beds) + 16 + 23 + 2
+    assert len(part) == 1 + 18 + 6 + 79 + 71 + 2 + len(of_the_deeper_beds) + 18 + 23 + 2
 
 
 def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_again() -> None:
@@ -747,6 +754,7 @@ def test_a_number_of_the_lines_of_a_deeper_bed_is_one_of_the_superficial_bed_aga
         f"deep_drain_{field.name}" for field in dataclasses.fields(drains.Rule)
     ]
     of_the_beds_alone = [*OF_THE_DEEPER_BEDS_IN_LINES, *of_the_drainage]
+    of_the_beds_alone.append("deep_eyes_differ")
     assert left == ["deep_inlets", "deep_cover", *of_the_beds_alone]
 
 
@@ -1099,13 +1107,13 @@ def test_the_module_imports_nothing_of_the_package_and_makes_no_generator() -> N
     names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
     attributes = {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
     assert not (names | attributes) & {"default_rng", "RandomState", "Generator", "random"}
-    # its public names are the dictionary and its merge
+    # its public names are the dictionary, its merge, and what of it is an eye's own
     public = {
         node.name
         for node in tree.body
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and not node.name.startswith("_")
     }
-    assert public == {"parameters"}
+    assert public == {"parameters", "of_the_deep_bed"}
     assigned = {
         target.id
         for node in tree.body
@@ -1113,4 +1121,4 @@ def test_the_module_imports_nothing_of_the_package_and_makes_no_generator() -> N
         for target in [node.target]
         if isinstance(target, ast.Name) and not target.id.startswith("_")
     }
-    assert assigned == {"PARAMS"}
+    assert assigned == {"PARAMS", "DEEP_OF_AN_EYE"}

@@ -186,6 +186,7 @@ OF_A_FIELD_WITH_SIDE_TREES = (
     *OF_THE_LINES,
     *OF_THE_DEEPER_BEDS,
     *OF_THE_CROWNS,
+    "deep_eyes_differ",
 )
 # What the names of the numbers of the lines of a bed begin with: the first of these names that
 # there is counts.
@@ -544,7 +545,8 @@ def test_without_the_parameter_nothing_of_side_trees_is_asked(
     trees asks is called, neither for the field nor for its plan.
 
     And with the switch at 0 none of the numbers of a field with side trees is read. With
-    every one of them at -1, with which no such field can be built, the field has the nodes,
+    every one of them at -1, and the switch among them turned, with which no such field
+    can be built, the field has the nodes,
     the segments and the layer grid that it has with the defaults, to the last bit, and its
     description differs in the values of these parameters alone. It has no key for side
     trees."""
@@ -562,6 +564,7 @@ def test_without_the_parameter_nothing_of_side_trees_is_asked(
         for name, default in bed_params.PARAMS.items()
         if name in OF_A_FIELD_WITH_SIDE_TREES
     }
+    at_minus_one["deep_eyes_differ"] = 1 - bed_params.PARAMS["deep_eyes_differ"]
     with pytest.raises(ValueError, match="side_tree_"):
         capillaries.check_parameters({**WITH_SIDE_TREES, **at_minus_one})
 
@@ -646,6 +649,7 @@ def test_every_number_of_the_five_rules_is_the_parameter_of_its_name(
             *("from_mm2", "road", "reach", "weak", "weak_mm", "edge_mm"),
             *("around", "around_edge", "around_edge_mm", "from_edge", "from_edge_mm"),
             *("hold_mm", "hold_over_mm", "free", "free_deg", "free_lengths"),
+            *("across", "shortest_mm"),
         ],
     }
     assert names == of_a_few[prefix] if prefix in of_a_few else len(names) > 20
@@ -3162,8 +3166,8 @@ REFUSED: list[tuple[str, Any, str]] = [
             ("middle_level_um", 50.1, "a depth from 0 to 50 um"),
             ("middle_edge_farther", -0.01, "a distance from 0 to 0.5 mm"),
             ("middle_edge_farther", 0.51, "a distance from 0 to 0.5 mm"),
-            ("deep_edge_farther", -0.01, "a distance from 0 to 0.5 mm"),
-            ("deep_edge_farther", 0.51, "a distance from 0 to 0.5 mm"),
+            ("deep_edge_farther", -0.11, "a distance from -0.1 to 0.5 mm"),
+            ("deep_edge_farther", 0.51, "a distance from -0.1 to 0.5 mm"),
             ("deep_edge_wide", -0.01, "a distance from 0 to 0.5 mm"),
             ("deep_edge_wide", 0.51, "a distance from 0 to 0.5 mm"),
             ("deep_edge_rough", -0.01, "a distance from 0 to 0.5 mm"),

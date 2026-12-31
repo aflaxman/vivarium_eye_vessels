@@ -77,6 +77,8 @@ import pytest
 import yaml
 from click.testing import CliRunner
 from octa_helpers import (
+    A_SHARPNESS,
+    FLAT,
     PATTERN,
     REPOSITORY,
     Tables,
@@ -89,6 +91,7 @@ from octa_helpers import (
     network,
     vessel,
     with_drift,
+    with_seams,
 )
 from octa_presets_noncommercial import FORMS, IN_A_README, MOTION_SHAPE
 from octa_presets_noncommercial import NUMBERS as UNDER_NOTICE
@@ -117,6 +120,9 @@ from vivarium_eye_vessels.retina.dataset import DatasetError, UnusableDirectory
 from vivarium_eye_vessels.vnv import capillary_anatomy, capillary_report
 
 # The small pattern in the place of that of a preset, as the params of a run give it.
+# What a run that grows its eyes takes for the beds where nobody says: side trees, a deep bed
+# of its own for every eye, and the halo that such a bed needs.
+GROWN_BEDS = {"side_trees": 1, "deep_eyes_differ": 1, "halo": 1.85}
 SMALL = {"presets": {"angiovue_3mm": dict(PATTERN)}}
 SMALL_DEVICE = preset("angiovue_3mm", **PATTERN)
 # What every run of these tests asks for unless a test says otherwise.
@@ -442,9 +448,8 @@ def said_in(document: str, heading: str) -> str:
 
 
 def the_forms_that_are_on(device: presets.Preset) -> str:
-    """The numbers of the twenty-five forms that are off unless a preset has them, as far as
-    a preset has them on, as the README of a data set says them, and what is off not at
-    all."""
+    """The numbers of the thirty-six forms that are off unless a preset has them, as far as a
+    preset has them on, as the README of a data set says them, and what is off not at all."""
     display, gaps, moves = device.display, device.gaps, device.motion
     share, sigma_um = display.background_wide
     loss, grey = device.removal_loss, device.removal_grey
@@ -469,13 +474,20 @@ def the_forms_that_are_on(device: presets.Preset) -> str:
         (len(drawn_out), f"`strokes_px` of the noise = {' and '.join(drawn_out)}"),
         (len(leaning), f"`skew` of the noise = {' and '.join(leaning)}"),
         (loss, f"`removal_loss` = {loss:g}"),
-        (grey, f"`removal_grey` = {grey:g} V"),
     ]
+    power, evened_um = device.removal_power, device.removal_reach_um
+    said.append((power != 1, f"`removal_power` = {power:g}"))
+    said.append((evened_um, f"`removal_reach_um` = {evened_um:g} um"))
+    back, about_um = device.removal_even
+    said.append((back, f"`removal_even` = {back:g} over {about_um:g} um"))
+    said.append((grey, f"`removal_grey` = {grey:g} V"))
     near, near_um = device.removal_near
     said.append((near, f"`removal_near` = {near:g} V over {near_um:g} um"))
     taken, rougher = device.removal_noise
     of_noise = f"`removal_noise` = {taken:g} V and the share {rougher:g}"
     said.append((max(taken, rougher), of_noise))
+    whole_at, near_um = device.removal_noise_near
+    said.append((whole_at, f"`removal_noise_near` = {whole_at:g} V over {near_um:g} um"))
     per_v, near_um = device.noise_beside_flow
     said.append((per_v, f"`noise_beside_flow` = {per_v:g} per V over {near_um:g} um"))
     times = device.speckle_below
@@ -485,6 +497,8 @@ def the_forms_that_are_on(device: presets.Preset) -> str:
     said.append((above, of_wide))
     own, own_um = device.removal_background
     said.append((own, f"`removal_background` = {own:g} over {own_um:g} um"))
+    wider, wider_um = device.removal_wide
+    said.append((wider, f"`removal_wide` = {wider:g} over {wider_um:g} um"))
     hazy, near_um = device.removal_haze
     said.append((hazy, f"`removal_haze` = {hazy:g} V over {near_um:g} um"))
     at_feet, near_um = device.foot_grey
@@ -497,6 +511,11 @@ def the_forms_that_are_on(device: presets.Preset) -> str:
     said.append((share, f"`background_wide` = {share:g} over {sigma_um:g} um"))
     along_um = display.row_offset_over_um
     said.append((along_um, f"`row_offset_over_um` = {along_um:g} um"))
+    by, bend, across = display.row_offset_rule, display.shoulder, device.smooth_across
+    said.append((by != "amount", f"`row_offset_rule` = {by}"))
+    said.append((bend, f"`shoulder` = {bend:g}"))
+    said.append((across != 1, f"`smooth_across` = {across:g}"))
+    said.append((device.speckle_across, f"`speckle_across` = {device.speckle_across:g}"))
     if gaps is not None:
         of_gaps = (
             f"`gaps` with `looks` {gaps.looks:g}, `power` {gaps.power:g}, "
@@ -521,6 +540,22 @@ def the_forms_that_are_on(device: presets.Preset) -> str:
             f"`lumen` {veil.lumen:g} and `grain` {veil.grain:g}"
         )
         said.append((1.0, of_veil))
+    sharpness = device.sharpness
+    if sharpness is not None:
+        slow, quick, of_places, blur = (
+            f"{first:g} and {second:g}"
+            for first, second in (
+                sharpness.slow_rows,
+                sharpness.quick_rows,
+                sharpness.places,
+                sharpness.blur_um,
+            )
+        )
+        of_sharpness = (
+            f"`sharpness` with `share` {sharpness.share:g}, `slow_rows` {slow}, "
+            f"`quick_rows` {quick}, `places` {of_places} and `blur_um` {blur}"
+        )
+        said.append((1.0, of_sharpness))
     of_gain = display.gain_rule
     said.append((of_gain != "picture", f"`gain_rule` = {of_gain}"))
     rule = device.speckle_rule
@@ -530,13 +565,19 @@ def the_forms_that_are_on(device: presets.Preset) -> str:
         f"`drift_even` {moves.drift_even:g} and `drift_back` {moves.drift_back:g}"
     )
     said.append((moves.drift_um, of_drift))
+    along, across_um = moves.seam_um
+    of_seams = (
+        f"`seam_rate` = {moves.seam_rate:g} in a volume, with `seam_um` {along:g} and "
+        f"{across_um:g} um and `seam_again` {moves.seam_again:g}"
+    )
+    if moves.drift_um == 0:
+        of_seams += f", and `drift_back` {moves.drift_back:g}"
+    said.append((moves.seam_rate, of_seams))
     on = [words for amount, words in said if amount > 0]
     assert on
     return "; ".join(on)
 
 
-# What the README of a data set says of its labels where a preset has one of the twenty-five
-# forms on.
 # The two presets that belong to the vessels with side trees, in the order of the presets.
 FOR_SIDE_TREES = ("plex_3mm_matched", "plex_3mm_export")
 # how the evidence of the place begins at which the two single slabs of each of them meet
@@ -544,6 +585,8 @@ OF_WHERE_THEY_MEET = {
     "plex_3mm_matched": "E: start value.",
     "plex_3mm_export": "F: read before the second fit of this preset, which held it.",
 }
+# What the README of a data set says of its labels where a preset has one of the thirty-six
+# forms on.
 OF_THE_LABELS_AND_THE_FORMS = (
     "What a label expects a vessel to show is what the gaps leave of it in the mean of all "
     "scans. Where the gaps of one scan lie is in no file of this data set: a label goes on "
@@ -570,14 +613,34 @@ def of_the_loss(*names: str) -> str:
     )
 
 
-def of_the_noise(*names: str) -> str:
+def of_what_comes_back(*names: str) -> str:
+    """What the README of a data set says of the share of a loss that comes back as a grey,
+    of the presets of the run whose slabs get one."""
+    return (
+        "A share of that flow comes back as a soft grey (`removal_even` of "
+        f"{joined(names)}), under the vessels of the slab and between them alike, so that "
+        "the ground under a wide vessel above is not dark where the slab has vessels of its "
+        "own about the place. It is no vessel, and no label marks it. The picture before the "
+        "removal (`raw/<slab>/`) has none."
+    )
+
+
+def of_the_noise(*names: str, near: tuple[str, ...] = ()) -> str:
     """What the README of a data set says of what the removal of projections does to the
-    noise of a slab, of the presets of the run whose slabs have that rule."""
+    noise of a slab, of the presets of the run whose slabs have that rule, and of those among
+    them under which it goes by what the slab shows of its own (``near``)."""
+    less_in_the_dark = (
+        f"In a picture of {joined(near)} it does so less where the slab shows little flow of "
+        "its own, as in the dark middle of a deep slab (`removal_noise_near`). "
+        if near
+        else ""
+    )
     return (
         "The removal of projections acts on the noise of a slab as well (`removal_noise` of "
         f"{joined(names)}): where the scan shows a vessel above it the noise loses a level, "
-        "and what is left of it varies the more. The labels go by the noise that is expected "
-        "to be left. The picture before the removal (`raw/<slab>/`) has the whole of it."
+        f"and what is left of it varies the more. {less_in_the_dark}The labels go by the "
+        "noise that is expected to be left. The picture before the removal (`raw/<slab>/`) "
+        "has the whole of it."
     )
 
 
@@ -662,6 +725,18 @@ def of_the_shares(of_a_vessel: Sequence[str] = (), of_a_patch: Sequence[str] = (
     )
 
 
+def of_the_sharpness(*names: str) -> str:
+    """What the README of a data set says of a sharpness that changes within a scan, of the
+    presets of the run that have one."""
+    return (
+        f"How sharply a scan of {joined(names)} shows its vessels changes with its rows and "
+        "with the place (`sharpness`): at every A-scan a share of the flow is spread over "
+        "the places about it, and where that share is large the fine vessels of all slabs "
+        "are faint and wide. The labels go by what is left of a vessel, so `visible_<slab>` "
+        "has fewer of them there. No file of this data set has the share."
+    )
+
+
 def of_the_grey(*names: str, near: tuple[str, ...] = ()) -> str:
     """What the README of a data set says of the grey that the removal of projections
     leaves in a slab, of the presets of the run whose slabs have one, and of those among
@@ -693,16 +768,48 @@ def of_the_feet(*names: str) -> str:
     )
 
 
+def of_the_drift(*names: str) -> str:
+    """What the README of a data set says of a drift beside what its rows list, of the presets
+    of the run under which the eye of a scan drifts."""
+    return (
+        f"In a scan of {joined(names)} the eye drifts as well (`drift_um`): nearly every "
+        "B-scan was taken a little beside its place, and none of the lists names that."
+    )
+
+
+def of_the_seams(*names: str, beside_a_drift: bool = False) -> str:
+    """What the README of a data set says of the seams of its scans beside what its rows list,
+    of the presets of the run whose scans have some, and after what it says of a drift."""
+    return (
+        f"Before some B-scans of a scan of {joined(names)} the eye makes a step of its own "
+        "(`seam_rate`), a seam at which a vessel that runs across the rows jumps aside, and "
+        f"none of the lists names that{' either' if beside_a_drift else ''}."
+    )
+
+
+# Where the README of a data set with volumes says that the displacements of a drift and of
+# seams are had, which no list of a row names.
+WHERE_IT_READ = (
+    "How far every A-scan read from its place is in the label `displacement_um`, and its "
+    "shift along either axis in `shift_px` of `shown/<id>.npz`."
+)
+
+
 def the_steps_as_read(
-    name: str, step_um: float, fine_um: float, *others: tuple[str, float, float]
+    name: str,
+    step_um: float,
+    fine_um: float,
+    *others: tuple[str, float, float],
+    seams: tuple[str, ...] = (),
 ) -> str:
     """What the README of a data set says of the steps that the A-scans of its presets with a
     drift read, which are displaced by whole fine pixels: of each preset by its name, the step
-    of its plan and its fine pixel."""
+    of its plan and its fine pixel. ``seams`` are those of them whose eye makes steps of its
+    own as well, which that number does not count."""
     of_each = [
         f"under `{name}`, whose fine pixel is {fine_um:g} um, "
         f"{math.hypot(step_um, fine_um / math.sqrt(6.0)):.2f} um in the root mean square of a "
-        "nominal scan"
+        f"nominal scan{' between its seams' if name in seams else ''}"
         for name, step_um, fine_um in ((name, step_um, fine_um), *others)
     ]
     return (
@@ -2197,7 +2304,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     # every number of a preset has its entry of evidence in dataset.json, but for those of
     # a form that is off
     of_what_is_off = (
-        "Where one of the last twenty-five forms is off, its numbers have no entry."
+        "Where one of the last thirty-six forms is off, its numbers have no entry."
     )
     assert of_what_is_off in sentences(forms)
     assert "`angiovue_3mm`: of 76 numbers, 12 published (P), 7 derived (D)," in sentences(
@@ -2222,20 +2329,29 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     # what every form is, in the words of the one table of the forms, in its order
     for of_device in settings["presets"].values():
         assert sorted(of_device["forms"]) == sorted(presets.FORMS)
-    assert len(presets.FORMS) == 34
+    assert len(presets.FORMS) == 47
     of_every_preset = [form for form in presets.FORMS if form not in presets.OFF_BY_DEFAULT]
-    assert len(of_every_preset) == 7 and len(presets.OFF_BY_DEFAULT) == 27
+    assert len(of_every_preset) == 7 and len(presets.OFF_BY_DEFAULT) == 40
     head = f"| Preset | {' | '.join(f'`{form}`' for form in of_every_preset)} |"
     assert head in forms
     for of_some in (of_every_preset, presets.OFF_BY_DEFAULT):
         said = "; ".join(f"`{form}` {presets.FORMS[form].words}" for form in of_some)
         assert f"{said}." in sentences(forms)
-    # the twenty-five forms that are off unless a preset has them, with the numbers of the
-    # presets that have some of them on, and how many of its numbers are of the searches and
-    # of the readers that the evidence of the first of the two names
+    # the thirty-six forms that are off unless a preset has them, of which the drift and the
+    # seams have three numbers each, with the numbers of the presets that have some of them
+    # on, and how many of its numbers are of the searches and of the readers that the
+    # evidence of the first of the two names
+    for of_three in (
+        ["drift_um", "drift_even", "drift_back"],
+        ["seam_rate", "seam_um", "seam_again"],
+    ):
+        first = presets.OFF_BY_DEFAULT.index(of_three[0])
+        assert list(presets.OFF_BY_DEFAULT[first : first + 3]) == of_three
+    assert len(presets.OFF_BY_DEFAULT) - 2 * 2 == 36
     assert (
-        "Twenty-five more forms are rules that are off unless a preset has them, the last of "
-        "them, the drift of the eye, with three numbers. `clusters` is " in sentences(forms)
+        "Thirty-six more forms are rules that are off unless a preset has them, two of them, "
+        "the drift of the eye and the seams of a scan, with three numbers each. `clusters` "
+        "is " in sentences(forms)
     )
     assert "They are off in every preset of this data set." not in sentences(forms)
     of_those_on = [line for line in forms.split("\n- ") if " has `" in sentences(line)]
@@ -2246,7 +2362,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         )
     assert OF_THE_LABELS_AND_THE_FORMS in sentences(forms)
     assert of_the_loss(*FOR_SIDE_TREES) in sentences(forms)
-    assert of_the_noise(*FOR_SIDE_TREES) in sentences(forms)
+    assert of_the_noise(*FOR_SIDE_TREES, near=("plex_3mm_export",)) in sentences(forms)
     assert of_the_rise("plex_3mm_matched") in sentences(forms)
     # one of the two has a grey that the removal leaves, the other a haze and a grey ground,
     # and either goes by what the slab shows of its own
@@ -2254,9 +2370,8 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert of_the_grey(export, near=(export,)) in sentences(forms)
     assert of_the_haze(matched, near=(matched,)) in sentences(forms)
     assert of_the_veil(matched) in sentences(forms)
-    # and the small vessels give a share of their signal each in the first, by the patch in
-    # which they lie in the second
-    assert of_the_shares([matched], [export]) in sentences(forms)
+    # and every small vessel gives a share of its signal of its own in both
+    assert of_the_shares([matched, export]) in sentences(forms)
     assert of_the_feet("plex_3mm_matched") in sentences(forms)
     searched = [
         place
@@ -2342,7 +2457,9 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     # the steps of its drift as the A-scans read them, which are longer than those of the
     # plan: this run has the preset on the small pattern, with a fine pixel of 2.5 um
     of_a_drift = [(name, PRESETS[name].motion.drift_um, 2.5) for name in FOR_SIDE_TREES]
-    assert the_steps_as_read(*of_a_drift[0], *of_a_drift[1:]) in sentences(forms)
+    # the plan of the second has seams between its B-scans as well, which are not counted
+    seams = ("plex_3mm_export",)
+    assert the_steps_as_read(*of_a_drift[0], *of_a_drift[1:], seams=seams) in sentences(forms)
     # every preset holds the forms with which its numbers were set
     assert not re.search(r"\*\*The preset `\w+` of this data set holds", forms)
     # what a preset does not claim: every line that holds for a preset of the run
@@ -2416,10 +2533,10 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         "it shows it: the offsets of its rows, a local background, a wide one, or several of "
         "the three (`display.row_offset_removal`, `display.local_background` and "
         "`display.background_wide` of the preset in `dataset.json`; a slab without its "
-        "projections may lose `removal_background` in the place of the local one). The "
-        "labels do not follow these subtractions. In the pictures of these presets "
-        "`visible_<slab>` is therefore wider than what stands above the noise of the "
-        "exported picture." in of_labels
+        "projections may lose `removal_background` in the place of the local one and "
+        "`removal_wide` in the place of the wide one). The labels do not follow these "
+        "subtractions. In the pictures of these presets `visible_<slab>` is therefore wider "
+        "than what stands above the noise of the exported picture." in of_labels
     )
     # and a policy that keeps or drops whole vessels draws a kept vessel through what
     # the scan took away in places: the README names the maps that mask those places
@@ -3898,6 +4015,8 @@ NOT_TAKEN = [
     (of_the_matched(gaps=3.0), "'gaps' takes a dict of fields of a Gaps"),
     (of_preset(uneven={"along_um": 9.0}), "'uneven' of a preset that has none takes .* Un"),
     (of_preset(veil={"level": 0.1}), "'veil' of a preset that has none takes .* a Veil, "),
+    (of_preset(speckle_across=1.0), "Field 'speckle_across' of a Preset takes a number from"),
+    (of_preset(sharpness={"share": 0.2}), "'sharpness' of a preset .* takes .* a Sharpness"),
     (of_the_matched(uneven={"size": 1.0}), "Unknown fields \\['size'\\] of 'uneven'"),
     (of_the_matched(uneven={"venules": [2.0, 1.0]}), "Field 'venules' of an Uneven takes"),
     (of_the_matched(veil={"begins": 1.0}), "Field 'begins' of a Veil takes"),
@@ -3907,6 +4026,11 @@ NOT_TAKEN = [
     (of_preset(display={"background_wide": [0.1, -9]}), "Field 'background_wide' of a D"),
     (of_preset(motion={"drift_back": 2.0}), "Field 'drift_back' of a Motion .* 0 to 1; got"),
     (of_preset(motion={"drift_um": 1e3}), "'motion.drift_um' of the preset 'angiovue_3mm'"),
+    (
+        of_preset(motion={"seam_um": [1e3, 0]}),
+        "'motion.seam_um' of the preset 'angiovue_3mm'",
+    ),
+    (of_preset(display={"row_offset_rule": "sum"}), "Field 'row_offset_rule' of a Display"),
     (of_policies(policy_thin={"level": 3.0}), "keeps the tag 'start'"),
     (of_policies(policy_thin={"colour": 1}), "Unknown fields \\['colour'\\] of the policy"),
     (of_policies(mine={"level": 3.0}), "lacks \\['slab', 'kinds'\\]"),
@@ -4475,22 +4599,27 @@ def test_a_policy_of_ones_own_gives_a_label_under_its_name(
     assert "`looks_rule`" in readme.split("The params of the run replaced")[1].split(":")[0]
 
 
-# The twenty-five forms that are off unless a preset has them, as a params file turns them on
-# in a preset that has none: of the gaps, the shares, the grey ground and the drift every
-# number.
+# The thirty-six forms that are off unless a preset has them, as a params file turns them on
+# in a preset that has none: of the gaps, the shares, the grey ground, the
+# sharpness, the drift and the seams every number.
 FORMS_TURNED_ON: dict[str, Any] = {
     "noise": {
         0: {"clusters": [0.05, 60], "thin_power": 0.25, "skew": 0.3},
         1: {"clusters": [0.04, 50], "rows": 0.2, "strokes_px": [0.9, 0.2]},
     },
     "removal_loss": 0.35,
+    "removal_power": 1.6,
+    "removal_reach_um": 12,
+    "removal_even": [0.3, 55],
     "removal_grey": 0.25,
     "removal_near": [0.2, 80],
     "removal_noise": [0.05, 0.6],
+    "removal_noise_near": [0.15, 45],
     "noise_beside_flow": [2.0, 30],
     "speckle_below": 1.5,
     "speckle_even": [0.6, 0.35],
     "removal_background": [0.5, 15],
+    "removal_wide": [0.25, 70],
     "removal_haze": [0.1, 35],
     "foot_grey": [0.3, 40],
     "gaps": {"looks": 1.2, "power": 2.0, "left": 0.25, "soft": 0.5, "width_px": 1.5},
@@ -4508,13 +4637,31 @@ FORMS_TURNED_ON: dict[str, Any] = {
         "lumen": 0.1,
         "grain": 0.5,
     },
+    "smooth_across": 0.6,
+    "speckle_across": 0.35,
+    "sharpness": {
+        "share": 0.22,
+        "slow_rows": [0.1, 200],
+        "quick_rows": [0.06, 25],
+        "places": [0.08, 140],
+        "blur_um": [14, 21],
+    },
     "speckle_rule": "beam",
-    "motion": {"drift_um": 6.0, "drift_even": 0.7, "drift_back": 0.1},
+    "motion": {
+        "drift_um": 6.0,
+        "drift_even": 0.7,
+        "drift_back": 0.1,
+        "seam_rate": 3.5,
+        "seam_um": [4, 9],
+        "seam_again": 0.4,
+    },
     "display": {
         "background_most": 0.8,
         "background_from": 0.1,
         "background_wide": [0.15, 120],
         "row_offset_over_um": 90,
+        "row_offset_rule": "factor",
+        "shoulder": 0.3,
         "gain_rule": "white",
     },
 }
@@ -4530,17 +4677,16 @@ A_NEW_SLAB: dict[str, Any] = {
 def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
     two_eyes: Path, networks: Path, tmp_path: Path
 ) -> None:
-    """The params of a run turn all twenty-five forms on in a preset that has none. Of the
+    """The params of a run turn all thirty-six forms on in a preset that has none. Of the
     preset that has twenty of them they change one number of the gaps and one of the shares,
     switch the drift, the loss of a slab and its grey ground off, and add a slab to it. The
-    run has the presets that
-    are made by hand: by their digests, and by the pictures of their scans, which are
-    drawn with their motion; ``run.json`` names every number that was replaced, and
-    records the forms as a shot does. The README gives the numbers of the forms of either
-    preset, says what the labels follow of them, names the forms that a preset holds
-    otherwise than its numbers were set with, and counts what is left of the numbers of
-    the searches. The slab that was
-    added is no form. A data set of presets without the forms says that they are off."""
+    run has the presets that are made by hand: by their digests, and by the pictures of their
+    scans, which are drawn with their motion; ``run.json`` names every number that was
+    replaced, and records the forms as a shot does. The README gives the numbers of the forms
+    of either preset, says what the labels follow of them and what moved in a scan with a
+    drift and with seams, names the forms that a preset holds otherwise than its numbers were
+    set with, and counts what is left of the numbers of the searches. The slab that was added
+    is no form. A data set of presets without the forms says that they are off."""
     names = ["plex_3mm", "plex_3mm_matched"]
     matched = {
         "gaps": {"left": 0.3},
@@ -4566,7 +4712,7 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
     added = presets.SlabRule(("NFL_GCL", 0.0), ("IPL_INL", 0.0), False, 1.0)
     by_hand = {
         "plex_3mm": dataclasses.replace(
-            with_drift(plain, 6.0, 0.7, 0.1),
+            with_seams(with_drift(plain, 6.0, 0.7, 0.1), 3.5, (4.0, 9.0), 0.4),
             noise=(
                 dataclasses.replace(
                     plain.noise[0], clusters=(0.05, 60.0), thin_power=0.25, skew=0.3
@@ -4580,6 +4726,15 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
             veil=presets.Veil(
                 level=0.1, patches_um=120.0, begins=0.2, reach_um=60.0, lumen=0.1, grain=0.5
             ),
+            smooth_across=0.6,
+            speckle_across=0.35,
+            sharpness=presets.Sharpness(
+                share=0.22,
+                slow_rows=(0.1, 200.0),
+                quick_rows=(0.06, 25.0),
+                places=(0.08, 140.0),
+                blur_um=(14.0, 21.0),
+            ),
             speckle_rule="beam",
             display=dataclasses.replace(
                 plain.display,
@@ -4587,16 +4742,23 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
                 background_from=0.1,
                 background_wide=(0.15, 120),
                 row_offset_over_um=90.0,
+                row_offset_rule="factor",
+                shoulder=0.3,
                 gain_rule="white",
             ),
             removal_loss=0.35,
+            removal_power=1.6,
+            removal_reach_um=12.0,
+            removal_even=(0.3, 55.0),
             removal_grey=0.25,
             removal_near=(0.2, 80.0),
             removal_noise=(0.05, 0.6),
+            removal_noise_near=(0.15, 45.0),
             noise_beside_flow=(2.0, 30.0),
             speckle_below=1.5,
             speckle_even=(0.6, 0.35),
             removal_background=(0.5, 15.0),
+            removal_wide=(0.25, 70.0),
             removal_haze=(0.1, 35.0),
             foot_grey=(0.3, 40.0),
         ),
@@ -4631,13 +4793,21 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
             *(f"gaps.{number}" for number in ("looks", "power", "left", "soft", "width_px")),
             *(f"uneven.{it}" for it in ("capillaries", "venules", "along_um", "patches")),
             *(f"veil.{number}" for number in OF_A_VEIL),
+            "sharpness.share",
+            *(f"sharpness.{pair}" for pair in ("slow_rows", "quick_rows", "places")),
+            "sharpness.blur_um",
+            "smooth_across",
+            "speckle_across",
             "speckle_rule",
             *(f"motion.{number}" for number in ("drift_um", "drift_even", "drift_back")),
+            *(f"motion.{number}" for number in ("seam_rate", "seam_um", "seam_again")),
             "display.background_from",
             "display.background_most",
             "display.background_wide",
             "display.gain_rule",
             "display.row_offset_over_um",
+            "display.row_offset_rule",
+            "display.shoulder",
             "noise.0.clusters",
             "noise.0.skew",
             "noise.0.thin_power",
@@ -4648,10 +4818,15 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
             "speckle_below",
             "speckle_even",
             "removal_loss",
+            "removal_power",
+            "removal_reach_um",
+            "removal_even",
             "removal_grey",
             "removal_near",
             "removal_noise",
+            "removal_noise_near",
             "removal_background",
+            "removal_wide",
             "removal_haze",
             "foot_grey",
         ]
@@ -4672,13 +4847,16 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
     )
     on = the_forms_that_are_on(by_hand["plex_3mm_matched"])
     assert "`left` 0.3," in on and "`along_um` 90 " in on and "drift" not in on
+    assert "seam" not in on and "speckle_across" not in on and "sharpness" not in on
     assert "removal_loss" not in on and "removal_grey" not in on and "veil" not in on
     assert f"- `plex_3mm_matched` has {on}." in sentences(forms)
     assert OF_THE_LABELS_AND_THE_FORMS in sentences(forms)
     assert of_the_loss("plex_3mm") in sentences(forms)
-    assert of_the_noise("plex_3mm", "plex_3mm_matched") in sentences(forms)
-    assert of_the_rise("plex_3mm", "plex_3mm_matched") in sentences(forms)
+    assert of_what_comes_back("plex_3mm") in sentences(forms)
     both = ("plex_3mm", "plex_3mm_matched")
+    assert of_the_noise(*both, near=("plex_3mm",)) in sentences(forms)
+    assert of_the_rise(*both) in sentences(forms)
+    assert of_the_sharpness("plex_3mm") in sentences(forms)
     assert of_the_haze(*both, near=both) in sentences(forms)
     assert of_the_grey("plex_3mm", near=("plex_3mm",)) in sentences(forms)
     assert of_the_feet(*both) in sentences(forms)
@@ -4692,8 +4870,10 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
         "`removal_noise`, `noise_beside_flow`, `speckle_below`, `speckle_even`, "
         "`removal_background`, `removal_haze`, `foot_grey`, `background_most`, "
         "`background_from`, `background_wide`, `row_offset_over_um`, `gain_rule`, `gaps`, "
-        "`uneven`, `veil`, `speckle_rule`, "
-        f"`drift_um`, `drift_even` and `drift_back` than those {otherwise}"
+        "`uneven`, `veil`, `speckle_rule`, `drift_um`, `drift_even`, `drift_back`, "
+        "`seam_rate`, `seam_um`, `seam_again`, `row_offset_rule`, `shoulder`, "
+        "`removal_power`, `removal_reach_um`, `removal_noise_near`, `removal_even`, "
+        f"`removal_wide`, `smooth_across`, `speckle_across` and `sharpness` than those {otherwise}"
         in sentences(forms)
     )
     assert (
@@ -4751,8 +4931,17 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
     )
     # the number that was read on the rows of pictures is replaced
     assert "of no form of the chain: `line_wander`" not in sentences(forms)
-    # and of the steps of a drift the README speaks for the preset that has one
-    assert the_steps_as_read("plex_3mm", 6.0, 2.5) in sentences(forms)
+    # and of the steps of a drift the README speaks for the preset that has one, and of what
+    # moved in its scan beside what its row lists
+    assert the_steps_as_read("plex_3mm", 6.0, 2.5, seams=("plex_3mm",)) in sentences(forms)
+    of_pictures = sentences(
+        section((out / "README.md").read_text(encoding="utf-8"), "What the pictures are")
+    )
+    assert (rows["motion"] > 0).all()
+    assert (
+        f"{of_the_drift('plex_3mm')} {of_the_seams('plex_3mm', beside_a_drift=True)} "
+        f"{WHERE_IT_READ}" in of_pictures
+    )
     assert "`gaps.left`" in sentences(forms).split("The params of the run replaced")[2]
 
     # and a data set whose presets have none of them
@@ -4760,13 +4949,14 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
         section((two_eyes / "README.md").read_text("utf-8"), "The forms of the presets")
     )
     assert (
-        "Twenty-five more forms are rules that are off unless a preset has them, the last of "
+        "Thirty-six more forms are rules that are off unless a preset has them, two of them, "
         in off
     )
-    assert "takes at every B-scan. They are off in every preset of this data set." in off
+    assert "how far the flow is spread. They are off in every preset of this data set." in off
     assert "displaced by whole fine pixels" not in off
     assert OF_THE_LABELS_AND_THE_FORMS not in off and "`angiovue_3mm` has " not in off
     assert "What a slab loses to the removal of projections (" not in off
+    assert "A share of that flow comes back as a soft grey" not in off
     assert "The removal of projections acts on the noise of a slab" not in off
     assert "What stands of the noise of such a slab is the stronger" not in off
     assert "Such a slab has a soft grey as well" not in off
@@ -4774,6 +4964,8 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
     assert "The soft grey of a slab without its projections about the feet" not in off
     assert "Such a slab has a faint grey ground in patches too" not in off
     assert "Not every small vessel gives the whole of its signal" not in off
+    assert "the flow of the small vessels is another" not in off
+    assert "shows its vessels changes with its rows and with the place" not in off
     assert "`angiovue_3mm` of this data set holds" not in off
     assert "are of a search over" not in off
 
@@ -4781,14 +4973,17 @@ def test_the_params_of_a_run_turn_the_forms_of_a_preset_on_and_change_them(
 def test_the_forms_of_the_removal_change_nothing_where_no_slab_has_its_projections_removed(
     networks: Path, tmp_path: Path
 ) -> None:
-    """Nine of the twenty-five forms act on a slab from which the device removes projections.
-    Where the params turn them on in a preset that has no such slab, the pictures and the
-    labels are those that it has without them. The README says so in one sentence, and says
-    nothing of what a slab loses, of a grey in it or of a background that is taken away."""
+    """Fourteen of the thirty-six forms act on a slab from which the device removes
+    projections. Where the params turn them on in a preset that has no such slab, the pictures
+    and the labels are those that it has without them. The README says so in one sentence, and
+    says nothing of what a slab loses, of a grey in it or of a background that is taken
+    away."""
     name = "angiovue_6mm_hd"
     of_a_removal = [
-        *("removal_loss", "removal_grey", "removal_near", "removal_noise"),
-        *("removal_background", "noise_beside_flow", "removal_haze", "foot_grey", "veil"),
+        *("removal_loss", "removal_power", "removal_reach_um", "removal_even"),
+        *("removal_grey", "removal_near", "removal_noise", "removal_noise_near"),
+        *("removal_background", "removal_wide", "noise_beside_flow", "removal_haze"),
+        *("foot_grey", "veil"),
     ]
     all_of_them = {form: FORMS_TURNED_ON[form] for form in of_a_removal}
     made, read = [], []
@@ -4812,7 +5007,9 @@ def test_the_forms_of_the_removal_change_nothing_where_no_slab_has_its_projectio
     assert idle in read[0] and "No slab of" not in read[1]
     for words in (
         "What a slab loses to the removal",
+        "A share of that flow comes back",
         "The removal of projections acts on the noise",
+        "it does so less where the slab shows little flow",
         "What stands of the noise of such a slab",
         "The grey that the removal of projections leaves",
         "Such a slab has a soft grey as well",
@@ -4822,6 +5019,272 @@ def test_the_forms_of_the_removal_change_nothing_where_no_slab_has_its_projectio
         assert words not in read[0]
     assert f"The display of `{name}` takes something away" not in read[0]
     assert "`removal_loss` = 0.35" in read[0]
+
+
+def of_the_noise_near(*names: str) -> str:
+    """What a README says of the noise of a slab where every preset with a level that the
+    removal takes from it has a ``removal_noise_near`` as well."""
+    return of_the_noise(*names, near=names)
+
+
+# What turns a form on, by itself or with the form that it acts beside: the entries of a
+# params file, the words by which a README names what is on, and the paragraphs that it has
+# on it where the device removes projections from a slab.
+ONE_FORM: list[tuple[dict[str, Any], str, list[Any]]] = [
+    (
+        {"removal_loss": 0.35, "removal_power": 1.6},
+        "`removal_loss` = 0.35; `removal_power` = 1.6",
+        [of_the_loss],
+    ),
+    (
+        {"removal_loss": 0.35, "removal_reach_um": 12},
+        "`removal_loss` = 0.35; `removal_reach_um` = 12 um",
+        [of_the_loss],
+    ),
+    (
+        {"removal_loss": 0.35, "removal_even": [0.3, 55]},
+        "`removal_loss` = 0.35; `removal_even` = 0.3 over 55 um",
+        [of_the_loss, of_what_comes_back],
+    ),
+    (
+        {"removal_noise": [0.05, 0.6], "removal_noise_near": [0.15, 45]},
+        "`removal_noise` = 0.05 V and the share 0.6; "
+        "`removal_noise_near` = 0.15 V over 45 um",
+        [of_the_noise_near],
+    ),
+    ({"removal_wide": [0.25, 70]}, "`removal_wide` = 0.25 over 70 um", []),
+    ({"smooth_across": 0.6}, "`smooth_across` = 0.6", []),
+    ({"display": {"row_offset_rule": "factor"}}, "`row_offset_rule` = factor", []),
+    ({"display": {"shoulder": 0.3}}, "`shoulder` = 0.3", []),
+    ({"speckle_across": 0.35}, "`speckle_across` = 0.35", []),
+    (
+        {"sharpness": FORMS_TURNED_ON["sharpness"]},
+        "`sharpness` with `share` 0.22, `slow_rows` 0.1 and 200, `quick_rows` 0.06 and 25, "
+        "`places` 0.08 and 140 and `blur_um` 14 and 21",
+        [of_the_sharpness],
+    ),
+    (
+        {"motion": {"seam_rate": 3.5, "seam_um": [4, 9], "seam_again": 0.4}},
+        "`seam_rate` = 3.5 in a volume, with `seam_um` 4 and 9 um and `seam_again` 0.4, and "
+        "`drift_back` 0",
+        [],
+    ),
+]
+
+
+def test_a_readme_names_a_form_with_its_numbers_where_a_preset_has_it_on_and_nowhere_else(
+    tmp_path: Path,
+) -> None:
+    """A README gives the numbers of a form beside the name of the preset that has it on, and
+    says in a paragraph what it makes of the pictures and what the labels follow of it. Held
+    form by form against the README of a run without any: what the one says and the other does
+    not are the paragraphs of that form and of no other. Where a device removes projections
+    from no slab, one sentence says of the forms of that removal that they change nothing.
+    Where two presets have the same forms on, a paragraph names both, and one on the removal
+    the preset that has such a slab. A power of 1 and a blur that is as wide across the rows
+    as along them are off, and on below 1 as above it."""
+    runs = iter(range(1000))
+    does_not, removes = "angiovue_6mm_hd", "plex_3mm"
+    for name in (does_not, removes):
+        assert PRESETS[name].slabs["deep"].removal == (name == removes)
+
+    def said_of(of_presets: dict[str, dict[str, Any]]) -> list[str]:
+        """The paragraphs of the section on the forms of a run of the two presets, before its
+        first eye, but for the list of where the numbers of each come from."""
+        out, params = tmp_path / str(next(runs)), {"presets": of_presets}
+        job = begun(out, [1], None, presets=[does_not, removes], params=params)
+        # one scan of each, with the motion of a nominal one
+        rows = [
+            {"eye": 1, "field": "fovea", "preset": name, "motion": 1.0}
+            for name in (does_not, removes)
+        ]
+        closed = types.SimpleNamespace(settings=job.run.settings, rows=rows)
+        parts = "\n".join(dataset._of_the_forms(closed)).split("\n\n")
+        return [sentences(part) for part in parts if not re.match(r"- `\w+`: of ", part)]
+
+    plain = said_of({})
+    (all_off,) = [part for part in plain if part.startswith("Thirty-six more forms are")]
+    what_each_is = all_off.removesuffix(" They are off in every preset of this data set.")
+    assert what_each_is != all_off
+
+    def beside_the_plain(of_presets: dict[str, dict[str, Any]]) -> list[str]:
+        """What is said of a run and not of one without a form, after what every form is."""
+        said = said_of(of_presets)
+        assert [part for part in plain if part not in said] == [all_off]
+        first, *others = [part for part in said if part not in plain]
+        assert first == what_each_is
+        return others
+
+    for fields, words, paragraphs in ONE_FORM:
+        forms = [
+            form
+            for entry, value in fields.items()
+            for form in (value if entry in ("display", "motion") else [entry])
+        ]
+        one = len(forms) == 1
+        of_a_removal = all(form.startswith("removal_") for form in forms)
+        idle = (
+            f"No slab of `{does_not}` has its projections removed, so {joined(forms)} "
+            f"{'changes' if one else 'change'} nothing in its pictures and in its labels."
+        )
+
+        def otherwise(name: str) -> str:
+            return (
+                f"**The preset `{name}` of this data set holds "
+                f"{'another value' if one else 'other values'} of {joined(forms)} than "
+                f"{'the one' if one else 'those'} with which its numbers were set.** No "
+                "number of it was fitted so, and nobody has held such a picture against a "
+                "real one."
+            )
+
+        of_one = [paragraph(removes) for paragraph in paragraphs]
+        assert beside_the_plain({removes: fields}) == [
+            f"- `{removes}` has {words}.",
+            OF_THE_LABELS_AND_THE_FORMS,
+            *of_one,
+            otherwise(removes),
+        ]
+        of_the_other = [paragraph(does_not) for paragraph in paragraphs]
+        assert beside_the_plain({does_not: fields}) == [
+            f"- `{does_not}` has {words}.",
+            OF_THE_LABELS_AND_THE_FORMS,
+            *([idle] if of_a_removal else of_the_other),
+            otherwise(does_not),
+        ]
+        of_both = [paragraph(does_not, removes) for paragraph in paragraphs]
+        assert beside_the_plain({does_not: fields, removes: fields}) == [
+            f"- `{does_not}` has {words}. - `{removes}` has {words}.",
+            OF_THE_LABELS_AND_THE_FORMS,
+            *([idle, *of_one] if of_a_removal else of_both),
+            otherwise(does_not),
+            otherwise(removes),
+        ]
+
+    assert said_of({removes: {"removal_power": 1, "smooth_across": 1}}) == plain
+    below_and_above = {"removal_power": 0.5, "smooth_across": 1.4}
+    assert beside_the_plain({removes: below_and_above})[0] == (
+        f"- `{removes}` has `removal_power` = 0.5; `smooth_across` = 1.4."
+    )
+
+
+def test_a_readme_says_of_a_drift_and_of_seams_what_no_list_of_a_row_names(
+    tmp_path: Path,
+) -> None:
+    """The row of a scan lists its events, its strips and its blinks. What a drift and seams
+    do to its B-scans stands in no list: the README says so of every preset with one or the
+    other of which a scan moved, with one word on where the displacement is had, and names no
+    file for it in a run without the truth in depth. Of a preset whose scans all lie still it
+    says neither."""
+    runs = iter(range(100))
+    one, two = "plex_3mm", "plex_6mm"
+    drift = {"drift_um": 3.0}
+    seams = {"seam_rate": 3.0, "seam_um": [4.0, 8.0]}
+
+    def said_of(
+        motions: dict[str, dict[str, Any]], moved: list[tuple[str, float]], depth: bool = True
+    ) -> str:
+        """What stands between the lists of a row and the cut of a displacement, in the README
+        of a run with such motions whose scans had these settings of the motion."""
+        params = {"presets": {name: {"motion": of_it} for name, of_it in motions.items()}}
+        job = begun(tmp_path / str(next(runs)), [1], None, presets=[one, two], params=params)
+        settings = {**job.run.settings, "truth": {"written": depth}}
+        rows = [{"preset": name, "motion": of_it, "limited": 0} for name, of_it in moved]
+        closed: Any = types.SimpleNamespace(settings=settings, rows=rows)
+        said = sentences("\n".join(dataset._of_what_moved(closed)))
+        before = "the labels of the scan say where each acted in its pictures. "
+        after = "The displacement of an A-scan is cut to what the beam of its scan lets"
+        assert said.count(before) == said.count(after) == 1
+        return said[said.index(before) + len(before) : said.index(after)].rstrip()
+
+    both_moved = [(one, 0.8), (two, 1.1)]
+    assert said_of({}, both_moved) == ""
+    assert said_of({one: drift}, both_moved) == f"{of_the_drift(one)} {WHERE_IT_READ}"
+    assert said_of({two: seams}, both_moved) == f"{of_the_seams(two)} {WHERE_IT_READ}"
+    assert said_of({one: seams, two: {**drift, **seams}}, both_moved) == (
+        f"{of_the_drift(two)} {of_the_seams(one, two, beside_a_drift=True)} {WHERE_IT_READ}"
+    )
+    # the scans of one preset lie still, one scan of the other moved
+    of_both = {one: {**drift, **seams}, two: seams}
+    assert said_of(of_both, [(one, 0.0), (one, 0.0), (two, 0.0), (two, 0.4)]) == (
+        f"{of_the_seams(two)} {WHERE_IT_READ}"
+    )
+    assert said_of(of_both, [(one, 0.0), (two, 0.0)]) == ""
+    # and a run that writes no file of what a scan could show
+    in_the_label = (
+        "How far every A-scan read from its place is in the label `displacement_um`."
+    )
+    assert said_of({two: seams}, both_moved, depth=False) == (
+        f"{of_the_seams(two)} {in_the_label}"
+    )
+
+
+def test_what_a_readme_says_of_seams_and_a_sharpness_holds_of_the_files(
+    networks: Path, tmp_path: Path
+) -> None:
+    """One scan of an eye that makes steps of its own and none else, under a preset with a
+    sharpness and a speckle that is alike between B-scans. The README names the three, and the
+    files are as it says. The lists of the row are empty, and the label ``displacement_um``
+    has every B-scan as far from its place as the seams laid it, alike along a row and in a
+    few steps. What the labels mark of the vessels is what they mark in that scan with a
+    speckle of its own in every B-scan, of which the picture is another. And no array and no
+    column that the data dictionary describes is of the share that the scan spread: the word
+    stands where it says what the setting ``motion`` acts on and what ``visible_<slab>``
+    marks, and nowhere else."""
+    name, slabs = "plex_3mm", ["superficial", "deep"]
+    still = {"event_rate": 0.0, "strip_rate": [0.0, 0.0]}
+    fields = {
+        **PATTERN,
+        "motion": {**still, "seam_rate": 5.0, "seam_um": [6.0, 14.0], "seam_again": 0.3},
+        "speckle_across": 0.35,
+        "sharpness": FORMS_TURNED_ON["sharpness"],
+    }
+    # no scan with next to no motion
+    params = {"presets": {name: fields}, "randomise": {"motion_shape": 40.0}}
+    out = written(tmp_path / "out", [1], networks, presets=[name], slabs=slabs, params=params)
+
+    dataset.check_dictionary(out)
+    readme = (out / "README.md").read_text(encoding="utf-8")
+    forms = sentences(section(readme, "The forms of the presets"))
+    assert "`speckle_across` = 0.35" in forms and of_the_sharpness(name) in forms
+    of_pictures = sentences(section(readme, "What the pictures are"))
+    assert f"{of_the_seams(name)} {WHERE_IT_READ}" in of_pictures
+    (row,) = pd.read_parquet(out / "scans.parquet").to_dict("records")
+    seed = int(row["seed"])
+    listed = [json.loads(row[column]) for column in ("events", "strips", "blink_bands")]
+    assert listed == [[[]], [], [[]]] and row["motion"] > 0.5
+    in_file = arrays_of(out / "labels" / f"{row['id']}.npz")
+    away_um = in_file["displacement_um"]
+    assert (away_um == away_um[:, :1]).all() and away_um.max() > 5.0
+    assert 1 <= np.count_nonzero(np.diff(away_um[:, 0])) < 20
+    assert row["a_scans_displaced"] == np.count_nonzero(away_um) > 5000
+
+    device, _ = dataset._device(name, fields)
+    drawn = randomise.draw(device, seed, params=params["randomise"])
+    made, _ = dataset.scene_of(
+        1, "fovea", dataclasses.replace(device, speckle_across=0.0), networks=networks
+    )
+    shot = acquire.acquire(made, seed, drawn, slabs)
+    of_it = labels.labels(made, shot, slabs)
+    where_it_acted = re.compile("(replica|replica_left|removed_flow)_")
+    marks = [label for label in in_file if not where_it_acted.match(label)]
+    assert {"visible_deep", "centreline_deep", "policy_thin", "calibre"} < set(marks)
+    for label in marks:
+        as_written = of_it[label][:, ::-1] if row["mirrored"] else of_it[label]
+        if label != "zone_outline":
+            assert np.array_equal(in_file[label], as_written), label
+    for slab, picture in shot.images.items():
+        as_written = picture[:, ::-1] if row["mirrored"] else picture
+        in_png = picture_of(out / "images" / slab / f"{row['id']}.png")
+        assert (in_png != as_written).mean() > 0.05, slab
+
+    described = (out / "DATA_DICTIONARY.md").read_text(encoding="utf-8")
+    assert "`visible_superficial`" in described
+    assert not re.search("speckle_across|share_spread|is spread", described)
+    in_words = [line for line in described.splitlines() if "sharpness" in line]
+    assert {line.split("`")[1] for line in in_words} == {
+        "motion",
+        *(f"visible_{slab}" for slab in slabs),
+    }
 
 
 def test_a_readme_says_where_two_slabs_without_one_border_are_cut_and_what_is_between() -> (
@@ -5063,21 +5526,36 @@ def test_the_gaps_and_the_slabs_of_a_params_file_are_taken_whole_or_in_part() ->
             dataset._device("plex_3mm", {"slabs": {"mine": given}})
 
 
-@pytest.mark.parametrize("form, kind", [("uneven", presets.Uneven), ("veil", presets.Veil)])
-def test_the_shares_and_the_grey_ground_of_a_params_file_are_taken_whole_or_in_part(
-    form: str, kind: type[Any]
+@pytest.mark.parametrize(
+    "form, kind",
+    [
+        ("uneven", presets.Uneven),
+        ("veil", presets.Veil),
+        ("sharpness", presets.Sharpness),
+    ],
+)
+def test_every_other_record_of_a_form_of_a_params_file_is_taken_whole_or_in_part(
+    form: str, kind: type[Any], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """What holds of the gaps holds of the shares of the small vessels and of the grey ground
-    in patches: a preset that has them takes some of their numbers from a params file, a list
-    as the pair that it stands for, and loses them by null; a preset without them takes every
-    number of them, and null leaves it as it is."""
-    none, has = PRESETS["plex_3mm"], PRESETS["plex_3mm_matched"]
-    places = sorted(f"{form}.{field.name}" for field in dataclasses.fields(kind))
+    """What holds of the gaps holds of the shares of the small vessels, of the grey ground in
+    patches and of the sharpness: a preset that has the record takes some of its
+    numbers from a params file, a list as the pair that it stands for, and loses it by null; a
+    preset without it takes every number of it and is refused with one missing, by the name of
+    the form and with the fields that it takes, and null leaves it as it is. The preset that
+    has all three is made here."""
+    none = PRESETS["plex_3mm"]
+    has = dataclasses.replace(PRESETS["plex_3mm_matched"], sharpness=A_SHARPNESS)
+    monkeypatch.setitem(presets.PRESETS, "plex_3mm_matched", has)
+    fields = [field.name for field in dataclasses.fields(kind)]
+    places = sorted(f"{form}.{field}" for field in fields)
     of_none, of_one = getattr(none, form), getattr(has, form)
     assert of_none is None and of_one is not None
 
-    some = {"uneven": {"venules": [0.4, 2.0]}, "veil": {"reach_um": 150}}[form]
-    taken = {"uneven": {"venules": (0.4, 2.0)}, "veil": {"reach_um": 150.0}}[form]
+    some, taken = {
+        "uneven": ({"venules": [0.4, 2.0]}, {"venules": (0.4, 2.0)}),
+        "veil": ({"reach_um": 150}, {"reach_um": 150.0}),
+        "sharpness": ({"places": [0.2, 90]}, {"places": (0.2, 90.0)}),
+    }[form]
     (changed,) = some
     assert dataset._device("plex_3mm_matched", {form: some}) == (
         dataclasses.replace(has, **{form: dataclasses.replace(of_one, **taken)}),
@@ -5095,6 +5573,21 @@ def test_the_shares_and_the_grey_ground_of_a_params_file_are_taken_whole_or_in_p
         tuple(np.ravel(value)) == tuple(np.ravel(getattr(getattr(made, form), name)))
         for name, value in whole.items()
     )
+    for missing in fields:
+        given = {field: value for field, value in whole.items() if field != missing}
+        said = (
+            f"'{form}' of a preset that has none takes the fields of "
+            f"{'an' if form == 'uneven' else 'a'} {kind.__name__}, {fields}, each with its "
+            f"value, or null; got {given!r}."
+        )
+        with pytest.raises(ValueError, match=re.escape(said)):
+            dataset._device("plex_3mm", {form: given})
+        # the preset that has the record keeps its own number there
+        kept, _ = dataset._device("plex_3mm_matched", {form: given})
+        held = getattr(kept, form)
+        assert held == dataclasses.replace(
+            kind(**whole), **{missing: getattr(of_one, missing)}
+        )
 
 
 def test_a_data_set_is_closed_by_the_version_of_the_package_that_made_it(
@@ -5180,8 +5673,12 @@ def as_other_code_left_it(
             "`forms.removal_haze`, `forms.foot_grey`, `forms.background_most`, "
             "`forms.background_from`, `forms.background_wide`, `forms.row_offset_over_um`, "
             "`forms.gain_rule`, `forms.gaps`, `forms.uneven`, `forms.veil`, "
-            "`forms.speckle_rule`, `forms.drift_um`, `forms.drift_even` and "
-            "`forms.drift_back`",
+            "`forms.speckle_rule`, `forms.drift_um`, `forms.drift_even`, "
+            "`forms.drift_back`, `forms.seam_rate`, `forms.seam_um`, `forms.seam_again`, "
+            "`forms.row_offset_rule`, `forms.shoulder`, `forms.removal_power`, "
+            "`forms.removal_reach_um`, `forms.removal_noise_near`, `forms.removal_even`, "
+            "`forms.removal_wide`, `forms.smooth_across`, `forms.speckle_across` and "
+            "`forms.sharpness`",
         ),
         # code of before the preset brought what it brings to the randomiser
         (
@@ -5356,7 +5853,7 @@ def test_a_data_set_of_grown_eyes_that_does_not_say_whether_they_have_side_trees
     out = tmp_path / "out"
     dataset.write_dataset(out, [5], amount=0.0, **ASKED)
     settings = read_json(out / "run.json")["settings"]
-    assert settings["params"].pop("capillaries") == {"side_trees": 1}
+    assert settings["params"].pop("capillaries") == GROWN_BEDS
     digest = hashlib.sha256(json.dumps(settings, sort_keys=True).encode("utf-8")).hexdigest()
     as_written = json.dumps({"digest": digest, "settings": settings}, indent=1)
     (out / "run.json").write_text(as_written + "\n", encoding="utf-8")
@@ -5790,6 +6287,7 @@ def test_a_row_says_how_much_of_what_a_scan_can_show_is_black_in_its_picture(
             display = of_run[scan["preset"]]["fields"]["display"]
             black = display["black"] + scan["black_shift"]
             shown = max(0.0, -black / (scan["white"] - black)) ** display["gamma"]
+            shown *= (1.0 + display["shoulder"]) / (1.0 + display["shoulder"] * shown)
             if display["levels"] < 256:
                 shown = round(shown * (display["levels"] - 1)) / (display["levels"] - 1)
             grey = round(255.0 * shown)
@@ -5866,6 +6364,83 @@ def test_a_row_says_how_much_of_what_a_scan_can_show_is_black_in_its_picture(
     assert column.meaning.endswith("Empty where the label marks no pixel.")
     told = labels.LABELS["visible_<slab>"]["definition"]
     assert "visible_black_<slab>" in told and "before its display" in told
+
+
+def test_what_is_black_in_a_picture_goes_by_the_shoulder_of_its_display() -> None:
+    """A scan whose black lies below 0 V shows a place without any signal a little brighter
+    than black, and by a display with a shoulder brighter still: with that grey, or less, a
+    pixel of a vessel is black. Held on a display that takes backgrounds away, which leave
+    nothing of some places that the label marks, against the grey worked out by hand. By the
+    curve without its shoulder such a place would be darker than every pixel of the picture,
+    and no pixel would be black."""
+    device = preset("plex_3mm", **PATTERN)
+    shoulder, below_v = 4.0, 0.03
+    display = dataclasses.replace(device.display, shoulder=shoulder)
+    device = dataclasses.replace(device, display=display)
+    assert (display.black, display.gamma, display.levels) == (0.0, 1.0, 256)
+    made = scene.build_scene(*little_eye(), FLAT, device)
+    scan = randomise.Acquisition(motion=0.0, black_shift=-below_v)
+    shot = acquire.acquire(made, 5, scan, ["superficial"])
+    of_labels = labels.labels(made, shot, ["superficial"], policies=False)
+
+    # the way of such a place from the black to the white, and its grey with it
+    way = below_v / (display.white + below_v)
+    straight, bent = (
+        round(255.0 * way * (1.0 + bend) / (1.0 + bend * way)) for bend in (0.0, shoulder)
+    )
+    assert 0 < straight < bent == shot.images["superficial"].min()
+    of_vessels = shot.images["superficial"][of_labels["visible_superficial"]]
+    black = np.count_nonzero(of_vessels == bent)
+    assert not (of_vessels <= straight).any() and 0 < black < len(of_vessels)
+    assert dataset._black_where_visible(device, shot, of_labels) == {
+        "superficial": black / len(of_vessels)
+    }
+
+
+def test_a_readme_names_every_display_that_takes_something_away_from_a_picture(
+    two_eyes: Path,
+) -> None:
+    """The labels follow nothing that a display takes away, and a README says of which presets
+    that holds: of one that takes a share of the offsets of its rows, of a local background or
+    of a wide one, and of one that takes from a slab without its projections a background of
+    its own in the place of either. Held for each of the five by itself, on a preset with none
+    of them. What a slab without its projections would lose counts for nothing where the
+    device removes none."""
+    closed = dataset._closed(two_eyes)
+    (name,) = closed.settings["presets"]
+
+    def said_of(changes: dict[str, Any]) -> str:
+        device, _ = dataset._device(name, {**PATTERN, **changes})
+        fields = json.loads(json.dumps(dataclasses.asdict(device)))
+        of_device = {**closed.settings["presets"][name], "fields": fields}
+        settings = {**closed.settings, "presets": {name: of_device}}
+        of_it = dataclasses.replace(closed, settings=settings)
+        return sentences("\n".join(dataset._of_the_labels(of_it)))
+
+    said = (
+        f"The display of `{name}` takes something away from a picture before it shows it: "
+        "the offsets of its rows, a local background, a wide one, or several of the three "
+        "(`display.row_offset_removal`, `display.local_background` and "
+        "`display.background_wide` of the preset in `dataset.json`; a slab without its "
+        "projections may lose `removal_background` in the place of the local one and "
+        "`removal_wide` in the place of the wide one). The labels do not follow these "
+        "subtractions. In the pictures of this preset `visible_<slab>` is therefore wider "
+        "than what stands above the noise of the exported picture."
+    )
+    of_the_display: list[dict[str, Any]] = [
+        {"row_offset_removal": 0.4},
+        {"local_background": [0.3, 45]},
+        {"background_wide": [0.2, 90]},
+    ]
+    of_a_removal = {"removal_background": [0.5, 15], "removal_wide": [0.25, 70]}
+    no_removal = {"slabs": {"deep": {"removal": False}}}
+    assert "takes something away" not in said_of({})
+    for taken in of_the_display:
+        assert said in said_of({"display": taken}), taken
+        assert said in said_of({"display": taken, **no_removal}), taken
+    for field, value in of_a_removal.items():
+        assert said in said_of({field: value}), field
+        assert "takes something away" not in said_of({field: value, **no_removal}), field
 
 
 def test_what_names_no_directory_and_no_preset_is_refused_in_one_sentence(
@@ -6642,11 +7217,9 @@ def test_the_eyes_are_all_that_a_run_has_to_be_told(
     (of_device,) = settings["presets"].values()
     assert list(settings["presets"]) == ["plex_3mm_export"] and of_device["replaced"] == []
     assert settings["fields"] == ["fovea"]
-    assert settings["params"] == {"capillaries": {"side_trees": 1}}
-    assert generator.checked == [{"side_trees": 1}]
-    assert [entry[2] for entry in generator.asked if entry[0] == "eye_plan"] == [
-        {"side_trees": 1}
-    ]
+    assert settings["params"] == {"capillaries": GROWN_BEDS}
+    assert generator.checked == [GROWN_BEDS]
+    assert [entry[2] for entry in generator.asked if entry[0] == "eye_plan"] == [GROWN_BEDS]
     assert of_the_package.PARAMS["side_trees"] == 0
     said = read_json(out / "dataset.json")
     assert said["params"] == settings["params"]
@@ -6681,7 +7254,7 @@ def test_the_eyes_are_all_that_a_run_has_to_be_told(
     # each default said is no other run, by the function: nothing is left to make
     before = files_of(out)
     dataset.write_dataset(out, [5])
-    said_so = {"capillaries": {"side_trees": 1}}
+    said_so = {"capillaries": GROWN_BEDS}
     dataset.write_dataset(out, [5], ["plex_3mm_export"], ["fovea"], params=said_so)
     assert files_of(out) == before
     (row,) = [read_json(path) for path in (out / "scans").iterdir()]
@@ -6735,7 +7308,7 @@ def test_a_run_with_a_generator_grows_its_eyes(
     are the layers of side trees; and those of the capillary beds are asked of the door
     of the parameters of a field before an eye is grown."""
     generator = Generator(monkeypatch)
-    of_the_beds = {"side_trees": 1, "margin": 0.5}
+    of_the_beds = {**GROWN_BEDS, "margin": 0.5}
     small = {"presets": {name: dict(PATTERN) for name in ("angiovue_3mm", "plex_3mm")}}
     of_the_eye = {
         "plexus": {"max_steps": 300},
@@ -7024,7 +7597,7 @@ OF_THE_PUBLISHED_PICTURES = "come near published pictures of healthy eyes"
 # exports them.
 BESIDE_EXPORTS = (
     "The numbers of the look of `plex_3mm_export` were fitted, on eyes of the model with "
-    "side trees, to 73 real scans of 3 mm at the fovea as one device saved them (AROMA, "
+    "side trees, or set by single readings, to 73 real scans of 3 mm at the fovea as one device saved them (AROMA, "
     "doi:10.5281/zenodo.18258095, CC BY 4.0), and forty-one numbers of the side trees and "
     "of the capillary beds were chosen beside the same scans by readers. The contrast of "
     "those scans is softer than that of the printed pictures by which `plex_3mm_matched` "
@@ -7033,16 +7606,20 @@ BESIDE_EXPORTS = (
     "another device. Readers who did not know which was which, AI vision models and not "
     "graders, eight for either slab, saw scans of twelve eyes that nobody had looked at "
     "among 48 of the real scans, each of them six of either kind. The scans were those that "
-    "this command writes with its defaults. In neither slab do they pass for real ones. In "
+    "this command wrote with its defaults until 31 December 2026. In neither slab do they pass for real ones. In "
     "the deep slab the readers called 25 of 48 scans of the model real and 29 of 48 real "
     "ones; but all 25 calls came from the five readers who were shown a scan with the trace "
     "of a blink, which they took for the mark of a real one, and the three others had every "
     "picture right. Without a blink, on twelve other eyes, sixteen readers called none of 64 "
-    "deep scans of the model real and all of 64 real ones. In the superficial slab the first "
+    "deep scans of the model real and all of 64 real ones. Since that day every eye has a deep "
+    "bed with numbers of its own and `plex_3mm_export` has 39 of its numbers set anew: of such "
+    "scans of the same twelve eyes sixteen new readers called 12 of 64 deep ones real, and 59 "
+    "of 64 real ones, and eight readers 11 of 32 superficial ones, and 25 of 32 real ones. In "
+    "the superficial slab of before the first "
     "readers called 47 of 48 scans of the model real and "
     "13 of 48 real ones: they took the one for the other. What sets a superficial scan of the "
     "model apart, as "
-    "these readers name it: a joined net of fine vessels, where the device shows separate "
+    "the readers of before name it: a joined net of fine vessels, where the device shows separate "
     "short strokes with free ends; one closed rim about the dark middle, where the device "
     "shows a frayed or broken one; notches along the wider vessels; and faint streaks along "
     "the rows in the dark middle. What sets a deep one apart: places where vessels gather "
@@ -7280,7 +7857,8 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
     assert dataset._FITTED_UNDER == "plex_3mm_export" in PRESETS
     reported = said_in("validation.md", BESIDE_THE_SAVED_SCANS)
     for in_the_readme, in_the_document in {
-        "were fitted, on eyes of the model with side trees, to 73 real scans of 3 mm": (
+        "were fitted, on eyes of the model with side trees, or set by single readings, to 73 "
+        "real scans of 3 mm": (
             "73 of the 79 scans of 3 mm of 7.8 (AROMA, doi:10.5281/zenodo.18258095, CC BY 4.0)"
         ),
         "forty-one numbers of the side trees and of the capillary beds were chosen beside": (
@@ -7307,7 +7885,7 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
         "each of them six of either kind": (
             "Eight new readers a slab saw twelve pictures each, six of them saved scans."
         ),
-        "The scans were those that this command writes with its defaults.": (
+        "The scans were those that this command wrote with its defaults until 31 December": (
             "with their scans as `octa_dataset OUT --eyes 507-518` writes them"
         ),
         "In neither slab do they pass for real ones.": "*Neither slab passes.*",
@@ -7330,6 +7908,18 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
         "Without a blink, on twelve other eyes, sixteen readers called none of 64 deep scans of "
         "the model real and all of 64 real ones.": (
             "they called none of 64 simulated scans real and all of 64 saved ones."
+        ),
+        "every eye has a deep bed with numbers of its own and `plex_3mm_export` has 39 of its "
+        "numbers set anew": (
+            "30 numbers of the deep bed are drawn anew for every eye, one of two values each "
+            "([model.md](model.md), section 12.15), and 39 numbers of `plex_3mm_export` were "
+            "set anew"
+        ),
+        "sixteen new readers called 12 of 64 deep ones real, and 59 of 64 real ones": (
+            "| deep, with both changes | 16 | 12 of 64 | 59 of 64 |"
+        ),
+        "eight readers 11 of 32 superficial ones, and 25 of 32 real ones": (
+            "| superficial, with both changes | 8 | 11 of 32 | 25 of 32 |"
         ),
         "they took the one for the other": (
             "In the superficial slab four readers held every simulated scan for the more real, "
@@ -7462,10 +8052,10 @@ def test_a_data_set_of_the_look_of_the_exports_says_what_it_was_fitted_on(
     }
     assert of_the_first < of_a_fit
     read = sum(entry[0] == "F" for entry in entries.values())
-    assert (len(of_a_fit), read) == (33, 49)
+    assert (len(of_a_fit), read) == (15, 29)
     assert (
-        "33 of the 49 from real pictures are of fits of the camera, by steps on nominal "
-        "scans of eyes of the model with side trees: 29 of the last fit, on the medians of 73 "
+        "15 of the 29 from real pictures are of fits of the camera, by steps on nominal "
+        "scans of eyes of the model with side trees: 11 of the last fit, on the medians of 73 "
         "saved scans of AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0) (`docs/validation.md`, "
         "section 7.12) and 4 of the first, on those of 79 scans of the same set "
         "(`docs/validation.md`, section 7.11). They belong to those vessels, and are no "
@@ -7498,7 +8088,8 @@ def test_a_data_set_of_the_look_of_the_exports_says_what_it_was_fitted_on(
     assert "`plex_3mm_matched` has `clusters` of the noise" in forms
     of_the_exports = the_forms_that_are_on(device)
     assert f"- `plex_3mm_export` has {of_the_exports}." in forms
-    assert "`removal_loss` = 0.527; `removal_grey` = 0.0577 V; `removal_near` = " in forms
+    assert "`removal_loss` = 0.62" in of_the_exports
+    assert "`removal_grey` = 0.0227 V" in of_the_exports
 
     alone = tmp_path / "alone"
     dataset.write_dataset(alone, [5], names[1:], amount=0.0)
@@ -7603,9 +8194,10 @@ def test_a_readme_says_how_the_spreads_of_the_exports_were_set_and_which_a_run_r
         for place, entry in presets.EVIDENCE[export].items()
         if "other numbers of the camera together" in entry
     }
-    assert "33 of the 49 from real pictures are of fits of the camera" in plain
+    assert "15 of the 29 from real pictures are of fits of the camera" in plain
     of_another_black = said_of({"presets": {export: {"display": {"black": 0.0}}}})
-    assert "32 of the 48 from real pictures are of fits of the camera" in of_another_black
+    # the black is a start value of the last setting, and none of the fit
+    assert "15 of the 29 from real pictures are of fits of the camera" in of_another_black
     assert "`black_shift_sd` follows from the black" not in of_another_black
     as_it_is = begun(tmp_path / "plain", [1], None, presets=[export], params={})
     fields = json.loads(json.dumps(as_it_is.run.settings["presets"][export]["fields"]))
@@ -7661,9 +8253,9 @@ def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_s
 
     assert result.exit_code == 0, result.output
     dataset.check_dictionary(out)
-    assert generator.checked == [{"side_trees": 1}]
+    assert generator.checked == [GROWN_BEDS]
     plans = [entry for entry in generator.asked if entry[0] == "eye_plan"]
-    assert len(plans) == 2 and all(plan[2] == {"side_trees": 1} for plan in plans)
+    assert len(plans) == 2 and all(plan[2] == GROWN_BEDS for plan in plans)
     scans = pd.read_parquet(out / "scans.parquet")
     assert len(scans) == 4 and scans["side_trees"].dtype == bool
     assert scans["side_trees"].tolist() == [True] * 4
@@ -7689,7 +8281,7 @@ def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_s
         "drawn": [{"rule": "stems with side trees"}],
         "scenes_with_side_trees": 4,
     }
-    assert said["params"] == {**SMALL, "capillaries": {"side_trees": 1}}
+    assert said["params"] == {**SMALL, "capillaries": GROWN_BEDS}
 
     text = (out / "README.md").read_text(encoding="utf-8")
     readme = sentences(text)
@@ -7798,7 +8390,7 @@ def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_s
     of_such_a_field = names[names.index("side_trees") + 1 : names.index("rpc_spacing_um")]
     assert numbers == of_such_a_field and "side_trees" not in numbers and len(numbers) > 200
     assert {"side_tree_widest", "line_left_out", "crown_long"} <= set(numbers)
-    own = {"side_tree_widest": 4.0, "halo": 1.6, "line_left_out": 0.0}
+    own = {"side_tree_widest": 4.0, "halo": 1.9, "line_left_out": 0.0}
     with_numbers = tmp_path / "with_numbers"
     dataset.write_dataset(
         with_numbers,
@@ -7806,7 +8398,7 @@ def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_s
         amount=0.0,
         **{**ASKED, "params": {**SMALL, "capillaries": own}},
     )
-    in_force = {"side_trees": 1, **own}
+    in_force = {**GROWN_BEDS, **own}
     assert generator.checked[-1] == in_force
     assert read_json(with_numbers / "dataset.json")["params"]["capillaries"] == in_force
     of_numbers = (with_numbers / "README.md").read_text(encoding="utf-8")
@@ -7821,7 +8413,7 @@ def test_a_run_that_grows_its_eyes_with_side_trees_writes_a_data_set_that_says_s
     # the scene of an eye in memory, by the same way: where the params give layers, they
     # are asked with the parameters of the beds, which say that the eye has side trees,
     # and where they give none the plan makes the layers of its eye by itself
-    of_beds = {"side_trees": 1}
+    of_beds = GROWN_BEDS
     for of_layers in ({}, {"zone_cap": 1.0}):
         generator.asked.clear()
         dataset.scene_of(5, "fovea", SMALL_DEVICE, params={"layers": of_layers})
@@ -8201,7 +8793,7 @@ def test_a_run_grows_an_eye_with_side_trees_and_says_what_its_network_holds(
     assert list(pd.read_parquet(out / "scans.parquet")["side_trees"]) == [True]
     said = read_json(out / "dataset.json")
     assert said["networks"]["scenes_with_side_trees"] == 1
-    assert said["params"]["capillaries"] == {"side_trees": 1}
+    assert said["params"]["capillaries"] == GROWN_BEDS
     # the pieces of the side trees: arterioles and venules of the superficial bed by
     # their role, with the kind of their tree, a strand, no pathway and no segment of
     # the node table. A piece near its port is cut along its course, so the files hold

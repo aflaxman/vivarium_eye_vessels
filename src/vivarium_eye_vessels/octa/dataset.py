@@ -339,6 +339,7 @@ from vivarium_eye_vessels.octa.presets import (
     RANDOMISER_EVIDENCE,
     Gaps,
     Preset,
+    Sharpness,
     SlabRule,
     Uneven,
     Veil,
@@ -469,6 +470,7 @@ _NUMBERS_OF_SIDE_TREES = (
     "middle_",
     "deep_line_",
     "deep_edge_",
+    "deep_eyes_",
     "deep_points_",
     "deep_crowns_",
     "deep_patch_",
@@ -481,13 +483,16 @@ _NUMBERS_OF_SIDE_TREES = (
     "pathway_lumen",
 )
 # What a run makes where its arguments do not say: this preset, this field, and of an eye
-# that it grows a field with side trees. This is the one place of the three. They belong
+# that it grows a field with side trees, in which every eye has a deep bed of its own, with
+# the halo that those ask for. This is the one place of the three. They belong
 # together: the numbers of the preset and those of the side trees were set on pictures
 # that were made with both (docs/validation.md, section 7.12). The parameters of the
 # capillary beds themselves have ``side_trees`` 0, and so has whatever else builds a field.
 _PRESET_BY_DEFAULT = "plex_3mm_export"
 _FIELD_BY_DEFAULT = "fovea"
 _BEDS_BY_DEFAULT = {_SIDE_TREES: 1}
+_DEEP_BY_DEFAULT = {"deep_eyes_differ": 1}
+_HALO_BY_DEFAULT = {"halo": 1.85}
 # The two modules of the generator of capillary beds, and for every section of the
 # params that is for an eye the module of retina/ whose ``parameters`` take it. They are
 # loaded where an eye is grown or its parameters are asked, by their names; the first of
@@ -699,7 +704,7 @@ _EXPORTS_READ = "`docs/validation.md`, section 7.12,"
 _EXPORTS_MEASURED = "`docs/validation.md`, section 7.11,"
 _BESIDE_EXPORTS = (
     f"The numbers of the look of `{_FITTED_UNDER}` were fitted, on eyes of the model with "
-    "side trees, to 73 real scans of 3 mm at the fovea as one device saved them (AROMA, "
+    "side trees, or set by single readings, to 73 real scans of 3 mm at the fovea as one device saved them (AROMA, "
     "doi:10.5281/zenodo.18258095, CC BY 4.0), and forty-one numbers of the side trees and "
     "of the capillary beds were chosen beside the same scans by readers. The contrast of "
     f"those scans is softer than that of the printed pictures by which `{_READ_UNDER}` was "
@@ -708,14 +713,18 @@ _BESIDE_EXPORTS = (
     "device. Readers who did not know which was which, AI vision models and not graders, "
     "eight for either slab, saw scans of twelve eyes that nobody had looked at among 48 of "
     "the real scans, each of them six of either kind. The scans were those that this command "
-    "writes with its defaults. In neither slab do they pass for real ones. In the deep slab "
+    "wrote with its defaults until 31 December 2026. In neither slab do they pass for real ones. In the deep slab "
     "the readers called 25 of 48 scans of the model real and 29 of 48 real ones; but all 25 "
     "calls came from the five readers who were shown a scan with the trace of a blink, which "
     "they took for the mark of a real one, and the three others had every picture right. "
     "Without a blink, on twelve other eyes, sixteen readers called none of 64 deep scans of "
-    "the model real and all of 64 real ones. In the superficial slab the first readers called 47 of 48 scans of the model real and 13 of 48 real "
+    "the model real and all of 64 real ones. Since that day every eye has a deep bed with "
+    f"numbers of its own and `{_FITTED_UNDER}` has 39 of its numbers set anew: of such scans "
+    "of the same twelve eyes sixteen new readers called 12 of 64 deep ones real, and 59 of 64 "
+    "real ones, and eight readers 11 of 32 superficial ones, and 25 of 32 real ones. In the "
+    "superficial slab of before the first readers called 47 of 48 scans of the model real and 13 of 48 real "
     "ones: they took the one for the other. What sets a superficial scan of the model apart, as "
-    "these readers name it: a joined net of fine vessels, where the device shows separate "
+    "the readers of before name it: a joined net of fine vessels, where the device shows separate "
     "short strokes with free ends; one closed rim about the dark middle, where the device "
     "shows a frayed or broken one; notches along the wider vessels; and faint streaks along "
     "the rows in the dark middle. What sets a deep one apart: places where vessels gather "
@@ -868,7 +877,12 @@ _SETTINGS = (
         "V",
         "Setting of the scan: what is added to the black level of the display.",
     ),
-    Column("speckle", _NUMBER, "factor", "Setting of the scan: a factor on the speckle."),
+    Column(
+        "speckle",
+        _NUMBER,
+        "factor",
+        "Setting of the scan: a factor on the speckle.",
+    ),
     Column(
         "background",
         _NUMBER,
@@ -913,8 +927,9 @@ _SETTINGS = (
         "factor",
         "Setting of the scan: a factor on the rates of the events and strips of "
         "residual motion and on their offsets, on the share of the B-scans that are "
-        "raised a little, and on the steps of the drift of the eye where a preset has "
-        "one.",
+        "raised a little, and, where a preset has them, on the steps of the drift of the "
+        "eye, on the number and the steps of its seams and on how much its `sharpness` "
+        "changes with the rows and the place.",
     ),
     Column(
         "tails",
@@ -2777,44 +2792,67 @@ def _refused_by_its_model(section: str, values: Mapping[str, Any]) -> str | None
     return None
 
 
+def _beds_of_a_run(given: Mapping[str, Any]) -> dict[str, Any]:
+    """The section of the capillary beds as a run that grows its eyes takes it: with side
+    trees where it does not say, with side trees a deep bed of its own for every eye
+    (``deep_eyes_differ``) where it does not say, and with that the halo that it asks for."""
+    taken = {**_BEDS_BY_DEFAULT, **given}
+    if taken[_SIDE_TREES] == 1:
+        taken = {**taken, **_DEEP_BY_DEFAULT, **given}
+        if taken["deep_eyes_differ"] == 1:
+            taken = {**taken, **_HALO_BY_DEFAULT, **given}
+    return taken
+
+
 def _of_a_grown_eye(sections: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
     """The sections of the params as a run takes them that grows its eyes: with side
-    trees where the section of the capillary beds does not say (``_BEDS_BY_DEFAULT``).
+    trees, and with a deep bed of its own for every eye, where the section of the
+    capillary beds does not say (:func:`_beds_of_a_run`).
     Parameters that the growth engine, the vessel geometry, the layer model or the
     capillary model does not take are refused before an eye is grown
     (:func:`_refused_by_its_model`): a ``ValueError`` names the section, and says so
     where a value is refused for side trees that the section did not ask for."""
     of_the_beds = sections[_OF_THE_BEDS]
     taken = {name: dict(section) for name, section in sections.items()}
-    taken[_OF_THE_BEDS] = {**_BEDS_BY_DEFAULT, **of_the_beds}
+    taken[_OF_THE_BEDS] = _beds_of_a_run(of_the_beds)
     for section in _PARAMETERS_OF:
         refused = _refused_by_its_model(section, taken[section]) if taken[section] else None
         if refused is None:
             continue
-        if section == _OF_THE_BEDS and _SIDE_TREES not in of_the_beds:
+        if section == _OF_THE_BEDS:
             without = {**of_the_beds, _SIDE_TREES: 0}
-            if _refused_by_its_model(section, without) is None:
+            if (
+                _SIDE_TREES not in of_the_beds
+                and _refused_by_its_model(section, without) is None
+            ):
                 refused = (
                     f"{refused.rstrip('.')}. The section does not say {_SIDE_TREES!r}, and "
                     "a run grows its eyes with side trees unless it says 0; with "
                     f"{_SIDE_TREES} 0 these values are taken."
                 )
+            elif "deep_eyes_differ" not in of_the_beds:
+                without = {**taken[section], "deep_eyes_differ": 0}
+                if _refused_by_its_model(section, without) is None:
+                    refused = (
+                        f"{refused.rstrip('.')}. The section does not say "
+                        "'deep_eyes_differ', and a run gives every eye a deep bed of its own "
+                        "unless it says 0; with deep_eyes_differ 0 these values are taken."
+                    )
         raise ValueError(f"Section {section!r} of the params: {refused}")
     return taken
 
 
 def _given_values(params: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
     """The sections of the params of a run without what the run takes by itself: the side
-    trees of an eye that is grown stand in its params also where nobody gave them
-    (:func:`_of_a_grown_eye`), so that ``run.json`` says what was built. A section that
-    holds nothing else is left out."""
+    trees of an eye that is grown, its own deep bed and the halo that this needs stand in
+    its params also where nobody gave them (:func:`_of_a_grown_eye`), so that ``run.json``
+    says what was built. A section that holds nothing else is left out."""
+    by_itself = {**_BEDS_BY_DEFAULT, **_DEEP_BY_DEFAULT, **_HALO_BY_DEFAULT}
     given = {
         name: {
             key: value
             for key, value in section.items()
-            if name != _OF_THE_BEDS
-            or key not in _BEDS_BY_DEFAULT
-            or value != _BEDS_BY_DEFAULT[key]
+            if name != _OF_THE_BEDS or key not in by_itself or value != by_itself[key]
         }
         for name, section in params.items()
     }
@@ -2858,16 +2896,18 @@ def _replaced(record: Any, changes: Any, place: str) -> tuple[Any, list[str]]:
 
 
 # The forms that are a record of their own, which a preset may have or not have.
-_RECORDS_OF_A_FORM: dict[str, type[Gaps] | type[Uneven] | type[Veil]] = {
+_Record = Gaps | Uneven | Veil | Sharpness
+_RECORDS_OF_A_FORM: dict[str, type[_Record]] = {
     "gaps": Gaps,
     "uneven": Uneven,
     "veil": Veil,
+    "sharpness": Sharpness,
 }
 
 
 def _record_of_a_form(
-    form: str, base: Gaps | Uneven | Veil | None, value: Any
-) -> tuple[Gaps | Uneven | Veil | None, list[str]]:
+    form: str, base: _Record | None, value: Any
+) -> tuple[_Record | None, list[str]]:
     """The record of a form (``_RECORDS_OF_A_FORM``) as a params file gives it, with the
     places of the numbers that were replaced: some fields of the one that the preset has,
     every field for a preset that has none, or null for a preset without it."""
@@ -4402,7 +4442,7 @@ def _black_where_visible(
     display, record = device.display, shot.record
     black = display.black + record["acquisition"]["black_shift"]
     of_nothing = acquire.grey_levels(
-        np.zeros(1), black, record["white"], display.gamma, display.levels
+        np.zeros(1), black, record["white"], display.gamma, display.levels, display.shoulder
     )
     shares = {}
     for slab, picture in shot.images.items():
@@ -5964,7 +6004,7 @@ def _known_of_side_trees(closed: _Closed) -> list[str]:
     else:
         of_the_run = sorted(
             name
-            for name in closed.settings["params"].get(_OF_THE_BEDS, {})
+            for name in _given_values(closed.settings["params"]).get(_OF_THE_BEDS, {})
             if name.startswith(_NUMBERS_OF_SIDE_TREES)
         )
         if of_the_run:
@@ -6415,8 +6455,8 @@ def _of_the_notice(closed: _Closed) -> list[str]:
 def _of_what_moved(closed: _Closed) -> list[str]:
     """The paragraph of a README on what the movement of an eye leaves in a scan, with
     what a device of two volumes makes of it where the run has one and what a drift of
-    the eye adds, which no list of a row names, and on the A-scans whose displacement was
-    cut: what their count means where a scan has some."""
+    the eye and its seams add, which no list of a row names, and on the A-scans whose
+    displacement was cut: what their count means where a scan has some."""
     rows, settings = closed.rows, closed.settings
     cut = sum(int(row["limited"]) > 0 for row in rows)
     two_volumes = any(
@@ -6424,11 +6464,14 @@ def _of_what_moved(closed: _Closed) -> list[str]:
     )
     # a scan without motion has no drift either
     moving = {row["preset"] for row in rows if row["motion"] > 0}
-    drifting = [
-        name
-        for name, of_device in settings["presets"].items()
-        if of_device["forms"]["drift_um"] > 0 and name in moving
-    ]
+    drifting, with_seams = (
+        [
+            name
+            for name, of_device in settings["presets"].items()
+            if of_device["forms"][form] > 0 and name in moving
+        ]
+        for form in ("drift_um", "seam_rate")
+    )
     said = (
         "The movement of an eye and its blinks leave their marks in a scan: B-scans that "
         "were taken beside their place, strips of the merged picture of a device with two "
@@ -6449,8 +6492,17 @@ def _of_what_moved(closed: _Closed) -> list[str]:
         said += (
             f"In a scan of {_joined(drifting)} the eye drifts as well (`drift_um`): nearly "
             "every B-scan was taken a little beside its place, and none of the lists names "
-            "that. How far every A-scan read from its place is in the label "
-            "`displacement_um`"
+            "that. "
+        )
+    if with_seams:
+        said += (
+            f"Before some B-scans of a scan of {_joined(with_seams)} the eye makes a step of "
+            "its own (`seam_rate`), a seam at which a vessel that runs across the rows jumps "
+            f"aside, and none of the lists names that{' either' if drifting else ''}. "
+        )
+    if drifting or with_seams:
+        said += (
+            "How far every A-scan read from its place is in the label `displacement_um`"
             + (
                 ", and its shift along either axis in `shift_px` of `shown/<id>.npz`. "
                 if settings["truth"]["written"]
@@ -6734,13 +6786,22 @@ def _what_the_pictures_are_not(closed: _Closed) -> list[str]:
     return lines + _known_of_side_trees(closed)
 
 
+# How many forms are off unless a preset has them, in words: the drift of the eye and the
+# seams of a scan are one each, with three numbers.
+_MORE_FORMS = "thirty-six"
+
 # The forms that act on a slab from which the device removes projections, and on no other.
 _OF_A_REMOVAL = (
     "removal_loss",
+    "removal_power",
+    "removal_reach_um",
+    "removal_even",
     "removal_grey",
     "removal_near",
     "removal_noise",
+    "removal_noise_near",
     "removal_background",
+    "removal_wide",
     "noise_beside_flow",
     "removal_haze",
     "foot_grey",
@@ -6755,11 +6816,13 @@ def _removes(of_device: Mapping[str, Any]) -> bool:
 
 
 def _on(of_device: Mapping[str, Any], form: str) -> bool:
-    """Whether a preset has one of the forms of ``_OF_A_REMOVAL`` on: with a level or a
-    share above 0, or with the record of its numbers."""
+    """Whether a preset has one of the forms of ``_OF_A_REMOVAL`` on: with a level, a share
+    or a reach above 0, with a power that is not 1, or with the record of its numbers."""
     value = of_device["forms"][form]
     if form == "veil":
         return value is not None
+    if form == "removal_power":
+        return bool(value != 1)
     if form == "removal_noise":
         return max(value) > 0
     return bool(np.ravel(value)[0] > 0)
@@ -6776,8 +6839,8 @@ def _of_a_zone(form: str, value: Any) -> str:
 
 
 def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
-    """The twenty-five forms that are off unless a preset has them, as far as the forms of a
-    preset have them on: each with its numbers, in the words of a README."""
+    """The forms that are off unless a preset has them, as far as the forms of a preset have
+    them on: each with its numbers, in the words of a README."""
     on = []
     zones = ("the inner zone", "the outer zone")
     for form in ("clusters", "rows", "thin_power", "strokes_px", "skew"):
@@ -6788,15 +6851,26 @@ def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
         ]
         if of_zones:
             on.append(f"`{form}` of the noise = {_joined(of_zones, mark='')}")
-    for form, unit in (("removal_loss", ""), ("removal_grey", " V")):
-        if forms[form] > 0:
-            on.append(f"`{form}` = {_shown(forms[form])}{unit}")
+    if forms["removal_loss"] > 0:
+        on.append(f"`removal_loss` = {_shown(forms['removal_loss'])}")
+    if forms["removal_power"] != 1:
+        on.append(f"`removal_power` = {_shown(forms['removal_power'])}")
+    if forms["removal_reach_um"] > 0:
+        on.append(f"`removal_reach_um` = {_shown(forms['removal_reach_um'])} um")
+    share, sigma_um = forms["removal_even"]
+    if share > 0:
+        on.append(f"`removal_even` = {_shown(share)} over {_shown(sigma_um)} um")
+    if forms["removal_grey"] > 0:
+        on.append(f"`removal_grey` = {_shown(forms['removal_grey'])} V")
     level, sigma_um = forms["removal_near"]
     if level > 0:
         on.append(f"`removal_near` = {_shown(level)} V over {_shown(sigma_um)} um")
     level, share = forms["removal_noise"]
     if max(level, share) > 0:
         on.append(f"`removal_noise` = {_shown(level)} V and the share {_shown(share)}")
+    level, sigma_um = forms["removal_noise_near"]
+    if level > 0:
+        on.append(f"`removal_noise_near` = {_shown(level)} V over {_shown(sigma_um)} um")
     per_v, sigma_um = forms["noise_beside_flow"]
     if per_v > 0:
         on.append(f"`noise_beside_flow` = {_shown(per_v)} per V over {_shown(sigma_um)} um")
@@ -6807,9 +6881,10 @@ def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
         on.append(
             f"`speckle_even` = the level {_shown(level)} and the least share {_shown(least)}"
         )
-    share, sigma_um = forms["removal_background"]
-    if share > 0:
-        on.append(f"`removal_background` = {_shown(share)} over {_shown(sigma_um)} um")
+    for form in ("removal_background", "removal_wide"):
+        share, sigma_um = forms[form]
+        if share > 0:
+            on.append(f"`{form}` = {_shown(share)} over {_shown(sigma_um)} um")
     level, sigma_um = forms["removal_haze"]
     if level > 0:
         on.append(f"`removal_haze` = {_shown(level)} V over {_shown(sigma_um)} um")
@@ -6825,6 +6900,14 @@ def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
         on.append(f"`background_wide` = {_shown(share)} over {_shown(sigma_um)} um")
     if forms["row_offset_over_um"] > 0:
         on.append(f"`row_offset_over_um` = {_shown(forms['row_offset_over_um'])} um")
+    if forms["row_offset_rule"] != "amount":
+        on.append(f"`row_offset_rule` = {_shown(forms['row_offset_rule'])}")
+    if forms["shoulder"] > 0:
+        on.append(f"`shoulder` = {_shown(forms['shoulder'])}")
+    if forms["smooth_across"] != 1:
+        on.append(f"`smooth_across` = {_shown(forms['smooth_across'])}")
+    if forms["speckle_across"] > 0:
+        on.append(f"`speckle_across` = {_shown(forms['speckle_across'])}")
     for form in _RECORDS_OF_A_FORM:
         if forms[form] is not None:
             numbers = [
@@ -6847,6 +6930,15 @@ def _forms_that_are_on(forms: Mapping[str, Any]) -> list[str]:
             f"with `drift_even` {_shown(forms['drift_even'])} and `drift_back` "
             f"{_shown(forms['drift_back'])}"
         )
+    if forms["seam_rate"] > 0:
+        (along, across), back = forms["seam_um"], forms["drift_back"]
+        on.append(
+            f"`seam_rate` = {_shown(forms['seam_rate'])} in a volume, with `seam_um` "
+            f"{_shown(along)} and {_shown(across)} um and `seam_again` "
+            f"{_shown(forms['seam_again'])}"
+            # a drift has named the share by which the eye comes back
+            + ("" if forms["drift_um"] > 0 else f", and `drift_back` {_shown(back)}")
+        )
     return on
 
 
@@ -6864,6 +6956,7 @@ def _of_the_steps_of_a_drift(presets: Mapping[str, Mapping[str, Any]]) -> str:
             if step_um >= 0.4 * fine_um:
                 read_um = math.sqrt(step_um**2 + fine_um**2 / 6.0)
                 text += f", {read_um:.2f} um in the root mean square of a nominal scan"
+                text += " between its seams" if of_device["forms"]["seam_rate"] > 0 else ""
             of_presets.append(text)
     if not of_presets:
         return ""
@@ -7007,8 +7100,9 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         *_wrapped(f"{said(of_every_preset)}."),
         "",
         *_wrapped(
-            "Twenty-five more forms are rules that are off unless a preset has them, the last of "
-            f"them, the drift of the eye, with three numbers. {said(OFF_BY_DEFAULT)}."
+            f"{_MORE_FORMS.capitalize()} more forms are rules that are off unless a preset has "
+            "them, two of them, the drift of the eye and the seams of a scan, with three numbers "
+            f"each. {said(OFF_BY_DEFAULT)}."
             + ("" if with_more else " They are off in every preset of this data set.")
         ),
         "",
@@ -7036,24 +7130,27 @@ def _of_the_forms(closed: _Closed) -> list[str]:
         for name, of_device in settings["presets"].items()
         if of_device["forms"]["uneven"] is not None
     ]
-    (
-        with_a_loss,
-        with_a_grey,
-        with_near,
-        with_a_noise,
-        with_a_rise,
-        with_a_haze,
-        with_feet,
-        with_a_veil,
-    ) = (
-        [
+    with_a_sharpness = [
+        name
+        for name, of_device in settings["presets"].items()
+        if of_device["forms"]["sharpness"] is not None
+    ]
+
+    def removing(form: str) -> list[str]:
+        """The presets with one of the forms of ``_OF_A_REMOVAL`` and a slab for it."""
+        return [
             name
             for name, of_device in settings["presets"].items()
             if _on(of_device, form) and _removes(of_device)
         ]
-        for form in _OF_A_REMOVAL
-        if form != "removal_background"
-    )
+
+    with_a_loss, with_a_noise = removing("removal_loss"), removing("removal_noise")
+    with_a_grey, with_near = removing("removal_grey"), removing("removal_near")
+    # these two change what a loss and what the noise is, and nothing where there is none
+    what_comes_back = [name for name in removing("removal_even") if name in with_a_loss]
+    noise_near = [name for name in removing("removal_noise_near") if name in with_a_noise]
+    with_a_rise, with_a_haze = removing("noise_beside_flow"), removing("removal_haze")
+    with_feet, with_a_veil = removing("foot_grey"), removing("veil")
 
     def by_its_own(greys: Sequence[str]) -> str:
         """What is said of a grey that goes by what the slab shows of its own, of the presets
@@ -7107,6 +7204,30 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             ),
             "",
         ]
+    # without motion the share that a sharpness spreads is the same at every place
+    moving = {row["preset"] for row in closed.rows if row["motion"] > 0}
+    changing = [name for name in with_a_sharpness if name in moving]
+    if changing:
+        lines += [
+            *_wrapped(
+                f"How sharply a scan of {_joined(changing)} shows its vessels changes "
+                "with its rows and with the place (`sharpness`): at every A-scan a share of "
+                "the flow is spread over the places about it, and where that share is large "
+                "the fine vessels of all slabs are faint and wide. The labels go by what is "
+                "left of a vessel, so `visible_<slab>` has fewer of them there. No file of "
+                "this data set has the share."
+            ),
+            "",
+        ]
+    if steady := [name for name in with_a_sharpness if name not in moving]:
+        lines += [
+            *_wrapped(
+                f"A scan of {_joined(steady)} spreads a share of its flow over the places "
+                "about each (`sharpness`), and as no scan of it here has motion the share is "
+                "the same everywhere. The labels go by what is left of a vessel."
+            ),
+            "",
+        ]
     for name, of_device in settings["presets"].items():
         idle = [form for form in _OF_A_REMOVAL if _on(of_device, form)]
         if idle and not _removes(of_device):
@@ -7133,13 +7254,31 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             ),
             "",
         ]
+    if what_comes_back:
+        lines += [
+            *_wrapped(
+                "A share of that flow comes back as a soft grey (`removal_even` of "
+                f"{_joined(what_comes_back)}), under the vessels of the slab and between them "
+                "alike, so that the ground under a wide vessel above is not dark where the "
+                "slab has vessels of its own about the place. It is no vessel, and no label "
+                "marks it. The picture before the removal (`raw/<slab>/`) has none."
+            ),
+            "",
+        ]
     if with_a_noise:
         lines += [
             *_wrapped(
                 "The removal of projections acts on the noise of a slab as well "
                 f"(`removal_noise` of {_joined(with_a_noise)}): where the scan shows a vessel "
                 "above it the noise loses a level, and what is left of it varies the more. "
-                "The labels go by the noise that is expected to be left. The picture before "
+                + (
+                    f"In a picture of {_joined(noise_near)} it does so less where the slab "
+                    "shows little flow of its own, as in the dark middle of a deep slab "
+                    "(`removal_noise_near`). "
+                    if noise_near
+                    else ""
+                )
+                + "The labels go by the noise that is expected to be left. The picture before "
                 "the removal (`raw/<slab>/`) has the whole of it."
             ),
             "",
@@ -7254,7 +7393,7 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             "published, derived, read or chosen on real pictures, assumed or a start value, "
             "and `dataset.json` has the "
             "entry of each (`presets.<name>.evidence`), which begins with the letter of "
-            "its kind. Where one of the last twenty-five forms is off, its numbers have no "
+            f"its kind. Where one of the last {_MORE_FORMS} forms is off, its numbers have no "
             "entry."
         ),
         "",
@@ -7447,7 +7586,10 @@ def _subtracting(settings: Mapping[str, Any]) -> list[str]:
         backgrounds = [
             display["local_background"][0],
             display["background_wide"][0],
-            of_device["fields"]["removal_background"][0] if _removes(of_device) else 0,
+            *(
+                of_device["fields"][field][0] if _removes(of_device) else 0
+                for field in ("removal_background", "removal_wide")
+            ),
         ]
         if max(display["row_offset_removal"], *backgrounds) > 0:
             found.append(name)
@@ -7568,7 +7710,8 @@ def _of_the_labels(closed: _Closed) -> list[str]:
                 "(`display.row_offset_removal`, `display.local_background` and "
                 "`display.background_wide` of the preset in `dataset.json`; a slab without "
                 "its projections may lose `removal_background` in the place of the local "
-                "one). The labels do not follow these subtractions. In the pictures of "
+                "one and `removal_wide` in the place of the wide one). The labels do not "
+                "follow these subtractions. In the pictures of "
                 + ("this preset" if one else "these presets")
                 + " `visible_<slab>` is therefore wider than what stands above the "
                 "noise of the exported picture."

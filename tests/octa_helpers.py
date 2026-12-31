@@ -27,12 +27,13 @@ made from the lists of its events and its blinks (``planted``), as the labels ne
 or from its arrays alone (``plan_of``), which the acquisition takes and the labels
 refuse.
 
-A preset with the twenty-five forms that are off by default all on is made here too, with a scan
-of it (``with_every_form``, ``a_scan_with_every_form``), one with a drift of the eye alone
-(``with_drift``), with the walk of a drift worked out a second time, step by step
-(``walk_of_a_drift``), and what the record of a shot says of these forms where a preset
-has none of them on (``forms_that_are_off``). So is a preset whose two single slabs leave
-tissue between them (``with_tissue_between``).
+A preset with the thirty-six forms that are off by default all on is made here too, with a
+scan of it (``with_every_form``, ``a_scan_with_every_form``), one with a drift of the eye
+alone (``with_drift``) and one with seams alone (``with_seams``), with the walk of a drift and
+that of the seams worked out a second time, step by step (``walk_of_a_drift``,
+``walk_of_the_seams``), and what the record of a shot says of these forms where a preset has
+none of them on (``forms_that_are_off``). So is a preset whose two single slabs leave tissue
+between them (``with_tissue_between``).
 
 And the memory that a call asks for at one time is counted here (``traced_peak``), for
 the tests that hold how many bytes a drawing of the tubes lays on a voxel.
@@ -54,7 +55,14 @@ import pytest
 from vivarium_eye_vessels.octa import compose, motion
 from vivarium_eye_vessels.octa.acquire import Shot, acquire
 from vivarium_eye_vessels.octa.motion import Plan
-from vivarium_eye_vessels.octa.presets import Gaps, Preset, Uneven, Veil, preset
+from vivarium_eye_vessels.octa.presets import (
+    Gaps,
+    Preset,
+    Sharpness,
+    Uneven,
+    Veil,
+    preset,
+)
 from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import (
     CELL_FREE_LAYER_UM,
@@ -87,6 +95,14 @@ MANY_SHARES = Uneven(
 )
 GREY_PATCHES = Veil(
     level=0.1, patches_um=120.0, begins=0.2, reach_um=60.0, lumen=0.1, grain=0.5
+)
+# A sharpness that differs much from row to row and from place to place.
+A_SHARPNESS = Sharpness(
+    share=0.25,
+    slow_rows=(0.1, 200.0),
+    quick_rows=(0.06, 25.0),
+    places=(0.08, 150.0),
+    blur_um=(14.0, 22.0),
 )
 Tables = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]
 
@@ -593,19 +609,23 @@ def digests(shot: Shot, record: bool = False) -> dict[str, str]:
     also of the maps of its record that the composition of a picture makes: the
     reflectance of the scan with its parts, for every slab the three masks of where a
     tail acted, and for one that loses a share of its flow to the removal of projections,
-    or is left with a copy, that share and that copy."""
+    is left with a copy or gets a part of its flow back, that share, that copy and that part;
+    and the share of the flow that a scan spread, where a preset has a sharpness."""
     found = {}
     for part in ("images", "linear", "clean", "raw"):
         for slab, array in getattr(shot, part).items():
             found[f"{part}.{slab}"] = digest(array)
     if record:
         masks = ("replica", "replica_left", "removed_flow")
-        for by_slab in (*masks, "lost_to_removal", "grey_of_removal"):
+        of_a_loss = ("lost_to_removal", "grey_of_removal", "back_from_removal")
+        for by_slab in (*masks, *of_a_loss):
             for slab, array in shot.record[by_slab].items():
                 found[f"{by_slab}.{slab}"] = digest(array)
         found["reflectance"] = digest(shot.record["reflectance_log10"])
         for part, array in shot.record["reflectance_parts"].items():
             found[f"reflectance.{part}"] = digest(array)
+        if shot.record["share_spread"] is not None:
+            found["share_spread"] = digest(shot.record["share_spread"])
     return found
 
 
@@ -642,19 +662,24 @@ def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
 
 
 def with_every_form(device: Preset) -> Preset:
-    """A preset with the twenty-five forms that are off by default all on, each strong enough
+    """A preset with the thirty-six forms that are off by default all on, each strong enough
     to be seen: a noise that comes in clusters, has a part that every row has in common, is
-    stronger where the tissue is thin, is drawn out into strokes and, where it is of the normal
-    family, leans to bright values; a slab that loses a share of its flow to the removal of
-    projections, one that this removal leaves grey, by what the slab shows of its own, one
-    whose noise it takes a level from, one whose noise goes with the flow about it, one with a
-    stronger speckle, one that loses a background of its own, one with a haze about the vessels
-    above it, one with a soft grey about the feet of rising venules and one with a faint grey
-    ground in patches; a local background and a wide one of the picture held at a level and
-    counted from another one on, an offset of a row that is read about every place of it, a gain
-    of a scan that moves the white alone, the gaps of thin vessels, a brightness of its own for
-    every small vessel of the deeper beds, a speckle that evens out over wide vessels and is
-    alike along a row as the spots of a beam are, and a drift of the eye."""
+    stronger where the tissue is thin, is drawn out into strokes and, where it is of the
+    normal family, leans to bright values; a slab that loses a share of its flow to the
+    removal of projections, by a power of what lies above it and by its mean about the place,
+    and gets a part of that back as a grey, one that this removal leaves grey, by what the
+    slab shows of its own, one whose noise it takes a level from, by what the slab shows of
+    its own as well, one whose noise goes with the flow about it, one with a stronger speckle,
+    one that loses two backgrounds of its own, one with a haze about the vessels above it, one
+    with a soft grey about the feet of rising venules and one with a faint grey ground in
+    patches; a local background and a wide one of the picture held at a level and counted from
+    another one on, an offset of a row that is read about every place of it and taken as a
+    factor, a curve that bends near the white, a gain of a scan that moves the white alone, a
+    blur that is less across the rows than along them, the gaps of thin vessels, a brightness
+    of its own for every small vessel of the deeper beds, a flow that is another in every
+    scan, a sharpness that changes with the rows and the place, a speckle that evens out over
+    wide vessels and is alike along a row as the spots of a beam are, and a drift of the eye
+    with seams."""
     display = dataclasses.replace(
         device.display,
         local_background=(0.5, 40.0),
@@ -662,6 +687,8 @@ def with_every_form(device: Preset) -> Preset:
         background_from=0.05,
         background_wide=(0.2, 90.0),
         row_offset_over_um=70.0,
+        row_offset_rule="factor",
+        shoulder=0.3,
         gain_rule="white",
     )
     formed = dataclasses.replace(
@@ -687,10 +714,18 @@ def with_every_form(device: Preset) -> Preset:
         ),
         gaps=MANY_GAPS,
         removal_loss=0.4,
+        removal_power=1.6,
+        removal_reach_um=12.0,
+        removal_even=(0.3, 55.0),
         removal_grey=0.2,
         removal_near=(0.3, 60.0),
         removal_noise=(0.04, 0.8),
+        removal_noise_near=(0.2, 45.0),
         removal_background=(0.6, 25.0),
+        removal_wide=(0.15, 70.0),
+        smooth_across=0.6,
+        speckle_across=0.4,
+        sharpness=A_SHARPNESS,
         foot_grey=(0.15, 45.0),
         noise_beside_flow=(1.5, 40.0),
         speckle_below=1.4,
@@ -700,7 +735,7 @@ def with_every_form(device: Preset) -> Preset:
         veil=GREY_PATCHES,
         speckle_rule="beam",
     )
-    return with_drift(formed, 2.5, 0.8, 0.05)
+    return with_seams(with_drift(formed, 2.5, 0.8, 0.05), 3.0, (3.0, 7.0), 0.4)
 
 
 def with_drift(device: Preset, um: float, even: float = 0.0, back: float = 0.0) -> Preset:
@@ -711,6 +746,16 @@ def with_drift(device: Preset, um: float, even: float = 0.0, back: float = 0.0) 
         device.motion, drift_um=um, drift_even=even, drift_back=back
     )
     return dataclasses.replace(device, motion=drifting)
+
+
+def with_seams(
+    device: Preset, rate: float, um: tuple[float, float], again: float = 0.0
+) -> Preset:
+    """A preset whose eye makes steps of its own: before how many B-scans of a volume in the
+    mean, the standard deviations of a step along x and along y, um, and the share of these
+    B-scans after which the next has such a step as well."""
+    broken = dataclasses.replace(device.motion, seam_rate=rate, seam_um=um, seam_again=again)
+    return dataclasses.replace(device, motion=broken)
 
 
 def with_tissue_between(
@@ -761,10 +806,37 @@ def walk_of_a_drift(
     return walk - walk.mean(axis=0)
 
 
+def walk_of_the_seams(
+    seed: int,
+    volume: int,
+    lines: int,
+    share: float,
+    again: float,
+    um: tuple[float, float],
+    back: float = 0.0,
+) -> np.ndarray:
+    """How far the seams of a volume lay every B-scan from its place, um along x and along y,
+    written out: of a generator of their own, that of the stream ``plan`` with the key
+    (volume, 4), two uniform numbers for every B-scan and then two standard normal ones. A
+    seam begins at a B-scan whose first number is below ``share``, and the B-scan after such a
+    one has a seam as well where its own second number is below ``again``. There the walk
+    takes a step of the normal numbers times ``um``, but at the first B-scan; from every
+    B-scan to the next it loses the share ``back`` of itself; and its mean is taken off."""
+    numbers = np.random.default_rng(np.random.SeedSequence([seed, 7001, volume, 4]))
+    uniform, normal = numbers.random((lines, 2)), numbers.standard_normal((lines, 2))
+    begins = [uniform[line, 0] < share for line in range(lines)]
+    walk = np.zeros((lines, 2))
+    for line in range(1, lines):
+        walk[line] = walk[line - 1] - back * walk[line - 1]
+        if begins[line] or (begins[line - 1] and uniform[line, 1] < again):
+            walk[line] += normal[line] * um
+    return walk - walk.mean(axis=0)
+
+
 def forms_that_are_off() -> dict[str, Any]:
-    """The twenty-five forms as the record of a shot and a data set name them, of a preset that
-    has none of them on, those of the noise for its two zones and the drift by its three
-    numbers."""
+    """The thirty-six forms as the record of a shot and a data set name them, of a preset that
+    has none of them on, those of the noise for its two zones and the drift and the seams by
+    their three numbers."""
     return {
         "clusters": ((0.0, 0.0), (0.0, 0.0)),
         "rows": (0.0, 0.0),
@@ -793,6 +865,19 @@ def forms_that_are_off() -> dict[str, Any]:
         "drift_um": 0.0,
         "drift_even": 0.0,
         "drift_back": 0.0,
+        "seam_rate": 0.0,
+        "seam_um": (0.0, 0.0),
+        "seam_again": 0.0,
+        "row_offset_rule": "amount",
+        "shoulder": 0.0,
+        "removal_power": 1.0,
+        "removal_reach_um": 0.0,
+        "removal_noise_near": (0.0, 0.0),
+        "removal_even": (0.0, 0.0),
+        "removal_wide": (0.0, 0.0),
+        "smooth_across": 1.0,
+        "speckle_across": 0.0,
+        "sharpness": None,
     }
 
 

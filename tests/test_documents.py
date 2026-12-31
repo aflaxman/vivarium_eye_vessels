@@ -563,6 +563,8 @@ COUNTED_IN_THE_VALIDATION = {
         "vnv_anatomy",
         "vnv_capillary_anatomy",
         "vnv_capillary_report",
+        "octa_forms_exports",
+        "octa_sharpness",
         "octa_presets",
         "octa_presets_noncommercial",
         "octa_surfaces",

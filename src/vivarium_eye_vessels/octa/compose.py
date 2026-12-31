@@ -151,6 +151,24 @@ dimmer vessel it loses less, in proportion. The tail loses nothing, nor does the
 picture before the removal, and a slab from which nothing is removed is what it is without
 the rule. The static noise has a rule of its own.
 
+Two forms say how the loss goes with what lies above. With a ``removal_power`` p it is
+``removal_loss`` x min(a, 1)^p, so that with a p above 1 a small vessel takes little and a
+wide one all. With a ``removal_reach_um`` above 0 a is the mean of A / V under a Gaussian of
+that sigma (:func:`above_about`), here and in what the removal does to the noise: a device
+that subtracts what it expects of a vessel does not know its speckle, and does not write it
+into the slab below.
+
+**What comes back of it** (:func:`back_from_removal`). Under a preset with a ``removal_even``
+of the share e and the reach s, e above 0, the slab has at every A-scan
+
+    e x gain x l x G
+
+more than it is composed of, l being the share of its flow that it lost there, G the mean of
+its own flow about the place under a Gaussian of the sigma s, and gain that of the slab. So
+under a wide vessel the slab is darker than beside it and not black: what is gone is the
+pattern of its vessels, and a part of their light is left as a soft grey. The picture before
+the removal has none of it.
+
 **What the removal does to the noise** (:func:`noise_after_removal`). Under a preset with a
 ``removal_noise`` of the level g and the share r above 0 the static noise N of such a slab
 becomes, with the same a and before the slab is composed,
@@ -161,6 +179,13 @@ so that less noise is left under a vessel above, and what is left is rougher: wh
 taken is a level, as a device takes one that subtracts what it expects of the vessel above,
 and what it takes it from varies the more. Without it the ground under a vessel has the
 grain that it has elsewhere.
+
+Under a preset with a ``removal_noise_near`` of the level m and the reach s, m above 0, min(a,
+1) is multiplied there by min(G / (V x m), 1), G being the mean of the slab's own flow about
+the A-scan under a Gaussian of the sigma s (:func:`share_of_own_flow`). So the removal does
+to the noise what it does where the slab shows vessels, and nothing in its dark middle and at
+the edge of that, over which the vessels of the slab above reach: there published and saved
+pictures have the grain of the rest of that middle.
 
 Under a preset with a ``noise_beside_flow`` of the number b and the reach s, b above 0, what
 stands of the noise of such a slab is multiplied at every A-scan (:func:`rise_beside_flow`) by
@@ -825,17 +850,69 @@ class Composition(NamedTuple):
     removed_flow: np.ndarray
 
 
-def lost_to_removal(above: np.ndarray, loss: float, unit: float) -> np.ndarray:
+def above_about(above: np.ndarray, reach_um: float, pitch_um: float) -> np.ndarray:
+    """What a scan shows of the vessels above a slab, as the removal of projections goes by
+    it: ``above`` itself with a ``reach_um`` of 0, and else its mean about every A-scan under
+    a Gaussian of that sigma, which repeats the value at the edge.
+
+    ``above`` is that of :func:`lost_to_removal`, ``reach_um`` the ``removal_reach_um`` of the
+    preset and ``pitch_um`` the distance between two places of the map. A sigma over more than
+    256 of them raises ``ValueError``.
+    """
+    if reach_um == 0:
+        return above
+    sigma_px = reach_um / pitch_um
+    if not sigma_px <= _MOST_SIGMA_PX:
+        raise ValueError(
+            f"The reach by which the removal goes (removal_reach_um) is {sigma_px:.4g} "
+            f"pixels; the instrument filters over {_MOST_SIGMA_PX:g} at the most."
+        )
+    with np.errstate(under="ignore"):
+        return ndimage.gaussian_filter(
+            np.asarray(above, dtype=np.float64), sigma_px, mode="nearest"
+        )
+
+
+def lost_to_removal(
+    above: np.ndarray, loss: float, unit: float, power: float = 1.0
+) -> np.ndarray:
     """The share of its own flow that a slab loses at every A-scan where the device removes
-    projections from it: ``loss`` x min(``above`` / ``unit``, 1).
+    projections from it: ``loss`` x min(``above`` / ``unit``, 1)^``power``.
 
     ``above`` is what a scan shows of the vessels above the slab at every A-scan, merged
-    and smoothed as a flow is, ``loss`` the ``removal_loss`` of the preset, 0 to 1, and
-    ``unit`` the unit V of the scan. The share is 0 where no vessel lies above, and never
-    more than ``loss``, which it is from the plateau of a wide vessel on.
+    and smoothed as a flow is (or its mean about the place, :func:`above_about`), ``loss`` the
+    ``removal_loss`` of the preset, 0 to 1, ``unit`` the unit V of the scan and ``power`` the
+    ``removal_power``. The share is 0 where no vessel lies above, and never more than
+    ``loss``, which it is from the plateau of a wide vessel on.
     """
     with np.errstate(under="ignore"):
-        return loss * np.minimum(above / unit, 1.0)
+        under = np.minimum(above / unit, 1.0)
+        return loss * (under if power == 1.0 else under**power)
+
+
+def back_from_removal(
+    flow: np.ndarray,
+    lost: np.ndarray,
+    even: tuple[float, float],
+    gain: float,
+    pitch_um: float,
+) -> np.ndarray:
+    """The soft grey that comes back, at every A-scan, of the flow that a slab loses to the
+    removal of projections, in the unit of the flow: the share of ``even`` x ``gain`` x
+    ``lost`` x the mean of ``flow`` under a Gaussian of the sigma of ``even``.
+
+    ``flow`` is the flow of the slab, merged and smoothed, before it loses anything, ``lost``
+    the share that it loses (:func:`lost_to_removal`), ``even`` the ``removal_even`` of the
+    preset, a share and a sigma in um, ``gain`` that of the slab and ``pitch_um`` the distance
+    between two A-scans. Whoever composes a picture adds it to the slab that :func:`composed`
+    gives, and to nothing else. A sigma over more than 256 A-scans raises ``ValueError``.
+    """
+    share, sigma_um = even
+    if share == 0:
+        return np.zeros(np.shape(flow))
+    about = _own_flow_about(flow, sigma_um, pitch_um, "removal_even")
+    with np.errstate(under="ignore"):
+        return share * gain * lost * about
 
 
 def grey_of_removal(above: np.ndarray, grey: float, unit: float) -> np.ndarray:
@@ -882,25 +959,31 @@ def haze_of_removal(
 
 
 def share_of_own_flow(
-    flow: np.ndarray, near: tuple[float, float], unit: float, pitch_um: float
+    flow: np.ndarray,
+    near: tuple[float, float],
+    unit: float,
+    pitch_um: float,
+    field: str = "removal_near",
 ) -> np.ndarray:
     """The share of the grey of :func:`grey_of_removal`, and of the haze of
     :func:`haze_of_removal`, that a slab has at every A-scan by what it shows of its own flow
-    about the place, 0 to 1.
+    about the place, 0 to 1; and the share of what the removal does to its noise, with the
+    numbers of ``removal_noise_near``.
 
     ``flow`` is the flow of the slab, merged and smoothed, ``near`` the ``removal_near`` of
     the preset, a level in V and a sigma in um, ``unit`` the unit V of the scan and
     ``pitch_um`` the distance between two A-scans. The share is that of the mean of the flow
     under a Gaussian of that sigma, which repeats the value at the edge, over the level, and
     1 where the mean is above it. A level of 0 gives 1 everywhere. A sigma over more than 256
-    A-scans raises ``ValueError``.
+    A-scans raises ``ValueError``, by the name of the ``field`` of the preset that it is from.
     """
     level, sigma_um = near
     if level == 0:
         return np.ones(np.shape(flow))
-    about = _own_flow_about(flow, sigma_um, pitch_um, "removal_near")
-    with np.errstate(under="ignore"):
-        return np.minimum(about / (level * unit), 1.0)
+    about = _own_flow_about(flow, sigma_um, pitch_um, field)
+    # over a level next to nothing every flow is above it, and none is no more than none
+    with np.errstate(under="ignore", over="ignore", divide="ignore", invalid="ignore"):
+        return np.where(about > 0, np.minimum(about / (level * unit), 1.0), 0.0)
 
 
 def _own_flow_about(
@@ -944,19 +1027,27 @@ def rise_beside_flow(
 
 
 def noise_after_removal(
-    noise: np.ndarray, above: np.ndarray, taken: tuple[float, float], unit: float
+    noise: np.ndarray,
+    above: np.ndarray,
+    taken: tuple[float, float],
+    unit: float,
+    near: np.ndarray | None = None,
 ) -> np.ndarray:
     """The static noise of a slab from which the device removes projections, at every A-scan,
     once they are removed: ``noise`` x (1 + share x a) - ``unit`` x level x a, and not below
     0, with a = min(``above`` / ``unit``, 1).
 
     ``above`` and ``unit`` are those of :func:`lost_to_removal`, ``taken`` the
-    ``removal_noise`` of the preset, the level in V and the share. With 0 for both it is the
-    noise as it is.
+    ``removal_noise`` of the preset, the level in V and the share, and ``near`` the share of
+    it that is done at every A-scan by the slab's own flow (:func:`share_of_own_flow` with the
+    ``removal_noise_near``), by which a is multiplied; None is all of it. With 0 for both
+    numbers of ``taken`` it is the noise as it is.
     """
     level, share = taken
     with np.errstate(under="ignore"):
         under = np.minimum(above / unit, 1.0)
+        if near is not None:
+            under = under * near
         return np.maximum(noise * (1.0 + share * under) - unit * level * under, 0.0)
 
 

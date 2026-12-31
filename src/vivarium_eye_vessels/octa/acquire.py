@@ -21,7 +21,7 @@ them:
 - *The motion of the scan* (:mod:`~vivarium_eye_vessels.octa.motion`). What the
   movement of the eye leaves in a scan is drawn before a cell is read: for every volume
   the plan of its events, its raises, its blinks and, for a preset with a drift of the
-  eye, how far that drift lays every B-scan from its place, and for the merged picture
+  eye or with seams, how far these lay every B-scan from its place, and for the merged picture
   of a device with two volumes its strips. Together they give every A-scan of a volume a
   shift in whole fine pixels, limited to the reach that the beam of the scan leaves it
   on the fine grid of the scene.
@@ -59,22 +59,22 @@ them:
   it fills, and nothing deeper in blood: neither the lower part of a wide lumen nor a
   vessel under it.
 - *Speckle* (:func:`speckle_normals`, :func:`largest_look`). In every cell the signal is
-  multiplied by the largest of the n looks that are seen there, each a number of mean 1
-  by the law of a look of the preset (``look_law``). Under the law that every preset
-  holds a look is a log-normal number: for a standard normal z, exp(sd q - sd^2 / 2)
-  with q the quantile of N(z)^(1 / n), n whole or a fraction. Under the other law it is
-  the mean of one to three Weibull variates, at the same share N(z)^(1 / n). z is
-  independent between volumes and, unless the preset gives the speckle a correlation in
-  depth, between cells; along the fast axis the z of neighbouring A-scans are alike by the
-  ``speckle_corr`` c of the preset, and those of A-scans m apart by its ``speckle_rule``:
-  by c^m, a first-order autoregressive series, or by c^(m^2), as the spots of a Gaussian
-  beam overlap.
-  Every cell of every volume has a generator of its own, named by the seed, the stream,
-  the volume and the number of the cell, so that the speckle of a cell does not depend
-  on what else a scene holds. Under a preset with a ``speckle_below`` the looks of a slab
-  that does not begin at the inner surface have so many times the spread
-  (:func:`~vivarium_eye_vessels.octa.presets.speckle_of_slab`), from the same normal
-  numbers.
+  multiplied by the largest of the n looks that are seen there, each a number of mean 1 by the
+  law of a look of the preset (``look_law``). Under the law that every preset but
+  ``plex_3mm_export`` holds a look is a log-normal number: for a standard normal z, exp(sd q -
+  sd^2 / 2) with q the quantile of N(z)^(1 / n), n whole or a fraction. Under the other law it
+  is the mean of one to three Weibull variates, at the same share N(z)^(1 / n). z is
+  independent between volumes and, unless the preset gives the speckle a correlation in depth,
+  between cells; along the fast axis the z of neighbouring A-scans are alike by the
+  ``speckle_corr`` c of the preset, and those of A-scans m apart by its ``speckle_rule``: by
+  c^m, a first-order autoregressive series, or by c^(m^2), as the spots of a Gaussian beam
+  overlap. The z of neighbouring B-scans are independent, or, under a preset with a
+  ``speckle_across``, alike by that number, and those of B-scans m apart by its power m^2.
+  Every cell of every volume has a generator of its own, named by the seed, the stream, the
+  volume and the number of the cell, so that the speckle of a cell does not depend on what
+  else a scene holds. Under a preset with a ``speckle_below`` the looks of a slab that does
+  not begin at the inner surface have so many times the spread
+  (:func:`~vivarium_eye_vessels.octa.presets.speckle_of_slab`), from the same normal numbers.
 - *Projection* (:func:`project`). The flow of a slab at an A-scan is the largest
   speckled signal over the cells of the slab that the A-scan sees. So a lumen reads, on
   average, the expected largest of its looks times its noise-free signal: that, not the
@@ -110,10 +110,15 @@ them:
   multiplied by the gain of its dark line, and are nothing in a B-scan that a blink
   took. The B-scans of the first volume are the rows of a picture, those of the second
   its columns.
-- *Merging and smoothing* (:func:`merged`). The volumes of a device that scans twice,
-  with crossed fast axes, are merged by their mean, and a Gaussian of ``smooth_px``
-  pixels stands for all blur beyond the beam. So a line or a displaced B-scan of one
-  of two volumes shows at half weight over what the other volume has there.
+- *Merging and smoothing* (:func:`merged`). The volumes of a device that scans twice, with
+  crossed fast axes, are merged by their mean, and a Gaussian of ``smooth_px`` pixels stands
+  for all blur beyond the beam; across the rows of the picture it has the share
+  ``smooth_across`` of that. So a line or a displaced B-scan of one of two volumes shows at
+  half weight over what the other volume has there.
+- *Sharp rows and others* (:func:`share_spread`, :func:`spread_out`), for a preset that has a
+  ``sharpness``. A share of the flow of a slab is spread over the places about it. The share
+  is one map for all slabs of a scan and changes from row to row and over the field: where it
+  is large the fine vessels are faint and wide. The noise-free map has it as well.
 - *Static noise, composition and removal.* Tissue that does not move gives a signal as
   well: every slab has the noise of the two depth zones of the preset, which the slabs
   of a scan share (:func:`~vivarium_eye_vessels.octa.compose.zone_fields`,
@@ -122,21 +127,29 @@ them:
   and its noise; where the device removes projections, flow is kept where it stands out
   from what is left of the tail (:func:`~vivarium_eye_vessels.octa.compose.composed`).
 - *What a slab loses to the removal*, for a preset that has ``removal_loss``. A slab from
-  which the device removes projections, and which has a tail, loses a share of its flow
-  where the scan shows a vessel above it
-  (:func:`~vivarium_eye_vessels.octa.compose.lost_to_removal`). What the scan shows there
-  is one more projection of the cells above the top of the slab (:func:`project` with
-  ``above``), with the speckle of these cells themselves, the stream ``speckle``: the
-  numbers that they have in the picture of a slab above, not those of the tail. It is
-  under the reflectance and the dark lines of its volume, merged and smoothed as a flow
-  is. The slab before the removal loses nothing, and in a scan whose tails are off, where
-  there is nothing to remove, no slab does. Under a preset with a ``removal_noise`` the
-  static noise of the slab loses a level there as well, and is rougher
-  (:func:`~vivarium_eye_vessels.octa.compose.noise_after_removal`), by the same projection
-  and under the same conditions. Under one with a ``noise_beside_flow`` what then stands of
-  the noise is the stronger the more flow the slab itself shows about the place
-  (:func:`~vivarium_eye_vessels.octa.compose.rise_beside_flow`), its merged and smoothed
-  flow before any loss.
+  which the device removes projections, and which has a tail, loses a share of its flow where
+  the scan shows a vessel above it
+  (:func:`~vivarium_eye_vessels.octa.compose.lost_to_removal`). What the scan shows there is
+  one more projection of the cells above the top of the slab (:func:`project` with ``above``),
+  with the speckle of these cells themselves, the stream ``speckle``: the numbers that they
+  have in the picture of a slab above, not those of the tail. It is under the reflectance and
+  the dark lines of its volume, merged and smoothed as a flow is. The slab before the removal
+  loses nothing, and in a scan whose tails are off, where there is nothing to remove, no slab
+  does. Under a preset with a ``removal_noise`` the static noise of the slab loses a level
+  there as well, and is rougher
+  (:func:`~vivarium_eye_vessels.octa.compose.noise_after_removal`), by the same projection and
+  under the same conditions. With a ``removal_reach_um`` the loss and the noise go by the mean
+  of that projection about the place (:func:`~vivarium_eye_vessels.octa.compose.above_about`),
+  with a ``removal_power`` the loss by its power, and with a ``removal_noise_near`` the noise
+  changes where the slab shows flow of its own
+  (:func:`~vivarium_eye_vessels.octa.compose.share_of_own_flow`). Under one with a
+  ``noise_beside_flow`` what then stands of the noise is the stronger the more flow the slab
+  itself shows about the place (:func:`~vivarium_eye_vessels.octa.compose.rise_beside_flow`),
+  its merged and smoothed flow before any loss.
+- *What comes back of the loss*, for a preset that has a ``removal_even``. A share of the flow
+  that the slab loses stands in it as a soft grey, by the mean of its own flow about the place
+  (:func:`~vivarium_eye_vessels.octa.compose.back_from_removal`): under a wide vessel the slab
+  is darker than beside it, and not black. It is added once the slab is composed.
 - *What the removal leaves grey*, for a preset that has ``removal_grey``. Such a slab
   has a grey under the vessels above it, a faint copy of them, which is added once the
   slab is composed (:func:`~vivarium_eye_vessels.octa.compose.grey_of_removal`). Where
@@ -174,86 +187,89 @@ them:
   the slab after it.
 - *Display and export* (:func:`processed`, :func:`white_of_shot`, :func:`grey_levels`,
   :func:`exported`). The picture in units of V, times the display gain of the scan
-  (:func:`gain_of_picture`; with the ``gain_rule`` "white" of the display the gain moves
-  the white alone, below), loses the offsets of its rows and a local background where the
-  software of the device takes them away (with ``background_most`` of the display above 0
-  the background of the picture held at so many V, with ``background_from`` that of what
-  lies above so many V, and with ``background_wide`` a second one over a wider reach, and
-  with ``row_offset_over_um`` the offset of a row is read about every place of it; a slab
-  without its projections loses, under a preset that has a ``removal_background``, that in
-  the place of the first), is mapped from black to white, bent by a gamma, cut to the grey
-  levels of the device, resized to the export grid and, where the device writes JPEG
-  files, taken through one. The white is a level of the preset, or on a device that sets
-  it for every picture the level that puts a percentile of the superficial picture at a
-  grey level; with the ``gain_rule`` "white" it lies as far above the black of the scan as
-  that, divided by the gain. To the software a row that is darker than the rows about it
-  is a row with an offset: where it takes the offsets of rows away, as under ``plex_3mm``
-  and ``plex_6mm``, the band of a blink is 0 before the display and grey in the exported
-  picture.
+  (:func:`gain_of_picture`; with the ``gain_rule`` "white" of the display the gain moves the
+  white alone, below), loses the offsets of its rows and a local background where the software
+  of the device takes them away (with ``background_most`` of the display above 0 the
+  background of the picture held at so many V, with ``background_from`` that of what lies
+  above so many V, and with ``background_wide`` a second one over a wider reach, and with
+  ``row_offset_over_um`` the offset of a row is read about every place of it, and with the
+  ``row_offset_rule`` "factor" taken from it as a factor; a slab without its projections
+  loses, under a preset that has a ``removal_background``, that in the place of the first, and
+  under one that has a ``removal_wide`` that in the place of the second), is mapped from black
+  to white, bent by a gamma and by a ``shoulder``, cut to the grey levels of the device,
+  resized to the export grid and, where the device writes JPEG files, taken through one. The
+  white is a level of the preset, or on a device that sets it for every picture the level that
+  puts a percentile of the superficial picture at a grey level; with the ``gain_rule`` "white"
+  it lies as far above the black of the scan as that, divided by the gain. To the software a
+  row that is darker than the rows about it is a row with an offset: where it takes the
+  offsets of rows away, as under ``plex_3mm`` and ``plex_6mm``, the band of a blink is 0
+  before the display and grey in the exported picture.
 
-**The forms.** Twenty-five of the things above and of a scene are forms of a preset that
-are off unless it has them (:mod:`~vivarium_eye_vessels.octa.presets`): ``clusters``,
-``rows``, ``thin_power``, ``strokes_px`` and ``skew`` of the noise, the drift of the eye
-(``drift_um`` of the motion), ``gaps``, ``removal_loss``, ``removal_grey``,
+**The forms.** Thirty-six of the things above and of a scene are forms of a preset that are
+off unless it has them (:mod:`~vivarium_eye_vessels.octa.presets`): ``clusters``, ``rows``,
+``thin_power``, ``strokes_px`` and ``skew`` of the noise, the drift of the eye (``drift_um``
+of the motion) and its seams (``seam_rate``), ``gaps``, ``removal_loss``, ``removal_grey``,
 ``removal_near``, ``removal_noise``, ``noise_beside_flow``, ``speckle_below``,
-``speckle_even``, ``speckle_rule``, ``removal_background``, ``removal_haze``,
-``foot_grey``, ``veil``, ``background_most``, ``background_from``, ``background_wide``,
-``row_offset_over_um`` and ``gain_rule`` of the display, and ``uneven``, which acts on the
-signal of the pieces of a scene. A form that is off leaves every array as it is, to the
-last bit.
+``speckle_even``, ``speckle_rule``, ``removal_background``, ``removal_haze``, ``foot_grey``,
+``veil``, ``removal_power``, ``removal_reach_um``, ``removal_noise_near``, ``removal_even``,
+``removal_wide``, ``smooth_across``, ``speckle_across``, ``sharpness``, ``background_most``,
+``background_from``, ``background_wide``, ``row_offset_over_um``, ``row_offset_rule``,
+``gain_rule`` and ``shoulder`` of the display, and ``uneven``, which acts on the signal of the
+pieces of a scene. A form that is off leaves every array as it is, to the last bit.
 ``record["forms"]`` says which of them the pictures of a shot were made with.
 
 **Which scans.** ``acquire`` takes every scan: the nominal scan of the device,
-``Acquisition()``, which has the motion of the preset, and every scan that the
-randomiser draws. ``Acquisition(motion=0)`` is the nominal scan without motion, and
-without a drift where the preset has one, ``Acquisition(background=0, tails=0,
-motion=0)`` the scan with speckle and nothing else, and ``QUIET`` the scan that shows
-the noise-free signal, but for what is the preset's and no setting of a scan: the gaps of
-thin vessels, which every scan of a preset with ``gaps`` has, and its noise-free signal as
-well, and the greys of a slab that hang on no vessel above it, about the feet of venules and
-in patches, which every picture under a preset with a ``foot_grey`` or a ``veil`` has, where
-no blood flows too (``clean`` and ``linear`` do not have them). What moved is in the record
-of a shot: the events and blinks
-of every volume, the strips, the displacement of every B-scan, the shift of every
-A-scan, and maps of where a line was raised, dimmed or lost.
+``Acquisition()``, which has the motion of the preset, and every scan that the randomiser
+draws. ``Acquisition(motion=0)`` is the nominal scan without motion, and without a drift where
+the preset has one, ``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and
+nothing else, and ``QUIET`` the scan that shows the noise-free signal, but for what is the
+preset's and no setting of a scan: the gaps of thin vessels, which every scan of a preset with
+``gaps`` has, and its noise-free signal as well, the share of the flow that every scan of a
+preset with a ``sharpness`` spreads, the same at every place of a scan without motion, which
+the noise-free signal has too, and the greys of a slab that hang on no vessel above it, about
+the feet of venules and in patches, which every picture under a preset with a ``foot_grey`` or
+a ``veil`` has, where no blood flows too (``clean`` and ``linear`` do not have them). What
+moved is in the record of a shot: the events and blinks of every volume, the strips, the
+displacement of every B-scan, the shift of every A-scan, and maps of where a line was raised,
+dimmed or lost.
 
-**What a step checks.** ``acquire`` is the door: it refuses what is no scene, no seed
-and no acquisition, a slab that the preset does not have, and a preset with a number
-that the chain cannot compute with, each with a sentence that names it.
-:func:`check_scan` is the same door without a scene: it says of a preset, a seed and the
-settings of a scan whether the chain takes that scan, before a network is read or a
-picture made. The steps behind the door trust their caller, who gives them what
-``acquire`` would: a step that is called by itself with a preset, a picture or a number
-that ``acquire`` would have refused raises whatever numpy, scipy or Pillow make of it.
-Four things a step refuses by itself, because the wrong value would give a wrong array
-without a word: a beam of a width below 0 (:func:`beam_sigmas_px`), an overlap constant
-below 0 (:func:`cell_under_beam`), shifts that are not whole fine pixels for every
-A-scan or that read beyond the fine grid of the scene (:func:`cells_at_a_scans`), and a
-slab that the preset of the scene does not have (:func:`project`). And two because they
-would take memory without bound: a speckle that is correlated over more than 500 um of
-depth (:func:`speckle_normals`, :func:`project`), and a Gaussian filter with a sigma of
-more than 256 pixels of the grid that it filters, which is refused wherever the chain
-filters: the beam (:func:`cell_under_beam`), the smoothing (:func:`merged`) and the
-backgrounds of a display (:func:`processed`). The plan of the motion has refusals of its
-own, which ``acquire`` hands on: a number of the motion of a preset with which no plan
-can be drawn, a scan with more events, strips or blinks than it has lines, and a drift
-with steps that no A-scan could follow.
+**What a step checks.** ``acquire`` is the door: it refuses what is no scene, no seed and no
+acquisition, a slab that the preset does not have, and a preset with a number that the chain
+cannot compute with, each with a sentence that names it. :func:`check_scan` is the same door
+without a scene: it says of a preset, a seed and the settings of a scan whether the chain
+takes that scan, before a network is read or a picture made. The steps behind the door trust
+their caller, who gives them what ``acquire`` would: a step that is called by itself with a
+preset, a picture or a number that ``acquire`` would have refused raises whatever numpy, scipy
+or Pillow make of it. Four things a step refuses by itself, because the wrong value would give
+a wrong array without a word: a beam of a width below 0 (:func:`beam_sigmas_px`), an overlap
+constant below 0 (:func:`cell_under_beam`), shifts that are not whole fine pixels for every
+A-scan or that read beyond the fine grid of the scene (:func:`cells_at_a_scans`), and a slab
+that the preset of the scene does not have (:func:`project`). And two because they would take
+memory without bound: a speckle that is correlated over more than 500 um of depth
+(:func:`speckle_normals`, :func:`project`), and a Gaussian filter with a sigma of more than
+256 pixels of the grid that it filters, which is refused wherever the chain filters: the beam
+(:func:`cell_under_beam`), the smoothing (:func:`merged`), the map and the blur of a sharpness
+(:func:`share_spread`, :func:`spread_out`) and the backgrounds of a display
+(:func:`processed`). The plan of the motion has refusals of its own, which ``acquire`` hands
+on: a number of the motion of a preset with which no plan can be drawn, a scan with more
+events, strips or blinks than it has lines, and a drift or a seam with steps that no A-scan
+could follow.
 
-**What a seed fixes.** ``acquire`` is a function of its arguments: the same call gives
-the same arrays. A seed is a whole number from 0 up, of any size
-(:func:`~vivarium_eye_vessels.octa.randomise.checked_seed`). It fixes the plan of the
-motion of every volume and the strips, the speckle of every cell, the places of the
-gaps, the noise of every zone, the grain of a grey ground in patches, the texture of the
-bright lines and the places of the shadows, each from a generator of its own: a setting that
-switches one of them off
-leaves the others as they were. So what the scan of a seed shows before its display
-(``linear``) is what the same scan shows without motion, in every line that is neither
-displaced nor raised, dimmed or taken by a blink, and that the smoothing does not reach
-from a line that is. The gaps of a preset carry a displacement one line further: those
-of an A-scan follow from the looks of blood of the A-scans beside it in the picture,
-those of a displaced line among them. A scan with a drift has hardly a line that is not
-displaced: what it has in common with the scan without motion are the random numbers of
-its speckle, of its noise and of its gaps.
+**What a seed fixes.** ``acquire`` is a function of its arguments: the same call gives the
+same arrays. A seed is a whole number from 0 up, of any size
+(:func:`~vivarium_eye_vessels.octa.randomise.checked_seed`). It fixes the plan of the motion
+of every volume and the strips, the speckle of every cell, the places of the gaps, how sharp
+its rows and places are, the noise of every zone, the grain of a grey ground in patches, the
+texture of the bright lines and the places of the shadows, each from a generator of its own: a
+setting that switches one of them off leaves the others as they were. So what the scan of a
+seed shows before its display (``linear``) is what the same scan shows without motion, in
+every line that is neither displaced nor raised, dimmed or taken by a blink, and that the
+smoothing does not reach from a line that is. The gaps of a preset carry a displacement one
+line further: those of an A-scan follow from the looks of blood of the A-scans beside it in
+the picture, those of a displaced line among them. A scan with a drift or with seams has
+hardly a line that is not displaced, and under a preset with a ``sharpness`` the motion
+changes every row: what such a scan has in common with the scan without motion are the random
+numbers of its speckle, of its noise and of its gaps.
 
 One slab asked for alone is the slab that it is together with the others. On a device
 with a white for every picture the superficial slab is then computed for the white and
@@ -297,6 +313,7 @@ from vivarium_eye_vessels.octa.compose import (
     _tissue_between,
 )
 from vivarium_eye_vessels.octa.presets import (
+    _MOST_ALIKE,
     _MOST_SIGMA_PX,
     _MOST_SPECKLE_DEPTH_UM,
     LOOK_LAWS,
@@ -305,6 +322,7 @@ from vivarium_eye_vessels.octa.presets import (
     Display,
     Gaps,
     Preset,
+    Sharpness,
     _weibull_quantile,
     forms_of,
     plateau_gain,
@@ -356,10 +374,8 @@ _BOX_TO_SIGMA = math.sqrt(12.0)
 # A Gaussian filter ends this many sigmas from its centre.
 _FILTER_SIGMAS = 4.0
 # The speckle of a beam: A-scans that are alike by less than the first number have nothing
-# in common; a weight below the second, over the greatest, is left out; and neighbours are
-# alike by no more than the third, or the weights would reach over more A-scans than any
-# picture has.
-_NOT_ALIKE, _LEAST_WEIGHT, _MOST_ALIKE = 1e-12, 1e-4, 0.9999
+# in common, and a weight below the second, over the greatest, is left out.
+_NOT_ALIKE, _LEAST_WEIGHT = 1e-12, 1e-4
 # Where the beam finds less lumen than this in a cell, the lumen there has no looks.
 _LEAST_LUMEN = 1e-6
 # A number of looks within this of 1 is one look.
@@ -368,8 +384,15 @@ _ABOUT_ONE_LOOK = 1e-6
 _LEAST_QUANTILE, _MOST_QUANTILE = 1e-300, 1.0 - 1e-16
 # No more than this share of all places lies in a gap, however little blood is there.
 _MOST_IN_GAPS = 0.95
+# No more than this share of the flow of a slab is spread over the places about it.
+_MOST_SPREAD = 0.8
+# A level that changes over a length is drawn at places so many to the sigma of that length.
+_PLACES_PER_SIGMA = 8
 # The trend of the row means of a picture is taken with a Gaussian of this many rows.
 _ROW_TREND_ROWS = 15.0
+# Under the ``row_offset_rule`` "factor" the mean of a row counts as this at the least, in
+# units of V, and the row is multiplied by no less and no more than these.
+_LEAST_ROW_MEAN, _ROW_FACTORS = 1e-6, (0.2, 5.0)
 # The places about a place whose speckle stands for its own over a wide vessel, under a preset
 # with a ``speckle_even``: a Gaussian of this sigma, in A-scans, some two spots of a beam wide.
 _EVEN_A_SCANS = 1.5
@@ -432,81 +455,81 @@ class Shot:
     """What one scan of a scene returns, by the names of the slabs that were asked for.
 
     ``images`` are the exported pictures: grey levels as bytes, ``export_pixels`` of the
-    preset a side, row 0 superior and column 0 at the smallest x. ``linear`` is each
-    picture before the display curve, in units of V and times the display gain of the
-    scan. ``clean`` is the noise-free signal of the slab, 1 for free flow: the largest
-    signal over the cells of the slab that an A-scan sees, in the geometry that was
-    acquired, merged and smoothed as the picture is, and the removal of projections
-    takes nothing from it and leaves no grey in it. Both are 32-bit numbers on the grid
-    of the exported picture; where that is not the grid of the A-scans they are resized
-    as the picture is, and what the resize makes beyond their range is cut off:
-    ``linear`` is nowhere below 0 and ``clean`` lies between 0 and 1. ``raw`` holds, for
-    every slab from which the device removes projections, the picture of that slab
-    before the removal, displayed as the picture is.
+    preset a side, row 0 superior and column 0 at the smallest x. ``linear`` is each picture
+    before the display curve, in units of V and times the display gain of the scan. ``clean``
+    is the noise-free signal of the slab, 1 for free flow: the largest signal over the cells
+    of the slab that an A-scan sees, in the geometry that was acquired, merged, smoothed and
+    spread as the picture is, and the removal of projections neither takes something from it
+    nor leaves a grey in it. Both are 32-bit numbers on the grid of the exported picture;
+    where that is not the grid of the A-scans they are resized as the picture is, and what the
+    resize makes beyond their range is cut off: ``linear`` is nowhere below 0 and ``clean``
+    lies between 0 and 1. ``raw`` holds, for every slab from which the device removes
+    projections, the picture of that slab before the removal, displayed as the picture is.
 
-    ``record`` says what acted where: the name of the ``preset`` and the fields in which
-    it differs from the preset of that name (``preset_changes``); the ``forms`` with
-    which the picture was made, also where they are those of the preset of that name
-    (``look_law``, ``speckle_pairs``, ``looks_rule``, ``speckle_depth_um``,
-    ``looks_max``, ``tail_by_calibre_um``, ``scale_per_um``, ``clusters``, ``rows``,
-    ``thin_power``, ``strokes_px`` and ``skew`` for the two noise zones,
-    ``background_most``, ``background_from``, ``background_wide``, ``row_offset_over_um``,
-    ``gain_rule``, ``gaps``, which is
-    None for a preset without them, ``drift_um``, ``drift_even``, ``drift_back``,
+    ``record`` says what acted where: the name of the ``preset`` and the fields in which it
+    differs from the preset of that name (``preset_changes``); the ``forms`` with which the
+    picture was made, also where they are those of the preset of that name (``look_law``,
+    ``speckle_pairs``, ``looks_rule``, ``speckle_depth_um``, ``looks_max``,
+    ``tail_by_calibre_um``, ``scale_per_um``, ``clusters``, ``rows``, ``thin_power``,
+    ``strokes_px`` and ``skew`` for the two noise zones, ``background_most``,
+    ``background_from``, ``background_wide``, ``row_offset_over_um``, ``row_offset_rule``,
+    ``gain_rule``, ``shoulder``, ``gaps``, which is None for a preset without them,
+    ``drift_um``, ``drift_even``, ``drift_back``, ``seam_rate``, ``seam_um``, ``seam_again``,
     ``removal_loss``, ``removal_grey``, ``removal_near``, ``removal_noise``,
     ``noise_beside_flow``, ``speckle_below``, ``speckle_even``, ``speckle_rule``,
-    ``removal_background``, ``removal_haze``,
-    ``foot_grey``, ``uneven`` and ``veil``, which are None for a preset without them);
-    the ``seed``; the settings of the ``acquisition``; the width of the beam (``beam_um``), the
-    ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
-    description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
-    the ``field`` that was scanned (``centre_mm``: x and y, ``field_mm``, ``a_scans``)
-    and ``scene_sha256``, one text for the vessels that can reach it, for the depths of
-    its slabs and noise zones and for the feet of its soft grey, by which and by the
-    preset :func:`check_shot` knows the scene again; the motion of the scan; maps of
-    what acted where; and ``counts``. The counts are the ``lumen_fraction`` of each slab
-    (the share of the field that lies over lumen in it), ``lumen_outside_slabs`` (the
-    share of the lumen under the beam that lies in none of the slabs asked for),
-    ``lumen_unseen`` (the share of the lumen of each slab that no A-scan sees, because
-    it lies under ``looks_max`` looks of blood), ``segments_without_speed`` and
-    ``segments_with_speed_0``.
+    ``removal_background``, ``removal_haze``, ``removal_power``, ``removal_reach_um``,
+    ``removal_noise_near``, ``removal_even``, ``removal_wide``, ``smooth_across``,
+    ``speckle_across``, ``foot_grey``, ``uneven``, ``veil`` and ``sharpness``, which are None
+    for a preset without them); the ``seed``; the settings of the ``acquisition``; the width
+    of the beam (``beam_um``), the ``plateau_gain`` of the scan, which is its unit V, and its
+    ``white``; what the description of the ``network`` gives of the eye (``seed``, ``anat``,
+    ``traits``); the ``field`` that was scanned (``centre_mm``: x and y, ``field_mm``,
+    ``a_scans``) and ``scene_sha256``, one text for the vessels that can reach it, for the
+    depths of its slabs and noise zones and for the feet of its soft grey, by which and by the
+    preset :func:`check_shot` knows the scene again; the motion of the scan; maps of what
+    acted where; and ``counts``. The counts are the ``lumen_fraction`` of each slab (the share
+    of the field that lies over lumen in it), ``lumen_outside_slabs`` (the share of the lumen
+    under the beam that lies in none of the slabs asked for), ``lumen_unseen`` (the share of
+    the lumen of each slab that no A-scan sees, because it lies under ``looks_max`` looks of
+    blood), ``segments_without_speed`` and ``segments_with_speed_0``.
 
     Of the motion the record has, for each of the ``volumes``: its ``fast_axis``; its
     ``events`` and its ``blinks`` as they were drawn
-    (:class:`~vivarium_eye_vessels.octa.motion.Plan`); the displacement of each of its
-    B-scans by its events and by the drift of the eye together, without the strips, in
-    um and rounded to whole fine pixels (``offset_um``, ``offset_px``: along x, along
-    y); and ``shift_px``, the shift with which every A-scan of the volume read its
-    cells: whole fine pixels along x and along y, of the shape (rows, columns, 2), the
-    offset of its B-scan and the strips of its row and of its column together, rounded
-    and limited to the reach of the scan. An A-scan with the shift (sx, sy) read the
-    fine grid sx fine columns to the right of its own place and sy fine rows above it.
-    ``strips`` lists the strips of the merged picture as they were drawn, and
-    ``limited`` is the number of A-scans, counted in every volume, whose shift the reach
-    cut: 0 where every A-scan read as far from its place as the plan asked.
+    (:class:`~vivarium_eye_vessels.octa.motion.Plan`); the displacement of each of its B-scans
+    by its events, by the drift of the eye and by its seams together, without the strips, in
+    um and rounded to whole fine pixels (``offset_um``, ``offset_px``: along x, along y); and
+    ``shift_px``, the shift with which every A-scan of the volume read its cells: whole fine
+    pixels along x and along y, of the shape (rows, columns, 2), the offset of its B-scan and
+    the strips of its row and of its column together, rounded and limited to the reach of the
+    scan. An A-scan with the shift (sx, sy) read the fine grid sx fine columns to the right of
+    its own place and sy fine rows above it. ``strips`` lists the strips of the merged picture
+    as they were drawn, and ``limited`` is the number of A-scans, counted in every volume,
+    whose shift the reach cut: 0 where every A-scan read as far from its place as the plan
+    asked.
 
-    The maps lie on the grid of the A-scans: ``reflectance_log10`` (the logarithm,
-    base 10, of the reflectance of the scan relative to the median scan) and under
-    ``reflectance_parts`` the four parts that it is the sum of (``signal``,
-    ``vignette``, ``tilt``, ``floaters``); ``rise`` (the share by which the bright
-    lines and the raises of the scan lift a value below that of free flow towards it,
-    in a slab that holds 50 um of tissue or more; 0 in the band of a blink);
-    ``line_gain`` (the gain of the dark lines: the mean over the volumes of the gain
-    of the B-scan of the A-scan, 1 where none is dimmed); ``blink`` (whether a blink
-    took the B-scan); ``displacement_um`` (how far from its own place the A-scan read,
-    the greater of the two volumes); ``doubling_um`` (how far apart the two volumes of
-    a device read for the A-scan: 0 where a strip displaces both alike, and on a
-    device with one volume); and, by slab, three masks of where a tail acted:
-    ``replica`` (the copy of a vessel above stands over flow and noise before the
-    removal of projections), ``replica_left`` (what the removal leaves of it still
-    does) and ``removed_flow`` (the removal took flow of the slab itself away, all of
-    it). What a slab loses to the removal in part is in no mask: ``lost_to_removal`` has
-    the share, 0 to 1, for every slab that can lose one under a preset with
-    ``removal_loss``, and is empty in the record of any other scan. ``grey_of_removal``
-    has, in units of V and before the display gain of the scan, the grey that was added to
-    such a slab under a preset with ``removal_grey``, by what the slab shows of its own flow
-    where the preset has a ``removal_near``, and is empty in any other. The haze under the
-    vessels above and the grey about the feet of rising venules are laid on after the
+    The maps lie on the grid of the A-scans: ``reflectance_log10`` (the logarithm, base 10, of
+    the reflectance of the scan relative to the median scan) and under ``reflectance_parts``
+    the four parts that it is the sum of (``signal``, ``vignette``, ``tilt``, ``floaters``);
+    ``rise`` (the share by which the bright lines and the raises of the scan lift a value
+    below that of free flow towards it, in a slab that holds 50 um of tissue or more; 0 in the
+    band of a blink); ``line_gain`` (the gain of the dark lines: the mean over the volumes of
+    the gain of the B-scan of the A-scan, 1 where none is dimmed); ``blink`` (whether a blink
+    took the B-scan); ``displacement_um`` (how far from its own place the A-scan read, the
+    greater of the two volumes); ``doubling_um`` (how far apart the two volumes of a device
+    read for the A-scan: 0 where a strip displaces both alike, and on a device with one
+    volume); and, by slab, three masks of where a tail acted: ``replica`` (the copy of a
+    vessel above stands over flow and noise before the removal of projections),
+    ``replica_left`` (what the removal leaves of it still does) and ``removed_flow`` (the
+    removal took flow of the slab itself away, all of it). What a slab loses to the removal in
+    part is in no mask: ``lost_to_removal`` has the share, 0 to 1, for every slab that can
+    lose one under a preset with ``removal_loss``, and is empty in the record of any other
+    scan. ``grey_of_removal`` has, in units of V and before the display gain of the scan, the
+    grey that was added to such a slab under a preset with ``removal_grey``, by what the slab
+    shows of its own flow where the preset has a ``removal_near``, and is empty in any other.
+    ``back_from_removal`` has likewise what comes back of the loss under a preset with a
+    ``removal_even``, and ``share_spread`` the share of the flow of every slab that the scan
+    spread over the places about it, None for a preset without a ``sharpness``. The haze under
+    the vessels above and the grey about the feet of rising venules are laid on after the
     backgrounds of the display: they are in ``images`` and in no other map of a shot.
     """
 
@@ -537,13 +560,13 @@ class Sampled(NamedTuple):
 
 
 class Projection(NamedTuple):
-    """One volume of a scan, slab by slab, at its A-scans: the ``flow`` (the largest
-    speckled signal over the cells of the slab that are seen), the same without
-    speckle (``clean``), the ``looks`` that are seen in the slab, and two sums over the
-    A-scans and the cells of the slab: of the ``lumen`` share of the beam, and of the
-    part of it that is ``unseen``. Where a volume is projected for the tails of its
-    slabs, or for what the removal of projections takes from them and leaves in them, the
-    cells of a slab are those above its top."""
+    """One volume of a scan, slab by slab, at its A-scans: the ``flow`` (the largest speckled
+    signal over the cells of the slab that are seen), the same without speckle (``clean``),
+    the ``looks`` that are seen in the slab, and two sums over the A-scans and the cells of
+    the slab: of the ``lumen`` share of the beam, and of the part of it that is ``unseen``.
+    Where a volume is projected for the tails of its slabs, or for what the removal of
+    projections takes from them and leaves in them, the cells of a slab are those above its
+    top."""
 
     flow: dict[str, np.ndarray]
     clean: dict[str, np.ndarray]
@@ -822,7 +845,7 @@ def _read_displaced(
     parts = parts_to_lay_again(
         scene.grid, shifts, (centre - 1, centre + 1), ends_of_filter(sigma_px)
     )
-    signal, lumen, looks = (np.array(kept) for kept in still[1:])
+    signal, lumen, looks = map(np.array, (still.signal, still.lumen, still.looks))
     for number, k in enumerate(still.cells):
         for part, laid in zip(parts, cell_in_parts(scene, int(k), parts, sigma_px)):
             here = number, part.row, part.column
@@ -904,7 +927,7 @@ def cells_at_a_scans(
 
     if read_at is not None and mostly_displaced(shifts):
         displaced = read(lambda fine_map: _at_centres(fine_map, *read_at))
-        for array in displaced[1:]:
+        for array in (displaced.signal, displaced.lumen, displaced.looks):
             array.flags.writeable = False
         return displaced
     still = scene.cached(
@@ -932,6 +955,23 @@ def _most_about(a_map: np.ndarray, step_px: int) -> np.ndarray:
     return a_map
 
 
+def looks_about(blood: Sequence[np.ndarray], per_a_scan_px: int = 1) -> np.ndarray:
+    """The looks of blood by which a vessel has gaps, at every pixel of a map of one depth
+    cell: with ``blood`` and ``per_a_scan_px`` as :func:`share_in_gaps` takes them, the sum of
+    the maps in the A-scan of the 3 x 3 about the place that has the most."""
+    looks = np.zeros(blood[0].shape)
+    for of_cell in blood:
+        looks += of_cell
+    return _most_about(looks, per_a_scan_px)
+
+
+def _blood_near(sampled: Sampled, k: int) -> list[np.ndarray]:
+    """The looks of blood in the cell ``k`` of a volume and in those that lie no more than
+    ``GAP_REACH_CELLS`` above or below it, at every A-scan: each a map."""
+    near = np.flatnonzero(np.abs(sampled.cells - k) <= GAP_REACH_CELLS)
+    return [sampled.lumen[m].astype(np.float64) * sampled.looks[m] for m in near]
+
+
 @_underflow_is_zero
 def share_in_gaps(
     blood: Sequence[np.ndarray], gaps: Gaps, per_a_scan_px: int = 1
@@ -948,11 +988,8 @@ def share_in_gaps(
     ``per_a_scan_px`` is the number of pixels of the map from one A-scan to the next: 1
     for the A-scans themselves, more on a finer grid.
     """
-    looks = np.zeros(blood[0].shape)
-    for of_cell in blood:
-        looks += of_cell
     with np.errstate(over="ignore"):
-        fallen = (_most_about(looks, per_a_scan_px) / gaps.looks) ** gaps.power
+        fallen = (looks_about(blood, per_a_scan_px) / gaps.looks) ** gaps.power
     return np.minimum(np.exp(-fallen), _MOST_IN_GAPS)
 
 
@@ -979,9 +1016,7 @@ def with_gaps(sampled: Sampled, gaps: Gaps, seed: int, volume: int) -> Sampled:
     field = _correlated(normals, gaps.width_px)
     signal = np.empty_like(sampled.signal)
     for number, k in enumerate(sampled.cells):
-        near = np.flatnonzero(np.abs(sampled.cells - k) <= GAP_REACH_CELLS)
-        blood = [sampled.lumen[m].astype(np.float64) * sampled.looks[m] for m in near]
-        share = share_in_gaps(blood, gaps)
+        share = share_in_gaps(_blood_near(sampled, k), gaps)
         # the quantile at 1 - p is that at p with the other sign, and keeps the digits
         # that 1 - p loses where a wide vessel has next to no gap
         with np.errstate(over="ignore", divide="ignore"):
@@ -1050,8 +1085,9 @@ def _beam_weights(corr: float) -> np.ndarray:
     likeness without bound would take memory without bound."""
     if corr > _MOST_ALIKE:
         raise ValueError(
-            "The speckle of neighbouring A-scans is alike by no more than "
-            f"{_MOST_ALIKE:g} under the rule 'beam' (speckle_corr); got {corr!r}."
+            f"The speckle of neighbours is alike by no more than {_MOST_ALIKE:g} along a row "
+            "under the rule 'beam' (speckle_corr), and between B-scans (speckle_across); got "
+            f"{corr!r}."
         )
     if corr == 0:
         return np.ones(1)
@@ -1076,11 +1112,20 @@ def _series_of_cell(
     shape: tuple[int, int],
     corr: float,
     rule: str = "chain",
+    across: float = 0.0,
 ) -> np.ndarray:
     """The normal numbers of the generator of one cell of one volume, as a stationary
-    series along the fast axis of the volume, by the ``rule`` of the speckle."""
-    numbers = generator(seed, stream, volume, int(cell) + CELL_KEY)
+    series along the fast axis of the volume, by the ``rule`` of the speckle, and alike by
+    ``across`` between neighbouring B-scans, as the spots of a beam overlap."""
     along = _array_axis_of_fast_axis(volume)
+    if across > 0:
+        weights = _beam_weights(float(across))
+        beside = len(weights) // 2
+        wider = tuple(n + 2 * beside * (axis != along) for axis, n in enumerate(shape))
+        series = _series_of_cell(seed, stream, volume, cell, wider, corr, rule)
+        series = ndimage.correlate1d(series, weights, axis=1 - along, mode="constant")
+        return np.take(series, range(beside, beside + shape[1 - along]), axis=1 - along)
+    numbers = generator(seed, stream, volume, int(cell) + CELL_KEY)
     if rule == "beam":
         weights = _beam_weights(float(corr))
         reach = len(weights) // 2
@@ -1111,6 +1156,7 @@ def speckle_normals(
     corr: float,
     depth_um: float = 0.0,
     rule: str = "chain",
+    across: float = 0.0,
 ) -> np.ndarray:
     """The standard normal numbers from which the speckle of one depth cell of one
     volume is made: one for every A-scan, over the rows and columns of a picture.
@@ -1123,22 +1169,23 @@ def speckle_normals(
     between A-scans m apart: z[m] = corr z[m - 1] + sqrt(1 - corr^2) e[m] with z[0] =
     e[0]. By the rule "beam" it is corr^(m^2): every number is a weighted mean of
     independent ones about it, of which as many lie beyond both ends of a row as the
-    weights reach. Along the slow axis they are independent.
+    weights reach. Along the slow axis they are independent, or, with ``across`` above 0,
+    alike by across^(m^2) between B-scans m apart, in the same way.
 
     With ``depth_um`` above 0 the speckle is correlated in depth as well: the numbers
     of a cell are then a Gaussian mean, of that full width at half maximum, of the
     series of the cells about it, by their absolute numbers, divided by the root of
     the sum of the squared weights. They are standard normal again, and the same
-    whatever cells a scene holds. A ``depth_um`` above 500 um, a ``rule`` that is none and,
-    by the rule "beam", a ``corr`` above 0.9999 raise ``ValueError``.
+    whatever cells a scene holds. A ``depth_um`` above 500 um, a ``rule`` that is none, an
+    ``across`` above 0.9999 and, by the rule "beam", a ``corr`` above it raise ``ValueError``.
     """
     weights = _depth_weights(depth_um)
     reach = len(weights) // 2
     if not reach:
-        return _series_of_cell(seed, stream, volume, cell, shape, corr, rule)
+        return _series_of_cell(seed, stream, volume, cell, shape, corr, rule, across)
     total = np.zeros(shape)
     for k, weight in zip(range(cell - reach, cell + reach + 1), weights):
-        total += weight * _series_of_cell(seed, stream, volume, k, shape, corr, rule)
+        total += weight * _series_of_cell(seed, stream, volume, k, shape, corr, rule, across)
     return total
 
 
@@ -1156,9 +1203,10 @@ class _Normals:
         corr: float,
         depth_um: float,
         rule: str,
+        across: float,
     ) -> None:
         self._of = (seed, stream, volume)
-        self._as = (shape, corr, rule)
+        self._as = (shape, corr, rule, across)
         self._shape = shape
         self._weights = _depth_weights(depth_um)
         self._series: dict[int, np.ndarray] = {}
@@ -1241,15 +1289,14 @@ def project(
     """One volume of a scan of a scene, projected into the slabs ``slabs``.
 
     ``sampled`` are the cells as the A-scans of the volume read them
-    (:func:`cells_at_a_scans`) and ``speckle_cv`` the speckle of one look in this scan:
-    that of the preset times the speckle setting, or for every slab by its name one of its
-    own (``presets.speckle_of_slab``); 0 gives no speckle. From the top
-    cell down, the looks that each A-scan sees are counted (:func:`looks_seen`; with
-    ``looks_max`` of the preset unless another is given), the signal of the cell is
-    multiplied by the largest of them (:func:`largest_look`, on the normal numbers of
-    the ``stream`` and by the law of a look of the preset), and each slab keeps the
-    largest value over its cells that are seen. A cell belongs to a slab at an A-scan
-    as the scene says (``Slab.holds``).
+    (:func:`cells_at_a_scans`) and ``speckle_cv`` the speckle of one look in this scan: that
+    of the preset times the speckle setting, or for every slab by its name one of its own
+    (``presets.speckle_of_slab``); 0 gives no speckle. From the top cell down, the looks that
+    each A-scan sees are counted (:func:`looks_seen`; with ``looks_max`` of the preset unless
+    another is given), the signal of the cell is multiplied by the largest of the looks
+    (:func:`largest_look`, on the normal numbers of the ``stream`` and by the law of a look of
+    the preset), and each slab keeps the largest value over its cells that are seen. A cell
+    belongs to a slab at an A-scan as the scene says (``Slab.holds``).
 
     With ``above`` a slab takes, in the place of its own cells, the cells above its top:
     what the vessels over a slab would show, of which their tail in the slab is made (on
@@ -1287,6 +1334,7 @@ def project(
             preset.speckle_corr,
             preset.speckle_depth_um,
             preset.speckle_rule,
+            preset.speckle_across,
         )
     flow, clean, looks = ({name: np.zeros(shape) for name in names} for _ in range(3))
     lumen, unseen = ({name: 0.0 for name in names} for _ in range(2))
@@ -1359,15 +1407,86 @@ def evened(
 
 
 @_underflow_is_zero
-def merged(volumes: Sequence[np.ndarray], smooth_px: float) -> np.ndarray:
-    """One map of a scan from the maps of its volumes: their mean, smoothed with a
-    Gaussian of ``smooth_px`` pixels that repeats the value at the edge. A smoothing
-    over more than 256 pixels raises ``ValueError``."""
-    _no_longer_filter(smooth_px, "The smoothing of a picture (smooth_px)")
+def merged(
+    volumes: Sequence[np.ndarray], smooth_px: float, across: float = 1.0
+) -> np.ndarray:
+    """One map of a scan from the maps of its volumes: their mean, smoothed with a Gaussian of
+    ``smooth_px`` pixels along the rows, and of ``across`` times as many across them, that
+    repeats the value at the edge. A smoothing over more than 256 pixels raises
+    ``ValueError``."""
+    sigma_px = (smooth_px * across, smooth_px)
+    _no_longer_filter(max(sigma_px), "The smoothing of a picture (smooth_px, smooth_across)")
     mean = np.zeros(np.shape(volumes[0]))
     for volume in volumes:
         mean += volume / len(volumes)
-    return ndimage.gaussian_filter(mean, smooth_px, mode="nearest")
+    return ndimage.gaussian_filter(mean, sigma_px, mode="nearest")
+
+
+# ----------------------------------------------------------------------------
+# how sharply a scan shows its vessels
+# ----------------------------------------------------------------------------
+def _level_that_changes(
+    normals: np.random.Generator, shape: tuple[int, ...], sigma_px: float
+) -> np.ndarray:
+    """A random level over ``shape``, one axis or two, that changes over a length: independent
+    standard normal numbers of a generator under a Gaussian of ``sigma_px`` pixels, times what
+    gives them unit variance again over all that could be drawn, not over the one that is. So
+    a level that changes over more than the picture is wide is one number in it, and another
+    in another scan. They are drawn at some eight places to a sigma, or at every pixel, over
+    four sigmas more than the picture on every side, and read between them in proportion."""
+    step = max(int(sigma_px / _PLACES_PER_SIGMA), 1)
+    sigma = sigma_px / step
+    beyond = int(_FILTER_SIGMAS * sigma) + 2
+    drawn = normals.standard_normal(tuple((n - 1) // step + 2 + 2 * beyond for n in shape))
+    alone = np.zeros(2 * beyond + 1)
+    alone[beyond] = 1.0
+    weights = ndimage.gaussian_filter1d(alone, sigma, mode="constant")
+    level = ndimage.gaussian_filter(drawn, sigma, mode="constant")
+    level /= math.sqrt(float((weights * weights).sum())) ** len(shape)
+    places = [beyond + np.arange(n) / step for n in shape]
+    return ndimage.map_coordinates(level, np.meshgrid(*places, indexing="ij"), order=1)
+
+
+@_underflow_is_zero
+def share_spread(
+    sharpness: Sharpness, shape: tuple[int, int], pitch_um: float, seed: int, motion: float
+) -> np.ndarray:
+    """The share of the flow of every slab that a scan spreads over the places about it, at
+    every A-scan of a picture of the ``shape`` (rows, columns), 0 to 0.8.
+
+    It is the ``share`` of the :class:`~vivarium_eye_vessels.octa.presets.Sharpness` and,
+    times the ``motion`` setting of the scan, three random levels: one for every row that
+    changes slowly, one for every row that changes quickly, and one for every place. Each is
+    standard normal numbers of the generator of the seed, the stream ``sharpness`` and the key
+    0, 1 or 2, under a Gaussian of its length in um (``pitch_um`` is the distance between two
+    A-scans), of the standard deviation that the record gives it over all scans. A length over
+    more than 256 A-scans raises ``ValueError``.
+    """
+    levels = []
+    for part, name in enumerate(("slow_rows", "quick_rows", "places")):
+        spread, over_um = getattr(sharpness, name)
+        _no_longer_filter(over_um / pitch_um, f"What a sharpness.{name} changes over")
+        over = shape if name == "places" else shape[:1]
+        of_part = generator(seed, "sharpness", part)
+        levels.append(spread * _level_that_changes(of_part, over, over_um / pitch_um))
+    slow, quick, of_places = levels
+    moved = (slow + quick)[:, None] + of_places
+    return np.clip(sharpness.share + motion * moved, 0.0, _MOST_SPREAD)
+
+
+@_underflow_is_zero
+def spread_out(
+    flow: np.ndarray, share: np.ndarray, sigma_um: float, pitch_um: float
+) -> np.ndarray:
+    """The flow of a slab, merged and smoothed, of which a ``share`` (:func:`share_spread`)
+    lies spread over the places about it: 1 less the share of ``flow``, and the share of its
+    mean under a Gaussian of ``sigma_um``, which repeats the value at the edge. ``pitch_um``
+    is the distance between two places of the maps. A sigma over more than 256 of them raises
+    ``ValueError``."""
+    sigma_px = sigma_um / pitch_um
+    _no_longer_filter(sigma_px, "The blur of a sharpness (sharpness.blur_um)")
+    about = ndimage.gaussian_filter(flow, sigma_px, mode="nearest")
+    return (1.0 - share) * flow + share * about
 
 
 # ----------------------------------------------------------------------------
@@ -1477,22 +1596,22 @@ def processed(
     curve: without a share of the offset of each of its rows, and without a share of
     its local background.
 
-    The offset of a row is the mean of the row less the trend of the row means, which
-    is taken with a Gaussian of 15 rows; ``row_offset_removal`` x ``processing`` of it
-    is subtracted. With ``row_offset_over_um`` above 0 the mean at a place is that of the row
-    about it, under a Gaussian of this sigma, um, and so is the trend. The local background
-    is the picture under a Gaussian of the sigma of
-    ``local_background``, um; its amount x ``processing`` of it is subtracted. With an
-    amount of ``background_wide`` above 0 that amount x ``processing`` of the same
-    picture under a Gaussian of the sigma of ``background_wide`` is subtracted as well.
-    With ``background_most`` above 0 both are Gaussians of the picture held at so many V,
-    so that a wide vessel that is brighter takes less of its own brightness away; and with
-    ``background_from`` above 0 of what lies above so many V, so that noise below this level
-    takes nothing of itself away.
-    ``grey_v`` is a grey in units of V that is laid on when both are taken. Nothing falls
-    below 0 then, so that where a grey lies more is left of the ground between vessels.
-    ``pitch_um`` is the size of a pixel. A background over more than 256 pixels raises
-    ``ValueError``.
+    The offset of a row is the mean of the row less the trend of the row means, which is taken
+    with a Gaussian of 15 rows; ``row_offset_removal`` x ``processing`` of it is subtracted.
+    With ``row_offset_over_um`` above 0 the mean at a place is that of the row about it, under
+    a Gaussian of this sigma, um, and so is the trend. Under the ``row_offset_rule`` "factor"
+    nothing is subtracted: the row is multiplied by 1 less the share that the same amount is
+    of its mean there, by a fifth at the least and by five at the most. The local background
+    is the picture under a Gaussian of the sigma of ``local_background``, um; its amount x
+    ``processing`` of it is subtracted. With an amount of ``background_wide`` above 0 that
+    amount x ``processing`` of the same picture under a Gaussian of the sigma of
+    ``background_wide`` is subtracted as well. With ``background_most`` above 0 both are
+    Gaussians of the picture held at so many V, so that a wide vessel that is brighter takes
+    less of its own brightness away; and with ``background_from`` above 0 of what lies above
+    so many V, so that noise below this level takes nothing of itself away. ``grey_v`` is a
+    grey in units of V that is laid on when both are taken. Nothing falls below 0 then, so
+    that where a grey lies more is left of the ground between vessels. ``pitch_um`` is the
+    size of a pixel. A background over more than 256 pixels raises ``ValueError``.
     """
     backgrounds = [
         (amount * processing, sigma_um / pitch_um, f"The {what} background of a display")
@@ -1513,7 +1632,11 @@ def processed(
             _no_longer_filter(along_px, "The offset of a row of a display")
             rows = ndimage.gaussian_filter1d(picture, along_px, axis=1, mode="reflect")
         trend = ndimage.gaussian_filter1d(rows, _ROW_TREND_ROWS, axis=0, mode="nearest")
-        picture = np.maximum(picture - of_rows * (rows - trend), 0.0)
+        if display.row_offset_rule == "factor":
+            taken = of_rows * (rows - trend) / np.maximum(rows, _LEAST_ROW_MEAN)
+            picture = picture * np.clip(1.0 - taken, *_ROW_FACTORS)
+        else:
+            picture = np.maximum(picture - of_rows * (rows - trend), 0.0)
     if backgrounds:
         most_v = display.background_most
         held = np.minimum(picture, most_v) if most_v > 0 else picture
@@ -1532,12 +1655,18 @@ def processed(
 def _display_of_slab(preset: Preset, name: str) -> Display:
     """The display of a slab as it is shown, without the projections that the device removes
     from it: that of the preset, and for such a slab under a preset with a
-    ``removal_background`` one that has this in the place of its ``local_background``. A slab
+    ``removal_background`` one that has this in the place of its ``local_background``, and
+    under one with a ``removal_wide`` that in the place of its ``background_wide``. A slab
     before the removal has the display of the preset.
     """
-    if not preset.slabs[name].removal or preset.removal_background[0] == 0:
+    if not preset.slabs[name].removal:
         return preset.display
-    return dataclasses.replace(preset.display, local_background=preset.removal_background)
+    in_place_of = {
+        "local_background": preset.removal_background,
+        "background_wide": preset.removal_wide,
+    }
+    others = {field: taken for field, taken in in_place_of.items() if taken[0] > 0}
+    return dataclasses.replace(preset.display, **others)
 
 
 def gain_of_picture(display: Display, gain: float) -> float:
@@ -1580,13 +1709,19 @@ def white_of_shot(
 
 @_underflow_is_zero
 def grey_levels(
-    picture_v: np.ndarray, black: float, white: float, gamma: float = 1.0, levels: int = 256
+    picture_v: np.ndarray,
+    black: float,
+    white: float,
+    gamma: float = 1.0,
+    levels: int = 256,
+    shoulder: float = 0.0,
 ) -> np.ndarray:
     """A picture in units of V as grey levels from 0 to 255, in bytes.
 
     ``black`` is shown at 0 and ``white`` at 255, with what lies beyond them cut off;
-    between them the curve is bent by ``gamma`` and the picture uses ``levels`` grey
-    levels at equal steps. A white that is not above the black leaves no range: what
+    between them the curve is bent by ``gamma`` and by a ``shoulder``, with which a share x of
+    the way is shown as x (1 + c) / (1 + c x), c the shoulder, and the picture uses ``levels``
+    grey levels at equal steps. A white that is not above the black leaves no range: what
     lies above the black is then white.
     """
     picture = np.asarray(picture_v, dtype=np.float64)
@@ -1596,6 +1731,8 @@ def grey_levels(
         shown = (picture > black).astype(np.float64)
     if gamma != 1.0:
         shown = shown**gamma
+    if shoulder > 0:
+        shown = shown * (1.0 + shoulder) / (1.0 + shoulder * shown)
     if levels < 256:
         shown = np.round(shown * (levels - 1)) / (levels - 1)
     return np.round(255.0 * shown).astype(np.uint8)
@@ -1676,6 +1813,18 @@ def _check_preset(preset: Preset) -> None:
             "0 or more",
         ),
         ("smooth_px", preset.smooth_px, 0 <= preset.smooth_px <= _MOST_SIGMA_PX, widest),
+        (
+            "smooth_across",
+            preset.smooth_across,
+            0 <= preset.smooth_across * preset.smooth_px <= _MOST_SIGMA_PX,
+            f"a share with which smooth_px comes to {widest}",
+        ),
+        (
+            "removal_reach_um",
+            preset.removal_reach_um,
+            0 <= preset.removal_reach_um <= _MOST_SIGMA_PX * pitch_um,
+            f"a sigma of {widest} of the picture",
+        ),
         ("export_pixels", preset.export_pixels, preset.export_pixels >= 1, "1 or more"),
         ("display.gamma", display.gamma, display.gamma > 0, "a number above 0"),
         ("display.levels", display.levels, 2 <= display.levels <= 256, "2 to 256"),
@@ -1717,6 +1866,9 @@ def _check_preset(preset: Preset) -> None:
         ("removal_near", preset.removal_near),
         ("noise_beside_flow", preset.noise_beside_flow),
         ("removal_haze", preset.removal_haze),
+        ("removal_noise_near", preset.removal_noise_near),
+        ("removal_even", preset.removal_even),
+        ("removal_wide", preset.removal_wide),
         *((f"noise.{n}.clusters", zone.clusters) for n, zone in enumerate(preset.noise)),
     ):
         fits = background[0] >= 0 and 0 <= background[1] <= _MOST_SIGMA_PX * pitch_um
@@ -1726,10 +1878,19 @@ def _check_preset(preset: Preset) -> None:
         (f"slabs.{name}.gain", rule.gain, rule.gain >= 0, "0 or more")
         for name, rule in preset.slabs.items()
     ]
+    lengths_um: list[tuple[str, Any, float]] = []
     if preset.veil is not None:
-        reach_um = preset.veil.reach_um
-        fits, takes = reach_um <= _MOST_SIGMA_PX * pitch_um, f"a sigma of {widest}"
-        fields.append(("veil.reach_um", reach_um, fits, f"{takes} of the picture"))
+        lengths_um.append(("veil.reach_um", preset.veil.reach_um, preset.veil.reach_um))
+    if preset.sharpness is not None:
+        for name in ("slow_rows", "quick_rows", "places"):
+            pair = getattr(preset.sharpness, name)
+            lengths_um.append((f"sharpness.{name}", pair, pair[1]))
+        blur_um = preset.sharpness.blur_um
+        lengths_um.append(("sharpness.blur_um", blur_um, max(blur_um)))
+    fields += [
+        (place, value, um <= _MOST_SIGMA_PX * pitch_um, f"a sigma of {widest} of the picture")
+        for place, value, um in lengths_um
+    ]
     for number, zone in enumerate(preset.noise):
         fields += [
             (
@@ -2214,14 +2375,52 @@ def acquire(
         if moved.blink.any():
             noise = {name: np.where(moved.blink, 0.0, level) for name, level in noise.items()}
 
-    lost, grey_left, noise_left, haze = {}, {}, {}, {}
+    spread = None
+    if preset.sharpness is not None:
+        spread = share_spread(
+            preset.sharpness, shape, grid.pitch_um, seed, acquisition.motion
+        )
+
+    def smoothed(maps: Sequence[np.ndarray]) -> np.ndarray:
+        """A map of the scan from those of its volumes."""
+        return merged(maps, preset.smooth_px, preset.smooth_across)
+
+    def as_shown(maps: Sequence[np.ndarray], name: str) -> np.ndarray:
+        """The flow of a slab as the scan shows it, from that of every volume."""
+        if spread is None:
+            return smoothed(maps)
+        sigma_um = preset.sharpness.blur_um[1 if preset.slabs[name].removal else 0]
+        return spread_out(smoothed(maps), spread, sigma_um, grid.pitch_um)
+
+    flow_of = {name: as_shown(flows[name], name) for name in computed}
+    lost, grey_left, noise_left, haze, back = {}, {}, {}, {}, {}
     for name, of_volumes in vessels_above.items():
-        shown_above = merged(of_volumes, preset.smooth_px)
+        shown_above = smoothed(of_volumes)
+        about = compose.above_about(shown_above, preset.removal_reach_um, grid.pitch_um)
         if preset.removal_loss > 0:
-            lost[name] = compose.lost_to_removal(shown_above, preset.removal_loss, unit)
+            lost[name] = compose.lost_to_removal(
+                about, preset.removal_loss, unit, preset.removal_power
+            )
+            if preset.removal_even[0] > 0:
+                back[name] = compose.back_from_removal(
+                    flow_of[name],
+                    lost[name],
+                    preset.removal_even,
+                    preset.slabs[name].gain,
+                    grid.pitch_um,
+                )
         if of_noise_taken:
+            near = None
+            if preset.removal_noise_near[0] > 0:
+                near = compose.share_of_own_flow(
+                    flow_of[name],
+                    preset.removal_noise_near,
+                    unit,
+                    grid.pitch_um,
+                    "removal_noise_near",
+                )
             noise_left[name] = compose.noise_after_removal(
-                noise[name], shown_above, preset.removal_noise, unit
+                noise[name], about, preset.removal_noise, unit, near
             )
         if has_haze:
             haze[name] = compose.haze_of_removal(
@@ -2229,19 +2428,16 @@ def acquire(
             )
         if preset.removal_grey > 0:
             if name in copies:
-                shown_above = merged(copies[name], preset.smooth_px)
+                shown_above = smoothed(copies[name])
             grey_left[name] = compose.grey_of_removal(shown_above, preset.removal_grey, unit)
 
     gain = gain_of_picture(display, acquisition.display_gain)
-    laid_on = {
-        name: merged(of_volumes, preset.smooth_px) * gain
-        for name, of_volumes in of_ground.items()
-    }
+    laid_on = {name: smoothed(of_volumes) * gain for name, of_volumes in of_ground.items()}
 
     by_flow = preset.noise_beside_flow[0] > 0
     before_display, before_removal, noise_free, made = {}, {}, {}, {}
     for name in computed:
-        flow = merged(flows[name], preset.smooth_px)
+        flow = flow_of[name]
         for left in (grey_left, haze):
             if name in left and preset.removal_near[0] > 0:
                 left[name] = left[name] * compose.share_of_own_flow(
@@ -2249,7 +2445,7 @@ def acquire(
                 )
         if name in haze:
             laid_on[name] = laid_on.get(name, 0.0) + haze[name] * gain
-        tail = merged(tails[name], preset.smooth_px) if name in with_tail else None
+        tail = smoothed(tails[name]) if name in with_tail else None
         if by_flow and name in with_tail and preset.slabs[name].removal:
             noise_left[name] = noise_left.get(name, noise[name]) * compose.rise_beside_flow(
                 flow, preset.noise_beside_flow, unit, grid.pitch_um
@@ -2265,6 +2461,8 @@ def acquire(
             noise_left.get(name),
         )
         shown, unremoved = made[name].linear, made[name].raw
+        if name in back:
+            shown = shown + back[name]
         if name in grey_left:
             shown = shown + unit * grey_left[name]
         if moved.rise is not None:
@@ -2274,9 +2472,7 @@ def acquire(
             shown, unremoved = _raised(shown, share, unit), _raised(unremoved, share, unit)
         before_display[name] = shown / unit * gain
         if name in names:
-            noise_free[name] = merged(
-                [of.clean[name] for of in projections], preset.smooth_px
-            )
+            noise_free[name] = as_shown([of.clean[name] for of in projections], name)
             if preset.slabs[name].removal:
                 before_removal[name] = unremoved / unit * gain
     ready = {
@@ -2294,8 +2490,9 @@ def acquire(
 
     pixels = preset.export_pixels
     images, linear, clean, raw = {}, {}, {}, {}
+    curve = (display.gamma, display.levels, display.shoulder)
     for name in names:
-        grey = grey_levels(ready[name], black, white, display.gamma, display.levels)
+        grey = grey_levels(ready[name], black, white, *curve)
         images[name] = exported(grey, pixels, display.jpeg_quality)
         linear[name] = _on_export_grid(_in_32_bits(before_display[name]), pixels, least=0.0)
         clean[name] = _on_export_grid(
@@ -2305,7 +2502,7 @@ def acquire(
             unremoved = processed(
                 before_removal[name], display, acquisition.processing, grid.pitch_um
             )
-            grey = grey_levels(unremoved, black, white, display.gamma, display.levels)
+            grey = grey_levels(unremoved, black, white, *curve)
             raw[name] = exported(grey, pixels, display.jpeg_quality)
 
     volumes = len(projections)
@@ -2319,6 +2516,8 @@ def acquire(
         "segments_without_speed": scene.counts["segments_without_speed"],
         "segments_with_speed_0": scene.counts["segments_with_speed_0"],
     }
+    with np.errstate(under="ignore"):
+        back_in_v = {name: _in_32_bits(back[name] / unit) for name in names if name in back}
     of_motion = _record_of_motion(grid, moved)
     record: dict[str, Any] = {
         "preset": preset.name,
@@ -2350,6 +2549,8 @@ def acquire(
         "grey_of_removal": {
             name: _in_32_bits(grey_left[name]) for name in names if name in grey_left
         },
+        "back_from_removal": back_in_v,
+        "share_spread": None if spread is None else _in_32_bits(spread),
         "counts": counts,
     }
     return Shot(images=images, linear=linear, clean=clean, raw=raw, record=record)

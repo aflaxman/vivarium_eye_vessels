@@ -54,7 +54,9 @@ and filters the noise along them before the third.
    cell; it begins where so much has come together. At the inner edge it begins only where
    ``from_edge`` times as much has, and the less the farther outside it, as a bell of
    ``from_edge_mm``: so the vessels at the edge are fewer and lie farther apart. A line that has
-   begun goes on to the end of its way, also where it comes to the edge.
+   begun goes on to the end of its way, also where it comes to the edge. With a ``shortest_mm``
+   above 0 a way that has run less far as a line where it joins another, or where it ends, is
+   none: the short twigs beside a longer way are left out.
 
 That is a device of the drawing. In what order the capillaries of a retina join each other was
 not measured for it.
@@ -100,10 +102,8 @@ _AHEAD, _STRAIGHT, _MOST_HEIGHT = 0.2, 0.6, 2.0
 # ones fewer lines stand on the branches.
 _ENDS_WITHIN = 1
 # The way over which a foot holds the lines is the least and so much of the rest: a number from 0
-# to 1 of the foot's own to this power. And of the direction that a line takes where no foot holds
-# it the share is the cosine between that direction and the way downhill to the second: nearly
-# all of it unless the two are nearly square to each other.
-_FEW_HOLD_FAR, _ACROSS = 3.0, 0.15
+# to 1 of the foot's own to this power.
+_FEW_HOLD_FAR = 3.0
 # So many cells have to drain through one at the least for a line to run there. With one or two
 # every cell is a line, and a plane of lines has no middle: the bed would be left empty.
 _FEWEST_CELLS = 8
@@ -148,6 +148,9 @@ class Rule:
     free: float = 1.0  # share of the direction without ways that a line then takes
     free_deg: float = 35.0  # that direction strays by so much more
     free_lengths: tuple[float, float] = (0.14, 0.45)  # with these wavelengths (mm)
+    across: float = 0.15  # and the share falls as this power of the cosine between that
+    # direction and the way downhill: nearly none of it unless the two are nearly square
+    shortest_mm: float = 0.0  # a way that has run less far where it joins another is left out
 
     def __post_init__(self) -> None:
         _DOOR.check(self)
@@ -166,7 +169,9 @@ class Rule:
         them lie, from which it follows whether a line runs through it: were one longer, it alone
         would bring enough, at the inner edge as well."""
         smoothed = _BELLS * (_SMOOTH_COST + _SMOOTH_WAY) + 3.0 * _COARSER * side
-        most = math.ceil(self.from_edge * _enough(self, side))
+        most = math.ceil(self.from_edge * _enough(self, side)) + 2 * _of_the_shortest(
+            self, side
+        )
         return math.sqrt(2.0) * side * most + smoothed
 
     def reads(self, side: float) -> float:
@@ -201,6 +206,8 @@ _DOOR = Door(
         "free": (0.0, 1.0, "a share from 0 to 1"),
         "free_deg": (0.0, 180.0, "from 0 to 180 degrees"),
         "free_lengths": (0.0, 100.0, "two lengths of at most 100 mm"),
+        "across": (0.0, 1.0, "a number from 0 to 1"),
+        "shortest_mm": (0.0, 0.3, "at most 0.3 mm"),
     },
 )
 
@@ -222,6 +229,14 @@ class Flow:
 def _enough(rule: Rule, side: float) -> int:
     """How many cells of ``side`` mm have to drain through a cell for a line to run there."""
     return max(int(round(rule.from_mm2 / side**2)), 1)
+
+
+def _of_the_shortest(rule: Rule, side: float) -> int:
+    """Through how many cells of ``side`` mm a way runs at the least; 0: none is left out for that.
+    A step goes on by 1.2 sides, the mean over the directions."""
+    return (
+        max(int(round(rule.shortest_mm / (1.2 * side))), 1) if rule.shortest_mm > 0.0 else 0
+    )
 
 
 def _along_the_branches(
@@ -466,11 +481,12 @@ def let_go(
     """The direction of the lines in the cells of a lattice once those that no foot holds are let
     go: ``angle``, the way to the foot, with the share ``out`` times ``rule.free`` of ``free``,
     the direction that the lines would have without ways, in that of its two senses that leads
-    downhill. That share falls to 0 where the direction is square to the way downhill. A cell
-    without a way keeps its direction."""
+    downhill. That share falls to 0 where the direction is square to the way downhill, with the
+    power ``rule.across`` of the cosine between the two. A cell without a way keeps its direction.
+    """
     rule = _DOOR.taken(rule, Rule)
     down = np.cos(free - flow.angle)
-    share = rule.free * out * np.abs(down) ** _ACROSS
+    share = rule.free * out * np.abs(down) ** rule.across
     sense = np.where(down < 0.0, -1.0, 1.0)
     way_x = share * sense * np.cos(free) + (1.0 - share) * np.cos(angle)
     way_y = share * sense * np.sin(free) + (1.0 - share) * np.sin(angle)
@@ -526,6 +542,30 @@ def _on_to_the_end(line: np.ndarray, onto: np.ndarray) -> np.ndarray:
     return line
 
 
+def _without_short_ways(line: np.ndarray, onto: np.ndarray, cells: int) -> np.ndarray:
+    """The cells of ``line`` without the ways that have run through fewer than ``cells`` of them
+    where they join a way that has come farther, or where they end. Of two that have come as far
+    the one of the first cell goes on. ``onto`` is the cell to which each one leads, or -1."""
+    on, leads = line.ravel(), onto.ravel()
+    at = np.flatnonzero(on & (leads >= 0))
+    to = leads[at]
+    # through how many cells of a line the longest way to a cell has come, up to ``cells``
+    come = np.zeros(on.size, dtype=np.int64)
+    for _ in range(cells):
+        np.maximum.at(come, to, np.minimum(come[at] + 1, cells))
+    order = np.lexsort((at, -come[at], to))
+    first = np.ones(len(order), dtype=bool)
+    first[1:] = to[order][1:] != to[order][:-1]
+    goes_on = np.zeros(len(at), dtype=bool)
+    goes_on[order[first]] = True
+    stays = on & (come >= cells)
+    # the beginning of a way that has come far enough stays with it
+    for _ in range(cells):
+        more = goes_on & stays[to] & ~stays[at]
+        stays[at[more]] = True
+    return stays.reshape(line.shape)
+
+
 def streams(
     flow: Flow,
     angle: np.ndarray,
@@ -557,6 +597,9 @@ def streams(
         needs = np.rint(enough * (1.0 + more))
         begins = _gathered(onto, allowed, int(needs.max())) >= needs
         line = _on_to_the_end(begins, onto).reshape(allowed.shape)
+    shortest = _of_the_shortest(rule, side)
+    if shortest:
+        line = _without_short_ways(line, onto, shortest)
     # two ways with no more than two cells between them are one line
     between = ndimage.binary_closing(line, np.ones((3, 3), dtype=bool))
     return (line | between) & allowed

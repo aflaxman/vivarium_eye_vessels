@@ -34,7 +34,7 @@ The module imports nothing of the package, so that every module of the beds can 
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from numbers import Integral, Real
 from typing import Any
 
@@ -1161,6 +1161,19 @@ PARAMS: dict[str, Any] = dict(
     downhill_free=1.0,
     downhill_free_deg=35.0,
     downhill_free_lengths=(0.14, 0.45),
+    # and the power of the cosine between that direction and the way downhill with which the
+    # share falls where the two are square to each other: with a small one nearly none falls
+    downhill_across=0.15,
+    # mm: a way that has run less far as a line where it joins another, or where it ends, is
+    # left out; 0: none is
+    downhill_shortest_mm=0.0,
+    # --- the deep bed of one eye beside that of another ---------------------------------------
+    # 1: every eye has numbers of its own for its deep bed, each of the 24 entries of
+    # DEEP_OF_AN_EYE at the one or at the other of its two values, by a hash of the eye; 0:
+    # all eyes have those above. Read with side trees alone. With one pattern for all eyes
+    # readers, AI vision models, knew the pictures of the deep slab by it (docs/validation.md,
+    # 7.12). The two values of an entry are the ends of what was tried, no spread of retinas
+    deep_eyes_differ=0,
     # --- the crowns of the deep bed: what gathers at the foot of a collecting venule --------
     # The numbers of the arms, of their length, of a trunk and of what is wider for the crown
     # that hangs on it are those of a crown of strength 1 (crown_unequal). A crown has each
@@ -1264,8 +1277,46 @@ PARAMS: dict[str, Any] = dict(
     cell_free_layer=0.9,
 )
 
+# With ``deep_eyes_differ`` 1: what of the deep bed is an eye's own. Every entry has parameters
+# with two values each, and an eye has the first of all of them or the second. A field builds its
+# drawn vessels, its side trees and the two beds above with the parameters that it was given, and
+# what comes after with these in their place; one that was given another value than its default
+# keeps it. A new entry goes to the end: which value an eye has follows from the place here.
+# No bed of a retina was measured for these values.
+DEEP_OF_AN_EYE: tuple[dict[str, tuple[Any, Any]], ...] = (
+    {"downhill_hold_mm": ((0.03, 0.1), (0.03, 0.28))},
+    {"downhill_free_deg": (15.0, 35.0)},
+    {"downhill_free_lengths": ((0.1, 0.32), (0.2, 0.63))},
+    {"deep_line_around": (0.6, 1.3), "deep_line_around_mm": (2.0, 1.4)},
+    {"deep_line_rung_mm": (0.06, 0.12)},
+    {"deep_edge_farther": (0.0, -0.06), "deep_edge_wide": (0.13, 0.08)},
+    {"deep_line_uneven": (0.1, 0.4)},
+    {"downhill_shortest_mm": (0.02, 0.1), "line_shortest": (0.03, 0.07)},
+    {"downhill_from_mm2": (0.0018, 0.0009)},
+    {"deep_line_amount": (0.8, 1.0)},
+    {"deep_line_lumen": (0.8, 1.0)},
+    {"deep_line_lumen_sd": (0.1, 0.35)},
+    {"deep_line_gap": (0.55, 0.95)},
+    {"deep_line_distance_sd": (0.2, 0.46)},
+    {"deep_line_smooth": (0.085, 0.141)},
+    {"deep_line_steer": (2.5, 5.5)},
+    {"deep_line_wander_deg": (8.0, 20.0)},
+    {"deep_line_wiggle_deg": (5.0, 13.0)},
+    {
+        "crown_long": (0.12, 0.2),
+        "crown_longest": (0.38, 0.5),
+        "crown_trunk": ((0.09, 0.3), (0.15, 0.5)),
+    },
+    {"deep_held_um": ((4.7, 12.0), (6.3, 12.0))},
+    {"deep_drain_power": (0.08, 0.28)},
+    {"line_ease_rounds": (15, 50)},
+    {"downhill_weak": (0.1, 0.6)},
+    {"downhill_hold_over_mm": (0.05, 0.12)},
+    {"downhill_across": (0.02, 0.02)},
+)
+
 # The switches: whole numbers that are 0 or 1 and nothing else.
-_SWITCHES = ("dive", "stems", "side_trees")
+_SWITCHES = ("dive", "stems", "side_trees", "deep_eyes_differ")
 _OWNER = "the capillary beds"
 
 
@@ -1353,3 +1404,16 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
                 f"{PARAMS[name]!r}; got {given[name]!r}."
             )
     return merged
+
+
+def of_the_deep_bed(params: dict[str, Any], second: Sequence[bool]) -> dict[str, Any]:
+    """The parameters with which the deep bed of an eye is built: ``params``, which are in force,
+    with the first or, where ``second`` says so, the second value of every entry of
+    ``DEEP_OF_AN_EYE`` for each parameter that stands at its default."""
+    own = {
+        name: values[int(bool(takes_the_second))]
+        for entry, takes_the_second in zip(DEEP_OF_AN_EYE, second, strict=True)
+        for name, values in entry.items()
+        if params[name] == PARAMS[name]
+    }
+    return {**params, **own}

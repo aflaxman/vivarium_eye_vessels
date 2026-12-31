@@ -1385,7 +1385,9 @@ had looked at, as `octa_dataset` writes them under `plex_3mm_export`, among save
 know which was which. *Neither slab passes.* Of the deep slab they called 25 of 48 scans of the
 model real and 29 of 48 saved ones. But all 25 calls came from the five readers who were shown a
 scan with the trace of a blink, which they took for the mark of a real one; the three others had
-every picture right. Of the superficial slab they called 47 of 48 of the model real and 13 of 48
+every picture right. Without a blink, on twelve other eyes, sixteen readers called none of 64 deep
+scans of the model real and all of 64 saved ones. Of the superficial slab the eight called 47 of 48
+of the model real and 13 of 48
 saved ones: all eight leaned the wrong way, and four of them held every scan of the model for more
 real than every saved one. On one question the superficial slab stands where the saved scans do:
 whether its finest vessels look like a spider's web or like tiny arteries and veins, which other
@@ -4718,7 +4720,8 @@ apart (section 7.9 there). Twenty eyes with side trees were read by the rows of 
 `plex_3mm_export`, whose look had first been fitted on the medians of those 79 scans, and scans of
 nine others were shown to readers (section 7.11 there). And the vessels and that preset were chosen
 anew beside 73 of those scans as the device saves them, after which readers were shown whole
-pictures of eyes that nobody had looked at among saved scans, twice of twelve eyes (section 7.12
+pictures of eyes that nobody had looked at among saved scans, three times of twelve eyes, the third
+time of the deep slab alone (section 7.12
 there). No command and no test of the package repeats any of it. No component and no model
 specification reads the instrument, and it changes nothing that sections 1 to 12 describe: no
 module of the eye or of its beds imports it, and the pins of the eye of seed 11 and of the

@@ -42,7 +42,9 @@ scans, as `octa_dataset` writes them, and shown among saved scans to four of the
 slab, who did not know which was which. *Most of them still told two kinds of picture apart.* In
 the deep slab they called 25 of 48 scans of the model real and 29 of 48 saved ones. That is most
 likely the work of two scans with the trace of a blink, and not of the vessels: all 25 calls came
-from the five readers who were shown one of these, and the three others had every picture right. In
+from the five readers who were shown one of these, and the three others had every picture right.
+Read again on twelve other eyes without a blink, by sixteen readers, none of 64 deep scans of the
+model was called real, and all of 64 saved ones were. In
 the superficial slab they called 47 of 48 of the model real and 13 of 48 saved ones: they take the
 one for the other. Asked whether the finest vessels look like a spider's web or like tiny arteries
 and veins, other readers marked those of the superficial slab as they marked saved ones, and in
@@ -5165,6 +5167,20 @@ What the readers name is, but for the specks, what they named before.
   grow thinner, so that every width is there from a trunk to a capillary; grain and notches along
   the wider ones; dark margins beside some of them; and faint streaks along the rows in the dark
   middle.
+
+**The deep slab once more, without a blink.** Because the counts of the deep slab hung on two
+scans, it was read again on twelve more eyes that nobody had looked at (531 to 542), two scans of
+each under `plex_3mm_export`, with all that the randomiser draws but the blinks. Sixteen new
+readers, AI vision models, saw eight pictures each, four of them saved scans, beside three more
+that they were told are real. *They told every picture right:* they called none of 64 simulated
+scans real and all of 64 saved ones. So the 25 of 48 above say nothing for the vessels, and the
+deep slab of the package is not taken for a real one.
+
+A trial outside the package was read in the same way on the same eyes: a layout of the deep bed
+that every eye draws for itself, and another camera. Sixteen other readers called 11 of its 64
+scans real and 59 of 64 saved ones. On the eyes on which it had been chosen, as the best of many,
+it had been 36 of 96. The rule set before the test asked for twelve more of 64 than the package
+has. It is not in the package.
 
 **A web or small trees, asked again.** Eight other readers a slab marked how the finest vessels
 look to them, from 1, a spider's web, to 7, tiny arteries and veins, as in 7.9. Each saw twelve

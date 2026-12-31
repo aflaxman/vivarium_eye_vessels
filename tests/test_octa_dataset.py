@@ -7037,7 +7037,9 @@ BESIDE_EXPORTS = (
     "the deep slab the readers called 25 of 48 scans of the model real and 29 of 48 real "
     "ones; but all 25 calls came from the five readers who were shown a scan with the trace "
     "of a blink, which they took for the mark of a real one, and the three others had every "
-    "picture right. In the superficial slab they called 47 of 48 scans of the model real and "
+    "picture right. Without a blink, on twelve other eyes, sixteen readers called none of 64 "
+    "deep scans of the model real and all of 64 real ones. In the superficial slab the first "
+    "readers called 47 of 48 scans of the model real and "
     "13 of 48 real ones: they took the one for the other. What sets a superficial scan of the "
     "model apart, as "
     "these readers name it: a joined net of fine vessels, where the device shows separate "
@@ -7324,6 +7326,10 @@ def test_what_a_readme_says_of_the_look_of_the_exports_is_what_the_document_repo
         "the three others had every picture right": (
             "*The three who saw neither* had every pair right and called none of 18 simulated "
             "scans real"
+        ),
+        "Without a blink, on twelve other eyes, sixteen readers called none of 64 deep scans of "
+        "the model real and all of 64 real ones.": (
+            "they called none of 64 simulated scans real and all of 64 saved ones."
         ),
         "they took the one for the other": (
             "In the superficial slab four readers held every simulated scan for the more real, "

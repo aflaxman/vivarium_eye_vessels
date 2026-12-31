@@ -362,7 +362,9 @@ looked at among 48 saved ones: eight readers for either slab, each of them six s
 kind. Of the deep slab they called 25 of 48 scans of the model real and 29 of 48 saved ones. But
 two of the twelve scans hold the trace of a blink, which readers took for the mark of a real one:
 all 25 calls came from the five who were shown such a scan, and the three others had every picture
-right. Of the superficial slab they called 47 of 48 scans of the model real and 13 of 48 saved
+right. Sixteen more readers saw deep scans of twelve other eyes without a blink: they called none
+of 64 of the model real and all of 64 saved ones. Of the superficial slab the first readers
+called 47 of 48 scans of the model real and 13 of 48 saved
 ones: they took the one for the other. Eight other readers a slab marked whether the finest vessels
 look like a spider's web (1) or like tiny arteries and veins (7): in the superficial slab 5.2 for
 the model and 5.2 for saved scans, in the deep one 4.6 and 4.1, and for beds without side trees

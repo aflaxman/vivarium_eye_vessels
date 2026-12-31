@@ -5289,7 +5289,11 @@ The share of still tissue that seems to move is 0.05 at the peak, the number tha
 already. With the lines, and with no number fitted, the moving power .98 of the way down has a median
 of 4.8 to 5.1 in scans of the eyes 531, 533, 534 and 535 (4.1 to 4.3 without them; 5.0 in the real
 eye), and four of those networks mark 13 to 17 in a hundred voxels of the last twentieth under the wide
-vessels of the eye 531 and 4 to 7 beside them (8 to 11 and 5 to 8 in the real eye).
+vessels of the eye 531 and 4 to 7 beside them (8 to 11 and 5 to 8 in the real eye). Nearly all of it
+lies in the last sheet of the volume, which ends .5 in a hundred of the way above the zone. Two
+networks that saw this sheet in every other window of their training marked 0.7 and 1.9 in a hundred
+of its voxels in four simulated eyes, two that saw it in one of 31 marked 11 and 12; in the real eye
+the numbers are 9 and 10 against 19 and 20 (0.6 to 1.2 mm from the fovea). Half of the fault is left there.
 
 The scan in depth of [model.md](model.md), 13.13, was fitted to the same eye: its false copies and
 its still tissue are read on it, so likeness to it is no finding.

@@ -103,6 +103,9 @@ PARAMS: dict[str, float] = dict(
 # The parameters of an eye that is grown for work in depth. With the numbers of the package the
 # wide vessels of a field at the fovea lie at .08 to .10 of the way from the inner limiting
 # membrane to the ellipsoid zone, with these at .15 to .26; in the one real eye at .15 to .30.
+# The numbers of the beds let the fine vessels of the two deeper beds keep their direction and
+# their distance much as in that eye. ``deep_eyes_differ`` 0 is needed for them, so that every
+# eye has its deepest bed by the same numbers.
 # They are not the numbers of the package because pictures of the superficial slab that were
 # made with them were called real less often (docs/validation.md, 7.13).
 IN_DEPTH: dict[str, dict[str, Any]] = {
@@ -111,7 +114,21 @@ IN_DEPTH: dict[str, dict[str, Any]] = {
         "svp_level": [0.45, 0.45, 15.0, 25.0, 0.18, 0.1, 1.05],
         "dcp_depth": [-1.0, 6.0],
     },
-    "capillaries": {"middle_line_amount": 0.7, "middle_level_um": 7.0},
+    "capillaries": {
+        "middle_line_amount": 1.1,
+        "middle_line_lumen": 1.15,
+        "middle_level_um": 7.0,
+        "deep_eyes_differ": 0,
+        "downhill_from_mm2": 0.0,
+        "deep_line_amount": 1.35,
+        "deep_line_lumen": 0.95,
+        "deep_held_um": [7.0, 13.0],
+        "deep_line_wander_deg": 35.0,
+        "deep_line_around": 0.3,
+        "crown_arms": [2, 3],
+        "crown_long": 0.07,
+        "crown_trunk": [0.05, 0.15],
+    },
 }
 
 _FWHM = 2.3548

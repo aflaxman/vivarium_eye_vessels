@@ -5254,13 +5254,34 @@ ellipsoid zone.
 | the same, 0.45 to 0.6 mm (range of twelve eyes) | .24, .38, .50 | .09-.18, .25-.34, .38-.48 | not read |
 | wide vessels near the fovea (lumens of 25 to 45 um in the model) | .15-.30 | .08-.10 | .15-.26 |
 
+**How the fine vessels run.** The brightest voxel of three slabs was read between 0.75 and 1.35 mm
+from the fovea, wide vessels left out, by one code for the real volume and for scans of the model
+in depth. *Direction kept* is the coherence of the gradient (0 for none, 1 for one direction) over
+40 and over 160 um, *distance* the mean wave length of the pattern, *contrast* the standard
+deviation of its logarithm. The model has the range of three eyes (532, 536 and 540).
+
+| Slab | Quantity | The real eye | The model as shipped | With `depth_scan.IN_DEPTH` |
+|---|---|---|---|---|
+| .14 to .30 | direction kept, 40 and 160 um | .37, .22 | .35-.39, .17-.21 | .35-.39, .18-.21 |
+| .14 to .30 | distance; contrast | 68 um; .46 | 55-58 um; .42 | 56-58 um; .43-.45 |
+| .34 to .46 | direction kept, 40 and 160 um | .34, .19 | .30-.31, .17-.22 | .31-.33, .13-.18 |
+| .34 to .46 | distance; contrast | 66 um; .42 | 58-60 um; .32-.33 | 58-60 um; .41-.43 |
+| .48 to .64 | direction kept, 40 and 160 um | .36, .23 | .28-.32, .12-.16 | .30-.33, .14-.19 |
+| .48 to .64 | distance; contrast | 64 um; .40 | 58-62 um; .38-.42 | 61-62 um; .45-.46 |
+
+The numbers of the beds in `IN_DEPTH` were chosen on the eye 532 by this table. They mend the
+contrast of the middle slab and a little of the course of the deep one, whose contrast becomes too
+high. The distance stays too small in every slab.
+
 The scan in depth of [model.md](model.md), 13.13, was fitted to the same eye: its false copies and
 its still tissue are read on it, so likeness to it is no finding.
 
-**Pictures of these vessels.** Eight readers a kit, AI vision models, saw pictures of either version
+**Pictures of these depths.** Eight readers a kit, AI vision models, saw pictures of either version
 of the twelve eyes 531 to 542 beside saved scans, as in 7.12, by the camera of `plex_3mm_export`.
 Before the last two kits it was written down that the new depths would become the default if their
-superficial pictures were called real at the most 6 times of 64 less often.
+superficial pictures were called real at the most 6 times of 64 less often. The new version had the
+layers of `IN_DEPTH` and, of the beds, `middle_line_amount` 0.7 and `middle_level_um` 7 alone; no
+reader has seen the numbers that `IN_DEPTH` has for the beds now.
 
 | Slab | New depths, called real | As shipped | Saved scans beside either |
 |---|---|---|---|

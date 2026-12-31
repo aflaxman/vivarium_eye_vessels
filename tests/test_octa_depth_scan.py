@@ -183,7 +183,11 @@ def test_the_numbers_of_an_eye_in_depth_are_those_of_the_readme_and_change_the_e
         ),
         "capillaries": bed_params.parameters(depth_scan.IN_DEPTH["capillaries"]),
     }
-    of_the_package = {"layers": layers.LAYER_PARAMS, "capillaries": bed_params.PARAMS}
+    # what a data set takes where nothing is said: its deepest bed is an eye's own
+    of_the_package = {
+        "layers": layers.LAYER_PARAMS,
+        "capillaries": {**bed_params.PARAMS, "deep_eyes_differ": 1},
+    }
     for section, numbers in depth_scan.IN_DEPTH.items():
         for name, value in numbers.items():
             assert np.array_equal(in_force[section][name], value), name

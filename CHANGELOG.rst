@@ -13,9 +13,14 @@
      to .30 of the way from the inner limiting membrane to the ellipsoid zone, in
      the model at .08 to .10. The layers have a new parameter, ``with_bed``, that
      puts them there; it is (0, 0) by default, and no eye and no field changes.
-     ``depth_scan.IN_DEPTH`` holds it with four other numbers for work in depth.
-     They are not the default, because readers called superficial pictures made with
-     them real 14 times of 64, and 25 of 64 as shipped (``docs/validation.md``, 7.13)
+     ``depth_scan.IN_DEPTH`` holds it with other numbers for work in depth. They are
+     not the default, because readers called superficial pictures made with these
+     layers real 14 times of 64, and 25 of 64 as shipped (``docs/validation.md``, 7.13)
+   - **How fine vessels run.** ``IN_DEPTH`` has numbers of the two deeper beds as well,
+     chosen on one eye of the model against that volume: the fine vessels of the
+     middle slab stand out as much as there (.41 to .43, was .32 to .33, there .42),
+     those of the deepest wind a little more like it. They still lie too near to each
+     other (58 to 62 um, there 64 to 66)
 
  - **Every seed is another eye**: the vessels round the fovea sweep in from the
    side of the disc

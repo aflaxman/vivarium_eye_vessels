@@ -9651,20 +9651,24 @@ module has the rule with its numbers.
 every scan: `flow`, the share of it that is a false copy, the lumen, a hard label, kind, bed and
 grid. A field of 3 mm with 512 A-scans a side takes 7 s and 1.4 GB (one field, once).
 
-**An eye for work in depth.** `depth_scan.IN_DEPTH` holds five numbers of the layers and of the
-beds with which the vessels lie nearer to the depths of the real eye: `with_bed` (40, 80),
-`svp_level` with 0.45 for a thin and for a thick layer, `dcp_depth` (-1, 6), `middle_line_amount`
-0.7 and `middle_level_um` 7. `octa_dataset --params` takes them (`README.rst` has the file). They
-are not the default: pictures of the superficial slab made with them were called real less often
-([validation.md](validation.md), 7.13).
+**An eye for work in depth.** `depth_scan.IN_DEPTH` holds numbers of the layers and of the beds
+with which the vessels of a field lie nearer to the depths of the real eye and its fine vessels run
+more like those of it. Of the layers: `with_bed` (40, 80), `svp_level` with 0.45 for a thin and for
+a thick layer, `dcp_depth` (-1, 6). Of the beds: the deepest one is laid at an even distance and not
+along ways on which it drains (`downhill_from_mm2` 0), its small venule trees are shorter, its lines
+wander more and circle a foot less, and the middle one has more and wider lines. For that
+`deep_eyes_differ` is 0, so the deepest bed of every eye has the same numbers. `octa_dataset
+--params` takes them (`README.rst` has the file). They are not the default: pictures of the
+superficial slab made with its layers were called real less often
+([validation.md](validation.md), 7.13, which also has how the fine vessels run).
 
 **What is known not to be right.** The numbers follow one healthy fovea on one research system,
 some read and some set by hand, and nothing was kept back to test them. A scan has no blink, no
-displaced row, no motion along depth and no shadow under a wide vessel. Of the vessels, those of the
-deep bed are longer and more even than the ones of the real eye. In the fields of three eyes (532,
-536 and 540) the numbers of `IN_DEPTH` leave less capillary length inside the lumens of drawn
-vessels (0.01, 0.16 and 0.34 mm a field, against 0.68, 0.84 and 0.52) and about as many pairs of
-vessels through each other (156, 174 and 120, against 113, 122 and 124).
+displaced row, no motion along depth and no shadow under a wide vessel. The fine vessels lie nearer
+to each other than in the real eye, and those of the deepest bed stand out more. In the fields of
+three eyes (532, 536 and 540) the numbers of `IN_DEPTH` leave less capillary length inside the
+lumens of drawn vessels (0.01, 0.13 and 0.24 mm a field, against 0.68, 0.84 and 0.52 as shipped)
+and fewer pairs of vessels through each other (99, 102 and 108, against 113, 122 and 124).
 
 ## 14. References
 

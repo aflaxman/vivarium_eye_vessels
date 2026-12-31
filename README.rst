@@ -489,8 +489,19 @@ eye that was read so::
     svp_level: [0.45, 0.45, 15.0, 25.0, 0.18, 0.1, 1.05]
     dcp_depth: [-1.0, 6.0]
   capillaries:
-    middle_line_amount: 0.7
+    middle_line_amount: 1.1
+    middle_line_lumen: 1.15
     middle_level_um: 7.0
+    deep_eyes_differ: 0
+    downhill_from_mm2: 0.0
+    deep_line_amount: 1.35
+    deep_line_lumen: 0.95
+    deep_held_um: [7.0, 13.0]
+    deep_line_wander_deg: 35.0
+    deep_line_around: 0.3
+    crown_arms: [2, 3]
+    crown_long: 0.07
+    crown_trunk: [0.05, 0.15]
 
 ::
 

@@ -9669,7 +9669,14 @@ superficial slab made with its layers were called real less often
 some read and some set by hand, and nothing was kept back to test them. A scan has no blink, no
 displaced row and no motion along depth. In the real eye the surface moves by 1.7 um from row to row
 (median) and smoothly; depth is counted from it here, and then this is not seen. The fine vessels lie nearer
-to each other than in the real eye, and those of the deepest bed stand out more. In the fields of
+to each other than in the real eye, and those of the deepest bed stand out more; lines half as far
+apart again in the upper two beds closed about a quarter of that difference (three eyes, one scan
+each), so it does not rest on their number alone. The light of the photoreceptors is patchy in the
+real eye and even here. Small networks that were trained on such scans marked no more than 0.04 in a
+hundred voxels of the real eye from .70 to .90 of the way to the ellipsoid zone, under its widest
+vessels, but 8 to 11 from .95 on, and 5 to 8 beside those vessels (four networks, one eye). No vessel
+of the retina lies there: whoever uses such a network on a real volume leaves the last tenth of the
+way out. In the fields of
 three eyes (532, 536 and 540) the numbers of `IN_DEPTH` leave less capillary length inside the
 lumens of drawn vessels (0.01, 0.13 and 0.24 mm a field, against 0.68, 0.84 and 0.52 as shipped)
 and fewer pairs of vessels through each other (99, 102 and 108, against 113, 122 and 124).

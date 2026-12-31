@@ -1,0 +1,146 @@
+diff -ruN -x __pycache__ -x '*.pyc' -x '*.egg-info' -x _version.py mend/src/vivarium_eye_vessels/octa/acquire.py trial3/src/vivarium_eye_vessels/octa/acquire.py
+--- mend/src/vivarium_eye_vessels/octa/acquire.py	2026-12-31 01:06:20.965263490 +0000
++++ trial3/src/vivarium_eye_vessels/octa/acquire.py	2026-12-31 02:11:30.374584868 +0000
+@@ -1064,7 +1064,10 @@
+     grain_px = flux.grain_um / pitch_um
+     _no_longer_filter(grain_px, "The grain of a flux (flux.grain_um)")
+     normals = generator(seed, "flux", volume, 0).standard_normal(sampled.signal.shape[1:])
+-    field = flux.spread * speckle * _correlated(normals, grain_px)
++    field = _correlated(normals, grain_px)
++    if flux.skew > 0:
++        field = -compose._skewed(-field, flux.skew)
++    field = flux.spread * speckle * field
+     factor = np.empty_like(sampled.signal)
+     for number, k in enumerate(sampled.cells):
+         looks = looks_about(_blood_near(sampled, k))
+@@ -2406,6 +2409,7 @@
+         del sampled
+ 
+     noise = {name: np.zeros(shape) for name in computed}
++    noise_over = {}
+     if acquisition.background > 0:
+         fields = compose.zone_fields(scene, seed)
+         of_noise = compose.noise_gain(log_reflectance)
+@@ -2415,6 +2419,8 @@
+             )
+             for name in computed
+         }
++        if preset.removal_rule == "picture":
++            noise_over = {name: compose.noise_above(scene, fields, name, unit, of_noise, acquisition.background) for name in acted_on}
+         if moved.blink.any():
+             noise = {name: np.where(moved.blink, 0.0, level) for name, level in noise.items()}
+ 
+@@ -2424,23 +2430,32 @@
+             preset.sharpness, shape, grid.pitch_um, seed, acquisition.motion
+         )
+ 
+-    def smoothed(maps: Sequence[np.ndarray]) -> np.ndarray:
++    def smoothed(maps: Sequence[np.ndarray], name: str = "") -> np.ndarray:
+         """A map of the scan from those of its volumes."""
+-        return merged(maps, preset.smooth_px, preset.smooth_across)
++        return merged(maps, preset.smooth_px * (preset.smooth_below if name in below else 1.0), preset.smooth_across)
+ 
+     def as_shown(maps: Sequence[np.ndarray], name: str) -> np.ndarray:
+         """The flow of a slab as the scan shows it, from that of every volume."""
+         if spread is None:
+-            return smoothed(maps)
++            return smoothed(maps, name)
+         sigma_um = preset.sharpness.blur_um[1 if preset.slabs[name].removal else 0]
+-        return spread_out(smoothed(maps), spread, sigma_um, grid.pitch_um)
++        return spread_out(smoothed(maps, name), spread, sigma_um, grid.pitch_um)
+ 
+     flow_of = {name: as_shown(flows[name], name) for name in computed}
+     lost, grey_left, noise_left, haze, back = {}, {}, {}, {}, {}
++    by_picture, taken = preset.removal_rule == "picture", {}
+     for name, of_volumes in vessels_above.items():
+         shown_above = smoothed(of_volumes)
++        if by_picture:
++            seen = shown_above
++            if spread is not None:
++                seen = spread_out(seen, spread, preset.sharpness.blur_um[0], grid.pitch_um)
++            if name in noise_over:
++                seen = np.maximum(seen, noise_over[name])
++            under = np.clip((seen / unit - preset.removal_from) / (1.0 - preset.removal_from), 0.0, 1.0)
++            taken[name] = preset.removal_loss * under**preset.removal_power
+         about = compose.above_about(shown_above, preset.removal_reach_um, grid.pitch_um)
+-        if preset.removal_loss > 0:
++        if preset.removal_loss > 0 and not by_picture:
+             lost[name] = compose.lost_to_removal(
+                 about, preset.removal_loss, unit, preset.removal_power
+             )
+@@ -2488,7 +2503,7 @@
+                 )
+         if name in haze:
+             laid_on[name] = laid_on.get(name, 0.0) + haze[name] * gain
+-        tail = smoothed(tails[name]) if name in with_tail else None
++        tail = smoothed(tails[name], name) if name in with_tail else None
+         if by_flow and name in with_tail and preset.slabs[name].removal:
+             noise_left[name] = noise_left.get(name, noise[name]) * compose.rise_beside_flow(
+                 flow, preset.noise_beside_flow, unit, grid.pitch_um
+@@ -2504,6 +2519,8 @@
+             noise_left.get(name),
+         )
+         shown, unremoved = made[name].linear, made[name].raw
++        if name in taken:
++            shown = shown * (1.0 - taken[name])
+         if name in back:
+             shown = shown + back[name]
+         if name in grey_left:
+diff -ruN -x __pycache__ -x '*.pyc' -x '*.egg-info' -x _version.py mend/src/vivarium_eye_vessels/octa/compose.py trial3/src/vivarium_eye_vessels/octa/compose.py
+--- mend/src/vivarium_eye_vessels/octa/compose.py	2026-12-31 01:06:20.762046771 +0000
++++ trial3/src/vivarium_eye_vessels/octa/compose.py	2026-12-31 02:11:48.298319479 +0000
+@@ -286,6 +286,7 @@
+ 
+ from __future__ import annotations
+ 
++import dataclasses
+ import math
+ from collections.abc import Sequence
+ from typing import NamedTuple
+@@ -681,13 +682,24 @@
+     of_slab = _slab(scene, slab)
+     zones, rules = scene.zones, scene.preset.noise
+     slab_rule = scene.preset.slabs[slab]
++    return _noise_between(scene, fields, of_slab.top_um, of_slab.bottom_um, slab_rule, unit, gain, background)
++
++
++def noise_above(scene, fields, slab, unit, gain, background):
++    of_slab, rule = _slab(scene, slab), scene.preset.slabs[slab]
++    above = dataclasses.replace(rule, top=("ILM", 0.0), bottom=rule.top)
++    return _noise_between(scene, fields, np.minimum(_inner_surface(scene), of_slab.top_um), of_slab.top_um, above, unit, gain, background)
++
++
++def _noise_between(scene, fields, top_um, bottom_um, slab_rule, unit, gain, background):
++    zones, rules = scene.zones, scene.preset.noise
+     if len(fields) != len(zones):
+         raise ValueError(
+             f"The static noise of a scene has a field for each of its {len(zones)} "
+             "zones, the inner one first: arrays over the A-scans, or numbers."
+         )
+     inner_um = _inner_surface(scene)
+-    slab_top, slab_bottom = _tissue_between(of_slab.top_um, of_slab.bottom_um, inner_um)
++    slab_top, slab_bottom = _tissue_between(top_um, bottom_um, inner_um)
+     level = np.zeros(slab_top.shape)
+     for field, zone, rule in zip(fields, zones, rules):
+         top, bottom = _tissue_between(zone.top_um, zone.bottom_um, inner_um)
+diff -ruN -x __pycache__ -x '*.pyc' -x '*.egg-info' -x _version.py mend/src/vivarium_eye_vessels/octa/presets.py trial3/src/vivarium_eye_vessels/octa/presets.py
+--- mend/src/vivarium_eye_vessels/octa/presets.py	2026-12-31 01:07:00.726866961 +0000
++++ trial3/src/vivarium_eye_vessels/octa/presets.py	2026-12-31 02:11:30.373351648 +0000
+@@ -736,6 +736,7 @@
+     grain_um: float
+     looks: float
+     power: float
++    skew: float = 0.0
+ 
+     def __post_init__(self) -> None:
+         _settle(self)
+@@ -974,6 +975,9 @@
+     removal_even: tuple[float, float] = (0.0, 0.0)
+     removal_wide: tuple[float, float] = (0.0, 0.0)
+     smooth_across: float = 1.0
++    smooth_below: float = 1.0
++    removal_rule: str = "flow"
++    removal_from: float = 0.0
+     flux: Flux | None = None
+     sharpness: Sharpness | None = None
+ 

@@ -1,0 +1,828 @@
+diff -ruN -x __pycache__ -x '*.pyc' -x '*.egg-info' -x _version.py wt/src/vivarium_eye_vessels/octa/acquire.py trial2/src/vivarium_eye_vessels/octa/acquire.py
+--- wt/src/vivarium_eye_vessels/octa/acquire.py	2026-12-29 22:59:52.390130954 +0000
++++ trial2/src/vivarium_eye_vessels/octa/acquire.py	2026-12-30 23:14:31.985643275 +0000
+@@ -360,6 +360,71 @@
+ # alike by no more than the third, or the weights would reach over more A-scans than any
+ # picture has.
+ _NOT_ALIKE, _LEAST_WEIGHT, _MOST_ALIKE = 1e-12, 1e-4, 0.9999
++# Trials (off): the likeness of the speckle of neighbouring B-scans; a factor of the flow
++# that every scan draws anew (its spread as a logarithm, its grain in A-scans).
++_SLOW_CORR = 0.0
++_FLUX, _FLUX_BELOW, _FLUX_PX = 0.0, 0.0, 1.0
++# Trials (None): the gaps of the slabs with removal (looks, power, left, soft, width_px), in
++# the place of those of the preset; and their smoothing in pixels along x and y, in the
++# place of ``smooth_px``.
++_GAPS_BELOW = None
++_SMOOTH_BELOW = None
++# Trial (None): a sharpness of the slabs with removal that changes from place to place, on what
++# the display is about to show, before it is cut at black: the most of the blurred picture, over
++# how many um it changes, the sigma of the blur in um, the power.
++_SOFT_READY = None
++# Trial (None): the smoothing in pixels along x and y of the slabs without removal.
++_SMOOTH_ABOVE = None
++# Trial (None): the quality of a scan changes with the time of its B-scans and over the field, in
++# all slabs at once: the share of the flow that is spread by a Gaussian of "sigma" um. "mean" of
++# that share, and the (spread, um) of its slow and its quick part over the B-scans and of its part
++# over the field.
++_QUALITY = None
++# Trial (None): the speckle of a depth cell comes from the blood in it: white numbers on the fine
++# grid, times the root of the cover, under the beam, read where the A-scans read. (the share that
++# all B-scans have in common, the rest being a series of every B-scan of its own; the share of a
++# cell's numbers that come from the cells above and below; the width of the beam for them over that
++# of the scan).
++_SCATTER = None
++# Trial (None): the flow of small vessels changes from scan to scan in pieces: (its spread in the
++# slabs without removal, in those with it, the sigma of the pieces in um, the power of the looks by
++# which it falls[, the share of its variance in wider pieces, their sigma]).
++_FLUX_LAW = None
++# Trial (None): the same on the cells, for all slabs alike, before they are projected: (its spread
++# in the smallest vessels, the sigma of the pieces in um, the looks of blood and the power by which
++# it falls, as the gaps of thin vessels do[, the share of its variance in wider pieces, their sigma]).
++_FLUX_CELLS = None
++# Trial (None): what the removal does to the static noise goes by the upper slab under a Gaussian
++# of these um, not by its every place.
++_NOISE_BLUR = None
++# Trial (None): the steps of the drift come in bursts: (spread of the logarithm of the step, over
++# how many B-scans it hangs together).
++_BURSTS = None
++# Trial (None): seams of the scan: how many in a volume, and their step, um, along x and along y.
++_SEAMS = None
++# Trial (0): the shoulder c of the display curve, x (1 + c) / (1 + c x): linear near black, flat
++# towards white.
++_SHOULDER = 0.0
++# Trial (None): the speckle of a slab with removal as one field in the plane, in the place of
++# that of its depth cells: its coefficient of variation (a Weibull law), its likeness between
++# neighbours along x and along y. ``_SMOOTH_BELOW`` then smooths the flow before it.
++_FIELD_BELOW = None
++# Trial (0): what the removal takes of the flow below goes by the calibre d of the widest
++# vessel above, 1 - exp(-(d / this)^2), um.
++_LOSS_CALIBRE = 0.0
++# Trial (1): what the removal takes of the flow below goes by this power of the share of V that
++# the scan shows above; (None): or by the mean of that share under a Gaussian of these um.
++_LOSS_POWER, _LOSS_WIDE, _LOSS_GAIN = 1.0, None, 1.0
++# Trial (0): the share of the lost flow that comes back blurred by a Gaussian of these um.
++_LOST_NEAR = (0.0, 12.0)
++# trial: what the removal takes of the static noise it takes near the slab's own flow alone: a
++# level in V and a sigma in um (compose.share_of_own_flow), and the power of that share
++_NOISE_NEAR = None
++# trial: the offset of a row is taken as a factor on it, not as an amount
++_ROWS_BY_FACTOR = False
++# Trial: how much of the field a vessel has as one number across it (0 to 1): every place takes
++# the number of the nearest crest of the flow within _CREST_WITHIN A-scans.
++_CREST, _CREST_WITHIN = 0.0, 2.5
+ # Where the beam finds less lumen than this in a cell, the lumen there has no looks.
+ _LEAST_LUMEN = 1e-6
+ # A number of looks within this of 1 is one look.
+@@ -991,6 +1056,30 @@
+     return sampled._replace(signal=signal)
+ 
+ 
++def _with_flux(sampled: Sampled, seed: int, volume: int, pitch_um: float) -> Sampled:
++    """Trial: the cells of a volume with the flow of small vessels changed by one field over
++    the A-scans, as ``_FLUX_CELLS`` says."""
++    spread, sigma_um, looks, power = _FLUX_CELLS[:4]
++    shape = sampled.signal.shape[1:]
++    rng = np.random.default_rng([seed, 5087, volume])
++    parts = [(1.0, float(sigma_um))]
++    if len(_FLUX_CELLS) > 4:
++        parts = [(1.0 - _FLUX_CELLS[4], float(sigma_um)), (_FLUX_CELLS[4], float(_FLUX_CELLS[5]))]
++    field = np.zeros(shape)
++    for share, um in parts:
++        drawn = ndimage.gaussian_filter(rng.standard_normal(shape), um / pitch_um, mode="wrap")
++        field += math.sqrt(share) * drawn / drawn.std()
++    signal = np.empty_like(sampled.signal)
++    for number, k in enumerate(sampled.cells):
++        near = np.flatnonzero(np.abs(sampled.cells - k) <= GAP_REACH_CELLS)
++        blood = [sampled.lumen[m].astype(np.float64) * sampled.looks[m] for m in near]
++        of_blood = np.maximum(_most_about(sum(blood), 1), looks)
++        share = (looks / of_blood) ** power
++        signal[number] = sampled.signal[number] * np.maximum(1.0 + spread * share * field, 0.0)
++    signal.flags.writeable = False
++    return sampled._replace(signal=signal)
++
++
+ # ----------------------------------------------------------------------------
+ # looks and speckle
+ # ----------------------------------------------------------------------------
+@@ -1084,11 +1173,16 @@
+     if rule == "beam":
+         weights = _beam_weights(float(corr))
+         reach = len(weights) // 2
+-        wider = tuple(n + 2 * reach * (axis == along) for axis, n in enumerate(shape))
++        slow = _beam_weights(float(_SLOW_CORR)) if _SLOW_CORR > 0 else np.ones(1)
++        beside = len(slow) // 2
++        more = [2 * (reach if axis == along else beside) for axis in (0, 1)]
++        wider = tuple(n + m for n, m in zip(shape, more))
+         drawn = numbers.standard_normal(wider)
+-        held = [slice(None), slice(None)]
+-        held[along] = slice(reach, reach + shape[along])
+-        return ndimage.correlate1d(drawn, weights, axis=along, mode="constant")[tuple(held)]
++        held = tuple(slice(m // 2, m // 2 + n) for n, m in zip(shape, more))
++        drawn = ndimage.correlate1d(drawn, weights, axis=along, mode="constant")
++        if beside:
++            drawn = ndimage.correlate1d(drawn, slow, axis=1 - along, mode="constant")
++        return drawn[held]
+     if rule != "chain":
+         raise ValueError(
+             f"The rule of the speckle is one of {list(SPECKLE_RULES)}; got {rule!r}."
+@@ -1142,6 +1236,68 @@
+     return total
+ 
+ 
++class _OfScatterers:
++    """Trial: the normal numbers of the speckle of one volume by _SCATTER."""
++
++    def __init__(
++        self, scene: Scene, seed: int, volume: int, width_um: float, shifts: np.ndarray
++    ) -> None:
++        across, along = beam_sigmas_px(scene.preset, width_um * _SCATTER[2])
++        fast = _array_axis_of_fast_axis(volume)
++        self.sigma = (across, along) if fast == 1 else (along, across)
++        self.scene, self.seed, self.volume = scene, seed, volume
++        self.at = _places_read(scene.grid, shifts)
++        self.corr = float(np.exp(-0.25 * (FINE_PER_A_SCAN / along) ** 2))
++        self.white: dict[int, np.ndarray] = {}
++
++    def _drawn(self, cell: int, shape: tuple[int, int]) -> np.ndarray:
++        beside = _SCATTER[1]
++        if not beside:
++            rng = np.random.default_rng([self.seed, 5082, self.volume, cell + CELL_KEY])
++            return rng.standard_normal(shape, dtype=np.float32)
++        for held in [k for k in self.white if k < cell - 1]:
++            del self.white[held]
++        total = np.zeros(shape, dtype=np.float32)
++        for k, weight in zip((cell - 1, cell, cell + 1), (beside, 1.0, beside)):
++            if k not in self.white:
++                rng = np.random.default_rng([self.seed, 5082, self.volume, k + CELL_KEY])
++                self.white[k] = rng.standard_normal(shape, dtype=np.float32)
++            total += np.float32(weight / math.sqrt(1.0 + 2.0 * beside**2)) * self.white[k]
++        return total
++
++    def of_cell(self, number: int) -> np.ndarray:
++        scans = self.at[0].shape
++        cover = self.scene.cell(number).cover
++        series = _series_of_cell(
++            self.seed, "speckle", self.volume, number, scans, self.corr, "beam"
++        )
++        rows, columns = (np.flatnonzero(cover.any(axis=axis)) for axis in (1, 0))
++        if not len(rows):
++            return series
++        reach = ends_of_filter(self.sigma)
++        top = max(int(rows[0]) - reach[0], 0)
++        left = max(int(columns[0]) - reach[1], 0)
++        part = (
++            slice(top, int(rows[-1]) + reach[0] + 1),
++            slice(left, int(columns[-1]) + reach[1] + 1),
++        )
++        share = cover[part].astype(np.float32) / raster.COVER_FULL
++        raw = _under_gaussian(np.sqrt(share) * self._drawn(number, cover.shape)[part], self.sigma)
++        half = tuple(s / math.sqrt(2.0) for s in self.sigma)
++        spread = _under_gaussian(share, half) / (4.0 * np.pi * self.sigma[0] * self.sigma[1])
++        fine = np.zeros_like(raw)
++        np.divide(raw, np.sqrt(spread, out=np.zeros_like(spread), where=spread > 0), out=fine, where=spread > 1e-7)
++        r, c = (at - first for at, first in zip(self.at, (top, left)))
++        inside = (r >= 0) & (c >= 0) & (r + 1 < raw.shape[0]) & (c + 1 < raw.shape[1])
++        got = np.zeros(scans)
++        got[inside] = fine[r[inside], c[inside]]
++        common = _SCATTER[0]
++        return math.sqrt(common) * got + math.sqrt(1.0 - common) * series
++
++
++_SCATTER_FROM: _OfScatterers | None = None
++
++
+ class _Normals:
+     """The normal numbers of the speckle of one volume, cell by cell from the top: those
+     of :func:`speckle_normals`, with the series of a cell made once where the speckle
+@@ -1223,6 +1379,81 @@
+     return _weibull_quantile(share, float(speckle_cv), pairs)
+ 
+ 
++def _flux_field(
++    seed: int, volume: int, which: int, shape: tuple[int, int], pitch_um: float
++) -> np.ndarray:
++    """Trial: one field of mean 0 and spread 1 over the A-scans by ``_FLUX_LAW``."""
++    rng = np.random.default_rng([seed, 5083, volume, which])
++    parts = [(1.0, float(_FLUX_LAW[2]))]
++    if len(_FLUX_LAW) > 4:
++        parts = [(1.0 - _FLUX_LAW[4], float(_FLUX_LAW[2])), (_FLUX_LAW[4], float(_FLUX_LAW[5]))]
++    field = np.zeros(shape)
++    for share, sigma_um in parts:
++        sigma = sigma_um / pitch_um
++        drawn = ndimage.gaussian_filter(rng.standard_normal(shape), sigma, mode="wrap")
++        field += math.sqrt(share) * drawn / drawn.std()
++    return field
++
++
++def _speckled_in_plane(
++    clean: np.ndarray, seed: int, volume: int, number: int, speckle: float
++) -> np.ndarray:
++    """Trial: the flow of a slab without speckle, smoothed by ``_SMOOTH_BELOW``, times one
++    field of mean 1 by ``_FIELD_BELOW``."""
++    cv, corr_x, corr_y = _FIELD_BELOW
++    numbers = np.random.default_rng([seed, 5079, volume, number])
++    along_x, along_y = (_beam_weights(float(corr)) for corr in (corr_x, corr_y))
++    rows, columns = clean.shape
++    wider = (rows + len(along_y) - 1, columns + len(along_x) - 1)
++    drawn = numbers.standard_normal(wider)
++    drawn = ndimage.correlate1d(drawn, along_x, axis=1, mode="constant")
++    drawn = ndimage.correlate1d(drawn, along_y, axis=0, mode="constant")
++    top, left = len(along_y) // 2, len(along_x) // 2
++    drawn = drawn[top : top + rows, left : left + columns]
++    if _SMOOTH_BELOW is not None:
++        clean = ndimage.gaussian_filter(clean, _SMOOTH_BELOW[::-1], mode="nearest")
++    if _CREST > 0.0:
++        of_crest = _of_the_crests(clean, drawn)
++        if _CREST < 1.0:
++            other = numbers.standard_normal(wider)
++            other = ndimage.correlate1d(other, along_x, axis=1, mode="constant")
++            other = ndimage.correlate1d(other, along_y, axis=0, mode="constant")
++            other = other[top : top + rows, left : left + columns]
++            drawn = np.sqrt(_CREST) * of_crest + np.sqrt(1.0 - _CREST) * other
++        else:
++            drawn = of_crest
++    share = np.clip(ndtr(drawn), _LEAST_QUANTILE, _MOST_QUANTILE)
++    return clean * _weibull_quantile(share, float(cv) * speckle, 1)
++
++
++def _of_the_crests(clean: np.ndarray, drawn: np.ndarray) -> np.ndarray:
++    """Trial: a field of standard normal numbers, of which every place near a vessel has the one
++    that stands on the nearest crest of the flow: one number across a vessel."""
++    k = 3
++    fine = ndimage.gaussian_filter(ndimage.zoom(clean, k, order=3, mode="nearest", grid_mode=True), 0.4 * k)
++    field = ndimage.zoom(drawn, k, order=3, mode="nearest", grid_mode=True)
++    for i in range(k):
++        for j in range(k):
++            field[i::k, j::k] /= max(float(field[i::k, j::k].std()), 1e-6)
++    s = 0.5 * k
++    rr, rc, cc = (ndimage.gaussian_filter(fine, s, order=o) for o in ((2, 0), (1, 1), (0, 2)))
++    mean, half = (rr + cc) / 2, np.hypot((rr - cc) / 2, rc)
++    strength = half - mean
++    angle = 0.5 * np.arctan2(2 * rc, cc - rr)  # of the strongest curvature, seen from +column to +row, up to its sign
++    # across the vessel: the direction of the most negative curvature
++    across = angle + np.pi / 2
++    step_r, step_c = np.rint(1.42 * np.sin(across)).astype(int), np.rint(1.42 * np.cos(across)).astype(int)
++    step_r, step_c = np.clip(step_r, -1, 1), np.clip(step_c, -1, 1)
++    r, c = np.mgrid[: fine.shape[0], : fine.shape[1]]
++    look = lambda a, b: fine[np.clip(r + a, 0, fine.shape[0] - 1), np.clip(c + b, 0, fine.shape[1] - 1)]
++    crest = (strength * s * s > 0.06 * np.maximum(fine, 1e-9)) & (fine >= look(step_r, step_c)) & (fine > look(-step_r, -step_c))
++    if not crest.any():
++        return drawn
++    away, (at_r, at_c) = ndimage.distance_transform_edt(~crest, return_indices=True)
++    here = (slice(k // 2, None, k), slice(k // 2, None, k))
++    return np.where(away[here] <= _CREST_WITHIN * k, field[at_r[here], at_c[here]], field[here])
++
++
+ # ----------------------------------------------------------------------------
+ # projection, merging and smoothing
+ # ----------------------------------------------------------------------------
+@@ -1290,6 +1521,13 @@
+         )
+     flow, clean, looks = ({name: np.zeros(shape) for name in names} for _ in range(3))
+     lumen, unseen = ({name: 0.0 for name in names} for _ in range(2))
++    flux: dict[str, np.ndarray] = {}
++    if _FLUX_LAW is not None and any(cv > 0 for cv in cv_of.values()):
++        for name in names:
++            below = bool(preset.slabs[name].removal) and not above
++            spread = float(_FLUX_LAW[1 if below else 0])
++            if spread > 0:
++                flux[name] = spread * _flux_field(seed, volume, int(below), shape, grid.pitch_um)
+     blood_above = np.zeros(shape)
+     for number, k in enumerate(sampled.cells):
+         under_beam = sampled.lumen[number].astype(np.float64)
+@@ -1305,7 +1543,10 @@
+         value_at = dict.fromkeys(cv_of.values(), signal)
+         # the speckle of a cell is drawn where a slab takes a place at which it is seen
+         if normals is not None and any((seen & inside).any() for inside in taken.values()):
+-            drawn = normals.of_cell(int(k))
++            if _SCATTER_FROM is not None:
++                drawn = _SCATTER_FROM.of_cell(int(k))
++            else:
++                drawn = normals.of_cell(int(k))
+             value_at = {
+                 cv: signal
+                 * largest_look(drawn, are_seen, cv, preset.look_law, preset.speckle_pairs)
+@@ -1320,6 +1561,9 @@
+             picked = seen & inside
+             if picked.any():
+                 value = value_at[cv_of[name]]
++                if name in flux:
++                    of_looks = np.maximum(are_seen, 1.0) ** -float(_FLUX_LAW[3])
++                    value = value * np.maximum(1.0 + flux[name] * of_looks, 0.0)
+                 np.maximum(flow[name], np.where(picked, value, 0.0), out=flow[name])
+                 np.maximum(clean[name], np.where(picked, signal, 0.0), out=clean[name])
+                 looks[name] += np.where(picked, are_seen, 0.0)
+@@ -1391,6 +1635,31 @@
+     rise: np.ndarray | None
+ 
+ 
++def _spread_share(shape: tuple[int, int], pitch_um: float, seed: int) -> np.ndarray:
++    """Trial: the share of the flow that is spread, by _QUALITY, for every A-scan."""
++    of = _QUALITY
++    rng = np.random.default_rng([seed, 5079])
++    share = np.full(shape, float(of["mean"]))
++    for part in ("rows", "quick"):
++        spread, over_um = of[part]
++        sigma = over_um / pitch_um
++        beyond = int(4 * sigma) + 1
++        drawn = rng.standard_normal(shape[0] + 2 * beyond)
++        level = ndimage.gaussian_filter1d(drawn, sigma, mode="constant", truncate=4.0)
++        level = level[beyond:-beyond] * np.sqrt(2 * np.sqrt(np.pi) * sigma)
++        share += spread * level[:, None]
++    spread, over_um = of["field"]
++    sigma = over_um / pitch_um
++    beyond = int(3 * sigma) + 1
++    step = max(int(sigma / 8), 1)
++    small = tuple(n // step + 2 * (beyond // step) + 3 for n in shape)
++    drawn = ndimage.gaussian_filter(rng.standard_normal(small), sigma / step, mode="constant")
++    drawn *= 2 * np.sqrt(np.pi) * sigma / step
++    at = [np.arange(n) / step + beyond / step for n in shape]
++    level = ndimage.map_coordinates(drawn, np.meshgrid(*at, indexing="ij"), order=1)
++    return np.clip(share + spread * level, 0.0, 0.8)
++
++
+ def _along_b_scans(of_b_scans: np.ndarray, volume: int) -> np.ndarray:
+     """A number for every B-scan of a volume as an array that lies over a picture: one
+     for every row in the first volume, whose B-scans are the rows, and one for every
+@@ -1409,6 +1678,7 @@
+     raised, dimmed or lost."""
+     preset, grid = scene.preset, scene.grid
+     shape = (grid.a_scans, grid.a_scans)
++    motion._BURSTS, motion._SEAMS = _BURSTS, _SEAMS
+     volumes = range(preset.volumes)
+     plans = [
+         motion.plan(preset, seed, volume, acquisition.motion, acquisition.blinks)
+@@ -1513,7 +1783,11 @@
+             _no_longer_filter(along_px, "The offset of a row of a display")
+             rows = ndimage.gaussian_filter1d(picture, along_px, axis=1, mode="reflect")
+         trend = ndimage.gaussian_filter1d(rows, _ROW_TREND_ROWS, axis=0, mode="nearest")
+-        picture = np.maximum(picture - of_rows * (rows - trend), 0.0)
++        if _ROWS_BY_FACTOR:
++            factor = 1.0 - of_rows * (rows - trend) / np.maximum(rows, 1e-6)
++            picture = picture * np.clip(factor, 0.2, 5.0)
++        else:
++            picture = np.maximum(picture - of_rows * (rows - trend), 0.0)
+     if backgrounds:
+         most_v = display.background_most
+         held = np.minimum(picture, most_v) if most_v > 0 else picture
+@@ -1535,9 +1809,12 @@
+     ``removal_background`` one that has this in the place of its ``local_background``. A slab
+     before the removal has the display of the preset.
+     """
+-    if not preset.slabs[name].removal or preset.removal_background[0] == 0:
+-        return preset.display
+-    return dataclasses.replace(preset.display, local_background=preset.removal_background)
++    display = preset.display
++    if preset.slabs[name].removal and preset.removal_background[0] > 0:
++        display = dataclasses.replace(display, local_background=preset.removal_background)
++    if preset.slabs[name].removal and preset.removal_wide[0] > 0:
++        display = dataclasses.replace(display, background_wide=preset.removal_wide)
++    return display
+ 
+ 
+ def gain_of_picture(display: Display, gain: float) -> float:
+@@ -1596,6 +1873,8 @@
+         shown = (picture > black).astype(np.float64)
+     if gamma != 1.0:
+         shown = shown**gamma
++    if _SHOULDER > 0:
++        shown = shown * (1.0 + _SHOULDER) / (1.0 + _SHOULDER * shown)
+     if levels < 256:
+         shown = np.round(shown * (levels - 1)) / (levels - 1)
+     return np.round(255.0 * shown).astype(np.uint8)
+@@ -2164,11 +2443,35 @@
+     by_calibre = preset.removal_grey > 0 and preset.tail_by_calibre_um > 0
+     copies: dict[str, list[np.ndarray]] = {name: [] for name in acted_on if by_calibre}
+     projections, outside = [], []
++    wide_above: dict[str, list[np.ndarray]] = {}
+     for volume in range(preset.volumes):
+         sampled = cells_at_a_scans(scene, width_um, volume, moved.shifts[volume])
++        if _SCATTER is not None:
++            globals()["_SCATTER_FROM"] = _OfScatterers(
++                scene, seed, volume, width_um, moved.shifts[volume]
++            )
++        plain = sampled
+         if preset.gaps is not None:
+             sampled = with_gaps(sampled, preset.gaps, seed, volume)
++        if _FLUX_CELLS is not None:
++            sampled = _with_flux(sampled, seed, volume, scene.grid.pitch_um)
+         of_volume = project(scene, sampled, seed, volume, speckle_cv, computed)
++        if _GAPS_BELOW is not None:
++            others = [name for name in computed if preset.slabs[name].removal]
++            in_gaps = with_gaps(plain, Gaps(*_GAPS_BELOW), seed, volume)
++            again = project(scene, in_gaps, seed, volume, speckle_cv, others)
++            for name in others:
++                of_volume.flow[name] = again.flow[name]
++            del in_gaps, again
++        if _FIELD_BELOW is not None:
++            others = [name for name in computed if preset.slabs[name].removal]
++            bare = project(scene, plain, seed, volume, 0.0, others)
++            for number, name in enumerate(others):
++                of_volume.flow[name] = _speckled_in_plane(
++                    bare.clean[name], seed, volume, number, acquisition.speckle
++                )
++            del bare
++        del plain
+         projections.append(of_volume)
+         outside.append(_lumen_outside(scene, sampled, names))
+         # the dark line of a B-scan dims its flow and its tail, and a blink takes both
+@@ -2194,6 +2497,14 @@
+             above = project(scene, sampled, seed, volume, cv, acted_on, above=True)
+             for name in acted_on:
+                 vessels_above[name].append(_dimmed(above.flow[name] * of_flow, left))
++                if _LOSS_CALIBRE > 0:
++                    calibre = scene.kept(
++                        ("calibre above", name), lambda: compose._calibre_above(scene, name)
++                    )
++                    widest = compose._widest_at_a_scans(grid, calibre, moved.shifts[volume])
++                    with np.errstate(under="ignore"):
++                        by = 1.0 - np.exp(-((widest.astype(float) / _LOSS_CALIBRE) ** 2))
++                    wide_above.setdefault(name, []).append(by * vessels_above[name][-1])
+             for name in copies:
+                 share = weights[name][volume] / preset.tail_weight
+                 copies[name].append(share * vessels_above[name][-1])
+@@ -2201,6 +2512,7 @@
+         # keeps: it stands neither beside that of the next volume nor beside the pictures
+         del sampled
+ 
++    globals()["_SCATTER_FROM"] = None
+     noise = {name: np.zeros(shape) for name in computed}
+     if acquisition.background > 0:
+         fields = compose.zone_fields(scene, seed)
+@@ -2218,11 +2530,35 @@
+     for name, of_volumes in vessels_above.items():
+         shown_above = merged(of_volumes, preset.smooth_px)
+         if preset.removal_loss > 0:
+-            lost[name] = compose.lost_to_removal(shown_above, preset.removal_loss, unit)
++            of_wide = shown_above
++            if name in wide_above:
++                of_wide = merged(wide_above[name], preset.smooth_px)
++            lost[name] = compose.lost_to_removal(of_wide, preset.removal_loss, unit)
++            if _LOSS_WIDE is not None:
++                part = lost[name] / preset.removal_loss
++                wide = ndimage.gaussian_filter(part, _LOSS_WIDE / grid.pitch_um, mode="nearest")
++                lost[name] = preset.removal_loss * np.minimum(_LOSS_GAIN * wide, 1.0)
++            if _LOSS_POWER != 1.0:
++                part = lost[name] / preset.removal_loss
++                lost[name] = preset.removal_loss * part**_LOSS_POWER
+         if of_noise_taken:
++            of_noise = shown_above
++            if _NOISE_BLUR is not None:
++                shown_above = ndimage.gaussian_filter(
++                    shown_above, _NOISE_BLUR / grid.pitch_um, mode="nearest"
++                )
++                of_noise = shown_above
++            if _NOISE_NEAR is not None:
++                own = merged(flows[name], preset.smooth_px)
++                own = compose.share_of_own_flow(own, _NOISE_NEAR[:2], unit, grid.pitch_um)
++                over = np.minimum(shown_above / unit, 1.0)
++                if len(_NOISE_NEAR) > 3:
++                    over = over ** _NOISE_NEAR[3] if _NOISE_NEAR[3] > 0 else np.ones_like(over)
++                of_noise = over * unit * own ** _NOISE_NEAR[2]
+             noise_left[name] = compose.noise_after_removal(
+-                noise[name], shown_above, preset.removal_noise, unit
++                noise[name], of_noise, preset.removal_noise, unit
+             )
++            shown_above = merged(of_volumes, preset.smooth_px)
+         if has_haze:
+             haze[name] = compose.haze_of_removal(
+                 shown_above, preset.removal_haze, unit, grid.pitch_um
+@@ -2240,8 +2576,38 @@
+ 
+     by_flow = preset.noise_beside_flow[0] > 0
+     before_display, before_removal, noise_free, made = {}, {}, {}, {}
+-    for name in computed:
++    spread_share = None if _QUALITY is None else _spread_share(shape, grid.pitch_um, seed)
++    for number, name in enumerate(computed):
++        flux = _FLUX_BELOW if preset.slabs[name].removal else _FLUX
++        if flux > 0:
++            drawn = np.random.default_rng([seed, 5078, number]).standard_normal(shape)
++            drawn = ndimage.gaussian_filter(drawn, _FLUX_PX, mode="wrap")
++            factor = np.exp(flux * drawn / drawn.std() - 0.5 * flux**2)
++            flows[name] = [one * factor for one in flows[name]]
+         flow = merged(flows[name], preset.smooth_px)
++        if _SMOOTH_ABOVE is not None and not preset.slabs[name].removal:
++            flow = np.mean(flows[name], axis=0)
++            flow = ndimage.gaussian_filter(flow, _SMOOTH_ABOVE[::-1], mode="nearest")
++        if _SMOOTH_BELOW is not None and preset.slabs[name].removal:
++            flow = np.mean(flows[name], axis=0)
++            if _FIELD_BELOW is None:
++                flow = ndimage.gaussian_filter(flow, _SMOOTH_BELOW[::-1], mode="nearest")
++        if spread_share is not None:
++            spread_px = _QUALITY["sigma"]
++            if not np.isscalar(spread_px):
++                spread_px = spread_px[1 if preset.slabs[name].removal else 0]
++            spread_px = spread_px / grid.pitch_um
++            wide = ndimage.gaussian_filter(flow, spread_px, mode="nearest")
++            flow = (1.0 - spread_share) * flow + spread_share * wide
++        if preset.regional[0] > 0 and preset.slabs[name].removal:
++            most, over_um, sigma_um, power = preset.regional
++            from scipy.special import ndtr
++
++            field = np.random.default_rng([seed, 5077]).standard_normal(flow.shape)
++            field = ndimage.gaussian_filter(field, over_um / 2.355 / grid.pitch_um, mode="wrap")
++            of_wide = most * ndtr(field / field.std()) ** power
++            wide = ndimage.gaussian_filter(flow, sigma_um / grid.pitch_um, mode="nearest")
++            flow = (1.0 - of_wide) * flow + of_wide * wide
+         for left in (grey_left, haze):
+             if name in left and preset.removal_near[0] > 0:
+                 left[name] = left[name] * compose.share_of_own_flow(
+@@ -2265,6 +2631,14 @@
+             noise_left.get(name),
+         )
+         shown, unremoved = made[name].linear, made[name].raw
++        if preset.removal_even[0] > 0 and name in lost:
++            about = compose._own_flow_about(
++                flow, preset.removal_even[1], grid.pitch_um, "removal_even"
++            )
++            shown = shown + preset.removal_even[0] * preset.slabs[name].gain * lost[name] * about
++        if _LOST_NEAR[0] > 0 and name in lost:
++            blurred = ndimage.gaussian_filter(flow, _LOST_NEAR[1] / grid.pitch_um, mode="nearest")
++            shown = shown + _LOST_NEAR[0] * preset.slabs[name].gain * lost[name] * blurred
+         if name in grey_left:
+             shown = shown + unit * grey_left[name]
+         if moved.rise is not None:
+@@ -2289,6 +2663,20 @@
+         )
+         for name, picture in before_display.items()
+     }
++    if _SOFT_READY is not None:
++        from scipy.special import ndtr
++
++        most, over_um, sigma_um, power = _SOFT_READY
++        for name in ready:
++            if preset.slabs[name].removal:
++                field = np.random.default_rng([seed, 5077]).standard_normal(shape)
++                over_px = over_um / 2.355 / grid.pitch_um
++                field = ndimage.gaussian_filter(field, over_px, mode="wrap")
++                share = most * ndtr(field / field.std()) ** power
++                soft = ndimage.gaussian_filter(
++                    ready[name], sigma_um / grid.pitch_um, mode="reflect"
++                )
++                ready[name] = (1.0 - share) * ready[name] + share * soft
+     black = display.black + acquisition.black_shift
+     white = white_of_shot(display, black, ready.get(_WHITE_SLAB), acquisition.display_gain)
+ 
+diff -ruN -x __pycache__ -x '*.pyc' -x '*.egg-info' -x _version.py wt/src/vivarium_eye_vessels/octa/motion.py trial2/src/vivarium_eye_vessels/octa/motion.py
+--- wt/src/vivarium_eye_vessels/octa/motion.py	2026-12-28 18:30:02.015745431 +0000
++++ trial2/src/vivarium_eye_vessels/octa/motion.py	2026-12-30 22:00:57.437103298 +0000
+@@ -381,6 +381,10 @@
+     return Plan(offset, bright, gain, raised, blink, tuple(events), tuple(taken))
+ 
+ 
++_BURSTS = None  # trial, set by acquire
++_SEAMS = None  # trial, set by acquire: (how many in a volume, their step um along x, along y)
++
++
+ def _drifted(
+     seed: int, volume: int, lines: int, step_um: float, even: float, back: float
+ ) -> np.ndarray:
+@@ -393,7 +397,21 @@
+         with np.errstate(under="ignore"):
+             steps = ndimage.gaussian_filter(steps, (even, 0.0), mode="wrap")
+         steps /= np.sqrt((steps * steps).mean(axis=0))
++    if _BURSTS is not None:
++        spread, over = _BURSTS
++        drawn = np.random.default_rng([seed, 5080, volume]).standard_normal(lines)
++        level = ndimage.gaussian_filter1d(drawn, over, mode="wrap") if over > 0 else drawn
++        level = level * np.sqrt(2 * np.sqrt(np.pi) * over) if over > 0.3 else level
++        steps = steps * np.exp(spread * level - spread**2)[:, None]
+     steps[0] = 0.0
++    if _SEAMS is not None:
++        many, *wide = _SEAMS[:3]
++        rng = np.random.default_rng([seed, 5081, volume])
++        at = rng.random(lines) < many / lines
++        if len(_SEAMS) > 3:
++            at[1:] |= at[:-1] & (rng.random(lines - 1) < _SEAMS[3])
++        steps = steps + at[:, None] * rng.standard_normal((lines, 2)) * np.array(wide) / step_um
++        steps[0] = 0.0
+     walk = lfilter([step_um], [1.0, back - 1.0], steps, axis=0)
+     return walk - walk.mean(axis=0)
+ 
+diff -ruN -x __pycache__ -x '*.pyc' -x '*.egg-info' -x _version.py wt/src/vivarium_eye_vessels/octa/presets.py trial2/src/vivarium_eye_vessels/octa/presets.py
+--- wt/src/vivarium_eye_vessels/octa/presets.py	2026-12-29 23:32:11.318092323 +0000
++++ trial2/src/vivarium_eye_vessels/octa/presets.py	2026-12-30 08:34:15.241338406 +0000
+@@ -790,6 +790,9 @@
+     removal_loss: float = 0.0
+     removal_grey: float = 0.0
+     removal_near: tuple[float, float] = (0.0, 0.0)
++    removal_even: tuple[float, float] = (0.0, 0.0)
++    removal_wide: tuple[float, float] = (0.0, 0.0)
++    regional: tuple[float, float, float, float] = (0.0, 600.0, 8.0, 2.0)
+     removal_noise: tuple[float, float] = (0.0, 0.0)
+     removal_background: tuple[float, float] = (0.0, 0.0)
+     foot_grey: tuple[float, float] = (0.0, 0.0)
+diff -ruN -x __pycache__ -x '*.pyc' -x '*.egg-info' -x _version.py wt/src/vivarium_eye_vessels/retina/downhill.py trial2/src/vivarium_eye_vessels/retina/downhill.py
+--- wt/src/vivarium_eye_vessels/retina/downhill.py	2026-12-29 22:58:32.686046844 +0000
++++ trial2/src/vivarium_eye_vessels/retina/downhill.py	2026-12-30 08:34:08.818427353 +0000
+@@ -107,6 +107,8 @@
+ # So many cells have to drain through one at the least for a line to run there. With one or two
+ # every cell is a line, and a plane of lines has no middle: the bed would be left empty.
+ _FEWEST_CELLS = 8
++# mm: a way that has not run so far where it joins another, or where it ends, is left out; 0: none is.
++_SHORTEST = 0.0
+ # Places are asked for their nearest nodes so many at a time.
+ _AT_ONCE = 1 << 15
+ # The cells beside a cell, in the order in which they are asked: the first of two that count
+@@ -526,6 +528,30 @@
+     return line
+ 
+ 
++def _without_short_ways(line: np.ndarray, onto: np.ndarray, cells: int) -> np.ndarray:
++    """The cells of ``line`` without the ways that have run through fewer than ``cells`` cells where
++    they join a way that has come farther, or where they end. Of two that have come as far the
++    first cell goes on."""
++    on, far = line.ravel(), onto.ravel()
++    at = np.flatnonzero(on & (far >= 0))
++    to = far[at]
++    up = np.zeros(on.size, dtype=np.int32)
++    for _ in range(cells):
++        np.maximum.at(up, to, np.minimum(up[at] + 1, cells))
++    order = np.lexsort((at, -up[at], to))
++    first = np.ones(len(order), dtype=bool)
++    first[1:] = to[order][1:] != to[order][:-1]
++    main = np.zeros(len(at), dtype=bool)
++    main[order[first]] = True
++    stays = on & (up >= cells)
++    for _ in range(cells):
++        more = main & stays[to] & ~stays[at]
++        if not more.any():
++            break
++        stays[at[more]] = True
++    return stays.reshape(line.shape)
++
++
+ def streams(
+     flow: Flow,
+     angle: np.ndarray,
+@@ -557,6 +583,8 @@
+         needs = np.rint(enough * (1.0 + more))
+         begins = _gathered(onto, allowed, int(needs.max())) >= needs
+         line = _on_to_the_end(begins, onto).reshape(allowed.shape)
++    if _SHORTEST > 0.0:
++        line = _without_short_ways(line, onto, max(int(round(_SHORTEST / (1.2 * side))), 1))
+     # two ways with no more than two cells between them are one line
+     between = ndimage.binary_closing(line, np.ones((3, 3), dtype=bool))
+     return (line | between) & allowed
+diff -ruN -x __pycache__ -x '*.pyc' -x '*.egg-info' -x _version.py wt/src/vivarium_eye_vessels/retina/lines.py trial2/src/vivarium_eye_vessels/retina/lines.py
+--- wt/src/vivarium_eye_vessels/retina/lines.py	2026-12-29 23:41:04.446034121 +0000
++++ trial2/src/vivarium_eye_vessels/retina/lines.py	2026-12-30 11:48:52.255746833 +0000
+@@ -158,6 +158,20 @@
+ # By so much of their distance at the inner edge lie the lines closer, at the most, on the
+ # sides of the edge that they do not follow.
+ _CLOSER = 0.35
++# Trial: beside the branches of a crown, and at its foot, the lines lie farther apart by so much, within a
++# bell of so many mm. 0: they do not.
++_WIDER, _WIDER_MM = 0.0, 0.08
++# a trial: the share with which the free directions of a bed on ways are a field of axes of its own (0: those of
++# the nearest crown), the wavelengths (mm) of its two noises, and mm over which the edge turns it round the fovea, with what weight
++_NEMATIC, _NEMATIC_LENGTHS, _NEMATIC_EDGE_MM, _NEMATIC_EDGE = 0.0, (0.6, 1.4), 0.25, 1.0
++# and the weights with which they run round the fovea everywhere (fading over the mm) and along the horizontal
++_NEMATIC_ROUND, _NEMATIC_ROUND_MM, _NEMATIC_FLAT = 0.0, 1.5, 0.0
++# a trial: beyond this much out of the hold of a foot (0 to 1) a line of a bed on ways is the ridge of the noise and no way; 2: nowhere;
++# how closely those ridges keep to their direction, and from which height on they are ridges
++_RIDGES, _RIDGE_STEER, _RIDGE_LEVEL = 2.0, 2.0, 0.376
++
++# TRIAL: strands: (width of a wavelet mm, wavelets apart in widths, rounds in which their phases are drawn together, how near to its middle a strand is taken: cosine), None: ridges and ways as before
++_STRANDS = None
+ # An end above a bed below goes on where the way to what is ahead of it has at least the
+ # first number for the cosine to its direction, and one that has to go on from the second; a
+ # way square to its direction counts for the first as longer by the third number.
+@@ -625,16 +639,16 @@
+ 
+ 
+ def _noise(
+-    key: np.uint64, stream: str, lengths: tuple[float, float], x: np.ndarray, y: np.ndarray
++    key: np.uint64, stream: str, lengths: tuple[float, float], x: np.ndarray, y: np.ndarray, component: int = 0
+ ) -> np.ndarray:
+     """A smooth noise of unit variance of the tissue, held within two of its spreads."""
+-    waves = tissue.waves(key, tissue.STREAMS[stream], lengths, component=0)
++    waves = tissue.waves(key, tissue.STREAMS[stream], lengths, component=component)
+     places = np.stack([np.ravel(x), np.ravel(y)], axis=-1)
+     return np.clip(tissue.noise(places, waves), -2.0, 2.0).reshape(np.shape(x))
+ 
+ 
+ def _noise_over(
+-    key: np.uint64, stream: str, lengths: tuple[float, float], grid: _Lattice
++    key: np.uint64, stream: str, lengths: tuple[float, float], grid: _Lattice, component: int = 0
+ ) -> np.ndarray:
+     """The noise of :func:`_noise` in the cells of a lattice: computed at the points of a
+     lattice of ``_NOISE_SIDE`` at absolute coordinates and linear between them."""
+@@ -646,7 +660,7 @@
+     (i, s, i0), (j, t, j0) = parts
+     x = _NOISE_SIDE * (i0 + np.arange(int(i[-1]) + 2))
+     y = _NOISE_SIDE * (j0 + np.arange(int(j[-1]) + 2))
+-    points = _noise(key, stream, lengths, *np.meshgrid(x, y, indexing="ij"))
++    points = _noise(key, stream, lengths, *np.meshgrid(x, y, indexing="ij"), component)
+     rows = (1.0 - s[:, None]) * points[i] + s[:, None] * points[i + 1]
+     return (1.0 - t[None]) * rows[:, j] + t[None] * rows[:, j + 1]
+ 
+@@ -908,6 +922,15 @@
+     of_foot = tissue.hash01(key, tissue.STREAMS["way_hold"], *tissue.cell_names(x, y))
+     more = math.radians(ways.free_deg) * _noise_over(key, "way_free", ways.free_lengths, fine)
+     out = downhill.out_of_hold(*fine.centres(), x, y, of_foot, ways)
++    if _NEMATIC > 0.0:
++        axis = sum(f * _noise_over(key, "way_free", _NEMATIC_LENGTHS, fine, c) for f, c in ((1.0, 5), (1j, 6)))
++        if edge is not None and _NEMATIC_EDGE > 0.0:
++            gx, gy = np.gradient(ndimage.gaussian_filter(edge.outside, 0.03 / fine.side))
++            bell = np.exp(-((np.maximum(edge.outside, 0.0) / _NEMATIC_EDGE_MM) ** 2))
++            bell = _NEMATIC_EDGE * bell + _NEMATIC_ROUND * np.exp(-((np.maximum(edge.outside, 0.0) / _NEMATIC_ROUND_MM) ** 2))
++            axis = axis + bell * np.exp(2j * (np.arctan2(gy, gx) + math.pi / 2)) + _NEMATIC_FLAT
++        axis = _NEMATIC * axis + (1.0 - _NEMATIC) * np.exp(2j * own)
++        own = 0.5 * np.angle(axis)
+     return downhill.let_go(flow, angle, own + wander + wiggle + more, out, ways)
+ 
+ 
+@@ -1032,6 +1055,53 @@
+     return height
+ 
+ 
++def _in_phase(key: np.uint64, grid: _Lattice, angle: np.ndarray, between: np.ndarray, strands: tuple) -> np.ndarray:
++    """TRIAL: 1 in the middle of a strand and -1 midway between two, in the cells of the fine lattice: the cosine of the phase of a sum of wavelets that stand on a jittered lattice of the tissue, each a wave across the axis of the tissue at its place, ``between`` long. A line of one phase ends where the sum is 0 and joins no other."""
++    width, apart, rounds, _ = strands
++    h, reach = apart * width, 3.0 * width
++    n = int(math.ceil(reach / h)) + 1
++    lo = [int(math.floor(grid.side * v / h)) - n - 1 for v in (grid.i0, grid.j0)]
++    hi = [int(math.ceil(grid.side * (v + s) / h)) + n + 1 for v, s in zip((grid.i0, grid.j0), grid.shape)]
++    ki, kj = np.meshgrid(np.arange(lo[0], hi[0] + 1), np.arange(lo[1], hi[1] + 1), indexing="ij")
++    number = tissue.STREAMS["line_noise"]
++    kx = h * (ki + 0.5 + 0.8 * (tissue.hash01(key, number, ki, kj, np.int64(1)) - 0.5))
++    ky = h * (kj + 0.5 + 0.8 * (tissue.hash01(key, number, ki, kj, np.int64(2)) - 0.5))
++    phase = 2.0 * math.pi * tissue.hash01(key, number, ki, kj, np.int64(3))
++    at_i = np.clip(np.floor(kx / grid.side).astype(np.int64) - grid.i0, 0, grid.shape[0] - 1)
++    at_j = np.clip(np.floor(ky / grid.side).astype(np.int64) - grid.j0, 0, grid.shape[1] - 1)
++    way = angle[at_i, at_j]
++    nx, ny, wave = -np.sin(way), np.cos(way), 2.0 * math.pi / between[at_i, at_j]
++    for _ in range(int(rounds)):
++        total = np.zeros(ki.shape, dtype=np.complex128)
++        for di in range(-n, n + 1):
++            for dj in range(-n, n + 1):
++                if di == 0 and dj == 0:
++                    continue
++                oi, oj = np.clip(np.arange(ki.shape[0]) + di, 0, ki.shape[0] - 1), np.clip(np.arange(ki.shape[1]) + dj, 0, ki.shape[1] - 1)
++                pick = np.ix_(oi, oj)
++                dx, dy = kx - kx[pick], ky - ky[pick]
++                g = np.exp(-(dx * dx + dy * dy) / (2.0 * width * width))
++                sign = np.where(nx * nx[pick] + ny * ny[pick] >= 0.0, 1.0, -1.0)
++                total += g * np.exp(1j * sign * (wave[pick] * (nx[pick] * dx + ny[pick] * dy) + phase[pick]))
++        phase = np.angle(np.exp(1j * phase) + total)
++    x, y = grid.side * (np.arange(grid.i0, grid.i0 + grid.shape[0]) + 0.5), grid.side * (np.arange(grid.j0, grid.j0 + grid.shape[1]) + 0.5)
++    ci, cj = np.floor(x / h).astype(np.int64) - lo[0], np.floor(y / h).astype(np.int64) - lo[1]
++    cos_a, sin_a = np.cos(angle), np.sin(angle)
++    real, imaginary = np.zeros(grid.shape), np.zeros(grid.shape)
++    for di in range(-n, n + 1):
++        for dj in range(-n, n + 1):
++            if math.hypot(max(abs(di) - 1, 0), max(abs(dj) - 1, 0)) * h > reach:
++                continue
++            pick = np.ix_(ci + di, cj + dj)
++            dx, dy = x[:, None] - kx[pick], y[None] - ky[pick]
++            g = np.exp(-(dx * dx + dy * dy) / (2.0 * width * width))
++            a, b = nx[pick], ny[pick]
++            arg = np.where(-sin_a * a + cos_a * b >= 0.0, 1.0, -1.0) * (wave[pick] * (a * dx + b * dy) + phase[pick])
++            real += g * np.cos(arg)
++            imaginary += g * np.sin(arg)
++    return real / np.sqrt(real * real + imaginary * imaginary + 1e-18)
++
++
+ def _heights(
+     key: np.uint64,
+     grid: _Lattice,
+@@ -1629,19 +1699,34 @@
+         flow = downhill.towards_the_feet(*at, outside, ways)
+     angle = _angles(key, guides, coarse, fine, outside, edge, flow, rule, veins, ways)
+     between = _distances(key, fine, length, edge, rule)
++    if veins is not None and _WIDER > 0.0 and len(veins.x):
++        at_x, at_y = fine.centres()
++        away, _ = cKDTree(np.column_stack([veins.x, veins.y])).query(np.column_stack([np.broadcast_to(at_x, fine.shape).ravel(), np.broadcast_to(at_y, fine.shape).ravel()]), distance_upper_bound=3.0 * _WIDER_MM)
++        bell = np.where(np.isfinite(away), np.exp(-((np.minimum(away, 1.0) / _WIDER_MM) ** 2)), 0.0).reshape(fine.shape)
++        between = np.minimum(between * (1.0 + _WIDER * bell), rule.between[1])
+     beyond, _ = walls.nearest(*fine.centres(), 4 * rule.steer_wall_mm)
+     steer = _steering(key, fine, beyond, edge, rule)
++    beyond_hold = None
+     if flow is not None:
+         steer = np.where(flow.runs, rule.steer, steer)
+-    height = _heights(key, fine, angle, between, steer, rule)
++        if _RIDGES < 1.0 and veins is not None and ways is not None:
++            feet = veins.parent < 0
++            of_foot = tissue.hash01(key, tissue.STREAMS["way_hold"], *tissue.cell_names(veins.x[feet], veins.y[feet]))
++            beyond_hold = downhill.out_of_hold(*fine.centres(), veins.x[feet], veins.y[feet], of_foot, ways).reshape(fine.shape)
++            steer = np.where(flow.runs, rule.steer + beyond_hold * (_RIDGE_STEER - rule.steer), steer)
++    height = _heights(key, fine, angle, between, steer, rule) if _STRANDS is None or veins is None else _in_phase(key, fine, angle, between, _STRANDS)
+     allowed = stands(*fine.centres())
+     if edge is not None:
+         allowed = allowed & (edge.outside > 0.0)
+-    line = (height > rule.level) & allowed
+-    if flow is not None and ways is not None:
++    line = (height > (rule.level if _STRANDS is None or veins is None else _STRANDS[3])) & allowed
++    if flow is not None and ways is not None and _STRANDS is None:
+         off = None if edge is None else edge.outside
+         way = downhill.streams(flow, angle, height, allowed, fine.side, ways, off)
+-        line = np.where(flow.drains, way, line)
++        if beyond_hold is None:
++            line = np.where(flow.drains, way, line)
++        else:
++            ridge = (height > _RIDGE_LEVEL) & allowed
++            line = np.where(flow.drains & (beyond_hold <= _RIDGES), way, ridge)
+     line = skeletonize(line)
+     open_, stands_on = _cut_before_the_vessels(key, line, fine, banks, walls, rule)
+     far_in = np.full(fine.shape, np.inf) if edge is None else edge.outside

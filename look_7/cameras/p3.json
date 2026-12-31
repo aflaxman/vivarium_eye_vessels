@@ -1,0 +1,110 @@
+{
+"display.black": 0.044,
+"display.white": 0.7,
+"slabs.superficial.gain": 1.0,
+"noise.0.offset": 0.114,
+"noise.0.scale": 0.02296925125430399,
+"removal_loss": 0.55,
+"removal_grey": 0.115,
+"noise.1.offset": 0.08053063744423652,
+"noise.1.scale": 0.015594050778617752,
+"noise.1.skew": 0.08,
+"noise.1.thin_power": 0.0,
+"noise.1.corr_fast_px": 0.7542792993790107,
+"noise.1.corr_slow_px": 0.5926011305367507,
+"slabs.deep.gain": 1.44,
+"speckle_below": 1.1574740570637347,
+"uneven": {
+"capillaries": [
+0.58,
+1.0
+],
+"venules": [
+0.58,
+1.0
+],
+"along_um": 180.851616973726,
+"patches": [
+0.754,
+600.0
+]
+},
+"removal_noise": [
+0,
+0
+],
+"removal_even": [
+0,
+0
+],
+"removal_wide": [
+0.11921394997611748,
+65.61327649483599
+],
+"removal_background": [
+0.76,
+20.186353441124812
+],
+"beam_fwhm_um": 18.83816915329003,
+"display.gamma": 1.0,
+"speckle_cv": 0.22,
+"speckle_corr": 0.7360407244462872,
+"display.local_background": [
+0.6986286986093662,
+21.3
+],
+"display.shoulder": 0.4,
+"display.row_offset_rule": "factor",
+"removal_power": 1.0,
+"removal_reach_um": 0,
+"removal_noise_near": [
+0,
+0
+],
+"smooth_px": 0.58,
+"smooth_across": 0.8,
+"flux": {
+"spread": 0.3382963890855759,
+"grain_um": 10.309352430000345,
+"looks": 0.8003920859751599,
+"power": 1.2,
+"skew": 0.8
+},
+"sharpness": {
+"share": 0.11678180119759105,
+"slow_rows": [
+0.062,
+550.0
+],
+"quick_rows": [
+0.12,
+15.0
+],
+"places": [
+0.13,
+300.0
+],
+"blur_um": [
+18.0,
+28.0
+]
+},
+"motion.seam_rate": 12.0,
+"motion.seam_um": [
+3.0,
+9.0
+],
+"motion.seam_again": 0.5,
+"gaps": {
+"looks": 0.488,
+"power": 1.84,
+"left": 0.4608648632184621,
+"soft": 0.642,
+"width_px": 0.81
+},
+"smooth_below": 1.111,
+"removal_rule": "picture",
+"noise.0.thin_power": 0.1,
+"removal_from": 0.0,
+"display.background_from": 0.07
+}

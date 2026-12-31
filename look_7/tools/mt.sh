@@ -1,0 +1,2 @@
+# mt.sh NAME ... : the rows of mean_table.py that say most
+cd SCRATCH; /opt/vml/bin/python -I tools_real/mean_table.py "$@" 2>/dev/null | grep "saved\|dark_width\|density_\|ends_per\|knots\|piece_mean\|piece_by\|loops\|along_rim\|turn_\|onward_60\|onward_100\|beside_60\|beside_100\|width \|width_p90\|wide_and\|power_0\|gather_over\|point8_\|sectors8_250\|agree_\|strength_fall\|bright_rim\|hole_p95" | cut -c1-220

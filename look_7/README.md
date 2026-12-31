@@ -6,3 +6,5 @@
 - `cameras/`, `layouts/`: the numbers of the versions. `tools/`: programs that draw and measure.
 
 No picture of a real scan, nothing traced or averaged from one, and no numbers of single scans are here.
+- `real3d/`: programs that hold the scan in depth against one real raw volume (doi:10.6084/m9.figshare.30334420.v1, not included): the fine vessels (`weave.py`), the shadows below wide vessels and the movement of rows (`shade.py`, `path.py`, `under2.py`), and the third 3D training test with its plan (`make.py`, `make2.py`, `net.py`, `read.py`, `read2.py`). Paths say SCRATCH where the working directory stood. No weights, no scans.
+

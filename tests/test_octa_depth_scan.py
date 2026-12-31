@@ -48,8 +48,9 @@ def test_what_is_expected_under_a_vessel_is_the_stated_rule() -> None:
     arrays = planted((8, 6))
     p = depth_scan.PARAMS
     power, copy = depth_scan.expected(arrays, grid(), np.full(ROWS, 1.0), SHARP)
-    still = p["floor"] + p["leak"] * 2 * tissue_by_hand()
-    np.testing.assert_allclose(power[:, 5, 10], still, rtol=1e-5)
+    moved = p["leak"] * 2 * tissue_by_hand()
+    np.testing.assert_allclose(power[:, 5, 10], p["floor"] + moved, rtol=1e-5)
+    still = p["floor"] + moved * np.exp(-30.0 / p["shadow_um"])
     assert not copy[:, 5, 10].any()
     for cell in range(14, CELLS):
         near = sum(5.0 * np.exp(-5.0 * (cell - k) / p["near_reach_um"]) for k in range(8, 14))
@@ -59,7 +60,8 @@ def test_what_is_expected_under_a_vessel_is_the_stated_rule() -> None:
         assert copy[cell, 5, 30] == pytest.approx(expected, rel=1e-4)
         assert power[cell, 5, 30] == pytest.approx(still[cell] + expected, rel=1e-4)
     inside = p["capillary"] + p["wide"] * (1 - np.exp(-((30.0 / p["wide_um"]) ** 2)))
-    assert power[10, 5, 30] == pytest.approx(still[10] + inside, rel=1e-4)
+    lit = np.exp(-10.0 / p["shadow_um"]) * (moved[10] + inside)
+    assert power[10, 5, 30] == pytest.approx(p["floor"] + lit, rel=1e-4)
     assert not copy[:8, 5, 30].any()
 
 
@@ -80,6 +82,20 @@ def test_a_wide_vessel_is_brighter_and_leaves_more_below() -> None:
     )
     assert thick[0][:, 5, 30].max() > 1.5 * thin[0][:, 5, 30].max()
     assert (thick[1][20:, 5, 30] > 2 * thin[1][20:, 5, 30]).all()
+
+
+def test_a_capillary_under_a_wide_vessel_lies_in_its_shadow() -> None:
+    """Its light is the light above it times exp(-lumen / shadow_um); 0 is no shadow."""
+    bare = {**SHARP, "near": 0, "far": 0, "leak": 0, "floor": 0}
+    alone, under = (
+        depth_scan.expected(planted(*v), grid(), np.ones(ROWS), bare)[0][30, 5, 30]
+        for v in (((30, 1),), ((8, 6), (30, 1)))
+    )
+    assert under / alone == pytest.approx(np.exp(-30.0 / 33.0), rel=1e-4)
+    none = depth_scan.expected(
+        planted((8, 6), (30, 1)), grid(), np.ones(ROWS), {**bare, "shadow_um": 0}
+    )[0]
+    assert none[30, 5, 30] == pytest.approx(alone, rel=1e-4)
 
 
 def test_a_beam_moves_no_flow_and_takes_none() -> None:

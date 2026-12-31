@@ -5,7 +5,7 @@
 
    - **What it gives.** Of every network of a directory a noisy volume with a label
      for every voxel, on the grid of the truth in depth: a grain, the stripes of a
-     moving eye and the false copies that a vessel throws on the tissue under it
+     moving eye, the shadow and the false copies that a vessel throws on the tissue under it
      (``docs/model.md``, 13.13). Its numbers follow one healthy fovea, read as a raw
      volume of a research system (doi:10.6084/m9.figshare.30334420.v1); nothing was
      kept back to test it
@@ -523,7 +523,7 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 6506 tests, 2711 of them of the instrument and its measures.
+   - **Tests and documents.** 6507 tests, 2712 of them of the instrument and its measures.
      ``tests/test_retina_side_trees.py`` is written anew, ``tests/test_retina_lines.py``,
      ``tests/test_retina_crowns.py``, ``tests/test_retina_downhill.py``,
      ``tests/test_octa_forms.py`` and ``tests/test_octa_uneven.py`` are new, and the pin of the

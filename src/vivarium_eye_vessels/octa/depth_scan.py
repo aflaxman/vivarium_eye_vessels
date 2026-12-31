@@ -16,29 +16,33 @@ drawn, voxel by voxel, so the arrays of the truth are its labels.
 from the inner limiting membrane to the ellipsoid zone, and o the share of the voxel that
 is lumen, the expected power is
 
-    floor + leak x 2 I x stripe + lumen + copy
+    floor + s x (leak x 2 I x stripe + lumen) + copy
 
+- ``s`` is the light that a vessel leaves to what lies under it, exp(-H / ``shadow_um``)
+  with H the um of lumen anywhere above: a shadow.
 - ``stripe`` is one number for every row, log-normal with a mean of 1 (``stripe_sd``): the
   eye moves between the looks of a row, and still tissue then seems to move.
 - ``lumen`` is o x (``capillary`` + ``wide`` x (1 - exp(-(h / ``wide_um``)^2))) under the
   beam, with h the um of lumen about the voxel along its A-scan: a wide vessel is brighter.
 - ``copy`` is (1 - o) x 2 I x c. A copy is moving light on still tissue, so it is as bright
   as the tissue on which it falls and dark where that is dark. c adds two terms: ``far`` x
-  (1 - exp(-H / ``far_um``)), H the um of lumen anywhere above, and ``near`` x (1 -
-  exp(-(n / ``near_um``)^1.5)), n the um of lumen above, each um counted less with its
-  distance, by exp(-distance / ``near_reach_um``).
+  (1 - exp(-H / ``far_um``)) and ``near`` x (1 - exp(-(n / ``near_um``)^1.5)), n the um of
+  lumen above, each um counted less with its distance, by exp(-distance /
+  ``near_reach_um``). It was read where it falls, so the shadow is in it.
 
 The expected power is multiplied by a speckle with a mean of 1 that is alike over about a
 beam, and smoothed as a scan is.
 
 **What the numbers rest on.** One healthy fovea, read as a raw volume of a research system
 at 1040 nm (Jie et al. 2026, doi:10.6084/m9.figshare.30334420.v1). ``TISSUE``, ``leak`` and
-the two terms of a copy were read on it; the brightness of the lumens, the stripes and the
+the two terms of a copy were read on it, and the shadow: under the vessels of the upper beds
+that are the widest two, the next three and the next five in a hundred A-scans the
+reflectance about the ellipsoid zone is .43, .56 and .71 of that beside them. The brightness of the lumens, the stripes and the
 grain were set by hand until a simulated field gave about its numbers. It is one eye and one
 device, no part of it was kept back, and no clinical device writes such a volume: it is a
 start value for work on depth and no validated instrument. A scan has no blinks, no
-displaced rows, no bulk motion along depth and no loss of light under a wide vessel, and
-between the ellipsoid zone and the lower end of the volume the tissue stays as it is there.
+displaced rows and no bulk motion along depth, which in that eye moves the surface with all
+that lies under it and is gone where depth is counted from the surface; and between the ellipsoid zone and the lower end of the volume the tissue stays as it is there.
 
 Lengths are um. The module loads no Vivarium and no growth engine.
 
@@ -79,7 +83,7 @@ PARAMS: dict[str, float] = dict(
     # and what a wide vessel has more, by the um of lumen over which it comes to have it
     floor=2.9,
     capillary=95.0,
-    wide=150.0,
+    wide=230.0,
     wide_um=20.0,
     # the share of the still tissue that seems to move, and the standard deviation of the
     # logarithm of that from row to row
@@ -91,6 +95,8 @@ PARAMS: dict[str, float] = dict(
     near=1.5,
     near_um=18.0,
     near_reach_um=60.0,
+    # um of lumen above by which the light that comes back falls to 1/e, its shadow; 0 for none
+    shadow_um=33.0,
     # um: full width of the beam at half its height, and of a resolution cell in depth
     beam_um=7.7,
     axial_um=3.5,
@@ -198,13 +204,18 @@ def expected(
         about = uniform_filter1d(lumen, along, axis=0, mode="constant") * along * step_um
         blood = p["capillary"] + p["wide"] * (1.0 - np.exp(-((about / p["wide_um"]) ** 2)))
         in_depth = p["axial_um"] / _FWHM / step_um
-        flow = gaussian_filter(lumen * blood, (in_depth, *across[1:]))
         over = np.cumsum(lumen, axis=0) - lumen
+        light = np.ones(1, np.float32)
+        if p["shadow_um"] > 0:
+            light = np.exp(-over * step_um / p["shadow_um"]).astype(np.float32)
+        flow = gaussian_filter(lumen * blood * light, (in_depth, *across[1:]))
         fading = float(np.exp(-step_um / p["near_reach_um"]))
         close = lfilter([0.0, fading], [1.0, -fading], lumen, axis=0)
         weight = p["far"] * (1.0 - np.exp(-over * step_um / p["far_um"]))
         weight += p["near"] * (1.0 - np.exp(-((close * step_um / p["near_um"]) ** 1.5)))
         copy = (1.0 - lumen) * gaussian_filter(weight.astype(np.float32), across) * tissue
+        if light.size > 1:
+            tissue = tissue * gaussian_filter(light, across)
     still = p["floor"] + p["leak"] * tissue * np.asarray(stripes, np.float32)[None, :, None]
     return (still + flow + copy).astype(np.float32), copy.astype(np.float32)
 

@@ -1617,9 +1617,9 @@ in a process of its own.
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes. The
-test suite (6,506 tests) takes about an hour, run as the three processes that the README names, one
+test suite (6,507 tests) takes about an hour, run as the three processes that the README names, one
 after the other on four cores that other jobs share. In one run on 30 December the first, of the
-2,711 tests of the OCTA instrument and its measures, took 27 minutes, six of them for the test that
+2,712 tests of the OCTA instrument and its measures, took 27 minutes, six of them for the test that
 writes the scene of a grown eye at the largest pattern of a data set (13.11), the second, of the
 449 of the rest of the validation, 6 minutes, and the third, of the 3,346 others, 30 minutes. The
 third ran beside the first. No data was cached in that run, and 143 tests were skipped; with the
@@ -9637,12 +9637,15 @@ The pictures of the instrument are en face, and the truth in depth has no noise.
 volume, voxel by voxel, so that the truth is its label. A voxel holds the power of what moves in it
 over the power of the noise. What is expected there is
 
-    floor + leak x 2 I x stripe + lumen + copy
+    floor + s x (leak x 2 I x stripe + lumen) + copy
 
 with I the reflectance of still tissue by its share of the way from the inner limiting membrane to
 the ellipsoid zone. `stripe` is a number of the row, because still tissue seems to move where the
 eye does. `lumen` is the share of the voxel that is lumen times a brightness that grows with the
-calibre of the vessel. `copy` is the false copy that a vessel throws on what lies under it: it is as
+calibre of the vessel. `s` is the shadow of what lies above, exp(-H / 33 um) with H the um of lumen
+there: in the real eye still tissue at the ellipsoid zone gives .43 of its light under the widest
+vessels, and one length gave that and the .56 and .71 under two classes of narrower ones, to 22 to
+40 um in four eyes of the model. `copy` is the false copy that a vessel throws on what lies under it: it is as
 bright as the tissue on which it falls, and it has a term that lasts to the end of the A-scan and
 one that fades over 60 um. The sum is multiplied by a speckle and smoothed. The docstring of the
 module has the rule with its numbers.
@@ -9664,7 +9667,8 @@ superficial slab made with its layers were called real less often
 
 **What is known not to be right.** The numbers follow one healthy fovea on one research system,
 some read and some set by hand, and nothing was kept back to test them. A scan has no blink, no
-displaced row, no motion along depth and no shadow under a wide vessel. The fine vessels lie nearer
+displaced row and no motion along depth. In the real eye the surface moves by 1.7 um from row to row
+(median) and smoothly; depth is counted from it here, and then this is not seen. The fine vessels lie nearer
 to each other than in the real eye, and those of the deepest bed stand out more. In the fields of
 three eyes (532, 536 and 540) the numbers of `IN_DEPTH` leave less capillary length inside the
 lumens of drawn vessels (0.01, 0.13 and 0.24 mm a field, against 0.68, 0.84 and 0.52 as shipped)

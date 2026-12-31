@@ -9,7 +9,7 @@ def one(e):
     if os.path.exists(f): return
     try:
         s=plexus.run(e); n=network.vessel_network(s,e); fx,fy=np.clip(.12*np.random.default_rng([13,e]).normal(size=2),-.3,.3)
-        L=wiring.eye_layers(s,n,IN_DEPTH['layers'],{'side_trees':1})
+        L=wiring.eye_layers(s,IN_DEPTH['layers'],{'side_trees':1})
         with np.errstate(all='ignore'): r=C.network(s,n,(float(fx),float(fy)),3.0,{'side_trees':1,**IN_DEPTH['capillaries'],**json.loads(sys.argv[3])},layers=L)
         pickle.dump(tuple(r),open(f+'.t','wb')); os.replace(f+'.t',f); print(e,len(r[1]),round(time.time()-t),flush=True)
     except Exception as x: print(e,'FAILED',repr(x)[:500],flush=True)

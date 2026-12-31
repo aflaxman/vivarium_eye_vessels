@@ -246,7 +246,7 @@ def test_the_truth_in_depth_adds_no_requirement_no_script_and_no_data_file() -> 
         for script, entry in SETUP["CONSOLE_SCRIPTS"].items()
         if entry.startswith("vivarium_eye_vessels.octa.")
     ]
-    assert of_the_instrument == ["octa_dataset"]
+    assert of_the_instrument == ["octa_dataset", "octa_depth_scan"]
     assert data_files("octa") == [SOURCE / NOTICE_FILE]
 
 
@@ -254,6 +254,7 @@ def test_the_truth_in_depth_adds_no_requirement_no_script_and_no_data_file() -> 
 # writes when it is not told where: stated here a second time.
 THE_COMMANDS = (
     "octa_dataset",
+    "octa_depth_scan",
     "vessel_dataset",
     "vnv_blind_panel",
     "vnv_capillary_report",

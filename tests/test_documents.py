@@ -579,6 +579,7 @@ COUNTED_IN_THE_VALIDATION = {
         "octa_labels",
         "octa_tubes",
         "octa_truth",
+        "octa_depth_scan",
         "octa_dataset",
         "octa_package",
         "vnv_octa_measures",

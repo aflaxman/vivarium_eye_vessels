@@ -321,6 +321,15 @@ that retina. The package has no Vivarium dependency.
   among them, ``digest`` the SHA-256 of the arrays of a file, and ``VOLUMES`` describes
   every array of the three files. The command that writes data sets writes all three for
   every data set of networks of the exchange format.
+- :mod:`~vivarium_eye_vessels.octa.depth_scan` draws a noisy scan in depth from the arrays
+  of a truth volume, on the same grid: the moving power over the noise of every voxel, with
+  a grain, the stripes of a moving eye and the false copies that a vessel throws on the
+  tissue under it (``scan(arrays, layer_grid, seed)``; ``expected`` gives the same without
+  the grain). Its numbers follow one real eye, a healthy fovea read as a raw volume of a
+  research system, and no part of that was kept back: a start value for work on depth, no
+  validated instrument. It shares no number with the presets. ``IN_DEPTH`` holds the
+  numbers of an eye whose vessels lie nearer to the depths of that volume, and the command
+  ``octa_depth_scan`` writes such scans with their labels.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
   set, with the truth in depth of every scene, and is the command ``octa_dataset``.
   ``write_dataset(out, eyes, presets, fields, ...)`` builds one scene for every eye,

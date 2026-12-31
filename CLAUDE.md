@@ -20,15 +20,15 @@ The model that the package held before is in the git history (last complete at 0
 ### Tests
 ```bash
 pip install -e ".[dev]"  # the package in place, with pytest, black and isort
-pytest  # all tests (6486): about an hour on four shared cores
+pytest  # all tests (6506): about an hour on four shared cores
 pytest tests/test_retina_engine.py  # one file
-pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2693): 40 minutes
+pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2711): 40 minutes
 ```
-- In one process the suite takes 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3344 tests). `tests/test_documents.py` collects the three as they stand here.
+- In one process the suite takes 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3346 tests). `tests/test_documents.py` collects the three as they stand here.
 - After a change run the file of the module (`tests/test_<package>_<module>.py`), the seams (`tests/test_retina_bed_modules.py`, `tests/test_octa_package.py`) and `tests/test_documents.py`; before it is handed on, all.
-- No test downloads anything, opens a window or writes into the data directory (`~/.cache/vivarium_eye_vessels`, or `VEV_DATA_DIR`). About 140 tests need data that is not distributed (the HRF masks, the networks of `octa_gate/` and `capillary_networks/`, the reference of the beds in `capillary_reference/`) and are skipped without it; those that run the prototype also need `networkx`, which the package does not require. The build runs the suite with an empty data directory.
-- Vivarium sets numpy to raise for the whole process when it is imported, underflow included, and pytest imports every test file first. Code that means 0 or NaN there wraps that arithmetic in `np.errstate`. The test files of the instrument, the side trees, the crowns, the ways and the lines set numpy to raise for themselves (`numpy_raises`); another file that passes alone can fail in a run of all.
-- No test may fail for want of AVX-512 or for another numpy. A pin holds what does not hang on the numerical environment, counts with a tolerance, or asks for bytes only where numbers are computed as where it was made (`docs/model.md`, 12.13).
+- No test downloads anything, opens a window or writes into the data directory (`~/.cache/vivarium_eye_vessels`, or `VEV_DATA_DIR`). About 140 tests need data that is not distributed (the HRF masks, the networks of `octa_gate/` and `capillary_networks/`, the reference of the beds in `capillary_reference/`) and are skipped without it; those that run the prototype also need `networkx`, which the package does not require.
+- Vivarium sets numpy to raise for the whole process when it is imported, underflow included, and pytest imports every test file first. Code that means 0 or NaN there wraps that arithmetic in `np.errstate`. Some test files set it for themselves (`numpy_raises`); another that passes alone can fail in a run of all.
+- No test may fail for another processor or numpy. A pin holds what does not hang on the numerical environment, counts with a tolerance, or asks for bytes only where numbers are computed as where it was made (`docs/model.md`, 12.13).
 - What test files share lies in `tests/conftest.py` (the grown eyes of the seeds 11 and 12 and the fields of 12, for the session), `tests/octa_helpers.py`, `tests/octa_presets_noncommercial.py` and `tests/reference/`. No test file of the instrument imports another. A test of memory runs its subject in a process of its own (`conftest.PEAK_OF_A_PROCESS`). Of two tests of one name in a file pytest runs the second only.
 
 ### Format, run, write, measure
@@ -40,6 +40,7 @@ vessel_dataset OUT --seeds 2001-2012  # eyes as graphs and as masks in four fiel
 octa_dataset OUT --eyes 0-9  # grows the eyes, with side trees; scans of 3 mm at the fovea, plex_3mm_export
 octa_dataset OUT --eyes 0-99 --presets plex_3mm,plex_6mm --fields fovea,disc --networks DIR   # networks that are given
 octa_dataset OUT --finish  # the closing step alone
+octa_depth_scan NETWORKS OUT  # noisy volumes with voxel labels
 
 vnv_report [MODEL_SPEC]  # scorecard and image statistics of eight seeds -> vnv_report/
 vnv_contact_sheet [MODEL_SPEC]  # and vnv_growth_gif: the figures of docs/vnv/, which they overwrite
@@ -88,6 +89,7 @@ Seventeen build the beds of a field. They stand on each other in this order, and
 - `scene.py`: all of a picture that no single scan changes; `uneven.py`: how bright each small vessel is; `randomise.py`: the settings of a scan, their draws, the streams of the instrument.
 - `motion.py`, `compose.py`, `acquire.py`: one scan: what the eye moved, what lies beside the flow of a slab, and the chain from the depth cells to the exported picture.
 - `labels.py`: the labels of a shot; `tubes.py` and `truth.py`: the truth in depth of a scene.
+- `depth_scan.py`: `octa_depth_scan`: a noisy volume of a truth, after one real eye (13.13).
 - `dataset.py`: `octa_dataset`. It alone loads the growth engine and the beds, by their names, where it grows eyes.
 
 **`vnv/`, the validation**: `simulation.py` (a specification run without a window), `observation.py` (an eye drawn as an expert labels a photograph), `anatomy.py` and `structure.py` (the two scorecards), `report.py`, `panel.py`, `contact_sheet.py`, `animate.py` (their commands), `reference_data.py` (downloads and caches HRF), `capillary_anatomy.py` and `capillary_report.py` (the beds), `octa_measures.py` and `octa_continuity.py` (an OCTA picture; they take arrays, open no file and read nothing of `octa/`). `data/` holds measurements of the 15 real eyes. The instrument loads nothing of `vnv/`.

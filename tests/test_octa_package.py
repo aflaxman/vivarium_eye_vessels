@@ -222,6 +222,8 @@ OF_A_PICTURE = (
 # the rule that draws a piece of vessel as a tube in space, and the truth in depth of a
 # scene, which is drawn by that rule.
 OF_THE_LABELS = ("labels", "tubes", "truth")
+# The module that draws a noisy scan in depth from a truth volume.
+OF_A_VOLUME = ("depth_scan",)
 # The module that writes pictures and labels as a data set.
 OF_A_DATA_SET = ("dataset",)
 # What each of them gives to others: the names that it defines without an underscore
@@ -414,6 +416,19 @@ PUBLIC = {
         "lines_inside",
         "check_tubes",
         "shares",
+    ),
+    "depth_scan": (
+        "MOST_A_SCANS",
+        "TISSUE",
+        "PARAMS",
+        "IN_DEPTH",
+        "parameters",
+        "expected",
+        "scan",
+        "ARRAYS",
+        "README",
+        "arrays_of_a_file",
+        "main",
     ),
     "truth": (
         "FIRST_CELL",
@@ -624,7 +639,9 @@ def test_the_names_that_a_module_gives_to_others_are_those_of_a_list() -> None:
     randomiser's, which must not load the scene, and the acquisition takes them from
     there."""
     directory = Path(octa.__file__).parent
-    assert sorted(PUBLIC) == sorted((*OF_A_PICTURE, *OF_THE_LABELS, *OF_A_DATA_SET))
+    assert sorted(PUBLIC) == sorted(
+        (*OF_A_PICTURE, *OF_THE_LABELS, *OF_A_VOLUME, *OF_A_DATA_SET)
+    )
     for module in PUBLIC:
         found = defined_without_an_underscore(directory / f"{module}.py")
         assert found == list(PUBLIC[module]), (

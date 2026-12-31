@@ -859,12 +859,12 @@ with another number of values than its default has. Two lists may have another l
 specification: `dt`, which follows from the step size (section 7).
 
 The capillary beds of a field have parameters of their own in two more dictionaries:
-`layers.LAYER_PARAMS` (79 parameters of the layers of the retina and of where its beds lie,
+`layers.LAYER_PARAMS` (80 parameters of the layers of the retina and of where its beds lie,
 section 12.2) and `bed_params.PARAMS` (455 parameters of the beds, section 12.5, 288 of them of
 side trees, of crowns and of beds in lines). A specification sets them under
 `retinal_vasculature.layers` and `retinal_vasculature.capillaries`, and the same checks hold for
 them. The growth of the eye reads neither: they say how the network of a field is built and take
-effect only where one is built (section 7). A specification can thus set 702 parameters of the
+effect only where one is built (section 7). A specification can thus set 703 parameters of the
 model, and `geometry_interval`.
 
 The parameters of the eye that a user is most likely to change:
@@ -1617,11 +1617,11 @@ in a process of its own.
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes. The
-test suite (6,486 tests) takes about an hour, run as the three processes that the README names, one
+test suite (6,506 tests) takes about an hour, run as the three processes that the README names, one
 after the other on four cores that other jobs share. In one run on 30 December the first, of the
-2,693 tests of the OCTA instrument and its measures, took 27 minutes, six of them for the test that
+2,711 tests of the OCTA instrument and its measures, took 27 minutes, six of them for the test that
 writes the scene of a grown eye at the largest pattern of a data set (13.11), the second, of the
-449 of the rest of the validation, 6 minutes, and the third, of the 3,344 others, 30 minutes. The
+449 of the rest of the validation, 6 minutes, and the third, of the 3,346 others, 30 minutes. The
 third ran beside the first. No data was cached in that run, and 143 tests were skipped; with the
 data of every test cached the first of the three took 38 minutes in one run. Where the machine is
 less busy it is faster. What a scene, a scan, its labels and the truth in depth of a scene cost in
@@ -2301,18 +2301,26 @@ where the two cross. The ramp of 0.3 mm outside the rim of the disc (`large_from
 a rule of the package that the prototype did not have, which had a step at the rim; with
 `large_from_disc` 0 the depth of a drawn vessel is the prototype's at every place.
 
+These are rules of vessels under a thick nerve fibre layer. Near the fovea the layer is thin, and
+there the rule puts a wide vessel at .08 to .10 of the way from the inner limiting membrane to the
+ellipsoid zone. In the one real eye that was read in depth ([validation.md](validation.md), 7.13)
+such vessels lie at .15 to .30 of it, among the ganglion cells. `with_bed` (thin, thick), um of
+nerve fibre layer, puts them there: where the layer is no thicker than the first number a drawn
+vessel lies at the depth of the superficial bed, an artery a little above it and a vein below, and
+from the second on it lies as said above. It is (0, 0) by default, which changes nothing.
+
 **The direction of the nerve fibres** (`fibre_axis(x, y)`) is that of the field lines of a
 source at the disc and a sink far along the temporal raphe, at (-8, 0) mm, pushed round the
 fovea; nasal of the disc the fibres leave it radially. It is an axis, the same with pi
 added, and is given in radians from 0 to below pi.
 
-**Parameters.** `LAYER_PARAMS` has 79 parameters, 194 numbers in all, each with its unit, its
+**Parameters.** `LAYER_PARAMS` has 80 parameters, 196 numbers in all, each with its unit, its
 meaning and, where it was taken from a measurement, its source in a comment.
 `layers.parameters(params)` merges overrides and refuses a name that the model does not have, a
 value of another kind than its default (text, a switch, a list for a number, a number that is not
 finite), a list of another length, a fall whose distances from the fovea do not ascend
 (`svp_fall`, `dcp_fall`), a `zone_cap` that is not above 0, a `sheet_level` outside 0 to 1 and a
-`pit_oval` of more than 0.5 to either side. `outer` has two numbers, the outer
+`pit_oval` of more than 0.5 to either side, and a `with_bed` that descends or is below 0. `outer` has two numbers, the outer
 retina on the rim of the pit and far out; what it is at the centre of the pit is the first number
 of `outer_centre` and stands there alone. With `outer_reach` it sets the outer retina near the
 fovea, which no bed reads; "Another eye" above has a second setting of the two, with the eyes that
@@ -2361,7 +2369,7 @@ plain values of a description file.
   thicker than theirs by about as much ("Near the fovea" above, and item 13 of the
   capillary beds in section 10).
 
-The 92 tests of the module hold what follows from the model for any eye (boundaries in their
+The 93 tests of the module hold what follows from the model for any eye (boundaries in their
 order, the critical thickness on the contour, beds that end where the model says and nowhere
 else, depths between the borders named for them, a length that is the plateau times the
 fall times the power of the fill-in), the comparison with the measured table, the whole
@@ -3762,7 +3770,7 @@ of a measurer that is not among the source files, and cannot be made from the re
 through the three things that a build is given anyway: a layer model with the prototype's traits
 and noises, a plan with the prototype's draws, and the generator of the bed of the nerve fibre
 layer with the prototype's draws; with the parameters of the reference
-(`tests/reference/params.json`, 455, and `layer_params.json`, 79), every row drawn, no gap of a
+(`tests/reference/params.json`, 455, and `layer_params.json`, 80), every row drawn, no gap of a
 seed candidate held and no side trees (`stems` 0, `greatest_gap` 0, `side_trees` 0) among them, on
 eyes that the engine grew with its earlier numbers (4.2; `GROWTH_PARAMETERS` of
 `tests/reference/sources.py`), because the prototype built on those. Each of the three replaces
@@ -4778,6 +4786,7 @@ pictures are of fields as they are, sections 7.9 to 7.12 of [validation.md](vali
 | `octa/labels.py` | the labels of a shot, drawn from the network in the geometry that was acquired (13.7) | built; the five label rules are start values, none calibrated |
 | `octa/tubes.py` | the rule of the truth in depth: a piece of vessel as a tube in space, drawn into voxels in whole units (13.12) | built |
 | `octa/truth.py` | the truth in depth of a scene: what the network has in every voxel of a field, the crossings of arteries and veins, and beside it what the depth cells of the instrument hold and what a scan could show (13.12) | built; measured once on eyes of the model, in eight scenes of the eyes 2001 to 2008 (13.7, 13.11, 13.12), and its other numbers are of stand-ins and of prototype networks |
+| `octa/depth_scan.py` | a noisy scan in depth of a truth volume, and the command `octa_depth_scan` (13.13) | built; its numbers follow one real eye and are not validated |
 | `octa/dataset.py` | scans with their labels as a data set, with the network and the truth in depth of every scene, and the command `octa_dataset` (13.8) | built; it renders the networks that it is given and, where it is given none, the eyes that it grows, with side trees unless it is told otherwise, and writes the truth in depth of both |
 | `vnv/octa_measures.py`, `vnv/octa_continuity.py` | the measures of such a picture, for real and rendered ones alike (validation.md, section 7) | built |
 
@@ -9615,11 +9624,47 @@ geometry; a count of vessels that run inside each other without their axes cross
 where neither is drawn, with the place of every fault, which no count gives; and measures of the
 truth that take less time, as one drawing that unites the chords by group would (13.11). Not
 built, and nothing of it is in a data set: a volume of signal, which would be of a scan and have
-folders of its own (`tubes.shares` already takes another depth step and the shifts of a scan, so
+folders of its own (13.13 has a first one, by a command of its own; `tubes.shares` already takes another depth step and the shifts of a scan, so
 that the truth on such a grid would be the same code; a test holds a step of 12.5 um); one truth
 for a scan of two volumes that read different places (a share can be averaged, a kind cannot;
 `truth.volume` draws one truth a volume); a speed in every voxel; a number for a whole drawn
 vessel; and the avascular zone as a volume. What a truth costs is in 13.11.
+
+### 13.13 A noisy scan in depth (`depth_scan.py`)
+
+The pictures of the instrument are en face, and the truth in depth has no noise.
+`depth_scan.scan(arrays, layer_grid, seed)` draws the volume between the two on the grid of a truth
+volume, voxel by voxel, so that the truth is its label. A voxel holds the power of what moves in it
+over the power of the noise. What is expected there is
+
+    floor + leak x 2 I x stripe + lumen + copy
+
+with I the reflectance of still tissue by its share of the way from the inner limiting membrane to
+the ellipsoid zone. `stripe` is a number of the row, because still tissue seems to move where the
+eye does. `lumen` is the share of the voxel that is lumen times a brightness that grows with the
+calibre of the vessel. `copy` is the false copy that a vessel throws on what lies under it: it is as
+bright as the tissue on which it falls, and it has a term that lasts to the end of the A-scan and
+one that fades over 60 um. The sum is multiplied by a speckle and smoothed. The docstring of the
+module has the rule with its numbers.
+
+`octa_depth_scan NETWORKS OUT` writes one compressed file for every network of a directory and
+every scan: `flow`, the share of it that is a false copy, the lumen, a hard label, kind, bed and
+grid. A field of 3 mm with 512 A-scans a side takes 7 s and 1.4 GB (one field, once).
+
+**An eye for work in depth.** `depth_scan.IN_DEPTH` holds five numbers of the layers and of the
+beds with which the vessels lie nearer to the depths of the real eye: `with_bed` (40, 80),
+`svp_level` with 0.45 for a thin and for a thick layer, `dcp_depth` (-1, 6), `middle_line_amount`
+0.7 and `middle_level_um` 7. `octa_dataset --params` takes them (`README.rst` has the file). They
+are not the default: pictures of the superficial slab made with them were called real less often
+([validation.md](validation.md), 7.13).
+
+**What is known not to be right.** The numbers follow one healthy fovea on one research system,
+some read and some set by hand, and nothing was kept back to test them. A scan has no blink, no
+displaced row, no motion along depth and no shadow under a wide vessel. Of the vessels, those of the
+deep bed are longer and more even than the ones of the real eye. In the fields of three eyes (532,
+536 and 540) the numbers of `IN_DEPTH` leave less capillary length inside the lumens of drawn
+vessels (0.01, 0.16 and 0.34 mm a field, against 0.68, 0.84 and 0.52) and about as many pairs of
+vessels through each other (156, 174 and 120, against 113, 122 and 124).
 
 ## 14. References
 

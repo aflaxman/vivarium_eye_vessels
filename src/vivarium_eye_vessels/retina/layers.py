@@ -420,6 +420,11 @@ LAYER_PARAMS: dict[str, Any] = dict(
     # um: centre of a thin artery and of a thin vein below the border of nerve fibre and
     # ganglion cell layer (negative: above it; Nesper 2018)
     boundary_offset=(-3.0, 8.0),
+    # um of nerve fibre layer: where the layer is no thicker than the first, a drawn vessel lies
+    # among the ganglion cells at the depth of the superficial bed, an artery a little above it
+    # and a vein below; from the second on it lies as the other numbers say. (0, 0): it does so
+    # everywhere
+    with_bed=(0.0, 0.0),
     # um: tissue between the inner limiting membrane and the wall of a vessel
     cover=6.0,
     # relative: a wide vessel sinks into the nerve fibre layer by this share of what the
@@ -488,7 +493,8 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     a list of another length than its default has. Four values are held to what they
     mean: the distances of ``svp_fall`` and ``dcp_fall`` ascend, ``zone_cap`` is above 0,
     ``sheet_level`` is a share from 0 to 1 and ``pit_oval`` makes the pit at the most three
-    times as wide as high, or as high as wide. Every value comes back as a number or as
+    times as wide as high, or as high as wide; and so are the two of ``with_bed``, which are
+    from 0 up and ascend. Every value comes back as a number or as
     a tuple of numbers, whatever kind of whole number, list or array it was given as.
     """
     if params is not None and not isinstance(params, Mapping):
@@ -530,6 +536,11 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
         raise ValueError(
             "Parameter 'sheet_level' of the layer model is a share from 0 to 1, like "
             f"{LAYER_PARAMS['sheet_level']}; got {merged['sheet_level']}."
+        )
+    if not 0.0 <= merged["with_bed"][0] <= merged["with_bed"][1]:
+        raise ValueError(
+            "Parameter 'with_bed' of the layer model is two thicknesses from 0 up, the "
+            f"second no less than the first; got {merged['with_bed']}."
         )
     if not abs(merged["pit_oval"]) <= _MOST_OVAL:
         raise ValueError(
@@ -1418,7 +1429,13 @@ class Layers:
             _ramp(2.0 * _PER_MM * radius, *p["large"]),
             1.0 - _ramp(outside_disc, 0.0, p["large_from_disc"]),
         )
-        return np.maximum(covered, (1.0 - rides) * at_border + rides * riding)
+        depth = (1.0 - rides) * at_border + rides * riding
+        thin, thick = p["with_bed"]
+        if thick > 0.0:
+            in_bed = 1.0 - _ramp(_PER_MM * nfl, thin, thick - thin)
+            level = self.bed_depth(1, x, y) + (at_border - nfl)
+            depth = depth + in_bed * (level - depth)
+        return np.maximum(covered, depth)
 
     def describe(self) -> dict[str, Any]:
         """What tells this model from every other, in the plain values that a

@@ -1879,6 +1879,33 @@ def test_a_bed_or_a_sheet_that_the_retina_does_not_have_is_refused(
             assert ask(bed, np.zeros((2, 3)), 0.0).shape == (2, 3)
 
 
+def test_a_drawn_vessel_can_lie_with_the_superficial_bed_where_the_layer_is_thin(
+    the_eye: layers.Layers,
+) -> None:
+    """With ``with_bed`` a vessel of any lumen lies at the depth of the superficial bed where
+    the nerve fibre layer is no thicker than the first number, an artery 3 um above it and a
+    vein 8 um below, and where it is as thick as the second nothing changes. By default, and
+    with (0, 0), nothing changes anywhere. Two numbers that descend are refused."""
+    x, y = np.linspace(-1.2, 3.8, 400), np.zeros(400)
+    moved = layers_of(SEED, {"with_bed": (20.0, 45.0)})
+    same = layers_of(SEED, {"with_bed": (0.0, 0.0)})
+    fibres = 1000.0 * the_eye._thickness(x, y)["nfl"]
+    thin, thick = fibres <= 20.0, fibres >= 45.0
+    assert thin.sum() > 40 and thick.sum() > 40
+    for radius in (0.004, 0.02):
+        for kind, off in ((ARTERY, -3.0), (VEIN, 8.0)):
+            before = the_eye.vessel_depth(x, y, radius, kind)
+            after = moved.vessel_depth(x, y, radius, kind)
+            assert np.array_equal(before, same.vessel_depth(x, y, radius, kind))
+            np.testing.assert_allclose(after[thick], before[thick], rtol=0, atol=1e-12)
+            level = moved.bed_depth(1, x, y) + off * UM
+            expected = np.maximum(level, radius + 6 * UM)
+            np.testing.assert_allclose(after[thin], expected[thin], rtol=0, atol=1e-12)
+    for wrong in ((80.0, 40.0), (-1.0, 40.0)):
+        with pytest.raises(ValueError, match="'with_bed'"):
+            layers.parameters({"with_bed": wrong})
+
+
 def test_a_radius_that_is_no_radius_of_a_vessel_is_refused(the_eye: layers.Layers) -> None:
     """A lumen given in um would come back as a depth of millimetres. The widest radius
     is the one that the files of a network take."""

@@ -42,6 +42,7 @@ EXTRA_REQUIREMENTS = {
 CONSOLE_SCRIPTS = {
     "vessel_dataset": "vivarium_eye_vessels.retina.dataset:main",
     "octa_dataset": "vivarium_eye_vessels.octa.dataset:main",
+    "octa_depth_scan": "vivarium_eye_vessels.octa.depth_scan:main",
     "vnv_growth_gif": "vivarium_eye_vessels.vnv.animate:main",
     "vnv_contact_sheet": "vivarium_eye_vessels.vnv.contact_sheet:main",
     "vnv_report": "vivarium_eye_vessels.vnv.report:main",

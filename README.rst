@@ -201,7 +201,7 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
 - **Calibers and courses of the vessels**: the section ``retinal_vasculature.geometry``, with 42
   parameters, for example ``twig`` (flow and lumen diameter of the thinnest vessel that a fundus
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
-- **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (79 parameters of
+- **The capillary beds of a field**: the sections ``retinal_vasculature.layers`` (80 parameters of
   the layers of the retina and of where its capillary beds lie) and
   ``retinal_vasculature.capillaries`` (455 parameters of the beds: how they grow, where they meet
   the arterioles and venules, what a field draws of the node table, and the side trees, the crowns
@@ -422,6 +422,8 @@ in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
   vessel in a layer in which it does not belong) the truth shows it and counts it, and mends
   nothing. Beside it, and never called truth, are what the depth cells of the instrument
   hold and what one scan could show.
+- ``octa.depth_scan`` and the command ``octa_depth_scan``: a noisy scan in depth of a truth
+  volume, with a label for every voxel. Its noise and its false copies follow one real eye.
 - ``octa.dataset`` and the command ``octa_dataset``: scans with their labels as a data set,
   with the network and the truth in depth of every scene, of eyes that the command grows or
   from networks that it is given.
@@ -476,6 +478,28 @@ networks in the exchange format of the package (``vivarium_eye_vessels.retina.in
 instead, one for every eye and field of view::
 
   (vivarium_eye_vessels) :~$ octa_dataset scans_of_networks --eyes 0-9 --presets angiovue_3mm,plex_3mm --fields fovea --networks networks
+
+**Scans in depth.** ``octa_depth_scan`` draws of every network of a data set the noisy volume that
+a research system would give, with the vessel, its kind and its bed in every voxel. In the file
+``in_depth.yaml`` are the numbers of an eye whose vessels lie nearer to the depths of the one real
+eye that was read so::
+
+  layers:
+    with_bed: [40.0, 80.0]
+    svp_level: [0.45, 0.45, 15.0, 25.0, 0.18, 0.1, 1.05]
+    dcp_depth: [-1.0, 6.0]
+  capillaries:
+    middle_line_amount: 0.7
+    middle_level_um: 7.0
+
+::
+
+  (vivarium_eye_vessels) :~$ octa_dataset scans --eyes 0-9 --params in_depth.yaml
+  (vivarium_eye_vessels) :~$ octa_depth_scan scans/networks volumes --scans 2
+
+That is one healthy fovea on one device, and nothing was kept back to test the scan: a start for
+work on methods in depth, not a validated instrument (``docs/model.md``, 13.13;
+``docs/validation.md``, 7.13).
 
 For every scan a data set holds the picture of every slab, one file with all labels, what the
 scan could show in depth (``shown/``) and a row of a table. For every scene (an eye, a field and
@@ -708,7 +732,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 6486 tests
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 6506 tests
 are skipped and the others pass. The 17 tests that need the HRF data are skipped until it is in the
 cache: 14 need the expert masks and labels, which any command that shows real masks fetches, and 3
 compare the analytic field of view with the dataset's own masks of the field, which no command

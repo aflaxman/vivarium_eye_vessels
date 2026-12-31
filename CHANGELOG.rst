@@ -1,5 +1,22 @@
 **Unreleased**
 
+ - **Scans in depth**: the command ``octa_depth_scan`` and the module
+   ``octa.depth_scan``
+
+   - **What it gives.** Of every network of a directory a noisy volume with a label
+     for every voxel, on the grid of the truth in depth: a grain, the stripes of a
+     moving eye and the false copies that a vessel throws on the tissue under it
+     (``docs/model.md``, 13.13). Its numbers follow one healthy fovea, read as a raw
+     volume of a research system (doi:10.6084/m9.figshare.30334420.v1); nothing was
+     kept back to test it
+   - **Where vessels lie.** In that eye the wide vessels near the fovea lie at .15
+     to .30 of the way from the inner limiting membrane to the ellipsoid zone, in
+     the model at .08 to .10. The layers have a new parameter, ``with_bed``, that
+     puts them there; it is (0, 0) by default, and no eye and no field changes.
+     ``depth_scan.IN_DEPTH`` holds it with four other numbers for work in depth.
+     They are not the default, because readers called superficial pictures made with
+     them real 14 times of 64, and 25 of 64 as shipped (``docs/validation.md``, 7.13)
+
  - **Every seed is another eye**: the vessels round the fovea sweep in from the
    side of the disc
 
@@ -501,7 +518,7 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 6486 tests, 2693 of them of the instrument and its measures.
+   - **Tests and documents.** 6506 tests, 2711 of them of the instrument and its measures.
      ``tests/test_retina_side_trees.py`` is written anew, ``tests/test_retina_lines.py``,
      ``tests/test_retina_crowns.py``, ``tests/test_retina_downhill.py``,
      ``tests/test_octa_forms.py`` and ``tests/test_octa_uneven.py`` are new, and the pin of the

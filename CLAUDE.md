@@ -20,9 +20,9 @@ The model that the package held before is in the git history (last complete at 0
 ### Tests
 ```bash
 pip install -e ".[dev]"  # the package in place, with pytest, black and isort
-pytest  # all tests (6507): about an hour on four shared cores
+pytest  # all tests (6508): about an hour on four shared cores
 pytest tests/test_retina_engine.py  # one file
-pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2712): 40 minutes
+pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2713): 40 minutes
 ```
 - In one process the suite takes 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3346 tests). `tests/test_documents.py` collects the three as they stand here.
 - After a change run the file of the module (`tests/test_<package>_<module>.py`), the seams (`tests/test_retina_bed_modules.py`, `tests/test_octa_package.py`) and `tests/test_documents.py`; before it is handed on, all.

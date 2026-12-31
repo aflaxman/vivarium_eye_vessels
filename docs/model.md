@@ -1617,9 +1617,9 @@ in a process of its own.
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes. The
-test suite (6,507 tests) takes about an hour, run as the three processes that the README names, one
+test suite (6,508 tests) takes about an hour, run as the three processes that the README names, one
 after the other on four cores that other jobs share. In one run on 30 December the first, of the
-2,712 tests of the OCTA instrument and its measures, took 27 minutes, six of them for the test that
+2,713 tests of the OCTA instrument and its measures, took 27 minutes, six of them for the test that
 writes the scene of a grown eye at the largest pattern of a data set (13.11), the second, of the
 449 of the rest of the validation, 6 minutes, and the third, of the 3,346 others, 30 minutes. The
 third ran beside the first. No data was cached in that run, and 143 tests were skipped; with the
@@ -9640,7 +9640,9 @@ over the power of the noise. What is expected there is
     floor + s x (leak x 2 I x stripe + lumen) + copy
 
 with I the reflectance of still tissue by its share of the way from the inner limiting membrane to
-the ellipsoid zone. `stripe` is a number of the row, because still tissue seems to move where the
+the ellipsoid zone (`TISSUE`), or by its um from that zone where this is brighter (`LINES`): a thin
+line 16 um above the zone and one 10 um below it, which is more than a hundred times as bright as the
+tissue above both. `stripe` is a number of the row, because still tissue seems to move where the
 eye does. `lumen` is the share of the voxel that is lumen times a brightness that grows with the
 calibre of the vessel. `s` is the shadow of what lies above, exp(-H / 33 um) with H the um of lumen
 there: in the real eye still tissue at the ellipsoid zone gives .43 of its light under the widest
@@ -9671,12 +9673,10 @@ displaced row and no motion along depth. In the real eye the surface moves by 1.
 (median) and smoothly; depth is counted from it here, and then this is not seen. The fine vessels lie nearer
 to each other than in the real eye, and those of the deepest bed stand out more; lines half as far
 apart again in the upper two beds closed about a quarter of that difference (three eyes, one scan
-each), so it does not rest on their number alone. The light of the photoreceptors is patchy in the
-real eye and even here. Small networks that were trained on such scans marked no more than 0.04 in a
-hundred voxels of the real eye from .70 to .90 of the way to the ellipsoid zone, under its widest
-vessels, but 8 to 11 from .95 on, and 5 to 8 beside those vessels (four networks, one eye). No vessel
-of the retina lies there: whoever uses such a network on a real volume leaves the last tenth of the
-way out. In the fields of
+each), so it does not rest on their number alone. Where a
+volume is cut off at the ellipsoid zone, its last sheet holds the edge of the bright line, which a
+network can take for vessels ([validation.md](validation.md), 7.13): cut it 5 um higher, or
+train on scans that hold that sheet. In the fields of
 three eyes (532, 536 and 540) the numbers of `IN_DEPTH` leave less capillary length inside the
 lumens of drawn vessels (0.01, 0.13 and 0.24 mm a field, against 0.68, 0.84 and 0.52 as shipped)
 and fewer pairs of vessels through each other (99, 102 and 108, against 113, 122 and 124).

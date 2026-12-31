@@ -420,6 +420,7 @@ PUBLIC = {
     "depth_scan": (
         "MOST_A_SCANS",
         "TISSUE",
+        "LINES",
         "PARAMS",
         "IN_DEPTH",
         "parameters",

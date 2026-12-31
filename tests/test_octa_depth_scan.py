@@ -38,8 +38,34 @@ def planted(*vessels: tuple[int, int]) -> dict[str, np.ndarray]:
 def tissue_by_hand() -> np.ndarray:
     """The reflectance at the middle of every cell of the planted volume."""
     zone = float(grid()["z_ez"].flat[0] - grid()["z_ilm"].flat[0]) * 1000.0
-    share = (np.arange(CELLS) * 5.0 + 2.5) / zone
-    return np.interp(share, (np.arange(20) + 0.5) / 20, depth_scan.TISSUE)
+    depth = np.arange(CELLS) * 5.0 + 2.5
+    share = np.minimum(depth / zone, 0.875)
+    tissue = np.interp(share, (np.arange(18) + 0.5) / 20, depth_scan.TISSUE)
+    lines = np.interp(depth - zone, np.arange(-26, 39, 2), depth_scan.LINES)
+    return np.where(depth - zone >= -26, np.maximum(tissue, lines), tissue)
+
+
+def test_two_thin_lines_lie_about_the_ellipsoid_zone() -> None:
+    """The tissue at 16 um above the zone and that at 10 um below it are the peaks of two
+    lines, the second more than a hundred times as bright as the tissue above both; the
+    zone moves them with it, and what lies 26 um above it knows nothing of them."""
+    zone = float(grid()["z_ez"].flat[0] - grid()["z_ilm"].flat[0]) * 1000.0
+    column = {
+        "lumen": np.zeros((700, 4, 4), np.uint16),
+        "origin_mm": np.array([0.0, 0.0, 0.0]),
+        "step_mm": np.array([0.0005, -0.006, 0.006]),
+    }
+    p = depth_scan.PARAMS
+    power, _ = depth_scan.expected(column, grid(), np.ones(4), SHARP)
+    tissue = (power[:, 0, 0] - p["floor"]) / (2 * p["leak"])
+    from_zone = np.arange(700) * 0.5 - zone
+    for low, high, peak, light in ((-26, -6, -16, 12.7), (0, 18, 10, 1708.4)):
+        inside = (from_zone >= low) & (from_zone <= high)
+        assert from_zone[inside][tissue[inside].argmax()] == pytest.approx(peak, abs=0.5)
+        assert tissue[inside].max() == pytest.approx(light, rel=0.05)
+    above = tissue[(from_zone > -40) & (from_zone < -26)]
+    assert above.max() < depth_scan.TISSUE[-1] * 1.3
+    assert tissue.max() > 100 * above.max()
 
 
 def test_what_is_expected_under_a_vessel_is_the_stated_rule() -> None:

@@ -21,6 +21,9 @@
      middle slab stand out as much as there (.41 to .43, was .32 to .33, there .42),
      those of the deepest wind a little more like it. They still lie too near to each
      other (58 to 62 um, there 64 to 66)
+   - **Bright lines.** The tissue has the two thin lines of that eye about the
+     ellipsoid zone, one more than a hundred times as bright as what lies above it.
+     Networks that were trained without them took its edge for vessels
 
  - **Every seed is another eye**: the vessels round the fovea sweep in from the
    side of the disc
@@ -523,7 +526,7 @@
      description, which names the parameters. The six presets that there
      were: their digests, pictures, maps and labels, not by a bit (the
      record of a shot has two entries more). The format versions
-   - **Tests and documents.** 6507 tests, 2712 of them of the instrument and its measures.
+   - **Tests and documents.** 6508 tests, 2713 of them of the instrument and its measures.
      ``tests/test_retina_side_trees.py`` is written anew, ``tests/test_retina_lines.py``,
      ``tests/test_retina_crowns.py``, ``tests/test_retina_downhill.py``,
      ``tests/test_octa_forms.py`` and ``tests/test_octa_uneven.py`` are new, and the pin of the

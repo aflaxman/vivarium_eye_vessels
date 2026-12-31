@@ -34,7 +34,8 @@ The expected power is multiplied by a speckle with a mean of 1 that is alike ove
 beam, and smoothed as a scan is.
 
 **What the numbers rest on.** One healthy fovea, read as a raw volume of a research system
-at 1040 nm (Jie et al. 2026, doi:10.6084/m9.figshare.30334420.v1). ``TISSUE``, ``leak`` and
+at 1040 nm (Jie et al. 2026, doi:10.6084/m9.figshare.30334420.v1). ``TISSUE``, ``LINES``, two
+thin bright lines about the ellipsoid zone, by their um from it, ``leak`` and
 the two terms of a copy were read on it, and the shadow: under the vessels of the upper beds
 that are the widest two, the next three and the next five in a hundred A-scans the
 reflectance about the ellipsoid zone is .43, .56 and .71 of that beside them. The brightness of the lumens, the stripes and the
@@ -42,7 +43,8 @@ grain were set by hand until a simulated field gave about its numbers. It is one
 device, no part of it was kept back, and no clinical device writes such a volume: it is a
 start value for work on depth and no validated instrument. A scan has no blinks, no
 displaced rows and no bulk motion along depth, which in that eye moves the surface with all
-that lies under it and is gone where depth is counted from the surface; and between the ellipsoid zone and the lower end of the volume the tissue stays as it is there.
+that lies under it and is gone where depth is counted from the surface. From 38 um below the
+ellipsoid zone on the tissue stays as it is there, and nothing flows in the choroid.
 
 Lengths are um. The module loads no Vivarium and no growth engine.
 
@@ -72,10 +74,19 @@ from vivarium_eye_vessels.retina import interchange
 MOST_A_SCANS = 512
 
 # the reflectance of still tissue over the noise, in twentieths of the way from the inner
-# limiting membrane to the ellipsoid zone
+# limiting membrane to the ellipsoid zone; the last two twentieths have the lines below
 TISSUE: tuple[float, ...] = (
     *(38.8, 64.5, 17.2, 12.0, 11.8, 12.8, 16.6, 17.7, 11.5, 6.2),
-    *(5.8, 8.7, 14.2, 9.7, 5.0, 4.0, 3.6, 3.1, 9.4, 11.0),
+    *(5.8, 8.7, 14.2, 9.7, 5.0, 4.0, 3.6, 3.1),
+)
+
+# the same by the um from the ellipsoid zone, every 2 um from -26 to 38: two thin lines, one of
+# them more than a hundred times as bright as the tissue above it. The larger of the two counts
+_LINES_FROM_UM, _LINES_STEP_UM = -26.0, 2.0
+LINES: tuple[float, ...] = (
+    *(2.7, 3.4, 4.7, 7.3, 10.7, 12.7, 12.0, 9.9, 8.1, 7.4, 7.9),
+    *(9.0, 10.6, 14.9, 32.5, 115.4, 438.0, 1106.4, 1708.4, 1690.0, 1101.1, 508.4),
+    *(197.0, 103.8, 87.2, 92.8, 116.1, 176.3, 311.3, 520.3, 750.4, 866.5, 803.5),
 )
 
 PARAMS: dict[str, float] = dict(
@@ -181,8 +192,11 @@ def _tissue(
     )
     zone_um = from_layer_grid(layer_grid).boundary("EZ", x[None, :], y[:, None])
     share = depth_um[:, None, None] / np.maximum(zone_um, 1.0)[None]
-    middles = (np.arange(len(TISSUE)) + 0.5) / len(TISSUE)
-    return np.where(share >= 0.0, np.interp(share, middles, TISSUE), 0.0).astype(np.float32)
+    tissue = np.interp(share, (np.arange(len(TISSUE)) + 0.5) / 20.0, TISSUE)
+    lines_um = _LINES_FROM_UM + _LINES_STEP_UM * np.arange(len(LINES))
+    from_zone_um = depth_um[:, None, None] - zone_um[None]
+    tissue = np.maximum(tissue, np.interp(from_zone_um, lines_um, LINES, left=0.0))
+    return np.where(share >= 0.0, tissue, 0.0).astype(np.float32)
 
 
 def expected(

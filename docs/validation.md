@@ -5208,6 +5208,27 @@ of two questions. What gave the deep scans away, as these readers name it: short
 bright beads along the vessels, and grain in the gaps; the saved ones have smooth vessels of an
 even width that can be followed farther.
 
+**A freer course of the deep vessels, tried and not taken.** On 1 January 2027 a last change of the
+deep bed was tried outside the package. Beyond the hold of a foot its lines still run towards the
+nearest branches of a crown, up to 0.9 mm away; in the trial they followed a field of directions
+of the tissue instead, and were wider and less wavy. By the measures it was nearer. At 230 to 310
+um about a gathering place the mean of cos 2a is 0.050 in the saved scans, 0.080 in the package
+and 0.049 in the trial (the eyes 507 to 514, which had been looked at). The readers saw no gain.
+Thirty-two new ones, AI vision models, saw twelve eyes that nobody had looked at (545 to 556), in
+the same way as the twelve above:
+
+| Deep slab, two scans an eye | Readers | The model, called real | Saved scans, called real |
+|---|---|---|---|
+| the package | 16 | 14 of 64 | 56 of 64 |
+| the trial | 16 | 11 of 64 | 57 of 64 |
+
+The rule set before the test asked for twelve more of 64, so nothing was taken. The package was
+read at 12 of 64 on the other twelve eyes, and 14 here. What readers name first is no longer the
+places where vessels gather, but beads and bright dots of 10 to 30 um. They are there: specks of
+one to three pixels are 151 a mm^2 in the saved scans, 202 in the package and 179 in the trial, in
+the median. A softer grain of the camera took them away, but the strongest ones with them, and
+took the superficial slab farther from its saved scans; it was not given to readers.
+
 **A web or small trees, asked again.** Eight other readers a slab marked how the finest vessels
 look to them, from 1, a spider's web, to 7, tiny arteries and veins, as in 7.9. Each saw twelve
 pictures, three of every kind, and was not told where they come from. Those of the model are all of

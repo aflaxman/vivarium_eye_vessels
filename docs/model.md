@@ -4783,7 +4783,7 @@ pictures are of fields as they are, sections 7.9 to 7.12 of [validation.md](vali
 | `octa/motion.py` | what the movement of the eye leaves in a scan, as a plan and its arrays (13.5) | built; the rates of a preset are start values |
 | `octa/compose.py` | the reflectance of a scan, static noise, the weight of a tail, what a slab loses to the removal of projections, the greys that it has beside its flow, and the rule by which a slab is composed (13.5) | built |
 | `octa/acquire.py` | one scan of a scene: the pictures of its slabs, and a record of what acted where (13.5) | the whole chain |
-| `octa/labels.py` | the labels of a shot, drawn from the network in the geometry that was acquired (13.7) | built; the five label rules are start values, none calibrated |
+| `octa/labels.py` | the labels of a shot, drawn from the network in the geometry that was acquired (13.7) | built; four of the five label rules are start values, none is calibrated |
 | `octa/tubes.py` | the rule of the truth in depth: a piece of vessel as a tube in space, drawn into voxels in whole units (13.12) | built |
 | `octa/truth.py` | the truth in depth of a scene: what the network has in every voxel of a field, the crossings of arteries and veins, and beside it what the depth cells of the instrument hold and what a scan could show (13.12) | built; measured once on eyes of the model, in eight scenes of the eyes 2001 to 2008 (13.7, 13.11, 13.12), and its other numbers are of stand-ins and of prototype networks |
 | `octa/depth_scan.py` | a noisy scan in depth of a truth volume, and the command `octa_depth_scan` (13.13) | built; its numbers follow one real eye and are not validated |
@@ -7165,10 +7165,12 @@ its projections `removal_background` and `removal_wide`.
 grader of a public label set marks less than a picture shows, by rules of their own: only the
 wider vessels, or lines one pixel wide, or the vessels of a ring about the zone. Calling this
 label "what a grader sees" would put a model of the instrument in the place of a model of a
-person. The labels that imitate a grader are the policies. Two scans of a scene with the same
-settings have the same labels, but for what the seed of a scan puts into its record: what moved
-in it, where the shadows of its floaters lie and, on a device that sets its white for every
-picture, that white.
+person. The labels that imitate a grader are the policies. A level in standard deviations, as that
+of `policy_all`, reads the mean and the spread of the picture, so the noise, the gaps and the
+backgrounds of a scan move that label at its edge; no other label reads them. But for that, two
+scans of a scene with the same settings have the same labels, but for what the seed of a scan puts
+into its record: what moved in it, where the shadows of its floaters lie and, on a device that sets
+its white for every picture, that white.
 
 It is of the picture before its display, and it runs through a dark stretch of a vessel as
 somebody who traces the vessel does. So some of its pixels are black in the exported picture:
@@ -7205,23 +7207,24 @@ from:
 
 | Policy | The label set whose graders it imitates | Slab | Rule | The numbers that are to be fitted |
 |---|---|---|---|---|
-| `policy_all` | the traced regions of Giarratano et al. (2020) | `superficial` | every vessel that is seen, as wide as it is expected to look | `expected_level` 0.7 |
+| `policy_all` | the traced regions of Giarratano et al. (2020) | `superficial` | every vessel that stands clearly above the mean of its picture, as wide as it is expected to look near its ridge | `level` 1.1 standard deviations, `expected_level` 0.91: chosen (below) |
 | `policy_large` | the large-vessel labels of OCTA-500 (Li et al. 2024) | `all` | arteries and veins from one lumen on, whether seen or not, as strokes whose width follows the lumen | the cut `lumen_um` 18.2 um and the stroke (18.89 um, 0.904), with a margin of 0.51 pixels |
 | `policy_thick` | the thick label of ROSE-1 (Ma et al. 2021) | `superficial` | whole arteries and veins from a lumen on that are seen, as wide as they are expected to look | `lumen_um` 9 um, `expected_level` 0.5 |
 | `policy_thin` | the thin label of ROSE-1 | `superficial` | lines one pixel wide along the whole vessels that stand clearly above the noise, and along those of the thick label | `level` 2.0 |
 | `policy_deep` | the labels of the deep pictures of ROSE-1 | `deep` | lines one pixel wide along the clear whole vessels of a ring about the avascular zone | `level` 1.5, `ring_um` 250 um |
 
-**No rule of a label is calibrated.** All five records carry the tag "start". None of their
-numbers has been fitted for this chain, and none has been used to train a method. The cut and
+**No rule of a label is calibrated.** Two numbers of `policy_all` were chosen so that it marks as
+much as its rater (below). The four other records carry the tag "start": none of their numbers has
+been fitted for this chain, and none has been used to train a method. The cut and
 the width curve of `policy_large` are those of a calibration that was made for the pictures of
 another renderer, and the rule is one that has to be calibrated again for every chain:
 `CALIBRATIONS` holds the calibrations that were run for pictures of this chain, and it is empty,
-which the README of every data set says of its large-vessel labels (13.8). Four of the numbers
+which the README of every data set says of its large-vessel labels (13.8). Three of the numbers
 rest on measurements over all pictures of their label sets, test parts included, and say so
-(`expected_level` of `policy_all`; `level` of `policy_thin`; `level` and `ring_um` of
-`policy_deep`): they stand as start values until they are measured again on the training parts
-alone ([validation.md](validation.md), section 1). How much the labels of the policies mark has
-not been held against the labels of the public sets.
+(`level` of `policy_thin`; `level` and `ring_um` of `policy_deep`): they stand as start values
+until they are measured again on the training parts alone
+([validation.md](validation.md), section 1). How much the labels of the other
+policies mark has not been held against the labels of the public sets.
 
 **Known limits of the labels.**
 
@@ -7265,10 +7268,15 @@ not been held against the labels of the public sets.
   0.41 to 0.43 of the pixels are black under the first of these presets and 0.27 under the second,
   and of the deep one 0.53 to 0.58 and 0.24 to 0.25. The row of every scan of a data set has the
   share of each slab.
-- *`policy_all` marks more than its graders.* Of the superficial pictures of 60 eyes under
-  `plex_3mm_export` it marks 73 in a hundred pixels; the rater of the 21 traced regions marks 43,
-  on another device. Whoever trains on it finds wider vessels than such a rater draws
-  ([validation.md](validation.md), section 7.14). Its numbers are start values and stay so for now.
+- *`policy_all` marks as much as one rater, under one preset.* Read at 304 pixels, the labels of
+  superficial pictures under `plex_3mm_export` cover 0.455 of the pixels, with 26.8 mm of line in
+  a mm2, 17.0 um wide, on the six eyes on which its two numbers were chosen, and 0.433, 25.9 and
+  16.8 on six others; the rater of the 21 traced regions has 0.434, 26.06 and 16.7, on another
+  device. That says how much is marked, not that the same vessels are. On three of the six others it
+  covers 0.38 to 0.43 under `plex_3mm`, 0.42 to 0.48 in thinner lines under `plex_3mm_matched`, and
+  less than half as much as the rater under the presets of 3 mm of the two other devices. With its
+  numbers of before, 0.7 and no level, it marked 0.71 to 0.73
+  ([validation.md](validation.md), section 7.14).
 - *What two rows both read is drawn on both.* Where the walk of a drift goes back, two rows read
   the same fine rows of the eye, up to three, and a line that lies there is on both, in the label
   as in the picture. In a picture with more pixels than A-scans the end of a vessel in such a
@@ -7288,13 +7296,14 @@ not been held against the labels of the public sets.
   eyes with side trees the share at the middle of a piece is 0.07 to 0.08 in the median, and
   among those within 20 degrees of the rows 0.10 to 0.11 at 4 to 5 um beside a row and 0.08 to
   0.09 on one.
-- *The gaps of a scan are in no label.* A label of a preset with `gaps` knows how much they take
-  of a vessel on average. Where a vessel shows a gap in one picture, the label goes on. And
-  where the gaps take so much of a vessel that its mean lies below the level, `visible_<slab>`
-  has nothing of it, though the vessel can stand above the level between its gaps: a vessel of 6
-  um under strong gaps (`looks` 1.6, `left` 0.2) on `plex_3mm` was not in the label and stood
-  above the level at 0.42 of the places along its axis in ten scans. There the label is not the
-  most that the scan can show, and its entry in the data dictionary says so.
+- *The gaps of a scan are in no label*, but for the level of `policy_all` (above). A label of a
+  preset with `gaps` knows how much they take of a vessel on average. Where a vessel shows a gap in
+  one picture, the label goes on. And where the gaps take so much of a vessel that its mean lies
+  below the level, `visible_<slab>` has nothing of it, though the vessel can stand above the level
+  between its gaps: a vessel of 6 um under strong gaps (`looks` 1.6, `left` 0.2) on `plex_3mm` was
+  not in the label and stood above the level at 0.42 of the places along its axis in ten scans.
+  There the label is not the most that the scan can show, and its entry in the data dictionary says
+  so.
 - *The share of a gap is counted a little otherwise than in the chain.* With a soft edge the mean
   of a gap is not quite the share of the places (0.0525 for a share of 0.05 and an edge of 0.6).
   The 3 x 3 A-scans of a label are those of the eye: beside a displaced B-scan the chain takes
@@ -7772,7 +7781,8 @@ says that they are off in the data set, or which preset has which of them on, wi
 Where one is on it says that what a label expects of a vessel is what the gaps leave of it in the
 mean of all scans, that no file holds where the gaps of a scan lie, and what that means for
 `visible_<slab>`; that a label lies where the A-scans of its scan read, under a drift as under every
-other displacement; and that no label follows the two backgrounds. Of a preset with an `uneven` it
+other displacement; and that no label follows the two backgrounds but by the level of
+`policy_all`. Of a preset with an `uneven` it
 says that every small vessel from the top of the deep slab down gives a share of its signal which is
 fixed in the tissue of the eye and says nothing of its blood, that a vessel which is too faint to
 stand above the noise is not in `visible_<slab>`, and that no file has the shares. Of one with a

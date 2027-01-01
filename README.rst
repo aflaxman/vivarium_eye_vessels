@@ -412,7 +412,7 @@ in ``vivarium_eye_vessels.octa`` and ``vivarium_eye_vessels.vnv``:
   of the vessels, their centre lines, the avascular zone, the most that the scan can show of a
   slab (``visible_<slab>``, which is more than a grader draws), a label by each of five rules
   that imitate the graders of public label sets (``POLICIES``: records of words and numbers,
-  all start values), and maps of where the scan left its marks.
+  start values but for two), and maps of where the scan left its marks.
 - ``octa.truth``, with ``octa.tubes``: the truth in depth of a scene. For every voxel of a
   field, one A-scan wide and 5 um deep, it says how much of the voxel is lumen and which vessel
   is the widest in it, with its kind, its bed and its calibre, and where the centre lines run.
@@ -678,7 +678,7 @@ Real data from several sources are used with this package, and their terms diffe
   OCTAGON or on UT-FSOCTA carry a notice of their own (`Licences`_). Numbers that were measured on
   a whole label set, its test part included, are marked as start values that are to be measured
   again on the training part: those of ``angiovue_3mm`` and of the presets that carry them, which
-  rest on all 39 scans of ROSE-1, nine of which are its test folder, and four numbers of the label
+  rest on all 39 scans of ROSE-1, nine of which are its test folder, and three numbers of the label
   rules. Until they are, a method that was trained on renderings of such a preset, or on such a
   label, has not left that test part unseen, and a result on it is not to be reported as if it had;
   the ``README.md`` of every data set names the numbers of its run of which this holds.

@@ -3138,7 +3138,9 @@ def test_the_measures_read_the_labels_of_a_policy() -> None:
         mask = found[name]
         assert mask.dtype == bool and mask.shape == shot_shape(device), name
         fractions[name] = om.label_measures(mask, um, lines=record.draw == "line")["fraction"]
-    assert fractions["policy_all"] > fractions["policy_thick"] > fractions["policy_thin"] > 0
+    # lines mark less than footprints, whichever vessels they are of
+    of_lines = fractions["policy_thin"]
+    assert min(fractions["policy_all"], fractions["policy_thick"]) > of_lines > 0
     assert fractions["policy_deep"] == 0.0
 
 

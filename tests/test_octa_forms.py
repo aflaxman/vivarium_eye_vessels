@@ -134,7 +134,7 @@ from vivarium_eye_vessels.octa.compose import (
     static_noise,
     zone_fields,
 )
-from vivarium_eye_vessels.octa.labels import Policy, labels
+from vivarium_eye_vessels.octa.labels import POLICIES, Policy, labels
 from vivarium_eye_vessels.octa.presets import (
     PRESETS,
     Gaps,
@@ -2818,13 +2818,18 @@ def test_the_labels_read_no_gap_of_a_scan_and_neither_of_the_two_backgrounds() -
     """Two scans with their gaps in other places have the same labels. And the labels
     follow no background that a display takes away: with the background of the held
     picture, and with a wide background beside it, every label is what it was, though the
-    pictures are others."""
+    pictures are others. A policy whose level is counted in standard deviations of the
+    picture is the exception: with its level in the unit of the noise it is none."""
     tables = little_eye()
     noisy = Acquisition(motion=0.0)
     with_them = small(gaps=MANY_GAPS)
     made = build_scene(*tables, FLAT, with_them)
     first, second = (acquire(made, seed, noisy) for seed in (1, 2))
-    of_first, of_second = labels(made, first), labels(made, second)
+    of_the_picture = [name for name, rule in POLICIES.items() if rule.level_unit == "sd"]
+    assert of_the_picture == ["policy_all"]
+    by_noise = dataclasses.replace(POLICIES["policy_all"], level_unit="noise")
+    asked = {**POLICIES, "policy_all": by_noise}
+    of_first, of_second = (labels(made, one, policies=asked) for one in (first, second))
     acted = ("replica_", "removed_flow_")
     for name, array in of_first.items():
         if not name.startswith(acted):
@@ -2835,7 +2840,7 @@ def test_the_labels_read_no_gap_of_a_scan_and_neither_of_the_two_backgrounds() -
         of_other = build_scene(*tables, FLAT, dataclasses.replace(with_them, display=display))
         shot = acquire(of_other, 1, noisy)
         assert not np.array_equal(shot.images["superficial"], first.images["superficial"])
-        for name, array in labels(of_other, shot).items():
+        for name, array in labels(of_other, shot, policies=asked).items():
             assert np.array_equal(array, of_first[name]), name
 
 

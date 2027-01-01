@@ -778,6 +778,8 @@ _BEDS_AND_TEST_PARTS = (
 # The policy whose cut is calibrated on pictures (labels.CALIBRATIONS); a calibration
 # is one for pictures whose pixel has its size to this many um, a nanometre.
 _CALIBRATED_POLICY = "policy_large"
+# The policy that marks as much as its rater, under one preset.
+_POLICY_OF_A_RATER = "policy_all"
 _SAME_PIXEL_UM = 1e-3
 # The places of a preset at which its superficial slab ends and at which its deep one
 # begins: one border, or two.
@@ -2165,7 +2167,8 @@ KNOWN_MISSES: tuple[str, ...] = (
     "A scan of low signal strength does not lose capillaries, as real scans do: a "
     "weaker signal lowers the noise alone.",
     "How much the labels of the policies mark has not been held against the labels of "
-    "the public data sets whose graders they follow.",
+    "the public data sets whose graders they follow, but for policy_all under "
+    "plex_3mm_export.",
     "No ophthalmologist and no trained grader has judged a picture of this instrument in "
     "a blind test. Judges that were AI vision models told pictures of two earlier forms of "
     "the chain from real ones at once; what such readers made of pictures of "
@@ -7121,7 +7124,8 @@ def _of_the_forms(closed: _Closed) -> list[str]:
                 "which the gaps take much can stand out between them in the picture where "
                 "`visible_<slab>` has nothing of it. A label lies where the A-scans of its "
                 "scan read, so it follows a drift as it follows every other displacement. "
-                "What the display takes away, the backgrounds among it, no label follows."
+                "What the display takes away, the backgrounds among it, no label follows, "
+                "but for the level of `policy_all`, which is counted on the picture."
             ),
             "",
         ]
@@ -7747,6 +7751,12 @@ def _of_the_labels(closed: _Closed) -> list[str]:
         text = f"`{policy}` (slab `{record['slab']}`, tag `{record['tag']}`): "
         if of_package and policy == _CALIBRATED_POLICY:
             text += "the record of the package."
+        elif of_package and policy == _POLICY_OF_A_RATER:
+            text += (
+                "the record of the package. Two of its numbers were chosen so that it "
+                "marks as much as a rater in pictures of `plex_3mm_export`; under other "
+                "presets it can mark much less."
+            )
         elif of_package:
             text += (
                 "the record of the package, whose numbers are start values, which no "

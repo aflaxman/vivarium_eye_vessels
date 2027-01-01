@@ -259,13 +259,12 @@ Four things follow for whoever fits a preset, calibrates a label or repeats a nu
   the training parts proper: the pictures 01 to 25 of the training folder of ROSE-1, the regions
   1 to 21, and the eyes 10301 to 10440 of OCTA-500, which are what the evidence of the five
   policies names for the statistics that a fit is to aim at; no other eye of OCTA-500 is to
-  shape a number. Four numbers do not keep to that yet, and their entries say so:
-  `expected_level` of `policy_all` was chosen against a statistic over all 55 regions, and
-  `level` of `policy_thin` and `level` and `ring_um` of `policy_deep` against statistics over
-  all 39 pictures of ROSE-1. They stand as start values until they are measured again on the
-  training parts, and until then a method that was taught such a label has not left those test
-  parts unseen, which the README of a data set says as well. The measures have the size of the
-  regions, 91 pixels a side, so that a picture can be cut the same way
+  shape a number. Three numbers do not keep to that yet, and their entries say so:
+  `level` of `policy_thin` and `level` and `ring_um` of `policy_deep` were chosen against
+  statistics over all 39 pictures of ROSE-1. They stand as start values until they are measured
+  again on the training parts, and until then a method that was taught such a label has not left
+  those test parts unseen, which the README of a data set says as well. The measures have the size
+  of the regions, 91 pixels a side, so that a picture can be cut the same way
   (`octa_measures.REGION_PX`).
 - **The icon of the slab.** The export of an AngioVue stamps an icon into the lower left corner
   of a picture. Its place was read on the pictures: rows 273 to 296 and columns 7 to 21 of 304
@@ -5378,10 +5377,12 @@ A gain had to be .01 at least with a 95 % range over the scans that does not hol
 So pictures of the package saved very few labels here. It is one small network on small
 superficial pictures, where a filter does nearly as well; it says nothing of the deep slab or of depth.
 
-**What came out beside it.** `policy_all`, whose numbers are start values, marks 73 in a hundred
-pixels of the superficial pictures of these eyes under `plex_3mm_export`, where the rater marks 43
-in the regions of another device. A network that practised on those labels scored .701 without a
-real label, against .831 with the labels cut to the share of the rater.
+**What came out beside it.** `policy_all`, with the start values that it had then, marked 73 in a
+hundred pixels of the superficial pictures of these eyes under `plex_3mm_export`, where the rater
+marks 43 in the regions of another device. Its numbers have been chosen anew since
+([model.md](model.md), 13.7); no network has practised on the new labels. The network that
+practised on the old ones scored .701 without a real label, against .831 with the labels cut to the share of
+the rater.
 
 ## 8. References
 

@@ -399,6 +399,14 @@ def parts_of(mask: np.ndarray) -> int:
     return int(ndimage.label(mask, structure=np.ones((3, 3)))[1])
 
 
+# The record of policy_all before its level: every pixel that is seen and stands at 0.7
+# of its ridge. It marks capillaries on every device, so rules of the drawing are
+# asked of it.
+EVERY_PIXEL_SEEN = Policy(
+    slab="superficial", kinds=(1, 2, 3), whole=False, draw="expected", expected_level=0.7
+)
+
+
 @pytest.fixture(scope="module")
 def eye() -> Tables:
     return little_eye()
@@ -552,7 +560,10 @@ def test_the_dictionary_says_what_each_label_is() -> None:
             record.slab
         )
         assert f"POLICIES[{name!r}]" in LABELS[name]["definition"]
-        assert "start values" in LABELS[name]["definition"]
+        of_numbers = (
+            "marks as much as a rater" if name == "policy_all" else "numbers are start values"
+        )
+        assert of_numbers in LABELS[name]["definition"]
 
 
 def test_the_labels_of_a_shot_are_those_of_its_pictures(
@@ -3858,6 +3869,7 @@ def test_a_dark_line_and_a_blink_take_a_vessel_out_of_what_the_scan_can_show(
     lines_of_whole_vessels = Policy(slab="superficial", kinds=(1, 2, 3))
     asked = {
         **POLICIES,
+        "every_pixel_seen": EVERY_PIXEL_SEEN,
         "lines_whole": lines_of_whole_vessels,
         "lines_by_piece": dataclasses.replace(lines_of_whole_vessels, whole=False),
         "far_above_the_level": Policy(
@@ -3889,7 +3901,9 @@ def test_a_dark_line_and_a_blink_take_a_vessel_out_of_what_the_scan_can_show(
         # and six rows and more away from the lines the scan shows what it showed
         away = np.ones(100, dtype=bool)
         away[24:42], away[54:74] = False, False
-        for label in ("visible_superficial", "visible_deep", "visible_all", "policy_all"):
+        # (the level of policy_all is counted on the whole picture, lines and all)
+        unmoved = ("visible_superficial", "visible_deep", "visible_all", "every_pixel_seen")
+        for label in unmoved:
             assert np.array_equal(found[label][away], still[label][away]), label
 
     found, still, shot, quiet = by_volumes[1]
@@ -3899,9 +3913,10 @@ def test_a_dark_line_and_a_blink_take_a_vessel_out_of_what_the_scan_can_show(
             assert still[f"visible_{slab}"][rows].sum() > 25, slab
             assert not found[f"visible_{slab}"][rows].any(), slab
             assert not found[f"visible_kind_{slab}"][rows].any(), slab
-        for policy in ("policy_all", "policy_thick", "lines_by_piece"):
+        for policy in ("every_pixel_seen", "policy_thick", "lines_by_piece"):
             assert still[policy][rows].sum() > 5, policy
             assert not found[policy][rows].any(), policy
+        assert not found["policy_all"][rows].any()
         # the whole vessels that the scan without the lines shows are shown by this
         # scan as well, and drawn as wholes
         through = found["lines_whole"][rows].sum()
@@ -4067,8 +4082,10 @@ def test_a_vessel_under_the_shadow_of_a_floater_is_not_in_what_the_scan_can_show
     deep, beside = shadow < -0.5, shadow > -0.002
     assert deep.sum() > 300 and beside.sum() > 500
 
-    found = labels(made, shaded, ["superficial"])
-    of_clear = labels(made, clear, ["superficial"])
+    asked = {name: POLICIES[name] for name in ("policy_thick", "policy_thin")}
+    asked["every_pixel_seen"] = EVERY_PIXEL_SEEN
+    found = labels(made, shaded, ["superficial"], policies=asked)
+    of_clear = labels(made, clear, ["superficial"], policies=asked)
 
     assert of_clear["visible_superficial"][deep].mean() > 0.25
     left = (
@@ -4080,7 +4097,7 @@ def test_a_vessel_under_the_shadow_of_a_floater_is_not_in_what_the_scan_can_show
     assert (found["visible_kind_superficial"] == CAPILLARY)[deep].sum() < 0.2 * capillaries[
         deep
     ].sum()
-    for policy in ("policy_thin", "policy_all"):
+    for policy in ("policy_thin", "every_pixel_seen"):
         assert found[policy][deep].sum() < 0.4 * of_clear[policy][deep].sum(), policy
     assert (
         dice(found["visible_superficial"][beside], of_clear["visible_superficial"][beside])
@@ -4099,7 +4116,7 @@ def test_a_vessel_under_the_shadow_of_a_floater_is_not_in_what_the_scan_can_show
 # its motion and its reflectance: the shots of the little eye, in the small pattern,
 # under the seed 7, in the nominal scan without motion, which has static noise, tails
 # and the removal of projections, with every label on the fine grid as well and with
-# the five policies. For each the count of the labels that were made then, one SHA-256
+# the five policies, that of all vessels with the numbers that it had then. For each the count of the labels that were made then, one SHA-256
 # over the digests of all of them in the order of their names, and the count of the
 # pixels of four of them. A scan without motion whose reflectance leaves all of the
 # flow has to have these labels to the last bit: the flow factor of such a scan is 1.
@@ -4152,7 +4169,8 @@ def test_a_scan_without_motion_that_keeps_its_flow_has_the_labels_that_it_had(
     scan = Acquisition(motion=0.0, signal=-0.3 if name == "plex_3mm" else 0.0)
     shot = acquire(made, 7, scan)
 
-    found = labels(made, shot, fine=True)
+    of_then = {**POLICIES, "policy_all": EVERY_PIXEL_SEEN}
+    found = labels(made, shot, fine=True, policies=of_then)
 
     assert not marked_by_the_record(found).any()
     of_flow = compose.flow_factor(
@@ -4184,8 +4202,11 @@ START_VALUES: dict[str, dict[str, Any]] = {
         "slab": "superficial",
         "kinds": (1, 2, 3),
         "whole": False,
+        "level": 1.1,
+        "level_unit": "sd",
         "draw": "expected",
-        "expected_level": 0.7,
+        "expected_level": 0.91,
+        "tag": "read on plex_3mm_export",
     },
     "policy_large": {
         "slab": "all",
@@ -4237,7 +4258,6 @@ UNSAID = {
 # The numbers of the policies that rest on a measurement over all pictures of a label
 # set, the part that is kept for testing methods among them.
 OVER_ALL_PICTURES = [
-    ("policy_all", "expected_level"),
     ("policy_thin", "level"),
     ("policy_deep", "level"),
     ("policy_deep", "ring_um"),
@@ -4249,7 +4269,7 @@ def test_the_table_of_the_policies_holds_the_start_values() -> None:
     for name, said in START_VALUES.items():
         record = POLICIES[name]
         assert dataclasses.asdict(record) == {**UNSAID, **said}, name
-        assert record == Policy(**said) and record.tag == "start"
+        assert record == Policy(**said) and record.tag == said.get("tag", "start")
     # the union of the thick and the thin label, which the harness scores, is joined by
     # the harness: it is no policy and no label
     assert not any("rose" in name for name in [*POLICIES, *LABELS])
@@ -5371,7 +5391,8 @@ def test_a_policy_marks_no_pixel_that_no_vessel_of_the_network_explains(
     of_wide = (found["lumen_artery"] > 0) | (found["lumen_vein"] > 0)
     near_wide = ndimage.binary_dilation(of_wide, iterations=2)
     assert not (found["policy_thick"] & ~near_wide).any()
-    assert (found["policy_all"] & ~near_wide).sum() > 1000
+    # on the device of this scan the level of policy_all leaves few capillaries
+    assert (found["policy_all"] & ~near_wide).sum() > 30
     # the label of strokes is the strokes of the artery of 44 um and of the vein of 52
     # um, 3.89 and 4.56 pixels wide, and no pixel more
     large, marked = POLICIES["policy_large"], found["policy_large"]

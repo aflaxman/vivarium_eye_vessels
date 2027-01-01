@@ -271,7 +271,9 @@ about, and where the white of a display lies next to its black. Without it a ves
 blood is at rest would stand at its level there, and the ratio of a ridge to its level could
 not be read.
 
-The labels read the record of a shot and none of its noise. Two scans of a scene with
+The labels read the record of a shot and none of its noise, but for a policy with a level
+in the unit "sd", as ``policy_all``: the mean and the spread of its picture hold the noise,
+the gaps and the backgrounds of the scan, and move the label at its edge. Two scans of a scene with
 the same settings have the same labels, but for what the seed of a scan puts into its
 record: what moved in it, where the shadows of its floaters lie and, on a device that
 sets its white for every picture, that white. The three masks of where a tail acted
@@ -280,7 +282,7 @@ are events of one scan, noise included, and the acquisition makes them.
 **Policies are data.** A :class:`Policy` is a record of words and numbers that says
 which vessels the graders of one label set mark and how they draw them, and the code
 that draws reads nothing else of a policy: no function of this module knows a policy by
-its name. ``POLICIES`` holds the start values of five, ``POLICY_EVIDENCE`` says of every
+its name. ``POLICIES`` holds the numbers of five, ``POLICY_EVIDENCE`` says of every
 number of each where it comes from, and ``labels(..., policies={"mine": record})`` draws
 any other record. A record is read in five steps:
 
@@ -320,11 +322,13 @@ any other record. A record is read in five steps:
 5. *Added policies*: what the policies of ``add`` choose, each by its own record, is
    drawn with the rest, as this policy draws.
 
-None of the five rules has been fitted for this chain, and none has been used to train
-a method: they are start values. The cut and the width curve of ``policy_large`` are
-those of a calibration that was made for the pictures of another renderer;
-``CALIBRATIONS`` holds the calibrations that were run for pictures of this chain, and it
-is empty.
+Two numbers of ``policy_all``, ``level`` and ``expected_level``, were chosen so that it
+marks as large a share of a picture under ``plex_3mm_export``, in lines as long and as
+wide, as the rater of 21 regions of another device. The four other rules have not been
+fitted for this chain: they are start values. The cut and the width curve of
+``policy_large`` are those of a calibration that was made for the pictures of another
+renderer; ``CALIBRATIONS`` holds the calibrations that were run for pictures of this
+chain, and it is empty.
 
 **What is refused.** ``labels`` raises ``ValueError``, with a sentence that names the
 entry, for what is no scene and no shot, for a shot that is no scan of the scene (of
@@ -841,14 +845,18 @@ def _settle(record: Policy) -> None:
 # The start values of five policies, by the names of their labels: every vessel that
 # the superficial picture shows, as the tracings of Giarratano et al. have them; the
 # large vessels, as the labels of OCTA-500 have them; and the thick label, the thin
-# lines and the lines of the deep picture of ROSE-1. None is fitted for this chain.
+# lines and the lines of the deep picture of ROSE-1. Two numbers of the first were chosen
+# so that it marks as much as its rater; none of the others is fitted for this chain.
 POLICIES: dict[str, Policy] = {
     "policy_all": Policy(
         slab="superficial",
         kinds=(1, 2, 3),
         whole=False,
+        level=1.1,
+        level_unit="sd",
         draw="expected",
-        expected_level=0.7,
+        expected_level=0.91,
+        tag="read on plex_3mm_export",
     ),
     "policy_large": Policy(
         slab="all",
@@ -895,6 +903,16 @@ _OCTA_500 = (
     "OCTA-500 (Li et al. 2024, doi:10.1016/j.media.2024.103092), 3 mm, the eyes 10301 "
     "to 10440, 140 pictures"
 )
+_AS_THE_RATER = (
+    f"Data: {_GIARRATANO}, regions 1 to 21, one rater. Statistics: the share of the "
+    "pixels that is marked, the length of the skeleton and their quotient, the width: "
+    "0.434, 26.06 mm/mm2 and 16.7 um. The labels of superficial pictures under "
+    "plex_3mm_export, read at 304 pixels, have 0.455, 26.8 and 17.0 on the six eyes "
+    "on which the two numbers were chosen (30001 to 30006) and 0.433, 25.9 and 16.8 on "
+    "six others (30007 to 30012), one scan each. The pictures of the rater are of "
+    "another device. Under the presets of other devices the label marks less than half as "
+    "much (read on three of the eyes under two of them)."
+)
 _KREITNER = "Kreitner et al. 2024 (IEEE Trans Med Imaging 43:2061-73)"
 _ALL_PICTURES = "all pictures of the set"
 _UNTIL_MEASURED_AGAIN = (
@@ -917,17 +935,10 @@ _NOT_READ = "A: not read while draw is {draw!r}."
 POLICY_EVIDENCE: dict[str, dict[str, str]] = {
     "policy_all": {
         "lumen_um": _NO_CUT,
-        "level": _NO_TEST,
+        "level": (f"F: 1.1 standard deviations, chosen with expected_level. {_AS_THE_RATER}"),
         "ring_um": _NO_RING,
         "stroke": _NOT_READ.format(draw="expected"),
-        "expected_level": (
-            f"E: start value: 0.7. {_NOT_RUN} Chosen for a label whose stroke, its area "
-            f"over the length of its skeleton, is that of {_GIARRATANO}: 1.6 pixels "
-            f"over {_ALL_PICTURES}, 55 regions, of which the regions 31 to 55 are kept "
-            f"for testing: {_UNTIL_MEASURED_AGAIN}. The regions 1 to 21 have a stroke "
-            "of 1.69 pixels, a skeleton of 26.06 mm/mm2 and a label on 0.434 of their "
-            "pixels."
-        ),
+        "expected_level": f"F: 0.91, chosen with level. {_AS_THE_RATER}",
         "grey": (
             "A: none: a pixel is marked by expected_level. The other value of the "
             f"record, a grey level of 64, is the level from which {_GIARRATANO}, "
@@ -1021,8 +1032,9 @@ CALIBRATIONS: tuple[dict[str, Any], ...] = ()
 
 _WHAT_A_POLICY_MARKS = {
     "policy_all": (
-        "every vessel that the picture is expected to show, as wide as it is expected "
-        "to look: the rule for the tracings of Giarratano et al. 2020"
+        "every vessel that stands clearly above the mean of its picture, as wide as it "
+        "is expected to look near its ridge: the rule for the tracings of Giarratano "
+        "et al. 2020"
     ),
     "policy_large": (
         "the arteries and veins from one lumen on, as strokes whose width follows the "
@@ -1057,7 +1069,13 @@ LABELS.update(
             f"{record.slab}: the slab of the record",
             False,
             f"A label by a policy: {_WHAT_A_POLICY_MARKS[name]}. Drawn from the network "
-            f"by the record POLICIES[{name!r}], whose numbers are start values.",
+            f"by the record POLICIES[{name!r}], "
+            + (
+                "which marks as much as a rater under plex_3mm_export, where two of its "
+                "numbers were chosen."
+                if name == "policy_all"
+                else "whose numbers are start values."
+            ),
         )
         for name, record in POLICIES.items()
     }

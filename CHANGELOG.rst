@@ -25,12 +25,16 @@
      ellipsoid zone, one more than a hundred times as bright as what lies above it.
      Networks that were trained without them took its edge for vessels
 
+ - **The label of all vessels marks as much as a rater**: ``policy_all`` keeps the vessels that
+   stand 1.1 standard deviations above the mean of their picture and marks them where they reach
+   0.91 of their ridge. Under ``plex_3mm_export`` it covers 0.43 to 0.46 of a superficial picture
+   (0.71 to 0.73 before), and its rater 0.43. Its numbers no longer rest on regions that are kept
+   for testing. Labels of a seed made before differ (``docs/model.md``, 13.7)
  - **Practice before real labels**: a small network that had first been trained on pictures
    of the package marked the vessels of real superficial scans better than one that had not
    when it then saw one labelled picture (Dice .816 against .793), and no better with five
    or more. Without a real label a vesselness filter was ahead of it (.851 against .831)
-   (``docs/validation.md``, 7.14). The label ``policy_all`` marks far more than the rater whom
-   it is to imitate (``docs/model.md``, 13.7)
+   (``docs/validation.md``, 7.14). It practised on ``policy_all`` with its numbers of before
 
  - **Every seed is another eye**: the vessels round the fovea sweep in from the
    side of the disc

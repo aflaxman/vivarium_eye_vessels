@@ -594,7 +594,8 @@ OF_THE_LABELS_AND_THE_FORMS = (
     "between them in the picture where `visible_<slab>` has nothing of it. A label lies "
     "where the A-scans of its scan read, so it follows a drift as it follows every other "
     "displacement. What the display takes away, the backgrounds among it, no label "
-    "follows."
+    "follows, "
+    "but for the level of `policy_all`, which is counted on the picture."
 )
 
 
@@ -1314,7 +1315,8 @@ def test_a_folder_of_the_harness_is_what_the_harness_reads(harness_set: Path) ->
                 assert of_label.shape == (100, 100) and set(np.unique(of_label)) <= {0, 255}
         # one sentence and more for every label folder, with the tag of its rule
         for label, said in meta["labels"].items():
-            assert "with the tag `start`" in said and "its record: {" in said, label
+            tag = "read on plex_3mm_export" if label == "all" else "start"
+            assert f"with the tag `{tag}`" in said and "its record: {" in said, label
 
         # the cut of the harness: the last tenth of the sorted names, one at the least
         kept_back = max(1, len(stems) // 10)
@@ -2499,9 +2501,11 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         )
         as_plain = json.loads(json.dumps(dataclasses.asdict(record)))
         assert in_the_file[policy]["record"] == as_plain, policy
-    # a start value that no training has used, but for the label of the large vessels:
+    # a start value that no training has used, but for the label of all vessels, which
+    # marks as much as a rater, and that of the large vessels:
     # of that one the README says whether its cut was calibrated for these pictures
-    assert of_labels.count("whose numbers are start values, which no training has used") == 4
+    assert of_labels.count("whose numbers are start values, which no training has used") == 3
+    assert of_labels.count("marks as much as a rater in pictures of `plex_3mm_export`") == 1
     large = of_labels[
         of_labels.index("- `policy_large`") : of_labels.index("- `policy_thick`")
     ]
@@ -2738,16 +2742,14 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         for place in places:
             assert f"`{place}`" in seen, (name, place)
     assert "the randomiser `speckle_sd`" in seen
-    assert (
-        "`policy_all.expected_level` on the traced regions of Giarratano et al. 2020, its "
-        "regions 31 to 55 among them" in seen
-    )
-    assert "the regions 31 to 55" in labels.POLICY_EVIDENCE["policy_all"]["expected_level"]
+    assert "policy_all" not in seen and "its regions 31 to 55 among them" not in seen
+    assert "The consequence is the same for that test part" in seen
+    for entry in labels.POLICY_EVIDENCE["policy_all"].values():
+        assert "all pictures" not in entry and "55 regions" not in entry
     assert (
         "`policy_thin.level`, `policy_deep.level` and `policy_deep.ring_um` on ROSE-1, its "
         "test folder among them" in seen
     )
-    assert "The consequence is the same for both test parts" in seen
     assert "are no cleaner than their training parts" in seen
     # the networks of this run were given: of the numbers of the eyes of the package
     # its README says nothing
@@ -2879,12 +2881,11 @@ def test_every_citation_of_the_evidence_is_that_of_a_set_that_the_readme_knows()
         for place, entry in entries.items()
         if dataset._ALL_PICTURES in entry and not place.startswith("randomise.")
     ]
-    assert len(marked) == 4
+    assert len(marked) == 3
     for place, entry in marked:
         of_sets = [name for name in dataset._TEST_PARTS if name in entry]
         assert len(of_sets) == 1, place
-        assert ("regions 31 to 55" in entry) == (of_sets[0] != "ROSE-1"), place
-        assert ("test folder" in entry) == (of_sets[0] == "ROSE-1"), place
+        assert of_sets == ["ROSE-1"] and "test folder" in entry, place
     # no number of a preset is one of the raw volume, as the README says
     assert not [place for place, entry in entries.items() if entry.startswith("R:")]
     assert (
@@ -3149,7 +3150,8 @@ def test_run_json_holds_what_every_scan_shares(two_eyes: Path) -> None:
         assert settings["labels"]["policies"][name] == json.loads(
             json.dumps(dataclasses.asdict(record))
         )
-        assert settings["labels"]["policies"][name]["tag"] == "start"
+        tag = "read on plex_3mm_export" if name == "policy_all" else "start"
+        assert settings["labels"]["policies"][name]["tag"] == tag
     assert settings["labels"]["fine"] is False and settings["labels"]["harness"] is True
     assert of_device["policies"] == list(labels.POLICIES)
 

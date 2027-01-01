@@ -236,6 +236,7 @@ characters without a blank, which is how a picture, a profile or encoded data wo
 | UT-FSOCTA (doi:10.5281/zenodo.6476639) | a part of the evidence of the noise numbers of `angiovue_3mm` | non-commercial scientific research, by its user agreement |
 | The traced regions of Giarratano et al. (2020; doi:10.1167/tvst.9.13.5) | AngioVue, 3 mm: 55 regions of 91 x 91 pixels of superficial pictures with hand tracings of their vessels, which `policy_all` is to imitate | the article (doi:10.1167/tvst.9.13.5) is published under CC BY 4.0, and the record of the data (Edinburgh DataShare, doi:10.7488/ds/2729) carries the Creative Commons Attribution 4.0 International Public License among its files, beside the depositor agreement of the repository; its two licence files were read on 5 December 2026 |
 | OCTA-500 (Li et al. 2024; doi:10.1016/j.media.2024.103092) | 3 mm, projections of the inner retina with labels of the large vessels, which `policy_large` is to imitate: the eyes 10301 to 10440 | the page of the set at its host, IEEE DataPort, names the licence Creative Commons Attribution, with a link to version 4.0 of it, and obliges whoever uses the set to cite one of its papers (read on 5 December 2026) |
+| Flow and structure cubes of a PLEX Elite 9000 (Kaggle, `cnzakimuena/retinal-oct-and-octa-data-4`) | 3 mm, two people, both eyes, ten scans: the test in depth of section 7.15. No number of a preset, a label or `depth_scan.py` is from it | CC BY 4.0, by the page of the set (read on 1 January 2027) |
 | A raw OCT volume of one research system (Jie et al., figshare 2026; doi:10.6084/m9.figshare.30334420.v1) | the law of one look, read as no exported picture shows it. The forms of a preset are named after it, and no number of a preset is a number of that volume | The registry entry of its record names the MIT License (DataCite, read on 5 December 2026) |
 
 Four things follow for whoever fits a preset, calibrates a label or repeats a number.
@@ -5381,8 +5382,60 @@ superficial pictures, where a filter does nearly as well; it says nothing of the
 hundred pixels of the superficial pictures of these eyes under `plex_3mm_export`, where the rater
 marks 43 in the regions of another device. Its numbers have been chosen anew since
 ([model.md](model.md), 13.7); no network has practised on the new labels. The network that
-practised on the old ones scored .701 without a real label, against .831 with the labels cut to the share of
-the rater.
+practised on the old ones scored .701 without a real label, against .831 with the labels cut to the
+share of the rater.
+
+### 7.15 Practice in depth, then real scans in depth
+
+**The question** is whether a network that has only seen simulated scans in depth marks the vessels of
+the two deeper layers in real ones, and not the false copies that the vessels above throw on them
+([model.md](model.md), 13.13). No real scan of the living eye with every capillary labelled in depth
+was found, so the score needs none. The scripts are outside the package; read on 1 January 2027.
+
+- *Real scans.* The flow and structure cubes of a PLEX Elite 9000, 3 x 3 mm at the fovea, 300 x 300
+  A-scans, of two healthy people (Kaggle, `cnzakimuena/retinal-oct-and-octa-data-4`; CC BY 4.0). Both eyes of
+  the first person, three scans each, gave the numbers of the simulated scan and the way in which the
+  surfaces are found. Both eyes of the second person, two scans each, were the test. They were opened
+  after everything was fixed, and read once.
+- *Practice.* Twelve eyes of the model, two scans each, 3,000 steps, the U-Net of 7.14 in three
+  dimensions, two trainings an arm: scans fitted to the first person, false copies with them; the same
+  without false copies; and `depth_scan` as it is in the package.
+- *No practice.* The grey itself, and the grey less 0.9 of the brightest grey above it, fading with depth,
+  two numbers that were chosen on simulated eyes with the truth known.
+- *The score.* Every method marks 6 in a hundred voxels between .36 and .68 of the way from the inner
+  limiting membrane to the ellipsoid zone, .6 to 1.5 mm from the fovea. The marks in one scan, as a
+  map for each of the two layers, are correlated with what the *other* scan of that eye shows there
+  once all that its upper vessels explain is taken out. Copies do not correlate, and cost.
+
+**The score was changed twice before the real test.** A score had to put the five methods in
+the order of the truth on simulated eyes. The first failed there, and so did the second, on four fresh
+eyes. The third was the one of 13 that followed the truth best on the ten eyes seen by then. It was checked
+on four more, and had the order of the truth in each. Only then were the scans of the second person
+opened.
+
+| Method | four simulated eyes: overlap with the truth | the score there | the score on the real eyes of the second person |
+|---|---|---|---|
+| practice with false copies, fitted | .792 | .437 | .410 (.433, .388) |
+| grey less the grey above | .702 | .395 | .384 (.403, .364) |
+| practice on `depth_scan` of the package | .603 | .361 | .354 (.383, .325) |
+| practice without false copies | .519 | .275 | .270 (.293, .247) |
+| grey | .330 | .170 | .183 (.196, .171) |
+
+The overlap is Dice with one voxel of tolerance; in brackets the two eyes. The first row is ahead of each
+of the others in both eyes, by .027 (.021 to .031), .056 (.032 to .077), .140 (.119 to .158) and .227
+(.211 to .243); the ranges are of blocks of .5 mm drawn again. Its marks correlate with the upper
+vessels at .09, those of the network without false copies at .38.
+
+By the second score the first row is ahead of all others as well. By the first, which had failed its
+check, it is .013 behind the network of the package.
+
+**What this says and what not.** False copies in the simulated scan are what makes the difference
+between marking vessels and marking copies. The gain over a rule with two numbers is small. It is
+two eyes of one person on one device. The score says which method follows better what a
+second scan shows; it is no share of vessels found, and the other scan can hold what no upper vessel
+explains and is no vessel. The fitted scan also has its beds at the depths and its noise as in the first
+person, so its lead over `depth_scan` is not of the false copies alone. The package does not hold the
+fitted numbers.
 
 ## 8. References
 

@@ -9681,6 +9681,11 @@ wander more and circle a foot less, and the middle one has more and wider lines.
 superficial slab made with its layers were called real less often
 ([validation.md](validation.md), 7.13, which also has how the fine vessels run).
 
+**Another device.** On scans of a PLEX Elite the false copies are stronger against the vessels than
+here. A network that practised on scans with numbers fitted to that device marked deep vessels of a
+person it had not seen better than one that practised on these ([validation.md](validation.md),
+7.15). Those numbers are not in the package.
+
 **What is known not to be right.** The numbers follow one healthy fovea on one research system,
 some read and some set by hand, and nothing was kept back to test them. A scan has no blink, no
 displaced row and no motion along depth. The real volume shows no displaced row either: of 167 pairs

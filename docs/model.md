@@ -9669,7 +9669,11 @@ superficial slab made with its layers were called real less often
 
 **What is known not to be right.** The numbers follow one healthy fovea on one research system,
 some read and some set by hand, and nothing was kept back to test them. A scan has no blink, no
-displaced row and no motion along depth. In the real eye the surface moves by 1.7 um from row to row
+displaced row and no motion along depth. The real volume shows no displaced row either: of 167 pairs
+of neighbouring rows that could be compared none is shifted sideways by more than 20 um. The grain
+is too strong: over 3 to 10 um it is .18 in the logarithm below the vessels, .14 in the real eye, and
+without the wide vessels the pattern of 20 to 80 um of the upper slab is less alike from a row to the
+next (.36 to .48, real .68 and .71; three eyes). In the real eye the surface moves by 1.7 um from row to row
 (median) and smoothly; depth is counted from it here, and then this is not seen. The fine vessels lie nearer
 to each other than in the real eye, and those of the deepest bed stand out more; lines half as far
 apart again in the upper two beds closed about a quarter of that difference (three eyes, one scan

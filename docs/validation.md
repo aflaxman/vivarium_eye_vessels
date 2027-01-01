@@ -5334,6 +5334,55 @@ reader has seen the numbers that `IN_DEPTH` has for the beds now.
 They were called real 11 times less often, so the shipped depths stay. The readers named no fault
 that the depths would explain, and one eye cannot say how far healthy eyes differ.
 
+### 7.14 Practice on pictures of the package, then real labels
+
+**The question** is whether a small network marks the vessels of real scans better when it has first
+been trained on pictures that the package makes. The questions, the arms and what counts as a gain
+were written down before any training, and the results were read once, on 1 January 2027. The
+scripts are outside the package.
+
+- *Real scans.* The regions 1 to 30 of Giarratano et al. 2020 (section 1): superficial pictures, 91 x 91
+  pixels, 11 scans, every visible vessel traced by one rater. The regions 31 to 55 were not used.
+- *Practice.* 2,000 steps on 180 pictures each of: the package as shipped (`octa_dataset`, 60 eyes,
+  three scans each, `plex_3mm_export`); the same eyes with `side_trees` 0; the eyes of the first
+  under the preset for the device of the real scans; and random bright curves without anatomy. One
+  arm had no practice. A U-Net of 118,305 parameters, three trainings an arm.
+- *Labels for practice.* The pixels whose share of lumen is above one cut, set so that as many are
+  marked as the rater marked in the regions 1 to 21, 43 in a hundred.
+- *Real labels.* One picture, five, or all of the three other parts (22 or 23) of four parts that
+  hold whole scans; the score is of the part that was left out.
+
+Dice against the rater, mean over the 11 scans and three trainings:
+
+| Practice | no real label | one picture | five | 22 or 23 |
+|---|---|---|---|---|
+| none | - | .793 | .876 | .886 |
+| random curves | .821 | .787 | .875 | .888 |
+| the package, `side_trees` 0 | .823 | .792 | .880 | .887 |
+| the package as shipped | .831 | .816 | .878 | .886 |
+| the package, preset for that device | .859 | .802 | .872 | .887 |
+| a vesselness filter, no network | .851 | | | |
+
+A gain had to be .01 at least with a 95 % range over the scans that does not hold 0.
+
+- *With one labelled picture* the pictures of the package as shipped are a gain: .023 (.008 to .041)
+  over no practice, .029 (.011 to .048) over random curves, .024 (.004 to .047) over `side_trees` 0.
+- *With five or more* no practice is a gain over none; every difference from none is .005 at the most.
+- *Without a real label* the shipped pictures are .021 worse than the filter (.011 to .028), and no
+  gain over random curves. The preset for the device scored .859 there; its difference from
+  the filter was no question that had been written down. The filter had its numbers fitted on the
+  labels of the regions 1 to 21, which flatters it.
+- One labelled picture gave less than none in every arm that had practised. Nothing was done to
+  hold what had been learned, and other ways of training were not tried.
+
+So pictures of the package saved very few labels here. It is one small network on small
+superficial pictures, where a filter does nearly as well; it says nothing of the deep slab or of depth.
+
+**What came out beside it.** `policy_all`, whose numbers are start values, marks 73 in a hundred
+pixels of the superficial pictures of these eyes under `plex_3mm_export`, where the rater marks 43
+in the regions of another device. A network that practised on those labels scored .701 without a
+real label, against .831 with the labels cut to the share of the rater.
+
 ## 8. References
 
 Only sources whose statements were checked against the publication or its abstract are cited.

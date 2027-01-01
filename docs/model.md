@@ -7265,6 +7265,10 @@ not been held against the labels of the public sets.
   0.41 to 0.43 of the pixels are black under the first of these presets and 0.27 under the second,
   and of the deep one 0.53 to 0.58 and 0.24 to 0.25. The row of every scan of a data set has the
   share of each slab.
+- *`policy_all` marks more than its graders.* Of the superficial pictures of 60 eyes under
+  `plex_3mm_export` it marks 73 in a hundred pixels; the rater of the 21 traced regions marks 43,
+  on another device. Whoever trains on it finds wider vessels than such a rater draws
+  ([validation.md](validation.md), section 7.14). Its numbers are start values and stay so for now.
 - *What two rows both read is drawn on both.* Where the walk of a drift goes back, two rows read
   the same fine rows of the eye, up to three, and a line that lies there is on both, in the label
   as in the picture. In a picture with more pixels than A-scans the end of a vessel in such a

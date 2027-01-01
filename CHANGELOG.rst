@@ -25,6 +25,13 @@
      ellipsoid zone, one more than a hundred times as bright as what lies above it.
      Networks that were trained without them took its edge for vessels
 
+ - **Practice before real labels**: a small network that had first been trained on pictures
+   of the package marked the vessels of real superficial scans better than one that had not
+   when it then saw one labelled picture (Dice .816 against .793), and no better with five
+   or more. Without a real label a vesselness filter was ahead of it (.851 against .831)
+   (``docs/validation.md``, 7.14). The label ``policy_all`` marks far more than the rater whom
+   it is to imitate (``docs/model.md``, 13.7)
+
  - **Every seed is another eye**: the vessels round the fovea sweep in from the
    side of the disc
 

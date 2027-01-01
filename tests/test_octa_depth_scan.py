@@ -172,6 +172,110 @@ def test_a_parameter_that_is_none_is_refused_by_name(
         depth_scan.scan(planted(), grid(), 1, params)
 
 
+def test_the_second_device_has_its_own_tissue_and_shows_something_where_nothing_flows() -> (
+    None
+):
+    """Beside a vessel a cube of the second device holds its background alone, cell by cell;
+    under a vessel the two terms of a copy on its own tissue come on top."""
+    arrays = planted((8, 6))
+    p = depth_scan.PLEX_PARAMS
+    power, copy = depth_scan.expected(arrays, grid(), np.ones(ROWS), SHARP, "plex")
+    zone = float(grid()["z_ez"].flat[0] - grid()["z_ilm"].flat[0]) * 1000.0
+    share = (np.arange(CELLS) * 5.0 + 2.5) / zone
+    nothing = np.interp(share, np.arange(0.0375, 1, 0.05), depth_scan.PLEX_BACKGROUND)
+    tissue = np.interp(share, np.arange(0.0125, 1, 0.025), depth_scan.PLEX_TISSUE)
+    np.testing.assert_allclose(power[:, 5, 10], nothing, rtol=1e-4)
+    for cell in (14, 20, 40):
+        near = sum(5.0 * np.exp(-5.0 * (cell - k) / p["near_reach_um"]) for k in range(8, 14))
+        weight = p["far"] * (1 - np.exp(-30.0 / p["far_um"]))
+        weight += p["near"] * (1 - np.exp(-((near / p["near_um"]) ** 1.5)))
+        assert copy[cell, 5, 30] == pytest.approx(2 * tissue[cell] * weight, rel=1e-4)
+        assert power[cell, 5, 30] == pytest.approx(
+            nothing[cell] + copy[cell, 5, 30], rel=1e-4
+        )
+
+
+def test_a_rougher_speckle_keeps_the_mean_and_varies_more() -> None:
+    rough, plain = (
+        np.stack(
+            [
+                depth_scan.scan(
+                    planted(), grid(), s, {"stripe_sd": 0.0, "grain_power": power}
+                )["flow"][:30]
+                for s in range(40)
+            ]
+        )
+        for power in (1.5, 1.0)
+    )
+    assert rough.mean() == pytest.approx(plain.mean(), rel=0.05)
+    assert rough.std(0).mean() > 1.2 * plain.std(0).mean()
+
+
+def test_a_scan_that_is_smoothed_from_row_to_row_has_rows_that_are_alike() -> None:
+    def alike(rows_um: float) -> float:
+        calm = {"stripe_sd": 0.0, "smooth_rows_um": rows_um}
+        flow = np.log(depth_scan.scan(planted(), grid(), 6, calm)["flow"][:20])
+        flow -= flow.mean((1, 2), keepdims=True)
+        return float(np.corrcoef(flow[:, 1:].ravel(), flow[:, :-1].ravel())[0, 1])
+
+    assert abs(alike(0.0)) < 0.1
+    assert alike(7.0) > 0.5
+
+
+def test_beds_move_to_the_depths_of_the_device_with_their_labels() -> None:
+    """A vessel at the share .39 of the way to the ellipsoid zone comes to .44, the label with
+    the lumen; what lies at the surface and the arrays that are no volume stay."""
+    zone = float(grid()["z_ez"].flat[0] - grid()["z_ilm"].flat[0]) * 1000.0
+    built, device = depth_scan.PLEX_DEPTHS
+    cell = round(0.39 * zone / 5.0 - 0.5)
+    arrays = planted((cell - 1, 3))
+    arrays["kind"] = (arrays["lumen"] > 0).astype(np.uint8)
+    moved = depth_scan.at_the_depths_of_the_device(arrays, grid())
+    depth = np.arange(CELLS) * 5.0 + 2.5
+    for name in ("lumen", "kind"):
+        assert moved[name].dtype == arrays[name].dtype
+        column = moved[name][:, 5, 30].astype(float)
+        middle = np.sum(depth * column) / column.sum() / zone
+        meant = np.interp((cell * 5.0 + 2.5) / zone, built, device)
+        assert middle == pytest.approx(meant, abs=3.0 / zone)
+        assert meant - 0.39 > 0.04
+    assert np.array_equal(moved["step_mm"], arrays["step_mm"])
+    surface = planted((0, 1))
+    at_rest = depth_scan.at_the_depths_of_the_device(surface, grid())["lumen"]
+    assert at_rest[0, 5, 30] > 0.8 * truth.UNITS
+
+
+def test_a_device_that_is_not_known_is_refused_by_name() -> None:
+    with pytest.raises(ValueError, match="'cirrus'"):
+        depth_scan.scan(planted(), grid(), 1, device="cirrus")
+
+
+def test_the_devices_have_the_same_parameters_and_numbers_of_their_own() -> None:
+    first, second = depth_scan.DEVICES.values()
+    assert list(depth_scan.DEVICES) == ["research", "plex"]
+    assert set(first) == set(second)
+    assert all(np.shape(first[name]) == np.shape(second[name]) for name in first)
+    assert depth_scan.parameters({"far": 1.0}, "plex") == {**second, "far": 1.0}
+
+
+def test_the_command_writes_scans_of_the_second_device(tmp_path: Path) -> None:
+    """The labels are those of the moved truth, and the README says which device it is."""
+    eye = eye_in_depth()
+    (tmp_path / "networks").mkdir()
+    interchange.save(tmp_path / "networks" / "eye_7", *eye)
+    asked = [str(tmp_path / "networks"), str(tmp_path / "scans"), "--a-scans", "64"]
+    result = CliRunner().invoke(depth_scan.main, [*asked, "--device", "plex"])
+    assert result.exit_code == 0, result.output
+    text = (tmp_path / "scans" / "README.md").read_text(encoding="utf-8")
+    assert "PLEX Elite 9000" in text and "CC BY 4.0" in text and "1040 nm" not in text
+    field = eye[2]["field"]
+    drawn = truth.volume(*eye, tuple(field["centre"]), field["side"], 64)
+    moved = depth_scan.at_the_depths_of_the_device(drawn, eye[3])
+    with np.load(tmp_path / "scans" / "eye_7_scan0.npz") as held:
+        assert np.array_equal(held["vessel"], moved["vessel"])
+        assert not np.array_equal(held["vessel"], drawn["vessel"])
+
+
 @pytest.mark.parametrize("seed", [-1, 1.0, True, "1"])
 def test_a_seed_that_is_no_whole_number_is_refused(seed: Any) -> None:
     with pytest.raises(ValueError, match="seed"):

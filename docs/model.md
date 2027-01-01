@@ -1617,9 +1617,9 @@ in a process of its own.
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
 minutes, `vnv_capillary_report` with eight eyes and the far fields of two of them 75 minutes. The
-test suite (6,508 tests) takes about an hour, run as the three processes that the README names, one
+test suite (6,515 tests) takes about an hour, run as the three processes that the README names, one
 after the other on four cores that other jobs share. In one run on 30 December the first, of the
-2,713 tests of the OCTA instrument and its measures, took 27 minutes, six of them for the test that
+2,720 tests of the OCTA instrument and its measures, took 27 minutes, six of them for the test that
 writes the scene of a grown eye at the largest pattern of a data set (13.11), the second, of the
 449 of the rest of the validation, 6 minutes, and the third, of the 3,346 others, 30 minutes. The
 third ran beside the first. No data was cached in that run, and 143 tests were skipped; with the
@@ -4786,7 +4786,7 @@ pictures are of fields as they are, sections 7.9 to 7.12 of [validation.md](vali
 | `octa/labels.py` | the labels of a shot, drawn from the network in the geometry that was acquired (13.7) | built; four of the five label rules are start values, none is calibrated |
 | `octa/tubes.py` | the rule of the truth in depth: a piece of vessel as a tube in space, drawn into voxels in whole units (13.12) | built |
 | `octa/truth.py` | the truth in depth of a scene: what the network has in every voxel of a field, the crossings of arteries and veins, and beside it what the depth cells of the instrument hold and what a scan could show (13.12) | built; measured once on eyes of the model, in eight scenes of the eyes 2001 to 2008 (13.7, 13.11, 13.12), and its other numbers are of stand-ins and of prototype networks |
-| `octa/depth_scan.py` | a noisy scan in depth of a truth volume, and the command `octa_depth_scan` (13.13) | built; its numbers follow one real eye and are not validated |
+| `octa/depth_scan.py` | a noisy scan in depth of a truth volume, and the command `octa_depth_scan` (13.13) | built; its numbers follow one real eye, or for a second device two eyes of one person, and are not validated |
 | `octa/dataset.py` | scans with their labels as a data set, with the network and the truth in depth of every scene, and the command `octa_dataset` (13.8) | built; it renders the networks that it is given and, where it is given none, the eyes that it grows, with side trees unless it is told otherwise, and writes the truth in depth of both |
 | `vnv/octa_measures.py`, `vnv/octa_continuity.py` | the measures of such a picture, for real and rendered ones alike (validation.md, section 7) | built |
 
@@ -9681,10 +9681,22 @@ wander more and circle a foot less, and the middle one has more and wider lines.
 superficial slab made with its layers were called real less often
 ([validation.md](validation.md), 7.13, which also has how the fine vessels run).
 
-**Another device.** On scans of a PLEX Elite the false copies are stronger against the vessels than
-here. A network that practised on scans with numbers fitted to that device marked deep vessels of a
-person it had not seen better than one that practised on these ([validation.md](validation.md),
-7.15). Those numbers are not in the package.
+**A second device.** With `device="plex"`, in the command `--device plex`, the same rule has the numbers
+of `PLEX_PARAMS`. A search fitted them, on three eyes of the model, to the flow cubes of a PLEX Elite
+9000 of both eyes of one person ([validation.md](validation.md), 7.15). The false copies are stronger
+against the vessels there. Five things are not as above. Still tissue does not seem to move (`leak` 0), and a cube
+shows something where nothing flows that depends on the depth (`PLEX_BACKGROUND`). The tissue has a
+profile of its own (`PLEX_TISSUE`) without the two bright lines, for the cubes were read to .96 of
+the way to the ellipsoid zone. The speckle is rougher (`grain_power`). The scan is smoothed from row to row
+too (`smooth_rows_um`). And every A-scan is stretched a little with its labels, so that the beds of an
+eye with `IN_DEPTH` lie where they were read in those eyes (`PLEX_DEPTHS`): what lies at .39 of the
+way comes to .44. `flow` has a scale of its own; a real cube holds grey values, and the two are to be
+brought to one distribution by rank before a network that practised on one reads the other.
+
+A network that practised on scans with these numbers marked deep vessels of a person it had not seen
+better than one that practised on the first device. That test was made with code outside the package.
+On scans that the package draws of four eyes of the model its two networks marked the truth as well as on
+those of that code (overlap .305 and .303, mean of the four, one scan each), and the labels were the same.
 
 **What is known not to be right.** The numbers follow one healthy fovea on one research system,
 some read and some set by hand, and nothing was kept back to test them. A scan has no blink, no

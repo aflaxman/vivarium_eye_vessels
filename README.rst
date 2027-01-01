@@ -508,8 +508,11 @@ eye that was read so::
   (vivarium_eye_vessels) :~$ octa_dataset scans --eyes 0-9 --params in_depth.yaml
   (vivarium_eye_vessels) :~$ octa_depth_scan scans/networks volumes --scans 2
 
-That is one healthy fovea on one device, and nothing was kept back to test the scan: a start for
-work on methods in depth, not a validated instrument (``docs/model.md``, 13.13;
+With ``--device plex`` the scans follow the flow cubes of a PLEX Elite 9000 instead, fitted to both
+eyes of one person. A network that practised on such scans read the eyes of a second person better
+than one that practised on the others (``docs/validation.md``, 7.15).
+
+Each is one or two healthy eyes on one device: a start for work on methods in depth, not a validated instrument (``docs/model.md``, 13.13;
 ``docs/validation.md``, 7.13).
 
 For every scan a data set holds the picture of every slab, one file with all labels, what the
@@ -743,7 +746,7 @@ Development
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data: with nothing in the cache, 143 of the 6508 tests
+The tests need no display and no downloaded data: with nothing in the cache, 143 of the 6515 tests
 are skipped and the others pass. The 17 tests that need the HRF data are skipped until it is in the
 cache: 14 need the expert masks and labels, which any command that shows real masks fetches, and 3
 compare the analytic field of view with the dataset's own masks of the field, which no command

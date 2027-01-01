@@ -20,9 +20,9 @@ The model that the package held before is in the git history (last complete at 0
 ### Tests
 ```bash
 pip install -e ".[dev]"  # the package in place, with pytest, black and isort
-pytest  # all tests (6508): about an hour on four shared cores
+pytest  # all tests (6515): about an hour on four shared cores
 pytest tests/test_retina_engine.py  # one file
-pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2713): 40 minutes
+pytest tests/test_octa_*.py tests/test_vnv_octa_*.py  # the OCTA instrument and its measures (2720): 40 minutes
 ```
 - In one process the suite takes 2.8 GB. Where a process may take 2 GB, run it as three: the last command above, `pytest tests/test_vnv_*.py --deselect tests/test_vnv_octa_continuity.py --deselect tests/test_vnv_octa_measures.py` (449 tests) and `pytest tests --ignore-glob='tests/test_octa_*' --ignore-glob='tests/test_vnv_*'` (3346 tests). `tests/test_documents.py` collects the three as they stand here.
 - After a change run the file of the module (`tests/test_<package>_<module>.py`), the seams (`tests/test_retina_bed_modules.py`, `tests/test_octa_package.py`) and `tests/test_documents.py`; before it is handed on, all.
@@ -89,7 +89,7 @@ Seventeen build the beds of a field. They stand on each other in this order, and
 - `scene.py`: all of a picture that no single scan changes; `uneven.py`: how bright each small vessel is; `randomise.py`: the settings of a scan, their draws, the streams of the instrument.
 - `motion.py`, `compose.py`, `acquire.py`: one scan: what the eye moved, what lies beside the flow of a slab, and the chain from the depth cells to the exported picture.
 - `labels.py`: the labels of a shot; `tubes.py` and `truth.py`: the truth in depth of a scene.
-- `depth_scan.py`: `octa_depth_scan`: a noisy volume of a truth, after one real eye (13.13).
+- `depth_scan.py`: `octa_depth_scan`: noisy volumes of a truth, two devices (13.13).
 - `dataset.py`: `octa_dataset`. It alone loads the growth engine and the beds, by their names, where it grows eyes.
 
 **`vnv/`, the validation**: `simulation.py` (a specification run without a window), `observation.py` (an eye drawn as an expert labels a photograph), `anatomy.py` and `structure.py` (the two scorecards), `report.py`, `panel.py`, `contact_sheet.py`, `animate.py` (their commands), `reference_data.py` (downloads and caches HRF), `capillary_anatomy.py` and `capillary_report.py` (the beds), `octa_measures.py` and `octa_continuity.py` (an OCTA picture; they take arrays, open no file and read nothing of `octa/`). `data/` holds measurements of the 15 real eyes. The instrument loads nothing of `vnv/`.

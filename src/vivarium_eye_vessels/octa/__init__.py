@@ -329,7 +329,8 @@ that retina. The package has no Vivarium dependency.
   research system, and no part of that was kept back: a start value for work on depth, no
   validated instrument. It shares no number with the presets. ``IN_DEPTH`` holds the
   numbers of an eye whose vessels lie nearer to the depths of that volume, and the command
-  ``octa_depth_scan`` writes such scans with their labels.
+  ``octa_depth_scan`` writes such scans with their labels. A second device, ``plex``, has
+  the numbers of the flow cubes of a PLEX Elite 9000 of one person.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
   set, with the truth in depth of every scene, and is the command ``octa_dataset``.
   ``write_dataset(out, eyes, presets, fields, ...)`` builds one scene for every eye,

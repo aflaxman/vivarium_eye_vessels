@@ -24,11 +24,14 @@
    - **Bright lines.** The tissue has the two thin lines of that eye about the
      ellipsoid zone, one more than a hundred times as bright as what lies above it.
      Networks that were trained without them took its edge for vessels
+   - **A second device.** ``octa_depth_scan --device plex`` draws scans with the brightness,
+     the noise and the false copies of the flow cubes of a PLEX Elite 9000, fitted to both
+     eyes of one person, with the beds at the depths of those eyes
 
  - **Practice in depth, then real scans in depth**: on both eyes of a person whom nothing had
    seen, a network that practised on simulated scans with false copies marked the vessels of
    the two deeper layers better than one without them (.410 against .270, by a score without
-   labels) and than one that practised on ``octa_depth_scan`` as it is (.354). A rule with two
+   labels) and than one that practised on the first device of ``octa_depth_scan`` (.354). A rule with two
    numbers and no practice comes near (.384) (``docs/validation.md``, 7.15)
  - **The label of all vessels marks as much as a rater**: ``policy_all`` keeps the vessels that
    stand 1.1 standard deviations above the mean of their picture and marks them where they reach
